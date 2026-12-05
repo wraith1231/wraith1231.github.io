@@ -1087,3 +1087,149 @@ body:has(#dark-mode:checked)[data-subject="ca"]     { --accent: #f59e0b; --accen
   color: var(--text-muted);
   font-weight: 600;
 }
+
+/* =========================================================
+   25-Question Weighted Mock Exam Mode
+   ========================================================= */
+.reset-btn.exam-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+.reset-btn.active-mode {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+.exam-dist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 11px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.exam-dist-title {
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-right: 0.2rem;
+}
+
+.exam-dist-pill {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.exam-dist-pill.weak {
+  border-color: var(--wrong);
+  color: var(--wrong);
+  background: var(--wrong-bg);
+}
+
+.quiz-stratum {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: var(--cs-blue-soft);
+  color: var(--cs-blue);
+}
+
+/* Hide instant feedback while taking exam before grading */
+#quiz-app.exam-mode:not(.exam-graded) .quiz-card:has(.opt-correct:checked),
+#quiz-app.exam-mode:not(.exam-graded) .quiz-card:has(.opt-wrong:checked) {
+  border-color: var(--cs-blue);
+}
+
+#quiz-app.exam-mode:not(.exam-graded) .opt-correct:checked + .opt-label,
+#quiz-app.exam-mode:not(.exam-graded) .opt-wrong:checked + .opt-label {
+  background: var(--cs-blue-soft);
+  border-color: var(--cs-blue);
+  color: var(--cs-blue);
+  font-weight: 700;
+}
+
+#quiz-app.exam-mode:not(.exam-graded) .opt-correct:checked + .opt-label::after,
+#quiz-app.exam-mode:not(.exam-graded) .opt-wrong:checked + .opt-label::after {
+  content: "● 선택";
+}
+
+#quiz-app.exam-mode:not(.exam-graded) .quiz-card:has(.opt-input:checked) .quiz-feedback {
+  display: none;
+}
+
+/* Reveal all explanations after grading (including unanswered) */
+.fb-status-blank {
+  display: none;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  color: var(--wrong);
+}
+
+#quiz-app.exam-graded .quiz-card.is-blank {
+  border-color: var(--wrong);
+}
+
+#quiz-app.exam-graded .quiz-card.is-blank .quiz-feedback {
+  display: block;
+  border-left-color: var(--wrong);
+  background: var(--wrong-bg);
+}
+
+#quiz-app.exam-graded .quiz-card.is-blank .fb-status-blank {
+  display: block;
+}
+
+/* Exam Report Card */
+.exam-report {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.exam-report-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.exam-report-score {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.exam-report-pct {
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.exam-report-msg {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.wrong-only .quiz-card.is-correct {
+  display: none;
+}
