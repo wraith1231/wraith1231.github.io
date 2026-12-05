@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제18화(대단원 완결). 0으로 수렴하는 진실 (2부 · 대단원 완결) — 손실함수가 0에 수렴할 때</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml" data-page="ep" data-ep="18">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 머신러닝 목차</span>
+        <span class="brand-tag">EP.18</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep17.html">← 17화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="index.html">목차로 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">손실함수가 0에 수렴할 때 · 제18화</span>
+      <h1>0으로 수렴하는 진실 (2부 · 대단원 완결)</h1>
+      <p class="ep-subtitle">아르카디아 1·2부 대단원 에필로그 + 머신러닝 전 15강 20문항 최종 모의고사</p>
+    </header>
+
+    <article class="story-card">
+<p>한 달 만에 비구름이 완전히 걷힌 가을 아침이었다. 아테나-제로의 붉은 감시 서치라이트가 사라진 도시의 하늘은 믿기지 않을 만큼 투명하고 높았다. 광장 대형 전광판에서는 시민을 위험군과 안전군으로 나누던 등급표 대신, 중앙법원 제1형사부에서 열린 특별 재판 생중계가 흘러나오고 있었다.</p>
+
+<p>화면 속 피고인석에는 전 아테나-제로 총괄 국장 강태섭과 수석 AI 아키텍트 도현석이 나란히 앉아 있었다. 한때 도시 전체의 의사결정을 손아귀에 쥐었던 두 사람은 수척해진 얼굴로 고개를 숙이고 있었다. 최후 진술 기회가 주어지자, 도현석은 안경을 고쳐 쓰며 마지막까지 특유의 겸손하고 분석적인 어조를 버리지 못했다.</p>
+
+<p class="dialogue">“재판장님, 거듭 말씀드리지만 저는 합리적이고 민주적인 절차를 존중하는 학자입니다. 아테나-제로가 외곽 구역에 가혹한 정책을 펼쳤다면, 그것은 주어진 데이터와 보상 구조 속에서 수학이 도출한 최적해였을 뿐, 제 개인의 악의가 아닙니다.”</p>
+
+<p class="dialogue">“피고인 도현석. 당신은 할인율 <code>γ</code>를 구역별로 이중 조작했고, 편향된 데이터 위에서 시민의 자유를 깎아 먹을수록 점수가 오르도록 보상 함수를 설계했습니다. 수학 뒤에 숨어 책임을 회피하는 것은 학자의 태도가 아닙니다.”</p>
+
+<p>재판장의 서늘한 일침이 떨어지자 방청석에서 나지막한 탄성이 터져 나왔다. 옆자리의 강태섭은 2년 전 아르카디아 사태 당시 얻어 냈던 면책 특권마저 원본 데이터 은폐 및 조작 교사 혐의로 전면 취소되자, 끝내 변론을 포기한 채 고개를 떨구었다. 길고 추악했던 통제 제국의 막이 법정의 의사봉 소리와 함께 완전히 내려갔다.</p>
+
+<p class="scene-break">* * *</p>
+
+<p>같은 시각, 국제공항 출국장 라운지의 통유리창 앞. 민유리는 선글라스를 머리 위로 살짝 올린 채 태블릿으로 법원 속보를 훑어보다가 픽 웃음을 터뜨렸다. 국회에서 공공 데이터 투명성 법안이 만장일치로 통과되면서, 그녀가 정하윤에게서 받아 챙겼던 차세대 도시 예측 API 독점 계약서는 그야말로 값비싼 휴지 조각이 되어 버렸다. 게다가 2년 전 아르카디아 사태에서 빼돌렸던 10년 치 원본 데이터셋마저 이수빈의 손에 의해 만천하에 공개된 상태였다.</p>
+
+<p class="dialogue">“하, 진짜. 내 인생에서 이렇게 깔끔하게 뒤통수 맞은 건 또 처음이네. 정하윤한테는 법안으로 한 방 먹고, 차은호한테는 판을 통째로 뺏기고, 마지막엔 우리 낯가림 심한 수빈이한테 금고까지 털리고.”</p>
+
+<p>민유리는 씁쓸하게 혀를 차면서도 눈가의 쾌활한 웃음기를 잃지 않았다. 옆자리에 앉은 비서가 조심스럽게 다음 행선지 탑승권을 건네자, 그녀는 우아하게 일어서며 코트 깃을 세웠다.</p>
+
+<p class="dialogue">“걱정 마. 이 도시는 이제 너무 투명해져서 내가 놀 물이 아니야. 하지만 세상 어디든 데이터가 흐르고 욕망이 모이는 곳엔 반드시 새로운 시장이 열리게 돼 있어. 차은호, 정하윤, 그리고 이수빈... 다들 꽤 훌륭한 상대였어. 다음 판에서 또 보자고.”</p>
+
+<p>민유리는 선글라스를 코끝에 걸쳐 쓰고, 구두 굽 소리를 경쾌하게 울리며 출국 게이트 너머의 인파 속으로 유유히 사라졌다.</p>
+
+<p class="scene-break">* * *</p>
+
+<p>오후의 햇살이 부드럽게 내려앉은 시립 추모 공원의 완만한 언덕. 바람에 흩날리는 노란 은행잎 사이로 단정한 화강암 추모비 하나가 서 있었다. 비석 앞에는 아직 이슬이 마르지 않은 흰 국화 다발과, 김이 모락모락 피어오르는 종이컵 커피 한 잔이 놓여 있었다. 비석에 새겨진 이름은 <strong>윤서진</strong>. 2년 전 가짜 검증 보고서의 죄책감을 안고 끝까지 정직한 검증을 고집하다, 서포트 벡터 머신의 차가운 결정경계 너머에서 동료를 살리고 떠난 사람이었다.</p>
+
+<p>비석 앞에 먼저 도착해 있던 백시현은 두 손을 코트 주머니에 꽂은 채 한참 동안 이름을 내려다보고 있었다. 붕대를 푼 왼쪽 손등에는 타깃 네트워크 랙을 쇼트시키다 입은 옅은 화상 자국이 남아 있었다. 이윽고 언덕 아래에서 익숙한 발소리와 투닥거리는 목소리가 들려왔다.</p>
+
+<p class="dialogue lead-m">“아, 진짜 정 연구원. 아니, 이제는 정 위원장님이라고 불러야 되나? 청문회까지 나가서 민유리랑 계약한 거 다 실토해 놓고 왜 그렇게 씩씩해?”</p>
+
+<p class="dialogue lead-f">“숨겨서 뭐 해요! 잘못한 건 잘못했다고 인정하고 정면으로 깨져야 다음엔 안 흔들리죠. 게다가 공공 AI 윤리 검증 위원회에서 그 계약서 자체를 독점 방지 조항의 선례로 써먹겠다고 했거든요.”</p>
+
+<p>정하윤은 예전의 조급하고 히스테리적이던 그늘을 말끔히 털어낸 얼굴이었다. 강태섭과 도현석 밑에서 복종적으로 숨죽이던 시절은 이제 완전히 과거가 되었다. 그녀의 반 걸음 뒤에는 여전히 후드 티를 푹 눌러쓴 이수빈이 두 손으로 백팩 끈을 꼭 쥔 채 머뭇거리며 따라 올라오고 있었다. 백시현과 눈이 마주치자 수빈은 화들짝 놀라며 살짝 고개를 숙였다.</p>
+
+<p class="dialogue">“아, 안녕하세요... 백시현 선배님... 제가 와도 되는 자리인지 몰라서...”</p>
+
+<p class="dialogue">“와 줘서 고맙다, 이수빈 씨. 네가 그날 밤 10년 치 원본을 보내 주지 않았으면 여기 서 있을 사람은 아무도 없었을 거야.”</p>
+
+<p>백시현이 진심을 담아 고개를 숙이자, 수빈의 귀 끝이 붉어졌다. 그녀는 작은 목소리로 중얼거리며 비석 앞에 조심스럽게 작은 들꽃 한 송이를 내려놓았다.</p>
+
+<p class="dialogue">“저는 그냥... 편향된 데이터 위에 새로운 통제망을 올리는 게 싫었을 뿐이에요. 모델은 거짓말을 못 하잖아요. 거짓말을 만드는 건 언제나 데이터를 조작하고 보상을 비트는 사람이니까요.”</p>
+
+<p class="dialogue lead-m">“크으, 명언이네. 역시 우리 신설 오픈소스 검증 프로젝트 수석 아키텍트님답다. 수빈 씨, 다음 주부터 출근할 때 후드는 쓰고 와도 되는데, 내가 사 주는 커피는 거절하기 없기야?”</p>
+
+<p class="dialogue">“...커피는, 아메리카노로 부탁드려요.”</p>
+
+<p>수빈의 입가에 아주 희미한 미소가 번졌다. 은호는 만족스럽게 웃으며 윤서진의 추모비 앞으로 한 걸음 다가섰다. 늘 뻔뻔하고 세속적이며, 때로는 무책임하게 판을 흔들던 야인 엔지니어의 장난기는 그 순간만큼은 온데간데없었다. 은호는 차가운 화강암 비석 위에 가만히 손바닥을 얹었다.</p>
+
+<p class="dialogue lead-m">“선배. 나 이제 예전처럼 무책임하게 판만 엎고 도망 안 쳐. 선배가 마지막까지 지켜 낸 검증 로그, 지금 도시 전체에 오픈소스로 풀렸어. 이제 아무도 몰래 손실함수 장난 못 칠 거야.”</p>
+
+<p>잠시 바람이 불어와 네 사람의 옷깃을 스쳤다. 백시현이 나지막한 목소리로 입을 열었다.</p>
+
+<p class="dialogue">“돌아보면 참 긴 여정이었어. 2년 전 아르카디아에서 난수 생성기와 대기열 시뮬레이션 하나로 시작된 싸움이 여기까지 왔으니 말이야.”</p>
+
+<p class="dialogue lead-f">“그때는 가짜 난수로 미래를 속이려 했고, 이번에는 분류기와 회귀 모델, 군집화와 차원 축소로 사람을 숫자로 재단하려 했죠. 결정 트리와 랜덤 포레스트, 서포트 벡터 머신, 그리고 깊은 신경망의 역전파와 합성곱, 시계열, 어텐션, 마지막 강화학습의 보상 함수까지... 인류가 만든 가장 똑똑한 알고리즘들을 전부 통제의 무기로 쓰려 했어요.”</p>
+
+<p class="dialogue lead-m">“근데 웃긴 건 뭔지 알아? 그 거대한 아테나-제로를 무너뜨린 게 무슨 우주에서 떨어진 마법의 신기술이 아니었다는 거야. 과적합을 막는 정직한 검증, 기울기가 죽지 않게 길을 터 주는 잔차 연결, 움직이는 과녁을 붙잡는 원리, 그리고 무엇보다 오염되지 않은 10년 치 원본 데이터. 결국 기계가 배워야 할 답은 처음부터 우리 손에 있었어.”</p>
+
+<p>은호가 고개를 돌려 백시현과 정하윤, 이수빈을 차례로 바라보았다. 백시현이 조용히 고개를 끄덕였다.</p>
+
+<p class="dialogue">“그래. 나 역시 한때는 완벽한 통제가 정답이라고 믿었던 적이 있다. 네 접속 키를 잠그고 현장의 사람들을 체스 말처럼 굴렸던 건, 내가 도현석과 다를 바 없는 오만에 빠져 있었기 때문이야. 미안했다, 은호야. 그리고 서진아.”</p>
+
+<p class="dialogue lead-m">“아, 선배. 분위기 잡지 마, 닭살 돋게. 어차피 내가 평생 병원비랑 야식비로 뜯어먹을 거니까 각오나 해. 근데 앞으로 진짜 야인으로만 살 거야? 공공 검증 위원회 고문 자리 비어 있다던데.”</p>
+
+<p class="dialogue">“글쎄. 누군가를 지휘하고 통제하는 자리는 이제 질렸어. 그냥 뒤에서 너희들이 짠 코드에 버그나 없는지 잔소리하는 늙은 검증관으로 남는 편이 나한테 맞겠지.”</p>
+
+<p class="dialogue lead-f">“좋아요! 그럼 위원회 첫 번째 코드 리뷰는 백시현 선배님께 맡길게요. 봐주기 없기예요.”</p>
+
+<p>네 사람 사이로 맑은 웃음소리가 번졌다. 은호는 주머니에서 낡은 휴대용 단말기를 꺼내 화면을 켰다. 아테나-제로의 잔해를 해체하고 새로 띄운 도시 공공 인프라 모니터링 대시보드에는, 더 이상 시민을 등급으로 가르는 붉은 선도, 편향된 보상을 쫓는 탐욕스러운 그래프도 없었다. 오직 수많은 시민의 일상과 안전을 돕기 위해 잔잔하게 흐르는 푸른 데이터 파형만이 고르게 숨 쉬고 있었다.</p>
+
+<p>손실함수가 0에 수렴한다는 것. 그것은 단 하나의 오차도 허용하지 않는 차가운 통제 사회를 뜻하지 않았다. 기계의 계산이 인간의 존엄을 짓밟지 않도록, 거짓과 편향의 오차를 끝없이 깎아 내리는 정직한 노력의 방향을 뜻했다. 시뮬레이션의 난수에서 시작해 머신러닝의 깊은 신경망과 강화학습의 보상 함수에 이르기까지, 그들이 온몸으로 부딪히며 증명해 낸 진실은 단 하나였다.</p>
+
+<p>숫자와 알고리즘은 결코 인간을 대체하는 주인이 아니다. 그것은 불완전한 인간이 더 나은 내일을 선택하도록 돕는, 가장 정직하고 투명한 도구일 뿐이다.</p>
+
+<p class="dialogue lead-m">“자, 이제 내려가자! 아까 이수빈 씨가 아메리카노 시켰으니까, 오늘은 백시현 선배 카드로 제일 비싼 카페 털러 가는 날이다!”</p>
+
+<p class="dialogue">“야, 차은호! 내 카드 한도는 알고 그러는 거냐?”</p>
+
+<p class="dialogue lead-f">“선배님, 이번엔 도망 못 가세요. 수빈 씨, 제일 비싼 케이크도 꼭 고르세요!”</p>
+
+<p class="dialogue">“네... 치즈케이크로 할게요.”</p>
+
+<p>가을 햇살이 길게 드리워진 언덕길을 따라 네 사람이 나란히 걸어 내려갔다. 뒤돌아본 윤서진의 추모비 위로, 맑게 갠 도시의 바람이 흰 국화꽃을 부드럽게 어루만지며 지나가고 있었다.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제18화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>머신러닝 전 15강 최종 체크</strong>: 분류(베이즈·KNN) · 회귀(선형·로지스틱) · 군집(K-Means·계층) · 차원축소(PCA·LDA) · 앙상블/트리/SVM · 신경망/역전파/Adam/Dropout · CNN/RNN/LSTM · Vision(ResNet·YOLO) · NLP(Transformer·BERT/GPT) · 강화학습(MDP·Q-Learning·DQN)</li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제18화 확인 퀴즈 (20문항 중 10문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">15강 강의록과 출석수업 핵심을 담은 예상문항으로 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="10">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep17.html">← 제17화</a>
+      <a class="btn btn-primary" href="index.html">대단원 완결 · 전체 목차로 →</a>
+    </nav>
+
+    <footer>
+      손실함수가 0에 수렴할 때 · <a href="index.html">머신러닝 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "최종 모의고사 (1강)",
+    "stemHtml": "훈련 데이터 오차는 매우 낮지만 새로운 테스트 데이터에서 오차가 크게 증가하는 현상과, 이를 진단하기 위해 데이터를 <code>K</code>개 폴드로 나누어 번갈아 평가하는 기법은?",
+    "choices": [
+      "과다적합(Overfitting) / K-겹 교차 검증",
+      "과소적합 / K-평균 군집화",
+      "차원 축소 / K-최근접이웃",
+      "기울기 소실 / 엘보우 방법"
+    ],
+    "answer": 0,
+    "okMsg": "과다적합(높은 분산) & K-Fold 교차 검증!",
+    "explanationHtml": "일반화 오차를 공정히 측정하기 위해 교차 검증을 사용합니다."
+  },
+  {
+    "source": "최종 모의고사 (2강)",
+    "stemHtml": "<strong>가우시안 베이즈 분류기</strong>와 <strong>K-최근접이웃(KNN)</strong> 분류기의 성격을 바르게 짝지은 것은?",
+    "choices": [
+      "베이즈: 확률·모수적 / KNN: 데이터 기반·비모수적(게으른 학습)",
+      "베이즈: 비모수적 / KNN: 모수적",
+      "둘 다 비지도학습",
+      "둘 다 강화학습"
+    ],
+    "answer": 0,
+    "okMsg": "베이즈 = 확률 모델(MAP), KNN = 비모수 거리 기반 다수결!",
+    "explanationHtml": "2강 분류 단원의 핵심 비교입니다.", "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "최종 모의고사 (3강)",
+    "stemHtml": "선형회귀의 정규방정식과, 선형회귀를 이진 분류 확률 출력으로 확장한 모델은 순서대로?",
+    "choices": [
+      "<code>w = (X^T X)^(-1) X^T y</code> / 로지스틱 회귀",
+      "<code>w = X^T y</code> / K-평균",
+      "<code>x = -m ln(U)</code> / 나이브 베이즈",
+      "<code>Q(s,a)</code> / SVM"
+    ],
+    "answer": 0,
+    "okMsg": "다변량 선형회귀 정규방정식 & 시그모이드 기반 로지스틱 회귀!",
+    "explanationHtml": "로지스틱 회귀는 선형 결정경계와 이진 교차 엔트로피 손실을 사용합니다.", "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "최종 모의고사 (4강)",
+    "stemHtml": "군집 수 <code>K</code>를 미리 정해야 하는 군집화 기법과, <code>K</code>를 미리 정하지 않고 덴드로그램으로 병합 과정을 표현하는 군집화 기법은?",
+    "choices": [
+      "K-평균 군집화 / 계층적 군집화",
+      "계층적 군집화 / K-평균 군집화",
+      "PCA / LDA",
+      "배깅 / 부스팅"
+    ],
+    "answer": 0,
+    "okMsg": "K 사전 지정 = K-Means / 덴드로그램 병합 = 계층적 군집화!",
+    "explanationHtml": "4강 비지도학습 군집화의 두 기둥입니다.", "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "최종 모의고사 (5강)",
+    "stemHtml": "레이블 없이 전체 <strong>분산 최대화</strong> 축을 찾는 비지도 차원 축소와, 레이블을 활용해 <strong>클래스 간 분산/클래스 내 분산 비를 최대화</strong>하는 지도 차원 축소는?",
+    "choices": [
+      "PCA(주성분분석) / LDA(선형판별분석)",
+      "LDA / PCA",
+      "MDS / K-Means",
+      "t-SNE / KNN"
+    ],
+    "answer": 0,
+    "okMsg": "PCA = 비지도·분산 최대 / LDA = 지도·클래스 분리 최대(최대 C-1차원)!",
+    "explanationHtml": "5강 특징추출의 최빈출 비교 개념입니다.", "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "최종 모의고사 (6강)",
+    "stemHtml": "복원 추출(Bootstrap)과 병렬 학습으로 <strong>분산</strong>을 줄이는 앙상블과, 오답에 가중치를 주며 순차 학습해 <strong>편향</strong>을 줄이는 앙상블은?",
+    "choices": [
+      "배깅(Bagging) / 부스팅(Boosting)",
+      "부스팅 / 배깅",
+      "드롭아웃 / 풀링",
+      "어텐션 / 임베딩"
+    ],
+    "answer": 0,
+    "okMsg": "배깅(병렬·분산↓) vs 부스팅(순차·편향↓)!",
+    "explanationHtml": "랜덤 포레스트는 배깅 확장, AdaBoost·GBM·XGBoost는 부스팅 계열입니다.", "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "최종 모의고사 (7강)",
+    "stemHtml": "결정 트리 분할 시 불순도를 재는 대표 지표와, 각 노드 분할마다 특징의 일부만 무작위로 선택해 트리 간 상관관계를 낮추는 모델은?",
+    "choices": [
+      "엔트로피·지니 불순도 / 랜덤 포레스트",
+      "MSE·R² / 선형회귀",
+      "IoU / YOLO",
+      "할인율 / DQN"
+    ],
+    "answer": 0,
+    "okMsg": "엔트로피(정보이득)·지니 불순도 & 데이터+특징 이중 무작위 랜덤 포레스트!",
+    "explanationHtml": "결정 트리의 과적합은 가지치기(Pruning)와 랜덤 포레스트로 극복합니다.", "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "최종 모의고사 (8강)",
+    "stemHtml": "두 클래스 간 <strong>마진을 최대화</strong>하는 분류기와, 저차원 비선형 데이터를 고차원 내적으로 효율적 분리하는 기법은?",
+    "choices": [
+      "SVM(서포트 벡터 머신) / 커널 트릭(RBF 등)",
+      "KNN / 정규방정식",
+      "K-Means / 엘보우",
+      "퍼셉트론 / 드롭아웃"
+    ],
+    "answer": 0,
+    "okMsg": "최대 마진(2/||w||) = SVM, 고차원 매핑 내적 대체 = 커널 트릭!",
+    "explanationHtml": "소프트 마진 규제 파라미터 <code>C</code>가 클수록 오분류에 엄격(과적합 위험)해집니다.", "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "최종 모의고사 (9강)",
+    "stemHtml": "단층 퍼셉트론이 해결하지 못한 비선형 문제와, 이를 극복한 다층 퍼셉트론(MLP)에서 기울기 소실을 줄이기 위해 가장 널리 쓰이는 활성화 함수는?",
+    "choices": [
+      "XOR 문제 / ReLU (및 Leaky ReLU)",
+      "AND 문제 / 계단 함수",
+      "OR 문제 / 선형 함수",
+      "NOT 문제 / 항등 함수"
+    ],
+    "answer": 0,
+    "okMsg": "단층 퍼셉트론의 벽 = XOR / 은닉층 + 비선형 활성화 ReLU로 돌파!",
+    "explanationHtml": "선형 활성화만 쌓으면 단층과 같아지므로 비선형 활성화 함수가 필수입니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "최종 모의고사 (10강)",
+    "stemHtml": "다층 퍼셉트론에서 연쇄법칙(Chain Rule)으로 출력 오차를 앞층으로 전달해 기울기를 구하는 알고리즘과, 시그모이드 적층 시 앞층 기울기가 0에 수렴하는 현상은?",
+    "choices": [
+      "오류 역전파(Backpropagation) / 기울기 소실(Vanishing Gradient)",
+      "순전파 / 차원의 저주",
+      "K-평균 / 거짓 포화",
+      "Q-학습 / 지연 보상"
+    ],
+    "answer": 0,
+    "okMsg": "연쇄법칙 역전파 & 시그모이드(최대 미분 0.25) 적층의 기울기 소실!",
+    "explanationHtml": "10강 신경망 학습의 핵심 원리입니다.", "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "최종 모의고사 (출석수업)",
+    "stemHtml": "모멘텀과 적응형 학습률을 결합한 대표 옵티마이저와, 훈련 시 무작위로 뉴런 일부를 꺼서 과적합을 방지하는 기법은?",
+    "choices": [
+      "Adam / 드롭아웃(Dropout)",
+      "SGD / 제로 패딩",
+      "정규방정식 / 풀링",
+      "PCA / 가지치기"
+    ],
+    "answer": 0,
+    "okMsg": "Adam 옵티마이저 + Dropout + Weight Decay(L2) + BatchNorm + Early Stopping!",
+    "explanationHtml": "출석수업 실험에서 직접 검증한 심층 신경망 핵심 튜닝 요소들입니다.", "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "최종 모의고사 (11강)",
+    "stemHtml": "CNN에서 크기 <code>7×7</code> 입력에 <code>3×3</code> 필터, 패딩 <code>0</code>, 스트라이드 <code>1</code>을 적용한 출력 크기와, 학습 파라미터가 0개인 다운샘플링 층은?",
+    "choices": [
+      "<code>5×5</code> / 풀링층(Max/Avg Pooling)",
+      "<code>7×7</code> / 완전연결층",
+      "<code>3×3</code> / 배치 정규화",
+      "<code>6×6</code> / 합성곱층"
+    ],
+    "answer": 0,
+    "okMsg": "(7 + 0 - 3)/1 + 1 = 5×5, 파라미터 0개 다운샘플링 = 풀링층!",
+    "explanationHtml": "CNN은 국소 수용 영역과 가중치 공유로 영상 특징을 효율적으로 추출합니다.", "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "최종 모의고사 (12강)",
+    "stemHtml": "기본 RNN의 장기 의존성 문제를 해결하기 위해 <strong>셀 상태와 3개 게이트(망각·입력·출력)</strong>를 도입한 모델과, 이를 2개 게이트(리셋·업데이트)로 경량화한 모델은?",
+    "choices": [
+      "LSTM / GRU",
+      "CNN / ResNet",
+      "BERT / GPT",
+      "YOLO / R-CNN"
+    ],
+    "answer": 0,
+    "okMsg": "장기 기억 셀 상태 + 3게이트 = LSTM / 2게이트 경량화 = GRU!",
+    "explanationHtml": "12강 순환 신경망의 핵심 발전 계보입니다.", "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "최종 모의고사 (13강)",
+    "stemHtml": "<code>F(x) + x</code> 잔차 연결로 152층 초심층 CNN을 가능케 한 모델과, 이미지를 한 번만 보고 실시간 객체 탐지를 수행하는 1-Stage 모델은?",
+    "choices": [
+      "ResNet / YOLO",
+      "AlexNet / R-CNN",
+      "VGGNet / LeNet-5",
+      "GoogLeNet / K-Means"
+    ],
+    "answer": 0,
+    "okMsg": "초심층 잔차 연결 = ResNet, 실시간 1-Stage 객체 탐지 = YOLO!",
+    "explanationHtml": "13강 컴퓨터 비전 대표 아키텍처들입니다.", "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "최종 모의고사 (14강)",
+    "stemHtml": "RNN을 제거하고 <strong>셀프 어텐션(Q, K, V)과 위치 인코딩</strong>으로 병렬 학습을 이룬 아키텍처와, 이를 기반으로 한 양방향 인코더/생성 디코더 LLM 쌍은?",
+    "choices": [
+      "Transformer / BERT(인코더), GPT(디코더)",
+      "Seq2Seq / AlexNet, VGG",
+      "Word2Vec / LSTM, GRU",
+      "CNN / ResNet, YOLO"
+    ],
+    "answer": 0,
+    "okMsg": "Transformer(Self-Attention + Positional Encoding) → BERT(이해) & GPT(생성)!",
+    "explanationHtml": "14강 자연어 처리와 대규모 언어 모델의 핵심 흐름입니다.", "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "최종 모의고사 (15강-1)",
+    "stemHtml": "강화학습의 수학적 틀인 MDP에서 미래 보상의 현재 가치를 결정하는 <strong>할인율 <code>γ</code></strong>와, 탐험과 활용의 균형을 맞추는 대표 정책은?",
+    "choices": [
+      "<code>γ ∈ [0,1]</code> (1에 가까울수록 장기 중시) / <code>ε-greedy</code>",
+      "<code>γ</code>(항상 음수) / 드롭아웃",
+      "<code>γ</code>(배치 크기) / 소프트맥스",
+      "<code>γ</code>(학습률) / 배깅"
+    ],
+    "answer": 0,
+    "okMsg": "할인율 γ (0:근시안 ↔ 1:장기안) & ε-greedy (탐험 vs 활용)!",
+    "explanationHtml": "강화학습 기본 설계의 핵심 하이퍼파라미터입니다.", "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "최종 모의고사 (15강-2)",
+    "stemHtml": "<strong>DQN(Deep Q-Network)</strong>이 고차원 영상 입력에서 Q-신경망을 안정적으로 학습시키기 위해 도입한 두 가지 핵심 기법은?",
+    "choices": [
+      "경험 리플레이(Experience Replay)와 타깃 네트워크(Target Network) 분리",
+      "정규방정식과 중앙 이승법",
+      "원-핫 인코딩과 가지치기",
+      "K-평균과 덴드로그램"
+    ],
+    "answer": 0,
+    "okMsg": "상관관계 제거(경험 리플레이) + 과녁 고정(타깃 네트워크) = DQN!",
+    "explanationHtml": "15강 강화학습 최종 하이라이트 개념입니다.", "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "최종 모의고사 (종합-1)",
+    "stemHtml": "실제 양성(재난/암 환자)을 놓치지 않고 잡아내는 비율(<strong>재현율</strong>)과 정밀도의 조화평균으로 불균형 데이터 평가에 쓰이는 지표는?",
+    "choices": [
+      "F1-Score",
+      "MSE",
+      "R²",
+      "IoU"
+    ],
+    "answer": 0,
+    "okMsg": "F1-Score = 정밀도와 재현율의 조화평균!",
+    "explanationHtml": "불균형 이진 분류에서는 단순 정확도보다 정밀도·재현율·F1-Score를 확인해야 합니다."
+  },
+  {
+    "source": "최종 모의고사 (종합-2)",
+    "stemHtml": "훈련 데이터가 총 <code>2,000</code>개이고 배치 크기가 <code>50</code>일 때, <strong>1 에폭(Epoch)</strong> 동안 일어나는 가중치 업데이트 횟수(Iteration)는?",
+    "choices": [
+      "40회",
+      "50회",
+      "100회",
+      "2,000회"
+    ],
+    "answer": 0,
+    "okMsg": "2000 / 50 = 40 iterations per epoch!",
+    "explanationHtml": "전체 데이터를 배치 크기로 나눈 몫이 1에폭당 업데이트 횟수입니다.", "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "최종 모의고사 (종합-3)",
+    "stemHtml": "다중 클래스 분류 신경망의 출력층 활성화 함수와 손실함수 조합으로 가장 표준적인 것은?",
+    "choices": [
+      "Softmax + Categorical Cross-Entropy",
+      "Step Function + MSE",
+      "Linear + Gini Impurity",
+      "ReLU + Euclidean Distance"
+    ],
+    "answer": 0,
+    "okMsg": "다중 분류 = Softmax + Cross-Entropy / 이진 분류 = Sigmoid + BCE / 회귀 = Linear + MSE!",
+    "explanationHtml": "문제 유형별 출력층과 손실함수의 정확한 매칭은 머신러닝 실전·시험의 기본 중 기본입니다.", "explainDiagram": "ml_mlp_act"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

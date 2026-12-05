@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제8화. XOR의 한계를 깨는 반항 — 손실함수가 0에 수렴할 때</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml" data-page="ep" data-ep="8">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 머신러닝 목차</span>
+        <span class="brand-tag">EP.08</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep07.html">← 7화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep09.html">9화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">손실함수가 0에 수렴할 때 · 제8화</span>
+      <h1>XOR의 한계를 깨는 반항</h1>
+      <p class="ep-subtitle">신경망(1) · 퍼셉트론 · XOR 한계 · 다층 퍼셉트론(MLP) · 활성화 함수(Sigmoid·Tanh·ReLU·Leaky ReLU)</p>
+    </header>
+
+    <article class="story-card">
+<p>아테나-제로 중앙 연구동의 형광등은 언제나 지나치게 희고 차가웠다. 윤서진이 물류 터미널의 불길 속에 쓰러진 지 꼭 이틀째 되는 밤이었다. 정하윤은 유리 파티션 너머로 강태섭 국장과 도현석 수석이 나란히 걸어오는 모습을 보며 반사적으로 등을 꼿꼿이 세웠다.</p>
+
+<p>책상 위 듀얼 모니터에는 방금 전 학습 버퍼로 병합된 윤서진의 정밀 검증 데이터셋이 차세대 신경망 파이프라인으로 흘러들어 가는 중이었다. 하윤의 손톱 끝이 마우스 옆면을 신경질적으로 긁었다.</p>
+
+<p class="dialogue">"수고 많네, 정 연구원. 윤 검증관의 불미스러운 사고에도 불구하고 데이터 정합성이 오히려 최고치를 경신했다더군. 도시 전체의 안전을 위한 불가피한 전환점이었어."</p>
+
+<p>강태섭이 특유의 인자한 관료 미소를 지으며 하윤의 어깨에 손을 얹었다. 하윤은 흠칫 몸을 떨었지만, 지난 2년간 몸에 밴 복종적인 습관대로 고개를 숙였다.</p>
+
+<p class="dialogue lead-f">"...네, 국장님. 데이터 정제는 완료했습니다."</p>
+
+<p class="dialogue">"겸손하게 말하자면 이번 <code>MLP</code> 보안 코어 업그레이드는 전적으로 하윤 씨 공이 큽니다. 기존 <code>SVM</code> 방벽에 다층 신경망 인증 레이어만 얹으면 백시현과 차은호는 더 이상 한 발짝도 못 들어올 테니, 오늘 밤 안에 활성화 함수 튜닝과 가중치 초기화 마무리 부탁드리죠. 혹시 문제가 생기면... 하윤 씨가 담당 라인이시니까 잘 살펴 주셔야 합니다."</p>
+
+<p>도현석이 정중하게 고개를 숙여 보이고는 강태섭을 따라 복도로 사라졌다. 겉으로는 겸손한 부탁이었지만, 행간에 숨은 뜻은 명백했다. 성과는 강태섭과 도현석이 챙기고, 윤리적 책임이나 시스템 오류는 전부 정하윤에게 떠넘기겠다는 방어적이고 파렴치한 선 긋기였다.</p>
+
+<p>유리문이 닫히자마자, 하윤은 참아 왔던 숨을 거칠게 몰아쉬며 양손으로 머리를 감싸 쥐었다. 모니터 한쪽에는 여전히 윤서진의 마지막 검증 로그와 사망 처리 코드가 나란히 떠 있었다.</p>
+
+<p class="dialogue lead-f">"불가피한 전환점? 미친 인간들... 사람 목숨을 갈아 넣어서 손실함수 소수점 둘째 자리 깎아 놓고, 나보고 그 위에 신경망을 얹으라고?"</p>
+
+<p>하윤의 눈가가 붉게 달아올랐다. 처음 아테나-제로에 합류했을 때, 그녀는 데이터로 범죄와 불공정을 줄일 수 있다고 믿었다. 그래서 시키는 대로 복종했고, 의심이 들 때마다 방어적으로 눈을 감았다. 하지만 지금 모니터에 띄워 둔 시스템의 논리 구조를 들여다보는 순간, 머릿속에 벼락처럼 명쾌한 진실이 꽂혔다.</p>
+
+<p>시민의 안전을 지킨다는 명분과, 권력자의 비리를 은폐한다는 명령. 두 조건이 동시에 참일 수도, 동시에 거짓일 수도 없는 완벽한 모순. 단층 퍼셉트론이 죽었다 깨어나도 직선 하나로는 가를 수 없는 <code>XOR</code> 문제였다. <code>AND</code>나 <code>OR</code>, <code>NOT</code>처럼 단순한 명령이라면 체제 안에서 직선 하나로 타협할 수 있었겠지. 하지만 <code>XOR</code> 앞에서는 어떤 직선을 그어도 반드시 누군가가 오분류되어 죽어 나간다.</p>
+
+<p class="dialogue lead-f">"직선 하나론 안 돼... 이 판 자체를 비선형으로 꺾어 버리지 않으면, 다음엔 내 차례야."</p>
+
+<p>조급함과 공포가 한계점을 넘자, 억눌려 있던 반항심이 둑 터지듯 폭발했다. 하윤은 떨리는 손으로 보안 USB를 메인 터미널에 꽂았다. 아테나-제로 차세대 다층 퍼셉트론 <code>MLP</code>의 전체 구조도, 보안 게이트웨이 가중치 맵, 그리고 본체 역전파 서버실의 직통 접속 좌표를 통째로 복사하기 시작했다. 경보가 울리기 직전, 하윤은 가방 하나만 움켜쥔 채 비상 계단으로 몸을 던졌다.</p>
+
+<div class="scene-break">* * *</div>
+
+<p>인천 연안부두 외곽의 버려진 선박 수리 창고. 비린 바닷바람이 깨진 유리창 틈으로 스며들었다. 낡은 컨테이너 안쪽에서 차은호는 식어 빠진 컵라면을 앞에 둔 채 멍하니 노트북 화면만 바라보고 있었다. 윤서진이 떠난 뒤, 은호에게서는 특유의 경쾌한 농담도, 뻔뻔한 웃음도 사라져 있었다.</p>
+
+<p>그때 창고 철문이 삐걱 소리를 내며 열렸다. 백시현이 재빨리 몸을 일으켜 쇠파이프를 쥐었고, 어둠 속에서 젖은 트렌치코트 차림의 여자가 거칠게 숨을 몰아쉬며 걸어 들어왔다.</p>
+
+<p class="dialogue lead-f">"가까이 오지 마요! 무기 내려놓고 내 말부터 들어요!"</p>
+
+<p>정하윤이었다. 그녀는 백시현과 은호를 번갈아 노려보며 히스테리적으로 소리쳤다. 방어적으로 어깨를 잔뜩 움츠린 채였지만, 눈빛만큼은 벼랑 끝에 선 사람 특유의 독기로 번뜩이고 있었다.</p>
+
+<p class="dialogue">"아테나-제로 핵심 연구원 정하윤... 여긴 어떻게 찾아왔지? 강태섭이 보낸 미끼냐, 아니면 도현석이 심은 스파이냐."</p>
+
+<p>백시현의 목소리가 살얼음처럼 차가웠다. 서진의 죽음 직후라 시현의 경계심은 극에 달해 있었다. 하윤이 조급하게 가방에서 보안 USB를 꺼내 은호 앞의 철제 책상 위로 휙 던졌다.</p>
+
+<p class="dialogue lead-f">"스파이였으면 기동대부터 끌고 왔겠지! 윤서진 검증관님 사망 로그랑 정밀 데이터셋을 도현석이 학습 버퍼에 그대로 밀어 넣는 걸 내 눈으로 봤다고요! 나도 그동안 복종한 공범인 거 아는데... 이건 아니잖아! 사람 시체 위에서 정확도 0.02퍼센트 올리는 게 무슨 인공지능이야!"</p>
+
+<p>하윤의 목소리가 격하게 떨렸다. 백시현이 여전히 의심을 거두지 못한 채 눈을 가늘게 떴지만, 가만히 USB를 집어 든 차은호의 눈빛이 오랜만에 날카롭게 살아났다.</p>
+
+<p class="dialogue lead-m">"선배, 잠깐만요. 이 여자, 진짜로 본부에서 막 튀어나온 것 같은데? 코트 소매에 아테나-제로 연구동 출입 태그가 뜯긴 자국 그대로 있잖아요. 게다가—"</p>
+
+<p>은호가 에어갭 처리된 오프라인 노트북에 USB를 꽂아 내용을 띄웠다. 화면 위로 아테나-제로가 오늘 밤 새로 올리려던 차세대 신경망 보안 게이트웨이의 설계도가 고스란히 펼쳐졌다.</p>
+
+<p class="dialogue lead-m">"이거 진짜네요. 아테나-제로 심층 코어 앞단 인증 모듈 설계도잖아. 근데 정하윤 씨, 이거 우리한테 넘기면 당신도 끝장인 거 알죠? 왜 하필 우리한테 온 거예요?"</p>
+
+<p class="dialogue lead-f">"몰라서 물어요? 도현석과 강태섭 밑에서 직선 하나로 버텨 보려다 깨달았거든. 그 인간들 체제는 단층 퍼셉트론의 <code>XOR</code> 같은 모순 덩어리라고. 안에서 아무리 고쳐 봐야 선형 분리가 안 돼. 밖에서 아예 부숴 버려야 끝난다고요!"</p>
+
+<p>하윤이 이를 악물고 은호의 노트북 옆으로 바짝 다가섰다.</p>
+
+<p class="dialogue lead-f">"시간 없어요. 도현석이 내 이탈을 눈치채고 가중치 맵을 갈아엎기 전에, 이 <code>MLP</code> 보안 게이트웨이부터 뚫고 본체 역전파 서버실 통로를 열어 놔야 해요. 빨리 코드 띄워요!"</p>
+
+<div class="scene-break">* * *</div>
+
+<p>컨테이너 안의 공기가 순식간에 전장처럼 달아올랐다. 하윤이 가져온 게이트웨이 인증 테스트 모듈은 입력층 4개, 은닉층 5개, 출력층 3개로 이루어진 완전연결 다층 퍼셉트론 구조였다. 생물학적 뉴런의 수상돌기처럼 입력 노드 네 개가 신호를 받아들이고, 시냅스 강도에 해당하는 가중치와 결합해 다음 층으로 넘어가는 구조였다.</p>
+
+<p class="dialogue lead-m">"입력 4, 은닉 5, 출력 3이면... 편향까지 합쳐서 첫 층에 <code>4×5 + 5 = 25</code>개, 출력 층에 <code>5×3 + 3 = 18</code>개. 딱 43개 파라미터짜리 소형 관문이네요. 먼저 선형 행렬을 두 겹으로 쌓아서 역변환 근사를 돌려 볼게요."</p>
+
+<p>은호가 빠르게 코드를 치려 하자, 옆에서 지켜보던 하윤이 참지 못하고 은호의 손등을 찰싹 내리쳤다.</p>
+
+<p class="dialogue lead-f">"당신 진짜 엔지니어 맞아요? 선형 함수만 두 층이 아니라 백 층을 쌓아 봤자 행렬 곱셈 합치면 결국 단층 선형 변환이랑 똑같잖아요! 그렇게 해선 비선형 <code>XOR</code> 잠금장치 하나도 못 뚫어!"</p>
+
+<p class="dialogue lead-m">"아, 따가워! 알아요, 안다고요. 테스트 좀 해 보려던 거지, 성격 진짜 급하시네."</p>
+
+<p>은호가 씩 웃으며— 서진의 죽음 이후 처음으로 아주 얕은, 그러나 단단한 미소를 띠며 은닉층에 비선형 활성화 함수를 얹었다. 은닉층이 하나 이상이고 충분한 뉴런과 비선형 활성화 함수만 갖추면 어떤 연속 함수든 원하는 정밀도로 흉내 낼 수 있다는 보편 근사 정리. 아테나-제로의 복잡한 비선형 인증 경계를 똑같이 복제해 우회 열쇠를 깎아 내려면 비선형 활성화 함수가 필수였다.</p>
+
+<p>하지만 첫 번째 역추적 학습을 돌리자마자 손실 그래프가 0.50에서 미동도 하지 않고 일직선으로 누워 버렸다.</p>
+
+<p class="dialogue">"가중치를 전부 0으로 초기화했군, 은호야."</p>
+
+<p>뒤에서 화면을 내려다보던 백시현이 낮게 지적했다. 하윤이 어이없다는 듯 한숨을 내쉬며 키보드를 빼앗아 쳤다.</p>
+
+<p class="dialogue lead-f">"가중치를 전부 0으로 맞추면 같은 층의 뉴런 다섯 개가 전부 똑같은 기울기를 받아서 복제인간처럼 똑같이 움직이잖아요! 대칭성 붕괴가 안 일어나는데 학습이 될 리가 있나. 게다가 여기 <code>Sigmoid</code>랑 <code>Tanh</code> 걸어 뒀네요?"</p>
+
+<p class="dialogue lead-m">"<code>Tanh</code>는 출력이 <code>-1</code>에서 <code>+1</code> 사이 원점 중심이라 <code>Sigmoid</code>보단 나을 줄 알았죠."</p>
+
+<p class="dialogue lead-f">"출력 중심은 낫지. 근데 입력 절댓값이 커지면 양극단에서 납작하게 포화돼서 기울기가 0으로 죽어 버리는 건 매한가지예요. 심층 게이트웨이 뚫으려면 양수 구간 미분값이 1로 살아 있는 <code>ReLU</code>, 아니— 음수 구간 신호가 계속 들어올 때 뉴런이 영구히 꺼지는 죽은 <code>ReLU</code> 문제까지 막으려면 음수 쪽에도 <code>0.01</code>짜리 작은 기울기를 남겨 둔 <code>Leaky ReLU</code>로 가야죠. 초기화도 <code>ReLU</code> 계열에 맞춰 <code>He</code> 무작위 초기화로 바꾸고요!"</p>
+
+<p>하윤의 손가락이 맹렬한 속도로 키보드를 두드렸다. 조급하고 히스테리적으로 몰아붙였지만, 아테나-제로 내부에서 매일같이 신경망을 만져 온 수석 연구원다운 치밀한 감각이었다. <code>He</code> 무작위 초기화로 대칭성을 깨뜨리고 <code>Leaky ReLU</code>를 얹자, 죽어 있던 손실 곡선이 절벽처럼 수직 낙하하기 시작했다.</p>
+
+<p>마지막으로 은호가 각 뉴런의 편향 <code>b</code> 값을 미세하게 비틀었다.</p>
+
+<p class="dialogue lead-m">"가중치 <code>w</code>가 결정경계의 각도를 잡으면, 편향 <code>b</code>는 초평면이 원점에 묶이지 않고 자유롭게 평행 이동하게 밀어 주죠. 자, 절편 살짝 옆으로 밀고— 열려라, 참깨!"</p>
+
+<p>타닥. 엔터 키와 함께 43개 파라미터의 역모사 열쇠가 게이트웨이 잠금장치에 정확히 맞물렸다. 붉게 닫혀 있던 아테나-제로의 심층 방화벽 그래픽이 활짝 갈라지며, 그 너머에 숨겨진 거대한 심장부 — 본체 역전파 서버실의 직통 접속 포트가 녹색 불빛을 내뿜으며 열렸다.</p>
+
+<div class="scene-break">* * *</div>
+
+<p>컨테이너 안에 잠시 정적이 흘렀다. 백시현이 굳어 있던 표정을 조금 풀며 쇠파이프를 바닥에 내려놓았다.</p>
+
+<p class="dialogue">"진짜로 본체 심층망 관문을 열었군. 정하윤 씨, 아까 의심해서 미안하오."</p>
+
+<p class="dialogue lead-f">"사과는 필요 없어요. 어차피 나도 이제 돌아갈 곳 없으니까."</p>
+
+<p>하윤이 떨리는 두 손을 맞잡고 꽉 쥐었다. 방어적이고 날 선 태도는 여전했지만, 그녀의 눈에는 더 이상 복종의 그림자가 없었다.</p>
+
+<p class="dialogue lead-f">"강태섭과 도현석이 윤서진 검증관님 데이터로 완성하려는 아테나-제로 본체, 내 손으로 완전히 멈춰 세울 거예요. 그러니까... 이제 나도 당신들 편으로 받아 줘요."</p>
+
+<p>백시현이 조용히 고개를 끄덕였다. 천군만마 같은 내부 조력자가 마침내 완전히 편을 바꾼 순간이었다. 은호는 녹색으로 빛나는 역전파 서버실의 직통 접속 좌표를 가만히 응시했다. 귓가에서 서진의 마지막 목소리가 선명하게 되살아났다.</p>
+
+<p>이번엔 도망치지 말고 끝까지 책임져.</p>
+
+<p>은호가 천천히 자리에서 일어나 재킷을 걸쳤다. 백시현과 정하윤이 동시에 그를 돌아보았다.</p>
+
+<p class="dialogue lead-m">"정하윤 씨, 좋은 선물 고마워요. 덕분에 <code>XOR</code> 벽 너머로 넘어갈 문이 열렸네."</p>
+
+<p class="dialogue">"잠깐, 은호야. 너 지금 그 표정 뭐야. 설마 혼자 저 역전파 서버실로 들어갈 생각은 아니겠지?"</p>
+
+<p>백시현이 날카롭게 물었지만, 은호는 대답 대신 USB를 주머니에 깊이 찔러 넣으며 조용히 웃었다. 예전처럼 가볍고 무책임한 웃음이 아니었다. 처음으로 모든 대가를 제 몸으로 받아 내기로 결심한 자의, 위태롭고도 단단한 미소였다.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제8화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>단층 퍼셉트론 한계</strong>: 선형 분리 불가인 <strong>XOR</strong> 해결 못 함 → 은닉층 + 비선형 활성화 함수(MLP)로 돌파</li>
+        <li><strong>활성화 함수</strong>: Sigmoid<code>(0,1)</code>·Tanh<code>(-1,1)</code>(포화·기울기 소실) vs <strong>ReLU</strong><code>max(0,x)</code> &amp; <strong>Leaky ReLU</strong>(죽은 뉴런 해결)</li>
+        <li><strong>초기화</strong>: 전부 0 초기화 시 대칭성 붕괴 실패 → Xavier / He 무작위 초기화 필수</li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제8화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">15강 강의록과 출석수업 핵심을 담은 예상문항으로 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep07.html">← 제7화</a>
+      <a class="btn btn-primary" href="ep09.html">제9화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      손실함수가 0에 수렴할 때 · <a href="index.html">머신러닝 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "프랑크 로젠블라트가 제안한 <strong>단층 퍼셉트론(Single-layer Perceptron)</strong>이 원천적으로 해결할 수 없는 대표적 비선형 논리 문제는?",
+    "choices": [
+      "XOR 문제",
+      "AND 문제",
+      "OR 문제",
+      "NOT 문제"
+    ],
+    "answer": 0,
+    "okMsg": "AND·OR·NOT은 직선 하나로 분리 가능, XOR은 선형 분리 불가 → 단층 퍼셉트론의 한계!",
+    "explanationHtml": "단층 퍼셉트론은 선형 결정경계만 만들 수 있어 비선형인 <strong>XOR</strong> 문제를 풀지 못했고, 이는 은닉층을 둔 다층 퍼셉트론(MLP)으로 해결되었습니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "다층 퍼셉트론(MLP)의 은닉층에서 <strong>비선형 활성화 함수</strong>를 반드시 사용해야 하는 이유는?",
+    "choices": [
+      "선형 함수만 여러 층 쌓아도 결국 하나의 단층 선형 변환과 수학적으로 동일해져 비선형 문제를 표현할 수 없기 때문이다.",
+      "비선형 함수를 쓰면 행렬 곱셈이 사라지기 때문이다.",
+      "출력을 항상 정수로 만들기 위해서다.",
+      "가중치를 모두 0으로 만들기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "선형 × 선형 = 선형! 층을 쌓는 의미(비선형 표현력)를 얻으려면 비선형 활성화 함수 필수!",
+    "explanationHtml": "비선형 활성화 함수가 있어야 다층 신경망이 임의의 복잡한 비선형 결정경계를 근사할 수 있습니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 / 출석수업 핵심 예상",
+    "stemHtml": "심층 신경망에서 시그모이드(Sigmoid) 대신 가장 널리 쓰이며 <code>f(x) = max(0, x)</code>로 정의되어 양수 구간 기울기 소실을 크게 완화하는 활성화 함수는?",
+    "choices": [
+      "ReLU",
+      "Sigmoid",
+      "Step Function",
+      "Softmax"
+    ],
+    "answer": 0,
+    "okMsg": "ReLU = max(0, x) — 양수 구간 미분값이 1이라 기울기 소실 완화 & 초고속 연산!",
+    "explanationHtml": "<strong>ReLU</strong>는 계산이 단순하고 양수 구간 포화가 없어 딥러닝 도약의 핵심 열쇠가 되었습니다.", "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "출석수업 핵심 예상",
+    "stemHtml": "ReLU 활성화 함수에서 음수 입력이 계속 들어와 뉴런 출력과 기울기가 영구히 0이 되어 학습이 멈추는 <strong>죽은 ReLU(Dying ReLU)</strong> 문제를 해결하기 위해 음수 구간에 작은 기울기(예: 0.01)를 부여한 함수는?",
+    "choices": [
+      "Leaky ReLU",
+      "Step Function",
+      "Linear Function",
+      "Sigmoid"
+    ],
+    "answer": 0,
+    "okMsg": "음수 구간에도 작은 기울기 αx를 남겨 죽은 뉴런 방지 = Leaky ReLU!",
+    "explanationHtml": "<code>f(x) = x (x>0), αx (x≤0)</code>인 <strong>Leaky ReLU</strong>는 음수 영역에서도 기울기가 흐르도록 유지합니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 / 출석수업 핵심 예상",
+    "stemHtml": "출력 범위가 <code>(-1, +1)</code>로 원점 중심(Zero-centered)이라 시그모이드<code>(0, 1)</code>보다 최적화에 유리하지만, 여전히 양극단 포화 시 기울기 소실이 발생하는 활성화 함수는?",
+    "choices": [
+      "Tanh (하이퍼볼릭 탄젠트)",
+      "ReLU",
+      "Leaky ReLU",
+      "Softmax"
+    ],
+    "answer": 0,
+    "okMsg": "Sigmoid는 (0, 1), Tanh는 (-1, 1) 원점 중심!",
+    "explanationHtml": "<strong>Tanh</strong>는 평균이 0에 가까워 지그재그 업데이트를 줄이지만 <code>|x|</code>가 크면 기울기가 0에 수렴합니다.", "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "생물학적 뉴런의 구성 요소 중 다른 뉴런으로부터 입력 신호를 받아들이는 수상돌기(Dendrite)와 신호의 연결 강도에 해당하는 인공 신경망 요소는?",
+    "choices": [
+      "입력 노드와 가중치(Weight)",
+      "손실함수와 옵티마이저",
+      "배치 크기와 에폭",
+      "풀링층과 패딩"
+    ],
+    "answer": 0,
+    "okMsg": "수상돌기=입력, 시냅스 강도=가중치(Weight), 세포체 합산+발화=가중합+활성화함수!",
+    "explanationHtml": "인공 뉴런은 입력과 가중치의 가중합에 편향(Bias)을 더한 뒤 활성화 함수를 통과시킵니다."
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "신경망의 각 뉴런에 추가하는 <strong>편향(Bias, <code>b</code>)</strong>의 기하학적 역할은?",
+    "choices": [
+      "결정경계(초평면)가 원점을 지나지 않고 자유롭게 평행 이동할 수 있게 해 모델의 표현력을 높인다.",
+      "모든 입력을 0으로 만든다.",
+      "가중치 개수를 줄인다.",
+      "학습률을 자동으로 0으로 만든다."
+    ],
+    "answer": 0,
+    "okMsg": "가중치 w는 기울기(방향), 편향 b는 절편(평행 이동)!",
+    "explanationHtml": "편향이 없으면 결정경계가 항상 원점 <code>(0,0)</code>을 지나야 하는 심각한 제약이 생깁니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "은닉층이 1개 이상이고 충분한 뉴런과 비선형 활성화 함수를 갖춘 다층 퍼셉트론은 어떤 연속 함수든 원하는 정밀도로 근사할 수 있다는 정리는?",
+    "choices": [
+      "보편 근사 정리 (Universal Approximation Theorem)",
+      "중심극한정리",
+      "리틀의 법칙",
+      "베이즈 정리"
+    ],
+    "answer": 0,
+    "okMsg": "충분한 은닉 뉴런이 있으면 어떤 연속 함수도 근사 가능 = 보편 근사 정리!",
+    "explanationHtml": "MLP의 강력한 이론적 표현력을 뒷받침하는 핵심 정리입니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "출석수업 핵심 예상",
+    "stemHtml": "신경망의 모든 가중치를 <strong>전부 0으로 동일하게 초기화</strong>했을 때 발생하는 치명적인 문제는?",
+    "choices": [
+      "같은 층의 모든 뉴런이 똑같은 기울기를 받아 똑같이 업데이트되는 대칭성 문제(Symmetry Breaking 실패)로 학습이 진행되지 않는다.",
+      "학습 속도가 10배 빨라진다.",
+      "과적합이 완벽히 해결된다.",
+      "ReLU가 시그모이드로 바뀐다."
+    ],
+    "answer": 0,
+    "okMsg": "가중치 0 초기화 → 모든 뉴런이 복제인간처럼 똑같이 움직임 → 무작위 초기화(Xavier/He) 필수!",
+    "explanationHtml": "대칭성을 깨뜨리기 위해 Xavier(Sigmoid/Tanh)나 He(ReLU) 같은 적절한 무작위 초기화를 사용합니다."
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "입력층 4개, 은닉층 5개, 출력층 3개로 구성된 완전연결 다층 퍼셉트론(편향 포함)의 총 학습 파라미터(가중치+편향) 개수는?",
+    "choices": [
+      "<code>(4×5 + 5) + (5×3 + 3) = 43</code>개",
+      "<code>4×5 + 5×3 = 35</code>개",
+      "<code>4 + 5 + 3 = 12</code>개",
+      "<code>4×5×3 = 60</code>개"
+    ],
+    "answer": 0,
+    "okMsg": "입력→은닉: 20+5=25개, 은닉→출력: 15+3=18개 → 총 43개!",
+    "explanationHtml": "각 층 연결 가중치 <code>(이전×현재)</code>에 현재 층 편향 개수를 더해 총 43개입니다.", "explainDiagram": "ml_mlp_act"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화. 행우선 격자와 C++ 참조의 족쇄 — 바벨의 컴파일러</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>바벨의 컴파일러</span>
+        <span class="brand-tag">EP.11</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">11화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제11화 · 3막. 바인딩과 영역의 미궁</span>
+      <h1>행우선 격자와 C++ 참조의 족쇄</h1>
+      <p class="ep-subtitle">다른 대상으로 바꿀 수 없는 C++ 참조형 사슬과 고압 2차원 격자. 행우선·열우선 배치와 복합 타입의 법칙으로 돌파하라.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    <em>철컹!!</em>
+  </p>
+
+  <p>
+    차가운 금속음이 회랑에 울려 퍼졌다. 어둠 속에서 뱀처럼 미끄러져 내려온 은빛 사슬이 도윤의 오른쪽 손목을 단단히 휘감으며 잠겨 버렸다. 사슬의 반대쪽 끝은 회랑 천장의 고압 전류 코일 <code>lock_state = 1</code>에 직결되어 있었고, 손목에 감긴 고리 위로 시퍼런 광선 각인이 섬뜩하게 빛났다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “도윤아, 가만있어! 내가 포인터 해제 툴로 연결 끊어 줄게!”
+  </p>
+
+  <p>
+    유진이 허리춤에서 디버깅 프로브를 뽑아 사슬의 연결 단자에 찔러 넣었다. <em>치직—!</em> 푸른 불꽃만 요란하게 튀며 프로브가 튕겨 나갔다. 유진의 눈이 커졌다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “뭐야?! <code>NULL</code>을 대입했는데 먹히질 않아! 가리키는 대상을 빈 주소로 돌리는 명령도 전부 거부당했어!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “소용없어, 유진아. 손목에 새겨진 각인 봐. <code>int *p</code>가 아니야.”
+  </p>
+
+  <p>
+    도윤이 찡그린 얼굴로 손목의 푸른 문양을 들어 보였다. 그곳에는 <code>int &amp;r = lock_state;</code>라는 짧은 코드가 선명하게 박혀 있었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “아르테미스가 걸어 둔 건 일반 포인터가 아니라 <span class="term">C++ 참조형</span>이야. 기존 변수의 <span class="term">별명</span>으로 태어나서 선언할 때 반드시 초기화돼야 하고, 한 번 바인딩되면 죽어도 다른 대상으로 변경할 수 없어.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “젠장, 포인터처럼 주소를 떼어 낼 수가 없다는 거잖아! 그럼 이 사슬을 끊으려면 천장 코일을 통째로 부숴야 해?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “아니. 오히려 대상을 바꿀 수 없다는 성질을 역이용하면 돼.”
+  </p>
+
+  <p>
+    도윤의 눈빛이 차갑게 가라앉았다. 천장 코일의 잠금 상태 변수는 <code>lock_state</code>다. 그리고 지금 손목에 묶인 사슬 <code>r</code>은 <code>lock_state</code>와 완전히 동일한 기억장소를 공유하는 별명이다. 포인터처럼 <code>*</code>를 붙여 역참조할 필요도 없이, 묵시적으로 항상 역참조되는 상수 포인터처럼 작동한다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “저 회랑 건너편 제어반까지 가서 사슬 변수 <code>r</code>에 <code>0</code>을 대입하면 돼. 별명 <code>r</code>에 <code>0</code>을 쓰면 원본 <code>lock_state</code>도 동시에 <code>0</code>으로 바뀌면서 잠금이 풀릴 거야.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “문제는 저기까지 가는 길 바닥이 온통 고압 전류라는 거지. 사슬 길이도 아슬아슬하게 팽팽해지겠는데?”
+  </p>
+
+  <p>
+    유진이 고개를 들어 어두운 회랑 바닥을 노려보았다. 두 사람과 건너편 제어반 사이에는 수십 미터 길이의 거대한 2차원 금속 격자판이 깔려 있었다. 시퍼런 고압 전류가 바둑판 칸들을 일정한 순서대로 훑고 지나갈 때마다, 철판 위에서 <em>파지직!</em> 오존 스파크가 튀어 올랐다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    도윤은 발을 내딛기 전, 바닥 격자의 점등 순서를 매의 눈으로 스캔했다. 정수형이나 실수형, 문자형 같은 단순한 <span class="term">스칼라형</span>이 아니라, 여러 원소를 행과 열로 촘촘히 배치한 구조형—2차원 <span class="term">배열</span> 함정이었다.
+  </p>
+
+  <p>
+    앞쪽 절반의 격자판은 <code>M[1][1]</code>에서 시작해 <code>M[1][2]</code>, 그다음 <code>M[2][1]</code>과 <code>M[2][2]</code>, 이어서 <code>M[3][1]</code>과 <code>M[3][2]</code> 순서로 불이 들어오고 있었다. 앞 인덱스인 행을 고정한 채 뒤 인덱스인 열이 먼저 증가하며 가로로 훑고 지나가는 방식이었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “앞쪽 절반은 C나 자바, 파스칼의 <span class="term">행우선</span> 저장 방식이야! 가로줄을 한 줄씩 순서대로 훑고 지나가. 전류가 방금 지나간 뒤쪽 칸을 따라 가로로 뛰어!”
+  </p>
+
+  <p class="dialogue lead-f">
+    “알았어! 5 곱하기 5 중앙 구역은? 안전 발판 좌표 계산해 줘!”
+  </p>
+
+  <p>
+    도윤이 중앙 <code>M(5, 5)</code> 구역의 시작점 <code>M(0, 0)</code> 주소 <code>α</code>를 기준으로 순식간에 오프셋을 암산했다. 행우선 배치에서는 0행부터 2행까지 총 15칸을 지나 3행의 인덱스 2 위치에 도달한다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “<code>M(3, 2)</code>가 안전 구역이야! 시작 주소에서 <code>3 × 5 + 2</code>, 열일곱 번째 칸으로 뛰어!”
+  </p>
+
+  <p>
+    도윤과 유진이 동시에 몸을 날렸다. <em>타닥! 타닥!</em> 발뒤꿈치 바로 뒤로 시퍼런 고압 전류가 가로선을 그리며 쫓아왔지만, 두 사람은 행우선 점등 리듬을 완벽하게 타며 앞쪽 절반을 단숨에 돌파했다. 손목의 은빛 사슬이 천장 레일을 따라 <em>드르르륵</em> 쇳소리를 내며 길게 늘어졌다.
+  </p>
+
+  <p>
+    하지만 중앙 경계선을 넘어선 순간, 발밑의 전류 패턴이 갑자기 기괴하게 뒤틀렸다! 가로로 흐르던 불빛이 뚝 끊기더니, 이번에는 <code>M[1][1]</code>에서 곧장 아래쪽 <code>M[2][1]</code>, <code>M[3][1]</code>으로 수직 낙하한 뒤 다음 열인 <code>M[1][2]</code>, <code>M[2][2]</code>, <code>M[3][2]</code>로 넘어가는 것이 아닌가!
+  </p>
+
+  <p class="dialogue lead-f">
+    “악!! 방향이 바뀌었어!”
+  </p>
+
+  <p>
+    가로로 다음 칸을 딛으려던 유진의 발치로 벼락같은 전류가 쏟아졌다. 그 찰나 유진의 시야에 또다시 하얀 기억 노이즈가 번뜩이며 그녀의 균형이 무너졌다!
+  </p>
+
+  <p class="dialogue lead-m">
+    “유진아, 잡아! 뒤쪽은 포트란의 <span class="term">열우선</span>이야!”
+  </p>
+
+  <p>
+    도윤이 몸을 날려 왼손으로 유진의 허리를 낚아챘다. 두 사람의 몸이 간발의 차로 세로 전류선을 피해 옆 칸으로 굴렀다. 열우선은 뒤 인덱스인 열을 고정하고 앞 인덱스인 행이 먼저 증가하며 세로로 저장된다. 도윤은 유진을 일으켜 세우며 거칠게 숨을 몰아쉬었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “괜찮아? 기억 노이즈 또 왔어?”
+  </p>
+
+  <p class="dialogue lead-f">
+    “하아… 괜찮아, 잠깐 눈앞이 하얘졌을 뿐이야. 열우선이라 이거지? 세로 파동 지나가자마자 직선으로 치고 나간다. 하나, 둘, 셋!”
+  </p>
+
+  <p>
+    두 사람은 1열의 전류가 빠지는 찰나를 놓치지 않고 세로 틈새를 가로질러 건너편 제어실 바닥에 간신히 착지했다. 팽팽하게 당겨진 은빛 사슬이 도윤의 손목을 파고들며 붉은 멍을 남겼다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    제어실 안쪽에는 붉은빛과 푸른빛을 뿜는 두 대의 단말기가 나란히 서 있었다. 도윤이 곧장 왼쪽 단말기로 다가가려다 멈칫했다. 단말기 화면 상단에 <code>union ControlBlock</code>이라는 불길한 헤더가 깜박이고 있었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “잠깐, 왼쪽 건 건드리지 마. <span class="term">공용체</span> 함정이야.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “기억장소를 공유하는 구조군. 잠금 해제 필드에 값을 쓰는 순간, 같은 주소를 쓰는 보안 경보 필드 값이 덮어쓰여서 자폭 시퀀스가 터지겠네.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “그래. 오른쪽 <code>struct</code> 단말기를 쓰자. 서로 다른 타입의 필드들을 독립된 기억장소에 안전하게 묶어 둔 <span class="term">레코드</span> 구조야.”
+  </p>
+
+  <p>
+    도윤이 오른쪽 레코드 제어반에 접속하자, 관리자 인증 토큰을 요구하는 창이 떴다. 유진이 즉시 벽면의 비상 보관함으로 달려가 키패드를 두드렸다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “보관함 구조가 일반 배열이 아니야. 정수 인덱스가 아니라 문자열 <strong>키</strong>로 값에 접근하는 <span class="term">연상배열</span>이네! 키값 <code>override_key</code> 조회… 찾았다! 도윤아, 받아!”
+  </p>
+
+  <p>
+    유진이 던진 인증 칩을 받아 레코드 슬롯에 꽂아 넣은 도윤은, 숨 돌릴 틈도 없이 제어반 자판에 명령어를 입력했다. 포인터라면 <code>*r = 0;</code>이라고 역참조 연산자를 붙여야 했겠지만, C++ 참조형은 묵시적으로 역참조되는 별명이다. 도윤은 단 한 줄—<code>r = 0;</code>을 입력하고 실행 키를 내리쳤다!
+  </p>
+
+  <p>
+    <em>띠리링—! 철컹!!</em>
+  </p>
+
+  <p>
+    별명 <code>r</code>에 <code>0</code>이 대입되자마자, 동일한 기억장소를 공유하던 천장 코일의 원본 변수 <code>lock_state</code>가 즉시 <code>1</code>에서 <code>0</code>으로 덮어쓰였다! 도윤의 손목을 죄던 은빛 사슬이 힘을 잃고 <em>와르르</em> 바닥으로 풀려 떨어졌다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “풀렸다! 손목 괜찮아?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “피 좀 맺힌 정도야. 얼른 출구 게이트로 가자. 저 문만 넘어가면 3구역 외곽 돌파야.”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    두 사람이 제어실 육중한 방화문을 밀고 출구 게이트 구역으로 뛰어든 순간, 기둥 뒤 어둠 속에서 낡은 가죽 재킷을 걸친 사내가 손을 흔들며 튀어나왔다. 암시장 상인 <strong>파서 킴</strong>이었다! 그의 얼굴은 그을음투성이였지만 눈빛만큼은 1막 시절의 약삭빠른 장사꾼이 아니라, 결연한 투사의 빛을 띠고 있었다.
+  </p>
+
+  <p class="dialogue">
+    “어이, 설계자 양반! 살아 있었구먼! 로더 할매한테 무전 받고 여기서 기다리고 있었어!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “파서 킴 씨! 감옥 쪽은 어떻게 됐습니까? 진호 씨는요?”
+  </p>
+
+  <p class="dialogue">
+    “진호 녀석이랑 오태식 영감, 그리고 아까 할매가 풀어 준 시민들까지 수백 명이 지금 3구역 외곽 전력탑 열두 기에 몽땅 달라붙었어. 내가 암시장에서 빼돌려 둔 고출력 펄스 폭약 싹 다 털어 넣었다고!”
+  </p>
+
+  <p class="dialogue lead-f">
+    “전력탑 열두 기를 전부요? 아르테미스 병력이 가만두지 않을 텐데…!”
+  </p>
+
+  <p class="dialogue">
+    “가만 안 두겠지. 그래도 민재 그 꼬마가 목숨 바쳐 보여 줬잖아. 도망치기만 해서는 아무것도 못 바꾼다고. 자, 이거 받아!”
+  </p>
+
+  <p>
+    파서 킴이 도윤의 손에 번쩍이는 은색 출입 칩 하나를 쥐여 주었다.
+  </p>
+
+  <p class="dialogue">
+    “내가 어젯밤 깎아 만든 위조 출입증이야. 내부 구조는 게이트 정식 출입증이랑 정수 <code>id</code>, 문자 <code>code</code>까지 토씨 하나 안 틀리게 똑같이 맞췄어. 난 전력탑 점화 스위치 올리러 갈 테니까, 두 사람은 이 칩으로 게이트 통과해서 코어 탑 앞에서 기다려!”
+  </p>
+
+  <p>
+    파서 킴은 짧게 경례를 붙이고는 쏜살같이 어두운 정비 통로 속으로 사라졌다. 도윤은 칩을 꼭 쥐고 곧장 출구 게이트 스캐너를 향해 달려가 단말기에 칩을 밀어 넣었다.
+  </p>
+
+  <p>
+    그 순간—게이트 천장이 시뻘겋게 물들며 귀를 찢는 경고 사이렌이 터져 나왔다!
+  </p>
+
+  <p>
+    <em>삐이이이이익—!!</em>
+  </p>
+
+  <p>
+    어둠 속에서 아르테미스의 중무장 정적 형검사 드론 여섯 기가 일제히 하강하며 붉은 레이저 조준경을 도윤과 유진의 이마에 겨누었다. 게이트 중앙 전광판에 붉은 오류 메시지가 번쩍였다. 요구되는 타입은 <code>struct AuthPass</code>, 파서 킴이 만든 위조 칩의 타입은 <code>struct HackPass</code>. 내부에 들어 있는 정수 <code>id</code>와 문자 <code>code</code>의 구조는 완벽하게 똑같았지만, 전광판 최하단에는 냉혹한 판정이 박혀 있었다.
+  </p>
+
+  <p class="dialogue">
+    “경고. 타입 불일치. <span class="term">이름 동치</span> 검증 실패. 비인가 침입자 사살 프로토콜 가동—발사 3초 전.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “도윤아, 구조 동치가 아니라 이름 동치야! 내부 필드가 똑같아도 타입 이름이 다르면 통과가 안 돼!!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “포탑이 열린다! 3초 안에 강제로 형을 덮어씌워야 해!”
+  </p>
+
+  <p>
+    여섯 기의 드론 포신이 일제히 붉은 섬광을 머금으며 째깍거렸다. 3구역의 최후 관문에서, 정적 형검사의 차가운 칼날이 두 사람의 목전까지 날아들고 있었다.
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>⚡ 도윤의 아키텍처 로그 : 11화 핵심 이론 (단순·복합 타입 · 행우선/열우선 · C++ 참조형)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>단순 타입 vs 복합 타입</strong>: 단순 타입(정수·실수·문자·불리언·열거형)과 복합 타입(배열·레코드·공용체·포인터·참조형).</li>
+          <li><strong>2차원 배열 저장 방식</strong>: <strong>행우선(Row-Major)</strong>은 <strong>열 인덱스가 먼저 증가</strong>(C, Java, Pascal), <strong>열우선(Column-Major)</strong>은 <strong>행 인덱스가 먼저 증가</strong>(Fortran).</li>
+          <li><strong>포인터 vs C++ 참조형</strong>: C++ 참조형(<code>int &amp;r = x;</code>)은 기존 변수의 <strong>별명(Alias)</strong>으로, 선언 시 반드시 초기화해야 하며 한 번 바인딩되면 <strong>다른 대상으로 변경할 수 없다</strong>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제11화 바벨 생존 검증 퀴즈 (배열 · 복합 타입 · C++ 참조형)</h2>
+          <p class="quiz-header-desc">11화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep10.html">← 이전 화 (10화)</a>
+      <a class="btn btn-primary" href="ep12.html">다음 화 (12화) →</a>
+    </nav>
+
+    <footer>
+      바벨의 컴파일러 · 제11화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2017-2 기말 기출",
+        stemHtml: "프로그램에서 사용되는 <strong>식별자가 의미를 가질 수 있는 범위</strong>를 일컫는 용어는?",
+        choices: [
+          "할당",
+          "영역",
+          "수명",
+          "링크"
+        ],
+        answer: 1,
+        okMsg: "식별자가 의미를 가질 수 있는 범위 = 영역(Scope)!",
+        explanationHtml: "<strong>영역(Scope)</strong>은 식별자가 유효하게 참조될 수 있는 범위를, <strong>수명(Lifetime)</strong>은 기억장소가 할당되어 있는 기간을 뜻합니다."
+      },
+      {
+        source: "2015-2 기말 · 2016 하계 기출",
+        stemHtml: "정적 내포 관계의 블록 구조 언어에서 <strong>전역 선언 변수가 지역 선언 변수 때문에 보이지 않음</strong>을 의미하는 용어는?",
+        choices: [
+          "수명",
+          "영역구멍",
+          "속성",
+          "블록영역"
+        ],
+        answer: 1,
+        okMsg: "전역 변수가 지역 변수에 가려지는 현상 = 영역구멍(Scope Hole)!",
+        explanationHtml: "안쪽 블록에 같은 이름의 지역 변수가 선언되어 바깥쪽 전역 변수가 가려지는 현상을 <strong>영역구멍(Scope Hole)</strong>이라고 합니다."
+      },
+      {
+        source: "2011-2 기말 기출",
+        stemHtml: "프로그래밍 언어의 <strong>실행시간에 식별자의 영역이 결정</strong>되는 기법은?",
+        choices: [
+          "영역 구멍 규칙",
+          "자유 영역 규칙",
+          "정적 영역 규칙",
+          "동적 영역 규칙"
+        ],
+        answer: 3,
+        okMsg: "번역 시간 = 정적 영역, 실행 시간 = 동적 영역!",
+        explanationHtml: "<strong>동적 영역 규칙</strong>은 실행 시간에 서브프로그램의 호출 순서에 따라 식별자의 영역을 결정합니다."
+      },
+      {
+        source: "2014-2 기말 기출",
+        stemHtml: "식별자의 영역이 <strong>정적 영역 규칙</strong>을 따르는 경우에 대한 설명으로 <strong>바른</strong> 것은?",
+        choices: [
+          "일반적인 컴파일러 언어에서 주로 사용한다.",
+          "변칙 현상이 절대 생기지 않는다.",
+          "식별자의 영역이 실행시간에 결정된다.",
+          "자유 변수 문제는 프로그램의 실행 순서로 해결한다."
+        ],
+        answer: 0,
+        okMsg: "정적 영역 규칙 = 일반적인 컴파일러 언어 + 번역 시간 결정!",
+        explanationHtml: "정적 영역 규칙은 일반적인 <strong>컴파일러 언어</strong>에서 사용하며, 번역 시간에 코드의 문맥적 포함 관계로 영역을 결정합니다."
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "식별자의 영역이 <strong>동적 영역 규칙</strong>을 따르는 경우에 대한 설명과 <strong>거리가 먼</strong> 것은?",
+        choices: [
+          "일반적인 인터프리터 언어에서 주로 사용한다.",
+          "식별자의 영역이 번역시간에 결정된다.",
+          "자유 변수 문제는 프로그램의 실행 순서로 해결한다.",
+          "서브프로그램의 호출 관계를 이용한다."
+        ],
+        answer: 1,
+        okMsg: "동적 영역 규칙은 번역시간이 아니라 ‘실행시간’에 결정됩니다!",
+        explanationHtml: "식별자의 영역이 번역시간에 결정되는 것은 정적 영역 규칙이며, 동적 영역 규칙은 <strong>실행시간</strong>에 결정됩니다."
+      },
+      {
+        source: "2019-2 기말 기출",
+        stemHtml: "<strong>영역 규칙</strong>에 대한 설명으로 <strong>바르지 않은</strong> 것은?",
+        choices: [
+          "영역 규칙은 변수의 참조 위치를 결정하는 방법이다.",
+          "정적 영역 규칙은 블록들의 문맥적 포함 관계를 이용한다.",
+          "동적 영역 규칙은 서브프로그램의 호출 관계를 이용한다.",
+          "동적 영역 규칙은 컴파일 시점에만 판단 가능하다."
+        ],
+        answer: 3,
+        okMsg: "동적 영역 규칙은 실행 시점에 호출 순서를 보고 판단합니다!",
+        explanationHtml: "동적 영역 규칙은 프로그램의 실행 흐름(호출 관계)에 따라 달라지므로 컴파일 시점이 아닌 <strong>실행 시점</strong>에 판단됩니다."
+      },
+      {
+        source: "2017-2 기말 기출",
+        stemHtml: "<strong>자유 변수(Free Variable)</strong>에 대한 설명으로 <strong>바른</strong> 것은?",
+        choices: [
+          "현 블록에서 정의된 변수이다.",
+          "정적 영역 규칙에서는 현 블록을 내포하고 있는 가장 바깥쪽의 블록부터 조사한다.",
+          "동적 영역 규칙에서는 프로그램의 실행 순서로 해결한다.",
+          "선언을 찾지 못하면 자동으로 0으로 초기화된다."
+        ],
+        answer: 2,
+        okMsg: "정적은 ‘가장 가까운(안쪽) 바깥 블록’부터, 동적은 ‘실행 순서’로!",
+        explanationHtml: "자유 변수는 현 블록 밖에서 정의된 변수로, 정적 영역에서는 <strong>가장 가까운 바깥 블록부터</strong> 조사하고, 동적 영역에서는 <strong>프로그램의 실행 순서</strong>로 해결합니다."
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "<strong>영역(Scope)</strong>에 대한 설명으로 <strong>틀린</strong> 것은?",
+        choices: [
+          "영역은 프로그램의 식별자를 정의하고 유지하는 기준이 된다.",
+          "식별자의 영역이 번역 시에 결정되는 정적 영역 규칙이 있다.",
+          "모든 변수는 영역을 벗어나도 변수 관리시스템에 의해 계속 관리된다.",
+          "동적 영역 규칙은 실행시간에 영역이 결정된다."
+        ],
+        answer: 2,
+        okMsg: "변수는 자신의 영역을 벗어나면 참조할 수 없게 됩니다!",
+        explanationHtml: "지역 변수 등은 자신의 유효 영역(블록·함수)을 벗어나면 더 이상 접근할 수 없으며 스택에서 해제됩니다."
+      },
+      {
+        source: "8강 핵심 개념",
+        stemHtml: "Algol 60에서 도입된 개념으로, 복합문 안에 변수·부프로그램·레이블 등의 지역 식별자를 선언하고 그 묶인 부분만이 영역이 되도록 한 구조는?",
+        choices: [
+          "블록(Block)",
+          "디스플레이(Display)",
+          "토큰(Token)",
+          "링커(Linker)"
+        ],
+        answer: 0,
+        okMsg: "복합문 + 지역 선언 = 블록(Block)!",
+        explanationHtml: "<strong>블록(Block)</strong>은 복합문 내부에 지역 선언을 포함하여 자체적인 영역을 형성하는 구조입니다."
+      },
+      {
+        source: "8강 핵심 개념",
+        stemHtml: "전역 변수 <code>x = 10</code>이 있고, 함수 <code>f()</code> 안에 지역 변수 <code>x = 20</code>이 선언되었을 때, 함수 <code>f()</code> 내부에서 <code>x</code>를 참조하면 어떤 값이 되며 이 현상을 무엇이라 하는가?",
+        choices: [
+          "10 — 정적 바인딩",
+          "20 — 영역 구멍(Scope Hole)",
+          "10 — 동적 체인",
+          "20 — 다형성"
+        ],
+        answer: 1,
+        okMsg: "안쪽 지역 변수 20이 바깥 전역 변수 10을 가리는 영역 구멍!",
+        explanationHtml: "함수 내부에서는 지역 변수 <code>x = 20</code>이 우선 참조되며, 이로 인해 바깥 전역 변수 <code>x = 10</code>이 가려지는 현상을 <strong>영역 구멍</strong>이라 합니다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

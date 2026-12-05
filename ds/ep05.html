@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화. 마지막에 들어간 자가 먼저 나온다 — 스택과 트리의 미궁</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>스택과 트리의 미궁</span>
+        <span class="brand-tag">EP.05</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">5화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제5화 · 2막. 쌓이고 흐르는 통로</span>
+      <h1>마지막에 들어간 자가 먼저 나온다</h1>
+      <p class="ep-subtitle">입구와 출구가 하나뿐인 수직 스택 우물. 후입선출과 top 포인터의 법칙으로 솟구치는 마력파에서 탈출하라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        2층으로 내려서는 돌계단은 끝이 보이지 않을 만큼 길고 가팔랐다. 계단을 한 칸씩 밟아 내려올 때마다 공기의 무게가 달라졌다. 1층의 메마른 석회 냄새 대신, 젖은 쇠붙이와 오래된 기름이 눌어붙은 듯한 매캐한 열기가 폐부 깊숙이 스며들었다. 원정대원들의 갑옷에 매달린 마력등이 푸르스름한 빛을 토해 냈지만, 어둠은 빛의 테두리를 핥듯 바짝 따라붙었다.
+      </p>
+
+      <p>
+        카엘은 계단 끝자락에 서서 잠시 걸음을 멈췄다. 오른손은 검자루에 얹혀 있었지만, 시선은 줄곧 자기 손등에 떨어지는 희미한 빛을 향해 있었다. 머릿속에서 지워지지 않는 잔상이 하나 있었다. 조금 전 1층 공명실, 세라의 대검이 은빛 가면의 왼쪽 뺨을 스쳐 길게 금을 냈던 찰나. 갈라진 금속 틈새로 스친 그 잿빛 홍채와 눈가의 낡은 흉터.
+      </p>
+
+      <p>
+        십 년 전 미궁에서 실종된 친형 아렌의 눈이었다. 아니, 닮았을 뿐일 수도 있었다. 미궁의 괴물이 형의 껍데기를 흉내 낸 것인지, 아니면 정말로 형이 살아남아 원정대를 가로막고 있는 것인지 판단할 근거는 아직 없었다. 그러나 왼손을 살짝 뒤로 빼며 무게중심을 낮추던 그 검술 버릇만큼은 우연으로 치부하기엔 너무나 선명했다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “야, 카엘. 언제까지 계단만 노려보고 있을 거야? 1층 보스한테 한 방 먹이고도 얼굴이 왜 그렇게 시퍼래?”
+      </p>
+
+      <p>
+        세라가 대검을 어깨에 툭 걸친 채 돌아섰다. 거친 숨결 사이로 땀 냄새가 배어 있었지만, 눈빛만큼은 싸움 직후 특유의 생기로 번뜩였다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “별일 아니야. 다만 은빛 가면 녀석이 1층에서 물러난 게 끝이 아닐 거라는 생각이 들어서.”
+      </p>
+
+      <p class="dialogue">
+        “확실히 이상하긴 했지.”
+      </p>
+
+      <p>
+        리온이 안경 너머로 손목의 기록 석판을 두드리며 다가왔다. 석판 표면에 푸른 격자선이 잔물결처럼 번졌다가 잦아들었다.
+      </p>
+
+      <p class="dialogue">
+        “1층에서 격자를 역전당하자마자 2층으로 내려간 흔적이 너무 깔끔해. 마치 2층 전체를 미리 설계해 두고 우리를 기다렸다는 듯이. 게다가 방금 마력 압력이 또 한 단계 뛰었어.”
+      </p>
+
+      <p class="dialogue">
+        “어이, 젊은 양반들! 여기서 잡담만 하다간 보급 마차 바퀴가 다 굳어 버리겠어!”
+      </p>
+
+      <p>
+        뒤편에서 묵직한 웃음소리가 울렸다. 거대한 양날 도끼를 등에 멘 가렌이 땀을 훔치며 계단을 내려왔고, 그 뒤로 꼼꼼한 성격의 마르코가 2·3층 정밀 지도함과 예비 마력 수정이 실린 보급 마차의 고삐를 단단히 쥔 채 따라붙었다. 척후 담당 엘레나가 어둠 속 회랑 끝을 살피다 빠르게 몸을 낮추며 돌아왔다.
+      </p>
+
+      <p class="dialogue">
+        “대장님, 카엘 씨. 앞쪽이 막혀 있습니다. 넓은 복도가 아니라, 거대한 수직 원통형 탑 하나만 떡하니 솟아 있어요. 보급 마차는 저 좁은 통로로 절대 못 들어갑니다.”
+      </p>
+
+      <p class="dialogue">
+        “이런, 또 승강 궤도 따로, 사람 따로란 말인가? 마차는 옆 화물 도르래에 걸어 두고 올라갈 수밖에 없겠군.”
+      </p>
+
+      <p>
+        마르코가 인상을 찌푸리며 마차의 제동 쐐기를 확인했다. 가렌이 마르코의 등을 큼직한 손바닥으로 툭 두드렸다.
+      </p>
+
+      <p class="dialogue">
+        “걱정 마, 마르코. 2층 초입 도르래에 걸어 두면 다음 통로에서 자동으로 합류하게 되어 있잖아. 일단 이 앞의 괴상한 탑부터 뚫고 보자고.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        엘레나가 가리킨 어둠의 끝에 거대한 석탑이 웅크리고 있었다. 평범한 탑이 아니었다. 아래쪽에는 문이 없었고, 지면과 맞닿은 원형 바닥 판 하나가 좁은 원통 속으로 뚫려 있을 뿐이었다. 원통 안쪽 벽면에는 고대 아키텍트 문자로 <code>0</code>부터 <code>MAX_SIZE - 1</code>까지의 눈금이 수직으로 새겨져 있었고, 가장 밑바닥 텅 빈 공간 아래에는 붉은 글씨로 <code>top = -1</code>이라는 표식이 희미하게 맥동하고 있었다.
+      </p>
+
+      <p>
+        입구도 하나, 출구도 하나. 가장 나중에 들어간 자가 가장 먼저 나올 수밖에 없는 <span class="term">스택</span>의 탑이었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “뭐야, 우물처럼 좁아 터졌잖아. 한 번 들어가면 뒤돌아 나오지도 못하고, 맨 위에 올라간 놈이 먼저 빠져야 밑에 있는 사람이 나올 수 있다는 소리네?”
+      </p>
+
+      <p class="dialogue lead-m">
+        “정확해. <strong>후입선출</strong> 구조야. 삽입과 삭제가 전부 꼭대기 <code>top</code> 한 곳에서만 일어나.”
+      </p>
+
+      <p>
+        카엘이 원통 벽면의 룬 회로를 손끝으로 짚었다. 차가운 진동이 손바닥을 타고 전해졌다. 탑의 바닥 판은 선언된 크기만큼만 딱 고정된 배열 구조였다. 크기가 마음대로 늘어나는 가변 구조가 아니었다.
+      </p>
+
+      <p class="dialogue">
+        “조심해. 배열 기반 스택이라 수용 한계가 고정되어 있어. <code>top</code>이 <code>MAX_SIZE - 1</code>에 닿아 포화 상태가 됐는데도 한 명이라도 더 억지로 밀어 넣으면 <strong>오버플로</strong>가 터져서 탑 전체가 내부 압력으로 찌그러질 거야.”
+      </p>
+
+      <p class="dialogue">
+        “반대로 아무것도 없는 <code>top == -1</code> 공백 상태에서 억지로 꺼내기 명령을 건드리면 어떻게 되지?”
+      </p>
+
+      <p>
+        가렌이 도끼 자루를 고쳐 쥐며 묻자, 리온이 안경을 밀어 올렸다.
+      </p>
+
+      <p class="dialogue">
+        “<strong>언더플로</strong>야. 허공을 긁다가 바닥 결계가 통째로 붕괴하겠지. 그러니까 올라설 때 순서를 완벽하게 맞춰야 해. 먼저 <code>top</code> 위치가 한 칸 올라가고, 그다음에 발판 위로 몸이 고정된다.”
+      </p>
+
+      <p>
+        카엘이 고개를 끄덕였다. <code>push</code> 연산은 원소를 먼저 밀어 넣는 것이 아니라, <code>top</code>을 먼저 1 증가시킨 뒤 그 자리에 새 원소를 채우는 <code>stack[++top] = item</code>의 법칙으로 움직였다. 반대로 빠져나올 때의 <code>pop</code>은 현재 <code>top</code> 자리에 있는 원소를 먼저 꺼내 보낸 뒤 <code>top</code>을 1 감소시키는 <code>stack[top--]</code>으로 작동한다. 순서가 한 박자만 어긋나도 엉뚱한 허공에 발을 딛거나 앞사람을 짓뭉개게 된다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “세라가 선두로 들어가. 그다음 가렌, 마르코, 엘레나, 리온, 마지막에 내가 들어간다. 꼭대기에 닿으면 가장 나중에 들어간 나부터 역순으로 빠져나오면서 위쪽 안전을 확보할게.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “좋아, 내가 바닥 받쳐 줄 테니까 헛발질이나 하지 마라!”
+      </p>
+
+      <p>
+        세라가 발판 위로 성큼 올라섰다. <em>철컥—!</em> <code>top</code> 포인터가 <code>-1</code>에서 <code>0</code>으로 솟구치며 묵직한 석판이 세라를 품고 한 층 위로 밀어 올렸다. 뒤이어 가렌, 마르코, 엘레나, 리온, 그리고 카엘이 차례대로 발판에 몸을 실었다. 매번 <code>push</code>가 실행될 때마다 쇠사슬 감기는 소리가 원통 전체에 울려 퍼지며 마력 압력이 발바닥 아래에서 웅웅거렸다.
+      </p>
+
+      <p>
+        탑의 절반쯤 올라섰을 때였다. 어두컴컴한 중간 난간 구멍 너머에서 기분 나쁜 쇳소리가 섞인 웃음이 새어 나왔다.
+      </p>
+
+      <p class="dialogue">
+        “키킥, 키키킥! 인간 녀석들, 제 발로 좁은 원통 안에 차곡차곡 쌓여 주시네? 이래서 2층 구경이 제일 재밌단 말이야.”
+      </p>
+
+      <p>
+        난간 위로 깡마른 그림자 하나가 폴짝 뛰어내렸다. 구부정한 허리에 뾰족한 두 귀, 누더기 같은 파수꾼 망토를 두른 하급 마물—<strong>고블린 덱</strong>이었다. 녀석의 왼손에는 조금 전 1층 계단 아래에서 몰래 주워 둔 은빛 가면의 깨진 조각이 쥐어져 있었고, 오른손에는 푸른 마력 문양이 새겨진 묵직한 검은 봉인 열쇠가 대롱대롱 매달려 있었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “어이, 저 잔챙이는 또 뭐야? 손에 든 거… 1층 그 가면 놈 조각 아니야?!”
+      </p>
+
+      <p class="dialogue">
+        “눈썰미는 좋네, 대검 아가씨. 위층 대장님 가면에 쩍 금이 갔다며? 절대 무적이라던 양반이 인간들한테 한 방 먹었다는데, 무너질 주인 밑에 계속 깔려 있으면 나만 바보지.”
+      </p>
+
+      <p>
+        고블린 덱이 누런 이를 드러내며 검은 열쇠를 손가락 끝에서 빙글빙글 돌렸다.
+      </p>
+
+      <p class="dialogue">
+        “이건 대장님이 2층 방어막을 잠글 때 쓰는 봉인 열쇠야. 내가 방금 몰래 빼돌려 왔지. 어때, 인간들? 거래 하나 하자고. 내가 이 열쇠를 넘겨줄 테니, 너희는 2층 위쪽 놈들 시선만 끌어 줘. 그 틈에 난 2층 큐 통로 통행 인장만 쏙 챙겨서 이 지긋지긋한 탑을 뜰 테니까.”
+      </p>
+
+      <p class="dialogue">
+        “상급자 물건을 훔쳐서 침입자한테 팔아넘기겠다고? 이 미궁 파수꾼들은 충성심이라는 게 없나?”
+      </p>
+
+      <p>
+        가렌이 어이없다는 듯 코웃음을 쳤고, 마르코는 경계심을 늦추지 않은 채 낮게 속삭였다.
+      </p>
+
+      <p class="dialogue">
+        “카엘, 저놈 말 그대로 믿으면 안 됩니다. 하급 마물이 주인을 배신할 정도면 우리 뒤통수도 언제든 칠 수 있어요.”
+      </p>
+
+      <p>
+        카엘은 대답 대신 눈을 가늘게 뜨고 탑 꼭대기 천장을 올려다보았다. 고블린 덱의 발치 옆, 벽면 제어반에 숨겨진 마력 도선이 붉게 달아오르고 있었다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “거래 조건 치고는 열쇠를 너무 쉽게 보여 주는군. 그 열쇠를 넘기는 대신, 우리한테 뭘 떠넘기려는 거지?”
+      </p>
+
+      <p class="dialogue">
+        “키킥, 눈치 빠른 녀석은 딱 질색인데. 뭐, 열쇠는 진짜야! 다만 공짜로 주면 재미없잖아? 꼭대기 문이나 한 번 열어 보시지!”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        고블린 덱이 검은 열쇠를 카엘 쪽으로 휙 던지는 것과 동시에, 발뒤꿈치로 벽면 레버를 짓밟았다. <em>쿠구구궁—!!</em> 탑 꼭대기의 봉인 문이 붉은 섬광을 토하며 완전히 닫혀 버렸고, 원통 바닥 아래에서 시뻘건 마력파가 맹렬한 기세로 치솟아 올랐다.
+      </p>
+
+      <p>
+        천장 봉인 문 표면에 거대한 마력 문자들이 폭포수처럼 쏟아져 내렸다. <code>(</code>, <code>[</code>, <code>{</code> 같은 여는 괄호와 <code>)</code>, <code>]</code>, <code>}</code> 같은 닫는 괄호가 뒤섞여 회전했고, 그 아래쪽에는 서브루틴 복귀 회로처럼 겹겹이 중첩된 네 개의 룬 석판 <code>S</code>, <code>T</code>, <code>R</code>, <code>P</code>가 번쩍이며 원통을 짓눌렀다.
+      </p>
+
+      <p class="dialogue">
+        “크악! 바닥에서 열기가 올라온다! 이대로 10초만 지나면 통구이가 되겠어!”
+      </p>
+
+      <p class="dialogue">
+        “저 녀석이 꼭대기 괄호 봉인이랑 복귀 회로를 비틀어 놨어! 괄호 짝이 어긋난 상태로 건드리면 <code>pop</code> 순간에 함정이 폭발해!”
+      </p>
+
+      <p>
+        리온이 기록 석판을 치켜들며 다급히 외쳤다. 고블린 덱은 난간 위에서 배를 잡고 깔깔 웃으며 뒤로 물러났다.
+      </p>
+
+      <p class="dialogue">
+        “잘 가라고, 인간들! 너희가 저 괄호랑 복귀 룬을 풀다 타 죽으면, 대장님한테는 내가 침입자를 처리했다고 보고하면 그만이지! 물론 그전에 통행 인장은 내 주머니에 챙기고 말야!”
+      </p>
+
+      <p>
+        카엘은 공중에서 검은 봉인 열쇠를 정확히 낚아채며 숨을 골랐다. 발밑에서 솟구치는 마력파가 망토 끝자락을 그을렸다. 머릿속에서 세 가지 해법이 순식간에 스캔되었다.
+      </p>
+
+      <p>
+        첫째, 쏟아지는 괄호와 룬을 들어온 순서대로 처리하는 선입선출 버퍼 방식. 탈락이다. 라운드 로빈 스케줄링이나 일반 버퍼 관리라면 먼저 들어온 것을 먼저 처리하겠지만, 중첩된 괄호와 함수 복귀 주소는 가장 안쪽에서 최근에 열린 것부터 닫아야만 풀린다. 선입선출로 건드렸다간 바깥 괄호가 안쪽 괄호를 짓밟으며 즉시 폭주한다.
+      </p>
+
+      <p>
+        둘째, 봉인 문의 괄호들을 통째로 힘으로 베어 부수는 방식. 역시 탈락이다. 이 탑은 <strong>시스템 스택</strong>과 같은 구조다. 서브루틴 호출이 중첩될 때 되돌아갈 복귀 주소를 차곡차곡 쌓아 두었다가 역순으로 꺼내는 원리, 인터럽트 처리나 순환 호출, 에디터 되돌리기와 브라우저 뒤로 가기까지 지배하는 그 엄격한 후입선출 규칙을 무시하면 복귀 주소가 깨져 원정대 전원이 허공으로 튕겨 나간다.
+      </p>
+
+      <p>
+        남은 선택지는 단 하나. 여는 괄호가 떨어질 때마다 마력 슬롯에 <code>push</code>하고, 닫는 괄호가 내려올 때마다 맨 위 <code>top</code> 원소를 <code>pop</code>해 정확히 짝을 맞춰 소거하는 것. 그리고 마지막 괄호까지 끝냈을 때 스택이 <code>top == -1</code>의 완전한 공백 상태가 되도록 만드는 것이다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “리온, 괄호 입력 스트림 읽어! 세라, 내가 <code>pop</code> 신호 주면 닫는 괄호 문양만 정확히 쳐내!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “알았어! 순서만 불러, 다 베어 줄 테니까!”
+      </p>
+
+      <p>
+        카엘이 천장 제어반에 손을 뻗었다. 첫 번째로 중괄호와 소괄호가 연달아 쏟아졌다. 카엘은 여는 괄호들을 차례로 마력 슬롯에 <code>push</code>해 쌓아 올렸다. <code>top</code>이 <code>0</code>, <code>1</code>, <code>2</code>로 올라갈 때마다 제어반이 묵직하게 떨렸다. 곧이어 닫는 소괄호 <code>)</code>가 번개처럼 떨어졌다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “지금! 맨 위 소괄호 <code>pop</code>!”
+      </p>
+
+      <p>
+        세라가 대검을 수직으로 올려 베자 가장 나중에 들어갔던 여는 소괄호가 닫는 소괄호와 맞물리며 하얀 불꽃을 내고 사라졌다. 다음은 중괄호, 대괄호. 덱이 중간에 교묘하게 섞어 넣은 가짜 닫는 괄호가 떨어지려는 순간, 카엘은 검집으로 그것을 옆으로 튕겨 버렸다. 빈 스택에서 꺼내려 들면 언더플로가 터지기 때문이었다.
+      </p>
+
+      <p>
+        마지막 괄호 짝이 소거되며 <code>top</code>이 <code>-1</code>로 돌아온 순간, 봉인 문 중앙에 네 개의 복귀 룬 <code>S</code>, <code>T</code>, <code>R</code>, <code>P</code>가 마지막 관문으로 점등되었다. 룬 아래 새겨진 순서는 삽입 두 번, 추출 한 번, 다시 삽입 두 번, 추출 두 번이었다.
+      </p>
+
+      <p class="dialogue">
+        “카엘, <code>S</code>, <code>T</code>, <code>R</code>, <code>P</code> 순서로 <code>push, push, pop, push, push, pop, pop</code>이야! 출력 순서를 틀리면 문이 잠겨!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “<code>S</code> 넣고 <code>T</code> 넣으면 먼저 나오는 건 <code>T</code>! 그다음 <code>R</code>과 <code>P</code>를 쌓으면 역순으로 <code>P</code>, <code>R</code>! 순서는 <code>T</code>, <code>P</code>, <code>R</code>이다!”
+      </p>
+
+      <p>
+        카엘이 봉인 열쇠의 끝으로 <code>T</code>, <code>P</code>, <code>R</code>의 마력 회로를 한 치의 망설임도 없이 연달아 찍어 눌렀다. <em>카앙—! 파앙—!</em> 세 개의 룬이 푸른 빛을 토하며 차례로 해제되자, 탑 꼭대기의 육중한 철문이 굉음을 내며 활짝 열렸다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p class="dialogue lead-m">
+        “속임수는 안 통해. 약속대로 열쇠는 내가 갖는다.”
+      </p>
+
+      <p>
+        카엘이 가장 먼저 <code>pop</code> 되어 탑 꼭대기 난간 위로 뛰어올랐고, 뒤이어 리온, 엘레나, 마르코, 가렌, 그리고 맨 마지막에 세라까지 전원 역순으로 탈출에 성공했다. 발밑 원통을 집어삼킬 듯 치솟던 붉은 마력파가 헛되이 허공을 핥다 서서히 사그라졌다.
+      </p>
+
+      <p>
+        난간 저편에서 지켜보던 고블린 덱의 얼굴이 일그러졌다.
+      </p>
+
+      <p class="dialogue">
+        “칫, 그걸 진짜로 풀어 버리네? 꽤 독한 인간들이잖아!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “거기 서, 이 쥐새끼 같은 놈아! 아까 한 짓값은 치르고 가야지!”
+      </p>
+
+      <p>
+        세라가 대검을 치켜들고 달려들었지만, 고블린 덱은 이미 어두운 환기 통로 입구에 한 발을 걸친 상태였다. 녀석이 망토 안쪽에서 은빛으로 번쩍이는 팔각형 금속판 하나를 슬쩍 들어 보이며 비웃었다.
+      </p>
+
+      <p class="dialogue">
+        “아쉽네, 대검 아가씨! 열쇠는 줘도 상관없어. 내가 진짜 노린 2층 큐 통로 통행 인장은 이미 내 손에 들어왔거든! 대장님한테는 안부나 전해 줘, 키키킥!”
+      </p>
+
+      <p>
+        고블린 덱은 재빠르게 환기 통로 안으로 몸을 던져 어둠 속으로 완전히 사라졌다. 세라가 휘두른 검기가 돌벽만 깊게 패어 놓았을 뿐이었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “젠장, 놓쳤어! 저 녀석, 결국 통행 인장까지 훔쳐서 튀었잖아!”
+      </p>
+
+      <p class="dialogue">
+        “우리가 괄호 봉인에 묶여 있던 몇 초 사이에 옆 보관함을 털어 간 모양이야. 비록 우리를 함정에 빠뜨리는 건 실패했지만, 저 녀석 입장에선 원하는 전리품을 깔끔하게 챙긴 셈이지.”
+      </p>
+
+      <p>
+        리온이 부서진 보관함 자물쇠를 확인하며 씁쓸하게 중얼거렸다. 카엘은 손바닥 위에 놓인 검은 봉인 열쇠를 가만히 내려다보았다. 차가운 금속 표면에 은빛 가면과 같은 문양이 희미하게 새겨져 있었다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “하급 파수꾼마저 상급자를 배신하고 판을 흔들기 시작했어. 1층에서 가면이 금 간 여파가 벌써 2층 전체로 번진 거야.”
+      </p>
+
+      <p>
+        그 순간, 열린 탑 꼭대기 문 너머에서 뜨거운 바람이 훅 밀려들었다. 쇠가 녹아내리는 굉음과 함께 붉은 불티가 어둠 속을 흩날렸다. 저 앞쪽, 거대한 아치형 통로 너머로 시뻘건 용광로가 펄펄 끓어오르는 제련소가 모습을 드러내고 있었다. 2층의 진짜 시련은 이제 막 불이 붙기 시작했을 뿐이었다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>📜 리온의 기록서 : 5화 핵심 정리 (스택 LIFO · push/pop · 오버플로/언더플로 · 응용)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>스택 (Stack)</strong>: 한쪽 끝(<code>top</code>)에서만 삽입(<code>push</code>)과 삭제(<code>pop</code>)가 일어나는 <strong>후입선출(LIFO)</strong> 선형 자료구조이다.</li>
+          <li><strong>상태와 예외</strong>: 공백 상태는 <code>top == -1</code>(삭제 시 <strong>언더플로</strong>), 포화 상태는 <code>top == MAX_SIZE - 1</code>(삽입 시 <strong>오버플로</strong>). 배열 기반 스택의 크기는 고정적이다.</li>
+          <li><strong>응용 분야</strong>: 서브루틴 호출 복귀 주소 저장(시스템 스택), 수식 변환 및 후위 수식 계산, 괄호 검사, 웹 브라우저 뒤로 가기, 실행 취소(Undo), 깊이 우선 탐색(DFS).</li>
+        </ul>
+      
+        <div class="code-snippet">[스택(Stack · LIFO) 핵심 연산과 응용 분야]
+· 초기 공백 상태: top == -1
+· push(item) (삽입):
+    if (top &gt;= MAX_SIZE - 1) → 오버플로(Overflow)! (가변 크기 아님, 고정 배열 한계)
+    else stack[++top] = item;
+· pop() (삭제):
+    if (top == -1) → 언더플로(Underflow)!
+    else return stack[top--];
+
+· 스택의 대표 응용 분야:
+  ① 시스템 스택 (서브루틴·함수 호출 복귀 주소 저장)
+  ② 수식 변환(중위→후위) 및 후위 수식 계산
+  ③ 웹 브라우저 뒤로 가기(방문 기록) · 에디터 되돌리기(Undo) · 괄호 짝 검사 · DFS</div>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제5화 미궁 관문 퀴즈 (스택 LIFO &amp; 응용 기출)</h2>
+          <p class="quiz-header-desc">5화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep04.html">← 이전 화 (4화)</a>
+      <a class="btn btn-primary" href="ep06.html">다음 화 (6화) →</a>
+    </nav>
+
+    <footer>
+      스택과 트리의 미궁 · 제5화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2010 기말 · 2011 출석대체 기출",
+        stemHtml: "스택에 원소를 <strong>삽입(push)</strong>할 경우의 설명으로 맞는 것은?",
+        choices: [
+          "원소값을 삽입한 다음 top의 위치를 감소한다.",
+          "원소값을 삽입한 다음 top의 위치를 증가한다.",
+          "top의 위치를 감소시킨 다음 원소값을 삽입한다.",
+          "top의 위치를 증가시킨 다음 원소값을 삽입한다."
+        ],
+        answer: 3,
+        okMsg: "top을 먼저 증가시킨 뒤 원소값 삽입!",
+        explanationHtml: "스택 삽입은 <code>top</code>의 위치를 먼저 1 증가시킨 다음 그 위치에 새 원소값을 저장합니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2011 기말 · 2012 출석대체 · 2015 기말 기출",
+        stemHtml: "배열로 구현된 스택의 <code>push</code> 연산에서 <code>*top</code>을 하나 증가시킨 위치에 <code>item</code>을 저장하는 올바른 코드는?",
+        choices: [
+          "stack[(*top)] = item",
+          "stack[++(*top)] = item",
+          "stack[(*top)++] = item",
+          "stack[--(*top)] = item"
+        ],
+        answer: 1,
+        okMsg: "전위 증가 연산자 stack[++(*top)] = item!",
+        explanationHtml: "<code>*top</code>을 먼저 증가시킨 뒤 저장해야 하므로 전위 증가 <code>stack[++(*top)] = item</code>이 정확합니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2012 기말 · 2013 기말 기출",
+        stemHtml: "스택의 <code>pop</code> 연산에서 <code>if (*top == -1) return stackEmpty();</code> 다음에 올 반환 문장으로 알맞은 것은?",
+        choices: [
+          "return stack[(*top)++];",
+          "return stack[++(*top)];",
+          "return stack[(*top)--];",
+          "return stack[--(*top)];"
+        ],
+        answer: 2,
+        okMsg: "현재 top 원소를 반환한 뒤 감소하는 stack[(*top)--]!",
+        explanationHtml: "현재 <code>top</code> 위치의 값을 먼저 꺼내 반환하고 <code>top</code>을 1 감소시키므로 후위 감소 <code>stack[(*top)--]</code>입니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2018-2 기말 기출",
+        stemHtml: "배열을 이용해 스택을 구현할 때, <code>push</code> 함수의 <strong>포화 상태 검사 조건</strong>으로 알맞은 것은?",
+        choices: [
+          "top == -1",
+          "top >= STACK_SIZE - 1",
+          "top >= STACK_SIZE",
+          "top <= STACK_SIZE"
+        ],
+        answer: 1,
+        okMsg: "0번 인덱스부터 쓰므로 마지막 인덱스는 STACK_SIZE - 1!",
+        explanationHtml: "크기가 <code>STACK_SIZE</code>인 배열의 마지막 인덱스는 <code>STACK_SIZE - 1</code>이므로 <code>top >= STACK_SIZE - 1</code>일 때 포화 상태입니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "스택에 왼쪽 문자 <code>\"S\", \"T\", \"R\", \"P\"</code> 순으로 <strong>push, push, pop, push, push, pop, pop</strong> 했을 때 출력 순서는?",
+        choices: [
+          "\"T\", \"R\", \"P\"",
+          "\"S\", \"T\", \"R\"",
+          "\"T\", \"P\", \"R\"",
+          "\"P\", \"R\", \"T\""
+        ],
+        answer: 2,
+        okMsg: "S, T 넣고 T 꺼냄 → R, P 넣고 P, R 순으로 꺼냄 → T, P, R!",
+        explanationHtml: "push S, push T → pop <strong>T</strong> → push R, push P → pop <strong>P</strong> → pop <strong>R</strong> 순으로 출력됩니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2019-2 기말 기출",
+        stemHtml: "크기 3인 스택에서 <code>① CreateS(3); ② Push(S); ③ Push(T); ④ Pop();</code>까지 수행한 직후 스택의 상태는?",
+        choices: [
+          "바닥부터 [S], top → S",
+          "바닥부터 [S, T], top → T",
+          "빈 스택, top → -1",
+          "Stack is Full 출력"
+        ],
+        answer: 0,
+        okMsg: "S와 T를 넣었다가 T를 꺼냈으므로 S만 남고 top → S!",
+        explanationHtml: "<code>S</code>와 <code>T</code>를 차례로 넣은 뒤 <code>Pop</code>으로 맨 위의 <code>T</code>를 삭제하므로 <code>[S]</code>만 남습니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2013·2014·2015 기말 기출 (3회 출제)",
+        stemHtml: "<strong>스택의 응용 분야로 적당하지 못한</strong> 것은?",
+        choices: [
+          "인터럽트 처리",
+          "시스템 스택",
+          "서브루틴 호출",
+          "FIFO(선입선출) 시스템"
+        ],
+        answer: 3,
+        okMsg: "FIFO 선입선출은 큐의 응용 분야죠!",
+        explanationHtml: "스택은 후입선출 구조이므로 <strong>FIFO(선입선출) 시스템</strong>은 큐의 응용 분야입니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "다음 중 <strong>스택의 응용에 대한 설명이 아닌</strong> 것은?",
+        choices: [
+          "중앙처리장치 할당을 위한 라운드 로빈(RR) 기법",
+          "서브루틴의 수행이 끝난 후에 되돌아갈 함수 주소 저장",
+          "프로그램에서 사용되는 변수들의 생명주기 관리",
+          "연산자들 간의 우선순위에 의해 계산 순서가 결정되는 수식 계산"
+        ],
+        answer: 0,
+        okMsg: "CPU 할당용 라운드 로빈(RR) 스케줄링은 큐를 사용합니다!",
+        explanationHtml: "라운드 로빈 스케줄링은 준비 큐(Queue)를 사용하여 공정하게 CPU를 할당합니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2010-2 기말 기출",
+        stemHtml: "스택의 응용 분야로서 <strong>적합하지 않은</strong> 것은?",
+        choices: ["서브루틴 호출", "수식 계산", "순환 호출", "버퍼 관리"],
+        answer: 3,
+        okMsg: "순서대로 들어온 데이터를 임시 저장하는 버퍼 관리는 큐!",
+        explanationHtml: "버퍼 관리는 먼저 들어온 데이터를 먼저 처리해야 하므로 큐를 사용합니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2017-2 기말 · 2018 하계 기출",
+        stemHtml: "배열로 구현된 스택에 대한 설명 중 <strong>틀린</strong> 것은?",
+        choices: [
+          "스택은 자료의 삽입과 삭제가 같은 변수를 통해 제어된다.",
+          "스택은 먼저 삽입된 객체가 가장 나중에 제거되는 추상자료형이다.",
+          "배열로 구현된 스택의 크기는 가변적이다.",
+          "서브루틴 호출, 인터럽트, 재귀 등에 유용하게 사용된다."
+        ],
+        answer: 2,
+        okMsg: "배열로 구현된 스택은 처음 정한 최대 크기로 고정되어 있습니다!",
+        explanationHtml: "배열로 구현된 스택은 선언 시 정한 크기로 <strong>고정</strong>되며, 크기가 가변적이지 않습니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2018-2 출석대체 기출",
+        stemHtml: "스택의 <code>Push(stack, item)</code> 추상자료형 명세에서 <code>if (IsFull(stack))</code>일 때와 아닐 때의 동작으로 옳은 것은?",
+        choices: [
+          "stackFull 출력 / 스택의 가장 위의 원소를 반환",
+          "Empty_stack 출력 / 스택의 가장 위의 원소를 반환",
+          "stackFull 출력 / 스택의 가장 위에 item을 삽입하고 스택을 반환",
+          "Empty_stack 출력 / 스택의 가장 위에 item을 삽입하고 스택을 반환"
+        ],
+        answer: 2,
+        okMsg: "가득 차면 stackFull, 아니면 top 위에 item 삽입 후 스택 반환!",
+        explanationHtml: "<code>Push</code>는 포화 시 <code>stackFull</code>을 출력하고, 여유가 있으면 맨 위에 <code>item</code>을 삽입한 스택을 반환합니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2012·2014 출석대체 기출",
+        stemHtml: "다음 중 <strong>스택의 응용 분야로서 알맞지 않은</strong> 것은?",
+        choices: ["인터럽트 처리", "FIFO 스케줄링", "순환 호출", "서브루틴 호출"],
+        answer: 1,
+        okMsg: "FIFO 스케줄링은 큐의 대표 응용입니다!",
+        explanationHtml: "인터럽트 처리, 순환 호출, 서브루틴 호출은 스택을 사용하며 <strong>FIFO 스케줄링</strong>은 큐를 사용합니다.", explainDiagram: "ds_stack"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

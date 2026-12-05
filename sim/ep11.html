@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화. 격리실의 문, 멈추지 않는 시계 — 예측된 파국, 확률의 방주</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 시뮬레이션 목차</span>
+        <span class="brand-tag">EP.11</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep10.html">← 10화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep12.html">12화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">예측된 파국, 확률의 방주 · 제11화</span>
+      <h1>격리실의 문, 멈추지 않는 시계</h1>
+      <p class="ep-subtitle">arrive/depart 부프로그램 · call expon(seed, marrvt, e_arr) vs mservt, e_dep</p>
+    </header>
+
+    <article class="story-card">
+  <p>지하 삼 층 제어실의 이중 강철 셔터가 천장에서부터 육중한 쇳소리를 내며 내려오기 시작했다. 붉은 비상등이 바닥을 훑을 때마다 유리벽 너머 통제실 모니터에 뜬 강태섭의 얼굴이 한층 더 담담하고 차갑게 일그러졌다. 등 뒤 출입구는 이미 봉쇄되었고, 송민호가 가리켜 주고 간 비상 수동 해치까지 남은 시간은 고작 구십 초였다.</p>
+
+  <p class="dialogue lead-f">“셔터 내려오는 속도 봐! 삼 분도 안 남았어! 시현, 해독 어디까지 됐어?”</p>
+
+  <p class="dialogue lead-m">“거의 다 긁어냈어! <code>arrive</code>랑 <code>depart</code> 부프로그램 원본 전체가 지금 외장 드라이브로 넘어가는 중이야. 서진, 화면 봐. 강태섭이 대기열 통계를 어떻게 조작했는지 딱 걸렸어.”</p>
+
+  <p>시현의 손가락이 미친 듯이 터미널 위를 달렸다. 화면 좌측에 펼쳐진 <code>arrive</code> 부프로그램의 첫 줄에는 도착 사건이 호출되자마자 가장 먼저 다음 도착 사건을 예약하는 코드가 적혀 있었다. <code>call expon(seed, marrvt, e_arr)</code>로 다음 도착까지의 시간 간격 <code>e_arr</code>를 뽑고, 곧바로 <code>tne[1] = time + e_arr</code>를 계산해 사건 목록에 걸어 두는 구조였다. 현재 도착이 처리될 때 다음 도착 시각을 스스로 예약해 두지 않으면 사건 목록이 고갈되어 시뮬레이션 사슬이 끊어져 버리기 때문이다.</p>
+
+  <p>시현의 시선이 그 아래 <code>if (status = 0)</code> 분기문으로 미끄러졌다. 창구 상태 변수 <code>status</code>는 <code>0</code>이면 비어 있는 유휴 상태, <code>1</code>이면 봉사 중인 바쁜 상태를 뜻했다. 창구가 유휴 상태인 <code>status = 0</code>일 때는 고객이 기다릴 필요 없이 즉시 봉사를 시작한다. 상태를 <code>status = 1</code>로 바꾼 뒤, <code>call expon(nseed, mservt, e_dep)</code>를 호출해 현재 고객의 봉사시간 <code>e_dep</code>를 생성하고 <code>tne[2] = time + e_dep</code>로 출발 사건을 예약한다. 이때 봉사시간을 구하는 데는 <code>nseed</code>, <code>mservt</code>, <code>e_dep</code>만 쓰이며 도착 간격 평균인 <code>marrvt</code>는 전혀 관여하지 않는다.</p>
+
+  <p class="dialogue lead-f">“그런데 창구가 이미 바쁠 때, <code>status = 1</code>인 <code>else</code> 블록이 이상해. 대기열 배열이 반쯤 잘려 있잖아!”</p>
+
+  <p class="dialogue lead-m">“정확히 봤어. 원래 <code>status = 1</code>이면 <code>else</code>로 빠져서 <code>queue = queue + 1</code>로 대기열 길이를 하나 늘리고, 나중에 그 사람이 봉사를 시작할 때 현재 시각에서 도착 시각을 빼서 대기시간을 구할 수 있도록 현재 도착 시각 <code>time</code>을 대기열 배열에 기록해야 정상이야. 그런데 강태섭은 대기열이 열 명을 넘기는 순간 그 도착 시각 기록을 아예 건너뛰게 막아 뒀어.”</p>
+
+  <p>시현이 화면을 오른쪽으로 넘겨 <code>depart</code> 부프로그램과 통계 누적 루틴을 띄웠다. 고객이 봉사를 마치고 떠나는 <code>depart</code> 루틴에는 두 갈래 길이 있었다. 만약 대기열이 완전히 비어 있는 <code>queue == 0</code> 상태라면, 다음으로 봉사할 고객이 없으므로 창구를 유휴 상태인 <code>status = 0</code>으로 되돌리고 다음 출발 예정 시각 <code>tne[2]</code>를 무한대에 가까운 매우 큰 값으로 막아 출발 사건을 비활성화한다. 반대로 대기열에 기다리는 사람이 남아 있는 <code>queue &gt; 0</code> 상태라면, 창구는 바쁜 상태를 유지한 채 <code>queue = queue - 1</code>로 줄이고 대기시간을 누적한 뒤 <code>numcus = numcus + 1</code>을 올리고, 새 봉사시간 <code>e_dep</code>를 생성해 <code>tne[2] = time + e_dep</code>로 다음 출발을 예약한다.</p>
+
+  <p>그러나 시현의 눈을 가장 크게 흔든 것은 그 밑에 적힌 누적 대기 면적 <code>totque</code>와 창구 이용률 계산식이었다.</p>
+
+  <p class="dialogue lead-m">“미친… 이 인간, 가변시간 시뮬레이션에서 면적 적분까지 속였어.”</p>
+
+  <p class="dialogue lead-f">“<code>totque</code> 식을 건드렸다고?”</p>
+
+  <p class="dialogue lead-m">“가변시간법은 사건 사이의 경과 시간 <code>time - tlast</code>가 일정하지 않잖아. 그래서 직전 사건 이후 흐른 시간에 그동안의 대기열 길이를 곱한 직사각형 면적, 즉 <code>totque = totque + queue * (time - tlast)</code>를 누적해야 진짜 대기 면적이 나와. 창구 이용률도 전체 시뮬레이션 시간 <code>time</code> 동안 창구가 <code>status = 1</code>로 바빴던 총 가동 면적을 <code>time</code>으로 나눠서 구하는 거고. 그런데 강태섭은 보고서용 코드에서 <code>time - tlast</code> 곱셈을 빼 버리고 그냥 <code>totque = totque + queue</code>만 더했어. 긴 폭우 대기 시간을 통째로 증발시킨 거야!”</p>
+
+  <p>외장 드라이브의 전송 표시등이 마침내 98퍼센트를 넘어 100퍼센트 녹색 불로 바뀌었다. 원본 <code>arrive</code>와 <code>depart</code> 코드, 그리고 조작 전의 실제 <code>totque</code> 면적과 구호소 대기 인원 기록 전체가 손바닥만 한 검은 드라이브 안에 완벽하게 담겼다.</p>
+
+  <p class="dialogue lead-m">“복사 끝났어! 뽑아! 당장 비상 해치로 뛰어!”</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>시현이 외장 드라이브를 뽑아 안주머니에 찔러 넣는 순간, 주 출입구 강철 셔터가 바닥에 <em>쾅</em> 하고 내려앉으며 굉음을 울렸다. 동시에 복도 너머에서 보안대원들의 무거운 군화 소리와 무전기 소리가 몰려오는 기척이 들렸다. 두 사람은 송민호가 가리켰던 제어실 구석의 비상 환기 해치 앞으로 전력 질주했다.</p>
+
+  <p>하지만 해치 옆 벽면에 붙은 빨간 수동 레버의 경고 문구를 본 순간, 시현의 숨이 턱 막혔다.</p>
+
+  <p class="dialogue lead-m">“유압 비상 개방 레버… 내부 수동 유지형? 안에서 레버를 당겨 잡고 있는 동안에만 바깥 해치가 열린다는 거잖아!”</p>
+
+  <p>시현이 이를 악물고 레버를 힘껏 당겼다. 바닥 아래 숨겨진 철제 해치가 <em>끼이익</em> 소리를 내며 위로 들렸다. 그 아래로 외곽 배수관과 이어지는 좁은 유지보수 통로가 어둡게 입을 벌렸다. 하지만 시현이 레버에서 손을 살짝 늦추자마자, 강한 스프링 장력에 밀려 해치가 다시 <em>털컥</em> 닫히려 했다. 두 사람이 동시에 나갈 수는 없었다. 한 명이 안쪽에서 레버를 끝까지 붙잡고 버텨야만 다른 한 명이 통로로 기어 들어가 탈출할 수 있는 구조였다.</p>
+
+  <p class="dialogue lead-m">“서진! 네가 먼저 내려가! 드라이브 챙겨! 난 여기서—”</p>
+
+  <p>시현이 안주머니에서 외장 드라이브를 꺼내 서진의 손에 쥐여 주려 했다. 바로 그때였다. 서진이 시현의 손목을 강하게 비틀어 드라이브를 다시 시현의 외투 주머니 깊숙이 밀어 넣었다. 그녀의 손이 놀라울 만큼 차갑고 단단했다.</p>
+
+  <p class="dialogue lead-f">“비켜, 백시현. 네가 내려가.”</p>
+
+  <p class="dialogue lead-m">“무슨 미친 소리야! 여기 남으면 강태섭한테 바로 체포돼! 네가 나가서—”</p>
+
+  <p class="dialogue lead-f">“내가 나가면 뭐 할 수 있는데?” </p>
+
+  <p>서진의 눈빛이 타오르듯 뜨거우면서도 소름 돋을 만큼 고요했다. 한 번 옳다고 믿으면 뒤를 돌아보지 않는 그녀 특유의 청렴함과 맹목적인 결단이 지금 이 좁은 격리실에서 가장 잔인한 형태로 빛나고 있었다.</p>
+
+  <p class="dialogue lead-f">“그 드라이브 안에 든 코드는 이산사건 부프로그램 원본이야. 이걸 풀어서 강태섭의 난수 엔진까지 역추적하고 끝장낼 수 있는 모델러는 너뿐이야. 난 현장 검증관이지 엔진 설계자가 아니잖아. 게다가—”</p>
+
+  <p>서진이 시현의 손을 밀어내고 자신의 두 손으로 빨간 수동 레버를 꽉 움켜쥐었다. 해치가 활짝 열렸다. 주 출입구 쪽 전자 잠금장치가 강제 해제되며 보안대원들이 진입하는 쇳소리가 들려왔다.</p>
+
+  <p class="dialogue lead-f">“내가 여기서 잡혀야 시간도 벌고, 보안팀 시선도 나한테 묶여. 무단 침입이랑 백도어 접속, 내가 혼자 다 했다고 진술할게. 그래야 네가 바깥에서 자유롭게 움직이면서 이 증거를 터뜨릴 수 있어.”</p>
+
+  <p class="dialogue lead-m">“윤서진! 제발, 그만해! 도경이까지 그렇게 보내고 너까지 여기 두고 갈 순 없어! 나 혼자 또 도망치라고? 그딴 식으로는 안 가!”</p>
+
+  <p>시현의 목소리가 처음으로 갈라졌다. 늘 노련하고 지배적이며 세속적인 계산으로 판을 주무르던 수석 모델러의 가면이 산산조각 난 순간이었다. 내면 깊숙이 묻어 두었던 도덕적 가책과 감정적인 동요가 한꺼번에 터져 나오며, 그는 진심으로 서진의 팔을 붙잡으려 애원했다.</p>
+
+  <p>그러나 서진은 시현의 가슴을 두 발로 힘껏 밀어 해치 입구 쪽으로 떠밀었다. 그녀의 얼굴에 씁쓸하지만 흔들림 없는 미소가 번졌다.</p>
+
+  <p class="dialogue lead-f">“도망치는 거 아니야, 시현. 이기러 가는 거지. 네가 그랬잖아. 판을 살리려면 누군가는 져야 한다고. 이번엔 내가 질게. 대신 약속해. 그 드라이브, 절대 강태섭한테 뺏기지 말고 세상에 끝까지 까발려. 한도경 몫까지, 내 몫까지 전부.”</p>
+
+  <p class="dialogue lead-m">“서진! 안 돼, 윤서진!”</p>
+
+  <p>주 출입구 문이 <em>쾅</em> 하고 열리며 섬광탄 같은 손전등 불빛이 제어실 안을 가득 채웠다. 시현이 손을 뻗었지만, 서진이 마지막 힘을 다해 해치 안쪽을 향해 고개를 저었다. 그리고 시현이 통로 아래로 미끄러져 떨어지는 순간, 그녀는 미련 없이 수동 레버에서 손을 놓았다.</p>
+
+  <p><em>쿠웅—!</em></p>
+
+  <p>두꺼운 철제 해치가 머리 위에서 완전히 닫히며, 제어실의 붉은 불빛과 서진의 마지막 얼굴이 어둠 속으로 끊겨 버렸다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>격리실 안쪽, 윤서진은 닫힌 해치 위로 낡은 서버 케이블 다발을 발로 툭 차 올려 흔적을 덮은 뒤 천천히 양손을 머리 위로 들었다. 무장한 보안대원 여섯 명이 그녀를 에워쌌고, 그 사이로 비 한 방울 맞지 않은 단정한 정장 차림의 강태섭이 걸어 들어왔다.</p>
+
+  <p>강태섭은 메인 콘솔의 빈 USB 포트와 열려 있는 백도어 터미널을 한 번 훑어본 뒤, 담담하고 품위 있는 눈빛으로 서진을 바라보았다. 화를 내는 기색은 털끝만큼도 없었다.</p>
+
+  <p class="dialogue">“혼자였나, 윤서진 검증관? 백시현 수석이 여기까지 내려왔다가 자네만 두고 혼자 빠져나갔을 리는 없을 텐데.”</p>
+
+  <p class="dialogue lead-f">“백시현은 여기 온 적 없어요. 내가 혼자 야간 유지보수 코드 뚫고 들어와서 당신이 조작한 <code>arrive</code>랑 <code>totque</code> 원본 로그를 긁어냈어요. 강태섭 국장, 당신은 지금 제3구호소 대피민들을 대기열 면적 계산에서 지워 버리고 있어. 그게 당신이 말하는 진보적이고 윤리적인 방주야?”</p>
+
+  <p>서진의 목소리가 제어실 유리벽에 쨍하게 울렸다. 주변에 서 있던 보안대원 몇 명의 시선이 살짝 흔들렸다. 하지만 강태섭은 한 치의 동요도 없이 안경을 고쳐 쓰며 나직하게 한숨을 내쉬었다.</p>
+
+  <p class="dialogue">“안타깝군. 자네처럼 치밀하고 청렴한 인재가 결국 감정에 매몰되어 국가 재난 통제망에 물리적 침입을 감행하다니. 자네가 지금 들고 흔드는 그 원시 로그는 노이즈가 정제되지 않은 초기 오류 데이터에 불과해. 그걸 그대로 언론에 흘리면 전국 구호소에 패닉이 일어나고, 정작 살릴 수 있는 천 명마저 폭동 속에서 죽게 될 걸세.”</p>
+
+  <p class="dialogue lead-f">“거짓말하지 마! 당신은 그저 자기 모델이 틀렸다는 걸 인정하기 싫은 거잖아! 젊은 모델러들한테 밀릴까 봐, 자기 완벽한 실적에 흠집 날까 봐 난수랑 대기열을 몰래 주무른 비겁한 사기꾼일 뿐이라고!”</p>
+
+  <p>그 순간, 강태섭의 눈꺼풀이 아주 미세하게 떨렸다. 겉으로는 절제된 윤리적 선구자의 가면을 쓰고 있었으나, 시현과 젊은 천재들에 대한 깊은 열등감과 편법을 정면으로 찔린 탓이었다. 그러나 그는 반 초 만에 다시 완벽한 평정심을 되찾았다.</p>
+
+  <p class="dialogue">“수갑 채워. 국가기간망 무단 침입 및 허위 재난 정보 유출 미수 혐의다. 그리고 홍보실에 연락해. 오늘 밤 구호소 통신 장애는 내부 검증관 한 명의 독단적인 해킹 시도 때문에 발생한 일시적 오류였으며, 현재 시스템은 완벽히 정상 복구되었다고 전 언론사에 보도자료를 배포하도록.”</p>
+
+  <p>차가운 쇠수갑이 서진의 양손목에 채워졌다. 그녀는 끌려가면서도 끝까지 고개를 숙이지 않고 강태섭을 노려보았다. 시현이 저 어두운 배수관 너머로 무사히 빠져나가 원본 로그를 터뜨려 주기만 한다면, 자신의 이 희생이 반드시 세상을 흔들 것이라 맹목적으로 믿으면서.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>두 시간 뒤, 폭우가 조금 잦아든 새벽 두 시의 외곽 고가도로 아래. 온몸이 빗물과 진흙에 젖은 백시현이 승합차 뒷좌석에 웅크린 채 노트북 화면을 노려보고 있었다. 그는 탈출하자마자 보안 우회 회선을 통해 서진이 목숨 걸고 지켜 준 외장 드라이브의 <code>arrive</code>, <code>depart</code> 조작 코드와 <code>totque</code> 원본 면적 로그를 주요 언론사 열두 곳의 제보 창구와 시민 재난 포털에 일제히 전송했다.</p>
+
+  <p>하지만 한 시간이 지나도, 두 시간이 지나도 세상은 꿈쩍하지 않았다. 포털에 올린 폭로 게시글은 업로드 삼 분 만에 '미확인 재난 괴담 차단 정책'에 걸려 자동 삭제되었고, 제보를 보낸 방송국 기자 두 명에게서는 똑같은 짧은 문자만 돌아왔다. <em>재난 통제국 공식 해명 자료가 이미 도착했습니다. 해킹범 측이 조작한 가짜 소스 코드로 확인되어 보도가 어렵습니다.</em></p>
+
+  <p>차량 라디오와 스마트폰 뉴스 속보 창에는 강태섭의 차분하고 신뢰감 넘치는 기자회견 영상이 쉴 새 없이 흘러나오고 있었다.</p>
+
+  <p class="dialogue">“—일부 내부 검증 인원의 독단적인 불법 침입으로 잠시 혼선이 있었으나, 아르카디아 이산사건 스케줄러는 현재 단 한 건의 오차도 없이 정상 가동 중입니다. 국민 여러분께서는 근거 없는 유언비어에 흔들리지 마시고 통제국의 안내를 믿어 주시기 바랍니다.”</p>
+
+  <p>화면 구석에 수갑을 찬 채 호송차로 옮겨지는 윤서진의 모자이크된 뒷모습이 스쳐 지나갔다. 그녀는 모든 책임을 홀로 뒤집어쓰고 차가운 구치소로 끌려갔지만, 강태섭의 철통 같은 언론 통제 앞에서 여론도, 시스템도, 구호소 배차 대기열도 단 일 밀리미터조차 움직이지 않았다.</p>
+
+  <p>시현은 떨리는 손으로 노트북 화면을 내려다보았다. 손바닥이 피가 맺힐 만큼 꽉 쥐어져 있었다. 서진의 맹목적이고 청렴한 자기 희생이 허공에 흩어지는 것을 두 눈으로 지켜보며, 시현의 가슴속에서 무언가가 차갑고 단단하게 뒤틀렸다.</p>
+
+  <p class="dialogue lead-m">“언론을 다 막아 놨다 이거지… 코드 한 조각으로는 이 거대한 벽에 금도 안 간다는 거네.”</p>
+
+  <p>시현이 서진이 마지막에 밀어 넣어 주었던 외장 드라이브를 다시 꺼내 빛에 비춰 보았다. 거기엔 <code>arrive</code>와 <code>depart</code>만 들어 있는 것이 아니었다. <code>call expon</code>이 난수를 끌어오는 최하단 호출 경로, 바로 난수·검정 부서 실장 오진우가 관리하는 전용 시뮬레이션 언어 컴파일러의 내부 주소가 고스란히 찍혀 있었다.</p>
+
+  <p class="dialogue lead-m">“기다려, 서진. 네 희생이 헛수고로 끝나게 두진 않아. 바깥 언론이 막혔다면, 난 아예 아르카디아의 난수 심장부를 뜯어내러 갈 테니까.”</p>
+
+  <p>시현이 노트북을 덮고 운전석으로 넘어갔다. 시동이 걸리며 헤드라이트가 빗줄기를 갈랐다. 그가 향하는 곳은 더 이상 바깥의 언론사가 아니었다. 전용언어 방벽 뒤에 숨어 있는 천재이자 게으른 내부자, 오진우의 난수 엔진실이었다.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제11화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>도착 간격 생성</strong>: <code>call expon(seed, marrvt, e_arr)</code> → <code>tne[1] = time + e_arr</code></li>
+        <li><strong>봉사 시간 생성</strong>: <code>status == 0</code>일 때 <code>call expon(nseed, mservt, e_dep)</code> → <code>tne[2] = time + e_dep</code></li>
+        <li><strong>가변시간 면적 누적</strong>: <code>totque = totque + queue * (time - tlast)</code></li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제11화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">기출문제와 핵심 예상문항을 풀어 보며 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep10.html">← 제10화</a>
+      <a class="btn btn-primary" href="ep12.html">제12화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      예측된 파국, 확률의 방주 · <a href="index.html">시뮬레이션 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2017-2 기말 기출 (59번)",
+    "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 시각 <code>tne[1] = time + e_arr</code> 직전 빈칸에 들어갈 지수확률변수 생성 호출문은?",
+    "choices": [
+      "<code>call expon(seed, marrvt, e_arr)</code>",
+      "<code>call expon(seed, mservt, e_arr)</code>",
+      "<code>call expon(seed, marrvt, tne[1])</code>",
+      "<code>call expon(seed, mservt, tne[1])</code>"
+    ],
+    "answer": 0,
+    "okMsg": "도착 간격 e_arr 생성 = 평균 도착간격 marrvt 전달 → call expon(seed, marrvt, e_arr)!",
+    "explanationHtml": "다음 도착까지의 시간 간격 <code>e_arr</code>를 평균 도착간격 <code>marrvt</code>로 생성한 뒤 <code>tne[1] = time + e_arr</code>에 더합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "2017-2 기말 기출 (60번)",
+    "stemHtml": "이산사건 <code>arrive</code> 부프로그램의 <code>if (status = 0)</code> 블록 안에서 <code>tne[2] = time + e_dep</code> 직전 빈칸에 들어갈 봉사시간 생성 호출문은?",
+    "choices": [
+      "<code>call expon(nseed, marrvt, tne[2])</code>",
+      "<code>call expon(nseed, mservt, tne[2])</code>",
+      "<code>call expon(nseed, marrvt, e_dep)</code>",
+      "<code>call expon(nseed, mservt, e_dep)</code>"
+    ],
+    "answer": 3,
+    "okMsg": "봉사시간 e_dep 생성 = 평균 봉사시간 mservt 전달 → call expon(nseed, mservt, e_dep)!",
+    "explanationHtml": "창구가 비어 있을 때(<code>status = 0</code>) 즉시 봉사를 시작하므로 <code>mservt</code>를 넘겨 <code>e_dep</code>를 생성합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "2018-2 기말 기출 (59번)",
+    "stemHtml": "이산사건 시뮬레이션에서 <strong>현재 고객의 봉사시간을 구하려고 한다(<code>call expon(nseed, mservt, e_dep)</code>).</strong> 관계없는 변수는?",
+    "choices": [
+      "<code>nseed</code>",
+      "<code>e_dep</code>",
+      "<code>marrvt</code>",
+      "<code>mservt</code>"
+    ],
+    "answer": 2,
+    "okMsg": "marrvt는 도착 간격 평균이므로 봉사시간 계산과는 무관!",
+    "explanationHtml": "봉사시간 계산에는 <code>nseed</code>, <code>mservt</code>, <code>e_dep</code>가 쓰이며 <code>marrvt</code>는 도착 간격용입니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 <code>status = 0</code>과 <code>status = 1</code>이 각각 의미하는 창구 상태는?",
+    "choices": [
+      "<code>status = 0</code>은 창구 유휴(Idle), <code>status = 1</code>은 창구 봉사 중(Busy)",
+      "<code>status = 0</code>은 시뮬레이션 종료, <code>status = 1</code>은 시작",
+      "<code>status = 0</code>은 대기열 포화, <code>status = 1</code>은 공백",
+      "<code>status = 0</code>은 출발, <code>status = 1</code>은 도착"
+    ],
+    "answer": 0,
+    "okMsg": "status == 0 (비어 있음 → 즉시 봉사, status=1 전환), status == 1 (바쁨 → 대기열 합류)!",
+    "explanationHtml": "창구가 유휴(0)이면 즉시 봉사를 시작하며 <code>status = 1</code>로 바꾸고, 이미 바쁘면(1) <code>else</code>로 빠져 대기열에 넣습니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 <code>depart</code> 부프로그램에서 고객이 떠난 직후 <strong>대기열이 비어 있는 경우(<code>queue == 0</code>)</strong> 수행해야 할 조치는?",
+    "choices": [
+      "<code>status = 0</code>으로 바꾸고, 다음 출발 예정 시각 <code>tne[2]</code>를 매우 큰 값(∞)으로 설정한다.",
+      "<code>status = 1</code>을 유지하고 <code>tne[2] = 0</code>으로 설정한다.",
+      "<code>queue = -1</code>로 감소시킨다.",
+      "<code>tne[1]</code>을 무한대로 설정한다."
+    ],
+    "answer": 0,
+    "okMsg": "대기자가 없으니 창구 유휴(status=0) + 출발 사건 비활성화(tne[2]=∞)!",
+    "explanationHtml": "봉사할 다음 고객이 없으므로 창구를 유휴 상태로 돌리고 <code>tne[2]</code>를 무한대로 막아 둡니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 가변시간 간격 동안의 누적 대기 면적 <code>totque</code>를 정확히 계산하는 방식은?",
+    "choices": [
+      "<code>totque = totque + queue * (time - tlast)</code>",
+      "<code>totque = totque + queue</code>",
+      "<code>totque = totque + time</code>",
+      "<code>totque = totque / tlast</code>"
+    ],
+    "answer": 0,
+    "okMsg": "가변시간이므로 (직전 사건 이후 경과시간) × (그동안의 대기열 길이) 면적 누적!",
+    "explanationHtml": "사건 간격 <code>time - tlast</code>가 일정하지 않으므로 직사각형 면적 <code>queue * (time - tlast)</code>를 적분(합산)합니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 <code>depart</code> 부프로그램에서 고객이 떠났을 때 <strong>대기열에 기다리는 고객이 남아 있다면(<code>queue > 0</code>)</strong> 수행하는 동작은?",
+    "choices": [
+      "<code>queue = queue - 1</code>, 대기시간 누적, <code>numcus = numcus + 1</code>, 새 봉사시간 <code>e_dep</code> 생성 후 <code>tne[2] = time + e_dep</code>",
+      "<code>status = 0</code>으로 설정 후 종료",
+      "<code>tne[1]</code>을 무한대로 변경",
+      "아무것도 하지 않고 반환"
+    ],
+    "answer": 0,
+    "okMsg": "대기열 맨 앞 고객을 꺼내 즉시 봉사 시작하고 다음 출발 시각 tne[2] 예약!",
+    "explanationHtml": "창구는 계속 바쁜 상태(<code>status = 1</code>)를 유지하며 대기 고객 1명을 꺼내 새 출발 사건을 예약합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 <code>arrive</code>에서 <code>status == 1</code>(창구 바쁨)일 때 <code>else</code> 블록에서 수행하는 핵심 작업은?",
+    "choices": [
+      "<code>queue = queue + 1</code> 후 현재 도착 시각 <code>time</code>을 대기열 배열에 기록한다.",
+      "<code>tne[2]</code>를 즉시 0으로 만든다.",
+      "<code>status = 0</code>으로 바꾼다.",
+      "<code>numcus</code>를 감소시킨다."
+    ],
+    "answer": 0,
+    "okMsg": "창구가 바쁘므로 대기열 길이 +1 & 나중에 대기시간 계산을 위해 도착 시각 저장!",
+    "explanationHtml": "대기 고객이 나중에 봉사를 시작할 때 <code>현재시각 - 도착시각</code>으로 대기시간을 구할 수 있도록 도착 시각을 저장합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <strong>창구 이용률(Utilization)</strong>을 구하는 식으로 올바른 것은?",
+    "choices": [
+      "<code>(총 창구 가동 면적) / time</code>",
+      "<code>totque / totarr</code>",
+      "<code>numcus / time</code>",
+      "<code>marrvt / mservt</code>"
+    ],
+    "answer": 0,
+    "okMsg": "이용률 = 전체 시뮬레이션 시간 중 창구가 status=1로 바빴던 시간의 비율!",
+    "explanationHtml": "창구가 바쁜 상태(<code>status=1</code>)로 유지된 누적 시간 면적을 전체 경과 시간 <code>time</code>으로 나누어 구합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <code>arrive</code> 부프로그램이 호출되자마자 가장 먼저 다음 도착 사건 <code>tne[1] = time + e_arr</code>를 예약하는 이유는?",
+    "choices": [
+      "도착 사건 사슬이 끊기지 않고 시뮬레이션 종료까지 계속 이어지도록 보장하기 위해서다.",
+      "현재 도착한 고객을 바로 돌려보내기 위해서다.",
+      "출발 사건을 막기 위해서다.",
+      "창구 수를 2개로 늘리기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "부트스트래핑(자기 스케줄링): 도착 사건이 다음 도착 사건을 예약해야 시뮬레이션이 멈추지 않음!",
+    "explanationHtml": "현재 도착이 처리될 때 다음 도착 시각 <code>tne[1]</code>을 예약해야 사건 목록이 고갈되지 않습니다.", "explainDiagram": "sim_discrete_event"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

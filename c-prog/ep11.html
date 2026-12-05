@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화. 널 문자가 끊어 놓은 진실 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.11</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">11화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제11화 · 3막. 메모리의 어둠을 쫓아라</span>
+      <h1>널 문자가 끊어 놓은 진실</h1>
+      <p class="ep-subtitle">끝맺음 기호 '\0'이 사라진 문자열 버퍼. 메모리 너머로 새어 나온 비밀 계약서 경로를 문자열 함수로 추적하라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        새벽 네 시 십 분. 빗줄기가 조금 잦아들자 지하 창고 천장의 낡은 형광등이 지직거리며 희미한 냉기를 토해 냈다. 한시우는 마른 작업복으로 갈아입은 채 모니터 앞으로 바짝 의자를 당겼다. 화면을 가득 메운 16진수 덤프는 마치 칼로 배를 가른 서버 메모리의 내장처럼 어지럽게 쏟아져 있었다. 윤채린이 마우스 휠을 천천히 굴리며 별표 문자 <code>'*'</code>가 길게 도배된 구역을 확대했다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “누군가 증거 로그를 지우려고 아주 서둘렀어요. <code>strcpy</code>나 <code>realloc</code>이 아니라 메모리 블록을 특정 문자로 한꺼번에 밀어 버리는 <code>memset</code> 함수를 썼네요.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “문자열 배열에 보관된 데이터를 전부 <code>'*'</code>로 덮어써서 흔적을 없애려 한 거군요. 그런데 왜 바로 뒤쪽 메모리까지 줄줄 딸려 나온 거죠?”
+      </p>
+
+      <p class="dialogue">
+        “멍청해서 그렇지.”
+      </p>
+
+      <p>
+        차도현이 식어 빠진 블랙커피를 한 모금 삼키며 헥스 덤프의 0x0D 바이트 지점을 손가락으로 톡 두드렸다.
+      </p>
+
+      <p class="dialogue">
+        “C 언어에서 문자열의 끝을 알리는 건 아스키 코드 0에 해당하는 <strong>널 문자 <code>'\0'</code></strong>야. 숫자 문자 <code>'0'</code>도, 문자열 <code>"0"</code>도, 줄바꿈 <code>'\n'</code>도 아니지. <code>printf</code>의 <code>%s</code>나 <code>puts</code>, <code>gets</code>, <code>scanf</code> 같은 표준 문자열 입출력 함수들은 메모리를 훑다가 그 <code>'\0'</code> 한 바이트를 만날 때까지 절대 멈추지 않아.”
+      </p>
+
+      <p>
+        시우의 눈빛이 번뜩였다. 청소부 역할을 맡은 강진혁 측 직원이 <code>memset</code>의 크기를 잘못 계산해 문자열 본문뿐 아니라 맨 끝자락의 <code>'\0'</code>까지 별표 <code>'*'</code>로 밀어 버린 것이다. 끝맺음 기호가 사라진 문자열 버퍼는 그대로 경계가 무너졌고, 감사 로그 출력기가 별표 행렬을 뚫고 바로 뒤쪽 인접 메모리에 숨겨져 있던 카르텔의 비밀 데이터까지 통째로 긁어 올려 버린 셈이었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “심지어 이 청소 스크립트, 급하게 짜느라 오타까지 냈네요. 존재하지도 않는 <code>strings()</code> 함수를 주석에 적어 놓았다가 지운 흔적이 있어요. C 표준에는 그런 문자열 입출력 함수가 없는데 말이죠.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “급했다는 증거예요. 어젯밤 우리가 관제실 OTA 배포를 끊어 버린 직후에 당황해서 백업 로그를 급하게 밀어 버린 겁니다.”
+      </p>
+
+      <p class="dialogue">
+        “그래. 평소 강진혁 스타일이면 절대 이런 초보적인 실수는 안 하지. 버퍼 길이보다 딱 1바이트만 더 밀어 버린 탓에 문자열의 마침표가 사라졌어. 결국 지우려던 증거가 오히려 자기 목을 조르는 올가미가 된 셈이야.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “문제는 이 덤프가 수만 바이트짜리 날것 그대로라는 거예요. 어디서부터가 지워진 더미고 어디서부터가 진짜 비밀 메모리인지, 경계선부터 정확히 잘라 내야 해요.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “기준 앵커만 잡으면 됩니다. 로그 포맷 규격서대로라면 앞쪽 테스트 레코드의 바이트 크기가 정확히 고정돼 있을 테니까요.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        채린이 새 터미널 창을 열어 덤프 파일의 헤더와 바이트 정렬을 분해하기 시작했다. 덤프 앞쪽에는 테스트 계정의 더미 레코드가 남아 있었고, 그중에는 <code>char name[] = "HONG GIL DONG";</code>처럼 공백이 섞인 영문 식별자 문자열이 기준 앵커로 박혀 있었다.
+      </p>
+
+      <p>
+        시우가 메모장에 바이트 수를 빠르게 적었다. 영문자 열한 글자에 공백 두 칸을 더하면 순수 문자열 길이는 열세 글자다. 하지만 컴파일러가 배열 끝에 자동으로 널 문자 <code>'\0'</code> 1바이트를 덧붙여 공간을 잡기 때문에, 실제 확보되는 배열 공간의 크기는 13이 아니라 정확히 <strong>14바이트</strong>가 된다.
+      </p>
+
+      <p>
+        ‘바로 아래에 있는 검증 문자열 <code>char s[] = "Hello";</code>도 마찬가지야. <code>strlen(s)</code>는 널 문자를 제외한 순수 길이 <code>5</code>를 돌려주지만, <code>sizeof(s)</code>는 끝의 <code>'\0'</code>까지 포함한 전체 메모리 크기 <code>6</code>을 반환한다. 저 1바이트 차이를 놓치면 오프셋 계산이 전부 어긋나서 비밀 데이터가 다시 쓰레기값으로 묻혀 버려.’
+      </p>
+
+      <p class="dialogue lead-f">
+        “시우 씨, 이 청소 스크립트 상단에 걸린 헤더 파일 목록 좀 보세요. 강진혁 쪽 외주 개발자가 쓴 상용 라이브러리가 아니라, 사내 커널 팀이 직접 짠 원격 소거 툴이에요.”
+      </p>
+
+      <p>
+        채린이 디컴파일된 심볼 테이블을 띄웠다. 파일 입출력 함수 <code>fprintf()</code>와 <code>fopen()</code>은 <code>&lt;stdio.h&gt;</code>에, 문자열 연결과 길이를 재는 <code>strcat()</code>과 <code>strlen()</code>은 <code>&lt;string.h&gt;</code>에, 영문자와 숫자를 판별하는 <code>isalpha()</code>와 <code>isdigit()</code>은 <code>&lt;ctype.h&gt;</code>에 깔끔하게 묶여 있었다. 그리고 난수 생성과 정렬을 담당하는 <code>rand()</code>와 <code>qsort()</code>는 수학 헤더 <code>&lt;math.h&gt;</code>가 아니라 표준 유틸리티 헤더 <code>&lt;stdlib.h&gt;</code>에서 끌어다 쓰고 있었다.
+      </p>
+
+      <p class="dialogue">
+        “<code>&lt;stdlib.h&gt;</code>의 <code>rand()</code>랑 <code>qsort()</code>로 로그 블록을 뒤섞은 다음 <code>memset()</code>으로 별표를 칠해 버리는 방식… 저거 삼 년 전 아르카 보안 감사팀이 쓰던 사내 폐기 모듈이야. 강진혁이 최민수 팀장한테 직접 권한을 넘겨준 거지.”
+      </p>
+
+      <p>
+        차도현의 낮게 가라앉은 목소리에 창고 안의 긴장이 한층 더 짙어졌다. 단순한 개발팀 일탈이 아니었다. 보안팀장과 CTO가 사내 공식 폐기 툴까지 동원해 조직적으로 증거를 인멸하고 있었다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p class="dialogue lead-m">
+        “선배님, 오프셋 기준점 잡았습니다. 이제 <code>&lt;string.h&gt;</code> 함수들로 잘려 나간 비밀 구역을 복원해 볼게요.”
+      </p>
+
+      <p>
+        시우의 손가락이 기계식 키보드 위로 빠르게 춤을 추었다. C 언어에서 문자 배열끼리는 <code>dst = src;</code>처럼 일반 대입 연산자로 통째로 복사할 수 없다. 배열명은 상수이기 때문이다. 시우는 <code>strcpy(dst, src);</code>로 덤프의 14바이트 오프셋 이후 영역을 안전하게 복제해 낸 뒤, 중간에 두 조각으로 찢어진 패킷 헤더를 <code>strcat(s1, s2);</code>로 이어 붙였다. <code>strcat</code>은 첫 번째 문자열의 끝인 <code>'\0'</code> 위치에 두 번째 문자열을 정확히 이어 붙여 하나의 온전한 시그니처로 되살려 냈다.
+      </p>
+
+      <p>
+        그다음은 포인터 오프셋 검증이었다. 시우는 디버거 콘솔에 <code>char *cp = s;</code>를 선언해 덤프 블록의 첫 바이트를 가리키게 했다. 만약 <code>s</code>에 <code>"computer"</code>라는 문자열이 들어 있다면 <code>cp</code>는 0번 인덱스 문자 <code>'c'</code>를 가리키고, 거기서 두 칸 전진한 <code>*(cp + 2)</code>는 인덱스 2번 문자인 <code>'m'</code>을 정확히 끄집어낸다. 시우는 이 2바이트 단위 오프셋 이동으로 덤프 속 가짜 패딩 문자를 건너뛰며, 암호화된 계약 식별자를 <code>strcmp()</code> 함수에 밀어 넣었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “잠깐, <code>strcmp</code> 반환값 조건 조심해요! 두 문자열이 완전히 일치할 때 참인 1이 아니라 <strong><code>0</code></strong>이 떨어지니까!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “알고 있습니다. <code>strcmp(token, "CONTRACT_BUYOUT_KJH") == 0</code>으로 필터 걸었어요. 지금 스캔 돌립니다!”
+      </p>
+
+      <p>
+        <em>타닥— 엔터.</em>
+      </p>
+
+      <p>
+        터미널의 진행 바가 0.3초 만에 끝까지 닿으며 묵직한 알림음이 울렸다. 별표 행렬 너머 오프셋 <code>+14</code> 지점에서 정확히 일치하는 시그니처가 걸려들었다. 시우와 채린의 숨이 동시에 멎었다.
+      </p>
+
+      <p>
+        화면 중앙에 떠오른 것은 단 세 줄의 차가운 영문 문자열이었다. 시그니처 일치 항목은 <code>CONTRACT_BUYOUT_KJH</code>. 그 아래 목적지 주소는 <code>0x7FF4A200</code>, 커널 구역 이름은 <code>EXEC_VAULT_KERNEL</code>. 그리고 맨 아래 줄에는 서울중앙병원 시연까지 남은 시간이 <code>18시간 4분</code>으로 붉게 깜빡이고 있었다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p class="dialogue lead-m">
+        “강진혁 이니셜 KJH에 인수 합병 계약서… <code>BUYOUT</code>! 역시 아테나-9 시연을 고의로 실패시켜서 회사 가치를 폭락시킨 뒤 경쟁사에 통째로 팔아넘길 작정이었던 겁니다!”
+      </p>
+
+      <p>
+        시우의 목소리가 분노로 미세하게 떨렸다. 채린은 곧바로 암호화 메신저를 열어 방금 복원한 덤프 조각의 해시값과 타임스탬프를 첨부했다. 수신인 칸에 뜬 이름은 <strong>서지혜 기자</strong>였다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “저 <code>0x7FF4A200</code>은 일반 하드디스크 파일 경로가 아니에요. 경영진 비밀 서버의 실제 커널 메모리 주소예요. 지금 탐사 전문 서지혜 기자한테 1차 해시값부터 넘겨 둘게요. 혹시 시연 전에 우리 셋한테 무슨 일이 생겨도, 이 증거가 존재했다는 사실만큼은 절대 못 묻게 해야 하니까.”
+      </p>
+
+      <p class="dialogue">
+        “잘 생각했다, 윤 선임. 최민수 놈이 지금쯤 지하 서버실 출입 로그를 쥐고 본사를 발칵 뒤집어 놨을 테니, 외부에 안전핀 하나는 꼭 걸어 둬야지.”
+      </p>
+
+      <p>
+        채린이 전송 버튼을 누른 지 채 삼십 초도 지나지 않아, 암호화 메신저가 짧게 진동했다. 새벽 다섯 시를 앞둔 시각인데도 서지혜 기자는 깨어 있었다. 채린이 스피커폰 대신 음성 메시지를 짧게 틀자, 낮고 날카로운 여성의 목소리가 창고의 정적을 갈랐다.
+      </p>
+
+      <p class="dialogue">
+        “윤 선임님, 해시값 수신했습니다. 그런데 지금 막 들어온 제보가 하나 더 있어요. 어젯밤 열한 시 넘어 메디코프 한이사 차량이 아르카 본사 지하 임원 전용 주차장으로 들어가는 걸 제보자가 찍었습니다. 시연 당일에 뭔가 큰 판을 벌이려는 게 확실해요.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “알겠습니다, 기자님. 커널 메모리 원문까지 확보하는 대로 바로 추가 패킷 넘길게요. 그때까지는 절대 보도하지 말고 기다려 주세요.”
+      </p>
+
+      <p class="dialogue">
+        “약속하죠. 대신 두 분, 아니 세 분 다 몸조심하세요. 메디코프 쪽은 기사 막으려고 사람 하나 묻는 것도 예사로 하는 곳입니다.”
+      </p>
+
+      <p>
+        통신이 끊기자 창고 안에는 다시 무거운 침묵이 내려앉았다. 메디코프 한이사가 직접 본사까지 찾아왔다는 사실은, 강진혁의 배신이 이미 돌이킬 수 없는 최종 거래 단계에 들어섰음을 뜻했다. 그 말에 시우의 가슴 한구석이 다시 묵직하게 내려앉았다. 시우는 무심코 작업대 위에 놓인 휴대전화 화면을 켰다. 새벽 세 시 반에 보낸 안부 문자 옆에는 여전히 ‘읽지 않음’ 표시가 차갑게 박혀 있었다. 승민아, 제발 아무 일 없이 집에 들어가서 자고 있는 거라고 말해 줘. 시우는 속으로 간절히 빌며 화면을 덮어 두었다.
+      </p>
+
+      <p>
+        바로 그때, 차도현이 철제 공구함에서 묵직한 은빛 하드웨어 디버거를 꺼내 분석 머신 포트에 꽂았다. <em>철컥</em> 하는 금속 체결음과 함께 터미널 배경이 짙은 남색으로 전환되었다. 차도현이 시우를 향해 고개를 돌렸다.
+      </p>
+
+      <p class="dialogue">
+        “정신 차려, 한시우. 죄책감에 빠져 있을 시간 없다. 네 동기를 살리든 강진혁 목을 치든, 답은 저 <code>0x7FF4A200</code> 메모리 안에 들어 있어.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “네. 준비됐습니다, 선배님.”
+      </p>
+
+      <p class="dialogue">
+        “좋아. 이제 주소 연산자 <code>&amp;</code>와 간접 참조 <code>*</code>, 진짜 포인터로 저 메모리 심장부를 뜯어낸다.”
+      </p>
+
+      <p>
+        새벽 다섯 시를 향해 가는 구관 지하 창고. 빗소리가 멎어 가는 고요 속에서, 세 사람의 시선이 단 하나의 16진수 메모리 주소 <code>0x7FF4A200</code> 위로 날카롭게 꽂혔다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 11화 핵심 정리 (문자열과 널 문자 '\0' · &lt;string.h&gt; 함수 · memset)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>문자열 배열 크기</strong>: <code>char name[] = "HONG GIL DONG";</code>은 공백 포함 13문자 + 끝의 널 문자 <code>'\0'</code> 1바이트 = 총 <strong>14바이트</strong>가 확보된다.</li>
+          <li><strong><code>strlen</code> vs <code>sizeof</code></strong>: <code>strlen()</code>은 널 문자를 제외한 순수 문자열 길이, <code>sizeof()</code>는 널 문자를 포함한 전체 메모리 크기를 반환한다.</li>
+          <li><strong><code>&lt;string.h&gt;</code> 핵심 함수</strong>: <code>strlen</code>(길이), <code>strcpy</code>(복사), <code>strcat</code>(연결), <code>strcmp</code>(비교, 같으면 <code>0</code> 반환).</li>
+          <li><strong>표준 헤더 매칭</strong>: <code>&lt;stdio.h&gt;</code>(<code>fprintf</code>, <code>fopen</code>), <code>&lt;string.h&gt;</code>(<code>strcat</code>, <code>strlen</code>), <code>&lt;ctype.h&gt;</code>(<code>isalpha</code>, <code>isdigit</code>), <code>&lt;stdlib.h&gt;</code>(<code>rand</code>, <code>malloc</code>).</li>
+          <li><strong><code>memset()</code></strong>: 메모리 블록을 특정 문자(예: <code>'*'</code>)로 채워 초기화·삭제하는 함수이다(동적 메모리 할당 함수가 아님!).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제11화 현장 검증 퀴즈 (문자열 &amp; string.h 기출)</h2>
+          <p class="quiz-header-desc">11화 검증 기출 및 핵심 연습 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep10.html">← 이전 화 (10화)</a>
+      <a class="btn btn-primary" href="ep12.html">다음 화 (12화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제11화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2011 동계 · 2017 동계 · 2019-1 기말 3회 기출",
+        stemHtml: "다음과 같은 배열을 선언할 때 <strong>확보되는 배열 공간의 크기</strong>는?<br><code>char name[ ] = \"HONG GIL DONG\";</code>",
+        choices: ["11", "12", "13", "14"],
+        answer: 3,
+        explanationHtml: "공백 2개를 포함한 13개 문자 뒤에 문자열 끝을 알리는 널 문자('\\0') 1바이트가 추가되어 총 14바이트가 확보된다.", explainDiagram: "c_char_overflow"
+      },
+      {
+        source: "2011 동계 · 2019-1 기말 기출",
+        stemHtml: "다음과 같이 선언되어 있을 때 <code>*(cp + 2)</code>의 값은?<br><code>char *cp, s[ ] = \"computer\"; cp = s;</code>",
+        choices: ["c", "o", "m", "p"],
+        answer: 2,
+        explanationHtml: "cp는 s[0]('c')를 가리키므로 *(cp + 2)는 인덱스 2번 문자인 'm'이다.", explainDiagram: "c_char_overflow"
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음은 표준 함수와 해당되는 <strong>헤더 파일</strong>을 나타낸 것이다. <u>올바르지 않은</u> 것은?",
+        choices: [
+          "stdio.h → fprintf(), fopen()",
+          "string.h → strcat(), strlen()",
+          "math.h → rand(), qsort()",
+          "ctype.h → isalpha(), isdigit()"
+        ],
+        answer: 2,
+        explanationHtml: "rand()와 qsort()는 수학 헤더 math.h가 아니라 표준 유틸리티 헤더 stdlib.h에 선언되어 있다.", explainDiagram: "c_heap_file"
+      },
+      {
+        source: "2011-1 기말 기출",
+        stemHtml: "문자열 배열에 보관된 자료를 특정 문자 <code>'*'</code>로 채워 삭제하려고 할 때 사용하는 표준 메모리 초기화 함수는?",
+        choices: ["strcpy()", "memset()", "memcmp()", "realloc()"],
+        answer: 1,
+        explanationHtml: "memset(buf, '*', size)는 지정한 메모리 영역을 특정 바이트 값('*')으로 일괄 채워 초기화하거나 덮어쓴다."
+      },
+      {
+        source: "2016-1 기말 기출",
+        stemHtml: "다음 중 <strong>문자열의 입출력에 사용되는 함수가 <u>아닌</u></strong> 것은?",
+        choices: ["puts( )", "gets( )", "scanf( )", "strings( )"],
+        answer: 3,
+        explanationHtml: "strings()라는 C 표준 함수는 존재하지 않는다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "<code>char s[] = \"Hello\";</code>에 대해 <code>strlen(s)</code>와 <code>sizeof(s)</code>의 값을 순서대로 바르게 짝지은 것은?",
+        choices: ["5, 5", "5, 6", "6, 5", "6, 6"],
+        answer: 1,
+        explanationHtml: "strlen()은 널 문자를 제외한 5를, sizeof()는 널 문자('\\0')를 포함한 6을 반환한다.", explainDiagram: "c_char_overflow"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "<code>strcmp(\"abc\", \"abc\")</code>처럼 두 문자열이 <strong>완전히 같을 때</strong> <code>strcmp()</code> 함수가 반환하는 값은?",
+        choices: ["0", "1", "-1", "3"],
+        answer: 0,
+        explanationHtml: "strcmp()는 두 문자열이 완전히 일치할 때 0을 반환한다.", explainDiagram: "c_string_null"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "문자열 <code>s2</code>의 내용을 <code>s1</code>의 <strong>뒤에 이어 붙이는</strong> <code>&lt;string.h&gt;</code> 표준 함수는?",
+        choices: ["strcpy(s1, s2)", "strcat(s1, s2)", "strcmp(s1, s2)", "strlen(s1)"],
+        answer: 1,
+        explanationHtml: "strcat(dst, src)는 dst 문자열의 끝('\\0' 위치)에 src 문자열을 이어 붙인다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "문자열 <code>src</code>를 문자 배열 <code>dst</code>에 <strong>복사</strong>하기 위해 사용하는 표준 함수는?",
+        choices: ["dst = src;", "strcpy(dst, src);", "strcmp(dst, src);", "strlen(dst, src);"],
+        answer: 1,
+        explanationHtml: "C에서 배열끼리는 대입 연산자(=)로 복사할 수 없으며 strcpy(dst, src)를 사용해야 한다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "C 언어에서 문자열의 끝을 표시하는 <strong>널 문자(Null character)</strong>의 표기로 올바른 것은?",
+        choices: ["'0'", "'\\0'", "\"0\"", "'\\n'"],
+        answer: 1,
+        explanationHtml: "문자열의 종료를 알리는 널 문자는 아스키 코드 0에 해당하는 '\\0'이다.", explainDiagram: "c_char_overflow"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

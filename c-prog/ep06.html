@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제6화. 빠져나가지 못한 분기점 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="6">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.06</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">6화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제6화 · 2막. 설계된 함정과 내부의 배신자</span>
+      <h1>빠져나가지 못한 분기점</h1>
+      <p class="ep-subtitle">윤채린의 IP에서 수정된 모터 제어 코드. switch문에서 사라진 break 하나와 중첩 if문의 함정이 폭주를 불렀다.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    구관 지하 9번 창고의 공기는 식어 있었지만, 모니터 두 대가 뿜어내는 열기만은 시우의 이마에 가느다란 땀방울을 맺히게 했다. 천장 배관을 타고 빗물이 똑, 똑 떨어지는 소리 사이로 구형 서버 랙의 냉각 팬이 낮게 신음했다.
+  </p>
+
+  <p>
+    시우는 의자를 바짝 당겨 앉아 <code>motor_switch.c</code>의 40번째 줄을 응시했다. 수술 로봇 아테나-9의 6축 관절 토크를 결정하는 핵심 분기문이었다. 코드 위쪽에는 로봇 제어 단계를 나누는 <code>int n = 11;</code>과 <code>switch (n % 5)</code> 블록이 자리 잡고 있었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “어젯밤 QA 자동화 리그레션 테스트는 전부 녹색 불이었어. <code>n = 15</code>일 때 대기 모드로 깔끔하게 떨어졌고, <code>n = 29</code>로 이상 신호를 줬을 때도 <code>default</code> 비상 차단으로 정확히 빠졌거든. 도대체 어디가 터진 거지?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “QA 테스트 케이스가 교묘하게 비켜 간 겁니다. 여기 보십시오. <code>n</code>이 11일 때요.”
+  </p>
+
+  <p>
+    시우가 손가락으로 화면의 <code>case 1:</code> 행을 짚었다. <code>n</code>이 15라면 <code>15 % 5</code>는 0이므로 <code>case 0</code> 대기 모드로 들어가고, <code>n</code>이 29라면 <code>29 % 5</code>는 4이므로 일치하는 <code>case</code>가 없어 <code>default</code> 비상 차단으로 안전하게 빠진다. 하지만 <code>n</code>이 11인 순간, <code>11 % 5</code>의 나머지는 1이 되어 <code>case 1</code> 안전 정밀 모드로 진입한다. 문제는 바로 그 줄 끝이었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “<code>case 0</code>에도, <code>case 1</code>에도 <code>break;</code>가 빠져 있습니다. <code>case 2</code> 최대 토크 강제 개방 밑에 딱 하나만 걸어 뒀어요.”
+  </p>
+
+  <p>
+    차도현이 팔짱을 낀 채 시우의 어깨 너머로 화면을 내려다보며 낮게 코웃음을 쳤다.
+  </p>
+
+  <p class="dialogue">
+    “전형적인 <span class="term">switch-case</span> 낙하 함정이군. 일치하는 <code>case</code>로 뛰어든 뒤에 <code>break;</code>를 만나기 전까지는 아래쪽 문장을 멈추지 않고 죄다 밀고 내려가니까.”
+  </p>
+
+  <p>
+    시우의 머릿속에서 실증실의 끔찍한 굉음이 되살아났다. 제어기가 안전 정밀 모드를 호출하려고 <code>n = 11</code>을 던지는 순간, <code>case 1</code>을 실행한 실행 흐름은 탈출구인 <code>break;</code>가 없어 곧장 아래의 <code>case 2</code>로 흘러내린다. 안전 정밀 모드와 최대 토크 강제 개방이 연쇄 실행된 뒤에야 <code>case 2</code> 끝의 <code>break;</code>를 만나 블록을 빠져나가는 구조였다. 15나 29 같은 테스트 값만 돌려서는 영원히 잡히지 않고, 오직 실제 수술 절개 단계의 11번 신호가 들어오는 찰나에만 로봇 팔이 쇳소리를 내며 폭주하도록 짜인 악의적 설계였다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “잠깐, 애초에 관절 토크 제어는 정밀 실수값으로 분기하지 않았던가? 왜 <code>double</code> 각도 대신 <code>n % 5</code> 정수 나머지로 꺾어 놨지?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “<code>switch</code> 문 수식에는 <code>int</code>, <code>char</code>, <code>short</code> 같은 정수형만 쓸 수 있고 <code>double</code> 같은 실수형은 컴파일 자체가 막히니까요. 일부러 정수 나머지 연산으로 분기를 바꿔 놓고, <code>break;</code> 한 줄만 슬쩍 지워서 컴파일 경고도 안 뜨게 숨긴 겁니다.”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    채린이 마우스 휠을 거칠게 아래로 굴렸다. <code>switch</code> 블록 바로 밑에 붙어 있는 2차 안전 인터록 함수가 화면에 펼쳐졌다. 시우의 눈썹이 날카롭게 좁혀졌다. 코드 곳곳에 중괄호 <code>{ }</code>가 싹 빠져 있었고, 들여쓰기만 그럴듯하게 맞춰 놓은 중첩 조건문들이 뱀처럼 똬리를 틀고 있었다.
+  </p>
+
+  <p>
+    먼저 상단에는 <code>int a = 100;</code> 아래로 <code>if (a)</code>와 <code>if (!a)</code>가 나란히 놓여 있었고, 그 옆에 <code>int x = 0;</code> 뒤에 <code>if (x = 5)</code>라는 기괴한 조건식이 숨어 있었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “뭐야, 저건? <code>if (x == 5)</code>가 아니라 대입 연산자 <code>=</code> 하나만 찍혀 있잖아!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “일부러 놓은 덫입니다. C 언어에서는 0만 거짓이고 0이 아닌 모든 수가 참이니까요. <code>a = 100</code>이면 <code>if (a)</code>가 무조건 참이 되고, <code>if (x = 5)</code>는 비교가 아니라 <code>x</code>에 5를 대입한 뒤 그 결과인 5가 0이 아니므로 참 판정을 받아서 비상 점검 블록을 그대로 통과해 버립니다.”
+  </p>
+
+  <p>
+    시우의 시선이 곧장 아래쪽의 중첩 <code>if-else</code> 블록 두 개로 옮겨 갔다. 첫 번째 블록은 <code>int a = 10;</code>에 대해 바깥 <code>if (a &gt;= 0)</code> 안에 <code>if (a == 0)</code>과 <code>else</code>가 들어 있고, 바깥쪽에도 <code>else</code>가 붙은 구조였다. <code>a</code>가 10이면 바깥 조건은 참, 안쪽 <code>a == 0</code>은 거짓이라 안쪽 <code>else</code>인 두 번째 분기로 빠진다.
+  </p>
+
+  <p>
+    진짜 치명적인 폭탄은 그 바로 아래의 보정 루틴이었다. <code>int i = 4, j = 4;</code>로 초기화한 뒤, 중괄호 하나 없이 바깥 <code>if (i == 3)</code> 아래에 안쪽 <code>if (i == 4)</code>에서는 <code>i = i + j</code>를, <code>else</code>에서는 <code>i = i - j</code>를 실행하도록 적어 두고, 맨 마지막에 <code>i</code> 값을 모터 레지스터로 넘기고 있었다.
+  </p>
+
+  <p class="dialogue">
+    “들여쓰기만 슬쩍 보면 바깥 <code>if</code>가 거짓일 때 <code>else</code>로 빠져서 <code>i - j</code>, 즉 토크를 0으로 낮추는 안전장치처럼 보이지. 하지만 C 컴파일러는 들여쓰기를 눈곱만큼도 신경 쓰지 않아.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “맞습니다. 중괄호가 생략된 중첩 <code>if</code> 문에서 <code>else</code>는 무조건 가장 가까운 짝 없는 <code>if</code>, 그러니까 안쪽 <code>if (i == 4)</code>에 붙습니다. 결국 바깥쪽 <code>if (i == 3)</code> 자체가 거짓이면 안쪽 <code>if-else</code> 전체가 통째로 건너뛰어지고, 토크 보정 연산은 단 한 줄도 돌지 않은 채 <code>i</code>가 원래 값 4 그대로 튀어나가게 됩니다.”
+  </p>
+
+  <p>
+    시우가 마른침을 삼켰다. 겉보기엔 완벽한 이중 안전장치처럼 보이지만, 실제로는 <code>switch</code>의 <code>break;</code> 누락으로 최대 토크가 열리고, <code>if (x = 5)</code> 대입 함정이 경보를 무력화하며, 중괄호 없는 중첩 <code>if-else</code>가 토크 감속을 통째로 건너뛰는 3중 사보타주였다. 실수가 아니었다. C 문법의 허점을 뼛속까지 꿰뚫은 자가 작정하고 깎아 낸 살인 코드였다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    채린이 의자에서 벌떡 일어나며 책상 모서리를 손바닥으로 짚었다. 그녀의 차가운 눈동자에 처음으로 억누르기 힘든 분노가 번졌다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “이건 절대 내 코드가 아니야. 난 신입 시절부터 중괄호 생략하는 버릇 자체를 제일 혐오했어. <code>switch</code> 문에 <code>break;</code> 빼먹는 짓도 마찬가지고! 그런데 커밋 작성자 IP가 왜 내 워크스테이션 <code>192.168.40.17</code>로 찍혀 있냐고!”
+  </p>
+
+  <p class="dialogue">
+    “흥분할수록 강진혁이 원하는 대로 흘러가. 네가 안 썼다는 건 나도 알아. 3년 전 네가 짠 QA 검증 스크립트, 내가 직접 리뷰했었으니까.”
+  </p>
+
+  <p>
+    차도현이 담담하게 말하며 키보드에서 두 번째 터미널을 띄웠다. 사내 네트워크 패킷 흐름도가 어두운 창고 벽면에 푸른 그림자를 드리웠다. 채린은 잠시 숨을 고르며 팔짱을 꼈지만, 손끝이 미세하게 떨리는 것까지는 감추지 못했다. 늘 냉철한 워커홀릭으로 통하던 QA 보안 선임이 자신의 이름으로 살인 코드가 커밋된 광경을 마주한 것이다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “채린 선배님, 저도 선배님이 아니라는 거 압니다. 어제 실증실에서 차단기 내려간 직후에 제 소스 파일부터 챙겨 주신 분이 선배님이었잖아요. 강진혁 CTO가 청문회에서 저를 못 쳐내니까, 이번엔 선배님까지 한꺼번에 엮어서 입을 막으려는 겁니다.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “…고마워, 시우 씨. 하지만 감정으로 증명되는 세계가 아니잖아. 감사위원회에 이 커밋 로그가 올라가는 순간, 나도 직위 해제에 형사 고발 대상이야.”
+  </p>
+
+  <p>
+    채린이 고개를 들어 모니터를 노려보았다. 차가운 눈빛이 다시 날을 세우기 시작했다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “그럼 스위치 단의 물리 MAC 주소부터 대조해 봐야 해요. IP 주소는 패킷 헤더를 조작해서 얼마든지 위조할 수 있지만, 랜카드에 박힌 하드웨어 MAC 주소 기록은 L2 스위치 로그에 그대로 남으니까요. 누군가 내 IP를 원격 스푸핑한 게 분명해요.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “최민수 보안팀장이 사내 메인 스위치 접근 권한을 다 막아 놨을 텐데, 여기서 로그를 끌어올 수 있습니까?”
+  </p>
+
+  <p class="dialogue">
+    “정면 문은 막혔지. 하지만 구관 배관 옆으로 지나가는 구형 유지보수 광케이블 하나가 아직 본사 백본 스위치 미러링 포트에 물려 있어. 내가 3년 전에 숨겨 둔 우회선이야. 강진혁 그 작자는 화려한 보고서만 읽느라 구관 물리 배선도는 쳐다보지도 않거든.”
+  </p>
+
+  <p>
+    차도현이 책상 밑 패치 패널에서 검은 랜선을 뽑아 자신의 리눅스 서버 포트에 깊숙이 꽂아 넣었다. 찰칵하는 금속음과 함께 화면에 초록색 콘솔 커서가 빠르게 점멸하기 시작했다. 채린이 숨을 죽인 채 시우 옆으로 다가섰고, 시우는 두 주먹을 쥔 채 로그가 뜨기를 기다렸다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    그 순간이었다.
+  </p>
+
+  <p>
+    삐이— 삐이— 삐이—!
+  </p>
+
+  <p>
+    좁은 지하 창고의 스피커가 귀청을 찢을 듯한 경고음을 토해 냈다. 초록색으로 평온하던 차도현의 듀얼 모니터가 단숨에 시뻘건 경보 창으로 뒤덮였다. 화면 한가운데 굵은 붉은 글씨로 <code>CRITICAL ALERT — HEADQUARTERS OTA PUSH DETECTED</code>가 깜빡였다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “저게 뭐예요?! 본사 관제실에서 원격 펌웨어 배포가 시작됐다고요?!”
+  </p>
+
+  <p class="dialogue">
+    “젠장, 강진혁 이 미친놈이 시연 전날 밤까지 기다리지도 않겠다는 거군!”
+  </p>
+
+  <p>
+    차도현이 거칠게 욕설을 내뱉으며 패킷 모니터를 확대했다. 목적지 주소에는 <strong>서울중앙병원 대강당 시연장 아테나-9 실기</strong>가 선명하게 찍혀 있었다. 전송 진행률 막대가 이미 <code>14%</code>를 넘어 <code>19%</code>, <code>23%</code>로 무섭게 치솟고 있었다. 방금 해부한 그 <code>motor_switch.c</code> 폭탄 펌웨어가 실시간으로 병원 수술 로봇의 플래시 메모리에 덮어씌워지고 있는 것이었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “수석님! 여기서 원격 배포 세션을 강제로 끊을 수 없습니까?!”
+  </p>
+
+  <p class="dialogue">
+    “방화벽 게이트웨이 포트는 잡혔어! 근데 관제실 놈들이 배포 도중에 외부 차단을 막으려고 루프 가드 인증벽을 걸어 놨다. 3중 반복문 연산 토큰을 못 맞추면 세션 종료 명령 자체가 거부돼!”
+  </p>
+
+  <p>
+    채린이 재빠르게 보조 키보드를 당겨 패킷 캡처 창을 열었다. 붉은 경보등이 세 사람의 창백한 얼굴 위로 쉴 새 없이 명멸했다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “지금 <code>28%</code> 돌파했어! 100% 찍히고 재부팅되는 순간 시연장 실기는 완전히 잠겨 버려. 내일 윤 박사님 앞에서 로봇 팔이 폭주하면 환자 더미가 아니라 옆에 선 의료진이 그대로 다쳐!”
+  </p>
+
+  <p class="dialogue">
+    “한시우, 키보드 잡아! 내가 우회 터널 열어 줄 테니까 지금 당장 배포 게이트웨이의 반복문 방어벽을 뚫어. 못 멈추면 내일 병원 시연장에서 사람이 다친다!”
+  </p>
+
+  <p>
+    시우는 망설임 없이 차도현의 메인 키보드를 자신의 앞으로 끌어당겼다. 심장 박동이 귓가에서 북처럼 울렸다. 모니터 우측 상단의 진행률이 <code>34%</code>를 향해 치닫고 있었고, 터미널 한가운데 거대한 3중 <code>for</code> 루프 인증 벽이 차가운 철문처럼 가로막고 서 있었다.
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 6화 핵심 정리 (if-else 중첩 · 참/거짓 판별 · switch-case와 break)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>C의 참과 거짓</strong>: <code>0</code>만 거짓(FALSE), <code>0</code>이 아닌 모든 값(예: <code>a = 100</code>)은 참(TRUE)으로 평가된다.</li>
+          <li><strong>중첩 <code>if-else</code> 규칙</strong>: 중괄호가 없으면 <code>else</code>는 가장 가까운 짝 없는 <code>if</code>와 결합한다. 바깥 <code>if</code>가 거짓이면 안쪽 <code>if-else</code> 전체를 건너뛴다.</li>
+          <li><strong><code>switch-case</code>와 <code>break</code></strong>: 수식 값과 일치하는 <code>case</code>로 이동한 뒤 <code>break;</code>를 만날 때까지 아래 문장들을 계속 실행(fall-through)한다. 일치하는 <code>case</code>가 없으면 <code>default:</code>를 실행한다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제6화 현장 검증 퀴즈 (if-else &amp; switch-case 기출)</h2>
+          <p class="quiz-header-desc">6화 검증 기출 및 핵심 연습 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep05.html">← 이전 화 (5화)</a>
+      <a class="btn btn-primary" href="ep07.html">다음 화 (7화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제6화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2010~2018 기말·계절 5회 최빈출 기출",
+        stemHtml: "다음 프로그램의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 10;<br>if (a &gt;= 0)<br>    if (a == 0)<br>        printf(\"첫 번째 if\");<br>    else<br>        printf(\"두 번째 if\");<br>else<br>    printf(\"세 번째 if\");</div>",
+        choices: ["첫 번째 if", "두 번째 if", "세 번째 if", "두 번째 if 세 번째 if"],
+        answer: 1,
+        explanationHtml: "a=10이므로 바깥 if(a>=0)은 참이고, 안쪽 if(a==0)은 거짓이므로 안쪽 else인 '두 번째 if'가 출력된다."
+      },
+      {
+        source: "2011~2017 기말·계절 5회 최빈출 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int n = 11;<br>switch (n % 5) {<br>    case 0: printf(\"나머지는 0\");<br>    case 1: printf(\"나머지는 1\");<br>    case 2: printf(\"나머지는 2\");<br>            break;<br>    default: printf(\"나머지는 3이나 4\\n\");<br>}</div>",
+        choices: [
+          "나머지는 1",
+          "나머지는 1 나머지는 2",
+          "나머지는 2",
+          "나머지는 2 나머지는 3이나 4"
+        ],
+        answer: 1,
+        explanationHtml: "11 % 5 = 1이므로 case 1로 진입하지만 break가 없어 case 2까지 연쇄 실행된 뒤 break로 빠져나온다."
+      },
+      {
+        source: "2014 · 2017 · 2019 기말 3회 기출",
+        stemHtml: "다음 프로그램의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int i, j;<br>i = j = 4;<br>if (i == 3)<br>    if (i == 4)<br>        printf(\"%d\", i = i + j);<br>    else<br>        printf(\"%d\", i = i - j);<br>printf(\"%d\", i);</div>",
+        choices: ["0", "3", "4", "7"],
+        answer: 2,
+        explanationHtml: "바깥 if(i == 3)이 거짓이므로 안쪽 if-else 전체를 건너뛰고 마지막 printf에서 i의 값 4만 출력된다."
+      },
+      {
+        source: "2011 동계 · 2011-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 100;<br>if (a)<br>    printf(\"TRUE\");<br>if (!a)<br>    printf(\"FALSE\");</div>",
+        choices: ["TRUE", "FALSE", "어떻게 출력될지 알 수 없다.", "에러 발생"],
+        answer: 0,
+        explanationHtml: "C에서 0이 아닌 값(100)은 참이므로 if(a)만 실행되어 TRUE가 출력된다."
+      },
+      {
+        source: "2011 동계 · 2016-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int n = 29;<br>switch (n % 5) {<br>    case 0: printf(\"A\\n\"); break;<br>    case 1: printf(\"B\\n\"); break;<br>    case 2: printf(\"C\\n\"); break;<br>    default: printf(\"D\\n\"); break;<br>}</div>",
+        choices: ["A", "B", "C", "D"],
+        answer: 3,
+        explanationHtml: "29 % 5 = 4이므로 case 0, 1, 2에 해당하지 않아 default인 D가 출력된다."
+      },
+      {
+        source: "2015-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int n = 15;<br>switch (n % 5) {<br>    case 0: printf(\"나머지는 0\"); break;<br>    case 1: printf(\"나머지는 1\"); break;<br>    case 2: printf(\"나머지는 2\"); break;<br>    default: printf(\"나머지는 3이나 4\"); break;<br>}</div>",
+        choices: ["나머지는 0", "나머지는 1", "나머지는 2", "나머지는 3이나 4"],
+        answer: 0,
+        explanationHtml: "15 % 5 = 0이므로 case 0을 실행하고 break로 switch문을 빠져나온다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "<code>switch (수식)</code> 문에서 수식의 자료형으로 <strong>사용할 수 <u>없는</u></strong> 것은?",
+        choices: ["int", "char", "short", "double"],
+        answer: 3,
+        explanationHtml: "C의 switch 문 수식은 정수형(int, char, short, long, enum)만 가능하며 실수형(float, double)은 사용할 수 없다.", explainDiagram: "c_switch_fall"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "다음 코드의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int x = 0;<br>if (x = 5)<br>    printf(\"YES %d\", x);<br>else<br>    printf(\"NO %d\", x);</div>",
+        choices: ["YES 5", "NO 0", "YES 0", "컴파일 에러"],
+        answer: 0,
+        explanationHtml: "비교(==)가 아니라 대입(=)이므로 x에 5가 저장되고, 0이 아닌 5는 참으로 평가되어 YES 5가 출력된다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "중첩된 <code>if</code> 문에서 중괄호 <code>{ }</code>가 생략되었을 때, <code>else</code> 절은 어느 <code>if</code>와 결합하는가?",
+        choices: [
+          "가장 바깥쪽의 if",
+          "가장 가까운 짝 없는 if",
+          "들여쓰기 위치가 같은 if",
+          "항상 컴파일 오류가 발생한다"
+        ],
+        answer: 1,
+        explanationHtml: "C 언어에서는 들여쓰기와 무관하게 가장 가까운 짝 없는 if와 else가 결합한다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "<code>switch</code> 문에서 <code>case</code> 절 끝에 <code>break;</code> 문을 작성하는 주된 목적은?",
+        choices: [
+          "프로그램 전체를 즉시 종료하기 위해",
+          "해당 case 실행 후 아래의 다른 case로 계속 흘러내려 실행되는 것을 막기 위해",
+          "default 절을 강제로 실행하기 위해",
+          "변수 값을 0으로 초기화하기 위해"
+        ],
+        answer: 1,
+        explanationHtml: "break 문은 현재 switch 블록을 즉시 탈출하여 다음 case 문이 연쇄 실행(fall-through)되는 것을 방지한다.", explainDiagram: "c_switch_fall"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

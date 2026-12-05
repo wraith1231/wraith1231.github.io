@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제1화. main()에서 시작된 비상벨 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="1">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.01</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">1화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제1화 · 1막. 누명과 72시간의 카운트다운</span>
+      <h1>main()에서 시작된 비상벨</h1>
+      <p class="ep-subtitle">병원 납품 72시간 전, 수술 로봇이 폭주했다. 누명을 뒤집을 첫 단서는 컴파일과 링킹 사이에 숨어 있다.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    <em>콰지직—!!</em>
+  </p>
+
+  <p>
+    비명보다 먼저 찢어진 것은 공압 호스였다. 서울 강남구 테헤란로 한복판, 아르카 시스템즈 본사 4층 실증실의 무영등 아래로 하얀 냉각 연기가 폭포처럼 쏟아져 내렸다. 천장에 매달린 붉은 경광등이 회전하며 유리벽에 핏빛 얼룩을 그렸다.
+  </p>
+
+  <p>
+    수술대 위, 서울중앙병원 공개 시연을 정확히 72시간 앞둔 차세대 외과 수술 로봇 <strong>아테나-9</strong>의 제2관절 티타늄 팔이 기괴한 쇳소리를 내며 궤도를 이탈했다. 본래 미세 혈관 봉합을 위해 0.01밀리미터 단위로 제어되어야 할 6축 매니퓰레이터가 맹수의 앞발처럼 휘둘러졌다. 강철 그리퍼는 인체 조직과 동일한 강도로 제작된 실리콘 더미의 왼쪽 어깨를 종잇장처럼 짓이겨 놓은 뒤, 스테인리스 수술대 모서리를 찍고서야 간신히 멈춰 섰다.
+  </p>
+
+  <p class="dialogue">
+    “비상 차단! 전원 내려! 어서!”
+  </p>
+
+  <p>
+    로봇 연구원 <strong>김대리</strong>가 하얗게 질린 얼굴로 벽면 배전반을 향해 몸을 던졌다. 두 손이 덜덜 떨렸지만 그는 온 체중을 실어 붉은 메인 차단기를 끌어내렸다. 둔탁한 <em>텅—</em> 소리와 함께 서보 모터의 고주파 웅웅거림이 뚝 끊겼다. 실증실 안에 정적이 떨어졌고, 매캐한 오존 냄새와 찢어진 실리콘 가루만 차가운 공조 바람을 타고 흩날렸다.
+  </p>
+
+  <p>
+    모니터 앞에 굳어 서 있던 입사 3개월 차 신입 개발자 <strong>한시우</strong>의 손끝이 미세하게 떨렸다. 14년 전, 지방 대학병원 수술실에서 제어기 오작동으로 어머니를 잃었던 그날 밤의 냄새가 코끝을 찔렀다. 단 한 번도 오작동하지 않는 수술 로봇을 만들겠다며 밤을 새워 붙잡고 있던 아테나-9이, 하필이면 자신의 손끝을 거친 부팅 모듈 위에서 폭주해 버린 것이다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “말도 안 됩니다… 김대리님, 관절 리미트 센서 로그부터 확인해야 합니다. 제 초기화 루틴에서는 토크 상한을 12퍼센트로 잠가 뒀어요!”
+  </p>
+
+  <p class="dialogue">
+    “시우 씨, 잠깐만… 아, 저기 CTO님 오신다.”
+  </p>
+
+  <p>
+    강화유리 출입문이 무겁게 열렸다. 관람석 너머에서 사고의 전 과정을 팔짱 낀 채 내려다보던 <strong>강진혁 CTO</strong>가 구두 굽 소리를 또박또박 울리며 실증실로 걸어 들어왔다. 구김 하나 없는 차콜 그레이 수트, 서늘하게 빗어 넘긴 머리, 그리고 동요라고는 손톱만큼도 보이지 않는 무표정한 눈빛이었다. 그는 부서진 실리콘 더미의 어깨를 한 번 훑어보더니 곧장 시우 앞으로 다가섰다.
+  </p>
+
+  <p class="dialogue">
+    “한시우 씨. 방금 14시 정각에 초기 구동 모듈 <code>athena_boot.c</code> 올린 게 자네 맞지?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “맞습니다, CTO님. 하지만 저는 컴파일 직전까지 단위 테스트를 세 번이나 통과시켰습니다. 로봇 팔이 180도 가까이 꺾일 만한 명령은 코드 어디에도—”
+  </p>
+
+  <p class="dialogue">
+    “변명은 감사위원회에 가서 해. 시연이 사흘 남았어. 서울중앙병원 윤박사님과 보건복지부 참관단, 그리고 언론사 카메라 앞에서 이 쇳덩어리가 사람 어깨를 부술 뻔했다는 걸 자네가 이해는 하나?”
+  </p>
+
+  <p>
+    강진혁의 목소리는 낮았지만 면도날처럼 날카로웠다. 시우가 입술을 깨물며 한 발 내디디려던 찰나, 두 사람 사이로 묵직한 어깨 하나가 끼어들었다. 임베디드 개발팀장 <strong>정태훈</strong>이었다.
+  </p>
+
+  <p class="dialogue">
+    “CTO님, 진정하십시오. 아직 크래시 덤프도 안 열어 봤습니다. 신입 사원 하나 징계위원회에 넘긴다고 원인이 밝혀집니까?”
+  </p>
+
+  <p class="dialogue">
+    “정 팀장. 자네가 뽑은 신입이라 감싸고 싶은 건 알겠는데, 책임 소재부터 가리는 게 조직이야. 지금 당장 인사팀에 징계 회부 올리고 한시우 씨 출입증 회수해.”
+  </p>
+
+  <p class="dialogue">
+    “규정상 하드웨어 폭주 사고는 QA 보안팀의 1차 코드 검증 리포트가 첨부되어야 징계위에 올릴 수 있습니다. 윤채린 선임, 지금 바로 <code>athena_boot.c</code> 정적 분석부터 돌려 주시죠.”
+  </p>
+
+  <p>
+    정태훈이 단호하게 물러서지 않자, 강진혁의 미간이 아주 미세하게 찌푸려졌다. 유리문 옆에 기대어 서 있던 QA 보안 담당 선임 <strong>윤채린</strong>이 태블릿을 품에 안은 채 천천히 앞으로 걸어 나왔다. 군더더기 없는 검은 블레이저에 차가운 눈매를 가진 그녀는 강진혁에게 짧게 목례한 뒤 시우의 워크스테이션 앞에 섰다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “규정대로 진행하겠습니다, CTO님. 10분이면 코드 결함인지 외부 개입인지 가릴 수 있습니다. 한시우 씨, 비켜 주세요.”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    실증실 안의 공기는 얼음장처럼 식어 있었다. 강진혁은 시계를 한 번 힐끗 보더니 팔짱을 낀 채 뒤로 물러섰고, 김대리는 부서진 더미 파편을 치우지도 못한 채 두 손을 모으고 서 있었다.
+  </p>
+
+  <p>
+    시우는 채린의 어깨너머로 모니터를 응시했다. 화면 위에는 방금 전 자신이 커밋한 원시 파일 <code>athena_boot.c</code>가 펼쳐져 있었다. 채린의 가느다란 손가락이 기계식 키보드 위를 빠르게 스쳤다. 그녀의 시선은 마치 엑스레이처럼 코드의 첫 줄부터 마지막 중괄호까지 훑어 내려갔다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “신입 개발자 사고의 팔 할은 기초 문법이나 전처리 실수에서 터지죠. 먼저 선행처리기와 진입점부터 봅니다.”
+  </p>
+
+  <p>
+    시우의 머릿속에서도 검증 목록이 번개처럼 스쳐 지나갔다. 첫 줄의 <code>#include &lt;stdio.h&gt;</code>는 정확했다. 표준 함수의 원형은 헤더 파일에 선언되어 있고 그 실체는 라이브러리 파일에 수록되어 있으므로, 표준 함수를 쓰려면 반드시 <code>#include</code>로 헤더 파일을 포함시켜야 한다. 초보들이 가끔 <code>#define</code>으로 헤더 파일을 걸려다 컴파일 오류를 내곤 하지만, 시우의 코드에는 그런 어처구니없는 실수가 없었다.
+  </p>
+
+  <p>
+    채린이 스크롤을 내리며 <code>void main()</code> 헤더를 짚었다. 함수 정의 헤더 바로 뒤에 세미콜론을 찍어 <code>void main();</code>처럼 써 버리면 함수 헤더와 본체 중괄호가 분리되어 치명적인 문법 오류가 터지지만, 시우의 <code>main()</code> 헤더 끝은 깔끔하게 열려 있었다. 그 위에 적힌 <code>/* athena-9 boot init */</code> 역시 컴파일러가 무시하는 정확한 설명문 주석이었고, 함수 원형 선언 <code>void check_arm(void);</code>와 본체 안의 호출문 <code>check_arm();</code>도 세미콜론 하나 틀리지 않았다.
+  </p>
+
+  <p class="dialogue">
+    “어때, 윤 선임? 변수 선언이나 식별자 충돌 같은 기초 버그가 나왔나?”
+  </p>
+
+  <p>
+    강진혁이 여유로운 어조로 물었다. 그러나 채린의 눈빛은 점점 더 날카로워지고 있었다. 그녀는 변수 선언부를 확대했다.
+  </p>
+
+  <p>
+    <code>int _user = 1;</code>과 <code>double For = 0.0;</code>, 그리고 <code>double a;</code> 형식의 변수 선언들이 줄지어 서 있었다. C 언어에서 변수 선언은 반드시 자료형 뒤에 변수명이 오는 <code>double a;</code> 형식을 따라야 하며, <code>a int;</code>나 <code>short a int;</code>, <code>int char a;</code>처럼 자료형과 변수명을 뒤섞으면 컴파일 자체가 거부된다.
+  </p>
+
+  <p>
+    사용자 정의 명칭, 즉 식별자 규칙도 하나씩 대조해 보았다. 식별자는 영문자나 밑줄 <code>_</code>로 시작해야 한다. 숫자로 시작하는 <code>2knou</code>나 <code>3user</code>, 공백이 들어간 <code>OUN TV</code>나 <code>user 100</code>, 특수문자 골뱅이가 섞인 <code>user@1</code>은 모두 불법이다. 또한 <code>for</code>, <code>switch</code>, <code>static</code>, <code>break</code>, <code>sizeof</code>, <code>int</code>처럼 C 문법에 미리 예약된 예약어는 변수명으로 쓸 수 없다. 반면 <code>standard</code>나 <code>play</code> 같은 일반 단어는 예약어가 아니며, 밑줄로 시작한 <code>_user</code>는 완벽한 합법 식별자다. C 언어는 대소문자를 엄격하게 구분하므로 대문자로 시작한 <code>For</code> 역시 소문자 예약어 <code>for</code>와는 완전히 다른 유효한 변수명이었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “원시 코드 <code>athena_boot.c</code>에는 문법 오류도, 식별자 충돌도, 로직 결함도 없습니다. 컴파일러 경고조차 0건이에요.”
+  </p>
+
+  <p class="dialogue">
+    “뭐라고?”
+  </p>
+
+  <p>
+    강진혁의 눈썹이 처음으로 꿈틀했다. 정태훈 팀장이 안도의 한숨을 짧게 내쉬었지만, 채린은 아직 키보드에서 손을 떼지 않았다. 그녀의 미간이 깊게 좁혀졌다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “원시 코드는 깨끗합니다. 그런데… 이상하네요. 깨끗한 소스에서 이런 폭주 바이너리가 나올 리가 없는데.”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    채린이 터미널 창을 하나 더 열어 빌드 서버의 배포 디렉터리를 조회했다. 검은 콘솔 화면에 파일 목록과 타임스탬프가 하얀 글씨로 찍혀 나왔다.
+  </p>
+
+  <p>
+    순간, 화면을 들여다보던 시우의 숨이 멎었다.
+  </p>
+
+  <p>
+    C 프로그램이 실제 기계에서 돌아가기까지는 정확히 네 단계를 거친다. 원시 코드를 작성하는 코딩, 원시 파일 <code>.c</code>를 기계어 목적 파일 <code>.obj</code>로 번역하는 컴파일링, 목적 파일과 표준 라이브러리를 결합해 실행 파일 <code>.exe</code>를 만들어 내는 링킹, 그리고 최종 실행. 이 순서는 절대 뒤바뀔 수 없다.
+  </p>
+
+  <p>
+    그런데 빌드 디렉터리의 타임스탬프가 기괴하게 어긋나 있었다. 원시 파일 <code>athena_boot.c</code>의 마지막 저장 시각은 14시 01분. 컴파일러가 생성한 목적 파일 <code>athena_boot.obj</code>의 타임스탬프는 14시 02분이었다. 그런데 링커가 만들어 낸 최종 실행 파일 <code>athena_boot.exe</code>의 수정 시각은 무려 15분 뒤인 14시 17분으로 찍혀 있었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “잠깐만요! 선임님, 타임스탬프 좀 보십시오!”
+  </p>
+
+  <p>
+    시우가 손가락으로 모니터를 가리키며 목소리를 높였다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “제가 코딩을 마치고 컴파일해서 <code>athena_boot.obj</code>를 뽑은 건 14시 02분입니다. 소스는 그 뒤로 단 1바이트도 안 바뀌었어요. 그런데 실제 로봇에 올라간 <code>athena_boot.exe</code>는 15분 뒤인 14시 17분에 다시 링킹됐습니다! 누군가 제 컴파일이 끝난 뒤에 조작된 목적 파일을 끼워 넣어 <code>.exe</code>를 새로 묶은 겁니다!”
+  </p>
+
+  <p>
+    실증실 안의 모든 시선이 모니터와 강진혁 CTO를 번갈아 향했다. 김대리가 입을 틀어막았고, 정태훈 팀장의 눈빛이 매섭게 빛났다.
+  </p>
+
+  <p class="dialogue">
+    “CTO님, 이건 단순 버그가 아닙니다. 사내 빌드 서버에 누군가 침입해서 링크 단계에 손을 댔다는 증거입니다. 지금 당장 보안 감사에 착수해야—”
+  </p>
+
+  <p class="dialogue">
+    “시끄러워.”
+  </p>
+
+  <p>
+    강진혁이 낮고 서늘하게 정태훈의 말을 잘랐다. 그의 얼굴에서 조금 전까지의 여유는 온데간데없었다. 대신 얼음처럼 굳은 차가운 권력자의 민낯이 드러났다.
+  </p>
+
+  <p class="dialogue">
+    “15분 뒤에 다시 링크됐다고? 그게 자네가 몰래 다시 빌드한 게 아니라는 증거는 어디 있지, 한시우 씨? 오히려 원시 코드는 멀쩡하게 위장해 두고 목적 파일만 바꿔치기했다는 합리적 의심이 드는군.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “제가 왜 제 손으로 만든 수술 로봇을 망가뜨립니까! 저는 이 로봇을 살리려고 입사한 사람입니다!”
+  </p>
+
+  <p class="dialogue">
+    “감정 호소는 여기서 안 통해. 최 팀장, 들어와.”
+  </p>
+
+  <p>
+    강진혁이 유리벽 너머를 향해 손짓하자마자, 기다렸다는 듯 실증실 출입문이 활짝 열렸다. 검은 방검 조끼 위에 정장 재킷을 걸친 거구의 사내와 보안 요원 네 명이 순식간에 들이닥쳤다. 전직 광역수사대 형사 출신이자 강진혁의 오른팔로 불리는 <strong>최민수 보안팀장</strong>이었다.
+  </p>
+
+  <p class="dialogue">
+    “4층 실증실 전원 자리에서 손 떼십시오. 지금 이 시각부로 본 구역은 보안 사고 현장으로 봉쇄합니다. 모든 워크스테이션과 빌드 로그 접근을 통제합니다.”
+  </p>
+
+  <p>
+    최민수의 거친 목소리가 실증실을 짓눌렀다. 보안 요원들이 즉각 김대리와 정태훈을 출입구 쪽으로 밀어냈고, 한 요원이 시우의 워크스테이션 랜선을 뽑으려 손을 뻗었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “최 팀장님, QA 검증 리포트가 아직 끝나지 않았습니다. 링크 로그 해시값만이라도—”
+  </p>
+
+  <p class="dialogue">
+    “윤 선임님은 CTO님 지시대로 5층으로 복귀하십시오. 영장 없는 현장 보존은 내 소관입니다.”
+  </p>
+
+  <p>
+    채린이 차갑게 눈을 가늘게 떴지만, 최민수는 꿈쩍도 하지 않았다. 시우가 억울함에 주먹을 꽉 쥐며 노트북을 덮으려던 바로 그 찰나였다.
+  </p>
+
+  <p>
+    <em>띠링—</em>
+  </p>
+
+  <p>
+    사내 메신저가 완전히 끊기기 직전, 시우의 개인 노트북 화면 구석에 낯선 팝업 창 하나가 번개처럼 스쳐 지나갔다. 발신자 아이디는 <code>ARCH_D</code>. 3년 전, 아르카 시스템즈의 차세대 커널을 홀로 설계하다 석연치 않은 이유로 회사를 떠났다는 전직 천재 수석 아키텍트 <strong>차도현</strong>의 영구 삭제된 사내 계정이었다.
+  </p>
+
+  <p>
+    팝업 속 문장은 단 한 줄뿐이었고, 3초 만에 스스로 흔적도 없이 증발해 버렸다.
+  </p>
+
+  <p>
+    <em>“소스는 미끼다. 링크 전에 바꿔치기된 목적 파일 속 1바이트 오버플로부터 확인해.”</em>
+  </p>
+
+  <p>
+    시우의 심장이 멎을 듯이 뛰었다. 그는 보안 요원의 손이 책상에 닿기 직전, 본능적으로 터미널 단축키를 눌러 <code>athena_boot.obj</code> 덤프 파일 하나를 자신의 로컬 드라이브에 낚아챈 뒤 노트북을 덮어 버렸다. 72시간의 카운트다운이 이제 막 시작되고 있었다.
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 1화 핵심 정리 (C 프로그램 구조 · 컴파일과 링크 · 식별자와 예약어)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>C 프로그램 완성 4단계</strong>: <code>코딩(.c 원시 파일) → 컴파일링(.obj 목적 파일) → 링킹(.exe 실행 파일) → 실행</code>.</li>
+          <li><strong>사용자 정의 명칭(식별자) 규칙</strong>: 영문자 또는 밑줄(<code>_</code>)로 시작해야 하며, 숫자 시작(<code>2knou</code>, <code>3user</code>), 공백(<code>OUN TV</code>), 특수문자(<code>@</code>), 예약어(<code>int</code>)는 불가하다. 단, C는 대소문자를 구분하므로 <code>For</code>와 <code>_user</code>는 올바른 명칭이다.</li>
+          <li><strong>예약어(Reserved Word)</strong>: <code>for</code>, <code>switch</code>, <code>static</code>, <code>break</code>, <code>sizeof</code>, <code>int</code> 등 C 문법에 미리 정해진 단어이다. <code>standard</code>, <code>play</code> 등은 예약어가 아니다.</li>
+          <li><strong>문법 주의사항</strong>: 함수 정의 헤더(<code>void main()</code>) 뒤에 세미콜론(<code>;</code>)을 붙이면 문법 오류이다. 변수 선언은 <code>자료형 변수명;</code>(예: <code>double a;</code>) 형식을 따른다.</li>
+          <li><strong>표준 함수와 주석</strong>: 표준 함수의 원형은 헤더 파일에, 실체는 라이브러리 파일에 들어 있으며 <code>#include</code>로 포함한다(<code>#define</code> 아님!). 설명문(주석)은 <code>/* ... */</code> 또는 <code>//</code>로 작성한다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제1화 현장 검증 퀴즈 (C 기초 · 컴파일 · 식별자 기출)</h2>
+          <p class="quiz-header-desc">1화 검증 기출 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="index.html">← 목차로</a>
+      <a class="btn btn-primary" href="ep02.html">다음 화 (2화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제1화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2011-1 · 2016-1 기말 기출",
+        stemHtml: "다음 중 <strong>C 프로그램 완성과정의 순서</strong>로 올바른 것은?",
+        choices: [
+          "코딩 → 실행 → 링킹 → 컴파일링",
+          "코딩 → 링킹 → 실행 → 컴파일링",
+          "코딩 → 컴파일링 → 링킹 → 실행",
+          "코딩 → 컴파일링 → 실행 → 링킹"
+        ],
+        answer: 2,
+        explanationHtml: "C 프로그램은 원시 코드 작성(코딩) → 목적 파일 생성(컴파일링) → 실행 파일 생성(링킹) → 실행 순서로 완성된다."
+      },
+      {
+        source: "2012-1 · 2019-1 기말 기출",
+        stemHtml: "다음 중 원시 프로그램이 번역되어 <strong>실행될 때의 파일 확장자</strong>로서 올바른 것은?",
+        choices: ["example.exe", "example.obj", "example.doc", "example.c"],
+        answer: 0,
+        explanationHtml: ".c는 원시 파일, .obj는 컴파일된 목적 파일, .exe는 링킹이 완료되어 실행되는 실행 파일이다.", explainDiagram: "c_heap_file"
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음 프로그램 중 <strong>잘못된 문장</strong>은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>#include&lt;stdio.h&gt; ………………… ㉠<br>void main(); ………………………… ㉡<br>{<br>    printf(\"keep looking!\"); ………… ㉢<br>    printf(\"You'll find it! \\n\"); …… ㉣<br>}</div>",
+        choices: ["㉠", "㉡", "㉢", "㉣"],
+        answer: 1,
+        explanationHtml: "㉡의 함수 정의 헤더 void main(); 뒤에 세미콜론(;)을 붙이면 함수 본체와 분리되어 문법 오류가 발생한다."
+      },
+      {
+        source: "2011 동계 · 2011-1 기말 기출",
+        stemHtml: "다음 중 <strong>사용자 정의 명칭(식별자)</strong>으로 올바른 것은?",
+        choices: ["For", "2knou", "int", "OUN TV"],
+        answer: 0,
+        explanationHtml: "C 언어는 대소문자를 구분하므로 For는 예약어 for와 달라 유효한 식별자이다. 숫자 시작(2knou), 예약어(int), 공백 포함(OUN TV)은 모두 불가하다."
+      },
+      {
+        source: "2017 동계 계절 기출",
+        stemHtml: "다음 중 <strong>사용자 정의 명칭(식별자)</strong>으로 올바른 것은?",
+        choices: ["_user", "user@1", "3user", "user 100"],
+        answer: 0,
+        explanationHtml: "밑줄(_)로 시작하는 _user는 올바른 식별자이다. 특수문자(@), 숫자 시작(3user), 공백 포함(user 100)은 사용할 수 없다."
+      },
+      {
+        source: "2015-1 기말 기출",
+        stemHtml: "다음 중 C 프로그램 언어의 <strong>예약어(reserved word)가 아닌</strong> 것은?",
+        choices: ["for", "switch", "standard", "define"],
+        answer: 2,
+        explanationHtml: "standard는 C 언어의 예약어가 아니다."
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음 중 C 언어의 <strong>예약어(Reserved Word)가 아닌</strong> 것은?",
+        choices: ["static", "break", "sizeof", "play"],
+        answer: 3,
+        explanationHtml: "static, break, sizeof는 모두 C 언어의 예약어이며 play는 일반 사용자 정의 식별자이다."
+      },
+      {
+        source: "2015-1 기말 · 2017 동계 기출",
+        stemHtml: "다음 중 <strong>변수 선언 형식</strong>으로 올바른 것은? (여기서 <code>a</code>는 변수명)",
+        choices: ["a int;", "short a int;", "double a;", "int char a;"],
+        answer: 2,
+        explanationHtml: "C 언어의 변수 선언은 '자료형 변수명;' 형식을 따르므로 double a; 가 올바르다."
+      },
+      {
+        source: "2014-1 기말 · 2017 동계 기출",
+        stemHtml: "다음 중 <strong>표준함수</strong>에 대한 설명으로 <u>잘못된</u> 것은?",
+        choices: [
+          "표준함수의 원형은 헤더파일에 선언되어 있다.",
+          "표준함수의 헤더파일을 #define 시켜야 한다.",
+          "표준함수를 사용하기 위해서는 원형과 실체가 알려져야 한다.",
+          "표준함수의 실체는 라이브러리 파일에 수록되어 있다."
+        ],
+        answer: 1,
+        explanationHtml: "표준함수의 헤더파일은 #define이 아니라 #include 선행처리기로 포함시켜야 한다."
+      },
+      {
+        source: "2019-1 기말 · 2017 동계 기출",
+        stemHtml: "다음 프로그램에서 <strong>설명문(주석)</strong>은 어느 부분인가?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>#include &lt;stdio.h&gt;          --㉠<br>void display_line(void);    --㉡<br>void main() {<br>    display_line();         --㉢<br>}<br>/* print asterisk line */   --㉣<br>void display_line(void) {   --㉤</div>",
+        choices: ["㉡", "㉢", "㉣", "㉤"],
+        answer: 2,
+        explanationHtml: "/* ... */ 기호로 감싼 ㉣(/* print asterisk line */)이 컴파일러가 무시하는 설명문(주석)이다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

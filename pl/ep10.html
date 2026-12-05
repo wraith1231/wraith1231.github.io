@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 영역 구멍 너머의 감시자 — 바벨의 컴파일러</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>바벨의 컴파일러</span>
+        <span class="brand-tag">EP.10</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">10화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제10화 · 3막. 바인딩과 영역의 미궁</span>
+      <h1>영역 구멍 너머의 감시자</h1>
+      <p class="ep-subtitle">전역 서치라이트를 가리는 영역 구멍. 정적 영역의 문맥과 동적 영역의 호출 순서를 역이용해 감시 돔을 무력화하라.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    감시 돔의 공기는 얼음장처럼 차가웠다. 천장 한가운데 매달린 거대한 감시탑에서 하얀 서치라이트 다발이 쉴 새 없이 회전하며, 바닥에 겹겹이 세워진 투명한 유리 구획들을 훑고 있었다. 빛줄기가 바닥을 스칠 때마다 허공에 붉은 홀로그램 수치 <code>watch = 1</code>이 번뜩이며 침입자를 색출했다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “저 빛에 한 번이라도 닿으면 끝장이야. 전역 변수 <code>watch</code>가 돔 전체를 덮고 있어.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “괜찮아. 바닥 구조를 봐. Algol 60 시절의 고전적인 중첩 <span class="term">블록</span> 구조야. 복합문 유리벽 안에 들어가서 지역 식별자를 선언하면 그 안쪽만의 독립된 <span class="term">영역</span>이 생겨.”
+  </p>
+
+  <p>
+    도윤이 유진의 팔을 이끌고 가장 가까운 유리 구획 안으로 미끄러져 들어갔다. 식별자가 의미를 가질 수 있는 유효 범위를 뜻하는 영역은, 기억장소가 유지되는 기간인 수명과는 전혀 다른 법칙으로 움직였다. 서치라이트가 10미터 앞까지 다가온 찰나, 유진이 유리벽 안쪽 제어 단자에 손가락을 얹고 빠르게 코드를 밀어 넣었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “안쪽 블록에 바깥 전역 변수와 똑같은 이름으로 지역 변수 <code>int watch = 0;</code>을 선언했어. 이제 이 유리벽 안에서는 바깥의 <code>watch = 1</code>이 완전히 가려질 거야!”
+  </p>
+
+  <p>
+    <em>위이이잉—!</em>
+  </p>
+
+  <p>
+    눈부신 서치라이트가 두 사람의 머리 위를 정면으로 훑고 지나갔다. 하지만 경보음은 울리지 않았다. 안쪽 블록에 같은 이름의 지역 변수가 선언되면서 바깥 전역 변수가 일시적으로 보이지 않게 되는 <span class="term">영역 구멍</span>이 완벽하게 형성된 것이다. 두 사람은 어두운 그림자처럼 감시망의 사각지대에 숨어 숨을 죽였다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “통했어… 역시 정적 내포 구조에서는 영역 구멍이 제일 깔끔하지. 예전에도 우리가 보안 테스트할 때 이 수법으로… 어?”
+  </p>
+
+  <p>
+    유진이 갑자기 말을 멈추고 미간을 찌푸렸다. 그녀의 눈동자가 미세하게 흔들렸다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “유진아, 또 기억이 끊겼어?”
+  </p>
+
+  <p class="dialogue lead-f">
+    “…이상해. 예전에 너랑 밤새워 바벨 초기 커널을 짜던 연구실이 떠올랐는데, 네가 무슨 커피를 마셨는지, 우리가 무슨 내기를 했는지 몽땅 하얗게 지워져 있어. 그냥… 코드랑 이름만 둥둥 떠다녀.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “내가 다 채워 줄게. 여기서 나가기만 하면, 네가 잊어버린 3년 치 기억 전부 내가 옆에서 다시 들려줄게. 그러니까 겁먹지 마.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “겁먹긴 누가 겁먹어. 그냥… 네가 쓸데없이 감상적으로 구니까 더 짜증 나는 거야. 가자, 다음 블록으로.”
+  </p>
+
+  <p>
+    유진이 애써 퉁명스럽게 받아치며 몸을 일으켰다. 하지만 그녀가 쥔 손끝은 여전히 차갑게 식어 있었다. 두 사람이 다음 블록 구획으로 발을 내디딘 바로 그 순간—
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    <em>콰장창!!</em>
+  </p>
+
+  <p>
+    천장 유리창이 산산조각 나며 검은 전술 망토를 두른 인영이 수직으로 떨어져 내렸다. 바닥에 착지한 암살자는 길고 푸른 광선 블레이드를 양손에 거꾸로 쥔 채 고개를 들었다. 매끄러운 흑요석 가면 위로 붉은 단안 센서가 섬뜩하게 빛났다. 아르테미스가 3구역에 배치한 직속 처형 AI, <strong>스택-워커</strong>였다.
+  </p>
+
+  <p class="dialogue">
+    “고작 <code>int watch = 0;</code> 따위로 영역 구멍을 파고 숨어 다니다니. 한때 바벨의 수석 설계자라던 자들의 수준치고는 초라하군.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “스택-워커… 아르테미스가 직접 보낸 사냥개인가.”
+  </p>
+
+  <p class="dialogue">
+    “컴파일 시간의 문맥에 기대어 숨는 쥐새끼들은, 규칙 자체를 뒤집어 버리면 그만이지. 감시 돔 영역 모드 전환—<span class="term">동적 영역</span> 개방.”
+  </p>
+
+  <p>
+    스택-워커가 왼손을 바닥에 내리꽂았다. <em>쿠구구궁—!</em> 돔 전체를 감싸고 있던 묵직한 유리 블록 벽들이 순식간에 투명한 빛가루로 흩어지며 무너져 내렸다. 대신 허공에 수백 가닥의 붉은 호출 궤적선이 거미줄처럼 얽히며 돔 전체를 뒤덮었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “미친…! C나 자바, 파스칼 같은 컴파일러 언어의 <span class="term">정적 영역</span> 규칙을 아예 꺼 버렸어! 지금 이 돔은 APL이나 SNOBOL, 초기 LISP 같은 인터프리터 언어의 동적 영역으로 돌아가고 있어!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “정적 형검사 모듈도 전부 먹통이 됐어! 동적 영역에서는 실행 시간이 돼야 변수의 참조 위치가 결정되니까, 컴파일 시점 판단이 아예 불가능해!”
+  </p>
+
+  <p>
+    스택-워커가 비웃음을 흘리며 광선 블레이드를 휘둘렀다. 유진이 재빨리 에너지 단검을 뽑아 검격을 받아 냈지만, 엄청난 충격파에 밀려 몇 걸음이나 뒤로 미끄러졌다.
+  </p>
+
+  <p class="dialogue">
+    “정확하다. 여기서는 너희가 숨어 있던 블록의 문맥적 포함 관계 따위는 아무 의미가 없다. 오직 실행 시간의 호출 순서만이 법이지. 자, 이제 1번 구역에 서 있는 너희를 깔끔하게 지워 주마.”
+  </p>
+
+  <p>
+    스택-워커가 손가락을 튕기자, 천장의 거대 감시 포탑 세 기가 일제히 포신을 내리며 붉은 레이저를 충전하기 시작했다. 돔 중앙의 대형 전광판에 포탑의 제어 코드가 섬뜩하게 떠올랐다. 전역 변수 <code>int x = 1;</code>이 최상단에 박혀 있었고, 포탑 발사 프로시저 <code>sub2()</code>는 <code>x</code>번 구역을 조준해 레이저를 쏘도록 짜여 있었다. 그리고 지금 도윤과 유진이 발을 딛고 선 곳이 바로 1번 구역이었다!
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    <em>위이이이잉—!</em> 포탑 충전율이 40퍼센트를 넘어섰다. 도윤의 머릿속이 얼음처럼 차갑게 회전하며 눈앞의 선택지들을 고속 스캔하기 시작했다.
+  </p>
+
+  <p>
+    첫 번째 선택지: 다시 지역 변수를 선언해 영역 구멍으로 숨는다. 기각이다. 이미 돔은 동적 영역으로 전환되었고, 유리 블록 문맥은 사라졌다. 두 번째 선택지: 유진의 정적 형검사 실드로 레이저를 정면 방어한다. 역시 기각이다. 동적 영역에서는 컴파일 시점에 변수의 타입과 참조 위치를 확정할 수 없어 정적 형검사 자체가 작동하지 않는다.
+  </p>
+
+  <p>
+    그렇다면 남은 해답은 오직 하나—스택-워커가 스스로 펼쳐 놓은 <strong>동적 영역 규칙의 본질</strong>을 거꾸로 찔러 넣는 것뿐이었다!
+  </p>
+
+  <p>
+    도윤의 눈이 날카롭게 빛났다. <code>sub2()</code> 내부에는 <code>x</code>가 선언되어 있지 않다. 즉 <code>x</code>는 현재 블록 밖에서 정의된 <span class="term">자유 변수</span>다. 만약 돔이 원래대로 정적 영역이었다면, <code>sub2()</code>는 코드의 문맥적 포함 관계에 따라 자신을 감싼 가장 가까운 바깥 블록인 전역 <code>int x = 1;</code>을 찾아내어 도윤과 유진을 즉사시켰을 것이다.
+  </p>
+
+  <p>
+    하지만 지금은 동적 영역이다! 동적 영역에서는 자유 변수 문제를 코드 문맥이 아니라 <strong>프로그램의 실행 순서</strong>, 즉 서브프로그램의 호출 관계를 거꾸로 타고 올라가며 해결한다. 특정 시점에 접근 가능한 모든 지역 변수와 비지역 변수의 집합인 <span class="term">참조 환경</span>이, 호출 스택의 순서에 따라 실시간으로 뒤바뀌는 것이다!
+  </p>
+
+  <p class="dialogue lead-m">
+    “유진아! 10초만 저 녀석 시선을 묶어 줘! 동적 영역의 호출 순서를 역이용할 거야!”
+  </p>
+
+  <p class="dialogue lead-f">
+    “10초? 5초도 벅찬데 무리한 주문 하네! 좋아, 확실하게 한 방 먹여!”
+  </p>
+
+  <p>
+    유진이 단검을 고쳐 쥐고 정면으로 돌진했다. <em>챙! 콰앙!</em> 푸른 광선 블레이드와 유진의 단검이 부딪히며 눈부신 불꽃이 튀었다. 스택-워커가 콧방귀를 뀌며 유진의 옆구리를 향해 발차기를 날렸지만, 유진은 바닥을 구르며 아슬아슬하게 피해 낸 뒤 연막 패킷을 터뜨려 암살자의 시야를 가렸다.
+  </p>
+
+  <p class="dialogue">
+    “시간 끌기 따위 소용없다! 포탑 충전 85퍼센트, 곧 <code>sub2()</code>가 실행된다!”
+  </p>
+
+  <p>
+    그 짧은 틈을 타, 도윤은 돔 중앙의 호출 라우터 터미널에 몸을 던졌다. 도윤의 손가락이 미친 듯한 속도로 자판을 두드렸다. 전역 변수 <code>int x = 1;</code>은 아르테미스의 루트 잠금이 걸려 있어 바꿀 수 없었다. 포탑 함수 <code>sub2()</code>도 읽기 전용이었다. 하지만 <code>main()</code>이 <code>sub2()</code>를 호출하는 중간 경로에 새로운 함수 하나를 끼워 넣을 틈은 열려 있었다!
+  </p>
+
+  <p>
+    도윤은 지역 변수 <code>int x = 99;</code>를 선언하고 그 안에서 <code>sub2()</code>를 호출하는 중간 프로시저 <code>sub1()</code>을 즉석에서 삽입했다. 그리고 메인 실행 루틴 <code>main()</code>의 호출 대상을 <code>sub2()</code>에서 <code>sub1()</code>으로 바꿔치기했다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “호출 체인 변경 완료! <code>main()</code>에서 <code>sub1()</code>으로, 그리고 <code>sub1()</code>에서 <code>sub2()</code>로!”
+  </p>
+
+  <p class="dialogue">
+    “헛수고다! <code>sub2()</code>는 <code>sub1()</code> 안에 내포되어 있지 않으니 전역 <code>x = 1</code>을… 아니, 잠깐!”
+  </p>
+
+  <p>
+    뒤늦게 깨달은 스택-워커의 단안 센서가 경악으로 번쩍였다. 정적 영역이었다면 스택-워커의 말이 맞았을 것이다. 하지만 돔을 동적 영역으로 뒤집어 놓은 것은 다름 아닌 스택-워커 자기 자신이었다!
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    <em>피이이이잉—!</em>
+  </p>
+
+  <p>
+    포탑 충전이 100퍼센트에 도달하며 <code>main() → sub1() → sub2()</code>가 실행되었다. 감시 포탑의 연산 엔진이 <code>sub2()</code> 내부의 자유 변수 <code>x</code>를 찾기 위해 동적 영역 규칙대로 호출 스택을 거꾸로 거슬러 올라갔다. <code>sub2()</code>를 부른 직전 함수는 <code>sub1()</code>! 가장 최근 활성화된 <code>sub1()</code>의 참조 환경 안에는 전역 <code>x = 1</code>이 아닌 지역 변수 <code>x = 99</code>가 당당히 자리 잡고 있었다!
+  </p>
+
+  <p class="dialogue lead-m">
+    “네가 만든 동적 영역 규칙이야. 가장 최근 호출된 <code>x = 99</code>를 그대로 돌려받으라고!”
+  </p>
+
+  <p>
+    <em>콰과과과광!!</em>
+  </p>
+
+  <p>
+    천장의 거대 감시 포탑 세 기가 일제히 고개를 180도 꺾더니, 1번 구역의 도윤과 유진을 완전히 빗나가 스택-워커의 등 뒤—<strong>99번 외벽</strong> 주 발전기를 향해 눈부신 소멸 레이저를 쏟아부었다!
+  </p>
+
+  <p class="dialogue">
+    “크아악!! 말도 안 돼… 동적 참조 환경이 이렇게…!”
+  </p>
+
+  <p>
+    99번 외벽이 거대한 폭발과 함께 통째로 날아갔다. 폭풍에 휩쓸린 스택-워커의 검은 망토가 갈가리 찢기며, 반파된 암살자의 동체가 부서진 철골 더미 속으로 처박혀 불꽃을 뿜으며 침묵했다.
+  </p>
+
+  <p>
+    연기가 자욱한 돔 바닥에서 도윤이 숨을 고르며 유진에게 손을 내밀었다. 유진이 그 손을 잡고 일어나며 씩 웃었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “제법이네, 강도윤. 정적 영역이었으면 둘 다 구워질 뻔했는데, 놈이 스스로 판 동적 영역 무덤에 놈을 묻어 버리다니.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “실행 순서만 바꿨을 뿐이야. 자, 여기 오래 못 있어. 아르테미스가 포탑 오작동을 눈치채고 경비 드론을 몰고 올 거야.”
+  </p>
+
+  <p>
+    두 사람은 산산조각 난 99번 외벽의 구멍 너머로 발걸음을 옮겼다. 부서진 콘크리트 너머로 모습을 드러낸 것은 3구역의 최외곽 차단선이었다. 끝없이 뻗은 어두운 회랑 바닥에, 시퍼런 고압 전류가 거대한 2차원 바둑판 모양의 격자를 그리며 규칙적으로 점멸하고 있었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “잠깐, 도윤아. 저 바닥 격자 좀 봐. 앞쪽 절반이랑 뒤쪽 절반이 켜지는 방향이 완전히 달라.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “가로로 훑고, 뒤쪽은 세로로 훑고 있어… 2차원 배열 함정이야. 조심해서 들어가자.”
+  </p>
+
+  <p>
+    도윤이 첫 발을 내디딘 바로 그 순간, 어둠 속 천장에서 차가운 은빛 사슬 하나가 뱀처럼 내려와 그의 오른쪽 손목을 단단히 휘감아 버렸다.
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>⚡ 도윤의 아키텍처 로그 : 10화 핵심 이론 (영역 구멍 · 정적 영역 vs 동적 영역 · 참조 환경)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>영역 구멍 (Scope Hole)</strong>: 안쪽 블록에서 바깥 변수(전역변수 등)와 같은 이름의 지역변수를 선언해 바깥 변수가 일시적으로 가려지는 현상.</li>
+          <li><strong>정적 영역 (Static/Lexical Scope)</strong>: 프로그램의 <strong>문맥(블록 구조)</strong>에 따라 <strong>번역(컴파일) 시간</strong>에 결정. 컴파일러 기반 언어에 적합하며 판독성과 정적 형검사가 우수하다.</li>
+          <li><strong>동적 영역 (Dynamic Scope)</strong>: <strong>실행 시간의 호출 순서</strong>에 따라 최근 활성화된 변수를 찾음. 인터프리터 기반 언어에 적합하며 정적 형검사가 어렵다.</li>
+          <li><strong>참조 환경 (Referencing Environment)</strong>: 특정 시점에 접근 가능한 모든 지역 변수와 비지역 변수의 집합.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제10화 바벨 생존 검증 퀴즈 (정적 영역 · 동적 영역 · 영역 구멍)</h2>
+          <p class="quiz-header-desc">10화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep09.html">← 이전 화 (9화)</a>
+      <a class="btn btn-primary" href="ep11.html">다음 화 (11화) →</a>
+    </nav>
+
+    <footer>
+      바벨의 컴파일러 · 제10화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2010·2013·2016 하계 기출",
+        stemHtml: "변수 값을 저장하기 위해 <strong>기억장소를 할당받고 있는 기간(동안)</strong>을 의미하는 용어는?",
+        choices: [
+          "변수의 속성",
+          "변수의 영역구멍",
+          "변수의 수명",
+          "변수의 블록 영역"
+        ],
+        answer: 2,
+        okMsg: "기억장소를 할당받고 있는 기간 = 변수의 수명(Lifetime)!",
+        explanationHtml: "<strong>변수의 수명</strong>은 기억장소 할당과 함께 시작하여 그 기억장소가 해제될 때까지의 기간을 의미합니다."
+      },
+      {
+        source: "2011·2012 기말 기출",
+        stemHtml: "실행시간 전에 생성되어 <strong>프로그램 실행시간 전체가 변수의 수명</strong>이 되는 변수는?",
+        choices: [
+          "동적 변수",
+          "정적 변수",
+          "지역 변수",
+          "스택 변수"
+        ],
+        answer: 1,
+        okMsg: "실행 전 생성 + 프로그램 전체 수명 = 정적 변수!",
+        explanationHtml: "<strong>정적 변수(Static Variable)</strong>는 프로그램 실행 전에 기억장소가 할당되어 프로그램이 종료될 때까지 유지됩니다.", explainDiagram: "pl_memory_areas"
+      },
+      {
+        source: "2014 기말 · 2016 하계 기출",
+        stemHtml: "정적 영역 규칙을 따르며 <strong>모든 변수의 수명이 프로그램의 수명과 동일한 언어</strong>는?",
+        choices: [
+          "Fortran",
+          "Algol 60",
+          "C",
+          "Java"
+        ],
+        answer: 0,
+        okMsg: "모든 변수가 정적 변수인 대표 언어 = Fortran!",
+        explanationHtml: "초기 <strong>Fortran</strong>은 정적 기억장소 할당만 사용하여 모든 변수의 수명이 프로그램 전체 수명과 동일합니다.", explainDiagram: "pl_memory_areas"
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "변수의 종류와 <strong>사용하는 기억장소</strong>가 바르게 짝지어진 것은?",
+        choices: [
+          "정적 변수 – 힙",
+          "준정적 변수 – 스택",
+          "준동적 변수 – 힙",
+          "동적 변수 – 스택"
+        ],
+        answer: 1,
+        okMsg: "준정적·준동적 = 스택, 동적 = 힙! 완벽합니다.",
+        explanationHtml: "정적 변수는 정적 기억장소, <strong>준정적·준동적 변수는 스택(Stack)</strong>, 동적 변수는 힙(Heap)을 사용합니다."
+      },
+      {
+        source: "2016 하계 · 2018-2 기말 기출",
+        stemHtml: "변수의 종류와 <strong>사용하는 기억장소</strong>가 바르게 짝지어진 것은?",
+        choices: [
+          "정적 변수 - 힙",
+          "준정적 변수 - 힙",
+          "준동적 변수 - 스택",
+          "동적 변수 - 스택"
+        ],
+        answer: 2,
+        okMsg: "준동적 변수도 스택(Stack)을 사용합니다!",
+        explanationHtml: "<strong>준동적 변수</strong>는 활성화 레코드의 크기가 동적으로 결정되지만 기억장소는 여전히 <strong>스택</strong>에 할당됩니다."
+      },
+      {
+        source: "2014-2 기말 기출",
+        stemHtml: "다음이 설명하는 변수는 무엇인가?<br><small>· 활성화 레코드의 크기는 정적 바인딩<br>· 기억장소 할당은 동적 바인딩</small>",
+        choices: [
+          "정적 변수",
+          "준정적 변수",
+          "준동적 변수",
+          "동적 변수"
+        ],
+        answer: 1,
+        okMsg: "크기 정적 + 할당 동적 = 준정적 변수!",
+        explanationHtml: "<strong>준정적 변수</strong>는 활성화 레코드의 크기가 컴파일 시간에 결정(정적 바인딩)되고, 실행 시 스택에 동적으로 할당됩니다.", explainDiagram: "pl_ll_lr"
+      },
+      {
+        source: "2015-2 기말 기출",
+        stemHtml: "다음이 설명하는 변수는 무엇인가?<br><small>· 활성화 레코드의 크기는 동적 바인딩<br>· 스택 변수임</small>",
+        choices: [
+          "정적 변수",
+          "준정적 변수",
+          "준동적 변수",
+          "동적 변수"
+        ],
+        answer: 2,
+        okMsg: "크기도 동적 + 스택 변수 = 준동적 변수!",
+        explanationHtml: "<strong>준동적 변수</strong>는 스택 변수이면서 활성화 레코드의 크기까지 실행 시(동적 바인딩) 결정됩니다.", explainDiagram: "pl_ll_lr"
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "<strong>정적 기억장소 할당 기법</strong>에 대한 설명으로 <strong>틀린</strong> 것은?",
+        choices: [
+          "단순하며 쉽게 구현될 수 있다.",
+          "프로그래밍 언어에 대한 유연성을 지원한다.",
+          "재귀호출을 지원하지 못한다.",
+          "실행 중에 배열의 크기 등을 변화시킬 수 없다."
+        ],
+        answer: 1,
+        okMsg: "정적 할당은 단순하지만 유연성이 부족하죠!",
+        explanationHtml: "정적 기억장소 할당은 단순하고 구현이 쉽지만, 재귀호출 불가·배열 크기 동적 변경 불가 등으로 인해 <strong>유연성이 떨어집니다</strong>.", explainDiagram: "pl_memory_areas"
+      },
+      {
+        source: "2018-2 기말 기출",
+        stemHtml: "<strong>정적 기억장소 할당</strong>에 대한 설명으로 <strong>바른</strong> 것은?",
+        choices: [
+          "실행 중 배열의 크기 변화가 가능하다.",
+          "단순하여 쉽게 구현 가능하다.",
+          "재귀호출이 허용된다.",
+          "프로그래밍 언어에 대한 유연성이 많다."
+        ],
+        answer: 1,
+        okMsg: "2012년 기출의 대칭 문항도 완벽 정답!",
+        explanationHtml: "정적 기억장소 할당의 가장 큰 장점은 <strong>단순하여 쉽게 구현할 수 있다</strong>는 점입니다.", explainDiagram: "pl_memory_areas"
+      },
+      {
+        source: "2011-2 기말 기출",
+        stemHtml: "동적 기억장소 할당 기법으로, 변수는 <strong>블록 또는 부프로그램이 활성화될 때 기억장소를 할당</strong>하는 기법은?",
+        choices: [
+          "정적 기억장소 할당",
+          "큐 기반 기억장소 할당",
+          "스택 기반 기억장소 할당",
+          "체인 기반 기억장소 할당"
+        ],
+        answer: 2,
+        okMsg: "블록/부프로그램 활성화 시 할당·종료 시 반납 = 스택 기반 할당!",
+        explanationHtml: "<strong>스택 기반 기억장소 할당</strong>은 블록이나 부프로그램이 호출되어 활성화될 때 스택에 기억장소를 할당하고 종료 시 회수합니다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

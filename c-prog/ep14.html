@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제14화. 패킷을 담는 그릇 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="14">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.14</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">14화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제14화 · 3막 완결. 메모리의 어둠을 쫓아라</span>
+      <h1>패킷을 담는 그릇</h1>
+      <p class="ep-subtitle">부서지기 직전의 철문. 구조체 포인터와 공용체의 메모리 공유 트릭을 해독하고 시연장으로 탈출하라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        새벽 네 시를 막 넘긴 구관 지하 9번 창고.
+        시우가 세 번째로 건 전화마저 전원이 꺼져 있다는 건조한 안내음으로 끊어졌다.
+        수화기를 내린 시우의 손가락이 미세하게 떨렸다.
+        바로 그때, 철제 출입문 바깥에서 무거운 군화 발소리가 빗소리를 뚫고 여러 겹으로 들이닥쳤다.
+      </p>
+
+      <p>
+        쾅—!
+      </p>
+
+      <p>
+        녹슨 철문이 통째로 흔들리며 먼지가 천장에서 후드득 떨어졌다.
+        철문 너머로 무전기 잡음과 함께 최민수 보안팀장의 낮고 서늘한 목소리가 새어 들어왔다.
+      </p>
+
+      <p class="dialogue">
+        “문 열어, 한시우. 안에 차도현이랑 윤채린 선임 있는 거 다 안다. 유압 절단기 가져와!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “젠장, 드론이 결국 배기관 열기를 잡았어! 도현 선배, 저 문 얼마나 버텨요?”
+      </p>
+
+      <p class="dialogue">
+        “이중 빗장 걸어 뒀으니 절단기로 뜯는 데 오 분은 걸려. 뒤쪽 배수구 통로로 빠질 거니까 그 안에 <code>MedPacket</code>부터 까.”
+      </p>
+
+      <p>
+        차도현이 창고 구석의 낡은 텔레비전 옆 철제 사물함을 밀어 젖히자, 어두운 배수 통로로 이어지는 점검구가 드러났다.
+        철문이 다시 한번 쾅, 하고 비명을 질렀다.
+        시우는 가슴을 짓누르는 불길한 예감을 억지로 눌러 삼키며 모니터 앞으로 몸을 던졌다.
+        아까 커널 금고에서 빼낸 <code>MedPacket</code>의 정체를 모른 채 시연장에 들어가면, 강진혁의 원격 트리거에 속수무책으로 당한다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “패킷 헤더부터 엽니다. 단순 배열이 아니라 여러 자료형을 한 그릇에 묶어 둔 <span class="term">구조체</span>입니다.”
+      </p>
+
+      <p>
+        시우의 시선이 덤프 최상단의 선언부를 훑었다.
+        동일한 자료형만 줄 세워 담는 배열과 달리, 구조체는 정수와 실수, 문자열처럼 서로 다른 자료형을 하나의 단위로 묶어 다룬다.
+        그러니 구조체의 각 멤버가 차지하는 메모리 크기는 당연히 서로 다를 수 있고, 구조체 안에 또 다른 구조체를 중첩하거나 구조체 여러 개를 배열로 묶어 포인터 매개변수로 넘기는 것도 가능하다.
+        디버거가 깨진 심볼을 복원할 때 띄운 네 개의 후보 중, <code>struct var { int x; double y; }; struct var data;</code>처럼 태그 이름과 변수 이름을 뒤바꾸거나 닫는 중괄호 뒤 세미콜론을 빼먹은 줄은 곧장 컴파일 에러를 뿜었다.
+        구조체 태그명이 <code>data</code>이고 변수명이 <code>var</code>인 <code>struct data { int x; double y; }; struct data var;</code>를 정확히 맞춰 넣자 헤더 파서가 살아났다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “일반 변수 멤버 초기화가 비어 있어. 성별 플래그에 인증 문자 <code>'M'</code> 넣어야 다음 블록이 열려.”
+      </p>
+
+      <p>
+        시우는 <code>struct person { char name[8]; int age; char gender; }; struct person x;</code> 선언 아래로 망설임 없이 <code>x.gender = 'M';</code>을 입력했다.
+        구조체 태그 이름에 점을 찍는 <code>person.x</code>나 키워드에 대입하는 <code>struct x = 'M';</code>은 모두 문법 오류다.
+        일반 구조체 변수는 반드시 변수명 뒤에 점 연산자 <code>.</code>을 붙여 멤버에 접근해야 한다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        끼이이익—!
+      </p>
+
+      <p>
+        철문 틈새로 유압 절단기 날이 비집고 들어오며 불꽃이 튀었다.
+        매캐한 쇠 타는 냄새가 창고 안을 채웠다.
+        윤채린이 가방에 외장 하드와 케이블을 쓸어 담으며 화면을 노려보았다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “라우팅 테이블이 구조체 배열로 위장돼 있어! <code>MAN[3]</code>에 문자열 쌍이 세 줄 걸려 있네.”
+      </p>
+
+      <p>
+        시우가 즉각 구조체 배열 덤프를 읽어 내렸다.
+        첫 번째 테이블 <code>MAN[3]</code>에는 <code>{"111", "222"}</code>, <code>{"333", "444"}</code>, <code>{"555", "666"}</code>이 차례로 들어 있었고, <code>MAN[0].x</code>와 <code>MAN[1].y</code>를 조합하자 첫 번째 채널 코드 <code>111</code>과 <code>444</code>가 떨어졌다.
+        이어진 두 번째 테이블 <code>{"AAA", "BBB"}</code>, <code>{"CCC", "DDD"}</code>, <code>{"EEE", "FFF"}</code>에서는 <code>MAN[1].x</code>의 <code>CCC</code>와 <code>MAN[2].y</code>의 <code>FFF</code>가 맞물리며 중간 암호층이 풀렸다.
+      </p>
+
+      <p class="dialogue">
+        “밑에 위장 성적표 같은 게 하나 더 숨어 있어. 강진혁 놈, 패킷 헤더에 가짜 더미 데이터를 끼워 넣었군.”
+      </p>
+
+      <p>
+        차도현이 손가락으로 짚은 곳에는 <code>struct student hs[4]</code> 배열이 박혀 있었다.
+        <code>KIM HG 90 95</code>, <code>LEE SY 85 90</code>, <code>PARK GS 70 85</code>, <code>CHOI HJ 95 75</code>.
+        겉보기엔 평범한 테스트 데이터였지만, 패킷 파서는 구조체 포인터 <code>struct student *p = hs;</code>를 선언한 뒤 곧바로 <code>p += 2;</code>를 실행하고 있었다.
+        시우의 눈빛이 번뜩였다.
+        구조체 포인터에 2를 더하면 고작 2바이트가 아니라 구조체 한 칸 크기만큼 정확히 두 칸을 건너뛰어 <code>hs[2]</code>를 가리킨다.
+        게다가 구조체 포인터 <code>p</code>나 <code>pa</code>로 멤버를 꺼낼 때는 점 연산자 <code>pa.name</code>이나 잘못된 우선순위의 <code>*pa-&gt;name</code>이 아니라, 화살표 연산자 <code>p-&gt;name</code>—즉 역참조 후 점 연산을 수행하는 <code>(*pa).name</code>과 완전히 동일한 표현—을 쓴다.
+        시우가 <code>p-&gt;name</code>, <code>p-&gt;kor</code>, <code>p-&gt;math</code>를 실행하자 정확히 <code>PARK GS 70 85</code>가 출력되며 마지막 봉인이 벗겨졌다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “열렸습니다! <code>typedef</code>로 복잡한 구조체 이름에 별칭을 붙여 감춰 뒀고, <code>enum</code> 열거형으로 상태 코드를 숨겼어요. 그리고 맨 안쪽에… 이건 <code>union</code>입니다!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “공용체라고? 패킷 한가운데에 공용체를 왜 박아 놨어?”
+      </p>
+
+      <p>
+        시우의 얼굴에서 핏기가 싹 가셨다.
+        화면 한가운데 <code>union Payload { int blood_pressure; int kill_cmd; };</code> 네 줄이 섬뜩하게 빛나고 있었다.
+        멤버마다 각자의 메모리를 따로 갖는 구조체와 달리, <span class="term">공용체</span> <code>union</code>은 모든 멤버가 완전히 동일한 시작 주소의 메모리 공간을 공유한다.
+        전체 크기 역시 멤버들을 더한 값이 아니라 가장 큰 멤버 하나의 크기로 결정된다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “방화벽이 패킷을 검사할 때는 같은 메모리를 <code>blood_pressure</code>—정상 혈압 수치로 읽습니다. 그런데 아테나-9 로봇 커널에 도착하는 순간, 똑같은 바이트를 <code>kill_cmd</code>—원격 폭주 명령으로 해석하는 겁니다!”
+      </p>
+
+      <p class="dialogue">
+        “미친 놈들… 병원 보안망을 코앞에서 속이고 수술 로봇을 원격으로 폭주시킬 살인 패킷이었어.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        바로 그 순간이었다.
+        음소거 직전까지 볼륨을 낮춰 두었던 창고 구석의 작은 텔레비전에서, 날카로운 긴급 속보 차임벨이 울려 퍼졌다.
+        유압 절단기의 굉음마저 순간 멀어질 만큼 이질적인 소리였다.
+        화면 하단에 새빨간 속보 자막이 가로질렀다.
+      </p>
+
+      <p class="dialogue">
+        “긴급 속보입니다. 오늘 새벽 아르카 시스템즈 본사 지하 주차장에서 이 회사 소속 개발자 오승민 주임이 숨진 채 발견됐습니다. 경찰은 오 주임이 주차장 난간에서 추락한 것으로 보고 정확한 경위를 조사 중입니다.”
+      </p>
+
+      <p>
+        뚝.
+      </p>
+
+      <p>
+        시우의 손에서 휴대전화가 미끄러져 콘크리트 바닥으로 떨어졌다.
+        액정에 거미줄 같은 금이 갔다.
+        화면에 비친 앵커의 입술이 계속 움직이고 있었지만, 시우의 귀에는 아무 소리도 들리지 않았다.
+        오승민.
+        내 동기 오승민.
+        입사 첫날부터 같이 밤새워 야근하고, 누명을 썼을 때도 포기하면 네가 다 뒤집어쓴다며 내 등을 떠밀어 주던 그 녀석이.
+      </p>
+
+      <p class="dialogue lead-f">
+        “…여보세요? 서 기자님? 네?! …잠깐만요, 방금 뉴스에 나온 게 진짜… 오승민 주임 맞아요?”
+      </p>
+
+      <p>
+        윤채린의 휴대전화 너머로 서지혜 기자의 다급하고 떨리는 목소리가 새어 나왔다.
+        채린의 얼굴이 백지처럼 하얗게 질렸다.
+        통화를 끊은 채린이 입술을 깨물며 시우를 돌아보았다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “시우야… 경찰 쪽 제보가 들어왔대. 며칠 전 새벽 지하 서버실 출입 로그가 감사팀에 통째로 넘어갔고… 야간 당직 이주임은 강제 대기발령으로 입이 막혔고, 원본 백업 키를 들고 나오던 승민 씨가 지하 주차장에서…”
+      </p>
+
+      <p class="dialogue lead-m">
+        “거짓말이지…”
+      </p>
+
+      <p>
+        시우의 무릎이 힘없이 꺾였다.
+        차가운 콘크리트 바닥에 주저앉은 시우가 두 손으로 머리를 감싸 쥐었다.
+        그날 새벽, 차도현이 가지 말라고 그렇게 말렸는데도 고집을 부려 지하 서버실로 기어들어 갔던 자신의 모습이 칼날처럼 가슴을 찔렀다.
+        보안 감지기가 울리던 순간, 출입 로그를 지우지 못한 채 빠져나오던 발소리.
+        그 로그에 남은 이름이, 결국 내 동기를 죽음으로 몰아넣었다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “아니야… 내가, 내가 그날 밤 독단으로 들어가지만 않았어도… 로그만 지우고 나왔어도 승민이가 죽을 리가 없잖아!! 선배, 나 때문에… 승민이가 나 때문에 죽었어요!!”
+      </p>
+
+      <p>
+        시우의 목에서 짐승 같은 오열이 터져 나왔다.
+        눈물이 금 간 휴대전화 액정 위로 뚝뚝 떨어졌다.
+        철문 경첩이 찢어지는 쇳소리가 창고를 뒤흔들었다.
+        그리고 바로 그 찰나, 윤채린의 노트북에서 귀를 찢는 듯한 붉은 경보음이 울렸다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “서울중앙병원 실기야! 아테나-9 힙 메모리 점유율이 91%, 94%, 97%로 미친 듯이 치솟고 있어! 백그라운드 루프에서 <code>malloc()</code>만 돌고 해제가 안 돼! 이대로면 시연 전에 시스템이 통째로 얼어붙어!”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        철문 상단의 빗장이 뚝 부러지며 바깥의 손전등 불빛이 창고 안으로 쏟아져 들어왔다.
+        차도현이 바닥에 무너져 울고 있는 시우의 멱살을 단번에 움켜쥐어 일으켜 세웠다.
+        차도현의 눈동자에도 짙은 분노의 불길이 일렁이고 있었다.
+      </p>
+
+      <p class="dialogue">
+        “정신 차려, 한시우. 지금 여기서 무너지면 승민이가 목숨 걸고 지켜 낸 백업도, 네가 만들려던 수술 로봇도 전부 강진혁 손에 밟혀 끝난다.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “…도현 선배…”
+      </p>
+
+      <p class="dialogue">
+        “울 시간 없어. 서울중앙병원으로 뛴다. 강진혁이 심어 둔 힙 폭탄부터 뜯어내고, 승민이 피의 대가를 오늘 그 자리에서 치르게 하자.”
+      </p>
+
+      <p>
+        시우가 떨리는 손등으로 눈물을 거칠게 훔쳐 냈다.
+        충혈된 두 눈에 차갑고 단단한 빛이 돌아왔다.
+        바닥에 떨어진 깨진 휴대전화를 주워 주머니에 쑤셔 넣은 시우가 고개를 끄덕였다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “가죠. 아테나-9은 절대 안 멈추게 합니다. 그리고 강진혁… 내가 반드시 끌어내립니다.”
+      </p>
+
+      <p>
+        철문이 완전히 뜯겨 넘어가는 굉음을 등 뒤에 남긴 채, 세 사람은 배수 통로의 어둠 속으로 몸을 던졌다.
+        빗속 너머로 서울중앙병원의 새벽 불빛이 희미하게 떠오르고 있었다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 14화 핵심 정리 (구조체 · 구조체 포인터 -> · typedef · 공용체와 열거형)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>구조체 (<code>struct</code>)</strong>: 서로 다른 자료형을 하나의 단위로 묶는 자료구조이다(멤버별 메모리 크기가 다를 수 있음). 구조체 안에 다른 구조체를 중첩하거나 구조체 배열을 만들 수 있다.</li>
+          <li><strong>구조체 정의와 변수 선언</strong>: <code>struct data { int x; double y; };</code> 정의 후 <code>struct data var;</code>로 변수를 선언한다.</li>
+          <li><strong>멤버 접근 연산자</strong>: 일반 구조체 변수는 <code>.</code>(예: <code>x.gender = 'M';</code>, <code>MAN[1].x</code>), 구조체 포인터 <code>pa</code>는 <code>pa-&gt;name</code> 또는 <code>(*pa).name</code>을 사용한다.</li>
+          <li><strong>구조체 포인터 연산</strong>: <code>p = hs; p += 2;</code>는 구조체 크기만큼 2칸 이동하여 <code>hs[2]</code>를 가리킨다.</li>
+          <li><strong>공용체 (<code>union</code>) · <code>typedef</code> · <code>enum</code></strong>: 공용체는 모든 멤버가 하나의 메모리 공간을 공유한다(크기 = 가장 큰 멤버 크기). <code>typedef</code>는 자료형 별칭 정의, <code>enum</code>은 정수 상수 집합 정의에 쓰인다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제14화 현장 검증 퀴즈 (구조체 · 구조체 포인터 · 공용체 기출)</h2>
+          <p class="quiz-header-desc">14화 검증 기출 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep13.html">← 이전 화 (13화)</a>
+      <a class="btn btn-primary" href="ep15.html">다음 화 (15화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제14화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2015-1 · 2018-1 기말 기출",
+        stemHtml: "“<code>int</code>형 멤버와 <code>double</code>형 멤버를 갖는 구조체 명이 <code>data</code>인 구조체를 정의하고, 구조체 변수명이 <code>var</code>인 구조체를 선언”한 것으로 올바른 것은?",
+        choices: [
+          "struct var { int x; double y; }; struct var data;",
+          "struct data { int x; double y; }; struct data var;",
+          "struct var { int x; double y; } struct var data;",
+          "struct data { int x; double y; }; struct var;"
+        ],
+        answer: 1,
+        explanationHtml: "구조체 태그명이 data이고 변수명이 var이므로 struct data { int x; double y; }; struct data var; 가 올바르다."
+      },
+      {
+        source: "2017 동계 계절 기출",
+        stemHtml: "구조체 포인터 <code>pa</code>가 있을 때, <code>pa-&gt;name</code>과 <strong>완전히 동일한 표현</strong>은?",
+        choices: ["pa.name", "*pa->name", ".pa->name", "(*pa).name"],
+        answer: 3,
+        explanationHtml: "구조체 포인터의 화살표 연산자 pa->name은 역참조 후 점 연산을 수행하는 (*pa).name과 동일하다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2019-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>struct student { char name[10]; int kor; int math; };<br>struct student hs[4] = {{\"KIM HG\",90,95}, {\"LEE SY\",85,90}, {\"PARK GS\",70,85}, {\"CHOI HJ\",95,75}};<br>struct student *p = hs;<br>p += 2;<br>printf(\"%s %d %d\", p-&gt;name, p-&gt;kor, p-&gt;math);</div>",
+        choices: ["KIM HG 90 95", "LEE SY 85 90", "PARK GS 70 85", "CHOI HJ 95 75"],
+        answer: 2,
+        explanationHtml: "p += 2는 hs[2]로 이동하므로 PARK GS 70 85가 출력된다."
+      },
+      {
+        source: "2019-1 기말 기출",
+        stemHtml: "<code>struct person { char name[8]; int age; char gender; }; struct person x;</code>가 선언되어 있을 때 멤버 초기화로 알맞은 것은?",
+        choices: ["person.x=\"홍길동\";", "x.gender='M';", "person x.name=\"홍길동\";", "struct x='M';"],
+        answer: 1,
+        explanationHtml: "구조체 변수명.멤버명 형식으로 접근하므로 x.gender = 'M'; 이 올바르다."
+      },
+      {
+        source: "2017 동계 계절 기출",
+        stemHtml: "다음 중 <strong>구조체의 특성</strong>을 설명한 것으로 <u>잘못된</u> 것은?",
+        choices: [
+          "struct 구조체 태그 {...} 구조체 변수의 형태를 갖는다.",
+          "구조체는 같은 자료형의 모임을 다루는데 주로 사용된다.",
+          "구조체 내에 다른 구조체가 존재할 수 있다.",
+          "포인터를 매개변수로 사용할 수 있다."
+        ],
+        answer: 1,
+        explanationHtml: "같은 자료형의 모임은 배열이며, 구조체는 '서로 다른 자료형'의 데이터를 하나로 묶어 다루는 데 사용된다."
+      },
+      {
+        source: "2011 동계 · 2011-1 · 2016-1 기말 3회 기출",
+        stemHtml: "다음 구조체 배열에서 <code>MAN[0].x</code>와 <code>MAN[1].y</code>의 출력 결과는?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>struct person { char x[20]; char y[20]; };<br>struct person MAN[3] = {{\"111\",\"222\"}, {\"333\",\"444\"}, {\"555\",\"666\"}};</div>",
+        choices: ["111, 222", "111, 444", "333, 444", "333, 666"],
+        answer: 1,
+        explanationHtml: "MAN[0].x는 \"111\", MAN[1].y는 \"444\"이다."
+      },
+      {
+        source: "2017-1 기말 기출",
+        stemHtml: "다음 구조체 배열에서 <code>MAN[1].x</code>와 <code>MAN[2].y</code>의 출력 결과는?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>struct person MAN[3] = {{\"AAA\",\"BBB\"}, {\"CCC\",\"DDD\"}, {\"EEE\",\"FFF\"}};</div>",
+        choices: ["AAA, BBB", "BBB, EEE", "CCC, FFF", "DDD, FFF"],
+        answer: 2,
+        explanationHtml: "MAN[1].x는 \"CCC\", MAN[2].y는 \"FFF\"이다."
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음 중 <strong>배열과 구조체</strong>의 설명으로 <u>올바르지 않은</u> 것은?",
+        choices: [
+          "배열은 동일 자료형을 갖는 데이터의 묶음이다.",
+          "구조체의 각 멤버가 차지하는 메모리의 크기는 동일하다.",
+          "구조체는 서로 다른 자료형을 갖는 데이터의 묶음이다.",
+          "구조체들의 묶음도 배열로 표시할 수 있다."
+        ],
+        answer: 1,
+        explanationHtml: "구조체는 서로 다른 자료형의 멤버를 가지므로 각 멤버가 차지하는 메모리 크기가 다를 수 있다.", explainDiagram: "c_struct_union"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "모든 멤버가 <strong>동일한 메모리 공간을 공유</strong>하며 전체 크기가 가장 큰 멤버의 크기로 결정되는 C 자료구조는?",
+        choices: ["배열(array)", "구조체(struct)", "공용체(union)", "열거형(enum)"],
+        answer: 2,
+        explanationHtml: "공용체(union)는 모든 멤버가 같은 시작 주소를 공유하므로 메모리를 절약하거나 데이터를 다른 형식으로 해석할 때 쓰인다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "기존 자료형이나 복잡한 구조체 타입에 <strong>새로운 사용자 정의 별칭(이름)</strong>을 부여하기 위해 사용하는 C 키워드는?",
+        choices: ["typedef", "extern", "static", "sizeof"],
+        answer: 0,
+        explanationHtml: "typedef 키워드를 사용하면 struct student를 STUDENT 같은 간결한 자료형 이름으로 정의할 수 있다.", explainDiagram: "c_struct_union"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

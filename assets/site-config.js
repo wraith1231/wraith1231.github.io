@@ -1,0 +1,62 @@
+/* =========================================================
+   26-2 전공 웹소설 도서관 — 중앙 과목 레지스트리
+   새 과목 추가 시 아래 subjects 배열에 항목 1개만 추가하면
+   전 페이지 상단 메뉴·과목 선택기에 자동 반영됩니다.
+   ========================================================= */
+window.SITE_CONFIG = {
+  siteTitle: "26-2 전공 웹소설 도서관",
+  subjects: [
+    {
+      id: "pl",
+      course: "프로그래밍 언어론",
+      shortCourse: "언어론",
+      title: "바벨의 컴파일러",
+      episodes: 18,
+      ready: true
+    },
+    {
+      id: "c-prog",
+      course: "C프로그래밍",
+      shortCourse: "C프로그래밍",
+      title: "포인터 끝에서 만난 진실",
+      episodes: 18,
+      ready: true
+    },
+    {
+      id: "ds",
+      course: "자료구조",
+      shortCourse: "자료구조",
+      title: "스택과 트리의 미궁",
+      episodes: 20,
+      ready: true
+    },
+    {
+      id: "sim",
+      course: "시뮬레이션 · 1부",
+      shortCourse: "시뮬레이션(1부)",
+      title: "예측된 파국, 확률의 방주",
+      episodes: 18,
+      ready: true,
+      relatedId: "ml",
+      relatedLabel: "2부 머신러닝 보기"
+    },
+    {
+      id: "ml",
+      course: "머신러닝 · 2부",
+      shortCourse: "머신러닝(2부)",
+      title: "손실함수가 0에 수렴할 때",
+      episodes: 18,
+      ready: true,
+      relatedId: "sim",
+      relatedLabel: "1부 시뮬레이션 보기"
+    },
+    {
+      id: "ca",
+      course: "컴퓨터구조",
+      shortCourse: "컴퓨터구조",
+      title: "클럭이 뛰는 심장",
+      episodes: 0,
+      ready: false
+    }
+  ]
+};

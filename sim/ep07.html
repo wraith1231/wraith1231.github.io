@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화. 닫혀 있던 두 번째 창구, 잔인한 선별 — 예측된 파국, 확률의 방주</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 시뮬레이션 목차</span>
+        <span class="brand-tag">EP.07</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep06.html">← 6화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep08.html">8화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">예측된 파국, 확률의 방주 · 제7화</span>
+      <h1>닫혀 있던 두 번째 창구, 잔인한 선별</h1>
+      <p class="ep-subtitle">복수창구 대기행렬(tpump(i), while i<2) · 복수창구 출력표 역산</p>
+    </header>
+
+    <article class="story-card">
+  <p>새벽 네 시, 폭우는 잦아들 기미가 없었다. 임시 제어실의 대형 모니터에는 아르카디아 본청에서 내려 보낸 제3구호소 2창구 병렬 시뮬레이션 출력표가 띄워져 있었다. 표 상단에는 주간 기준 조건인 도착상태 시간당 30대, 평균 봉사시간 5분, 창구 2개, 시뮬레이션 시간 100분, 난수 초기값 12345라는 파라미터가 깔끔하게 박혀 있었다.</p>
+
+  <p>백시현은 의자에 깊게 기대앉아 모니터의 숫자들을 훑었다. 시간당 30대라면 분당 도착 비율 <code>prarr</code>은 <code>30 / 60 = 1/2</code>, <code>tlimit = 100</code>, <code>seed = 12345</code>다. 야간 기준 출력표 역시 하단에 겹쳐 떠 있었는데, 시간당 15대와 평균 봉사 5분, 시뮬레이션 시간 150분, 난수 초기값 35213 조건이라 <code>prarr = 0.25</code>와 <code>mean = 5</code>로 초기화되어 있었다.</p>
+
+  <p class="dialogue lead-f">“코드 구조부터 이상해. 창구가 두 개니까 <code>while (i &lt; 2)</code> 루프를 돌면서 <code>tpump(1)</code>이랑 <code>tpump(2)</code>를 각각 감산하고 빈 창구에 대기자를 배정한 다음, 바깥 루프 끝에서 <code>totque = totque + queue</code>로 남은 대기 인원을 누적해야 정상이잖아.”</p>
+
+  <p>윤서진이 화면을 확대하며 표의 열을 손가락으로 짚었다. <code>TIME</code>, <code>ARRIVE</code>, <code>QUEUE</code>, <code>TPUMP1</code>, <code>TPUMP2</code> 다섯 개의 열이 빼곡하게 늘어서 있었다.</p>
+
+  <p class="dialogue">“선배님, 제가 방금 이 2창구 출력표를 역산해 봤습니다. <code>ARRIVE = 1</code>이 찍힌 시각이 <code>TIME = 1, 2, 3, 5, 9</code>입니다. 고객 다섯 명의 도착시각이 1, 2, 3, 5, 9분이고, 첫 고객을 0으로 두면 도착간격은 0, 1, 1, 2, 4분이죠.”</p>
+
+  <p>한도경이 아직 핏기가 가시지 않은 얼굴로 필기 노트를 펼쳐 보였다. 아까 지하 복도에서 인턴들에게 책임을 떠넘긴 죄책감을 만회라도 하려는 듯, 그의 목소리에는 절박한 열기가 섞여 있었다.</p>
+
+  <p class="dialogue">“창구가 0이 된 뒤 새 고객이 들어갈 때 찍히는 <code>TPUMP</code> 초기값을 순서대로 읽으면, 시각 1에 <code>TPUMP1 = 3</code>, 시각 2에 <code>TPUMP2 = 5</code>, 시각 4에 <code>TPUMP1 = 5</code>, 시각 7에 <code>TPUMP2 = 3</code>, 시각 9에 <code>TPUMP1 = 9</code>입니다. 봉사시간이 3, 5, 5, 3, 9분이라는 뜻이죠. 그리고 시각 1에서 11까지 <code>QUEUE</code> 열에 1이 찍힌 건 시각 3, 5, 6 딱 세 번뿐이라 총 대기시간 <code>totque</code>는 고작 3분입니다. 1번부터 4번까지 출발시각도 <code>1 + 3 = 4</code>, <code>2 + 5 = 7</code>, <code>4 + 5 = 9</code>, <code>7 + 3 = 10</code>으로 아주 매끄럽게 빠집니다.”</p>
+
+  <p class="dialogue lead-m">“야간 대조표도 똑같군. <code>ARRIVE = 1</code>인 시각이 1, 2, 4, 6, 8분이라 도착간격 0, 1, 2, 2, 2분. 새로 찍힌 <code>TPUMP</code> 초기값이 시각 1에 4, 시각 2에 5, 시각 5에 4, 시각 7에 3, 시각 9에 6이라 봉사시간 4, 5, 4, 3, 6분. 1번부터 4번 출발시각은 5, 7, 9, 10분이야.”</p>
+
+  <p>시현이 키보드를 세게 두드려 실제 대합실 CCTV 영상과 물리 게이트 전력 로그를 출력표 옆에 겹쳐 띄웠다. 화면 속 2번 검진 창구 앞에는 출입 통제 셔터가 굳게 내려와 있었고, 전력 사용량은 자정 이후 단 한 번도 0와트에서 올라간 적이 없었다.</p>
+
+  <p class="dialogue lead-f">“두 번째 창구 <code>tpump(2)</code>는 처음부터 닫혀 있었어. 본청 서버엔 두 창구가 멀쩡히 돌아가서 총 대기시간이 3분밖에 안 된다는 가짜 출력표만 띄워 놓고, 실제 현장엔 단일 창구 하나만 열어 둔 거야.”</p>
+
+  <p class="dialogue">“게다가 선배님, 제가 아까 전산실 창고에서 예비 장비 점검하다가 이걸 챙겨 뒀습니다.”</p>
+
+  <p>도경이 셔츠 안주머니에서 검은색 금속 USB 형태의 물리 보안 토큰을 살짝 꺼내 보였다. 제3구호소 2번 창구의 원격 잠금을 현장에서 강제로 해제할 수 있는 비상 복구 마스터 키였다.</p>
+
+  <p class="dialogue">“본청 승인 없이도 이 키만 메인 콘솔에 꽂으면 닫힌 두 번째 창구 셔터를 바로 열 수 있습니다! 제가 아까 인턴들한테 못할 짓을 했지만, 이걸로 지금 당장 창구를 열면……”</p>
+
+  <p class="dialogue lead-m">“집어넣어. 지금 그걸 꽂으면 본청에 무단 제어 경보가 뜨고, 우리 셋 다 현행범으로 묶여.”</p>
+
+  <p>시현의 목소리가 낮고 무겁게 가라앉았다. 바로 그 순간, 복도 쪽에서 여러 명의 구두 소리가 규칙적으로 울려 퍼졌다. 경비 요원들이 황급히 경례하는 소리에 이어, 임시 제어실 철문이 천천히 열렸다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>빗물 한 방울 묻지 않은 짙은 회색 코트를 걸친 남자가 문턱을 넘어섰다. 아르카디아 총괄 국장, 강태섭이었다. 그의 뒤로 본청 감사반장과 보안 요원 여섯 명이 반원을 그리며 방 안을 에워쌌다.</p>
+
+  <p>강태섭은 화를 내거나 소리를 지르지 않았다. 그저 담담하고 품위 있는 시선으로 모니터에 떠 있는 2창구 출력표와 시현의 얼굴을 번갈아 훑었다. 겉으로는 인류를 구원할 시스템을 책임지는 절제된 지도자의 미소였지만, 시현을 바라보는 눈동자 깊은 곳에는 젊은 수석 모델러의 재능을 향한 오랜 열등감과 냉소적인 우월감이 서늘하게 번득였다.</p>
+
+  <p class="dialogue">“새벽 네 시에 참으로 열심이군, 백 수석. 폭우 속에서 구호소 출력표까지 직접 검산하고 있다니 책임감이 대단해.”</p>
+
+  <p class="dialogue lead-m">“국장님께서 이 시간까지 직접 현장에 나오실 줄은 몰랐습니다. 제3구호소 병목 수치가 본청 보고서와 달라서 원인 파악 중이었습니다.”</p>
+
+  <p>시현이 자리에서 일어나 정중하게 고개를 숙였다. 완벽하게 계산된 포커페이스였다. 강태섭이 천천히 콘솔 앞으로 걸어와 서류 봉투 하나를 테이블 위에 내려놓았다.</p>
+
+  <p class="dialogue">“원인 파악은 좋네만, 절차라는 게 있지 않나. 오늘 새벽 한 시 십사 분, 제3구호소 서브 노드의 읽기 전용 접근 토큰이 외부 암시장 프록시로 유출됐네. 국가 재난망의 핵심 데이터가 범죄 조직 손에 넘어갔다는 뜻이지.”</p>
+
+  <p>윤서진의 숨이 턱 막혔고, 한도경의 얼굴이 하얗게 질렸다. 강태섭은 담담하게 말을 이었다.</p>
+
+  <p class="dialogue">“감사반 추적 결과, 유출된 토큰이 발급된 단말기는 바로 이 방, 백 수석 자네의 메인 콘솔이야. 게다가 한 시간 전엔 자네 팀 인턴들이 봉인된 지하 검문실에 무단 침입했다가 체포됐지. 백 수석, 이 모든 우연에 대해 납득할 만한 설명이 있나?”</p>
+
+  <p>방 안의 공기가 납덩이처럼 무거워졌다. 시현의 머릿속이 얼음처럼 차갑게 회전했다. 지금 강태섭이 내민 패는 치명적이었다. 실제로 민유리에게 토큰을 넘긴 건 시현 자신이다. 여기서 시현이 무너지면 수석 모델러 직위는 물론이고 아르카디아 내부에 심어 둔 모든 권한과 접근권이 한순간에 날아간다. 강태섭은 시현을 감옥에 처넣고 모든 조작의 흔적을 깨끗이 지워 버릴 것이다.</p>
+
+  <p>시현의 시선이 옆에 서 있는 한도경에게 스쳤다. 아까 지하에서 인턴들에게 책임을 떠넘기고 올라와 벌벌 떨던 후배. 이미 감사반의 참고인 명단에 올라 있고, 우회 패스워드 사용 기록까지 본청 서버에 고스란히 남아 있는 완벽한 희생양이었다.</p>
+
+  <p>순간, 시현의 눈빛이 180도 돌변했다. 평소 다정하게 후배의 어깨를 두드리던 온기는 단 한 톨도 남지 않았다. 판이 흔들리자 통제권을 지키기 위해 아랫사람을 가차 없이 잘라내는, 지독하게 노련하고 잔인한 본성이 수면 위로 치솟았다.</p>
+
+  <p class="dialogue lead-m">“설명드릴 수 있습니다, 국장님. 저도 방금 내부 접속 로그를 역추적해서 경악하던 참이었습니다.”</p>
+
+  <p>시현이 아무렇지도 않게 키보드를 몇 번 두드려 미리 조작해 둔 로컬 세션 인증 로그를 감사반장의 태블릿으로 전송했다. 불과 삼십 분 전, 도경이 지하에서 돌아와 넋이 나가 있던 사이 시현이 몰래 도경의 우회 코드를 자신의 토큰 발급 세션에 덮어씌워 둔 위조 기록이었다.</p>
+
+  <p class="dialogue lead-m">“새벽 한 시경 제가 대합실 현장 점검으로 자리를 비운 사이, 한도경 대리가 제 단말기 세션을 도용해 외부 프록시 터널을 열었습니다. 지하 봉인 구역에 인턴들을 무단 투입한 것도 제 지시를 어긴 한 대리의 독단적 일탈이었습니다.”</p>
+
+  <p>제어실 안이 정적에 휩싸였다. 한도경은 자신이 방금 무슨 말을 들었는지 이해하지 못한 듯 눈을 크게 뜨고 시현을 바라보았다. 그의 입술이 경련하듯 떨렸다.</p>
+
+  <p class="dialogue">“서, 선배님……? 지금 무슨 말씀을 하시는 겁니까? 새벽 한 시엔 제가 대합실에서 실측 원장을 적고 있었잖습니까! 선배님이 코트 입고 바깥에 나가셨다가……!”</p>
+
+  <p class="dialogue lead-m">“도경아, 그만해. 아까 지하에서도 인턴들한테 책임을 떠넘기더니, 이제는 나한테까지 거짓말을 하려는 거냐?”</p>
+
+  <p>시현이 서늘하고 단호한 목소리로 도경의 말을 잘라 버렸다. 감사반장의 태블릿 화면에는 도경의 사번과 우회 패스워드가 선명하게 찍힌 세션 도용 로그가 떠 있었다. 서진이 경악해 시현의 팔을 거칠게 붙잡았다.</p>
+
+  <p class="dialogue lead-f">“백시현! 너 미쳤어?! 도경이가 안 그랬다는 거 네가 제일 잘 알잖아! 국장님, 이 로그 조작된 겁니다! 한도경은……”</p>
+
+  <p class="dialogue lead-m">“윤 검증관, 물러서. 감정에 휘둘려서 범죄자를 감싸면 자네까지 공범으로 몰려. 한 대리가 아까 인턴 두 명을 봉인 구역으로 밀어 넣고 발뺌한 건 감사반장님이 직접 목격하신 사실이야.”</p>
+
+  <p>시현의 시선이 칼날처럼 서진을 꿰뚫었다. 거기에는 ‘입 다물지 않으면 너까지 끝장난다’는 무언의 협박과 냉혹한 지배욕이 담겨 있었다. 서진은 충격에 입을 벌린 채 시현의 팔을 놓았다.</p>
+
+  <p class="dialogue">“선배님…… 제가 그렇게 존경했는데…… 제가 잘못했습니다, 인턴들한테 못할 짓 한 건 다 벌 받겠습니다. 하지만 외부 유출은 제가 안 했잖아요! 선배님이 하신 거잖아요!”</p>
+
+  <p>도경이 울부짖으며 앞으로 뛰쳐나가려 하자 보안 요원 두 명이 순식간에 그의 양팔을 꺾어 제압했다. 안경이 바닥에 떨어져 발밑에서 찌그러졌다. 시현은 바닥에 나뒹구는 안경을 무표정하게 내려다보며 고개를 돌렸다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>강태섭은 이 끔찍한 사제 간의 배신극을 처음부터 끝까지 단 한 번의 표정 변화도 없이 지켜보고 있었다. 그는 천천히 손뼉을 두 번 쳤다.</p>
+
+  <p class="dialogue">“훌륭하군, 백 수석. 제 식구 감싸기에 급급한 무능한 관리자들보다 훨씬 이성적이고 단호해. 보안 반장, 한도경 대리를 국가 재난망 무단 유출 및 직권남용 혐의로 즉각 직위 해제하고 연행하게. 소지품 전부 압수하고.”</p>
+
+  <p class="dialogue">“안 돼! 이건 함정이야! 강태섭 국장이랑 백시현 선배가…… 놓으라고!”</p>
+
+  <p>도경이 처절하게 몸부림치는 사이, 보안 반장이 그의 셔츠 안주머니를 뒤져 검은색 금속 보안 토큰을 꺼냈다. 반장이 그것을 강태섭에게 건네자, 강태섭의 담담하던 눈꼬리가 처음으로 미세하게 올라갔다.</p>
+
+  <p class="dialogue">“어라? 이건 제3구호소 2번 창구 비상 복구 마스터 키 아닌가. 어젯밤 전산실 창고에서 분실 보고가 올라왔던 물건인데, 한 대리 주머니에서 나오다니.”</p>
+
+  <p>강태섭이 금속 키를 손가락 사이로 천천히 돌리며 시현을 바라보았다. 그 순간 시현의 등줄기를 타고 차가운 한기가 스쳤다. 도경이 품고 있던 최후의 물리적 복구 카드—닫혀 있던 두 번째 창구를 열 수 있는 유일한 열쇠가 자신의 배신 때문에 고스란히 강태섭의 손에 넘어간 것이었다.</p>
+
+  <p class="dialogue">“덕분에 귀한 물건까지 안전하게 회수했네, 백 수석. 이제 제3구호소의 창구 제어권은 완벽하게 본청이 통제할 수 있겠군. 자네는 내일부터 당분간 내부 감사 협조와 비상 급유 구역 수치 점검에만 집중하게. 쓸데없는 호기심은 오늘 밤으로 끝내는 게 좋을 거야.”</p>
+
+  <p>강태섭은 정중하게 고개를 까딱이고는, 울부짖는 한도경을 앞세운 보안 요원들과 함께 제어실을 빠져나갔다. 철문이 쾅 닫히고, 방 안에는 빗소리와 서버 팬의 웅웅거리는 소음만 남았다.</p>
+
+  <p>바닥에는 부러진 한도경의 안경테가 덩그러니 굴러다니고 있었다. 윤서진이 천천히 고개를 돌려 백시현을 바라보았다. 그녀의 눈에는 더 이상 분노조차 남아 있지 않았다. 오직 낯선 괴물을 보는 듯한 깊은 환멸과 차가운 경멸뿐이었다.</p>
+
+  <p class="dialogue lead-f">“자기 자리 지키려고 후배를 산 채로 던져 줬어. 그리고 그 덕분에 강태섭한테 구호소 복구 키까지 바쳤지. 축하해, 백시현. 네가 그렇게 원하던 통제권, 이제 만족해?”</p>
+
+  <p>시현은 대답하지 못했다. 묵직한 침묵 속에서 그는 자신의 손바닥을 내려다보았다. 자리를 지켰고, 살아남았다. 하지만 가슴 한구석이 텅 비어 버린 듯한 지독한 냉기와 함께, 콘솔 화면 구석에 뜬 비상 급유 구역 경고등이 붉게 점멸하기 시작했다.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제7화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>복수창구 루프</strong>: <code>while (i &lt; 2)</code>로 각 창구 <code>tpump(i)</code> 감산 및 배정 후, 바깥 루프 끝에서 <code>totque = totque + queue</code> 누적</li>
+        <li><strong>출력표 해독법</strong>: <code>ARRIVE=1</code>인 TIME이 도착시각, 창구가 0→양수로 새로 찍히는 값이 해당 고객 봉사시간, <code>Σ QUEUE</code>가 총 대기시간</li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제7화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">기출문제와 핵심 예상문항을 풀어 보며 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep06.html">← 제6화</a>
+      <a class="btn btn-primary" href="ep08.html">제8화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      예측된 파국, 확률의 방주 · <a href="index.html">시뮬레이션 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2018-2 기말 기출 (44~46번 통합)",
+    "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 30대, 봉사시간=평균 5분, 창구=2, 시뮬레이션 시간=100, 난수 초기값=12345</strong>일 때, <code>prarr</code>, <code>tlimit</code>, <code>seed</code>의 초기값은 순서대로?",
+    "choices": [
+      "<code>1/2, 100, 12345</code>",
+      "<code>1/4, 100, 12345</code>",
+      "<code>1/2, 30, 5</code>",
+      "<code>1/3, 100, 30</code>"
+    ],
+    "answer": 0,
+    "okMsg": "30대/60분=1/2, tlimit=100, seed=12345!",
+    "explanationHtml": "시간당 30대이므로 분당 <code>prarr = 30/60 = 1/2</code>, <code>tlimit = 100</code>, <code>seed = 12345</code>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (44~47번 통합)",
+    "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 15대, 봉사시간=평균 5분, 시뮬레이션 시간=150, 난수 초기값=35213</strong>일 때, <code>0.25</code>와 <code>5</code>를 초기값으로 갖는 변수는 순서대로?",
+    "choices": [
+      "<code>tstep, tlimit</code>",
+      "<code>prarr, mean</code>",
+      "<code>seed, mean</code>",
+      "<code>prarr, tlimit</code>"
+    ],
+    "answer": 1,
+    "okMsg": "15대/60분=0.25(prarr), 평균 봉사 5분(mean)!",
+    "explanationHtml": "<code>prarr = 15/60 = 0.25</code>, 평균 봉사시간 <code>mean = 5</code>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (47번)",
+    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i < 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
+    "choices": [
+      "<code>totque = totarr + tpump(i)</code>",
+      "<code>totque = totque + totarr</code>",
+      "<code>totque = totque + tstep</code>",
+      "<code>totque = totque + queue</code>"
+    ],
+    "answer": 3,
+    "okMsg": "모든 창구 배정 후 남은 대기자 queue를 totque에 누적!",
+    "explanationHtml": "두 창구 모두 확인해 빈 창구에 대기자를 배정한 뒤 남은 <code>queue</code>를 <code>totque = totque + queue</code>로 합산합니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (49번)",
+    "stemHtml": "복수창구 출력표에서 <code>ARRIVE=1</code>인 시각이 <code>TIME = 1, 2, 3, 5, 9</code>일 때, <strong>고객들에 대한 도착 시간</strong>을 순서대로 나열한 것은?",
+    "choices": [
+      "1, 2, 3, 5, 8",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 7, 8",
+      "4, 6, 7, 8, 9"
+    ],
+    "answer": 1,
+    "okMsg": "ARRIVE 열이 1인 TIME 행만 읽으면 1, 2, 3, 5, 9!",
+    "explanationHtml": "<code>ARRIVE = 1</code>인 시각이 곧 고객 도착 시각이므로 <strong>1, 2, 3, 5, 9</strong>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (50번)",
+    "stemHtml": "위 출력표(도착시간 <code>1, 2, 3, 5, 9</code>)에서 고객들의 <strong>도착시간 간격</strong>을 순서대로 구한 것은? (1번 고객 기준 0 포함)",
+    "choices": [
+      "0, 1, 1, 2, 4",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 9, 10",
+      "3, 5, 5, 3, 9"
+    ],
+    "answer": 0,
+    "okMsg": "첫 고객 0, 이후 2-1=1, 3-2=1, 5-3=2, 9-5=4 → 0, 1, 1, 2, 4!",
+    "explanationHtml": "인접한 도착시간의 차를 구하면 <code>0, 1, 1, 2, 4</code>입니다."
+  },
+  {
+    "source": "2018-2 기말 기출 (51번)",
+    "stemHtml": "2018-2 복수창구 출력표(TIME 1: TPUMP1=3, TIME 2: TPUMP2=5, TIME 4: TPUMP1=5, TIME 7: TPUMP2=3, TIME 9: TPUMP1=9)에서 <strong>고객들에 대한 봉사 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "0, 1, 1, 2, 4",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 9",
+      "3, 5, 5, 3, 9"
+    ],
+    "answer": 3,
+    "okMsg": "새 고객이 창구에 들어갈 때 새로 찍히는 TPUMP 초기값 = 3, 5, 5, 3, 9!",
+    "explanationHtml": "창구가 0이 된 뒤 새로 배정된 초기값들을 순서대로 읽으면 <strong>3, 5, 5, 3, 9</strong>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (52~53번 통합)",
+    "stemHtml": "2018-2 복수창구 출력표에서 <code>TIME=1..11</code> 동안 <code>QUEUE</code> 열에 1이 찍힌 시각이 <code>TIME=3, 5, 6</code> 세 번뿐일 때, <strong>TIME=11 시점의 총 대기시간</strong>과 <strong>4번 고객까지 출발시간</strong>은?",
+    "choices": [
+      "총 대기시간 1 / 출발 1,2,3,4",
+      "총 대기시간 2 / 출발 3,4,7,9",
+      "총 대기시간 3 / 출발 4,7,9,10",
+      "총 대기시간 4 / 출발 5,6,10,12"
+    ],
+    "answer": 2,
+    "okMsg": "QUEUE 합 = 1+1+1 = 3분! 출발시간 = 1+3=4, 2+5=7, 4+5=9, 7+3=10!",
+    "explanationHtml": "<code>totque = Σ QUEUE = 3</code>이며, 각 고객의 봉사 시작+봉사시간으로 1~4번 출발시간은 <strong>4, 7, 9, 10</strong>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (51~52번 통합)",
+    "stemHtml": "2019-2 복수창구 출력표에서 <code>ARRIVE=1</code>인 시각이 <code>1, 2, 4, 6, 8</code>일 때, <strong>도착시간</strong>과 <strong>도착시간 간격</strong>은?",
+    "choices": [
+      "1,2,4,6,8 / 0,1,2,2,2",
+      "1,2,3,5,9 / 1,1,2,2,2",
+      "3,5,6,7,8 / 1,1,1,2,3",
+      "4,6,7,8,9 / 1,1,2,3,2"
+    ],
+    "answer": 0,
+    "okMsg": "도착 1,2,4,6,8 → 간격 0, 1, 2, 2, 2!",
+    "explanationHtml": "도착시각 <code>1,2,4,6,8</code>의 차이는 <code>0, 1, 2, 2, 2</code>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (53번)",
+    "stemHtml": "2019-2 복수창구 출력표(TIME 1: TPUMP1=4, TIME 2: TPUMP2=5, TIME 5: TPUMP1=4, TIME 7: TPUMP2=3, TIME 9: TPUMP1=6)에서 <strong>고객들에 대한 봉사 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "4, 2, 4, 4, 6",
+      "4, 3, 4, 3, 6",
+      "4, 5, 4, 3, 6",
+      "4, 4, 4, 5, 6"
+    ],
+    "answer": 2,
+    "okMsg": "새로 배정된 TPUMP 초기값 순서: 4, 5, 4, 3, 6!",
+    "explanationHtml": "TIME 1(4), TIME 2(5), TIME 5(4), TIME 7(3), TIME 9(6)이므로 <strong>4, 5, 4, 3, 6</strong>입니다.", "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (54번)",
+    "stemHtml": "2019-2 복수창구 출력표(봉사 시작: 1번 t=1(봉사4), 2번 t=2(봉사5), 3번 t=5(봉사4), 4번 t=7(봉사3))에서 <strong>4번 고객까지 출발 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "1, 4, 6, 8",
+      "4, 6, 8, 9",
+      "5, 7, 9, 10",
+      "5, 6, 10, 12"
+    ],
+    "answer": 2,
+    "okMsg": "1+4=5, 2+5=7, 5+4=9, 7+3=10 → 5, 7, 9, 10!",
+    "explanationHtml": "각 창구에서 봉사가 끝나는 시각은 <code>1+4=5</code>, <code>2+5=7</code>, <code>5+4=9</code>, <code>7+3=10</code>입니다.", "explainDiagram": "sim_queue_multi"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

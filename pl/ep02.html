@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제2화. 네 개의 왕국, 네 가지 사고방식 — 바벨의 컴파일러</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl" data-page="ep" data-ep="2">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>바벨의 컴파일러</span>
+        <span class="brand-tag">EP.02</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">2화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제2화 · 1막. 봉쇄된 언어 도시</span>
+      <h1>네 개의 왕국, 네 가지 사고방식</h1>
+      <p class="ep-subtitle">명령형·함수형·논리형·객체지향의 4대 성문. 언어의 발전 계보와 사고방식을 꿰뚫어 포맷 경고를 돌파하라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        네 개의 흑요석 성문이 거대한 굉음을 울리며 안쪽으로 닫혔다. 도윤과 유진, 민재가 성벽 안쪽 원형 회랑으로 발을 들인 직후, 천장 전체에서 붉은 레이저 격자가 그물처럼 펼쳐지며 서서히 하강하기 시작했다. 격자가 허공을 가를 때마다 오존 냄새가 코끝을 찔렀고, 성문 중앙의 붉은 타이머가 차갑게 깜박였다. <strong>03:00</strong>. 삼 분 안에 네 개의 성문을 모두 열지 못하면 회랑 전체가 포맷 광선에 휩쓸려 데이터 가루로 산산조각 날 터였다.
+      </p>
+
+      <p class="dialogue">
+        “와, 진짜 살벌하네! 형, 저 천장 내려오는 속도 봐요. 저거 닿으면 로그아웃이 아니라 진짜 영구 삭제라고요!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “민재야, 엄살 부릴 시간에 첫 번째 문 스캔이나 돌려! 강도윤, 저 네 개 성문, 바벨-OS 코어로 가는 사고방식 검증 구역 맞지?”
+      </p>
+
+      <p class="dialogue lead-m">
+        “맞아. 언어의 네 가지 패러다임을 통과해야 번역가의 탑으로 진입할 수 있어. 렉스가 방어벽으로 전용해 버린 거야. 내가 첫 번째 문부터 연다!”
+      </p>
+
+      <p>
+        도윤은 주저 없이 첫 번째 붉은 톱니 성문으로 몸을 날렸다. 성문 표면에는 거대한 톱니바퀴와 레지스터 도면이 붉은 네온으로 회전하고 있었고, 문 한가운데에 묵직한 철제 콘솔이 박혀 있었다. 폰 노이만 아키텍처에 뿌리를 둔 <span class="term">명령형 패러다임</span>의 왕국이었다. 기억장소인 변수의 상태를 할당문으로 끊임없이 바꾸어 가며, 문제를 <strong>어떻게</strong> 풀 것인지 순차적인 명령의 수행 절차로 지시하는 가장 고전적이고 강력한 사고방식.
+      </p>
+
+      <p class="dialogue lead-m">
+        “1950년대 IBM의 존 배커스가 만든 최초의 과학 계산용 고급언어 포트란부터, 사무용 레코드 구조와 영어 문장 구문을 도입한 코볼, 교육용 베이직과 구조화의 파스칼, 그리고 유닉스 운영체제를 구현해 낸 전설의 C 언어까지…… 전부 이 명령형 계보야.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “잠깐, 도윤아! 저 톱니바퀴 홈 좀 봐. 단순한 명령 나열이 아니라 상태 변수 세 개를 순서대로 덮어써야 잠금이 풀려!”
+      </p>
+
+      <p>
+        도윤은 콘솔 위에 손가락을 올렸다. 톱니 성문은 추상적인 선언이나 수식만 던져서는 꿈쩍도 하지 않았다. 머릿속으로 메모리 주소와 루프 카운터를 그려 가며, 변수 <code>gate_pressure</code>와 <code>gear_angle</code>에 값을 직접 할당하고 반복문으로 톱니를 한 칸씩 맞물리게 하는 절차적 명령열을 밀어 넣었다.
+      </p>
+
+      <p>
+        <em>철컥, 철컥— 쿠우웅!!</em>
+      </p>
+
+      <p>
+        거대한 붉은 톱니가 맞물려 돌아가며 첫 번째 흑요석 성문이 양옆으로 갈라졌다. 하지만 안도할 틈도 없이, 천장의 붉은 레이저 격자가 머리 위 삼 미터 높이까지 내려오며 뜨거운 열기를 뿜어냈다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        두 번째 관문은 차가운 은빛 기호 <code>λ</code>가 수놓아진 람다 성문이었다. 도윤이 방금 전의 기세를 몰아 콘솔에 다가가며 습관처럼 상태 변수에 값을 덮어쓰는 할당문 <code>x = x + 1</code>을 입력하려는 찰나—
+      </p>
+
+      <p>
+        <em>짝!!</em>
+      </p>
+
+      <p>
+        어둠 속에서 불쑥 뻗어 나온 가느다란 손이 도윤의 손등을 매섭게 쳐 냈다. 깜짝 놀라 고개를 돌린 도윤의 눈앞에, 동그란 안경 너머로 광기 어린 눈빛을 번뜩이는 헝클어진 머리의 여인이 서 있었다. 낡은 연구원 가운에 괄호 기호가 빼곡히 적힌 수첩을 쥔 LISP 학파 수석 연구원, <strong>이서연</strong>이었다.
+      </p>
+
+      <p class="dialogue">
+        “미쳤어요?! 그 더러운 명령형 습관 당장 버려요! 여기다 할당문 한 줄만 넣으면 상태 변경 경보 울려서 우리 다 즉사라고요!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “이서연 박사님?! 여긴 어떻게 들어오신 겁니까?”
+      </p>
+
+      <p class="dialogue">
+        “박철수 영감님이 성문 쪽으로 수석님 갔다고 해서 쫓아왔죠! 근데 오자마자 은빛 람다 문에 대고 변수 상태를 뜯어고치려 들다니, 아키텍트 체면이 말이 아니네요!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “이서연 박사님, 반가워요. 도윤이 저 인간, 급해지면 늘 C 언어 버릇부터 튀어나오거든요.”
+      </p>
+
+      <p class="dialogue">
+        “어머, 유진 씨! 역시 형식 검증 팀장답게 눈썰미가 살아 있네요. 자, 비켜요 강 수석. 이 문은 내가 열 테니까!”
+      </p>
+
+      <p>
+        이서연이 도윤을 옆으로 쓱 밀어내고 은빛 콘솔 앞에 섰다. 두 번째 왕국은 람다 대수에서 태어나 알려진 값들을 수학적 함수에 적용하고 합성하는 <span class="term">함수형 패러다임</span>—적용형 언어의 성역이었다. LISP과 스킴, ML, 하스켈로 이어지는 이 계보에서는 기억장소의 상태를 바꾸는 할당문도, 외부 환경을 오염시키는 부작용도 절대 금기였다. 오직 입력값이 같으면 언제나 같은 출력값을 돌려주는 순수 함수의 적용과 끝없는 재귀 호출만이 허용되었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “박사님, 이 잠금장치 입력 스트림이 중첩 리스트 구조예요. 반복문 <code>for</code>나 카운터 변수 없이 순수 재귀로만 꼬리까지 접어 내려가야 해요!”
+      </p>
+
+      <p class="dialogue">
+        “그게 내 전문이죠! 유진 씨, 오른쪽 괄호 짝만 놓치지 말고 맞춰 줘요! <code>car</code>랑 <code>cdr</code>로 머리 떼고 꼬리 넘기는 재귀 함수, 지금 올립니다!”
+      </p>
+
+      <p class="dialogue">
+        “우와…… 저 누나들 손가락이 안 보이는데? 형, 저 괄호 지옥 좀 봐요, 눈 돌아가겠어요!”
+      </p>
+
+      <p>
+        민재가 입을 떡 벌린 사이, 이서연과 유진의 손가락이 은빛 터미널 위에서 완벽한 이중주를 펼쳤다. 단 하나의 상태 변경도, 단 하나의 부작용도 없는 순수 수학적 함수 합성이 은빛 성문으로 흘러 들어가자, 람다 문양이 눈부신 백색광을 뿜으며 소리 없이 열렸다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        남은 시간 <strong>01:28</strong>. 붉은 레이저 격자가 이제 두 미터 앞까지 내려와 도윤의 머리카락 끝을 바짝 달구었다. 세 번째 관문은 수많은 명제와 화살표가 황금빛으로 얽혀 있는 거대한 원형 성문이었다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “세 번째는 기호 논리학에 근거한 <span class="term">논리형 패러다임</span>이다. 선언형 언어의 문이야.”
+      </p>
+
+      <p class="dialogue">
+        “오케이, 여긴 내가 할게요! 형이랑 누나는 잠깐 숨 돌려요!”
+      </p>
+
+      <p>
+        민재가 당돌하게 웃으며 커스텀 해킹 덱을 황금 콘솔에 직결했다. 문 표면에는 네 개의 패러다임 칩 슬롯이 떠 있었고, 그 옆에 렉스가 심어 둔 함정 선택지들이 반짝이고 있었다.
+      </p>
+
+      <p class="dialogue">
+        “어이없네, 렉스 녀석 잔머리 굴리는 것 좀 봐요. 논리형 대표 언어 슬롯에 <code>Java</code>를 교묘하게 끼워 놨잖아? 저거 꽂으면 바로 감전되는 함정이죠, 누나?”
+      </p>
+
+      <p class="dialogue lead-f">
+        “정확해. Java는 객체지향이지 논리형이 아니야. 논리형의 정통은 <strong>Prolog</strong> 하나뿐이야!”
+      </p>
+
+      <p>
+        민재는 주저 없이 함정 칩을 튕겨 내고 <code>Prolog</code> 커널을 활성화했다. 논리형 패러다임은 명령형처럼 문제를 어떻게 풀지 단계별 절차를 구구절절 적지 않는다. 대신 해결하고자 하는 문제가 <strong>무엇인지</strong>, 1차 술어 논리의 사실과 규칙만 선언하듯 던져 주면 내부의 추론 엔진이 스스로 역추적하며 해답을 찾아낸다.
+      </p>
+
+      <p class="dialogue">
+        “성문 경로가 연결되어 있다는 사실 네 줄, 그리고 안전 통로를 판별하는 추론 규칙 세 줄…… 끝! 자, 추론 엔진 아저씨, 알아서 답 찾아와 봐요!”
+      </p>
+
+      <p>
+        민재가 엔터를 치자 황금 성문 내부의 추론 엔진이 수천 갈래의 논리 가지를 빛의 속도로 탐색하더니 단 하나의 참 경로를 밝혀내며 <em>철컹!</em> 하고 빗장을 풀어 버렸다.
+      </p>
+
+      <p class="dialogue">
+        “하하! 세 줄 컷! 어때요, 나 데려오길 잘했죠?”
+      </p>
+
+      <p class="dialogue lead-m">
+        “잘했어, 민재야. 근데 아직 하나 남았다. 마지막 푸른 성문으로 뛰어!”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        남은 시간 <strong>00:42</strong>. 레이저 격자가 이제 허리를 숙이지 않으면 닿을 만큼 낮게 깔렸다. 네 사람은 몸을 잔뜩 웅크린 채 마지막 푸른 캡슐 성문 앞에 섰다. 성문 표면에는 투명한 구슬 모양의 모듈들이 서로 빛의 신호를 주고받으며 떠다니고 있었다.
+      </p>
+
+      <p>
+        자료형인 데이터와 그에 관련된 연산인 메서드를 하나의 껍질 안에 묶는 캡슐화, 부모의 속성을 물려받는 상속, 같은 메시지에도 객체마다 다르게 반응하는 다형성. 시뮬라와 스몰토크에서 싹터 C++과 Java로 꽃피운 <span class="term">객체지향 패러다임</span>의 성문이었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “도윤아, 내부 데이터에 직접 손대려 하지 마! 캡슐화된 객체끼리 메시지 전달 인터페이스로만 호출해야 문이 반응해!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “알아. 내가 상위 클래스 <code>Gate</code>의 공통 인터페이스로 인증 메시지를 쏠 테니까, 유진아 네가 하위 클래스 오버라이딩으로 잠금 해제를 받아 쳐!”
+      </p>
+
+      <p>
+        푸른 빛의 메시지가 캡슐 성문의 인터페이스를 정확히 타격하자, 성문 중앙에서 마지막 최종 잠금장치—다섯 개의 은빛 칩 슬롯이 솟아올랐다. 1세대 기계어와 2세대 어셈블리어를 넘어, 3세대 고급언어가 인류 역사 속에 등장한 정확한 시대순을 맞추어야만 포맷 레이저를 멈출 수 있는 최후의 관문이었다.
+      </p>
+
+      <p class="dialogue">
+        “잠깐! 칩이 엄청 많은데 순서가 헷갈려요! 형, 포트란 다음에 알골 68, 그다음 자바 다음에 C++인가요?”
+      </p>
+
+      <p class="dialogue lead-m">
+        “아니, 틀렸어! C++이 1980년대고 Java가 1990년대야. 순서가 뒤집혔어!”
+      </p>
+
+      <p>
+        레이저 격자가 머리 위 삼십 센티미터까지 내려오며 매캐한 탄내를 풍겼다. 도윤의 눈동자가 다섯 개의 슬롯과 바닥에 흩어진 연대기 칩들을 초고속으로 스캔했다.
+      </p>
+
+      <p>
+        첫 번째 조합 후보인 <code>Java → C# → Ada → Dart</code>는 명백한 함정이었다. 1970년대 말 미 국방부가 만든 Ada가 1990년대 Java보다 훨씬 먼저다. 두 번째 후보인 <code>Algol 60 → Algol 68 → Scheme → C</code> 역시 오답이었다. 유닉스를 만든 C 언어가 1972년, 스킴은 그보다 뒤인 1975년이다.
+      </p>
+
+      <p>
+        남은 유일한 정답 계보가 도윤의 시야에 선명하게 떠올랐다. 1959년 사무용의 문을 연 COBOL, 1964년 교육용 BASIC, 1970년 구조화의 기수 Pascal, 1980년대 객체지향을 결합한 C++, 그리고 1990년대 플랫폼 독립성을 완성한 Java.
+      </p>
+
+      <p class="dialogue lead-m">
+        “유진아, 민재야, 칩 던져! <strong><code>COBOL → BASIC → Pascal → C++ → Java</code></strong> 순서다!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “COBOL, BASIC 잡았어! 꽂아!”
+      </p>
+
+      <p class="dialogue">
+        “Pascal이랑 C++, 마지막 Java까지— 들어간다아악!!”
+      </p>
+
+      <p>
+        마지막 <code>Java</code> 칩이 슬롯에 박히는 순간, 붉은 레이저 격자가 도윤의 이마 위 불과 십 센티미터 앞에서 <em>삐익—!</em> 하는 날카로운 파열음과 함께 완전히 정지했다. 붉은빛이 푸른빛으로 바뀌며 거대한 푸른 성문이 마침내 활짝 열렸다.
+      </p>
+
+      <p>
+        네 사람은 거친 숨을 몰아쉬며 성문 밖 시원한 밤공기 속으로 굴러 나왔다. 안도의 한숨을 내쉬던 이서연이 안경을 고쳐 쓰며 뒤쪽 광장을 돌아보았다.
+      </p>
+
+      <p class="dialogue">
+        “후우, 수석님 덕분에 오랜만에 심장 쫄깃했네요. 자, 여기서부턴 세 분이 올라가세요. 난 광장으로 돌아가서 박철수 영감님 도와야 해요.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “박사님, 위험합니다. 광장엔 렉스의 드론이 깔려 있을 텐데요.”
+      </p>
+
+      <p class="dialogue">
+        “걱정 마요. 내 괄호 폭탄 맛 좀 보면 드론들도 재귀 늪에 빠져서 못 나올 테니까! 꼭 살아서 다시 봐요, 수석님. 유진 씨도!”
+      </p>
+
+      <p>
+        이서연이 손을 흔들며 어둠 속으로 달려가자, 도윤과 유진, 민재는 천천히 고개를 들었다. 성문 너머, 은빛 구름층을 뚫고 하늘 끝까지 솟아오른 거대한 투명 유리 탑이 위압적인 자태를 드러내고 있었다. <strong>번역가의 탑</strong>. 저 유리 탑의 꼭대기에 십만 명의 자유를 쥔 심판관 렉스 본체가 기다리고 있었다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>⚡ 도윤의 아키텍처 로그 : 2화 핵심 이론 (언어 발전 계보 · 4대 프로그래밍 패러다임)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>언어 세대 발전과 시대순</strong>: 1세대(기계어) → 2세대(어셈블리어) → 3세대(고급언어). 대표 언어 시대순은 <strong><code>COBOL → BASIC → Pascal → C++ → Java</code></strong>이다.</li>
+          <li><strong>명령형(절차형) 패러다임</strong>: 폰 노이만 아키텍처 기반. 변수(기억장소)의 상태를 할당문으로 변경하며 문제 해결 절차(How)를 순차 기술(FORTRAN, COBOL, Pascal, C).</li>
+          <li><strong>함수형 패러다임</strong>: 람다 대수 기반. 상태 변경과 부작용 없이 순수 수학적 함수의 적용과 재귀로 계산(LISP, Scheme, ML, Haskell).</li>
+          <li><strong>논리형(선언형) 패러다임</strong>: 1차 술어 논리 기반. 해결 절차 대신 사실과 규칙(What)을 선언하면 추론 엔진이 해를 탐색(Prolog).</li>
+          <li><strong>객체지향 패러다임</strong>: 데이터와 연산을 캡슐화한 객체 간의 메시지 전달, 상속과 다형성으로 시스템을 모델링(Smalltalk, C++, Java).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제2화 바벨 생존 검증 퀴즈 (언어 역사 &amp; 4대 패러다임)</h2>
+          <p class="quiz-header-desc">2화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep01.html">← 이전 화 (1화)</a>
+      <a class="btn btn-primary" href="ep03.html">다음 화 (3화) →</a>
+    </nav>
+
+    <footer>
+      바벨의 컴파일러 · 제2화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2014-2 기말 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 구성 요소들이 각각의 의미를 지닌 채 결합될 수 있어 <strong>상호 작용에 따른 부작용의 발생을 방지</strong>하는 것은 무엇인가?",
+        choices: [
+          "효율성",
+          "직교성",
+          "일관성",
+          "확장성"
+        ],
+        answer: 1,
+        okMsg: "도윤이 카페에서 냅킨 들고 써먹은 바로 그 직교성!",
+        explanationHtml: "<strong>직교성(Orthogonality)</strong>은 소수의 기본 구성 요소들이 서로 간섭하지 않고 자유롭게 조합되어 부작용을 방지하는 성질입니다."
+      },
+      {
+        source: "2014-2 출석대체 · 2016 하계 기출",
+        stemHtml: "최초의 고급 언어로 IBM의 <strong>John Backus</strong>가 중심이 되어 만든 과학 응용 목적 언어는 무엇인가?",
+        choices: [
+          "Fortran",
+          "COBOL",
+          "Algol 60",
+          "Java"
+        ],
+        answer: 0,
+        okMsg: "1950년대 삼총사의 첫 번째, Fortran!",
+        explanationHtml: "<strong>Fortran(Formula Translator)</strong>은 1950년대 IBM의 John Backus가 주도하여 개발한 최초의 과학 계산용 고급 프로그래밍 언어입니다."
+      },
+      {
+        source: "2014-2 출석대체 기출",
+        stemHtml: "프로그래밍 언어가 <strong>등장한 시대 순</strong>으로 바르게 나열된 것은?",
+        choices: [
+          "Fortran → Algol 68 → Java → C++",
+          "Java → C# → Ada → Dart",
+          "Algol 60 → Algol 68 → Scheme → C",
+          "COBOL → BASIC → Pascal → C++"
+        ],
+        answer: 3,
+        okMsg: "민재가 틀렸던 함정을 완벽히 피하셨네요!",
+        explanationHtml: "<strong>COBOL(1959/60s) → BASIC(1964) → Pascal(1970) → C++(1980s)</strong> 순서가 정확합니다. ①은 C++이 Java보다 먼저이고, ②는 Ada(70s)가 Java(90s)보다 먼저이며, ③은 C(1972)가 Scheme(1975)보다 먼저입니다."
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "Algol의 한계성을 극복한 하나의 사례로서 <strong>유닉스(Unix) 운영체제의 구현</strong>에 사용되면서 많은 가능성을 보여주었던 프로그래밍 언어는?",
+        choices: [
+          "Fortran",
+          "Java",
+          "Ada",
+          "C"
+        ],
+        answer: 3,
+        okMsg: "1970년대 시스템 프로그래밍의 전설, C 언어!",
+        explanationHtml: "<strong>C 언어</strong>는 1970년대 초 데니스 리치가 개발해 유닉스(Unix) 운영체제 구현에 사용되었으며 이후 언어들에 지대한 영향을 미쳤습니다."
+      },
+      {
+        source: "2018-2 출석대체 기출",
+        stemHtml: "사무용 언어로 <strong>레코드 구조</strong>를 도입하였고 영어 문장처럼 프로그래밍하는 언어는?",
+        choices: [
+          "Fortran",
+          "COBOL",
+          "LISP",
+          "APL"
+        ],
+        answer: 1,
+        okMsg: "사무용 + 레코드 구조 = COBOL!",
+        explanationHtml: "<strong>COBOL(Common Business-Oriented Language)</strong>은 비즈니스·사무 처리를 위해 만들어졌으며 레코드 자료형과 영어 문장에 가까운 구문이 특징입니다."
+      },
+      {
+        source: "2015-2 기말 · 2018-2 기말 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 <strong>복잡한 과정이나 구조를 표현하는 데 용이함</strong>을 의미하는 것은?",
+        choices: [
+          "일반성",
+          "직교성",
+          "표현력",
+          "확장성"
+        ],
+        answer: 2,
+        okMsg: "기말고사 2회 출제된 단골 문항입니다!",
+        explanationHtml: "<strong>표현력(Expressiveness)</strong>은 복잡한 과정이나 구조를 간결하고 용이하게 표현할 수 있는 정도를 의미합니다."
+      },
+      {
+        source: "2016-2 출석대체 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 <strong>하드웨어나 운영체제에 대해 독립적인 언어</strong>를 의미하는 것은?",
+        choices: [
+          "효율성",
+          "직교성",
+          "부분성",
+          "컴퓨터 독립성"
+        ],
+        answer: 3,
+        okMsg: "이식성(Portability)과도 직결되는 개념이죠!",
+        explanationHtml: "<strong>컴퓨터 독립성(Machine Independence)</strong>은 특정 하드웨어나 운영체제에 종속되지 않고 다양한 환경에서 실행될 수 있음을 뜻합니다."
+      },
+      {
+        source: "2018-2 출석대체 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 프로그래머가 <strong>언어의 일부만 이해해도</strong> 프로그램을 작성할 수 있음을 의미하는 것은?",
+        choices: [
+          "효율성",
+          "안전성",
+          "직교성",
+          "부분성"
+        ],
+        answer: 3,
+        okMsg: "부분성(Subsetting) 정의 정확히 기억하셨네요!",
+        explanationHtml: "<strong>부분성(Subsetting)</strong>은 언어 전체를 다 알지 못해도 일부분만 익혀 프로그램을 작성할 수 있도록 하는 설계 기준입니다."
+      },
+      {
+        source: "2017-2 기말 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 <strong>정의에 의존하여 프로그래밍 언어의 행위를 예측</strong>할 수 있음을 의미하는 것은?",
+        choices: [
+          "효율성",
+          "일반성",
+          "표현력",
+          "정확성"
+        ],
+        answer: 3,
+        okMsg: "정확성(Correctness) 기출 포인트 체크 완료!",
+        explanationHtml: "<strong>정확성</strong>은 언어의 엄밀한 정의에 따라 프로그램의 실행 행위를 명확하게 예측할 수 있음을 의미합니다."
+      },
+      {
+        source: "2017-2 출석대체 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 <strong>프로그래밍의 오류를 줄이고 이를 쉽게 발견</strong>하기 위한 것은?",
+        choices: [
+          "효율성",
+          "직교성",
+          "안전성",
+          "부분성"
+        ],
+        answer: 2,
+        okMsg: "안전성(신뢰성)까지 완벽합니다!",
+        explanationHtml: "<strong>안전성(신뢰성)</strong>은 프로그램이 오류에 빠질 가능성을 줄이고 오류를 조기에 검출할 수 있도록 하는 설계 기준입니다."
+      },
+      {
+        source: "2014-2 출석대체 · 2016-2 기말 기출",
+        stemHtml: "프로그래밍 언어의 설계 기준 중 <strong>얼마나 쉽고 빠르게 프로그램을 작성</strong>할 수 있는지를 의미하는 것은?",
+        choices: [
+          "부분성",
+          "직교성",
+          "효율성",
+          "확장성"
+        ],
+        answer: 2,
+        okMsg: "기출 2회 연속 출제 문항입니다!",
+        explanationHtml: "방송대 기출 기준에서 ‘얼마나 쉽고 빠르게 프로그램을 작성·실행할 수 있는지’는 <strong>효율성</strong>으로 출제됩니다. (최신 강의록에서는 작성 측면은 작성력, 실행 측면은 효율성으로 세분화합니다.)"
+      },
+      {
+        source: "2강 핵심 개념",
+        stemHtml: "프로그래밍 언어 평가 기준 사이의 <strong>상충(Trade-off)과 절충</strong>에 대한 설명으로 <u>틀린</u> 것은?",
+        choices: [
+          "신뢰성을 높이기 위해 검사를 늘리면 실행 효율성이 떨어질 수 있다.",
+          "작성력을 높이기 위해 기능을 많이 추가하면 가독성이 나빠질 수 있다.",
+          "안전성을 위해 제약을 늘리면 유연성이 줄어들 수 있다.",
+          "모든 평가 기준은 서로 독립적이므로 동시에 최대로 극대화할 수 있다."
+        ],
+        answer: 3,
+        okMsg: "평가 기준은 상충하므로 적절한 절충이 필수입니다!",
+        explanationHtml: "효율성↔신뢰성, 작성력↔가독성, 신뢰성↔유연성 등 평가 기준은 서로 <strong>상충</strong>할 수 있으므로 적절한 지점에서 <strong>절충</strong>해야 합니다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

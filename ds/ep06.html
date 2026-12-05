@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제6화. 괄호 없는 주문서 — 스택과 트리의 미궁</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds" data-page="ep" data-ep="6">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>스택과 트리의 미궁</span>
+        <span class="brand-tag">EP.06</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">6화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제6화 · 2막. 쌓이고 흐르는 통로</span>
+      <h1>괄호 없는 주문서</h1>
+      <p class="ep-subtitle">조준을 마친 마력 포탑. 여는 괄호의 이중 우선순위 PIS·PIE와 후위 표기식 계산으로 발사를 막아라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        스택의 탑 꼭대기 문을 밀고 나서자, 얼굴을 때리는 것은 습한 어둠이 아니라 숨이 턱 막히는 화염의 열기였다. 눈앞에 펼쳐진 공간은 거대한 지하 제련소였다. 천장 높이 매달린 쇳물 통로마다 주황빛 용암처럼 끓어오르는 마력액이 흐르고 있었고, 제련소 한가운데에는 강철로 주조된 거대한 마력 포탑과 용광로가 붉은 경고등을 번쩍이며 굉음을 토해 내고 있었다.
+      </p>
+
+      <p>
+        다행히 외곽 화물 선로를 따라 올라온 보급 마차가 제련소 입구 왼편 승강장에 덜컹거리며 멈춰 섰다. 마르코가 허겁지겁 방열포를 꺼내 마차의 지도함과 수정 상자를 덮었고, 가렌이 땀을 뻘뻘 흘리며 제련소 중앙을 노려보았다.
+      </p>
+
+      <p class="dialogue">
+        “이봐, 카엘! 저 앞 용광로 압력계가 죄다 붉은 선을 넘었어! 저게 터지면 보급 마차고 뭐고 여기 있는 놈들 전부 쇳물 샤워를 하게 생겼다고!”
+      </p>
+
+      <p>
+        카엘이 시선을 천장으로 올렸다. 쇳물 통로의 수문마다 붉은 불꽃으로 새겨진 거대한 수식 덩어리들이 줄줄이 쏟아져 내려오고 있었다. <code>A + B * C - D / E</code>, <code>A + (B - C / D) * E</code>처럼 괄호와 연산자가 뒤엉킨 <strong>중위 표기</strong> 수식들이었다. 수식 하나가 제련로 주입구에 부딪힐 때마다 <em>쿠웅—!</em> 하는 폭발음과 함께 포탑의 포신이 서서히 원정대 쪽으로 돌아갔다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “어이, 저 포탑 우리한테 조준하고 있잖아! 그냥 뛰어가서 포신부터 반으로 쪼개 버리면 안 돼?”
+      </p>
+
+      <p class="dialogue">
+        “멈춰, 세라! 포탑 외벽에 역류 결계가 걸려 있어!”
+      </p>
+
+      <p>
+        리온이 기록 석판을 펼쳐 들며 급히 세라의 앞을 가로막았다. 석판 위에서 마력 파형이 요동치고 있었다.
+      </p>
+
+      <p class="dialogue">
+        “저 제련로는 괄호가 붙어 있는 중위 표기식을 한 번에 해석하지 못해. 연산자 우선순위가 꼬인 채로 주입구에 들어가니까 압력이 폭주해서 포탑을 발사하려는 거야! 괄호 없이 왼쪽부터 차례로 처리할 수 있는 형태로 바꿔서 흘려보내야 해!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “말을 쉽게 좀 해, 안경잡이! 괄호를 없애라는 게 무슨 소리야?”
+      </p>
+
+      <p>
+        카엘이 검은 봉인 열쇠를 허리춤에 꽂고 제련로 제어반 쪽으로 몸을 낮춰 달렸다. 발밑의 철판이 신발 밑창을 뚫을 듯 뜨거웠다. 카엘의 머릿속에서 세 가지 표기 방식이 번개처럼 비교되었다.
+      </p>
+
+      <p>
+        연산자가 두 피연산자 사이에 끼어 있는 중위 표기는 사람이 눈으로 읽기엔 편하지만, 곱셈과 나눗셈, 괄호 우선순위를 따지기 위해 앞뒤를 계속 오가야 하므로 기계 제어로가 즉각 처리할 수 없다. 연산자가 피연산자 앞에 오는 <strong>전위 표기</strong>, 예컨대 <code>-+A*BC/DE</code> 같은 방식 역시 괄호는 사라지지만 왼쪽부터 흘러오는 쇳물 스트림을 곧장 스택에 밀어 넣어 계산하기엔 역방향 판독이 필요하다.
+      </p>
+
+      <p>
+        해답은 단 하나. 연산자가 두 피연산자 뒤에 붙는 <span class="term">후위 표기</span>다. 괄호가 단 하나도 필요 없고, 왼쪽에서 오른쪽으로 한 번만 훑어 내려가며 스택 하나로 기계처럼 정확하게 계산을 끝낼 수 있다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “리온, 변환로 왼쪽 슬롯 맡아! 세라는 출력 통로 옆에서 대기하고, 가렌이랑 마르코는 마차를 안전선 뒤로 빼!”
+      </p>
+
+      <p class="dialogue">
+        “알았어! 엘레나, 넌 천장 수문에서 다음 수식 떨어지는 거 미리 불러 줘!”
+      </p>
+
+      <p class="dialogue">
+        “예, 첫 번째 수식 내려옵니다! <code>A + B * C - D / E</code>입니다!”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        카엘이 변환로의 양손 레버를 움켜쥐었다. 시뻘건 문자 덩어리들이 불꽃을 튀기며 컨베이어처럼 밀려들었다. 규칙은 냉정할 만큼 명확했다. 피연산자 <code>A</code>, <code>B</code>, <code>C</code> 같은 값들은 스택에 넣지 않고 망설임 없이 곧장 출력 통로로 흘려보낸다. 오직 연산자와 괄호만이 중앙의 변환 스택으로 들어간다.
+      </p>
+
+      <p>
+        <code>A</code>가 출력 통로로 빠져나가자, 덧셈 기호 <code>+</code>가 스택 바닥에 자리를 잡았다. 곧이어 <code>B</code>가 출력되고, 곱셈 기호 <code>*</code>가 맹렬한 기세로 날아들었다.
+      </p>
+
+      <p class="dialogue">
+        “카엘, 스택 꼭대기가 <code>+</code>인데 <code>*</code>가 들어온다!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “그대로 밀어 넣어! 들어오는 <code>*</code>의 우선순위가 스택 안의 <code>+</code>보다 높아!”
+      </p>
+
+      <p>
+        변환로의 핵심은 두 가지 우선순위의 충돌이었다. 이미 스택 안에 자리 잡은 연산자의 우선순위 <strong><code>PIS</code></strong>와, 바깥에서 새로 들어오려는 연산자의 우선순위 <strong><code>PIE</code></strong>. 스택 꼭대기의 <code>PIS</code>보다 새 연산자의 <code>PIE</code>가 더 높으면 그대로 <code>push</code>해 쌓아 올리고, 반대로 <code>PIS</code>가 <code>PIE</code>보다 크거나 같으면 스택 안에 있던 놈을 먼저 <code>pop</code>해 출력 통로로 내보낸 뒤 다시 비교해야 한다.
+      </p>
+
+      <p>
+        <code>C</code>가 빠져나간 직후 뺄셈 기호 <code>-</code>가 날아오자, 카엘은 지체 없이 레버를 당겼다. 스택 꼭대기의 <code>*</code>와 그 아래 <code>+</code> 모두 <code>-</code>보다 우선순위가 높거나 같았다. <code>*</code>와 <code>+</code>가 연달아 <code>pop</code> 되어 <code>ABC*+</code>가 만들어졌고, 비로소 <code>-</code>가 스택에 들어앉았다. 이어 <code>D</code>, <code>/</code>, <code>E</code>가 차례로 처리되며 마지막에 남은 <code>/</code>와 <code>-</code>가 빠져나오자, 완성된 후위 표기식 <code>ABC*+DE/-</code>가 푸른 섬광을 내며 제련로 첫 번째 압력 밸브를 열어젖혔다.
+      </p>
+
+      <p class="dialogue">
+        “첫 번째 밸브 해제됐어! 하지만 두 번째 수식에 괄호가 잔뜩 끼어 있어! <code>A + (B - C / D) * E</code>야!”
+      </p>
+
+      <p>
+        엘레나의 다급한 외침과 함께 거대한 여는 괄호 <code>(</code>가 화염을 두르고 변환로로 돌진했다. 리온의 안경에 붉은 경고가 비쳤다.
+      </p>
+
+      <p class="dialogue">
+        “카엘, 조심해! 괄호는 일반 연산자랑 우선순위가 달라!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “알고 있어! 거듭제곱은 안팎 모두 3, 곱셈과 나눗셈은 2, 덧셈과 뺄셈은 1이지. 하지만 여는 괄호 <code>(</code>는 두 얼굴을 가졌어!”
+      </p>
+
+      <p>
+        카엘이 레버를 끝까지 밀어 올렸다. 여는 괄호 <code>(</code>는 스택 바깥에 있을 때 <strong><code>PIE</code>가 4</strong>로 모든 연산자를 압도하는 최우선 순위를 가진다. 스택 안에 어떤 연산자가 버티고 있든 누구도 막지 못하고 무조건 <code>push</code> 되어 안으로 밀고 들어간다.
+      </p>
+
+      <p>
+        그러나 일단 스택 내부에 들어앉는 순간, 여는 괄호의 <strong><code>PIS</code>는 0</strong>으로 곤두박질친다. 가장 낮은 바닥으로 깔려 버리기 때문에, 그 위로 <code>-</code>나 <code>/</code>처럼 어떤 연산자가 들어오더라도 감히 밀어내지 못하고 얌전히 깔려 있어야만 한다. 만약 내부 우선순위까지 높게 착각해 버리면, 괄호 안의 연산자들을 죄다 밖으로 튕겨 내며 제련로가 그 자리에서 폭발한다.
+      </p>
+
+      <p>
+        스택 안에 <code>+</code>와 <code>(</code>, 그리고 <code>-</code>와 <code>/</code>가 차곡차곡 쌓였고, 출력 통로로 <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>가 흘러갔다. 바로 그때, 쇠사슬을 끊을 듯한 굉음과 함께 닫는 괄호 <code>)</code>가 떨어졌다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “닫는 괄호 왔다! 짝이 맞는 여는 괄호 나올 때까지 전부 <code>pop</code>해! 그리고 두 괄호는 출력하지 말고 용광로 밖으로 폐기해!”
+      </p>
+
+      <p>
+        리온이 배출 밸브를 비틀자 스택 안에 갇혀 있던 <code>/</code>와 <code>-</code>가 차례로 튀어나와 <code>ABCD/-</code>를 이뤘고, 바닥에 깔려 있던 여는 괄호 <code>(</code>는 닫는 괄호 <code>)</code>와 부딪혀 연기처럼 소멸했다. 뒤이어 들어온 <code>*</code>와 <code>E</code>, 그리고 마지막에 남아 있던 <code>*</code>와 <code>+</code>가 차례로 빠져나가며 완벽한 후위 표기식 <code>ABCD/-E*+</code>가 제련로 안으로 흘러 들어갔다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        변환로의 굉음이 잦아드는가 싶더니, 이번에는 제련소 중앙의 마력 포탑이 눈부신 백광을 토하며 포구를 활짝 열었다. 포탑 상단의 마력판에 방금 변환된 후위 표기식들과 실제 수치 덩어리들이 겹쳐지며 마지막 카운트다운이 시작되었다.
+      </p>
+
+      <p class="dialogue">
+        “아직 안 끝났어! 변환만 하면 끝이 아니라, 완성된 후위 수식을 직접 계산해서 최종 압력값을 뽑아내야 포탑 발사가 취소돼!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “이번엔 숫자 덩어리들이 직접 날아오잖아! 좋아, 내 차례군!”
+      </p>
+
+      <p>
+        세라가 대검을 양손으로 움켜쥐고 계산 스택 슬롯 앞으로 뛰어들었다. 천장 슈트에서 불타는 숫자 구체들이 차례로 낙하했다. <code>8</code>, <code>2</code>, <code>/</code>, <code>3</code>, <code>-</code>.
+      </p>
+
+      <p class="dialogue lead-m">
+        “세라, 숫자 피연산자는 전부 스택에 <code>push</code>해! 연산자가 떨어질 때만 두 개 꺼내서 합치는 거야!”
+      </p>
+
+      <p>
+        <em>캉—! 카앙—!</em> 세라가 대검의 넓은 면으로 <code>8</code>과 <code>2</code>를 정확히 쳐 올려 계산 슬롯에 <code>push</code>했다. 바닥에 <code>8</code>이 깔리고, 그 위 <code>top</code> 자리에 <code>2</code>가 올라앉았다. 곧이어 시뻘건 나눗셈 연산자 <code>/</code>가 포탑에서 쏘아지듯 날아왔다.
+      </p>
+
+      <p>
+        세라가 망설임 없이 슬롯 레버를 당겨 두 숫자를 차례로 <code>pop</code>했다. 먼저 튀어나온 것은 맨 위에 있던 <code>2</code>였고, 두 번째로 튀어나온 것은 아래에 있던 <code>8</code>이었다. 세라가 습관처럼 먼저 손에 잡힌 <code>2</code>를 왼쪽 판에, 나중에 나온 <code>8</code>을 오른쪽 판에 올려놓으려는 바로 그 찰나—
+      </p>
+
+      <p class="dialogue lead-m">
+        “세라, 멈춰! 거꾸로야!”
+      </p>
+
+      <p>
+        카엘이 몸을 날려 세라의 팔목을 강하게 낚아챘다. 두 사람의 코앞에서 나눗셈 기호가 붉은 스파크를 튀기며 요동쳤다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “뭐야, 먼저 나온 걸 왼쪽에 놓는 거 아니었어?!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “덧셈이나 곱셈이면 상관없어! 하지만 뺄셈이랑 나눗셈은 순서가 뒤집히면 완전히 엉뚱한 값이 나와! <strong>먼저 꺼낸 값이 오른쪽 피연산자, 두 번째로 꺼낸 값이 왼쪽 피연산자</strong>야!”
+      </p>
+
+      <p>
+        세라가 숨을 들이켜며 단숨에 손목을 비틀었다. 두 번째로 꺼낸 <code>8</code>을 왼쪽에, 먼저 꺼낸 <code>2</code>를 오른쪽에 배치하자 <code>8 / 2</code>가 정확히 맞물리며 푸른 빛의 <code>4</code>로 응축되었다. 카엘이 그 결과값 <code>4</code>를 다시 계산 슬롯에 <code>push</code>했다.
+      </p>
+
+      <p>
+        이어 숫자 <code>3</code>이 <code>push</code> 되고, 마지막 뺄셈 연산자 <code>-</code>가 떨어졌다. 이번엔 세라도 실수하지 않았다. 먼저 꺼낸 <code>3</code>을 오른쪽에, 두 번째로 꺼낸 <code>4</code>를 왼쪽에 꽂아 넣어 <code>4 - 3</code>을 완성했다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “나머지 찌꺼기는 다 태워 버려! 최종값 <code>1</code>, 삽입 완료!”
+      </p>
+
+      <p>
+        <em>위이이잉— 철컥!</em>
+      </p>
+
+      <p>
+        스택에 단 하나의 최종 결과값이 남는 순간, 포구를 겨누던 마력 포탑의 시뻘건 불빛이 순식간에 차가운 청록빛으로 가라앉았다. 제련소 전체를 짓누르던 굉음이 뚝 멎고, 천장의 쇳물 수문들이 일제히 닫히며 출구 쪽 육중한 강철 문이 서서히 위로 끌어올려졌다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        세라가 대검을 땅에 짚고 거친 숨을 몰아쉬었다. 이마에서 흐른 땀방울이 뜨거운 철판 위로 떨어져 치익 소리를 내며 증발했다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “하아… 진짜, 괄호 하나 없는 주문서 만들겠다고 사람 잡네. 아까 카엘 네가 팔 안 잡았으면 나 <code>2</code> 나누기 <code>8</code>로 제련소 통째로 날려 먹을 뻔했잖아.”
+      </p>
+
+      <p class="dialogue">
+        “그래도 두 번째 뺄셈에선 완벽하게 맞췄잖아. 머리로 외우는 것보다 몸으로 한 번 겪는 게 역시 빠르군.”
+      </p>
+
+      <p>
+        리온이 안경의 김을 닦아 내며 옅게 웃었다. 가렌과 마르코도 보급 마차를 끌고 출구 쪽으로 다가왔다. 마르코가 지도함의 잠금장치를 다시 한번 확인하며 안도의 한숨을 내쉬었다.
+      </p>
+
+      <p class="dialogue">
+        “다행입니다. 열기 때문에 2·3층 정밀 지도가 그을릴까 봐 얼마나 조마조마했는지 모릅니다. 이제 이 문만 지나면 2층 후반부 통로겠군요.”
+      </p>
+
+      <p>
+        그러나 안도감은 채 다섯 걸음도 가지 못해 산산조각이 났다.
+      </p>
+
+      <p>
+        <em>쿠웅—. 쿠웅—.</em>
+      </p>
+
+      <p>
+        열린 강철 문 너머, 어둡고 기다란 복도 저편에서 바닥 전체를 울리는 규칙적이고 거대한 발소리가 다가오고 있었다. 육중한 철갑이 부딪히는 소리 사이로, 굵은 쇠사슬이 돌바닥을 긁으며 끌려오는 소름 끼치는 마찰음이 길게 이어졌다.
+      </p>
+
+      <p>
+        먼저 출구 밖으로 고개를 내밀었던 척후 엘레나가 하얗게 질린 얼굴로 뒷걸음질 치며 돌아섰다.
+      </p>
+
+      <p class="dialogue">
+        “모두 멈추세요! 앞쪽 외길 다리 건너편에서 거대한 간수 골렘이 이쪽으로 오고 있습니다!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “간수 골렘? 2층 구역 순찰병인가?”
+      </p>
+
+      <p class="dialogue">
+        “평범한 순찰이 아니에요! 아까 고블린 덱이 훔쳐 간 통행 인장의 마력 흔적을 추적하고 있는데… 온몸에서 붉은 광기가 끓어오르고 있습니다. 녀석, 배신당한 분노 때문에 눈에 뵈는 게 없는 상태예요!”
+      </p>
+
+      <p>
+        카엘의 눈빛이 차갑게 가라앉았다. 고블린 덱이 훔쳐 달아난 작은 통행 인장 하나가, 2층 회랑의 가장 완고한 파수꾼을 깨워 놓고 말았다. 어둠 너머에서 시뻘건 안광 두 점이 원정대를 향해 똑바로 고정되는 것이 보였다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>📜 리온의 기록서 : 6화 핵심 정리 (중위·전위·후위 표기식 · PIS/PIE · 후위 수식 계산)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>표기식 3종</strong>: 연산자 위치에 따라 <strong>전위</strong>(앞), <strong>중위</strong>(가운데), <strong>후위</strong>(뒤). 후위 표기식은 괄호 없이 스택으로 한 번에 계산할 수 있다.</li>
+          <li><strong>PIS vs PIE 변환 규칙</strong>: 스택 top의 우선순위(<code>PIS</code>) &lt; 새 연산자 우선순위(<code>PIE</code>)이면 <code>push</code>, 아니면 <code>pop</code> 후 출력. 여는 괄호 <code>(</code>는 <code>PIE</code> 최대, <code>PIS</code> 최소이다.</li>
+          <li><strong>후위 수식 스택 계산</strong>: 피연산자는 <code>push</code>, 연산자를 만나면 두 번 <code>pop</code>하여 <strong>나중에 꺼낸 값 (연산자) 먼저 꺼낸 값</strong> 순으로 계산한 뒤 결과를 다시 <code>push</code>한다.</li>
+        </ul>
+      
+        <div class="code-snippet">[중위 → 후위 변환 핵심: PIS(스택 내부) vs PIE(스택 외부)]
+· 비교 규칙:
+  - PIS(스택 top) &lt; PIE(들어올 연산자) → 새 연산자를 스택에 push!
+  - PIS(스택 top) ≥ PIE(들어올 연산자) → 스택에서 pop해 출력 후 다시 비교!
+· 결정적 함정 — 여는 괄호 '(':
+  - 스택 밖(PIE)에서는 최우선(무조건 push!), 스택 안(PIS)에 들어가면 최하위(0)!
+  - 닫는 괄호 ')'를 만나면 '('가 나올 때까지 pop해 출력하고 '('는 버림!
+
+[변환 예시: A + B * C - D / E]
+· 후위 표기식: A B C * + D E / -    (연산자를 피연산자 뒤에 표기)
+· 전위 표기식: - + A * B C / D E    (연산자를 피연산자 앞에 표기)
+
+[후위 표기식 스택 계산 (예: 8 2 / 3 -)]
+· 피연산자(8, 2)는 push → 연산자(/) 만나면 pop 두 번!
+· 주의: 먼저 꺼낸 값이 오른쪽 피연산자(2), 나중에 꺼낸 값이 왼쪽 피연산자(8) → 8 / 2 = 4!</div>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제6화 미궁 관문 퀴즈 (전위·후위 표기식 &amp; 스택 계산 기출)</h2>
+          <p class="quiz-header-desc">6화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep05.html">← 이전 화 (5화)</a>
+      <a class="btn btn-primary" href="ep07.html">다음 화 (7화) →</a>
+    </nav>
+
+    <footer>
+      스택과 트리의 미궁 · 제6화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2015-2 출석대체 기출",
+        stemHtml: "다음 수식 <code>A + B * C - D / E</code>를 <strong>후위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["ABC+*DE-/", "A+B*C-D/E", "-+A*BC/DE", "ABC*+DE/-"],
+        answer: 3,
+        okMsg: "((A + (B*C)) - (D/E)) → ABC*+DE/-!",
+        explanationHtml: "우선순위에 따라 <code>(B*C)</code>는 <code>BC*</code>, <code>A</code>와 더해 <code>ABC*+</code>, <code>(D/E)</code>는 <code>DE/</code>, 마지막 뺄셈으로 <strong>ABC*+DE/-</strong>가 됩니다."
+      },
+      {
+        source: "2018-2 출석대체 기출",
+        stemHtml: "다음 수식 <code>A + B * C - D / E</code>를 <strong>전위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["ABC+*DE-/", "A+B*C-D/E", "ABC*+DE/-", "-+A*BC/DE"],
+        answer: 3,
+        okMsg: "연산자를 피연산자 앞으로 보내면 -+A*BC/DE!",
+        explanationHtml: "<code>((A + (B*C)) - (D/E))</code>에서 연산자를 앞으로 옮기면 <strong>-+A*BC/DE</strong>입니다."
+      },
+      {
+        source: "2013-2 기말 기출",
+        stemHtml: "스택에서의 우선순위(PIS)와 수식에서의 우선순위(PIE) 값이 <strong>바르게 짝지어진</strong> 것은?",
+        choices: [
+          "↑(1,3), */(2,2), +-(3,1), ((4,0)",
+          "↑(3,3), */(2,2), +-(1,1), ((0,4)",
+          "↑(3,3), */(2,2), +-(1,1), ((4,4)",
+          "↑(2,2), */(3,3), +-(1,1), ((0,4)"
+        ],
+        answer: 1,
+        okMsg: "여는 괄호 ( 는 들어올 때 PIE=4, 스택 안 PIS=0!",
+        explanationHtml: "거듭제곱 3/3, 곱셈·나눗셈 2/2, 덧셈·뺄셈 1/1이며, 여는 괄호는 들어올 때 <strong>PIE=4</strong>, 스택 안에서는 <strong>PIS=0</strong>입니다.", explainDiagram: "ds_stack"
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "수식 <code>K + (N - R) * D / S</code>를 <strong>후위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["KNR-DS*/+", "KNR-D*S/+", "KNR-+DS*/", "KNR-+D*S/"],
+        answer: 1,
+        okMsg: "*와 /는 좌결합이므로 (N-R)*D 먼저 → KNR-D*S/+!",
+        explanationHtml: "<code>(N-R)</code> → <code>NR-</code>, <code>*D</code> → <code>NR-D*</code>, <code>/S</code> → <code>NR-D*S/</code>, 마지막 <code>+</code> → <strong>KNR-D*S/+</strong>입니다."
+      },
+      {
+        source: "2019-2 출석대체 기출",
+        stemHtml: "수식 <code>A - B + K / D</code>의 <strong>후위 표기</strong>로 옳은 것은?",
+        choices: ["AB-KD/+", "-A/+BKD", "ABKD/+-", "/A-+BKD"],
+        answer: 0,
+        okMsg: "(A-B) + (K/D) → AB-KD/+!",
+        explanationHtml: "<code>-</code>와 <code>+</code>는 좌결합이므로 <code>(A-B)</code>가 <code>AB-</code>, <code>(K/D)</code>가 <code>KD/</code>, 합쳐서 <strong>AB-KD/+</strong>입니다."
+      },
+      {
+        source: "2013-2 출석대체 기출",
+        stemHtml: "수식 <code>A * B + C / D * E</code>를 <strong>후위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["AB*CED/*+", "AB*CD/E*+", "AC*B*E/D+", "AC+BE*D/*"],
+        answer: 1,
+        okMsg: "(A*B) + ((C/D)*E) → AB*CD/E*+!",
+        explanationHtml: "<code>A*B</code> → <code>AB*</code>, <code>C/D</code> → <code>CD/</code>, <code>*E</code> → <code>CD/E*</code>, 마지막 <code>+</code> → <strong>AB*CD/E*+</strong>입니다."
+      },
+      {
+        source: "2018 하계 기출",
+        stemHtml: "수식 <code>A - B / C - D * E</code>의 <strong>후위 표기식</strong>으로 옳은 것은?",
+        choices: ["ABC/-DE*-", "ABCDE/-*-", "ABC/-*-DE", "-*ABC/-DE"],
+        answer: 0,
+        okMsg: "(A - (B/C)) - (D*E) → ABC/-DE*-!",
+        explanationHtml: "<code>A - (B/C)</code>가 <code>ABC/-</code>, <code>D*E</code>가 <code>DE*</code>, 마지막 <code>-</code>를 붙여 <strong>ABC/-DE*-</strong>입니다."
+      },
+      {
+        source: "2011-2 출석대체 기출",
+        stemHtml: "중위 표기식 <code>A + (B - C / D) * E</code>를 <strong>후위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["ABCD/-+E*", "AB+CD/-E*", "ABCD/-E*+", "ABCD+/-E*"],
+        answer: 2,
+        okMsg: "괄호 안 B-(C/D) → BCD/-, *E → BCD/-E*, +A → ABCD/-E*+!",
+        explanationHtml: "괄호 내부 <code>BCD/-</code>에 <code>E*</code>를 곱한 뒤 <code>A</code>와 더하므로 <strong>ABCD/-E*+</strong>입니다."
+      },
+      {
+        source: "2010-2 기말 기출",
+        stemHtml: "수식 <code>H * (B + Y) / D - T</code>를 <strong>후위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["HBY+*D/-T", "H*BY+D/T-", "HBY*+D/T-", "HBY+*D/T-"],
+        answer: 3,
+        okMsg: "((H*(B+Y))/D) - T → HBY+*D/T-!",
+        explanationHtml: "<code>B+Y</code>→<code>BY+</code>, <code>H*</code>→<code>HBY+*</code>, <code>/D</code>→<code>HBY+*D/</code>, <code>-T</code>→<strong>HBY+*D/T-</strong>입니다."
+      },
+      {
+        source: "2018-2 기말 기출",
+        stemHtml: "수식 <code>A + B + C * D</code>를 <strong>전위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["++AB*CD", "ABCD++*", "++*ABCD", "AB+B+C*"],
+        answer: 0,
+        okMsg: "((A + B) + (C * D)) → ++AB*CD!",
+        explanationHtml: "<code>(A+B)</code>는 <code>+AB</code>, <code>(C*D)</code>는 <code>*CD</code>, 둘을 더하면 <strong>++AB*CD</strong>입니다."
+      },
+      {
+        source: "2012-2 기말 기출",
+        stemHtml: "수식 <code>A - (B + K) / D</code>를 <strong>전위 표기식</strong>으로 바르게 나타낸 것은?",
+        choices: ["-A+BK/D", "-A+/BKD", "-A/+BKD", "A-/+BKD"],
+        answer: 2,
+        okMsg: "A - ((B+K)/D) → -A/+BKD!",
+        explanationHtml: "<code>B+K</code>→<code>+BK</code>, <code>/D</code>→<code>/+BKD</code>, <code>A-</code>→<strong>-A/+BKD</strong>입니다."
+      },
+      {
+        source: "2019-2 기말 기출",
+        stemHtml: "스택을 이용해 <code>A + B * C</code>를 후위 표기식으로 변환할 때, <code>A, +, B, *, C</code>를 읽는 동안 <strong>스택의 변화(바닥→위)</strong>로 옳은 것은?",
+        choices: [
+          "[빈 스택] → [+] → [+] → [+, *] → [+, *]",
+          "[A] → [+] → [B] → [*] → [C]",
+          "[빈 스택] → [+] → [+] → [*, +] → [*, +]",
+          "[+] → [+, *] → [A, B, C] → [빈 스택]"
+        ],
+        answer: 0,
+        okMsg: "피연산자는 바로 출력, 연산자 + 위에 우선순위 높은 *가 쌓입니다!",
+        explanationHtml: "피연산자 <code>A, B, C</code>는 스택에 넣지 않고 즉시 출력하며, <code>+</code> 위에 우선순위가 높은 <code>*</code>가 쌓여 <code>[+, *]</code>가 됩니다.", explainDiagram: "ds_stack"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

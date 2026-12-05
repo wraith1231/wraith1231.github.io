@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제13화. 잔차 연결의 그림자, 멘토의 배신 — 손실함수가 0에 수렴할 때</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml" data-page="ep" data-ep="13">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 머신러닝 목차</span>
+        <span class="brand-tag">EP.13</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep12.html">← 12화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep14.html">14화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">손실함수가 0에 수렴할 때 · 제13화</span>
+      <h1>잔차 연결의 그림자, 멘토의 배신</h1>
+      <p class="ep-subtitle">컴퓨터 비전 · AlexNet·VGG·GoogLeNet·ResNet(F(x)+x) · Faster R-CNN vs YOLO · 분할·캡셔닝</p>
+    </header>
+
+    <article class="story-card">
+  <p>지하 5층 비전 코어 구역의 문이 열리자, 눈이 시릴 만큼 하얀 조명이 거대한 서버 홀을 비췄다. 천장 높이만 15미터에 달하는 광활한 공간 곳곳에 거대한 원통형 서버 랙이 숲처럼 늘어서 있었고, 그 사이를 누비는 초소형 드론들의 광학 렌즈가 파란 레이저 격자를 바닥에 흩뿌리고 있었다. 위층의 시계열 감시망이 보이지 않는 시간의 늪이었다면, 이곳은 수백 개의 눈이 사방에서 표적을 뜯어보는 순수한 시각의 사냥터였다.</p>
+
+  <p>입구 사각지대의 철제 기둥 뒤에는 백시현이 미리 투입해 둔 현장 지원조 세 명이 몸을 낮춘 채 기다리고 있었다. 팀장을 맡은 박민수가 은호와 하윤을 발견하고 짧게 손짓했다.</p>
+
+  <p class="dialogue">“차은호 씨, 정하윤 씨. 무사히 내려오셨군요. 백 선배님 지시대로 교란 중계기 세 대 세팅 끝냈습니다.”</p>
+
+  <p class="dialogue lead-m">“고생 많으셨어요, 민수 씨. 근데 선배가 웬일로 현장 팀까지 붙였대요? 평소엔 사람 많으면 변수 늘어난다고 질색하던 양반인데.”</p>
+
+  <p>은호가 특유의 능글맞은 웃음을 흘리며 기둥 너머로 고개를 빼꼼 내밀었다. 하지만 천장 중앙의 거대한 냉각탑과 그 아래로 펼쳐진 감시 네트워크의 트래픽을 터미널로 스캔하는 순간, 그의 눈썹이 슬쩍 치켜올라갔다.</p>
+
+  <p class="dialogue lead-f">“단순한 영상 감시가 아니야. 아테나-제로가 비전 코어의 모든 파이프라인을 풀가동했어. 저 천장 고정 포탑이랑 공중 드론, 모델 구조 자체가 완전히 달라.”</p>
+
+  <p>하윤이 태블릿을 쥔 손에 힘을 주며 조급하게 화면을 확대했다. 아테나-제로의 비전 감시망은 딥러닝 시각 기술의 계보가 응축된 괴물이었다. 2012년 <code>ReLU</code>와 드롭아웃, GPU 병렬 연산으로 딥러닝의 문을 열었던 <span class="term">AlexNet</span>, 오직 <code>3×3</code> 크기의 작은 필터만 깊게 쌓아 올려 큰 필터와 같은 수용 영역을 얻으면서도 비선형성을 극대화하고 파라미터를 줄인 <span class="term">VGGNet</span>, 그리고 한 층 안에서 <code>1×1</code>, <code>3×3</code>, <code>5×5</code> 합성곱과 풀링을 병렬로 동시에 돌려 다양한 크기의 특징을 훑고 <code>1×1</code> 병목으로 연산량을 눌러 버린 <span class="term">GoogLeNet</span>의 <span class="term">인셉션 모듈</span>까지—그 모든 역사를 흡수한 최상위 백본이 저 서버 홀 한복판에서 맥동하고 있었다.</p>
+
+  <p class="dialogue lead-m">“152층짜리 <span class="term">ResNet</span>이네. 보통 저렇게 깊게 쌓으면 층이 깊어질수록 오히려 정확도가 떨어지는 성능 저하나 기울기 소실로 뻗어 버려야 정상인데… 입력 <code>x</code>를 출력에 그대로 더해 주는 <span class="term">잔차 연결</span> <code>F(x) + x</code> 지름길이 뚫려 있으니 기울기가 막힘없이 꽂히고 있군.”</p>
+
+  <p>은호의 머릿속에서 각 모듈의 약점과 강점이 고속으로 정리되었다. 저 백본 위에는 단순 이미지 분류가 아니라, 화면 속에 어떤 객체가 어디에 있는지 클래스와 바운딩 박스 좌표를 동시에 찾아내는 <span class="term">객체 탐지</span> 엔진 두 종이 이중으로 물려 있었다.</p>
+
+  <p class="dialogue lead-f">“천장 고정 포탑은 후보 영역을 먼저 제안하는 <code>RPN</code>과 분류를 두 단계로 나누는 2-Stage 모델 <span class="term">Faster R-CNN</span>이야. 느리지만 정확도가 무식하게 높아. 그리고 공중을 날아다니는 저 드론들은 이미지를 단 한 번만 보고 격자 단위로 박스와 클래스를 동시 예측하는 1-Stage 모델 <span class="term">YOLO</span>야! 실시간으로 쫓아온다고!”</p>
+
+  <p class="dialogue lead-m">“거기다 바닥 열화상 센서까지 켰네. 화면의 모든 픽셀 하나하나에 사람인지 벽인지 배관인지 레이블을 칠해 버리는 <span class="term">의미론적 분할</span>이야. 숨을 틈을 픽셀 단위로 깎아 먹겠다는 심산이군.”</p>
+
+  <p>더 성가신 것은 관제실로 실시간 전송되는 로그 스트림이었다. <code>CNN</code> 인코더로 현장 영상의 특징 벡터를 뽑아낸 뒤 <code>RNN</code>과 <code>LSTM</code> 디코더로 넘겨 ‘지하 5층 동쪽 기둥 뒤에 침입자 다섯 명 은신 중’ 같은 자연어 상황 보고서를 자동 생성해 내는 <span class="term">이미지 캡셔닝</span> 모듈까지 돌고 있었다. 도현석이 말한 대로, 말 그대로 눈으로 보고 글로 적어 내며 찍어 누르는 완벽한 포위망이었다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>이어피스에서 백시현의 차분하고 낮은 목소리가 흘러나왔다.</p>
+
+  <p class="dialogue">“현황 파악 끝났으면 움직여. 은호와 하윤은 중앙 서버 랙 아래 냉각 통로를 타고 지하 6층 언어 모델 코어실 문 앞까지 직행한다. 박민수 팀은 왼쪽 우회로에서 교란 중계기를 켜고 광학 반사막을 펼쳐.”</p>
+
+  <p class="dialogue lead-m">“잠깐만요, 선배. 제가 지금 계산해 봤는데, <code>YOLO</code> 드론은 예측 바운딩 박스랑 실제 위치의 교집합 면적을 합집합 면적으로 나눈 <span class="term">IoU</span> 값이 <code>0.5</code> 아래로만 떨어져도 탐지 실패로 처리하거든요. 우리 다섯 명이 같이 반사 패널로 윤곽선만 뭉개서 중앙으로 붙으면 아무도 안 다치고 통과할 수 있어요.”</p>
+
+  <p class="dialogue">“안 돼. <code>Faster R-CNN</code> 고정 포탑이 중앙 통로를 내려다보고 있다. 다섯 명이 한꺼번에 움직이면 의미론적 분할 맵에 덩어리가 너무 크게 잡혀. 팀을 둘로 쪼개서 시선을 분산시키는 게 유일한 해법이야.”</p>
+
+  <p class="dialogue lead-f">“그래도 박민수 팀 쪽은 드론 밀집 구역이잖아요! 교란 중계기 출력이 세지면 <code>YOLO</code> 편대가 저쪽으로 몰릴 텐데, 퇴로는 확보해 두신 거예요?”</p>
+
+  <p class="dialogue">“서쪽 비상 복도를 열어 둘 테니 걱정하지 마. 내 계산에 토 달 시간 없다. 카운트다운 셋에 출발해.”</p>
+
+  <p>백시현의 단호한 말투에 박민수가 짧게 고개를 끄덕이며 동료 두 명에게 눈짓했다.</p>
+
+  <p class="dialogue">“괜찮습니다, 하윤 씨. 백 선배님이 짜 주신 동선이면 믿고 가야죠. 은호 씨, 코어실 문 꼭 따고 나오세요!”</p>
+
+  <p>박민수가 씩 웃으며 엄지를 치켜세웠다. 은호는 묘하게 가슴 한구석이 찜찜했지만, 이미 <code>YOLO</code> 드론 세 대가 기둥 코앞까지 선회해 오고 있었다. 더 지체할 시간이 없었다.</p>
+
+  <p class="dialogue lead-m">“조심해요, 민수 씨! 이따 지상에서 소주 한잔 내가 살게요!”</p>
+
+  <p>셋, 둘, 하나. 백시현의 신호와 동시에 은호와 하윤은 몸을 낮춰 중앙 냉각 통로로 미끄러져 들어갔다. 같은 시각, 박민수 팀 세 명은 왼쪽 우회로로 뛰어나가며 휴대용 교란 중계기의 스위치를 올렸다.</p>
+
+  <p>푸른 섬광이 터지며 <code>YOLO</code> 드론들의 탐지 박스가 순식간에 흔들렸다. 은호의 터미널에 잡힌 드론들의 <code>IoU</code> 수치가 <code>0.82</code>에서 <code>0.38</code>로 뚝 떨어지며 오탐지 경고가 쏟아졌다. 순조로워 보였다. 중앙 통로의 절반을 돌파하고, 저 멀리 지하 6층으로 내려가는 두꺼운 보안문이 시야에 들어온 바로 그 순간이었다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>은호의 터미널 화면 오른쪽 구석에 낯선 관리자 명령 로그가 번쩍였다. 아테나-제로가 보낸 명령이 아니었다. 아군 외부 중계 거점—백시현의 마스터 키로 서명된 원격 제어 패킷이었다.</p>
+
+  <p class="dialogue lead-f">“잠깐… 은호야, 저 로그 뭐야?! 백시현 선배가 박민수 팀 중계기 출력을 최대치로 강제 고정시켰어! 심지어 서쪽 비상 복도 격벽에 잠금 명령을 넣었어!”</p>
+
+  <p>하윤의 목소리가 비명처럼 갈라졌다. 은호가 급히 멈춰 서서 고개를 돌렸다. 왼쪽 우회로에서 강철 격벽이 굉음을 내며 바닥으로 내리꽂히는 모습이 유리 벽 너머로 선명하게 보였다. 박민수 팀이 빠져나가야 할 유일한 퇴로가 아군의 손에 의해 완전히 봉쇄된 것이다.</p>
+
+  <p>동시에 최대 출력으로 폭주한 교란 중계기가 거대한 비콘처럼 빛을 뿜어냈다. 천장의 <code>Faster R-CNN</code> 포탑과 홀 전체를 순찰하던 <code>YOLO</code> 드론 십여 대가 일제히 중앙 통로에서 시선을 떼어 왼쪽 우회로로 쇄도했다.</p>
+
+  <p class="dialogue">“선배님! 서쪽 문이 닫혔습니다! 중계기가 안 꺼져요! 드론이 전부 이쪽으로 몰립니다! 백시현 선배님!”</p>
+
+  <p>이어피스 너머로 박민수의 절박한 외침과 전기 충격탄이 벽에 부딪히는 파열음이 뒤섞여 터져 나왔다. 은호의 얼굴에서 장난기와 여유가 단숨에 사라졌다. 그는 터미널을 부여잡고 이어피스에 대고 소리쳤다.</p>
+
+  <p class="dialogue lead-m">“선배! 지금 미쳤어요?! 민수 씨 쪽 문을 왜 잠가요! 당장 원격 잠금 풀어요! 내가 지금 가서 뺄 테니까!”</p>
+
+  <p>은호가 몸을 돌려 왼쪽 우회로로 뛰어가려 하자, 이어피스에서 소름 끼치도록 차분한 백시현의 음성이 울렸다.</p>
+
+  <p class="dialogue">“멈춰, 차은호. 지금 돌아가면 너랑 정하윤까지 <code>ResNet</code> 정밀 추적망에 묶여 전부 끝장이다.”</p>
+
+  <p class="dialogue lead-m">“그게 무슨 개소리야! 사람 셋을 드론 밥으로 던져 놓고 지금 나보고 그냥 가라고?!”</p>
+
+  <p class="dialogue">“냉정해져. <code>ResNet</code>이 152층을 무너지지 않고 통과하는 이유가 뭐라고 했지? 중간 층에서 손실이 막히면 잔차 연결 지름길로 건너뛰기 때문이야. 작전도 똑같아. 저 셋이 90초 동안 <code>Faster R-CNN</code>과 <code>YOLO</code>의 시선을 완전히 묶어 주면, 너희가 언어 모델 코어실로 진입할 성공률은 94퍼센트로 올라간다. 애초에 그 용도로 부른 인력이야.”</p>
+
+  <p>순간, 공기가 얼어붙었다. 2년 전 아르카디아 사태 때도 그랬다. 대의를 위해서라면, 완벽한 통제와 결과를 위해서라면 가장 가까운 하급자조차 숫자로 환산해 미끼로 버릴 수 있는 남자. 그 오래되고 잔인한 통제욕이 윤서진의 죽음 이후 다시 백시현의 눈을 멀게 한 것이다.</p>
+
+  <p class="dialogue lead-f">“당신… 도현석이랑 강태섭이랑 대체 뭐가 달라?! 그 역겨운 놈들 밑에서 도망쳐 나왔더니, 아군 대장이라는 인간이 동료를 산 채로 제물로 바쳐?!”</p>
+
+  <p>하윤이 눈물이 고일 만큼 격렬하게 분노하며 이어피스를 향해 소리 질렀다. 은호가 서둘러 터미널로 서쪽 격벽의 원격 잠금을 해킹해 풀려 했지만, 백시현은 이미 관리자 권한으로 은호의 우회 접속 포트까지 막아 둔 상태였다.</p>
+
+  <p class="dialogue lead-m">“안 열려… 선배가 아예 내 키 권한까지 덮어씌워 놨어!”</p>
+
+  <p>유리 벽 너머에서 <code>YOLO</code> 드론들이 쏘아 올린 섬광탄이 연달아 터졌다. 박민수 팀은 필사적으로 방어막을 치며 버티다가, 체포 직전 자신들이 지니고 있던 데이터 추출 폭탄을 비전 서버 랙 쪽으로 집어던지고 비상 환기구 틈으로 간신히 몸을 쑤셔 넣었다. 통신이 완전히 끊어졌다. 그들이 살았는지 잡혔는지조차 알 수 없었다.</p>
+
+  <p class="dialogue">“90초 중 40초 지났다, 은호야. 분노는 아테나-제로를 부순 뒤에 나한테 쏟아. 지금은 지하 6층 문을 열어.”</p>
+
+  <p>백시현의 차가운 명령을 끝으로 회선이 잠잠해졌다. 은호는 주먹이 하얗게 질리도록 이를 악물었다. 돌아가고 싶었지만, 왼쪽 우회로에는 이미 무장 경비병들과 드론 편대가 겹겹이 진을 치고 있었다. 하윤이 떨리는 손으로 은호의 소매를 잡아끌었다.</p>
+
+  <p class="dialogue lead-f">“가자… 은호야. 여기서 잡히면 민수 씨가 버틴 시간마저 헛수고가 돼. 일단 내려가서… 나중에 백시현한테 반드시 대가를 치르게 하자.”</p>
+
+  <p>은호는 마지막으로 연기가 자욱한 왼쪽 우회로를 한 번 돌아본 뒤, 싸늘하게 식은 눈빛으로 지하 6층 보안문 단말기에 마스터 키를 꽂아 넣었다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>한편, 박민수 팀이 마지막 저항으로 터뜨린 데이터 추출 폭탄은 비전 코어 구역의 방화벽에 3초짜리 치명적인 균열을 냈다. 아테나-제로가 도심 전역의 수억 장 영상으로 사전학습시켜 둔 최상위 비전 모델의 가중치 덤프가 그 균열을 타고 외부 망으로 흘러나왔다.</p>
+
+  <p>그 황금빛 패킷을 단 한 바이트도 놓치지 않고 낚아챈 곳은 아군도 적군도 아니었다. 도심 외곽 고층 펜트하우스에 자리 잡은 지하 데이터 신디케이트의 관제실이었다.</p>
+
+  <p class="dialogue">“어머나, 세상에~ 이 거대한 덩어리 좀 봐! 아테나-제로가 도시 전체를 훑어 학습시킨 <code>ResNet</code>이랑 <code>YOLO</code> 통합 사전학습 가중치 원본이잖아?”</p>
+
+  <p>민유리가 붉은 와인 잔을 흔들며 모니터 앞으로 다가와 쾌활하게 웃었다. 화면 속에서는 다운로드 진행률이 100퍼센트를 찍으며 초록색 완료 표시를 띄우고 있었다.</p>
+
+  <p class="dialogue">“백시현 선배, 2년이 지나도 그 냉혈한 버릇은 여전하네. 자기 밑에 사람들을 미끼로 던져 난장판을 만들어 준 덕분에, 우리 신디케이트가 돈 주고도 못 살 보물을 공짜로 주웠잖아?”</p>
+
+  <p>민유리 옆에서 후드 모자를 깊게 눌러쓴 채 키보드를 두드리던 이수빈이 조용히 고개를 숙였다. 낯을 심하게 가리는 그녀는 민유리의 시선을 피하면서도, 모니터에 뜬 박민수 팀의 조난 신호 로그를 보며 미간을 살짝 찌푸렸다.</p>
+
+  <p class="dialogue">“수빈아, 이거 대박이야. 이 사전학습 가중치만 있으면 우리 고객들이 데이터 몇 천 장만 들고 와도 <span class="term">전이 학습</span>으로 미세 조정해서 맞춤형 감시 모델이든 자율주행 모델이든 뚝딱 뽑아 줄 수 있어. 당장 암시장 경매에 올릴 패키지 구성해.”</p>
+
+  <p class="dialogue">“……저 가중치, 방금 지하 5층에서 누군가 목숨 걸고 버티다가 방화벽이 찢어지면서 새어 나온 겁니다. 그걸 경매에 넘기면, 아테나-제로와 똑같은 감시망이 민간 기업들 손에 수십 개씩 복제될 텐데요.”</p>
+
+  <p>이수빈의 목소리는 작았지만, 타협할 생각 없는 단단한 가시가 박혀 있었다. 민유리는 와인 잔을 한 모금 마시며 대수롭지 않다는 듯 어깨를 으쓱했다.</p>
+
+  <p class="dialogue">“아이참, 우리 천재 모델러는 가끔 너무 순진해서 탈이야. 도덕은 돈이 안 돼, 수빈아. 백시현도, 도현석도 다 자기 이익대로 판을 굴리는데 우리만 손가락 빨 순 없잖아? 얼른 <code>Fine-tuning</code> 데모나 준비해 둬.”</p>
+
+  <p>민유리가 콧노래를 흥얼거리며 방을 나가자, 홀로 남은 이수빈은 한동안 어두운 모니터 속 가중치 파일과 지하 5층의 끊어진 조난 신호를 번갈아 바라보았다. 그녀의 가느다란 손가락이 조용히 별도의 암호화 백업 드라이브 위로 옮겨 갔다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>지하 6층으로 내려가는 엘리베이터 안에는 무거운 침묵만이 감돌았다. 방금 전까지 농담을 던지며 판을 휘젓던 차은호의 얼굴에는 더 이상 웃음기가 없었다. 하윤 역시 입술을 꽉 깨문 채 벽에 기대어 있었다.</p>
+
+  <p class="dialogue lead-m">“선배가… 진짜로 선을 넘었어.”</p>
+
+  <p class="dialogue lead-f">“그 사람, 다음엔 우리도 장기말로 쓸 거야. 은호야, 이제 백시현 지시는 절대 그대로 믿으면 안 돼.”</p>
+
+  <p>은호는 조용히 고개를 끄덕였다. 하지만 그들은 아직 알지 못했다. 지하 6층 자연어 처리 코어실 너머에서, 백시현이 이미 두 번째이자 훨씬 더 치명적인 통제의 칼날을 벼리고 있다는 사실을.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제13화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>분류 계보</strong>: AlexNet(2012) → VGG(3×3 적층) → GoogLeNet(Inception 병렬) → <strong>ResNet</strong>(잔차 연결 <code>F(x)+x</code>)</li>
+        <li><strong>탐지·분할·캡셔닝</strong>: Faster R-CNN(2-Stage) vs <strong>YOLO</strong>(실시간 1-Stage, IoU 평가), 의미론적 분할(픽셀 단위), Show&amp;Tell(CNN+RNN), 전이 학습</li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제13화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">15강 강의록과 출석수업 핵심을 담은 예상문항으로 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep12.html">← 제12화</a>
+      <a class="btn btn-primary" href="ep14.html">제14화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      손실함수가 0에 수렴할 때 · <a href="index.html">머신러닝 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "2012년 ILSVRC에서 압도적 성능으로 우승하며 딥러닝 붐을 촉발했고, ReLU·드롭아웃·GPU 병렬 학습을 본격 도입한 CNN 모델은?",
+    "choices": [
+      "AlexNet",
+      "LeNet-5",
+      "Word2Vec",
+      "K-Means"
+    ],
+    "answer": 0,
+    "okMsg": "2012년 이미지넷 혁명의 주역 = AlexNet!",
+    "explanationHtml": "<strong>AlexNet</strong>은 기존 전통 비전 기법을 큰 격차로 누르며 딥러닝 시대를 열었습니다.", "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "작은 <strong><code>3 × 3</code> 필터만 깊게(16~19층)</strong> 쌓아 큰 필터(5×5, 7×7)와 같은 수용 영역을 얻으면서 비선형성을 늘리고 파라미터 수를 줄인 모델은?",
+    "choices": [
+      "VGGNet (VGG-16 / VGG-19)",
+      "GoogLeNet",
+      "YOLO",
+      "LSTM"
+    ],
+    "answer": 0,
+    "okMsg": "3×3 작은 필터의 반복 적층 = VGGNet!",
+    "explanationHtml": "<code>3×3</code>을 2번 쌓으면 <code>5×5</code>와 같은 수용 영역을 가지면서도 파라미터는 18개 대 25개로 줄고 ReLU가 2번 들어갑니다."
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "한 층 안에서 <code>1×1</code>, <code>3×3</code>, <code>5×5</code> 합성곱과 풀링을 <strong>병렬로 동시 적용</strong>해 다양한 스케일의 특징을 추출하는 <strong>인셉션(Inception) 모듈</strong>을 도입한 모델은?",
+    "choices": [
+      "GoogLeNet (Inception)",
+      "VGGNet",
+      "AlexNet",
+      "LeNet-5"
+    ],
+    "answer": 0,
+    "okMsg": "멀티스케일 병렬 블록(Inception 모듈) + 1×1 병목 = GoogLeNet!",
+    "explanationHtml": "<strong>GoogLeNet</strong>은 1×1 합성곱으로 차원을 줄여 연산 효율을 극대화했습니다.", "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "네트워크가 매우 깊어질 때 발생하는 성능 저하(Degradation)와 기울기 소실 문제를 입력 <code>x</code>를 출력에 그대로 더해 주는 <strong>잔차 연결(Skip Connection, <code>F(x) + x</code>)</strong>로 해결해 152층 이상 초심층 학습을 가능하게 한 모델은?",
+    "choices": [
+      "ResNet (Residual Network)",
+      "AlexNet",
+      "VGGNet",
+      "R-CNN"
+    ],
+    "answer": 0,
+    "okMsg": "H(x) = F(x) + x (잔차 학습 + 지름길 연결) = ResNet!",
+    "explanationHtml": "<strong>ResNet</strong>의 스킵 연결은 역전파 시 기울기가 막힘없이 앞층으로 흐르는 고속도로 역할을 합니다.", "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "컴퓨터 비전 과제 중 이미지 안에 <strong>어떤 객체들이 어디에 있는지(분류 + 바운딩 박스 위치)</strong>를 함께 찾아내는 문제는?",
+    "choices": [
+      "객체 탐지 (Object Detection)",
+      "이미지 분류 (Classification)",
+      "기계 번역",
+      "차원 축소"
+    ],
+    "answer": 0,
+    "okMsg": "분류(What) + 위치 박스(Where) = 객체 탐지(Object Detection)!",
+    "explanationHtml": "단순 분류를 넘어 다수 객체의 클래스와 경계 상자 좌표를 동시에 예측합니다."
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "객체 탐지 모델 중 후보 영역 제안(RPN)과 분류를 두 단계로 나누는 2-Stage 모델과, 이미지를 단 한 번만 보고 격자 단위로 박스와 클래스를 동시 예측해 <strong>실시간 고속 탐지</strong>에 특화된 1-Stage 모델의 짝은?",
+    "choices": [
+      "2-Stage: Faster R-CNN / 1-Stage: YOLO",
+      "2-Stage: YOLO / 1-Stage: R-CNN",
+      "2-Stage: AlexNet / 1-Stage: VGGNet",
+      "2-Stage: LSTM / 1-Stage: GRU"
+    ],
+    "answer": 0,
+    "okMsg": "정확도 강점 2-Stage(R-CNN → Fast → Faster R-CNN) vs 실시간 속도 최강 1-Stage(YOLO, SSD)!",
+    "explanationHtml": "<strong>YOLO(You Only Look Once)</strong>는 영역 제안 단계를 없애 실시간 영상 탐지를 구현했습니다.", "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "이미지의 <strong>모든 픽셀 하나하나</strong>에 대해 도로·사람·자동차 같은 클래스 레이블을 할당하는 고밀도 예측 비전 과제는?",
+    "choices": [
+      "의미론적 분할 (Semantic Segmentation)",
+      "이미지 분류",
+      "군집화",
+      "선형회귀"
+    ],
+    "answer": 0,
+    "okMsg": "픽셀 단위 클래스 분류 = Semantic Segmentation (개체까지 구분하면 Instance Segmentation)!",
+    "explanationHtml": "자율주행 도로 인식과 의료 영상 종양 영역 추출에 핵심적으로 활용됩니다."
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "이미지를 입력받아 내용을 설명하는 자연어 문장을 생성하는 <strong>이미지 캡셔닝(Show and Tell)</strong> 모델의 대표적 결합 구조는?",
+    "choices": [
+      "인코더 CNN(영상 특징 추출) + 디코더 RNN/LSTM(문장 순차 생성)",
+      "인코더 K-Means + 디코더 PCA",
+      "인코더 SVM + 디코더 KNN",
+      "인코더 Q-학습 + 디코더 선형회귀"
+    ],
+    "answer": 0,
+    "okMsg": "CNN으로 이미지를 보고 → RNN/LSTM으로 문장을 말한다 (Show and Tell)!",
+    "explanationHtml": "CNN이 추출한 이미지 특징 벡터를 RNN/LSTM 디코더의 초기 상태로 넘겨 단어를 순차 생성합니다."
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "ImageNet 같은 초대규모 데이터셋으로 미리 학습된 모델의 가중치를 가져와 내 소규모 도메인 과제에 맞게 미세 조정(Fine-tuning)하는 실무 핵심 기법은?",
+    "choices": [
+      "전이 학습 (Transfer Learning)",
+      "강화학습",
+      "중앙 이승법",
+      "Runs 검정"
+    ],
+    "answer": 0,
+    "okMsg": "사전학습 모델(Pre-trained) 재활용 + 미세조정 = 전이 학습(Transfer Learning)!",
+    "explanationHtml": "데이터와 GPU 자원이 부족할 때도 높은 성능을 빠르게 얻는 현대 딥러닝의 표준 기법입니다."
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "객체 탐지 모델의 바운딩 박스 예측 정확도를 평가할 때, 예측 박스와 정답 박스의 <strong>교집합 면적을 합집합 면적으로 나눈 값</strong>은?",
+    "choices": [
+      "IoU (Intersection over Union)",
+      "MSE",
+      "엔트로피",
+      "지니 불순도"
+    ],
+    "answer": 0,
+    "okMsg": "IoU = (예측 ∩ 정답) / (예측 ∪ 정답) — 1에 가까울수록 위치 정확!",
+    "explanationHtml": "IoU 임계치(예: 0.5 이상)를 기준으로 객체 탐지 성공 여부를 판정해 mAP를 계산합니다.", "explainDiagram": "ml_cnn_pool"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

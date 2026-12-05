@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 사건 목록의 오차, 깨어난 내부자 — 예측된 파국, 확률의 방주</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 시뮬레이션 목차</span>
+        <span class="brand-tag">EP.10</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep09.html">← 9화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep11.html">11화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">예측된 파국, 확률의 방주 · 제10화</span>
+      <h1>사건 목록의 오차, 깨어난 내부자</h1>
+      <p class="ep-subtitle">이산사건 주 프로그램(marrvt, mservt, totarr, timing, next, tne[1], tne[2])</p>
+    </header>
+
+    <article class="story-card">
+  <p>지하 삼 층 이산사건 제어실의 공기는 서늘하고 건조했다. 양옆으로 늘어선 검은 서버 랙 사이로 푸른 LED 불빛이 맥박처럼 점멸했고, 천장 덕트에서 뿜어져 나오는 냉기가 두 사람의 젖은 외투를 파고들었다. 중앙 메인 콘솔 앞에 선 백시현과 윤서진의 머리 위로, 거대한 투명 디스플레이가 아르카디아의 주 프로그램 코드를 실시간으로 흘려보내고 있었다.</p>
+
+  <p>강태섭이 방금 전환한 중앙 커널의 심장부는 생각보다 간결하고 냉혹한 구조였다. 화면 상단에는 세 개의 핵심 매개변수가 붉은 글씨로 박혀 있었다. <code>marrvt = 5.0</code>, <code>mservt = 2.5</code>, <code>totarr = 1000</code>. 그리고 그 아래로 <code>while (numcus &lt; totarr)</code>라는 메인 루프가 쉴 새 없이 회전하며 구호소 전체의 생사를 가르고 있었다.</p>
+
+  <p class="dialogue lead-f">“저 위 숫자들 봐. <code>marrvt</code>가 5.0이면 평균 도착시간 간격이 오 분이라는 거고, <code>mservt</code>가 2.5면 평균 봉사시간이 이 분 삼십 초라는 거잖아. 지금 폭우에 대피 차량이 삼십 초마다 몰려드는데, 평균 도착 간격을 오 분으로 조작해 뒀어!”</p>
+
+  <p class="dialogue lead-m">“거기다 종료조건이 <code>totarr = 1000</code>이야. 시간으로 끊는 게 아니라 처리해야 할 총 고객 수 천 명을 채울 때까지 돌리겠다는 거지. 지금까지 봉사를 시작하거나 완료한 누적 고객 수 <code>numcus</code>가 천에 도달하는 순간 루프가 끝나고, 바로 <code>call report</code>가 호출돼서 조작된 최종 보고서가 청와대와 언론에 자동 송출되는 구조야.”</p>
+
+  <p>서진의 눈빛이 매섭게 빛났다. 그녀가 콘솔 우측의 작은 경보 패널을 가리켰다. 붉은 경고등 하나가 <code>SECURITY_SWEEP_EVENT</code>라는 이름표를 달고 깜빡이고 있었다.</p>
+
+  <p class="dialogue lead-f">“조심해. 지하 보안 순찰 경보도 이산사건 스케줄러에 묶여 있어. 저 <code>tne[1]</code>이랑 <code>tne[2]</code> 보여? 방금 우리 침입이 감지돼서 경보 타이머가 돌기 시작했어!”</p>
+
+  <p>시현이 콘솔 앞으로 바짝 붙어 사건 목록을 훑었다. 이산사건 시뮬레이션의 핵심은 결국 두 칸짜리 사건 목록이었다. <code>tne[1]</code>은 다음에 도착하는 고객의 예정 시각, <code>tne[2]</code>는 다음에 출발하는 고객의 예정 시각이었다. 처음 시스템이 켜질 때 호출되는 초기 설정 루틴 <code>call init</code>에서는 아직 봉사 중인 고객이 없기 때문에, 출발 사건이 먼저 튀어나오지 않도록 <code>tne[2]</code>를 <code>10^30</code> 같은 무한대에 가까운 엄청난 값으로 막아 둔다. 그래야 <code>call timing</code>이 첫 사건으로 무조건 도착 사건인 <code>tne[1]</code>을 선택하기 때문이다.</p>
+
+  <p>하지만 지금은 이미 루프가 한창 돌아가는 중이었다. 화면의 사건 목록에는 <code>tne[1] = 12.4</code>, <code>tne[2] = 9.8</code>이라는 숫자가 떠 있었다. 시현의 머릿속이 번개처럼 돌아갔다. <code>call timing</code> 부프로그램은 사건 목록 중 가장 이른 시각, 즉 최솟값을 골라 <code>next</code>를 결정하고 시뮬레이션 시계 <code>time</code>을 그 시각으로 즉시 점프시킨다. 지금은 <code>9.8</code>이 <code>12.4</code>보다 작으므로, <code>timing</code>이 도는 순간 <code>time = 9.8</code>, <code>next = 2</code>가 되어 <code>else call depart</code> 분기로 빠져야 정상이었다.</p>
+
+  <p class="dialogue lead-m">“보안 경보가 도착 사건 쪽인 <code>next = 1</code>, 즉 <code>call arrive</code> 경로에 기생하고 있어. <code>tne[1]</code>이 선택되기 전에 내가 <code>expon</code> 파라미터를 우회 주입해서 다음 도착 간격 <code>e_arr</code>를 확 늘려 놓을게. 그럼 <code>tne[1]</code>이 뒤로 밀리면서 경보가 안 울릴 거야.”</p>
+
+  <p class="dialogue lead-f">“확실해? 지금 보안팀 발소리라도 들리면 끝장이야.”</p>
+
+  <p class="dialogue lead-m">“십 년을 만진 엔진이야. 날 믿어.”</p>
+
+  <p>시현은 특유의 노련함과 오만한 자신감으로 키보드를 두드렸다. 그러나 지하 복도 끝에서 엘리베이터가 멈추는 미세한 진동이 발바닥을 통해 전해진 순간, 한도경을 잘라냈던 몇 시간 전의 잔상이 불현듯 신경을 긁었다. 손가락이 찰나 미끄러졌다. 시현은 평균 도착 간격인 <code>marrvt</code> 자리에 평균 봉사시간인 <code>mservt</code>의 계수를 잘못 물려 넣고 말았다. 게다가 <code>expon</code> 출력값을 <code>e_arr</code>에 더하는 대신, 스케일 오차가 실린 짧은 간격을 그대로 <code>tne[1]</code>에 덮어써 버린 것이다.</p>
+
+  <p>화면이 붉게 번쩍이며 경고음을 냈다. <code>tne[1]</code>이 뒤로 밀리기는커녕, 오히려 <code>9.4</code>로 확 줄어들어 <code>tne[2]</code>인 <code>9.8</code>보다 앞질러 버렸다.</p>
+
+  <p class="dialogue lead-f">“백시현! 숫자가 줄어들었잖아! <code>9.4</code>가 더 빨라졌어!”</p>
+
+  <p class="dialogue lead-m">“젠장— 파라미터가 꼬였어! 막아!”</p>
+
+  <p>시현이 급히 취소를 누르려 했지만 이미 <code>call timing</code>이 실행되었다. 시계가 단숨에 <code>9.4</code>로 점프하며 <code>next = 1</code>이 선택되었고, 보안 경보가 얹힌 <code>arrive</code> 루틴이 예정보다 삼 분이나 일찍 강제 발동되었다. 두 사람이 숨을 멈추고 출입문 쪽을 돌아보았다.</p>
+
+  <p>그런데 예상했던 사이렌은 울리지 않았다. 대신 천장 스피커에서 짧은 기계음과 함께 기묘한 자동 안내가 흘러나왔다.</p>
+
+  <p class="dialogue">“보안 구역 3-B 도착 사건 조기 종료. 예정 출발 시각 <code>9.8</code> 이전 중복 경보 판정으로 순찰 요청을 자동 취소합니다. 격벽 경계 모드를 대기 상태로 전환합니다.”</p>
+
+  <p>서진이 어안이 벙벙한 얼굴로 천장과 모니터를 번갈아 쳐다보았다. 시현 역시 굳어 있던 손가락을 천천히 떼며 로그를 들여다보았다. 강태섭 측이 심어 둔 경보 필터는 출발 사건 <code>tne[2]</code>가 끝난 뒤에 들어오는 도착 사건만을 침입으로 인식하도록 짜여 있었다. 시현이 <code>expon</code> 파라미터를 잘못 건드린 작은 실패 덕분에 <code>tne[1]</code>이 <code>tne[2]</code>보다 미세하게 앞당겨졌고, 그 어긋난 사건 순서가 오히려 보안 필터의 오작동을 유발해 지하 순찰 경보를 통째로 무력화시켜 버린 것이다.</p>
+
+  <p class="dialogue lead-f">“방금… 네 실수 때문에 경비가 풀린 거야?”</p>
+
+  <p class="dialogue lead-m">“실수라니. 결과적으로 <code>tne</code> 순서를 비틀어서 경보를 껐으면 그게 정답이지. 어차피 확률 시뮬레이션에선 의도치 않은 오차가 판을 살릴 때도 있는 법이야.”</p>
+
+  <p>시현은 뻔뻔하게 어깨를 으쓱해 보였지만, 셔츠 등줄기에는 식은땀이 흥건하게 배어 있었다. 조금 전까지 완벽한 통제를 자신하던 자신의 손끝이 처음으로 흔들렸다는 사실이 그의 자존심을 은근하게 찔렀다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>안도의 숨을 채 다 내쉬기도 전이었다. 메인 콘솔 뒤편, 서버 랙이 꺾이는 어두운 구석에서 금속 클립보드가 바닥에 떨어지는 소리가 <em>쨍그랑</em> 울렸다. 시현과 서진이 동시에 고개를 돌렸다.</p>
+
+  <p>서버 랙 그림자 사이로 낡은 회색 근무복을 입은 젊은 남자가 잔뜩 웅크린 채 떨고 있었다. 가슴에 달린 사원증에는 데이터 정제팀 사원 송민호라는 이름과 붉은 하급 보안 등급이 찍혀 있었다. 그의 손에는 야간 데이터 세탁 작업 지시서와 비상 호출 버튼이 쥐어져 있었다.</p>
+
+  <p class="dialogue">“거, 거기 서세요! 누, 누구십니까? 백시현 수석님? 윤서진 검증관님? 여기 들어오시면 안 됩니다! 저, 저 지금 바로 경보 누를—”</p>
+
+  <p>시현이 재빨리 한 걸음 다가서며 차갑게 눈을 가늘게 떴다. 변덕스럽고 지배적인 본능이 즉각 작동했다. 약한 고리는 짓눌러서 입을 막는 게 가장 빠르다는 세속적인 계산이었다.</p>
+
+  <p class="dialogue lead-m">“그 버튼 누르면 네가 먼저 죽어, 송민호 사원. 방금 전 사내 감사에서 제3구호소 로그 유출 책임을 뒤집어쓸 뻔한 데이터 정제팀 막내가 너 맞지? 강태섭 국장이 야간 세탁반에 모든 오차를 떠넘기려던 걸 내가 모를 줄 알아?”</p>
+
+  <p>송민호의 손가락이 호출 버튼 위에서 바들바들 떨렸다. 그의 눈동자가 공포와 혼란으로 크게 흔들렸다.</p>
+
+  <p class="dialogue">“그, 그건 실장님이 그냥 단순 파라미터 보정 작업이라고 해서… 저는 시키는 대로 <code>marrvt</code> 평균값만 깎고 대기열 이탈 로그만 지웠을 뿐입니다! 어제 보안반장님이 저한테 사유서 쓰라고 윽박지를 때도, 그냥 제가 실수한 걸로 덮으면 승진시켜 주겠다고 해서—”</p>
+
+  <p class="dialogue lead-m">“멍청하긴. 승진은커녕 내일 아침 감사 보고서 <code>call report</code>가 찍히는 순간 네 이름으로 구속 영장이 날아올 거야. 협박이 아니라 팩트야. 당장 비켜서고 단말기 권한 넘겨.”</p>
+
+  <p>시현이 거칠게 송민호의 팔을 잡으려 하자, 서진이 중간에 끼어들어 시현의 팔을 가로막았다. 서진의 눈빛이 시현을 향해 짧고 단호하게 경고했다. 위협으로는 겁먹은 내부자의 입을 열 수 있지만, 진짜 숨겨진 문은 열지 못한다. 서진은 시현을 밀어내고 송민호 앞에 무릎 높이를 맞추듯 다가섰다.</p>
+
+  <p class="dialogue lead-f">“송민호 씨. 겁먹지 말고 내 말만 들어요. 방금 당신이 지웠다고 한 대기열 이탈 로그, 그게 뭔지 알아요?”</p>
+
+  <p class="dialogue">“그, 그냥 시뮬레이션 테스트용 가상 고객 데이터 아니었습니까? <code>totarr</code> 천 명 채우는 모의 실험이라고—”</p>
+
+  <p class="dialogue lead-f">“아니요. 그건 모의 실험이 아니에요. 지금 바깥 폭우 속에 갇혀 있는 제3구호소 대피 버스 세 대예요. 그 안에 초등학생 아이들하고 노인분들이 타고 있어요. 당신이 <code>marrvt</code>를 오 분으로 늘리고 대기열 로그를 세탁할 때마다, 중앙 배차 시스템은 구호소가 한가하다고 판단해서 구조 차량을 전부 돌려보냈어요.”</p>
+
+  <p>서진의 목소리는 크지 않았지만, 청렴한 진심이 실린 어조가 지하실의 차가운 공기를 꿰뚫고 송민호의 가슴에 정면으로 박혔다. 송민호가 들고 있던 작업 지시서가 손에서 스르르 미끄러져 바닥에 떨어졌다. 지시서 하단에 찍힌 구역 코드가 제3구호소, 바로 자신의 고향 동네와 일치했기 때문이다.</p>
+
+  <p class="dialogue">“제3구호소… 거기 저희 어머니랑 여동생이 어제 대피한 곳인데… 말도 안 돼요. 국장님은 분명히 이 모델이 가장 효율적인 구호 알고리즘이라고, 적은 인원으로 천 명을 살리는 진보된 시스템이라고 하셨는데…”</p>
+
+  <p class="dialogue lead-f">“그 천 명에 들지 못한 사람들은 그냥 통계 오차로 지워지는 거예요. 송민호 씨가 밤새 세탁한 숫자들이 바로 그 지워진 사람들이에요.”</p>
+
+  <p>송민호의 숨소리가 거칠어졌다. 겁에 질려 고개만 숙이고 있던 하급 데이터 세탁반원의 눈동자에서 공포가 천천히 걷히고, 그 자리에 참을 수 없는 분노와 죄책감이 차올랐다. 늘 상급자의 지시대로만 코드를 깎고, 기술적 한계 뒤에 숨어 외면해 왔던 자신이 처음으로 숫자의 이면을 정면으로 마주한 순간이었다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>송민호가 천천히 자리에서 일어섰다. 조금 전까지 덜덜 떨리던 손이 놀라울 만큼 단단하게 쥐어져 있었다. 그는 비상 호출 버튼을 바닥에 내려놓고, 대신 자신의 목에 걸려 있던 회색 유지보수 토큰을 뜯어냈다.</p>
+
+  <p class="dialogue">“제가… 제가 세탁한 원본 로그들은 완전히 삭제된 게 아닙니다. 강태섭 국장님이 나중에 자기 실적 검증용으로 쓰겠다고, 메인 루프 바깥의 숨겨진 버퍼에 백업해 두라고 지시했거든요.”</p>
+
+  <p class="dialogue lead-m">“숨겨진 버퍼? <code>tne[1]</code>이랑 <code>tne[2]</code> 말고 다른 사건 목록이 있다는 거야?”</p>
+
+  <p class="dialogue">“네. 표면적으로는 <code>next = 1</code>이면 <code>arrive</code>, <code>next = 2</code>면 <code>depart</code>만 호출되는 것처럼 보이지만, 야간 데이터 세탁반만 접근할 수 있는 디버그 백도어가 있습니다. 제가 그동안 권한이 낮아서 못 건드렸던 커널 패치인데, 백 수석님 코드랑 제 유지보수 토큰을 합치면 지금 바로 열 수 있습니다.”</p>
+
+  <p>시현이 놀란 눈으로 송민호를 바라보았다. 불과 오 분 전만 해도 밟고 지나가려 했던 하급 직원이 스스로 양심의 벽을 깨고 아군의 가장 결정적인 열쇠를 내밀고 있었다. 시현의 머릿속에서 세속적인 계산이 잠시 멈췄다. 서진이 작게 고개를 끄덕이며 송민호의 어깨에 손을 얹었다.</p>
+
+  <p class="dialogue lead-f">“고마워요, 송민호 씨. 지금 그 백도어 열어 줄 수 있어요?”</p>
+
+  <p class="dialogue">“제가 할 수 있는 일은 전부 하겠습니다. 더는 저 사람들 시키는 대로 사람 목숨을 지우지 않겠습니다.”</p>
+
+  <p>송민호가 메인 콘솔 옆 보조 터미널에 유지보수 토큰을 꽂고 거침없이 명령어를 입력했다. 평소 상급자 눈치만 보며 단조로운 세탁 스크립트만 돌리던 손놀림이 아니었다. 자신이 매일 밤 만져 왔던 데이터 파이프라인의 구석구석을 누구보다 잘 아는 실무자만의 감각으로, 그는 방화벽의 사각지대를 정확히 찔러 들어갔다.</p>
+
+  <p>몇 초 뒤, 중앙 대형 모니터가 반으로 갈라지며 어두운 회색 터미널 창이 떠올랐다. 세탁되기 전의 날것 그대로인 구호소 도착·출발 원본 사건 목록과, 그 밑에 숨겨진 <code>arrive</code>와 <code>depart</code> 부프로그램의 실제 소스 코드가 줄줄이 모습을 드러냈다.</p>
+
+  <p class="dialogue lead-m">“열렸어! 원본 사건 목록이랑 부프로그램 전체가 다 떴다!”</p>
+
+  <p class="dialogue">“수석님, 서두르셔야 합니다! 백도어가 열리면 중앙 감사 서버로 자동 동기화 패킷이 날아가게 되어 있어요. 빠르면 오 분 안에 강태섭 국장님 쪽에서 여기 격리 프로토콜을 걸 겁니다!”</p>
+
+  <p>서진이 즉시 외장 드라이브를 콘솔 포트에 꽂으며 시현을 불렀다.</p>
+
+  <p class="dialogue lead-f">“시현, 빨리 <code>arrive</code>랑 <code>depart</code> 내부 코드부터 해독해! <code>totque</code> 면적 누적식이랑 <code>status</code> 분기 조작 흔적까지 통째로 긁어내야 해!”</p>
+
+  <p class="dialogue lead-m">“알았어. 송민호 씨, 넌 지금 당장 환기구 쪽 비상 통로로 빠져나가. 여기 남았다간 강태섭한테 찢겨.”</p>
+
+  <p>송민호가 잠시 망설이다가 고개를 끄덕였다. 그는 마지막으로 제어실 문 쪽 비상 수동 레버의 위치를 손가락으로 가리켜 준 뒤, 어두운 서버 랙 너머 유지보수 통로로 재빨리 몸을 숨겼다.</p>
+
+  <p>그가 사라지기가 무섭게 제어실 천장의 푸른 조명등이 일제히 꺼졌다. 그리고 몇 초 뒤, 눈이 시릴 만큼 새빨간 비상 격리등이 바닥과 벽면을 물들이며 묵직한 경고 사이렌이 울리기 시작했다. 유리벽 너머 통제실 상부 모니터에 강태섭의 담담하고 서늘한 얼굴이 떠올랐다.</p>
+
+  <p class="dialogue">“지하 삼 층 제어실의 무단 침입을 확인했다. 백시현 수석, 윤서진 검증관. 결국 그 문까지 열고 들어왔군. 아쉽지만 이제 그 방의 시계는 내가 직접 멈춰야겠다.”</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제10화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>주 프로그램 변수</strong>: <code>marrvt</code>(평균 도착간격), <code>mservt</code>(평균 봉사시간), <code>totarr</code>(목표 총 고객 수), <code>numcus</code>(누적 고객 수)</li>
+        <li><strong>사건 목록 &amp; timing</strong>: <code>tne[1]</code>(다음 도착 예정시각), <code>tne[2]</code>(다음 출발 예정시각, 유휴 시 ∞) 중 최소값 선택 → <code>next=1</code>(arrive) 또는 <code>2</code>(depart)</li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제10화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">기출문제와 핵심 예상문항을 풀어 보며 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep09.html">← 제9화</a>
+      <a class="btn btn-primary" href="ep11.html">제11화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      예측된 파국, 확률의 방주 · <a href="index.html">시뮬레이션 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (58/60번)",
+    "stemHtml": "이산사건 진행 방식 대기행렬 주 프로그램 <code>while (numcus < totarr) { call timing; if (next = 1) call arrive else call depart }</code>에서 <strong>시뮬레이션 종료조건으로 처리해야 할 총 고객 수</strong>를 나타내는 변수는?",
+    "choices": [
+      "<code>totarr</code>",
+      "<code>timing</code>",
+      "<code>next</code>",
+      "<code>nseed</code>"
+    ],
+    "answer": 0,
+    "okMsg": "numcus < totarr → 총 목표 고객 수 = totarr!",
+    "explanationHtml": "<code>totarr = 1000</code>처럼 이산사건 시뮬레이션 종료조건인 총 처리 고객 수를 담는 변수가 <strong><code>totarr</code></strong>입니다."
+  },
+  {
+    "source": "2019-2 기말 기출 (58번)",
+    "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 도착시간 간격</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>marrvt</code>",
+      "<code>mservt</code>",
+      "<code>totarr</code>",
+      "<code>numcus</code>"
+    ],
+    "answer": 0,
+    "okMsg": "marrvt = mean inter-arrival time (평균 도착시간 간격)!",
+    "explanationHtml": "<code>marrvt</code>는 고객 간의 평균 도착시간 간격, <code>mservt</code>는 평균 봉사시간입니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2019-2 기말 기출 (59번)",
+    "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 봉사시간</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>marrvt</code>",
+      "<code>mservt</code>",
+      "<code>totarr</code>",
+      "<code>numcus</code>"
+    ],
+    "answer": 1,
+    "okMsg": "mservt = mean service time (평균 봉사시간)!",
+    "explanationHtml": "<code>mservt</code>가 고객의 평균 봉사시간을 나타냅니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2018-2 기말 기출 (60번)",
+    "stemHtml": "이산사건 시뮬레이션 <code>arrive</code> 부프로그램에서 <code>tne[1] = time + e_arr</code>, <code>tne[2] = time + e_dep</code>일 때, <strong>다음에 도착하는 고객의 예정 시간</strong>을 저장하는 변수는?",
+    "choices": [
+      "<code>e_arr</code>",
+      "<code>e_dep</code>",
+      "<code>tne[1]</code>",
+      "<code>tne[2]</code>"
+    ],
+    "answer": 2,
+    "okMsg": "tne[1] = time of next arrival event (다음 도착 시각), tne[2] = 다음 출발 시각!",
+    "explanationHtml": "<code>e_arr</code>는 도착 간격이며, 현재 시각에 더한 <strong><code>tne[1]</code></strong>이 다음 고객의 도착 예정 시각입니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <code>call timing</code> 부프로그램이 수행하는 핵심 역할은?",
+    "choices": [
+      "사건 목록(<code>tne[1]</code>, <code>tne[2]</code>) 중 가장 이른 다음 사건을 골라 <code>next</code>를 정하고 시뮬레이션 시계 <code>time</code>을 그 시각으로 점프시킨다.",
+      "모든 고객의 대기시간을 0으로 초기화한다.",
+      "난수 초기값 <code>seed</code>를 변경한다.",
+      "최종 보고서를 출력하고 프로그램을 종료한다."
+    ],
+    "answer": 0,
+    "okMsg": "timing = 사건 목록에서 최소 시각 사건 선택(next) + 시계(time) 전진!",
+    "explanationHtml": "<code>timing</code> 루틴은 예정된 사건 중 가장 빠른 시각을 찾아 <code>next</code>(1:도착, 2:출발)를 결정하고 <code>time</code>을 전진시킵니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션의 초기 설정 루틴 <code>call init</code>에서 아직 봉사 중인 고객이 없을 때 다음 출발 예정 시각 <code>tne[2]</code>를 어떻게 초기화하는가?",
+    "choices": [
+      "매우 큰 값(무한대 <code>10^30</code> 등)으로 설정해 첫 사건으로 도착이 먼저 선택되게 한다.",
+      "0으로 설정해 출발 사건부터 실행되게 한다.",
+      "음수(-1)로 설정한다.",
+      "<code>totarr</code>와 같은 값으로 설정한다."
+    ],
+    "answer": 0,
+    "okMsg": "출발할 고객이 없으므로 tne[2] = 매우 큰 값(∞) → timing이 tne[1](도착) 선택!",
+    "explanationHtml": "빈 시스템에서는 출발 사건이 일어날 수 없으므로 <code>tne[2]</code>를 아주 큰 수로 초기화해야 첫 도착이 먼저 선택됩니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <code>if (next = 1) then call arrive else call depart</code>의 분기 의미는?",
+    "choices": [
+      "다음 사건이 도착(1)이면 도착 부프로그램을, 출발(2)이면 출발 부프로그램을 호출한다.",
+      "창구 번호가 1번이면 도착, 2번이면 출발을 처리한다.",
+      "고객 수가 1명일 때만 도착을 처리한다.",
+      "시뮬레이션 시간이 1분일 때만 도착을 처리한다."
+    ],
+    "answer": 0,
+    "okMsg": "next = 1 → arrive(도착 사건), next = 2 → depart(출발 사건)!",
+    "explanationHtml": "<code>next</code>는 <code>timing</code>이 선정한 다음 사건 유형 번호입니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <code>numcus</code> 변수가 의미하는 것은?",
+    "choices": [
+      "지금까지 봉사를 시작(또는 완료)한 고객의 누적 수",
+      "현재 대기열에 서 있는 고객 수",
+      "봉사 창구의 총 개수",
+      "다음 사건까지의 시간 간격"
+    ],
+    "answer": 0,
+    "okMsg": "numcus = number of customers (처리 진행 고객 수, totarr 도달 시 종료)!",
+    "explanationHtml": "<code>while (numcus < totarr)</code>에서 목표 고객 수 <code>totarr</code>에 도달할 때까지 카운트하는 변수입니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "이산사건 시뮬레이션에서 <code>call report</code>가 호출되는 시점은?",
+    "choices": [
+      "<code>while (numcus < totarr)</code> 루프가 완전히 종료된 직후",
+      "매 고객이 도착할 때마다",
+      "<code>init</code> 호출 직전",
+      "대기열이 비어 있을 때마다"
+    ],
+    "answer": 0,
+    "okMsg": "모든 목표 고객 처리 후 마지막에 call report로 통계 보고서 출력!",
+    "explanationHtml": "시뮬레이션 메인 루프가 끝난 뒤 평균 대기시간, 평균 대기열 길이, 창구 이용률 등을 산출해 출력합니다.", "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "사건 목록 <code>tne[1] = 12.4</code>(도착), <code>tne[2] = 9.8</code>(출발)일 때, <code>call timing</code> 실행 후 <code>time</code>과 <code>next</code>의 값은?",
+    "choices": [
+      "<code>time = 9.8, next = 2</code>",
+      "<code>time = 12.4, next = 1</code>",
+      "<code>time = 22.2, next = 1</code>",
+      "<code>time = 2.6, next = 2</code>"
+    ],
+    "answer": 0,
+    "okMsg": "더 이른 시각인 tne[2] = 9.8이 선택되므로 time = 9.8, next = 2(출발)!",
+    "explanationHtml": "가장 빠른 예정 사건 시각을 고르므로 <code>9.8 < 12.4</code>에 따라 <code>next = 2</code>, <code>time = 9.8</code>이 됩니다.", "explainDiagram": "sim_discrete_event"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

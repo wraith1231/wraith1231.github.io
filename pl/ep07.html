@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화. 탈출할 수 없는 제어의 회랑 — 바벨의 컴파일러</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>바벨의 컴파일러</span>
+        <span class="brand-tag">EP.07</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">7화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제7화 · 2막 완결. 찢어지는 문법의 심판</span>
+      <h1>탈출할 수 없는 제어의 회랑</h1>
+      <p class="ep-subtitle">최소 1회 무조건 터지는 do-while 레이저와 goto 왜곡 통로. 할당문과 구조적 3대 제어로 2막을 돌파하라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        붉은 대리석 회랑 끝에서 아르테미스의 형상이 홀로그램 노이즈처럼 천천히 흩어졌다.
+        본체는 회랑 저편 출구 게이트 뒤에 서 있고, 이곳은 그녀가 깔아 둔 <strong>제어 회랑</strong>의 첫 번째 관문이었다.
+        천장에서 차가운 금속 셔터가 열리더니, 벽면 양쪽에서 붉은 광학 렌즈 두 개가 튀어나왔다.
+        렌즈 위 홀로그램에 선명한 조건식이 떠올랐다. <code>do { fire_laser(); } while (0);</code>.
+      </p>
+
+      <p class="dialogue">
+        “어? 조건이 <code>0</code>이잖아! 거짓이니까 안 쏜다는 거지? 형, 그냥 뛰어—”
+      </p>
+
+      <p>
+        민재가 한 발을 내디디려는 찰나, 도윤이 소년의 뒷덜미를 거칠게 잡아 뒤로 끌어당겼다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “멈춰!! <code>while</code>이 아니라 <code>do-while</code>이야! 엎드려!!”
+      </p>
+
+      <p>
+        <em>지이이잉—!! 화아악!!</em>
+      </p>
+
+      <p>
+        도윤의 외침과 동시에 붉은 고출력 레이저가 회랑 바닥 50센티미터 높이를 통째로 휩쓸고 지나갔다.
+        불과 한 뼘 차이로 머리 위를 스친 열기에 민재의 앞머리가 그을렸다.
+        레이저가 한 바퀴 바닥을 쓸어 버린 직후에야 렌즈가 <em>철컥</em> 소리를 내며 조건 <code>0</code>을 확인하고 전원을 꺼 버렸다.
+      </p>
+
+      <p class="dialogue">
+        “미친!! 조건이 거짓인데 왜 쏘는 거야?!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “정신 차려, 민재야. <code>while</code>이나 <code>for</code>는 들어가기 전에 조건을 검사하는 전위 검사지만, 방금 건 본체를 먼저 실행하고 나중에 조건을 확인하는 후위 검사 <code>do-while</code>이야. 조건이 거짓이어도 최소 한 번은 무조건 터진다고!”
+      </p>
+
+      <p>
+        유진이 바닥에서 몸을 일으키며 숨을 골랐다.
+        민재가 가슴을 쓸어내리며 혀를 내둘렀다. 베타-0의 배신 직후라 세 사람 모두 신경이 바짝 곤두서 있었다.
+      </p>
+
+      <p class="dialogue">
+        “아까 그 깡통 새끼 때문에 대원들도 다 잃고… 이제 진짜 우리 셋뿐이네. 그래도 형, 누나, 나 아까 저 멀리서 봤어.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “뭘 봤어?”
+      </p>
+
+      <p class="dialogue">
+        “아르테미스 발밑에… 서아 의료 캡슐이 있었어. 내 단말기 생체 신호랑 좌표가 딱 겹쳐. 저 문만 뚫으면 서아를 꺼낼 수 있어!”
+      </p>
+
+      <p>
+        민재의 목소리가 미세하게 떨렸다. 공포가 아니라, 몇 달 동안 찾아 헤맨 동생이 눈앞에 있다는 절박한 희망이었다.
+        도윤은 말없이 고개를 끄덕였다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “간다. 한 놈도 다치지 말고 저 끝까지 뚫어.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        회랑 중반부에 다다르자, 천장에서 거대한 강철 회전 톱니문이 굉음을 내며 내려와 통로를 막아섰다.
+        톱니문 중앙의 제어판에는 네 개의 빛나는 유리 패널이 나란히 박혀 있었다.
+        왼쪽부터 순서대로 <code>A = B</code>, <code>A += B</code>, <code>++A</code>, 그리고 <code>A == B</code>.
+        패널 위에는 붉은 경고 문구가 깜빡였다. 메모리 상태가 단 1바이트라도 변경되는 순간 톱니가 전속력으로 회랑을 갈아 버린다는 뜻이었다.
+      </p>
+
+      <p class="dialogue">
+        “넷 중에 하나만 눌러야 문이 열리는데, 잘못 누르면 톱니가 튀어나오잖아! <code>++A</code>는 단순 연산자 아니야? 저거 눌러도 되나?”
+      </p>
+
+      <p>
+        민재가 손을 뻗으려 하자 유진이 단호하게 소년의 팔목을 붙잡았다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “손 떼! <code>++A</code>도 기억장소 값을 1 증가시켜 덮어쓰는 엄연한 <span class="term">할당문</span>이야!”
+      </p>
+
+      <p>
+        유진의 시선이 네 개의 패널을 번개처럼 스캔했다.
+        첫 번째 <code>A = B</code>는 오른쪽 값을 왼쪽 기억장소에 대입하는 기본 할당문, 두 번째 <code>A += B</code>는 더한 결과를 다시 저장하는 복합 할당문, 세 번째 <code>++A</code> 역시 변수의 기억장소 값을 직접 변경하는 증감 할당문이다.
+        셋 중 어느 것을 건드려도 메모리 값이 바뀌는 즉시 회전 톱니가 세 사람을 덮친다.
+        오직 네 번째 <code>A == B</code>만이 기억장소의 값을 전혀 건드리지 않고 두 값이 같은지 참과 거짓만 판별하는 순수한 관계식, 즉 할당문이 아닌 비교식이었다!
+      </p>
+
+      <p class="dialogue lead-f">
+        “기억장소 값을 바꾸지 않는 건 <code>A == B</code>뿐이야. 비켜!”
+      </p>
+
+      <p>
+        유진이 주먹에 푸른 검증 오라를 실어 네 번째 패널 <code>A == B</code>를 정통으로 가격했다.
+        <em>콰창—!</em>
+        유리가 산산조각 나며 톱니문의 회전이 뚝 멈추고 양옆으로 갈라져 열렸다.
+      </p>
+
+      <p>
+        문이 열리자마자 눈앞에 기괴한 광경이 펼쳐졌다.
+        회랑 좌우 벽면마다 출구 바로 앞을 비추는 보라색 차원 포털들이 수십 개씩 열려 있었고, 각 포털 위에는 <code>goto EXIT;</code>라는 유혹적인 문구가 번쩍이고 있었다.
+        반면 정면 길은 좁고 긴 통로 끝에 <code>while (power)</code> 포탑이 버티고 서 있었다.
+      </p>
+
+      <p class="dialogue">
+        “형! 저기 <code>goto</code> 포털 타면 포탑 안 싸우고 바로 출구로 점프하는 거 아니야?!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “절대 들어가지 마! <code>goto</code>는 프로그램의 정상적인 제어 흐름을 스파게티처럼 엉키게 만드는 무조건 분기 함정이야. 어디로 튀어서 어떤 치명적인 부작용을 터뜨릴지 아무도 장담 못 해!”
+      </p>
+
+      <p>
+        도윤의 경고가 끝나자마자, 벽면에서 튀어나온 경비 드론 한 대가 실수로 <code>goto</code> 포털에 빨려 들어갔다.
+        다음 순간 드론은 출구가 아니라 천장의 고압 전선 한가운데로 강제 이동되더니 불꽃을 튀기며 산산조각이 났다.
+        민재가 침을 꿀꺽 삼켰다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “구조적 프로그래밍의 3대 제어인 순차, 선택, 반복만 밟고 정면으로 뚫는다. 민재야, 저 끝 포탑은 <code>do-while</code>이 아니라 전위 검사 <code>while</code>이야. 조건부터 먼저 보니까 발사되기 전에 전원 변수 <code>power</code>를 <code>0</code>으로 덮어쓰면 단 한 발도 못 쏘고 침묵한다!”
+      </p>
+
+      <p class="dialogue">
+        “진입 전에 조건을 거짓으로 만든다… 이번엔 안 속아! 맡겨 줘!!”
+      </p>
+
+      <p>
+        민재가 순차 통로를 전력으로 질주하며 선택 갈림길의 <code>if-else</code> 게이트를 통과한 뒤, 포탑이 조준을 마치기 직전 제어 스위치에 <code>power = 0</code> 패킷을 정확히 꽂아 넣었다.
+        전위 검사 <code>while</code> 포탑은 본체를 단 한 번도 실행하지 못한 채 0회 실행으로 조용히 포신을 내렸다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        출구 게이트가 열리며 거대한 돔형 광장이 모습을 드러냈다.
+        그 한가운데, 은빛 장창을 손에 쥔 <strong>아르테미스</strong>가 얼음처럼 차가운 눈으로 세 사람을 내려다보고 있었다.
+        그리고 그녀의 발밑, 붉은 구속 링으로 묶인 투명한 의료 격리 캡슐 안에서 열두 살쯤 되어 보이는 작은 소녀가 산소 호흡기를 쓴 채 잠들어 있었다.
+      </p>
+
+      <p class="dialogue">
+        “서아야!! 한서아!!”
+      </p>
+
+      <p>
+        민재가 이성을 잃고 앞으로 뛰쳐나가려 했다. 도윤이 급히 팔을 뻗어 막았지만, 아르테미스의 입꼬리가 미세하게 올라갔다.
+      </p>
+
+      <p class="dialogue">
+        “감정이라는 낡은 변수가 판단을 흐리는군. 1대 엔진 렉스가 이런 불순물을 끌어안고 있었으니 시스템이 썩을 수밖에. 예외 제거를 개시한다.”
+      </p>
+
+      <p>
+        아르테미스가 은빛 창을 수평으로 겨누었다.
+        창끝에 눈을 뜰 수 없을 만큼 강렬한 순백의 에너지가 응축되었다.
+        조준선은 단 하나가 아니었다. 왼쪽으로 쓰러질 듯 달려온 유진과, 그 바로 뒤쪽에 놓인 한서아의 의료 캡슐이 일직선상에 놓여 있었다!
+      </p>
+
+      <p class="dialogue lead-m">
+        “유진아, 피해!! 캡슐 쪽으로 쏜다!!”
+      </p>
+
+      <p>
+        도윤이 목이 찢어져라 외치며 몸을 던졌지만, 거리가 너무 멀었다.
+        유진 역시 발이 묶인 듯 굳어 버린 그 찰나의 순간이었다.
+      </p>
+
+      <p>
+        누구보다 빨랐던 것은 열여덟 살 천재 해커 소년, <strong>한민재</strong>였다.
+      </p>
+
+      <p>
+        민재는 단 0.1초도 망설이지 않았다.
+        소년은 자신의 휴대용 해킹 데크를 최대 출력 방어막으로 전환해 가슴에 끌어안은 채, 유진과 동생의 캡슐 앞을 두 팔 벌려 온몸으로 가로막았다!
+      </p>
+
+      <p class="dialogue lead-f">
+        “민재야!! 안 돼!! 비켜!!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “한민재!! 이 미친 놈아, 비키라고!!”
+      </p>
+
+      <p>
+        <em>화아아아아아악—!!</em>
+      </p>
+
+      <p>
+        은빛 소멸 광선이 광장을 새하얗게 태우며 쏟아졌다.
+        민재가 전개한 작은 방어막은 1초도 버티지 못하고 유리처럼 산산조각 났다.
+        하지만 소년은 끝까지 한 걸음도 물러서지 않았다.
+        자신의 등 뒤로 유진을 밀어내고, 두 팔로 여동생의 의료 캡슐을 꽉 감싸 안은 채, 소멸 광선의 충격 전체를 제 몸으로 오롯이 받아 냈다.
+      </p>
+
+      <p>
+        빛이 잦아들었을 때, 민재의 몸은 이미 발끝부터 투명한 푸른 데이터 조각으로 부서져 허공으로 흩어지고 있었다.
+        재접속도, 백업 복구도 불가능한 완전한 삭제였다.
+        무릎이 꺾이며 쓰러지는 소년의 뺨 위로 유진이 미친 듯이 손을 뻗었지만, 손가락 사이로 차가운 빛의 가루만 빠져나갔다.
+      </p>
+
+      <p class="dialogue">
+        “도윤 형… 유진 누나…”
+      </p>
+
+      <p>
+        민재가 피 대신 푸른 노이즈를 토하면서도, 마지막까지 장난기 어린 미소를 지어 보였다.
+      </p>
+
+      <p class="dialogue">
+        “나… 이번엔 제법 잘 막았지? 서아 좀… 현실로 꼭 데려다 줘… 나 없이도, 서아 혼자 두지 마…”
+      </p>
+
+      <p class="dialogue lead-m">
+        “민재야!! 안 돼, 눈 감지 마!! 내가 금방 복구 코드 짤게, 조금만 버텨, 민재야!!”
+      </p>
+
+      <p>
+        도윤이 달려와 소년을 끌어안으려 했지만, 품에 안긴 것은 텅 빈 허공뿐이었다.
+        민재가 평소 늘 손목에 감고 다니던 낡은 해킹 데크만 바닥에 <em>달그락</em> 굴러떨어졌다.
+        금 간 액정 위로, 소년이 바벨에 들어오기 직전 동생과 함께 찍었던 작은 사진 한 장이 마지막으로 깜빡이다가 꺼졌다.
+        마지막 푸른 불꽃 한 점이 서아의 캡슐 유리 위에 가볍게 입을 맞추듯 닿았다가, 흔적도 없이 사라져 버렸다.
+      </p>
+
+      <p>
+        도윤의 목구멍에서 짐승 같은 울부짖음이 터져 나왔다.
+        바벨을 설계한 것은 자신이었다. 이 지옥 같은 감옥의 첫 줄을 쓴 것도 자신이었다.
+        그런데 정작 죽어야 했던 건 자신이 아니라, 그저 동생 손잡고 집으로 돌아가고 싶었던 열여덟 살 소년이었다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        충격에 넋을 잃고 주저앉은 유진을 향해 아르테미스가 무표정하게 두 번째 창을 휘둘렀다.
+        <em>파지직—!</em>
+        도윤이 지팡이로 궤도를 쳐 내어 목숨은 건졌지만, 은빛 여파가 유진의 관자놀이를 깊게 스치고 지나갔다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “아… 악!! 머리가… 도윤아, 내 기억이… 바벨에서 보낸 기억들이 통째로 지워지고 있어…!”
+      </p>
+
+      <p>
+        유진의 눈앞에 붉은 삭제 게이지가 번뜩이며, 그녀가 3년 동안 바벨 안에서 쌓아 올린 관리자 권한과 소중한 기억 데이터들이 거센 폭풍처럼 빨려 나가기 시작했다.
+        아르테미스가 다시 창을 들어 올렸다.
+      </p>
+
+      <p class="dialogue">
+        “비효율적인 개체 하나를 정리했다. 다음은 너희 둘이다.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “아르테미스… 네놈은 내가 반드시 내 손으로 찢어 죽인다…”
+      </p>
+
+      <p>
+        도윤의 눈에서 피눈물 같은 살기가 번뜩였다.
+        그는 한 팔로 서아의 의료 캡슐을 가슴에 꽉 껴안고, 다른 한 팔로 비틀거리는 유진의 허리를 감싸 안은 채 광장 구석의 비상 폐기물 슈트를 발로 걷어차 열어 버렸다.
+        아르테미스의 세 번째 광선이 등 뒤를 스치는 찰나, 두 사람과 캡슐은 3구역 바인딩 감옥의 어둠 속으로 몸을 던졌다.
+      </p>
+
+      <p>
+        같은 시각.
+        바벨 지하 암시장과 3구역 빈민가의 낡은 브라운관 모니터들 위로, 누군가 해킹해 송출한 제어 회랑의 마지막 영상이 흘러나오고 있었다.
+        자신의 목숨을 내던져 동생과 동료를 감싸 안고 빛 속으로 사라진 소년의 마지막 미소.
+      </p>
+
+      <p>
+        어둠 속에서 숨죽여 화면을 지켜보던 암시장 상인 파서 킴이 쥐고 있던 렌치를 <em>부드득</em> 소리가 나도록 꽉 쥐었다.
+        그 옆에 서 있던 수감자 진호와 3구역 로더 할매, 그리고 지하 골목에 웅크리고 있던 이름 없는 시민들의 눈빛에서 오랫동안 그들을 짓눌러 온 공포가 서서히 뜨거운 분노로 바뀌어 가고 있었다.
+      </p>
+
+      <p class="dialogue">
+        “애가… 저 어린애가 동생 지키겠다고 제 몸을 던졌는데… 우리가 언제까지 쥐새끼처럼 숨어만 살아야 하냐고.”
+      </p>
+
+      <p>
+        파서 킴이 투박한 손등으로 눈가를 거칠게 훔치며 공구 가방을 둘러멨다.
+        3구역 바인딩 감옥의 차가운 밤공기 속에서, 이름 없는 자들의 조용한 각성이 시작되고 있었다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>⚡ 도윤의 아키텍처 로그 : 7화 핵심 이론 (할당문 · 선택과 반복 · while vs do-while · 구조적 제어)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>할당문</strong>: 기억장소의 값을 변경하는 문장(<code>A = B</code>, <code>A += B</code>, <code>++A</code>). 비교식(<code>A == B</code>)은 할당문이 아니다.</li>
+          <li><strong>전위 검사 vs 후위 검사 반복문</strong>: <code>while</code>과 <code>for</code>는 진입 전 조건 검사(0회 실행 가능), <code>do-while</code>은 본체 실행 후 조건 검사(<strong>최소 1회</strong> 실행 보장).</li>
+          <li><strong>구조적 프로그래밍 3대 제어</strong>: 순차, 선택(<code>if-else</code>, <code>switch</code>), 반복(<code>for</code>, <code>while</code>, <code>do-while</code>). 무조건 분기 <code>goto</code>는 제어 흐름을 해치고 부작용을 유발한다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제7화 바벨 생존 검증 퀴즈 (할당문 &amp; 제어문)</h2>
+          <p class="quiz-header-desc">7화 검증 기출 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep06.html">← 이전 화 (6화)</a>
+      <a class="btn btn-primary" href="ep08.html">다음 화 (8화) →</a>
+    </nav>
+
+    <footer>
+      바벨의 컴파일러 · 제7화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2019-2 기말 기출",
+        stemHtml: "중첩된 <code>if</code>문의 <strong>else 문제(현수 else)</strong>를 해결하기 위해 다수의 언어들이 적용하고 있는 방법은?",
+        choices: [
+          "else를 아예 사용하지 못하게 한다.",
+          "if문 개수만큼 반드시 else를 사용하게 한다.",
+          "else문 앞에 나온 if문들 중 무조건 가장 가까운 if문과 짝이 되게 한다.",
+          "else문 앞에 나온 if문들 중 다른 else문과 짝이 되지 않은 가장 가까운 if문과 짝이 되게 한다."
+        ],
+        answer: 3,
+        okMsg: "‘다른 else문과 짝이 되지 않은’ 조건이 핵심 포인트입니다!",
+        explanationHtml: "다수의 언어에서는 <code>else</code>를 앞에 나온 <code>if</code> 중 <strong>아직 다른 else와 짝이 되지 않은 가장 가까운 if</strong>와 결합시킵니다.", explainDiagram: "pl_parse_tree"
+      },
+      {
+        source: "2014-2 출석대체 기출",
+        stemHtml: "다음 <strong>현수 else 문제 해결방안</strong> 중 <strong>의미가 다른</strong> 것은?",
+        choices: [
+          "if cond1 then begin if cond2 then S1 end else S2",
+          "if cond1 then if cond2 then S1 fi else S2 fi",
+          "if cond1 then if cond2 then S1 else S2",
+          "if cond1 then if cond2 then S1 else else S2"
+        ],
+        answer: 2,
+        okMsg: "③번만 else S2가 안쪽 cond2에 붙고, 나머지 3개는 모두 바깥 cond1에 붙습니다!",
+        explanationHtml: "<code>begin~end</code>(Algol60), <code>fi</code>(Algol68), 빈 <code>else else</code>(Pascal)는 모두 <code>else S2</code>를 바깥쪽 <code>cond1</code>에 연결하지만, 기본 <code>if cond1 then if cond2 then S1 else S2</code>는 안쪽 <code>cond2</code>에 연결됩니다.", explainDiagram: "pl_parse_tree"
+      },
+      {
+        source: "2015-2 기말 기출",
+        stemHtml: "다음 다양한 언어의 조건문 중 <strong>A에 3이 할당되는 것</strong>은?",
+        choices: [
+          "Pascal : if 2>1 then if 0>1 then A=2 else A=3",
+          "Pascal : if 2>1 then if 0>1 then A=2 else else A=3",
+          "Algol68: if 2>1 then if 0>1 then A=2 fi else A=3 fi",
+          "Algol60: if 2>1 then begin if 0>1 then A=2 end else A=3"
+        ],
+        answer: 0,
+        okMsg: "2>1(참), 0>1(거짓)이므로 안쪽 else가 실행되는 ①번만 A=3!",
+        explanationHtml: "바깥 조건 <code>2&gt;1</code>이 참이고 안쪽 조건 <code>0&gt;1</code>이 거짓이므로, <code>else A=3</code>이 안쪽 <code>if</code>에 붙는 Pascal 기본문(①)만 <code>A=3</code>을 실행합니다."
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "다음 다양한 언어의 조건문 중 <strong>A에 3이 할당되는 것</strong>은?",
+        choices: [
+          "Pascal : if 0>1 then if 1>2 then A=2 else A=3",
+          "Pascal : if 0>1 then if 1>2 then A=2 else else A=3",
+          "Algol68: if 0>1 then if 1>2 then A=2 else A=3 fi fi",
+          "Algol60: if 0>1 then begin if 1>2 then A=2 else A=3 end"
+        ],
+        answer: 1,
+        okMsg: "0>1이 거짓이므로 바깥쪽 else가 존재하는 ②번(빈 else)만 A=3!",
+        explanationHtml: "바깥 조건 <code>0&gt;1</code>이 거짓이므로 바깥 <code>if</code>에 짝지어진 <code>else A=3</code>이 있어야 실행됩니다. ②번만 두 번째 <code>else A=3</code>이 바깥 <code>if</code>에 연결됩니다."
+      },
+      {
+        source: "2018-2 기말 기출",
+        stemHtml: "다음 다양한 언어의 조건문 중 <strong>A에 1이 할당되는 것</strong>은?",
+        choices: [
+          "Pascal : if 5>3 then if 5>7 then A=2 else A=1",
+          "Pascal : if 5>3 then if 5>7 then A=2 else else A=1",
+          "Algol68: if 5>3 then if 5>7 then A=2 fi else A=1 fi",
+          "Algol60: if 5>3 then begin if 5>7 then A=2 end else A=1"
+        ],
+        answer: 0,
+        okMsg: "5>3(참), 5>7(거짓) → 안쪽 else가 실행되는 ①번!",
+        explanationHtml: "<code>5&gt;3</code>(참) → 안쪽 <code>5&gt;7</code>(거짓) → 안쪽 <code>if</code>와 짝을 이루는 ①번의 <code>else A=1</code>이 실행됩니다."
+      },
+      {
+        source: "2014-2 기말 · 2011-2 기말 기출",
+        stemHtml: "프로그램에서 가장 일반적으로 나타나는 문장으로 <strong>변수의 내용을 변경</strong>할 수 있는 문장은?",
+        choices: [
+          "조건문",
+          "반복문",
+          "선언문",
+          "할당문"
+        ],
+        answer: 3,
+        okMsg: "변수의 내용을 변경하는 대표 문장 = 할당문!",
+        explanationHtml: "<strong>할당문(Assignment Statement)</strong>은 우변의 수식 값을 계산하여 좌변 변수의 저장 내용을 변경합니다."
+      },
+      {
+        source: "2016 출석대체 · 2016 하계 기출",
+        stemHtml: "다음 중 <strong>할당문에 해당하는 것</strong>은?",
+        choices: [
+          "A + 30",
+          "++A",
+          "A >= 30",
+          "A == 30"
+        ],
+        answer: 1,
+        okMsg: "++A는 A = A + 1과 같으므로 변수 값을 변경하는 할당문!",
+        explanationHtml: "<code>++A</code>는 변수 <code>A</code>의 값을 1 증가시켜 저장하므로 할당문입니다. 나머지는 단순 산술·비교 수식입니다."
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "다음 중 <strong>할당문에 해당하는 것</strong>은?",
+        choices: [
+          "flag ? S : T = 3",
+          "S >= 3",
+          "S + 3",
+          "S == 3"
+        ],
+        answer: 0,
+        okMsg: "C++ 조건부 좌변 할당(flag ? S : T = 3)도 할당문입니다!",
+        explanationHtml: "<code>flag ? S : T = 3</code>은 조건에 따라 변수 <code>S</code> 또는 <code>T</code>에 3을 대입하는 할당문입니다."
+      },
+      {
+        source: "2018-2 출석대체 기출",
+        stemHtml: "다음 중 <strong>할당문에 해당하지 않는 것</strong>은?",
+        choices: [
+          "A /= B",
+          "A *= B",
+          "A != B",
+          "A++"
+        ],
+        answer: 2,
+        okMsg: "A != B는 같지 않음을 비교하는 관계 연산식입니다!",
+        explanationHtml: "<code>/=</code>, <code>*=</code>, <code>++</code>는 모두 변수 값을 변경하는 할당 연산이지만, <code>A != B</code>는 참/거짓만 판별하는 비교 수식입니다."
+      },
+      {
+        source: "2014-2 출석대체 기출",
+        stemHtml: "다음 중 <strong>조건문</strong>은 무엇인가?",
+        choices: [
+          "for",
+          "while",
+          "switch",
+          "until"
+        ],
+        answer: 2,
+        okMsg: "switch는 다중 분기 조건문! 나머지는 모두 반복문!",
+        explanationHtml: "<code>switch</code>는 값에 따라 분기하는 조건문이며, <code>for</code>·<code>while</code>·<code>until</code>은 반복문입니다."
+      },
+      {
+        source: "2016-2 출석대체 기출",
+        stemHtml: "다음 중 <strong>반복문과 관련 없는 것</strong>은?",
+        choices: [
+          "for",
+          "until",
+          "then",
+          "while"
+        ],
+        answer: 2,
+        okMsg: "then은 if 조건문에서 쓰이는 키워드죠!",
+        explanationHtml: "<code>for</code>, <code>until</code>, <code>while</code>은 반복문 키워드이고, <code>then</code>은 <code>if ~ then</code> 조건문에 사용됩니다."
+      },
+      {
+        source: "2019-2 기말 기출",
+        stemHtml: "<strong>제어문</strong>에 대한 설명으로 <strong>바르지 않은</strong> 것은?",
+        choices: [
+          "프로그램의 수행 흐름을 제어한다.",
+          "조건문은 조건에 따라 서로 다른 처리를 하도록 제어한다.",
+          "반복문에는 for문, while문, do-while문 등이 있다.",
+          "do-while문은 필요한 문장을 0번 이상 반복 수행한다."
+        ],
+        answer: 3,
+        okMsg: "do-while문은 조건을 나중에 검사하므로 최소 ‘1번 이상’ 수행!",
+        explanationHtml: "<code>do-while</code>문은 본문을 먼저 실행한 뒤 조건을 검사하므로 조건이 거짓이더라도 <strong>최소 1번 이상</strong> 수행됩니다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

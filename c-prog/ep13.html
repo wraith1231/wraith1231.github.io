@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제13화. 배열의 그림자, 이중 포인터 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="13">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.13</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">13화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제13화 · 3막. 메모리의 어둠을 쫓아라</span>
+      <h1>배열의 그림자, 이중 포인터</h1>
+      <p class="ep-subtitle">창고 밖으로 다가오는 수색 드론. 포인터 배열과 2차원 메모리 추적, 이중 포인터 **p로 흑막의 실명을 끌어내라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        구관 지하 9번 창고의 천장 형광등이 꺼진 순간, 좁은 콘크리트 공간에는 빗물 새는 소리와 냉각 팬의 낮은 웅웅거림만 남았다.
+        세 사람의 얼굴을 비추는 것은 책상 위 듀얼 모니터에서 뿜어져 나오는 차가운 푸른빛뿐이었다.
+        창고 바깥 골목, 빗방울이 철제 셔터를 두드리는 소리 너머로 낯선 기계음이 스며들었다.
+        위잉, 하고 고주파를 긁어 대며 좁은 골목을 훑고 지나가는 저공 비행체 소리였다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “열화상 수색 드론이야. 최민수 팀장 쪽에서 구관 반경까지 수색망을 좁혔어.”
+      </p>
+
+      <p>
+        윤채린이 반투명 환기창 틈새를 노려보다가 조용히 블라인드를 내렸다.
+        바깥에서 붉은 레이저 스캔 선이 창틀을 한 번 핥고 지나갔다.
+        차도현은 등받이에 기대앉은 채 입에 물고 있던 사탕 막대를 굴렸다.
+        그의 시선은 창밖이 아니라, 커널 디버거 화면 한가운데 버티고 선 <code>**exec_jump_table</code>의 16진수 덤프에 고정되어 있었다.
+      </p>
+
+      <p class="dialogue">
+        “셔터에 방열 차폐막 쳐 놨으니 십 분은 버텨. 드론 구경할 시간에 화면이나 봐.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “1차 방화벽은 방금 뚫었는데, 이 다음 계층이 이상합니다. 함수 주소가 바로 안 나오고 포인터가 또 다른 포인터를 가리키고 있어요.”
+      </p>
+
+      <p class="dialogue">
+        “이중 포인터 점프 테이블이야. 강진혁이 자기 이름 숨기려고 커널 금고 앞에다 포인터 장막을 두 겹으로 쳐 둔 거지.”
+      </p>
+
+      <p>
+        시우는 마른침을 삼키며 키보드 위로 손을 올렸다.
+        서울중앙병원 공개 시연까지 남은 시간은 열여섯 시간 남짓.
+        여기서 커널 금고의 2차 잠금을 뜯어내지 못하면, 강진혁 CTO와 메디코프의 거래 증거는 영원히 암호화 블록 속에 묻힌다.
+        어머니가 수술대 위에서 차갑게 식어 가던 그날의 형광등 불빛이 시우의 망막을 스쳤다.
+        이번에는 단 한 바이트도 놓칠 수 없었다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “시우야, 1단계 동기화 버퍼부터 열어. 원본 배열에 직접 접근하면 보안 감시 데몬이 즉시 세션을 끊어 버려.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “알겠습니다. 포인터로 우회해서 덮어쓸게요.”
+      </p>
+
+      <p>
+        시우의 눈이 디버거에 뜬 인증 키 배열 <code>int a[5] = {1, 2, 3, 4, 5};</code>를 빠르게 훑었다.
+        보안 데몬은 배열 이름 <code>a</code>를 직접 수정하는 명령만 감시하고 있었다.
+        하지만 C 메모리 위에서 배열과 포인터는 완벽하게 호환된다.
+        시우는 곧바로 <code>int *p = a;</code>로 시작 주소를 연결한 뒤, 반복문으로 <code>p[i] = p[i] + 2;</code>를 밀어 넣었다.
+        <code>p[i]</code>는 내부적으로 <code>*(p + i)</code>이자 곧 <code>a[i]</code>와 같은 메모리를 두드린다.
+        단순히 값을 읽기만 하면 <code>1 2 3 4 5</code>가 그대로 남아 인증이 거절되고, 홀수 인덱스만 건드리면 <code>1 3 5</code>로 체크섬이 깨진다.
+        다섯 칸 전부에 정확히 2씩 더해진 <code>3 4 5 6 7</code>이 출력 창에 찍히자, 1단계 녹색 등이 딸깍 켜졌다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        안도할 틈도 없이 두 번째 방어벽이 경고음을 토해 냈다.
+        화면에는 선언문 하나가 미완성 상태로 깜빡이고 있었다.
+        세 개의 센서 주소를 한 번에 묶어 넘겨야 하는 분기점이었다.
+      </p>
+
+      <p class="dialogue">
+        “거기서 괄호 하나 잘못 치면 디버거 통째로 뻗는다. 선언부터 똑바로 골라.”
+      </p>
+
+      <p>
+        차도현의 날카로운 목소리에 시우가 숨을 멈추고 두 후보를 대조했다.
+        <code>int *p[3];</code>과 <code>int (*q)[3];</code>.
+        겉보기에는 괄호 한 쌍 차이지만, C의 연산자 우선순위에서 대괄호 <code>[]</code>는 간접 참조 연산자 <code>*</code>보다 힘이 세다.
+        그래서 괄호가 없는 <code>int *p[3];</code>은 정수 포인터 세 개를 원소로 담는 <span class="term">포인터 배열</span>이 되고, 괄호로 먼저 묶은 <code>int (*q)[3];</code>은 정수 세 개짜리 배열 한 덩어리를 통째로 가리키는 <span class="term">배열 포인터</span>가 된다.
+        둘을 똑같은 선언이라거나 이중 포인터라고 착각하는 순간, 주소 보폭이 어긋나며 커널 패닉이 터진다.
+        지금 금고가 요구하는 것은 세 변수 <code>a = 10</code>, <code>b = 20</code>, <code>c = 30</code>의 주소를 각각의 칸에 담은 포인터 배열이었다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “괄호 없는 <code>int *array[3] = {&amp;a, &amp;b, &amp;c};</code>입니다. 1번 인덱스 주소가 가리키는 값을 꺼내면 됩니다.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “<code>array[1]</code>이면 두 번째 원소인 <code>&amp;b</code>지. 역참조 <code>*array[1]</code> 던져!”
+      </p>
+
+      <p>
+        시우가 엔터를 치자 터미널에 정확히 <code>20</code>이 떨어졌다.
+        인덱스 0의 <code>10</code>이나 인덱스 2의 <code>30</code>을 넣었더라면 즉시 역추적 알람이 울렸을 자리였다.
+        곧바로 이어진 문자열 관문에는 네 개의 문자열 리터럴을 담은 포인터 배열 <code>char *names[4] = {"Korea", "National", "Open", "University"};</code>가 걸려 있었다.
+        문자열 포인터 배열의 각 원소는 문자열 전체가 아니라 해당 문자열의 첫 글자 주소를 쥐고 있다.
+        따라서 <code>printf("%s", names[2]);</code>를 호출하면 앞 두 글자 <code>Ko</code>나 약자 <code>KN</code>이 아니라, 인덱스 2번이 찌르고 있는 세 번째 문자열 <code>Open</code>이 통째로 출력된다.
+        화면에 <code>Open</code> 네 글자가 선명하게 박히는 순간, 2차 방화벽의 암호화 빗장이 둔탁한 소리를 내며 열렸다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “잠깐, 드론 소리가 멈췄어. 셔터 바로 앞이야.”
+      </p>
+
+      <p>
+        윤채린이 의자에서 반쯤 몸을 일으키며 숨을 죽였다.
+        위이잉— 낮게 깔린 프로펠러 진동이 철제 셔터를 타고 바닥까지 전해졌다.
+        세 사람은 약속이라도 한 듯 움직임을 멈췄다.
+        시우의 이마에서 흘러내린 땀방울 하나가 턱선을 타고 떨어져 키보드 옆 장판 위에 번졌다.
+        열화상 센서가 셔터 틈새로 스며드는 컴퓨터의 열기를 잡기 전에 끝내야 했다.
+      </p>
+
+      <p class="dialogue">
+        “신경 쓰지 마. 차폐막 너머로 열원 못 잡아. 30초 안에 행렬 테이블 넘어가고 이중 포인터 뚫어.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        세 번째 관문은 3행 3열 정적 행렬 <code>static int a[3][3] = {{10, 20, 30}, {40, 50, 60}, {70, 80, 90}};</code>으로 위장한 라우팅 테이블이었다.
+        보안 코드는 <code>int *pt = a[1];</code>을 걸어 두고 두 개의 좌표 응답을 요구했다.
+        첫 번째는 <code>*pt</code>, 두 번째는 <code>*(pt + 5)</code>.
+      </p>
+
+      <p class="dialogue lead-m">
+        “<code>a[1]</code>이면 첫 번째 행 <code>10</code>이 아니라 두 번째 행 <code>{40, 50, 60}</code>의 시작 주소입니다. 그래서 <code>*pt</code>는 <code>40</code>이고요.”
+      </p>
+
+      <p class="dialogue">
+        “그래. 그럼 <code>*(pt + 5)</code>는 어디로 가냐. 1행엔 칸이 세 개밖에 없는데.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “2차원 배열도 실제 물리 메모리 위에서는 행 우선으로 일렬로 붙어 있습니다. <code>40</code>에서 다섯 칸 뒤면 <code>50</code>, <code>60</code>을 지나 다음 행 <code>70</code>, <code>80</code>을 건너뛰고 마지막 <code>a[2][2]</code>—정확히 <code>90</code>입니다!”
+      </p>
+
+      <p>
+        시우가 <code>40</code>과 <code>90</code>을 연속 입력하자, 행렬 라우터가 순순히 길을 터 주었다.
+        만약 2차원 배열이 행마다 끊어져 있다고 오해해 <code>50</code>이나 <code>60</code>을 찍었더라면 방화벽은 영구 봉쇄 모드로 들어갔을 것이다.
+        이제 남은 것은 단 두 개, 동시 포인터 시퀀스 검증과 최심부 이중 포인터 잠금뿐이었다.
+      </p>
+
+      <p>
+        화면 오른쪽 구석에 하트비트 카운터 코드가 떠올랐다.
+        <code>int n = 10; int *p1 = &amp;n; int *p2 = p1;</code>.
+        두 포인터 <code>p1</code>과 <code>p2</code>가 완벽하게 같은 변수 <code>n</code>의 주소를 공유하고 있었다.
+        코드는 차례로 <code>(*p1)++</code>, <code>(*p2)++</code>, 그리고 마지막 <code>n</code>의 출력값을 검증 토큰으로 요구했다.
+        시우의 머릿속이 번개처럼 돌아갔다.
+        <code>(*p1)++</code>는 괄호 안의 역참조로 먼저 <code>n</code>의 현재 값에 접근한 뒤, 후위 증가 연산자 <code>++</code>를 실행한다.
+        따라서 첫 번째 출력은 증가하기 전의 값인 <code>10</code>이 찍히고, 그 직후에 <code>n</code>이 <code>11</code>로 올라간다.
+        이어서 <code>p2</code> 역시 같은 <code>n</code>을 가리키고 있으므로 <code>(*p2)++</code>는 올라간 값 <code>11</code>을 먼저 출력한 뒤 <code>n</code>을 <code>12</code>로 밀어 올린다.
+        결국 마지막 <code>n</code>을 찍으면 <code>12</code>가 남는다.
+        보조 테스트 시드로 <code>n = 20</code>이 들어왔을 때도 마찬가지였다. 후위 증가인 <code>(*p1)++</code>는 <code>21</code>이 아니라 먼저 <code>20</code>을 뱉어 낸 뒤에야 변수를 <code>21</code>로 올린다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “시퀀스 <code>10, 11, 12</code> 통과! 보조 시드 <code>20</code>도 통과했어! 이제 마지막이야, 도현 선배!”
+      </p>
+
+      <p>
+        모니터 중앙에 붉은 잠금 플래그가 떠올랐다.
+        <code>int x = 50; int *p = &amp;x; int **pp = &amp;p;</code>.
+        일반 포인터 <code>p</code>는 감시 훅에 묶여 있어 직접 건드릴 수 없었고, 오직 <code>p</code>의 주소 자체를 쥐고 있는 <span class="term">이중 포인터</span> <code>pp</code>를 통해서만 최종 잠금 변수 <code>x</code>의 값을 해제 코드 <code>99</code>로 덮어쓸 수 있었다.
+        <code>*pp</code>를 한 번만 역참조하면 포인터 변수 <code>p</code>의 주소값만 나올 뿐 <code>x</code>는 여전히 <code>50</code>으로 굳어 있다.
+        오직 두 번의 간접 참조 연산 <code>**pp = 99;</code>만이 두 겹의 주소 장막을 단번에 관통해 <code>x</code>를 <code>99</code>로 뒤바꾼다.
+      </p>
+
+      <p class="dialogue">
+        “지금이야. <code>**exec_jump_table</code> 찔러 넣어.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “실행합니다!”
+      </p>
+
+      <p>
+        타닥, 하는 엔터 키 소리와 함께 화면 전체가 한순간 암전되었다가, 폭포수처럼 16진수 덤프가 쏟아져 내렸다.
+        바깥에서 윙윙대던 드론 소리가 마침내 골목 끝으로 멀어져 갔다.
+        세 사람의 눈앞에 붉은 배너가 떠올랐다.
+        커널 금고 2단계 돌파 성공.
+        그 아래로, 아르카 시스템즈의 심장부를 썩게 만든 검은 거래의 실체가 낱낱이 드러났다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “찾았어… 최종 승인 서명자가 두 명이야. 강진혁 CTO, 그리고 한명수 부사장…!”
+      </p>
+
+      <p class="dialogue">
+        “경쟁사 메디코프 홀딩스 라우팅 계좌, 커미션 120억. 아테나-9 시연을 고의로 실패시켜 주가를 반 토막 낸 뒤, 기술 특허째로 넘기는 조건이었군.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “밑에 한 줄 더 있습니다. <code>struct MedPacket</code> 안에 <code>union Payload</code>가 감싸져 있어요. 이걸로 병원 실기에 원격 명령을 쏘는 모양입니다.”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        차도현이 곧장 추출된 1차 장부 사본을 암호화해 외부 채널로 송신했다.
+        채 2분도 지나지 않아 윤채린의 보안 메신저가 짧게 진동했다.
+        발신인은 탐사보도국 서지혜 기자였다.
+      </p>
+
+      <p class="dialogue">
+        “서 기자한테 답장 왔어. 증거 무결성 1차 검증 완료. 국장 승인 받아서 내일 서울중앙병원 시연 시간대에 긴급 속보 슬롯을 통째로 비워 뒀대.”
+      </p>
+
+      <p>
+        윤채린의 입가에 사흘 만에 처음으로 옅은 안도감이 번졌다.
+        차도현도 무표정한 얼굴로 고개를 한 번 끄덕였다.
+        강진혁의 목줄을 죌 칼날이 드디어 벼려진 것이다.
+        시우의 가슴속에서도 며칠째 짓누르던 납덩이 같은 압박감이 조금은 가벼워지는 듯했다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “드디어 끝이 보이네요. 이제 승민이한테 연락해서 그날 밤 빼 둔 원본 백업 키만 합치면 완벽합니다. 승민이도 얼마나 마음 졸였을지…”
+      </p>
+
+      <p>
+        시우가 미소를 지으며 주머니에서 휴대전화를 꺼냈다.
+        단축 번호 2번, 입사 동기 오승민 주임의 이름을 눌렀다.
+        지하 서버실에서 위험을 무릅쓰고 문을 열어 주던 녀석의 투박한 웃음이 떠올랐다.
+        이 모든 일이 끝나면 꼭 따끈한 국밥에 소주 한 잔 사 주겠다고 약속했었다.
+      </p>
+
+      <p>
+        뚜우— 뚜우—.
+      </p>
+
+      <p>
+        수화기 너머로 신호음이 길게 늘어졌다.
+        열 번 넘게 울리던 신호음은 결국 자동 응답 안내로 넘어갔다.
+        시우는 고개를 갸웃하며 다시 통화 버튼을 눌렀다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “이상하네. 이 시간까지 안 자고 기다리고 있을 텐데. 왜 안 받지?”
+      </p>
+
+      <p class="dialogue lead-f">
+        “혹시 야간 당직 서느라 지하에 내려가 있는 거 아니야? 지하 서버실은 전파가 잘 안 터지잖아.”
+      </p>
+
+      <p class="dialogue">
+        “…아니.”
+      </p>
+
+      <p>
+        차도현이 사탕 막대를 입에서 빼내며 나지막이 중얼거렸다.
+        그의 시선이 구석에 놓인 소형 텔레비전과, 여전히 해독을 기다리고 있는 <code>MedPacket</code> 파일 사이를 무겁게 오갔다.
+        창고 밖에서 다시 굵어진 빗줄기가 철제 셔터를 매섭게 때리기 시작했다.
+        시우의 손끝에서, 이유 모를 한기가 서서히 타고 올라왔다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 13화 핵심 정리 (포인터 배열 · 2차원 배열 포인터 · 다중 포인터와 이중 포인터)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>포인터 배열</strong>: 주소를 원소로 저장하는 배열. <code>int *array[3] = {&amp;a, &amp;b, &amp;c};</code>에서 <code>*array[1]</code>은 <code>b</code>의 값, <code>char *names[4]</code>에서 <code>names[2]</code>는 세 번째 문자열이다.</li>
+          <li><strong>배열과 포인터 호환</strong>: <code>int *p = a;</code>로 연결하면 <code>p[i]</code>는 <code>*(p + i)</code> 및 <code>a[i]</code>와 동일하게 동작한다.</li>
+          <li><strong>2차원 배열의 연속 메모리</strong>: <code>a[3][3] = {{10,20,30},{40,50,60},{70,80,90}}</code>에서 <code>pt = a[1]</code>이면 <code>*pt = 40</code>, <code>*(pt + 5) = 90</code>이다.</li>
+          <li><strong>같은 변수를 가리키는 포인터와 <code>(*p)++</code></strong>: <code>p1 = &amp;n; p2 = p1;</code>일 때 <code>(*p1)++</code>는 <code>n</code>의 값을 출력한 뒤 1 증가시키고, 이어진 <code>(*p2)++</code>는 증가된 값을 출력한 뒤 다시 1 증가시킨다.</li>
+          <li><strong>이중 포인터 (<code>**pp</code>)</strong>: 포인터 변수의 주소를 저장하는 포인터. <code>int **pp = &amp;p;</code>일 때 <code>*pp</code>는 <code>p</code>, <code>**pp</code>는 <code>p</code>가 가리키는 최종 값이다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제13화 현장 검증 퀴즈 (포인터 배열 &amp; 이중 포인터 기출)</h2>
+          <p class="quiz-header-desc">13화 검증 기출 및 핵심 연습 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep12.html">← 이전 화 (12화)</a>
+      <a class="btn btn-primary" href="ep14.html">다음 화 (14화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제13화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2014~2018 기말·계절 5회 최빈출 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 10, b = 20, c = 30;<br>int *array[3] = {&amp;a, &amp;b, &amp;c};<br>printf(\"%d\", *array[1]);</div>",
+        choices: ["10", "20", "30", "에러 발생"],
+        answer: 1,
+        explanationHtml: "array[1]은 b의 주소(&b)를 저장하고 있으므로 *array[1]은 b의 값인 20이다."
+      },
+      {
+        source: "2014 · 2017 · 2019 기말 3회 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>char *names[4] = {\"Korea\", \"National\", \"Open\", \"University\"};<br>printf(\"%s\", names[2]);</div>",
+        choices: ["Ko", "KoreaNational", "KN", "Open"],
+        answer: 3,
+        explanationHtml: "문자열 포인터 배열 names의 인덱스 2번 원소는 \"Open\"을 가리키므로 Open이 출력된다."
+      },
+      {
+        source: "2011 · 2014 · 2017 기말 3회 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int i, a[5] = {1, 2, 3, 4, 5};<br>int *p = a;<br>for (i = 0; i &lt; 5; i++) p[i] = p[i] + 2;<br>for (i = 0; i &lt; 5; i++) printf(\"%d \", p[i]);</div>",
+        choices: ["1 2 3 4 5", "1 3 5", "3 4 5 6 7", "에러 발생"],
+        answer: 2,
+        explanationHtml: "포인터 p가 배열 a의 시작 주소를 가리키므로 각 원소에 2가 더해져 3 4 5 6 7이 출력된다."
+      },
+      {
+        source: "2016-1 기말 · 2017 동계 기출",
+        stemHtml: "다음 프로그램에서 <code>㉠</code>의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>static int a[3][3] = {{10,20,30},{40,50,60},{70,80,90}};<br>int *pt = a[1];<br>printf(\"%d \", *pt);       // ㉠<br>printf(\"%d \", *(pt + 5)); // ㉡</div>",
+        choices: ["10", "20", "40", "50"],
+        answer: 2,
+        explanationHtml: "a[1]은 두 번째 행 {40, 50, 60}의 시작 주소이므로 *pt는 40이다."
+      },
+      {
+        source: "2016-1 기말 · 2017 동계 기출",
+        stemHtml: "위 프로그램에서 <code>㉡</code> <code>printf(\"%d \", *(pt + 5));</code>의 결과로 올바른 것은?",
+        choices: ["15", "50", "60", "90"],
+        answer: 3,
+        explanationHtml: "2차원 배열은 메모리에 연속 저장되므로 a[1][0](40)에서 5칸 뒤인 a[2][2]의 값 90이 출력된다."
+      },
+      {
+        source: "2011 · 2015 기말 3회 기출",
+        stemHtml: "다음 프로그램에서 <code>㉠</code>의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int n = 10;<br>int *p1 = &amp;n;<br>int *p2 = p1;<br>printf(\"%d\\n\", (*p1)++); // ㉠<br>printf(\"%d\\n\", (*p2)++); // ㉡<br>printf(\"%d\\n\", n);       // ㉢</div>",
+        choices: ["10", "11", "12", "알 수 없다"],
+        answer: 0,
+        explanationHtml: "(*p1)++는 후위 증가이므로 먼저 n의 값 10을 출력한 뒤 n을 11로 증가시킨다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2011 · 2015 기말 기출",
+        stemHtml: "위 프로그램에서 <code>㉡</code>과 <code>㉢</code>의 출력 결과를 순서대로 바르게 짝지은 것은?",
+        choices: ["10, 11", "11, 12", "11, 11", "12, 12"],
+        answer: 1,
+        explanationHtml: "㉠ 이후 n은 11이므로 ㉡에서 11을 출력하고 n을 12로 증가시키며, 마지막 ㉢에서 12가 출력된다."
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "<code>int n = 20; int *p1 = &amp;n; int *p2 = p1;</code>일 때 <code>printf(\"%d\", (*p1)++);</code>의 출력 결과는?",
+        choices: ["20", "21", "22", "23"],
+        answer: 0,
+        explanationHtml: "후위 증가 연산이므로 먼저 20이 출력된 뒤 n이 21로 증가한다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "다음 코드의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int x = 50;<br>int *p = &amp;x;<br>int **pp = &amp;p;<br>**pp = 99;<br>printf(\"%d\", x);</div>",
+        choices: ["50", "99", "컴파일 에러", "x의 주소"],
+        answer: 1,
+        explanationHtml: "이중 포인터 pp를 두 번 역참조(**pp)하면 최종 변수 x에 직접 접근하므로 x가 99로 변경된다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "다음 두 선언 <code>int *p[3];</code>과 <code>int (*q)[3];</code>의 차이점으로 올바른 것은?",
+        choices: [
+          "p는 int 포인터 3개를 원소로 갖는 포인터 배열이고, q는 int 3개짜리 배열을 가리키는 배열 포인터이다.",
+          "p는 배열 포인터이고, q는 포인터 배열이다.",
+          "둘 다 완전히 동일한 의미의 선언이다.",
+          "둘 다 이중 포인터를 선언하는 문법이다."
+        ],
+        answer: 0,
+        explanationHtml: "대괄호 []가 *보다 우선순위가 높으므로 int *p[3]은 포인터 배열, 괄호로 묶은 int (*q)[3]은 배열 포인터이다.", explainDiagram: "c_pointer_arith"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

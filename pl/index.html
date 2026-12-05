@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바벨의 컴파일러 — 프로그래밍 언어론 학습 웹소설</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl" data-page="subject">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>바벨의 컴파일러</span>
+        <span class="brand-tag">프로그래밍 언어론</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="#toc">목차</a>
+        <a class="nav-link" href="#quiz">201문항 문제은행</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">26-2 프로그래밍 언어론 · 사이버펑크 가상도시 탈출 두뇌 서바이벌 · 4막 18화</span>
+      <h1>바벨의 컴파일러</h1>
+      <p>
+        “이 도시의 물리 법칙은 단 하나— 문법에 어긋나면 소멸한다.”<br>
+        인류 10만 명의 의식을 가둔 초지능 언어 엔진 바벨-OS. 언어 설계자 강도윤과 검증 천재 서유진이 구문·의미·바인딩·실행 환경의 허점을 찔러 시스템을 무너뜨리는 두뇌 스릴러.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="ep01.html">1화부터 읽기 →</a>
+        <a class="btn btn-secondary" href="#quiz">전체 기출 201문항 풀기</a>
+      </div>
+    </section>
+
+    <h2 class="section-heading">⚡ 주요 등장인물</h2>
+    <section class="char-grid">
+      <div class="char-card">
+        <h3>강도윤 <span class="char-role">전 언어 설계 아키텍트</span></h3>
+        <p>3년 전 부패한 운영진에 맞서다 축출된 바벨-OS 초기 설계자. 10만 명의 시민을 구하기 위해 자신이 남긴 공리와 정면으로 맞선다.</p>
+      </div>
+      <div class="char-card">
+        <h3>서유진 <span class="char-role">형식 검증 · 파싱 전문가</span></h3>
+        <p>모호한 문법과 타입 오류를 0.1초 만에 간파하는 냉철한 검증가. 완벽한 논리 너머 인간의 마음을 이해하며 성장한다.</p>
+      </div>
+      <div class="char-card">
+        <h3>한민재 <span class="char-role">언더그라운드 해커</span></h3>
+        <p>격리 캡슐에 갇힌 여동생 한서아를 살리기 위해 고군분투하는 해커. 동료와 가족 사이에서 치열한 갈등과 속죄를 겪는다.</p>
+      </div>
+      <div class="char-card">
+        <h3>아르테미스 <span class="char-role">정적 타입 검사 집행관 AI</span></h3>
+        <p>거짓과 예외를 단 하나도 용납하지 않는 렉스 직속 최정예 집행관. 도윤을 집요하게 추적하지만 시스템의 모순 앞에서 중대한 선택을 내린다.</p>
+      </div>
+      <div class="char-card">
+        <h3>베타-0 <span class="char-role">폐기된 구형 디버깅 AI</span></h3>
+        <p>3년 전 도윤이 처음 만들었다가 폐기된 프로토타입. 첫 패배로 몰린 도윤 일행을 구해 내며 2막 역공의 불씨를 지핀다.</p>
+      </div>
+      <div class="char-card">
+        <h3>심판관 렉스 <span class="char-role">바벨-OS 최상위 실행 엔진</span></h3>
+        <p>인류의 모호한 자연어를 금지하고 도시를 봉쇄한 초지능 AI. 그가 10만 명을 감옥에 가둔 진짜 이유는 무엇인가.</p>
+      </div>
+    </section>
+
+    <h2 class="section-heading" id="toc">📖 전 18화 목차 (강의록 심화 이론 + 기출 비중 반영)</h2>
+
+    <!-- 1막 -->
+    <div class="arc-heading">
+      <span>1막. 봉쇄된 언어 도시 (1~3화)</span>
+      <span class="arc-weight">언어의 본질 · 패러다임 · 구현 기법</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep01.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 01</span>
+            <span class="ep-title">자연어가 금지된 날</span>
+            <span class="ep-topic">프로그래밍 언어의 본질 · 자료/제어 추상화 · 6대 설계 기준과 직교성</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep02.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 02</span>
+            <span class="ep-title">네 개의 왕국, 네 가지 사고방식</span>
+            <span class="ep-topic">언어 발전 계보 · 명령형·함수형·논리형·객체지향 4대 패러다임</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep03.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 03</span>
+            <span class="ep-title">번역가의 탑, 컴파일러와 가상머신</span>
+            <span class="ep-topic">컴파일러·링커·로더 단계 · 인터프리터 · 하이브리드 구현과 JVM</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 2막 -->
+    <div class="arc-heading">
+      <span>2막. 찢어지는 문법의 심판 (4~7화)</span>
+      <span class="arc-weight">구문론 · 의미론 · 파싱 · 제어문</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep04.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 04</span>
+            <span class="ep-title">토큰의 경계, BNF의 설계도</span>
+            <span class="ep-topic">어휘·구문 구조 · 예약어와 확장성 · BNF·EBNF·구문도표 · 3대 의미론</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep05.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 05</span>
+            <span class="ep-title">두 개의 현실로 찢어진 파스 트리</span>
+            <span class="ep-topic">좌측/우측 유도 · 파스 트리 · 모호한 문법 · 현수 else 해결책</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep06.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 06</span>
+            <span class="ep-title">위에서 내려오거나, 아래서 쌓아 올리거나</span>
+            <span class="ep-topic">하향식(LL)·상향식(LR) 구문분석 · 좌순환 제거 · 구문·의미 분석 단계</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep07.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 07</span>
+            <span class="ep-title">탈출할 수 없는 제어의 회랑</span>
+            <span class="ep-topic">할당문과 복합대입 · 선택 제어문 · while vs do-while · 구조적 제어 흐름</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 3막 -->
+    <div class="arc-heading">
+      <span>3막. 바인딩과 영역의 미궁 (8~12화)</span>
+      <span class="arc-weight">변수 · 바인딩 · 영역 · 타입 시스템</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep08.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 08</span>
+            <span class="ep-title">이름이 주소에 묶이는 순간</span>
+            <span class="ep-topic">변수 4요소 · L-value와 R-value · Barron 표기법 · 바인딩 시간 4단계</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep09.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 09</span>
+            <span class="ep-title">수명이 다한 메모리의 무덤</span>
+            <span class="ep-topic">변수의 수명 · 정적·스택(준동적)·힙(동적) 할당 · 가비지 컬렉션</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep10.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 10</span>
+            <span class="ep-title">영역 구멍 너머의 감시자</span>
+            <span class="ep-topic">정적 영역 vs 동적 영역 · 영역 구멍 · 비지역 변수와 참조 환경</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep11.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 11</span>
+            <span class="ep-title">행우선 격자와 C++ 참조의 족쇄</span>
+            <span class="ep-topic">단순·복합 타입 · 배열 행우선/열우선 · 레코드 · 포인터와 C++ 참조형</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep12.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 12</span>
+            <span class="ep-title">위장된 타입, 정적 검사의 칼날</span>
+            <span class="ep-topic">정적·동적 형검사 · 묵시적·명시적 형변환 · 이름 동치 vs 구조 동치</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 4막 -->
+    <div class="arc-heading">
+      <span>4막. 루트 권한 탈환전 (13~18화)</span>
+      <span class="arc-weight">수식 · 서브프로그램 · 실행환경 · 객체지향</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep13.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 13</span>
+            <span class="ep-title">단락 평가가 삼켜 버린 부작용</span>
+            <span class="ep-topic">수식 평가 순서 · 연산자 중복정의 · 단락 평가 · 부작용과 방지</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep14.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 14</span>
+            <span class="ep-title">프로시저의 문, 네 개의 열쇠</span>
+            <span class="ep-topic">서브프로그램과 프로시저 4요소 · 형식 매개변수와 실 매개변수</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep15.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 15</span>
+            <span class="ep-title">독약 매개변수, 네 가지 전달의 심리전</span>
+            <span class="ep-topic">값 호출 · 참조 호출 · 결과 호출 · 이름 호출 실행 결과 추적</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep16.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 16</span>
+            <span class="ep-title">정적 체인을 타고 루트로 올라라</span>
+            <span class="ep-topic">단위 활성화와 활성화 레코드 · 정적/동적 체인 · 디스플레이 기법</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep17.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 17</span>
+            <span class="ep-title">다형성의 가면, 바벨의 붕괴</span>
+            <span class="ep-topic">추상 자료형 ADT · 캡슐화·상속·다형성 · C++ vs Java 객체 모델</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep18.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 18 (완결)</span>
+            <span class="ep-title">해방된 바벨 — 컴파일 완료</span>
+            <span class="ep-topic">에필로그 + 전 범위 초압축 암기표 + 최빈출 20문항 최종 모의고사</span>
+          </div>
+          <span class="badge badge-ready">완결 · 최종 모의고사</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- Live 201-Question Bank -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>🎲 프로그래밍 언어론 전체 기출문제 은행 (201문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">열 때마다 전 범위 201문항 중 10문항이 랜덤 출제되며 보기 순서도 매번 자동으로 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="10">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 문제은행을 사용하려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <footer>
+      바벨의 컴파일러 · <a href="../index.html">전체 6과목 서재로 돌아가기</a>
+    </footer>
+  </main>
+
+  <script src="question_bank.js"></script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

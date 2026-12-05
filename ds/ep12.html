@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화. 세 갈래의 발자국과 실 — 스택과 트리의 미궁</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>스택과 트리의 미궁</span>
+        <span class="brand-tag">EP.12</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">12화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제12화 · 3막. 가지 치는 거목의 탑</span>
+      <h1>세 갈래의 발자국과 실</h1>
+      <p class="ep-subtitle">전위, 중위, 후위 순회의 세 발자국. 그리고 비어 있는 잎 노드의 포인터에 은빛 실을 꿰어 기억을 잇는 스레드 이진트리.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    은빛 깃발에 그어진 화살표를 따라 수정 덩굴을 헤치고 나아가자, 짙은 푸른 안개가 걷히며 드넓은 원형 공터가 모습을 드러냈다.
+    공터 한가운데에는 거대한 수정 나무의 문양이 바닥 가득 새겨진 고대의 순회 제단이 자리하고 있었다.
+    제단 위 허공에서는 세 갈래의 빛줄기가 각기 다른 박자로 엇갈리며 수정 노드들을 훑고 지나갔다.
+  </p>
+
+  <p>
+    루트를 가장 먼저 밟고 왼쪽과 오른쪽 서브트리를 차례로 훑는 금빛의 <strong>전위 순회</strong> <code>VLR</code>.
+    왼쪽 서브트리를 끝까지 내려간 뒤 루트를 거쳐 오른쪽으로 넘어가는 은빛의 <strong>중위 순회</strong> <code>LVR</code>.
+    양쪽 자식을 모두 확인한 뒤 가장 마지막에 루트를 밟는 붉은빛의 <strong>후위 순회</strong> <code>LRV</code>.
+    그리고 제단 가장자리에는 큐의 흐름을 타고 위층부터 가로로 한 층씩 훑고 내려가는 잔잔한 푸른 파동—<strong>레벨 순회</strong>의 잔광이 맴돌고 있었다.
+  </p>
+
+  <p class="dialogue">
+    “이 제단, 그냥 문이 아니야. 십 년 전 탐사 기록이 봉인된 기억 저장소야.”
+  </p>
+
+  <p>
+    리온이 제단 중앙의 돌기둥 앞으로 다가가 먼지를 훅 불어냈다.
+    돌기둥의 홈 세 칸 중 두 칸에만 오래된 석판이 꽂혀 있었고, 가운데 칸은 텅 비어 있었다.
+  </p>
+
+  <p class="dialogue">
+    “이상하군. 제단에 전위 순회 기록이랑 후위 순회 기록만 새겨져 있어. 세 번째 칸은 비어 있고. 이 두 개만 합쳐서 원래 트리 구조를 복원할 수 있나?”
+  </p>
+
+  <p class="dialogue">
+    “빨리 열기만 하면 되잖아! 아까부터 목걸이가 찝찝하게 울릴 것 같단 말이야. 노아 영감님한테 위치라도 찍히기 전에 확인하자고.”
+  </p>
+
+  <p>
+    마르코가 초조하게 주위를 두리번거렸고, 세라는 대검을 짚은 채 리온의 어깨 너머로 석판을 들여다보았다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “전위면 맨 앞이 루트고, 후위면 맨 뒤가 루트 아니야? 루트만 알면 나머지 노드들도 대충 맞춰 끼우면 되잖아!”
+  </p>
+
+  <p class="dialogue lead-m">
+    “안 돼, 리온. 멈춰. 전위랑 후위만으로는 절대 복원 못 해.”
+  </p>
+
+  <p>
+    카엘이 리온의 손목을 단호하게 붙잡았다.
+    제단의 봉인은 단 한 번이라도 잘못된 트리를 입력하면 내부 기록을 즉시 소각하도록 설계되어 있었다.
+    카엘은 머릿속으로 세 가지 가능성을 빠르게 대조했다.
+  </p>
+
+  <p>
+    첫째, 세라의 말대로 전위 <code>VLR</code>과 후위 <code>LRV</code> 두 기록만으로 트리를 조립하는 선택지.
+    루트 노드의 위치는 알 수 있지만, 자식이 하나뿐인 노드가 나타나는 순간 그것이 왼쪽 자식인지 오른쪽 자식인지 구분할 방법이 사라진다.
+    서로 다른 구조의 이진트리라도 전위와 후위 결과가 완전히 똑같이 나올 수 있기에, 유일한 트리를 복원하는 것은 수학적으로 불가능하다.
+  </p>
+
+  <p>
+    둘째, 레벨 순회 파동에 맞춰 노드들을 무작정 위층부터 채워 넣는 선택지.
+    서브트리의 좌우 경계를 모르는 상태에서 층별 배치만 흉내 내다간 소각 함정이 즉시 터진다.
+  </p>
+
+  <p>
+    그렇다면 답은 오직 셋째뿐이다.
+    루트를 기준으로 어디까지가 왼쪽 서브트리고 어디부터가 오른쪽 서브트리인지 정확히 가르려면, 반드시 <strong>중위 순회</strong> <code>LVR</code> 기록이 함께 주어져야 한다.
+    전위와 중위, 혹은 후위와 중위가 짝을 이뤄야만 단 하나의 유일한 이진트리가 완성된다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “중위 석판이 없으면 이 제단은 절대 열리지 않아. 일부러 누군가 가운데 석판만 빼서 숨겨 둔 거야. 길드의 정기 감찰에 걸리지 않도록.”
+  </p>
+
+  <p class="dialogue">
+    “그렇다면 이 근처에 숨겨 뒀겠군! 가렌 형, 제단 밑바닥 깨진 돌판 좀 같이 들어 올려 봐!”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    가렌이 도끼 자루를 지렛대 삼아 제단 아래쪽의 금 간 석판을 힘껏 들어 올렸다.
+    두꺼운 먼지와 수정 부스러기 사이로, 은빛 천에 둘둘 말린 세 번째 석판이 모습을 드러냈다.
+    카엘이 천을 풀어내자 정갈한 글씨체로 새겨진 중위 순회 <code>LVR</code>의 노드 배열이 선명하게 빛났다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “……형 필체야. 틀림없어.”
+  </p>
+
+  <p>
+    카엘이 떨리는 손으로 중위 석판을 제단의 빈 홈에 밀어 넣었다.
+    <em>철컥—!</em>
+    전위 기록에서 루트를 짚어 내고, 중위 기록에서 그 루트의 왼쪽과 오른쪽 서브트리 경계를 갈라내는 연산이 제단 전체에 빛으로 번져 나갔다.
+    순식간에 공터 허공 위로 수십 개의 수정 노드가 완벽한 이진트리 형태로 입체 투영되었다.
+  </p>
+
+  <p>
+    리온이 곧바로 재귀 호출 술식을 흘려보내 표준 중위 순회로 기록을 읽어 들였다.
+    그러나 허공에 떠오른 문장은 원정대의 기대를 처참히 배신했다.
+    미궁 코어 폭주로 인한 공략대 전멸, 길드장 노아의 단독 생환 보고—지상 길드 서고에 적혀 있던 공식 기록과 토씨 하나 다르지 않은 텅 빈 문구뿐이었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “뭐야, 이게 다야? 고생해서 석판까지 파냈는데 노아 영감님 보고서랑 똑같잖아!”
+  </p>
+
+  <p>
+    세라가 허탈하게 대검을 내려놓으며 미간을 찌푸렸다.
+    마르코 역시 실망한 기색으로 어깨를 축 늘어뜨렸다.
+  </p>
+
+  <p class="dialogue">
+    “결국 정말로 사고였다는 건가……? 아렌 공자가 왜 굳이 이걸 숨겨 둔 거지?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “아니. 아직 다 안 읽었어. ……저 빈 구멍들을 봐.”
+  </p>
+
+  <p>
+    카엘이 투영된 이진트리의 가장 아래쪽 단말 노드들과 자식이 하나뿐인 노드들을 향해 천천히 손을 뻗었다.
+    노드가 <code>n</code>개인 이진트리에는 전체 <code>2n</code>개의 링크 자리가 존재한다.
+    그중 실제 자식 노드를 가리키는 간선은 루트를 제외한 <code>n - 1</code>개뿐이므로, 나머지 <strong><code>n + 1</code>개의 링크</strong>는 언제나 비어 있는 <code>NULL</code> 포인터로 버려진다.
+    길드의 공식 검열 술식은 실제 자식 링크만 따라가며 스택을 쌓고 재귀를 돌기에, 그 <code>n + 1</code>개의 빈 <code>NULL</code> 공간은 아예 쳐다보지도 않는다.
+  </p>
+
+  <p>
+    그런데 지금, 카엘의 눈에는 그 <code>n + 1</code>개의 빈 링크 구멍 사이를 바느질하듯 촘촘히 꿰고 지나가는 극도로 가느다란 은빛 실이 보이고 있었다.
+  </p>
+
+  <p class="dialogue">
+    “설마…… 버려진 <code>NULL</code> 포인터에 실을 꿰어 놓은 거야? <span class="term">스레드 이진트리</span>잖아!”
+  </p>
+
+  <p>
+    리온의 눈이 안경 너머로 크게 번뜩였다.
+    스택이나 재귀 호출의 부담 없이도 순회 순서를 단번에 따라갈 수 있도록, 비어 있는 <code>n + 1</code>개의 링크에 순회 순서상의 앞뒤 노드를 직접 연결해 둔 구조.
+    <strong>왼쪽 스레드</strong>는 중위 순회 순서상의 <strong>선행 노드</strong>를, <strong>오른쪽 스레드</strong>는 <strong>후속 노드</strong>를 가리키고 있었다.
+    그리고 각 노드의 모서리에는 이 선이 실제 자식 링크인지, 아니면 형이 숨겨 둔 스레드 실인지를 구분하는 작은 표식 비트—<code>ltag</code>와 <code>rtag</code>가 미세하게 반짝이고 있었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “스택 쓰지 마, 리온. 재귀도 끊어. 실제 자식 링크가 아니라 <code>ltag</code>와 <code>rtag</code>가 스레드로 표시된 빈 링크의 은빛 실만 따라간다.”
+  </p>
+
+  <p class="dialogue">
+    “알았어! 중위 선행자에서 중위 후속자로, 오른쪽 스레드만 따라가면 스택 없이도 숨겨진 기록 전체가 한 줄로 풀려 나올 거야!”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    카엘의 손끝이 가장 왼쪽 단말 노드의 <code>rtag</code> 표식을 건드리자, 팽팽하게 감겨 있던 은빛 실이 맑은 현악기 소리를 내며 울렸다.
+    실은 단말 노드에서 부모로, 부모에서 다시 다음 후속 노드로—스택 한 칸 쓰지 않고 미끄러지듯 <code>n + 1</code>개의 빈 링크를 단숨에 관통했다.
+    그 순간, 허공에 떠 있던 거짓 길드 보고서가 유리처럼 산산조각 나며 흩어졌다.
+  </p>
+
+  <p>
+    부서진 가짜 기록 너머로, 십 년 전 아렌이 목숨을 걸고 빈 링크 속에 꿰어 숨겨 두었던 <strong>진짜 기억의 투영</strong>이 공터 전체를 덮으며 펼쳐졌다.
+  </p>
+
+  <p>
+    영상 속 배경은 바로 이곳, 수정 거목의 숲 심장부였다.
+    아직 화상 자국이 없는 젊은 날의 아렌과, 십 년 전에도 지금과 다름없이 서늘한 눈빛을 한 마스터 노아가 거대한 빛의 뿌리 앞에 마주 서 있었다.
+    그리고 투영된 아렌의 목소리가 고요한 공터에 울려 퍼졌다.
+  </p>
+
+  <p class="dialogue">
+    “이 기록을 스레드 실로 찾아낸 자가 있다면, 부디 내 동생 카엘이기를 바란다. 지상의 모든 보고서는 거짓이다.”
+  </p>
+
+  <p>
+    원정대 전원의 얼굴에서 핏기가 빠져나갔다.
+    투영된 화면이 지하 깊은 곳의 마맥 구조를 비추었다.
+    아르키온 미궁은 왕국을 위협하는 괴물의 소굴이 아니었다.
+    지하에서 끓어오르는 거대한 마맥의 압력을 분산하고 지상의 붕괴를 막아 주는, 세계를 떠받치는 거대한 <strong>균형 트리</strong>였다.
+  </p>
+
+  <p>
+    그러나 다음 장면에서, 영상 속 마스터 노아가 검은 마력 검을 뽑아 들어 미궁의 심장—거목의 루트를 향해 들이댔다.
+  </p>
+
+  <p class="dialogue">
+    “루트만 끊어 내면 이 지하 마맥의 소유권은 통째로 왕국 길드의 손에 떨어진다. 지상의 균형 따위는 내가 통제하면 그만이야, 아렌.”
+  </p>
+
+  <p>
+    영상 속 젊은 아렌이 이를 악물고 장검을 뽑아 노아의 앞을 가로막았다.
+    오른손 검을 낮추고 왼손을 슬쩍 등 뒤로 빼는 바로 그 자세였다.
+  </p>
+
+  <p class="dialogue">
+    “미쳤습니까, 마스터 노아! 루트를 베면 미궁 전체가 붕괴하고 지상 도시까지 통째로 무너집니다! 여기서 한 걸음도 못 지나갑니다!”
+  </p>
+
+  <p>
+    그러나 노아는 망설이지 않았다.
+    그는 미궁의 봉인 술식을 역류시켜 아렌의 몸을 거대한 수정 사슬로 묶어 버렸고, 루트 절단 시도의 반동을 아렌의 몸에 통째로 떠넘겨 산 제물로 미궁 내부에 봉인해 버렸다.
+    불길에 휩싸인 아렌의 입가에 깊은 화상이 새겨지는 끔찍한 순간을 뒤로하고, 마스터 노아는 아무 일도 없었다는 듯 홀로 지상으로 돌아가 영웅 행세를 한 것이다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    은빛 스레드의 끝이 닿으며 투영된 영상이 천천히 꺼졌다.
+    공터에는 숨 막히는 정적이 내려앉았다.
+    가렌이 쥐고 있던 도끼를 바닥에 툭 떨어뜨리며 거칠게 욕설을 삼켰고, 마르코는 입을 틀어막은 채 뒷걸음질 쳤다.
+  </p>
+
+  <p class="dialogue">
+    “말도 안 돼…… 우리가 십 년 동안 존경해 온 길드장님이…… 루트를 베려다 아렌 공자를 산 제물로 바쳤다고?”
+  </p>
+
+  <p class="dialogue lead-f">
+    “……거짓말이지? 이건 미궁이 꾸며 낸 환상일 수도 있잖아. 카엘, 리온, 뭐라고 말 좀 해 봐!”
+  </p>
+
+  <p>
+    세라의 목소리가 가늘게 떨렸다.
+    그녀는 믿고 싶지 않다는 듯 리온을 쳐다보았지만, 리온의 안경 너머 눈빛은 이미 차갑게 얼어붙어 있었다.
+  </p>
+
+  <p class="dialogue">
+    “환상이 아니야, 세라. 2층에서 마스터 노아가 왜 분석 절차도 없이 곧바로 아렌 공자를 삭제하라고 명령했는지, 이제야 앞뒤가 완벽하게 맞아떨어졌어.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “……미궁이 괴물이 아니었어. 루트를 베려던 건 처음부터 마스터 노아였다고.”
+  </p>
+
+  <p>
+    카엘의 목소리가 낮고 무겁게 떨렸다.
+    목에 걸린 길드의 은빛 목걸이가 갑자기 쇠사슬처럼 무겁고 역겹게 느껴졌다.
+    십 년 동안 자신을 가르치고 길러 준 스승이, 사실은 형을 지옥에 가두고 입을 막기 위해 동생인 자신까지 이 미궁으로 내려보낸 장본인이었던 것이다.
+  </p>
+
+  <p>
+    바로 그때였다.
+    <em>쿠우우우웅—!</em>
+    제단 아래 땅바닥이 무너질 듯 요동치며, 수정 숲 한가운데서 거대한 바위와 수정이 뒤엉킨 압도적인 형체가 굉음과 함께 일어섰다.
+    목에 걸린 원정대의 길드 목걸이에서 마스터 노아의 원격 삭제 술식 파장이 미세하게 새어 나가자, 숲 전체를 지키던 거대한 석상—가지치기 심판자가 시뻘건 두 눈을 번쩍 뜨며 원정대를 향해 무거운 발걸음을 내딛기 시작한 것이다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “젠장! 충격 받을 시간도 없네! 다들 무기 들어, 저 괴물 석상이 깨어났다!”
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>📜 리온의 기록서 : 12화 핵심 정리 (전위·중위·후위 순회 · 스레드 이진트리)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>전위 순회 (V → L → R)</strong>: 루트 출력 → 왼쪽 서브트리 재귀(<code>T-&gt;left</code>) → 오른쪽 서브트리 재귀(<code>T-&gt;right</code>).</li>
+          <li><strong>중위 순회 (L → V → R)</strong>: 왼쪽 서브트리 재귀 → 루트 출력 → 오른쪽 서브트리 재귀.</li>
+          <li><strong>후위 순회 (L → R → V)</strong>: 왼쪽 서브트리 재귀 → 오른쪽 서브트리 재귀 → 루트 출력.</li>
+          <li><strong>스레드 이진트리</strong>: 이진트리에서 사용하지 않는 <code>NULL</code> 포인터를 활용해 순회 순서상의 선행·후속 노드를 가리키게 하여 스택 부담 없이 순회를 빠르고 편리하게 만든 트리이다.</li>
+          <li><strong>왼쪽·오른쪽 스레드</strong>: 왼쪽 스레드는 정해진 순회 순서의 <strong>선행 노드</strong>를, 오른쪽 스레드는 <strong>후속 노드</strong>를 가리킨다.</li>
+        </ul>
+      
+        <div class="code-snippet">이진트리 세 가지 순회의 재귀 알고리즘 비교
+
+1. 전위 순회 (V → L → R)
+   void preorder(struct node *T) {
+       if (T) {
+           printf("%d", T-&gt;data);   // 루트 먼저!
+           preorder(T-&gt;left);
+           preorder(T-&gt;right);
+       }
+   }
+
+2. 중위 순회 (L → V → R)
+   void inorder(struct node *T) {
+       if (T) {
+           inorder(T-&gt;left);
+           printf("%d", T-&gt;data);   // 루트 중간!
+           inorder(T-&gt;right);
+       }
+   }
+
+3. 후위 순회 (L → R → V)
+   void postorder(struct node *T) {
+       if (T) {
+           postorder(T-&gt;left);
+           postorder(T-&gt;right);
+           printf("%d", T-&gt;data);   // 루트 마지막!
+       }
+   }</div>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제12화 미궁 관문 퀴즈 (트리 순회 &amp; 스레드 이진트리 기출)</h2>
+          <p class="quiz-header-desc">12화 검증 기출 12문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep11.html">← 이전 화 (11화)</a>
+      <a class="btn btn-primary" href="ep13.html">다음 화 (13화) →</a>
+    </nav>
+
+    <footer>
+      스택과 트리의 미궁 · 제12화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2013~2018 기말·출석대체 5회 기출",
+        stemHtml: "<strong>사용하지 않는 포인터를 이용</strong>하여 이진 트리 순회를 편리하고 빠르게 향상시킨 트리는 무엇인가?",
+        choices: ["탐색 이진트리", "스레드 이진트리", "포화 이진트리", "완전 이진트리"],
+        answer: 1,
+        explanationHtml: "사용하지 않는 NULL 링크를 순회 순서의 선행/후속 노드 포인터로 활용하는 구조가 스레드 이진트리이다.", explainDiagram: "ds_binary_tree"
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "연결 리스트로 구현한 이진트리의 <strong>중위 순회(inorder)</strong> 함수 빈칸 <code>[가], [나], [다]</code>에 들어갈 적절한 코드는?<br><code>void inorder(struct node *tree_ptr) { if (tree_ptr) { [가]; [나]; [다]; } }</code>",
+        choices: [
+          "[가]: inorder(tree_ptr->left)  [나]: printf(\"%d\", tree_ptr->info)  [다]: inorder(tree_ptr->right)",
+          "[가]: printf(\"%d\", tree_ptr->info)  [나]: inorder(tree_ptr->left)  [다]: inorder(tree_ptr->right)",
+          "[가]: inorder(tree_ptr->left)  [나]: printf(\"%d\", tree_ptr->info)  [다]: inorder(tree_ptr->left)",
+          "[가]: inorder(tree_ptr->left)  [나]: inorder(tree_ptr->right)  [다]: printf(\"%d\", tree_ptr->info)"
+        ],
+        answer: 0,
+        explanationHtml: "중위 순회는 왼쪽 서브트리(L) → 현재 노드 출력(V) → 오른쪽 서브트리(R) 순으로 수행한다."
+      },
+      {
+        source: "2016-2 기말 기출",
+        stemHtml: "<strong>스레드 트리</strong>에 대한 설명으로 <u>틀린</u> 것은 무엇인가?",
+        choices: [
+          "잎노드의 사용하지 않는 포인터 부분을 활용할 수도 있다.",
+          "스레드는 오른쪽 스레드와 왼쪽 스레드 두 가지가 있다.",
+          "기존의 트리 노드에 스레드를 위한 포인터를 추가하여 구성할 수도 있다.",
+          "오른쪽 스레드는 정해진 순회 순서에 따른 그 노드의 선행 노드를 가리킨다."
+        ],
+        answer: 3,
+        explanationHtml: "오른쪽 스레드는 선행 노드가 아니라 '후속 노드'를 가리키며, 왼쪽 스레드가 '선행 노드'를 가리킨다.", explainDiagram: "ds_binary_tree"
+      },
+      {
+        source: "2011-2 기말 기출",
+        stemHtml: "이진트리 순회방법으로 <strong>널링크에 직전에 검사될 노드 포인터, 직후에 검사될 노드 포인터를 저장</strong>시켜 트리를 순회하는 방법은?",
+        choices: ["경사 이진트리", "포화 이진트리", "스레드 이진트리", "균형 이진트리"],
+        answer: 2,
+        explanationHtml: "빈(NULL) 링크 필드에 순회 순서상의 선행 노드와 후속 노드 포인터를 저장해 순회하는 구조는 스레드 이진트리이다.", explainDiagram: "ds_binary_tree"
+      },
+      {
+        source: "2018 하계 계절 기출",
+        stemHtml: "<strong>스레드 트리</strong>에 대한 설명으로 옳은 것은 무엇인가?",
+        choices: [
+          "잎노드의 사용되는 포인터 부분을 스레드로 활용해야 한다.",
+          "스레드는 오른쪽 스레드와 왼쪽 스레드가 있다.",
+          "중위순회에서 기존의 트리 노드에 스레드를 위한 포인터의 추가없이 선행 노드를 가리킨다.",
+          "오른쪽 스레드는 정해진 순회 순서에 따른 그 노드의 선행 노드를 가리킨다."
+        ],
+        answer: 1,
+        explanationHtml: "스레드 트리에는 선행 노드를 가리키는 왼쪽 스레드와 후속 노드를 가리키는 오른쪽 스레드 두 가지가 있다.", explainDiagram: "ds_binary_tree"
+      },
+      {
+        source: "2015-2 출석대체 기출",
+        stemHtml: "루트 <code>A</code>의 왼쪽 자식 <code>B</code>, 오른쪽 자식 <code>C</code>, 그리고 <code>B</code>의 왼쪽 자식 <code>D</code>로 구성된 이진 트리의 <strong>전위 순회</strong> 결과는?",
+        choices: ["ABCD", "CABD", "DBAC", "ABDC"],
+        answer: 3,
+        explanationHtml: "전위 순회(V→L→R)는 루트 A → 왼쪽 서브트리(B → D) → 오른쪽 서브트리(C) 순이므로 ABDC이다.", explainDiagram: "ds_binary_tree", diagram: "ds_q_tree_abcd"
+      },
+      {
+        source: "2011-2 기말 기출",
+        stemHtml: "루트 <code>A</code>의 왼쪽 자식 <code>B</code>, 오른쪽 자식 <code>C</code>, 그리고 <code>C</code>의 왼쪽 자식 <code>D</code>로 구성된 이진 트리의 <strong>전위 순회</strong> 결과는?",
+        choices: ["BADC", "ABCD", "BDCA", "ABDC"],
+        answer: 1,
+        explanationHtml: "전위 순회(V→L→R)는 A → B → C → D 순이므로 ABCD이다.", explainDiagram: "ds_binary_tree", diagram: "ds_q_tree_abcd"
+      },
+      {
+        source: "2017-2 기말 기출",
+        stemHtml: "전위 순회 스레드 트리의 순회 함수에서 빈칸 <code>[가]</code>에 알맞은 코드는?<br><code>p = root; while (p != null) { printf(\"%d\", p-&gt;info); [가] }</code>",
+        choices: ["p = p->left;", "p = p->right;", "p = p->left->right;", "p = p->right->left;"],
+        answer: 0,
+        explanationHtml: "전위 순회 스레드 트리에서는 각 노드의 left 링크가 다음 방문 노드(왼쪽 자식 또는 스레드)를 가리키므로 p = p->left; 로 이동한다."
+      },
+      {
+        source: "2015-2 기말 · 2018 하계 기출",
+        stemHtml: "루트 <code>A</code>의 왼쪽 자식 <code>B</code>, 오른쪽 자식 <code>C</code>, 그리고 <code>C</code>의 오른쪽 자식 <code>D</code>로 구성된 이진 트리의 <strong>중위 순회</strong> 결과는?",
+        choices: ["BACD", "ABCD", "BDCA", "ABDC"],
+        answer: 0,
+        explanationHtml: "중위 순회(L→V→R)는 왼쪽 B → 루트 A → 오른쪽 서브트리(C → D) 순이므로 BACD이다.", explainDiagram: "ds_binary_tree", diagram: "ds_q_tree_abcd"
+      },
+      {
+        source: "2010-2 기말 기출",
+        stemHtml: "루트 <code>C</code>의 왼쪽 자식 <code>N</code>, 오른쪽 자식 <code>R</code>, 그리고 <code>N</code>의 왼쪽 자식 <code>H</code>로 구성된 이진 트리의 <strong>중위 순회</strong> 결과는?",
+        choices: ["CNHR", "HNCR", "HCNR", "HNRC"],
+        answer: 1,
+        explanationHtml: "중위 순회(L→V→R)는 왼쪽 끝 H → N → 루트 C → 오른쪽 R 순이므로 HNCR이다.", explainDiagram: "ds_binary_tree", diagram: "ds_q_tree_cnrh"
+      },
+      {
+        source: "2010-2 기말 기출",
+        stemHtml: "전위 순회 함수에서 <code>(가), (나)</code>에 들어갈 내용이 순서대로 바르게 짝지어진 것은?<br><code>if (T) { printf(\"%d\", T-&gt;DATA); PREORDER( 가 ); PREORDER( 나 ); }</code>",
+        choices: [
+          "T->LCHILD, T->LCHILD",
+          "T->RCHILD, T->RCHILD",
+          "T->RCHILD, T->LCHILD",
+          "T->LCHILD, T->RCHILD"
+        ],
+        answer: 3,
+        explanationHtml: "전위 순회는 루트 방문 후 왼쪽 자식(T->LCHILD), 그다음 오른쪽 자식(T->RCHILD) 순으로 재귀 호출한다."
+      },
+      {
+        source: "2018 하계 계절 기출",
+        stemHtml: "수식 이진트리(루트 <code>+</code>, 왼쪽 <code>*</code>(자식 <code>2, 3</code>), 오른쪽 <code>4</code>)에서 스레드를 따라 방문하는 순서가 <code>2 → * → 3 → + → 4</code>라면 이는 어떤 방문 순서를 나타낸 스레드 트리인가?",
+        choices: ["깊이 순회", "후위 순회", "전위 순회", "중위 순회"],
+        answer: 3,
+        explanationHtml: "왼쪽 자식 → 부모 → 오른쪽 자식 순인 2 → * → 3 → + → 4는 중위 순회(inorder) 결과이다.", explainDiagram: "ds_binary_tree", diagram: "ds_q_expr_tree"
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

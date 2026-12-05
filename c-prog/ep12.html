@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화. 주소를 가리키는 손가락 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.12</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">12화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제12화 · 3막. 메모리의 어둠을 쫓아라</span>
+      <h1>주소를 가리키는 손가락</h1>
+      <p class="ep-subtitle">배포까지 남은 시간 18시간. 주소 연산자 &amp;와 간접 참조 *로 비밀 커널 메모리 0x7FF4A200을 직접 파고들어라.</p>
+    </header>
+
+    <article class="story-card">
+      <p>
+        서울중앙병원 시연까지 남은 시간 <code>17:52:10</code>. 창고 환풍구 틈으로 잿빛 새벽안개가 실처럼 스며들고 있었다. 차도현이 하드웨어 디버거의 마지막 토글 스위치를 올리자, 서버 랙의 팬이 날카로운 휘파람 소리를 내며 회전수를 끌어올렸다. 검은 터미널 화면 한가운데 경영진 비밀 커널 메모리 <code>0x7FF4A200</code>의 포트가 열리며 16진수 주소들이 폭포수처럼 쏟아져 내렸다.
+      </p>
+
+      <p class="dialogue">
+        “뚫렸다. 경영진 전용 비밀 볼트 1차 게이트야. 단, 원격 디버거 세션 유지 시간은 딱 삼 분이다. 주소 연산 하나라도 틀리면 즉시 세션을 찢고 IP를 영구 차단하는 구조야.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “방화벽 감시 데몬이 벌써 핑을 던지기 시작했어요! 시우 씨, 저쪽 메모리 핸드셰이크 프로토콜은 일반 배열 인덱스가 아니라 직접 포인터 연산으로 검증 값을 요구하고 있어요.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “제가 잡겠습니다. 선배님은 세션 유지랑 우회 터널만 지켜 주세요.”
+      </p>
+
+      <p>
+        시우는 마른침을 삼키고 서브 키보드 위로 양손을 올렸다. 손끝에 아직도 새벽 빗물과 차가운 쇠 냄새가 남아 있는 기분이었다. 오승민의 연락이 끊긴 지 벌써 두 시간이 지났다. 지금 이 커널 금고를 열어젖히지 못하면, 시연도, 회사도, 그리고 자신을 믿고 문을 열어 준 동기들의 안위도 전부 어둠 속에 묻혀 버린다.
+      </p>
+
+      <p class="dialogue">
+        “긴장 풀지 마, 한시우. <span class="term">포인터</span>는 변수의 주소값을 데이터로 쥐고 메모리를 직접 찌르는 칼날이야. 한 바이트만 빗나가도 우리가 아니라 저쪽 커널이 우리를 베어 버린다.”
+      </p>
+
+      <p>
+        모니터 오른쪽 구석에서 최민수 보안팀의 자동 역추적 데몬이 서브넷을 훑고 지나가는 주황색 레이더 파형이 번쩍였다. 차도현이 거친 손놀림으로 우회 프록시 노드 세 개를 연달아 갈아 끼우며 중얼거렸다.
+      </p>
+
+      <p class="dialogue">
+        “최민수 놈이 새벽 내내 방화벽 감도를 최대치로 올려 놨군. 우회 터널이 버티는 건 길어야 백팔십 초다. 그 안에 1차 볼트 못 열면 아예 물리 회선을 뽑고 여기서 철수해야 해.”
+      </p>
+
+      <p class="dialogue lead-f">
+        “철수는 안 돼요. 시연까지 열여덟 시간도 안 남았어요. 여기서 물러나면 내일 병원 대강당에서 아테나-9이 무슨 짓을 벌일지 아무도 못 막아요.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “백팔십 초면 충분합니다. 첫 번째 프롬프트 열렸어요, 들어갑니다!”
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        터미널 첫 번째 관문에 실수형 센서 보정 핸드셰이크 프롬프트가 떴다. 1차 게이트는 원격 디버거가 커널 내부의 실수형 기준 변수 <code>var1</code>의 메모리 주소를 정확히 바인딩하고, 그 주소가 가리키는 실제 값을 <code>number2</code> 레지스터로 옮길 수 있는지 시험하고 있었다.
+      </p>
+
+      <p>
+        시우의 눈동자가 인증 스크립트의 빈칸 세 개를 빠르게 훑었다. 먼저 실수형 포인터 변수 <code>fptr</code>을 선언해야 한다. C 언어에서 포인터 변수는 자료형 뒤에 별표를 붙여 <code>float *fptr;</code>로 선언한다. <code>float fptr;</code>는 일반 실수 변수일 뿐이고, <code>fptr *float;</code>나 <code>fptr float;</code>는 문법 오류다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “선언 통과. 이제 <code>var1</code>의 주소를 <code>fptr</code>에 꽂습니다.”
+      </p>
+
+      <p>
+        시우는 지체 없이 <code>fptr = &amp;var1;</code>을 입력했다. 주소 연산자 <code>&amp;</code>는 메모리에 자리를 잡은 변수의 시작 주소를 끄집어낸다. 만약 변수 대신 <code>3.14</code> 같은 상수에 주소 연산자를 붙여 <code>fptr = &amp;3.14;</code>라고 쓰면 컴파일러가 즉각 거부한다. 상수에는 주소를 매길 메모리 공간이 따로 없기 때문이다. 그냥 값 자체를 넣는 <code>fptr = var1;</code>이나 <code>fptr = 3.14;</code> 역시 주소를 담아야 할 포인터에 엉뚱한 실수 값을 쑤셔 넣는 치명적인 오작동이다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “좋아요, 주소 바인딩 성공! 이제 그 주소 안에 든 실제 키 값을 <code>number2</code>로 끌어오세요!”
+      </p>
+
+      <p>
+        시우는 간접 참조 연산자 <code>*</code>를 붙여 <code>number2 = *fptr;</code>를 쳐 넣었다. 포인터 앞에 <code>*</code>를 붙이면 주소가 아니라 그 주소가 가리키는 메모리 칸의 실제 내용물을 읽어 온다. 반대로 일반 변수인 <code>number2</code> 앞에 별표를 붙인 <code>*number2 = *fptr;</code>나 주소 자체를 넘기는 <code>number2 = fptr;</code>를 넣었다면 세션은 그 자리에서 폭파됐을 것이다.
+      </p>
+
+      <p>
+        <em>띠링—</em>
+        초록색 인증 램프 하나가 켜졌다. 채린이 메모리 할당 맵을 훑으며 낮게 중얼거렸다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “역시 강진혁이 만든 커널 금고답네요. 크기 고정된 정적 배열이 아니라, 거래 패킷 길이가 수시로 바뀌는 가변 데이터를 처리하려고 포인터 기반 동적 구조로 짜 놨어요.”
+      </p>
+
+      <p>
+        시우가 고개를 끄덕였다. 배열과 포인터는 서로 호환되고 배열명 자체가 시작 주소를 가리키는 포인터 상수지만, 둘의 결정적인 차이는 기억 공간 운용에 있다. 배열은 컴파일 시점에 크기가 고정되는 정적 기억 공간을 쓰는 반면, 포인터는 실행 중 자료의 개수가 가변적일 때 메모리를 동적으로 할당받아 활용할 수 있어 훨씬 효율적이다. 배열과 포인터가 둘 다 기억 공간을 동적으로 활용한다거나 포인터가 메모리를 정적으로 할당받는다는 식의 엉터리 이해로는 이 커널 금고의 설계 의도를 결코 읽을 수 없었다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p class="dialogue">
+        “경보 올라온다! 세션 유지 시간 백이십 초 남았어. 두 번째 관문은 포인터 산술 연산 검증이다!”
+      </p>
+
+      <p>
+        차도현의 외침과 동시에 터미널에 <code>10</code>부터 <code>100</code>까지 열 개의 정수가 연속으로 담긴 커널 키 배열 <code>a</code>가 펼쳐졌다. 방화벽 챌린지는 두 포인터 <code>p</code>와 <code>q</code>를 던져 놓고 <code>p = &amp;a[4];</code>와 <code>q = p + 3;</code>을 실행한 뒤, 세 가지 검증 값을 10초 안에 회신하라고 몰아붙였다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “조심해요! <code>q = p + 3;</code>은 값에 3을 더해서 53이 되는 게 아니라, <code>int</code> 자료형 크기만큼 메모리 세 칸을 건너뛰는 거예요!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “맞습니다. <code>a[4]</code>가 50이니까 <code>*p</code>는 50, 세 칸 뒤인 <code>a[7]</code>을 가리키는 <code>*q</code>는 80입니다. 첫 번째 응답 <code>50 80</code> 전송!”
+      </p>
+
+      <p>
+        시우의 손가락이 번개처럼 움직였다. 두 번째 질문인 <code>*(p + 3)</code> 역시 <code>p</code>가 가리키는 <code>a[4]</code>에서 세 칸 뒤 원소의 값을 간접 참조하므로 정확히 <code>80</code>이다. 그리고 이어진 세 번째 질문은 <code>p - q</code>의 결과값.
+      </p>
+
+      <p>
+        ‘포인터끼리의 뺄셈은 실제 바이트 주소 차이나 원소 값의 차이인 <code>-30</code>을 돌려주지 않아. 두 포인터 사이에 놓인 <strong>원소 칸 수의 차이</strong>를 반환한다. <code>p</code>가 인덱스 4, <code>q</code>가 인덱스 7을 가리키니까 <code>4 - 7</code>, 즉 정확히 <code>-3</code>이야!’
+      </p>
+
+      <p class="dialogue lead-m">
+        “<code>p - q = -3</code> 입력 완료! 2차 챌린지 뚫었습니다!”
+      </p>
+
+      <p>
+        바로 그 순간, 화면 상단의 우회 터널 지연율이 붉게 치솟으며 경고음이 두 번 울렸다. 보안 데몬이 1차 우회 노드를 찾아내 끊어 버린 것이다.
+      </p>
+
+      <p class="dialogue">
+        “첫 번째 프록시 날아갔다! 남은 건 두 개뿐이야, 한시우! 마지막 체크섬 십 초 안에 끝내!”
+      </p>
+
+      <p class="dialogue lead-f">
+        “트래픽 우회 내가 보조할게요! 시우 씨, 앞쪽 배열 기준점 이동하는 거 놓치지 말고 끝까지 밀어붙여요!”
+      </p>
+
+      <p>
+        터미널의 붉은 카운트다운이 잠시 멈칫하더니 마지막 1차 금고 체크섬 테이블이 솟아올랐다. 정적 배열 <code>static int a[] = {10, 20, 30, 40, 50};</code>의 시작 주소가 포인터 <code>pt</code>에 실려 있었다. 방화벽이 요구한 최종 암호는 두 개의 체크섬 변수 <code>b</code>와 <code>c</code>였다.
+      </p>
+
+      <p>
+        시우가 호흡을 가다듬고 주소 이동을 암산했다. 처음 <code>pt = a;</code>일 때 <code>*pt</code>는 <code>a[0]</code>인 <code>10</code>이고, 두 칸 뒤인 <code>*(pt + 2)</code>는 <code>a[2]</code>인 <code>30</code>이다. 둘을 더한 첫 번째 체크섬 <code>b = *pt + *(pt + 2);</code>는 <code>10 + 30</code>, 즉 정확히 <strong><code>40</code></strong>이다.
+      </p>
+
+      <p class="dialogue">
+        “다음 줄에 <code>pt = pt + 2;</code> 걸려 있어! 포인터 기준점이 두 칸 밀렸어!”
+      </p>
+
+      <p class="dialogue lead-m">
+        “봤습니다! <code>pt</code>가 이제 <code>a[2]</code>인 30을 가리키고, 거기서 두 칸 뒤인 <code>*(pt + 2)</code>는 <code>a[4]</code>인 50입니다. <code>30 50</code>, 둘을 합친 최종 체크섬 <code>c</code>는 <strong><code>80</code></strong>!”
+      </p>
+
+      <p>
+        시우가 <code>b = 40</code>, <code>c = 80</code>을 입력하고 엔터 키를 강하게 내리쳤다.
+      </p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>
+        <em>철컥— 위이잉—</em>
+      </p>
+
+      <p>
+        터미널 화면 전체를 덮고 있던 붉은 방화벽 경고창이 단숨에 걷히며, 묵직한 해제 사운드와 함께 녹색 시스템 메시지가 떠올랐다. <code>KERNEL VAULT LEVEL-1 UNLOCKED</code>. 체크섬 <code>b = 40, c = 80</code> 검증 완료. 경영진 비밀 커널의 두꺼운 외벽이 마침내 산산조각 난 것이다.
+      </p>
+
+      <p class="dialogue lead-m">
+        “열렸습니다! 1차 보안 테이블 뚫었어요!”
+      </p>
+
+      <p>
+        시우가 주먹을 불끈 쥐며 외쳤지만, 안도의 숨을 내쉴 틈은 단 1초도 주어지지 않았다. 녹색 해제 배너 바로 아래로 짙은 주황색 보안 경고가 뱀처럼 기어 올라오며 새로운 메모리 주소 한 줄을 토해 냈다.
+      </p>
+
+      <p>
+        <code>NEXT TABLE POINTER : int **exec_jump_table = 0x7FF4B880;</code>
+      </p>
+
+      <p>
+        <code>STATUS : DOUBLE INDIRECTION DETECTED</code>
+      </p>
+
+      <p>
+        별표가 하나가 아니라 두 개였다. 채린이 모니터 앞으로 몸을 숙이며 눈을 가늘게 떴다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “안쪽에 한 겹 더 숨겨 뒀어—포인터를 가리키는 또 다른 포인터, <strong>이중 포인터 <code>**exec_jump_table</code></strong>이야.”
+      </p>
+
+      <p class="dialogue lead-m">
+        “단일 포인터 금고 뒤에 점프 테이블을 이중으로 걸어 놓은 거군요. 저 <code>0x7FF4B880</code> 너머에 강진혁이랑 메디코프 한이사가 주고받은 진짜 살인 패킷이 들어 있는 겁니까?”
+      </p>
+
+      <p class="dialogue">
+        “틀림없어. 일반 개발자들은 이중 포인터와 다차원 행렬 포인터가 꼬여 있는 점프 테이블을 보면 손도 못 대고 물러나거든. 강진혁이 자기 목숨줄을 숨겨 둘 곳으로 딱 좋아할 만한 구조지.”
+      </p>
+
+      <p>
+        차도현이 자리에서 일어나 시우의 양옆으로 채린과 나란히 섰다. 창고 천장의 형광등 불빛 아래, 전직 천재 커널 아키텍트와 냉철한 보안 선임의 눈빛이 차갑게 맞물렸다.
+      </p>
+
+      <p class="dialogue lead-f">
+        “시우 씨, 1차 방화벽은 완벽하게 뚫어 줬어요. 이제 저 이중 포인터 점프 테이블은 차 선배님이랑 내가 양쪽에서 동시에 찢어 놓을게.”
+      </p>
+
+      <p class="dialogue">
+        “윤 선임, 넌 문자열 포인터 배열이랑 행렬 오프셋 잡아. 난 <code>**exec_jump_table</code> 역참조 체인을 끊어 놓겠다. 한시우, 넌 패킷 덤프 떨어지는 즉시 받아 낼 준비해.”
+      </p>
+
+      <p>
+        차도현과 채린이 동시에 기계식 키보드 위로 손을 올렸다. 창고 바깥의 빗줄기가 완전히 멎고 먼 동쪽 하늘에서 희미한 새벽빛이 지하 환풍구 철살 사이로 스며들기 시작했다. 시연까지 남은 시간 열일곱 시간 사십 분. 이제 두 사람의 완벽한 호흡으로 카르텔의 마지막 비밀 금고를 통째로 부술 차례였다. 이중 포인터가 가리키는 그 어둠의 끝자락에 강진혁의 모든 죄악과, 시우가 끝내 지켜 내야 할 진실이 숨을 죽인 채 기다리고 있었다.
+      </p>
+    </article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 12화 핵심 정리 (포인터 선언 · &amp;와 * 연산자 · 포인터 산술 연산)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>포인터의 핵심 특징</strong>: 변수의 주소값을 데이터로 저장하며, 배열의 요소를 다룰 수 있고 자료 개수가 가변적일 때 동적 메모리 활용이 가능해 배열보다 효율적이다(배열은 정적 할당, 포인터는 동적 할당 활용).</li>
+          <li><strong>선언 · 주소 할당 · 간접 참조</strong>: 선언은 <code>float *fptr;</code>, 주소 할당은 <code>fptr = &amp;var1;</code>(상수에 <code>&amp;</code> 불가), 값 참조는 <code>var2 = *fptr;</code>.</li>
+          <li><strong>포인터 덧셈과 뺄셈</strong>: <code>p + n</code>은 가리키는 자료형 크기만큼 <code>n</code>칸 이동한 주소이다. 두 포인터의 차 <code>p - q</code>는 바이트가 아닌 <strong>원소 칸 수의 차이</strong>를 반환한다(예: <code>q = p + 3</code>이면 <code>p - q = -3</code>).</li>
+          <li><strong>포인터 이동 추적</strong>: <code>a[] = {10,20,30,40,50}</code>에서 <code>pt = a</code>이면 <code>*pt + *(pt+2) = 10 + 30 = 40</code>, 이어서 <code>pt = pt + 2</code>이면 <code>*pt + *(pt+2) = 30 + 50 = 80</code>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제12화 현장 검증 퀴즈 (포인터 기초 &amp; 포인터 연산 기출)</h2>
+          <p class="quiz-header-desc">12화 검증 기출 11문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep11.html">← 이전 화 (11화)</a>
+      <a class="btn btn-primary" href="ep13.html">다음 화 (13화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제12화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2010 · 2013 · 2015 · 2018 기말 5회 최빈출 기출",
+        stemHtml: "실수형 포인터 변수 <code>fptr</code>을 <strong>선언</strong>하는 올바른 표현은?",
+        choices: ["float fptr;", "float *fptr;", "fptr *float;", "fptr float;"],
+        answer: 1,
+        explanationHtml: "포인터 변수는 '자료형 *변수명;' 형식으로 선언하므로 float *fptr; 가 올바르다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2010 · 2012 · 2013 · 2015 · 2018 기말 6회 기출",
+        stemHtml: "선언된 실수형 포인터 변수 <code>fptr</code>에 변수 <code>var1</code>의 <strong>주소를 할당</strong>하는 올바른 방법은?",
+        choices: ["fptr = var1;", "fptr = &var1;", "fptr = &3.14;", "fptr = 3.14;"],
+        answer: 1,
+        explanationHtml: "변수의 메모리 주소를 구할 때는 주소 연산자 &를 붙여 fptr = &var1; 로 할당한다(상수에는 &를 붙일 수 없다).", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2010-1 · 2015-1 기말 기출",
+        stemHtml: "변수 <code>number2</code>에 포인터 변수 <code>fptr</code>이 <strong>가리키는 값</strong>을 할당하는 올바른 방법은?",
+        choices: ["*number2 = fptr;", "number2 = fptr;", "*number2 = *fptr;", "number2 = *fptr;"],
+        answer: 3,
+        explanationHtml: "포인터가 가리키는 주소의 실제 값을 참조하려면 간접 참조 연산자 *를 붙여 number2 = *fptr; 로 대입한다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2019-1 기말 기출",
+        stemHtml: "다음의 <strong>포인터</strong>에 대한 설명으로 <u>올바르지 않은</u> 것은?",
+        choices: [
+          "메모리를 정적으로 할당받을 수 있다.",
+          "포인터는 변수의 주소값을 데이터로 받는다.",
+          "자료의 개수가 가변적인 경우 배열보다 효율적이다.",
+          "포인터는 배열의 요소를 다룰 수 있다."
+        ],
+        answer: 0,
+        explanationHtml: "포인터는 실행 중 필요한 만큼 메모리를 '동적으로' 할당받아 활용하는 데 쓰인다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2015-1 기말 기출",
+        stemHtml: "다음 중 <strong>배열과 포인터</strong>에 대한 설명으로 <u>올바르지 않은</u> 것은?",
+        choices: [
+          "배열과 포인터는 서로 호환적이다.",
+          "배열이름은 포인터로서 포인터 상수이다.",
+          "배열과 포인터는 모두 기억 공간을 동적으로 활용한다.",
+          "포인터는 배열에 비해 기억 공간의 활용이 보다 효율적이다."
+        ],
+        answer: 2,
+        explanationHtml: "배열은 컴파일 시 크기가 고정되는 정적 기억 공간을 사용하며, 동적 활용은 포인터의 특징이다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2016-1 기말 기출",
+        stemHtml: "다음 프로그램에서 <code>㉠</code>의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int *p, *q;<br>int a[] = {10,20,30,40,50,60,70,80,90,100};<br>p = &amp;a[4]; q = p + 3;<br>printf(\"%d %d\", *p, *q);       // ㉠<br>printf(\"*(p+3)=%d\", *(p+3));   // ㉡<br>printf(\"p-q=%d\", p-q);         // ㉢</div>",
+        choices: ["10 40", "30 60", "50 53", "50 80"],
+        answer: 3,
+        explanationHtml: "p는 a[4](50)를, q=p+3은 a[7](80)을 가리키므로 50 80이 출력된다."
+      },
+      {
+        source: "2016-1 기말 기출",
+        stemHtml: "위 프로그램에서 <code>㉡</code> <code>printf(\"*(p+3)=%d\", *(p+3));</code>의 결과로 올바른 것은?",
+        choices: ["*(p+3)=40", "*(p+3)=43", "*(p+3)=70", "*(p+3)=80"],
+        answer: 3,
+        explanationHtml: "p는 a[4]를 가리키므로 *(p+3)은 a[7]의 값인 80이다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2016-1 기말 기출",
+        stemHtml: "위 프로그램에서 <code>㉢</code> <code>printf(\"p-q=%d\", p-q);</code>의 결과로 올바른 것은?",
+        choices: ["p-q=-1", "p-q=-3", "p-q=30", "p-q=-30"],
+        answer: 1,
+        explanationHtml: "포인터 뺄셈 p - q는 두 포인터 사이의 원소 칸 수 차이(4 - 7 = -3)를 반환한다.", explainDiagram: "c_pointer_arith"
+      },
+      {
+        source: "2019-1 기말 기출",
+        stemHtml: "다음 프로그램에서 <code>㉠</code>의 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>static int a[] = {10, 20, 30, 40, 50};<br>int *pt, b, c;<br>pt = a;<br>b = *pt + *(pt + 2);<br>pt = pt + 2;<br>c = *pt + *(pt + 2);<br>printf(\"b=%d\", b); // ㉠<br>printf(\"c=%d\", c); // ㉡</div>",
+        choices: ["b = 10", "b = 30", "b = 40", "b = 50"],
+        answer: 2,
+        explanationHtml: "pt는 a[0](10)을 가리키고 *(pt+2)는 a[2](30)이므로 b = 10 + 30 = 40이다."
+      },
+      {
+        source: "2019-1 기말 기출",
+        stemHtml: "위 프로그램에서 <code>pt = pt + 2;</code> 이후 <code>㉡</code> <code>printf(\"c=%d\", c);</code>의 결과로 올바른 것은?",
+        choices: ["c = 30", "c = 40", "c = 50", "c = 80"],
+        answer: 3,
+        explanationHtml: "pt가 a[2](30)로 이동했으므로 *pt(30) + *(pt+2)(a[4]=50) = 80이 된다."
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음 프로그램의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int *p, a[] = {10, 20, 30, 40, 50};<br>p = &amp;a[0];<br>p = p + 2;<br>printf(\"%d %d\", *p, *(p + 2));</div>",
+        choices: ["10 20", "10 30", "20 40", "30 50"],
+        answer: 3,
+        explanationHtml: "p가 a[2](30)로 이동했으므로 *p는 30, *(p+2)는 a[4](50)가 출력된다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

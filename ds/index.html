@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스택과 트리의 미궁 — 자료구조</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds" data-page="subject">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span>← 전체 서재</span>
+        <span class="brand-tag">자료구조</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#characters">등장인물</a>
+        <a class="nav-link" href="#episodes">20화 목차</a>
+        <a class="nav-link" href="#quiz">388문항 은행</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">자료구조 · 다크 배신 미궁 스릴러 · 4막 20화</span>
+      <h1>스택과 트리의 미궁</h1>
+      <p>
+        10년 전, 형 아렌이 사라진 살아 있는 마도 미궁 아르키온. 길드장 마스터 노아의 목걸이를 찬 채 지하로 떨어진 원정대.<br>
+        스승의 음모와 형의 진실 사이에서, 카엘은 배열·스택·트리·그래프의 법칙으로 모든 편을 뒤집는 최후의 탐색을 시작한다.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="ep01.html">1화 공략 시작 →</a>
+        <a class="btn btn-secondary" href="#quiz">🎲 전체 388문항 기출은행 풀기</a>
+      </div>
+    </section>
+
+    <h2 class="section-heading" id="characters">⚔️ 공략 파티 소개</h2>
+    <section class="char-grid">
+      <article class="char-card cs">
+        <div class="char-role">주인공 · 구조 설계사</div>
+        <div class="char-name">카엘</div>
+        <p class="char-desc">
+          10년 전 미궁에서 실종된 형 아렌의 행방을 쫓는 설계사. 눈앞의 함정과 보스 패턴을 자료구조의 법칙으로 꿰뚫어 보는 냉철한 직관을 지녔다.
+        </p>
+      </article>
+      <article class="char-card">
+        <div class="char-role">동료 · 선봉 검사</div>
+        <div class="char-name">세라</div>
+        <p class="char-desc">
+          복잡한 이론보다 검부터 휘두르는 직진파 실전 검사. 카엘이 짠 해법을 누구보다 빠르고 과감하게 몸으로 돌파한다.
+        </p>
+      </article>
+      <article class="char-card cs">
+        <div class="char-role">동료 · 기록 마도사</div>
+        <div class="char-name">리온</div>
+        <p class="char-desc">
+          주소와 사슬, 룬 문자를 다루는 침착한 참모. 규칙과 기록을 중시하며, 카엘의 독단적 배신 앞에서 가장 크게 갈등한다.
+        </p>
+      </article>
+      <article class="char-card">
+        <div class="char-role">미궁 길드장 · 흑막</div>
+        <div class="char-name">마스터 노아</div>
+        <p class="char-desc">
+          10년 전 아렌과 함께 미궁 최심부에 닿았던 유일한 생존자. 원정대의 목에 목걸이를 채워 아르키온으로 밀어 넣은 숨은 의도는 무엇인가.
+        </p>
+      </article>
+      <article class="char-card cs">
+        <div class="char-role">미궁의 강적 · 10년 전의 그림자</div>
+        <div class="char-name">은빛 가면의 집행자</div>
+        <p class="char-desc">
+          1층부터 원정대를 가로막는 정체불명의 집행자. 1층에서 금이 간 가면 틈으로 스친 눈동자와 검 궤적에는 기묘한 익숙함이 깃들어 있다.
+        </p>
+      </article>
+      <article class="char-card">
+        <div class="char-role">원정대 중견 대원</div>
+        <div class="char-name">가렌 &amp; 마르코</div>
+        <p class="char-desc">
+          카엘을 믿고 따르는 원정대 중견 대원들. 2층에서 보급 마차를 잃고, 4층에서 카엘의 충격적인 선택과 마주하게 된다.
+        </p>
+      </article>
+    </section>
+
+    <h2 class="section-heading" id="episodes">🗺️ 기출 비중 기반 전체 목차 (4막 20화)</h2>
+
+    <!-- 1막 -->
+    <div class="arc-heading">
+      <span>1막. 입구와 선형의 회랑 (1~4화)</span>
+      <span class="arc-weight">기출 비중 ★ 약 27%</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep01.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 01</span>
+            <span class="ep-title">원석과 보석의 법칙</span>
+            <span class="ep-topic">자료와 정보 · I = P(D) · 추상 자료형 · 선형과 비선형 구조</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep02.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 02</span>
+            <span class="ep-title">시간과 공간의 대가</span>
+            <span class="ep-topic">알고리즘 조건 · 시간 복잡도 Tp = Tc + Te · 공간 복잡도 Sp = Sc + Se · 빅오 표기법</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep03.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 03</span>
+            <span class="ep-title">빈틈없는 석판의 행렬</span>
+            <span class="ep-topic">배열의 인덱스와 값 · 2차원 배열 행우선·열우선 주소 계산 · 레코드</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep04.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 04</span>
+            <span class="ep-title">텅 빈 방의 지도</span>
+            <span class="ep-topic">희소행렬 3원소 표현 · 전치 행렬 · 다항식 배열 표현</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 2막 -->
+    <div class="arc-heading">
+      <span>2막. 쌓이고 흐르는 통로 (5~10화)</span>
+      <span class="arc-weight">기출 최다 구간 ★★ 약 30%</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep05.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 05</span>
+            <span class="ep-title">마지막에 들어간 자가 먼저 나온다</span>
+            <span class="ep-topic">스택의 후입선출 · push와 pop 연산 추적 · 오버플로우·언더플로우 · 시스템 스택</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep06.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 06</span>
+            <span class="ep-title">괄호 없는 주문서</span>
+            <span class="ep-topic">중위·전위·후위 표기식 변환 · 스택을 이용한 후위 수식 계산</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep07.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 07</span>
+            <span class="ep-title">차례를 지키는 다리</span>
+            <span class="ep-topic">큐의 선입선출 · front와 rear 이동 · 선형 큐 포화 오인 · 스케줄링</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep08.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 08</span>
+            <span class="ep-title">끝과 처음이 맞닿은 고리</span>
+            <span class="ep-topic">원형 큐의 모듈러 연산 · 공백과 포화 구분 · 데크의 양단 입출력</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep09.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 09</span>
+            <span class="ep-title">사슬로 이어진 방</span>
+            <span class="ep-topic">단순 연결 리스트의 노드와 링크 · 삽입·삭제 포인터 변경 · 배열과 비교</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep10.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 10</span>
+            <span class="ep-title">돌아갈 수 있는 고리</span>
+            <span class="ep-topic">원형 연결 리스트 · 이중 연결 리스트 · 선행과 후속 포인터 · 헤더 노드</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 3막 -->
+    <div class="arc-heading">
+      <span>3막. 가지 치는 거목의 탑 (11~14화)</span>
+      <span class="arc-weight">기출 비중 ★ 약 20%</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep11.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 11</span>
+            <span class="ep-title">뿌리에서 잎까지</span>
+            <span class="ep-topic">트리 용어 · 이진트리 성질 n0 = n2 + 1 · 포화·완전 이진트리 · 일반 트리의 이진트리 변환</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep12.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 12</span>
+            <span class="ep-title">세 갈래의 발자국과 실</span>
+            <span class="ep-topic">전위·중위·후위 순회 추적 · 스레드 이진트리의 널 링크 활용</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep13.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 13</span>
+            <span class="ep-title">왼쪽은 작게, 오른쪽은 크게</span>
+            <span class="ep-topic">이진 탐색 트리의 탐색·삽입·삭제 · 최소·최대 히프와 연산</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep14.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 14</span>
+            <span class="ep-title">기울어진 균형을 세워라</span>
+            <span class="ep-topic">AVL 트리 높이 균형과 회전 · Splay 트리 · B-트리의 차수와 단말 레벨</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- 4막 -->
+    <div class="arc-heading">
+      <span>4막. 그물망의 심연과 최심부 (15~20화)</span>
+      <span class="arc-weight">기출 비중 ★★ 약 23%</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep15.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 15</span>
+            <span class="ep-title">점과 선으로 엮인 지도</span>
+            <span class="ep-topic">방향·무방향 그래프 · 최대 간선 수 · 진입·진출 차수 · 인접 행렬과 인접 리스트</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep16.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 16</span>
+            <span class="ep-title">끝까지 파고들거나, 넓게 퍼지거나</span>
+            <span class="ep-topic">깊이 우선 탐색과 스택 · 너비 우선 탐색과 큐 · 방문 순서 추적</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep17.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 17</span>
+            <span class="ep-title">가장 적은 대가로 잇는 길</span>
+            <span class="ep-topic">신장 트리 · 크루스컬과 프림 · 다익스트라 최단 경로 · 위상 정렬</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep18.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 18</span>
+            <span class="ep-title">질서를 세우는 검</span>
+            <span class="ep-topic">선택·삽입·버블·셸 정렬 · 퀵·합병·히프·기수 정렬 원리와 복잡도</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep19.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 19</span>
+            <span class="ep-title">열쇠 하나로 여는 보물고</span>
+            <span class="ep-topic">순차·이진·피보나치 탐색 · 해싱 함수 · 충돌·동거자·오버플로 해결</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
+      <li class="ep-item available">
+        <a class="ep-link" href="ep20.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 20 (완결)</span>
+            <span class="ep-title">아르키온의 심장</span>
+            <span class="ep-topic">에필로그 + 자료구조 전 범위 최빈출 최종 모의고사</span>
+          </div>
+          <span class="badge badge-ready">완결 · 최종 모의고사</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- Live 388-Question Bank -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>🎲 자료구조 전체 기출문제 은행 (388문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">열 때마다 388문항 중 10문항이 랜덤 출제되며 보기 순서도 매번 자동으로 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="10">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 문제은행을 사용하려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <footer>
+      스택과 트리의 미궁 · <a href="../index.html">전체 6과목 서재로 돌아가기</a>
+    </footer>
+  </main>
+
+  <script src="question_bank.js"></script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화. 레지스터의 비트 마스크 — 포인터 끝에서 만난 진실</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="c-prog" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>포인터 끝에서 만난 진실</span>
+        <span class="brand-tag">EP.05</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="../index.html">전체 서재</a>
+        <a class="nav-link" href="index.html">목차</a>
+        <a class="nav-link" href="#quiz">5화 퀴즈</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제5화 · 1막 완결. 누명과 72시간의 카운트다운</span>
+      <h1>레지스터의 비트 마스크</h1>
+      <p class="ep-subtitle">지하 2층을 포위한 보안팀. 비트 시프트와 삼항 조건 연산자 암호를 풀어 어둠 속 전설의 아키텍트를 만나라.</p>
+    </header>
+
+    <article class="story-card">
+  <p>
+    가을 장대비가 아르카 시스템즈 본사 유리 외벽을 사납게 두드리고 있었다. 8층 감사위원회 청문회장을 빠져나온 지 겨우 삼십 분. 해고는 간신히 보류됐지만, 한시우의 목에 걸린 사원증은 이미 1층 게이트에서 붉은 램프를 토하며 먹통이 된 뒤였다. 직위 해제와 사내망 영구 접근 정지. 강진혁 CTO가 청문회 막판에 던진 차가운 한 수였다.
+  </p>
+
+  <p>
+    본사 뒤편 화물 하역장 처마 아래로 빗물이 폭포처럼 쏟아졌다. 어둠 속에서 젖은 양복 깃을 세운 정태훈 팀장이 시우와 윤채린을 기다리고 있었다. 가로등 불빛에 비친 팀장의 눈밑은 사흘 밤을 새운 사람처럼 깊게 패어 있었다.
+  </p>
+
+  <p class="dialogue">
+    “최민수 보안팀장이 구관 쪽 CCTV 순찰 주기를 절반으로 줄였어. 두 사람 동선, 이미 1층 로비에서부터 찍히고 있을 거다.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “팀장님, 여기서 이러시다 팀장님까지 징계위원회에 불려 가십니다. 저 혼자서도 끝까지 파헤쳐 보겠습니다.”
+  </p>
+
+  <p class="dialogue">
+    “네가 혼자 뭘 어떻게 파헤쳐. 사내망도 끊기고 블랙박스도 반토막 난 상태에서.”
+  </p>
+
+  <p>
+    정태훈이 짧게 한숨을 내쉬더니, 안주머니에서 손톱만 한 검은 마이크로 칩 하나와 낡은 마그네틱 마스터카드를 꺼내 시우의 손바닥에 꽉 쥐여 주었다. 차가운 금속 모서리가 시우의 손금을 파고들었다.
+  </p>
+
+  <p class="dialogue">
+    “구관 지하 출입 권한은 아직 전산 통합이 안 돼서 최민수 손이 덜 닿아. 내가 3년 전 그 사람이 떠나던 날 몰래 빼 둔 카드야. 칩 안에 적힌 좌표대로 찾아가. 네가 오늘 청문회에서 보여 준 실력이라면 3분 안에 풀 거다.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “팀장님, 3년 전 그 사람이라면… 설마 차도현 수석님 말씀이십니까?”
+  </p>
+
+  <p>
+    채린의 목소리가 빗소리 사이로 날카롭게 떨렸다. 아르카 초창기 아테나-9 실시간 커널을 혼자 설계했다가 강진혁과의 갈등 끝에 돌연 자취를 감춘 전설의 아키텍트. 정태훈은 대답 대신 굳게 입술을 다문 채 고개만 한 번 끄덕였다.
+  </p>
+
+  <p class="dialogue">
+    “더 서 있으면 경비 초소에서 내려온다. 채린 씨, 시우 좀 단단히 붙잡아 줘. 이 녀석, 어머니 일 때문인지 수술 로봇 얘기만 나오면 앞뒤 안 재고 뛰어드는 버릇이 있어.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “팀장님… 감사합니다. 반드시 원본 찾아서 돌아오겠습니다.”
+  </p>
+
+  <p>
+    정태훈은 끝내 뒤돌아보지 않고 빗속으로 걸어 들어갔다. 시우는 손안에 쥔 칩을 내려다보았다. 가로등의 주황빛 아래 젖은 마스터카드가 눅눅하게 번들거렸다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    십 분 뒤, 구관 외곽 골목에 세워 둔 채린의 검은 세단 안. 시동은 꺼져 있었고, 앞유리를 타고 내리는 빗줄기 너머로 구관의 어두운 콘크리트 외벽이 웅크리고 있었다. 조수석에 앉은 시우가 노트북 리더기에 마이크로 칩을 꽂자, 터미널 창에 암호화된 텍스트 대신 단출한 C 코드 몇 줄이 떠올랐다.
+  </p>
+
+  <p>
+    화면 맨 위에는 <code>int a = 10, b;</code> 선언 뒤에 <code>b = (a &gt; 15) ? (a + 1) : (a - 1);</code>이라는 한 줄이 적혀 있었고, 바로 아래에 <code>int locker = 0x2A &lt;&lt; 2 ^ 0x0F;</code>가 이어졌다. 그 밑으로는 잠금 해제용 보조 체크섬 블록 세 개가 촘촘히 붙어 있었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “주소도 없이 수식만 던져 놨네. 보안팀에 칩을 뺏겨도 평문 위치가 안 들키게 하려는 수작이야. 빨리 풀어 봐, 한시우 씨.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “첫 줄부터 보죠. 조건문 대신 <span class="term">삼항 조건 연산자</span>를 썼습니다. <code>a</code>가 10이니까 <code>a &gt; 15</code>는 거짓이고, 콜론 뒤쪽 <code>a - 1</code>을 타서 <code>b</code>는 9가 됩니다.”
+  </p>
+
+  <p>
+    시우의 시선이 빠르게 수식의 구조를 훑었다. 삼항 조건 연산자는 <code>if-else</code> 문을 한 줄로 압축할 때 쓰며, 반드시 물음표 <code>?</code> 뒤에 참일 때의 식을, 콜론 <code>:</code> 뒤에 거짓일 때의 식을 놓아야 한다. 만약 누군가 조건식 뒤에 물음표 대신 세미콜론을 찍어 <code>x = (a &gt; 10; a * 100 : a * 200);</code>처럼 쓰면 컴파일러가 즉시 문법 오류를 뱉고, 참과 거짓의 식 순서를 뒤바꿔 <code>x = (a &gt; 10 ? a * 200 : a * 100);</code>으로 적으면 분기 결과가 정반대로 꺾인다. 또한 단항 연산자와 대입 연산자 <code>=</code>, <code>*=</code>처럼 삼항 조건 연산자 <code>?:</code> 역시 오른쪽에서 왼쪽으로 결합한다는 점까지 떠올리며 시우는 첫 번째 숫자 <strong>9</strong>를 메모장에 적었다.
+  </p>
+
+  <p>
+    <em>‘9… 구관 지하 9번 창고다.’</em>
+  </p>
+
+  <p>
+    그다음 줄 <code>0x2A &lt;&lt; 2 ^ 0x0F</code>가 문제였다. 괄호가 하나도 없는 식. 연산자 우선순위를 단 한 칸이라도 착각하면 엉뚱한 사물함 번호가 튀어나와 보안 경보를 울릴 수 있었다. 시우는 머릿속에서 C 연산자 서열표를 칼같이 정렬했다. 단항 연산자인 <code>!</code>, <code>~</code>, <code>++</code>, <code>--</code>가 맨 위, 그다음이 산술 연산자, 바로 그 아래가 비트 시프트 연산자 <code>&lt;&lt;</code>와 <code>&gt;&gt;</code>다. 관계 연산자와 비트 논리 연산자 <code>&amp;</code>, <code>^</code>, <code>|</code>, 그리고 논리 연산자 <code>&amp;&amp;</code>, <code>||</code>와 삼항 연산자 <code>?:</code>는 모두 시프트보다 아래에 깔린다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “<code>0x2A</code>를 먼저 밀어야 해, 아니면 <code>2 ^ 0x0F</code>가 먼저야?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “시프트가 비트 논리보다 우선순위가 높습니다. <code>&lt;&lt;</code>를 먼저 계산해야 해요. 16진수 <code>0x2A</code>는 10진수로 42, 8비트 이진수로 <code>0010 1010</code>입니다.”
+  </p>
+
+  <p>
+    시우의 손가락이 허공에 비트를 그려 나갔다. 왼쪽 시프트 <code>&lt;&lt; 2</code>는 비트를 왼쪽으로 두 칸 밀어 2의 제곱인 4를 곱하는 효과다. <code>0010 1010</code>이 <code>1010 1000</code>, 즉 10진수 168로 불어났다. 이어서 비트 배타적 논리합 <code>^</code> 연산이 걸렸다. 두 비트가 모두 1일 때만 1을 남기는 비트 논리곱 <code>&amp;</code>나 하나라도 1이면 1이 되는 비트 논리합 <code>|</code>, 모든 비트를 뒤집는 <code>~</code>와 달리, <code>^</code>는 서로 다른 비트일 때만 1을 세운다. 168의 이진수 <code>1010 1000</code>과 <code>0x0F</code>의 이진수 <code>0000 1111</code>을 맞물리면 상위 4비트는 그대로 <code>1010</code>으로 남고, 하위 4비트만 반전되어 <code>0111</code>이 된다. 이진수 <code>1010 0111</code>. 10진수로 정확히 <strong>167</strong>이었다.
+  </p>
+
+  <p>
+    <em>‘만약 우선순위를 착각해서 <code>2 ^ 0x0F</code>인 13을 먼저 구하고 시프트했다면 자리 넘침으로 아예 엉뚱한 쓰레기 값이 나왔을 거다. 구관 지하 9번 창고, 167번 사물함.’</em>
+  </p>
+
+  <p>
+    시우는 칩 하단에 붙어 있던 검증용 스니펫도 마저 훑었다. 정태훈이 혹시 모를 키패드 2차 잠금에 대비해 넣어 둔 힌트였다. 첫 번째 검증식은 <code>a = 10, b = 3</code>에서 <code>a *= (b - 1);</code>을 먼저 수행한 뒤 <code>(a &gt; 15) ? (a + 1) : (a - 1)</code>을 평가해 <code>a = 20, b = 21</code>을 뱉었고, 두 번째 식은 <code>a = 3, b = 10</code>에서 <code>a *= (b - 1);</code>로 <code>a</code>를 27로 키운 뒤 <code>a &gt; 10</code>이 참이 되어 <code>b = 28</code>을 뽑아냈다. 거짓 분기로 <code>a - 10</code>을 태운 더미 식은 <code>a = 10</code>일 때 정확히 <code>0</code>을 떨어뜨려 체크섬의 끝자리를 맞췄다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “구관 지하 9번 창고 167번. 비가 더 거세지기 전에 움직이자. 경비 교대 시간이 열한 시 정각이니까 지금부터 딱 십오 분이 빈틈이야.”
+  </p>
+
+  <p>
+    채린이 차 문을 밀고 빗속으로 먼저 몸을 던졌다. 시우는 노트북을 덮어 방수 백팩에 쑤셔 넣으며 서둘러 뒤따랐다.
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    아르카 구관 지하는 신관의 번쩍이는 유리 로비와는 딴판이었다. 낡은 형광등 하나가 천장에서 위태롭게 깜빡였고, 녹슨 배관을 타고 흐르는 냉각수 소리가 복도 끝까지 낮게 울렸다. 정태훈이 건넨 마스터카드를 리더기에 대자 낡은 전자 자물쇠가 둔탁한 쇳소리를 내며 풀렸다.
+  </p>
+
+  <p>
+    두 사람은 젖은 발자국 소리를 죽이며 지하 2층 안쪽 복도로 스며들었다. 9번 창고 철문은 두꺼운 먼지를 뒤집어쓴 채 반쯤 녹슬어 있었다. 문을 밀고 들어서자 폐기된 구형 서버 랙들과 철제 사물함 줄이 어둠 속에 거대한 묘비처럼 늘어서 있었다. 시우가 스마트폰 불빛을 낮춰 번호표를 훑었다. 165, 166… 그리고 구석 벽면에 바짝 붙은 <strong>167번</strong>.
+  </p>
+
+  <p>
+    사물함 손잡이 아래에는 뜻밖에도 4자리 디지털 키패드와 작은 액정 화면이 매립되어 있었다. 액정에는 푸른 글씨로 <code>KEY = [6&amp;3][6|3][6^3] / SHIFT [5&lt;&lt;2]-[40&gt;&gt;3]</code>라는 문자열이 깜빡이고 있었다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “보안 패드까지 걸려 있네. 세 번 틀리면 경보 울리는 구형 모델이야. 한 번에 맞혀.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “단순한 비트 레지스터 검증입니다. 6은 <code>0110</code>, 3은 <code>0011</code>이죠.”
+  </p>
+
+  <p>
+    시우의 엄지가 키패드 위로 올라갔다. <code>0110 &amp; 0011</code>은 둘 다 1인 두 번째 자리만 살아 <code>0010</code>, 즉 <strong>2</strong>. <code>0110 | 0011</code>은 하위 세 비트가 모두 켜져 <code>0111</code>, 즉 <strong>7</strong>. <code>0110 ^ 0011</code>은 서로 다른 비트만 남아 <code>0101</code>, 즉 <strong>5</strong>. 이어서 시프트 구간. 양의 정수 5를 왼쪽으로 2비트 밀면 4가 곱해져 <strong>20</strong>, 양의 정수 40을 오른쪽으로 3비트 밀면 2의 세제곱인 8로 나눈 몫이 떨어져 <strong>5</strong>.
+  </p>
+
+  <p>
+    <em>‘<code>275205</code>.’</em>
+  </p>
+
+  <p>
+    시우가 여섯 자리 숫자를 망설임 없이 눌러 내리자, 짤막한 비프음과 함께 167번 사물함의 뒷판이 통째로 안쪽으로 밀려 열렸다. 사물함은 문이었다. 서늘한 에어컨 바람과 함께 진한 원두커피 냄새, 그리고 푸른 듀얼 모니터의 불빛이 틈새로 새어 나왔다.
+  </p>
+
+  <p>
+    좁은 비밀 공간 안쪽, 낡은 회전의자에 기댄 남자가 천천히 고개를 돌렸다. 짙은 회색 트렌치코트를 걸친 마른 체구, 며칠은 면도하지 않은 턱선, 그리고 상대를 꿰뚫어 보는 듯한 냉소적인 눈빛. 3년 전 아르카에서 석연치 않게 사라진 전직 수석 커널 아키텍트, <strong>차도현</strong>이었다.
+  </p>
+
+  <p class="dialogue">
+    “정태훈 그 양반, 아직도 마스터카드 안 버리고 갖고 있었군. 들어와. 문 열어 두면 습기 차서 장비 망가져.”
+  </p>
+
+  <p class="dialogue lead-f">
+    “차 수석님… 정말 여기 계셨군요.”
+  </p>
+
+  <p class="dialogue">
+    “수석은 무슨. 3년 전에 쫓겨난 백수한테 꼬박꼬박 직함 붙이지 마, 윤채린. 그나저나 신입, 너 꽤 빠르네? 칩 풀고 여기까지 사십 분도 안 걸렸잖아.”
+  </p>
+
+  <p>
+    차도현이 책상 위 식은 커피잔을 들어 한 모금 마시며 시우를 위아래로 훑었다. 그의 시선에는 칭찬보다 경계와 냉소가 절반씩 섞여 있었다.
+  </p>
+
+  <p class="dialogue lead-m">
+    “한시우라고 합니다. 오늘 감사위원회에서 강진혁 CTO의 로직 조작을 밝혔는데도 직위 해제를 당했습니다. 아테나-9 수술 로봇 시연이 이틀밖에 안 남았습니다. 도와주십시오.”
+  </p>
+
+  <p class="dialogue">
+    “감사위에서 기각당했다더군. 당연하지—강진혁 혼자 짜는 판이 아니니까. 3년 전 내가 물러날 때도 똑같았어. 이사회 절반이 이미 경쟁사 메디코프 쪽에 줄을 대고 있거든. 시연이 피바다가 돼서 아르카 주가가 바닥을 쳐야 헐값에 넘겨먹을 수 있을 테니까.”
+  </p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>
+    차도현이 키보드를 두어 번 두드리자, 책상 위 대형 모니터 두 대가 동시에 켜지며 짙은 어둠 속 공간을 푸르게 물들였다. 왼쪽 화면에는 아테나-9의 핵심 모터 제어 소스 파일 <code>motor_switch.c</code>가, 오른쪽 화면에는 사내 방화벽 원격 접속 기록이 붉은 줄로 강조된 채 떠 있었다.
+  </p>
+
+  <p class="dialogue">
+    “청문회에서 네가 들이민 건 빙산의 일각이야. 강진혁 쪽에서 본선 시연용 펌웨어에 심어 둔 진짜 폭탄은 이 모터 제어 분기 코드다. 그리고 어젯밤 이 파일에 최종 커밋을 밀어 넣은 접속 IP가 여기 찍혀 있지.”
+  </p>
+
+  <p>
+    시우와 채린의 시선이 동시에 오른쪽 모니터 하단으로 꽂혔다. <code>COMMIT ORIGIN : 192.168.40.17 — QA_SEC_WS04</code>. 채린의 얼굴에서 순식간에 핏기가 가셨다.
+  </p>
+
+  <p class="dialogue lead-f">
+    “말도 안 돼! <code>192.168.40.17</code>은 제 워크스테이션 IP잖아요! 전 어젯밤 열 시부터 시우 씨랑 지하 서버실 복구 로그 보고 있었는데, 왜 제 IP가 저기 찍혀 있어요?!”
+  </p>
+
+  <p class="dialogue">
+    “진정해, 윤채린. 넌 미끼일 뿐이야. 강진혁이 너까지 한꺼번에 공범으로 묶어 입을 막으려고 사내 스위치 단에서 IP를 꺾어 치운 거겠지. 네가 범인이었으면 정태훈이 너한테 시우를 맡겼겠어?”
+  </p>
+
+  <p class="dialogue lead-m">
+    “그럼 시연장에 올라갈 로봇에도 이미 이 코드가 들어갔다는 겁니까?”
+  </p>
+
+  <p class="dialogue">
+    “아직은 테스트 서버 스테이징 단계야. 하지만 강진혁이 오늘 밤 안으로 서울중앙병원 시연장 실기에 원격 OTA 업데이트를 밀어 넣으려 들 거다. 그 전에 이 <code>motor_switch.c</code>의 함정부터 낱낱이 해체하고, 채린의 IP가 위조됐다는 물리 로그를 뽑아야 해.”
+  </p>
+
+  <p>
+    차도현이 회전의자에서 상체를 일으켜 시우의 눈을 정면으로 응시했다. 그 눈빛이 너무 차가워서 시우는 무의식중에 숨을 멈췄다.
+  </p>
+
+  <p class="dialogue">
+    “단, 한시우. 하나만 약속해. 내 지시 없이 절대 본사 테스트망이나 야간 서버실에 독단적으로 침투하지 마. 최민수 보안팀은 지금 피 냄새를 맡은 사냥개들이야. 네가 섣불리 움직였다간 너 혼자 죽는 걸로 안 끝나. 정태훈도, 너 도와주는 사내 동기 녀석도 전부 표적이 돼.”
+  </p>
+
+  <p class="dialogue lead-m">
+    “…명심하겠습니다. 수석님 지시대로 움직이겠습니다.”
+  </p>
+
+  <p>
+    시우는 또박또박 대답하며 고개를 숙였다. 하지만 젖은 셔츠 아래로 뛰는 그의 심장은 차도현의 경고만큼 차갑지 않았다. 수술실 바깥에서 차가운 사망 선고를 들었던 어린 날의 기억, 그리고 시연장에서 0.1밀리미터라도 빗나가면 환자의 생명을 앗아갈 아테나-9의 칼날이 머릿속을 떠나지 않았다.
+  </p>
+
+  <p>
+    차도현이 마우스를 클릭해 왼쪽 모니터의 <code>motor_switch.c</code>를 전체 화면으로 키웠다. 푸른 창백한 빛 위로, 교묘하게 뒤틀린 <code>switch</code> 분기문과 중첩 조건문의 그림자가 천천히 모습을 드러내고 있었다.
+  </p>
+</article>
+
+    <!-- Collapsible Study Summary -->
+    <details class="study-box">
+      <summary>🕵️ 시우의 사건 노트 : 5화 핵심 정리 (삼항 조건 연산자 · 비트 연산자 · 우선순위와 결합 방향)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>삼항 조건 연산자</strong>: <code>(조건식) ? 참일_때_값 : 거짓일_때_값</code> 형식으로 <code>if-else</code> 문을 한 줄로 대체한다. (예: <code>x = (a &gt; 10 ? a * 100 : a * 200);</code>)</li>
+          <li><strong>비트 논리 연산자</strong>: <code>&amp;</code>(AND, 둘 다 1이면 1), <code>|</code>(OR, 하나라도 1이면 1), <code>^</code>(XOR, 다르면 1), <code>~</code>(NOT, 비트 반전).</li>
+          <li><strong>비트 시프트 연산자</strong>: <code>&lt;&lt; n</code>은 왼쪽으로 n비트 이동(<code>× 2^n</code>), <code>&gt;&gt; n</code>은 오른쪽으로 n비트 이동(<code>÷ 2^n</code>).</li>
+          <li><strong>연산자 우선순위 요약</strong>: 단항(<code>!</code>, <code>~</code>, <code>++</code>, <code>--</code>, <code>-</code>) → 산술(<code>* / %</code> → <code>+ -</code>) → 시프트(<code>&lt;&lt; &gt;&gt;</code>) → 관계(<code>&lt; &gt; == !=</code>) → 비트 논리(<code>&amp;</code> → <code>^</code> → <code>|</code>) → 논리(<code>&amp;&amp;</code> → <code>||</code>) → 삼항(<code>?:</code>) → 대입(<code>=</code>, <code>*=</code>).</li>
+          <li><strong>결합 방향</strong>: 단항, 삼항(<code>?:</code>), 대입 연산자는 <strong>오른쪽에서 왼쪽(우→좌)</strong>으로 결합한다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Random Interactive Quiz Section -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제5화 현장 검증 퀴즈 (삼항 조건 · 비트 연산자 기출)</h2>
+          <p class="quiz-header-desc">5화 검증 기출 및 핵심 연습 10문항 중 6문항이 랜덤 출제되며 보기 순서도 매번 섞입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep04.html">← 이전 화 (4화)</a>
+      <a class="btn btn-primary" href="ep06.html">다음 화 (6화) →</a>
+    </nav>
+
+    <footer>
+      포인터 끝에서 만난 진실 · 제5화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+      {
+        source: "2010~2018 기말·계절 7회 최빈출 기출",
+        stemHtml: "다음 <code>if-else</code> 문을 <strong>조건 연산자</strong>를 사용하여 바꾼 것으로 가장 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>if (a &gt; 10)<br>    x = a * 100;<br>else<br>    x = a * 200;</div>",
+        choices: [
+          "x=(a>10; a*100 : a*200);",
+          "x=(a>10; a*200 : a*100);",
+          "x=(a>10? a*100 : a*200);",
+          "x=(a>10? a*200 : a*100);"
+        ],
+        answer: 2,
+        explanationHtml: "삼항 조건 연산자는 (조건 ? 참일 때 식 : 거짓일 때 식) 형식이므로 x = (a > 10 ? a * 100 : a * 200); 가 올바르다."
+      },
+      {
+        source: "2014-1 · 2017-1 기말 기출",
+        stemHtml: "다음 프로그램의 출력 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 10, b;<br>b = (a &gt; 15) ? (a + 1) : (a - 1);<br>printf(\"b=%d\", b);</div>",
+        choices: ["b=9", "b=10", "b=14", "b=15"],
+        answer: 0,
+        explanationHtml: "a가 10이므로 a > 15는 거짓(0)이다. 따라서 콜론 뒤의 a - 1 = 9가 b에 대입된다."
+      },
+      {
+        source: "2015-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 10, b;<br>b = (a &gt; 15) ? (a + 10) : (a - 10);<br>printf(\"b=%d\", b);</div>",
+        choices: ["b=0", "b=9", "b=15", "b=20"],
+        answer: 0,
+        explanationHtml: "a > 15가 거짓이므로 a - 10 = 0이 b에 대입되어 b=0이 출력된다."
+      },
+      {
+        source: "2016-1 · 2019-1 기말 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 10, b = 3;<br>a *= (b - 1);<br>b = (a &gt; 15) ? (a + 1) : (a - 1);<br>printf(\"a=%d b=%d\", a, b);</div>",
+        choices: ["a=20 b=21", "a=2 b=9", "a=20 b=9", "a=29 b=11"],
+        answer: 0,
+        explanationHtml: "a *= 2로 a=20이 되고 a > 15가 참이므로 b = 20 + 1 = 21이 된다."
+      },
+      {
+        source: "2011 동계 계절 기출",
+        stemHtml: "다음 프로그램의 실행 결과로 올바른 것은?<br><div class='code-snippet' style='margin:0.5rem 0;font-size:0.85rem;'>int a = 3, b = 10;<br>a *= (b - 1);<br>b = (a &gt; 10) ? (a + 1) : (a - 1);<br>printf(\"a=%d b=%d\", a, b);</div>",
+        choices: ["a=27 b=28", "a=27 b=26", "a=9 b=11", "a=9 b=10"],
+        answer: 0,
+        explanationHtml: "a = 3 * 9 = 27이고 a > 10이 참이므로 b = 27 + 1 = 28이 출력된다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "정수 <code>a = 6</code>(2진수 <code>0110</code>)과 <code>b = 3</code>(2진수 <code>0011</code>)에 대해 비트 연산 <code>a &amp; b</code>, <code>a | b</code>, <code>a ^ b</code>의 결과로 올바른 것은?",
+        choices: [
+          "a & b = 2,  a | b = 7,  a ^ b = 5",
+          "a & b = 7,  a | b = 2,  a ^ b = 5",
+          "a & b = 2,  a | b = 5,  a ^ b = 7",
+          "a & b = 1,  a | b = 7,  a ^ b = 6"
+        ],
+        answer: 0,
+        explanationHtml: "0110 & 0011 = 0010(2), 0110 | 0011 = 0111(7), 0110 ^ 0011 = 0101(5)이다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "양의 정수 <code>x = 5</code>에 대해 왼쪽 시프트 연산 <code>x &lt;&lt; 2</code>의 결과는?",
+        choices: ["7", "10", "20", "25"],
+        answer: 2,
+        explanationHtml: "왼쪽으로 2비트 시프트하면 2² = 4를 곱한 것과 같으므로 5 × 4 = 20이 된다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "양의 정수 <code>y = 40</code>에 대해 오른쪽 시프트 연산 <code>y &gt;&gt; 3</code>의 결과는?",
+        choices: ["5", "10", "13", "37"],
+        answer: 0,
+        explanationHtml: "오른쪽으로 3비트 시프트하면 2³ = 8로 나눈 몫과 같으므로 40 ÷ 8 = 5가 된다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "다음 C 연산자 중 <strong>우선순위가 가장 높은</strong> 연산자는?",
+        choices: ["비트 논리곱 (&)", "왼쪽 시프트 (<<)", "삼항 조건 (?:)", "논리곱 (&&)"],
+        answer: 1,
+        explanationHtml: "우선순위 순서는 시프트(<<) > 비트 논리(&) > 논리곱(&&) > 삼항 조건(?:)이다."
+      },
+      {
+        source: "C프로그래밍 핵심 연습",
+        stemHtml: "다음 연산자 중 <strong>결합 방향이 오른쪽에서 왼쪽(우→좌)</strong>인 것만으로 묶인 것은?",
+        choices: [
+          "산술 연산자(+), 관계 연산자(<)",
+          "삼항 조건 연산자(?:), 대입 연산자(=)",
+          "논리곱(&&), 비트 시프트(<<)",
+          "곱셈(*), 나눗셈(/)"
+        ],
+        answer: 1,
+        explanationHtml: "단항 연산자, 삼항 조건 연산자(?:), 대입 연산자(=, += 등)는 오른쪽에서 왼쪽으로 결합한다."
+      }
+    ];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

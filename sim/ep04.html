@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제4화. 단일 창구의 병목, 폭로된 시드 — 예측된 파국, 확률의 방주</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim" data-page="ep" data-ep="4">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 시뮬레이션 목차</span>
+        <span class="brand-tag">EP.04</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="ep03.html">← 3화</a>
+        <a class="nav-link" href="#quiz">퀴즈</a>
+        <a class="nav-link" href="ep05.html">5화 →</a>
+        <label class="theme-toggle" for="dark-mode" title="테마 전환">
+          <span class="icon-moon">🌙 다크</span>
+          <span class="icon-sun">☀️ 라이트</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">예측된 파국, 확률의 방주 · 제4화</span>
+      <h1>단일 창구의 병목, 폭로된 시드</h1>
+      <p class="ep-subtitle">단일창구 대기행렬 변수(tstep, prarr, seed, mean, queue, totque, totarr, tpump)</p>
+    </header>
+
+    <article class="story-card">
+  <p>자정을 넘긴 제3구호소 앞마당은 아수라장이었다. 낡은 체육관 입구에서 시작된 이재민 대기열은 비닐 천막을 뚫고 빗속 주차장 끝까지 백 미터 넘게 꼬리를 물고 있었다. 물에 젖은 담요를 뒤집어쓴 노인들과 우는 아이들 사이로 구호 요원들의 다급한 고함이 터져 나왔다. 체육관 안쪽에 설치된 배급 접수 창구는 분명 두 개였지만, 오른쪽 창구 앞에는 붉은색 '시스템 점검 중' 팻말이 걸려 셔터가 굳게 내려가 있었다. 수백 명의 사람이 오직 단 하나의 창구만 바라보며 빗속에 묶여 있었다.</p>
+
+  <p>우비를 깊게 눌러쓴 윤서진이 구호소 뒤편 관리동 철문 앞에서 현장 데이터 검증관 배지를 리더기에 갖다 댔다. <em>삐빅.</em> 초록불이 켜지자 백시현이 재빨리 몸을 미끄러뜨려 안으로 들어섰다. 두 사람은 야간 순찰 요원의 발소리가 복도 끝으로 멀어지기를 기다렸다가, '제3구호소 대기행렬 제어실' 팻말이 붙은 좁은 서버실로 잠입했다.</p>
+
+  <p class="dialogue lead-f">"바깥 꼬라지 봤지? 시간당 서른 명 넘게 쏟아져 들어오는데 창구 하나를 통째로 닫아 놓고 단일 창구로만 돌리고 있어. 저러니 대기열이 주차장까지 넘치지."</p>
+
+  <p class="dialogue lead-m">"감정 빼고 터미널부터 열어. 아르카디아 본부랑 연동된 현장 제어 코드가 여기 로컬에 떠 있을 거야."</p>
+
+  <p>시현이 제어실 메인 콘솔에 휴대용 분석 칩을 꽂고 관리자 디버그 창을 띄웠다. 차가운 형광등 불빛 아래, 제3구호소의 접수 및 배급을 통제하는 단일 창구 대기행렬 시뮬레이션 알고리즘이 줄줄이 화면에 펼쳐졌다. 시현의 눈동자가 변수 선언부 맨 윗줄에 고정되었다.</p>
+
+  <p><code>tstep = 1</code>, <code>prarr = 0.25</code>, <code>seed = 35213</code>, <code>mean = 4</code>.</p>
+
+  <p class="dialogue lead-m">"이 변수들 봐. 시간 진행 단위 <code>tstep</code>은 1분. 분당 고객 도착 비율을 뜻하는 <code>prarr</code>가 <code>0.25</code>로 박혀 있어. 시간당 15명을 60분으로 나눈 값이지."</p>
+
+  <p class="dialogue lead-f">"시간당 15명? 지금 바깥엔 시간당 평균 30명씩 몰려들고 있는데! 시간당 30명이면 60분으로 나눠서 <code>prarr</code>가 <code>0.5</code>여야 정상이잖아!"</p>
+
+  <p class="dialogue lead-m">"그래. 그런데도 본부로 올라가는 현장 보고서엔 <code>prarr = 0.25</code> 기준으로 계산된 모의 수치가 찍히고 있어. 그것만 문제가 아니야. 밑에 루프 구조를 봐."</p>
+
+  <p>시현이 스크롤을 내리며 코드를 한 줄씩 스캔했다. 단일 창구 대기행렬의 핵심 흐름은 단순하고 명료하다. 매 시간 단위 <code>tstep</code>마다 난수 <code>U</code>를 뽑아 <code>if U &lt; prarr * tstep</code> 조건을 검사한다. 이 조건이 참이면 해당 1분 동안 이재민 1명이 도착했다는 뜻이므로, <code>arrive = 1</code>을 세우고 현재 대기열 길이 <code>queue</code>를 1 늘리며 지금까지 도착한 총 고객 수 <code>totarr</code>도 <code>totarr = totarr + 1</code>로 증가시킨다.</p>
+
+  <p>이어서 창구 상태를 확인하는 핵심 분기가 나온다. <code>if tpump == 0 and queue != 0</code>. 현재 창구에서 남은 봉사시간을 저장하는 변수 <code>tpump</code>가 0이라 창구가 비어 있고, 동시에 대기열 <code>queue</code>에 기다리는 사람이 있을 때만 다음 사람을 불러들인다. 대기열에서 한 명을 꺼내 <code>queue = queue - 1</code>로 줄인 뒤, <code>call poissn(seed, mean, p)</code>를 호출해 평균 봉사시간 4분인 포아송 분포에서 새 봉사시간 <code>p</code>를 생성해 <code>tpump</code>에 배정하는 구조다. 그리고 매 스텝 끝에 <code>totque = totque + queue</code>를 실행해 전체 시간 동안 대기열에 서 있는 인원수를 누적 합산한다.</p>
+
+  <p>시현의 시선이 <code>tpump = tpump - tstep</code> 바로 아랫줄에서 멎었다. 그의 입에서 낮고 날카로운 숨이 새어 나왔다.</p>
+
+  <p class="dialogue lead-m">"미친... 여기 <code>if tpump &lt; 0 then tpump = 0</code> 보정문을 누가 주석 처리해 놨어!"</p>
+
+  <p class="dialogue lead-f">"뭐? 봉사시간이 0보다 작아졌을 때 0으로 맞춰 주는 클램핑 코드를 꺼 놨다고?"</p>
+
+  <p class="dialogue lead-m">"생각해 봐. 실수 감산 오차나 초과 감산으로 <code>tpump</code>가 -0.01이라도 떨어지면 어떻게 돼? 다음 루프에서 <code>tpump == 0</code> 조건을 영원히 통과 못 해! 창구는 멀쩡히 비어 있는데 시스템은 아직 봉사 중이라고 착각해서 다음 이재민 호출 신호를 아예 안 보내는 거야."</p>
+
+  <p>서진이 콘솔 화면을 노려보며 주먹을 부들부들 떨었다. 밖에서 비를 맞으며 두 시간째 번호표가 뜨기만을 기다리는 노인들의 얼굴이 스쳐 지나갔다. 창구 셔터를 내려놓은 것도 모자라, 멀쩡히 돌아가는 단일 창구마저 <code>tpump</code> 음수 버그와 <code>seed = 35213</code>이라는 특정 초기값의 조합으로 주기적으로 먹통을 일으켜 인위적인 병목을 키우고 있었던 것이다.</p>
+
+  <p class="dialogue lead-f">"일부러 고장 낸 거야. 구호소 병목이 너무 심해서 폐쇄할 수밖에 없었다는 명분을 만들려고, 코드 한 줄을 주석 처리해서 수백 명을 빗속에 세워 뒀다고!"</p>
+
+  <p class="dialogue lead-m">"진정해, 서진아. 이 코드에 마지막으로 원격 접속해서 주석 처리한 계정이 누군지부터 캐내야 해. 접속 로그 열어."</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p>시현이 리눅스 셸에 접속 기록 조회 명령을 입력하자, 어젯밤 자정 무렵 원격 디버그 포트로 들어온 세션 하나가 떠올랐다. 접속 계정 아이디는 <code>ojw_rng_chief</code>. 난수·검정 부서 실장 오진우였다.</p>
+
+  <p class="dialogue lead-f">"오진우? 그 인간, 어제 너한테 5만 개 점 뿌려 보라고 힌트 준 놈 아니었어? 근데 왜 자기 계정으로 여기 코드를 망쳐 놨지?"</p>
+
+  <p class="dialogue lead-m">"아니, 로그아웃 타임스탬프 좀 봐. 세션이 정상 종료되지 않고 3시간째 유휴 타임아웃으로 끊겼어. 그리고 임시 작업 폴더에 지우다 만 파일이 하나 그대로 남아 있어."</p>
+
+  <p>시현이 의아한 눈빛으로 <code>/tmp/ojw_work/</code> 디렉터리를 열었다. 그 안에는 <code>memo_jw_dont_forget.txt</code>라는 성의 없는 이름의 텍스트 파일과 암호화조차 걸리지 않은 압축 파일 하나가 덩그러니 놓여 있었다. 지독하게 게으른 오진우가 원격 패치 도중 귀찮다고 잠들어 버리면서, 개인 작업 메모와 원본 지시 로그를 삭제하지도 않고 현장 서버에 통째로 방치해 둔 것이었다.</p>
+
+  <p>시현이 텍스트 파일을 여는 순간, 제어실 안의 공기가 멎었다.</p>
+
+  <p class="dialogue lead-m">"...이게 다 뭐야."</p>
+
+  <p>화면 가득 떠오른 것은 오진우 특유의 나른하고 투덜거리는 말투로 적어 둔 작업 메모와, 그 아래에 첨부된 강태섭 국장의 비공개 암호화 지시서 원문이었다. 강태섭의 전자 서명과 타임스탬프가 선명하게 찍혀 있었다.</p>
+
+  <p><em>— 강 국장이 또 말도 안 되는 편법을 시켰다. 제3구호소 단일 창구 시드 <code>seed = 35213</code>으로 고정하고, <code>poissn</code> 평균 봉사시간 <code>mean</code> 편차가 커지는 구간에 맞춰 <code>tpump</code> 음수 클램핑을 빼 두란다. 도심 변전소 예산 확보하려면 외곽 구호소 대기열 누적값 <code>totque</code>가 임계치를 넘겨 '운영 불가' 판정을 받아야 한다나 뭐라나. 내 아름다운 대기행렬 알고리즘에 이런 쓰레기 짓을 시키다니 진짜 역겹네. 나중에 국장 놈이 나한테 덤터기 씌우면 바로 까발릴 수 있게 원본 지시 패킷이랑 시드 조작 테이블 여기 백업해 둔다. 아, 귀찮아. 내일 아침에 개인 USB로 옮기고 지워야지.</em></p>
+
+  <p>서진이 숨을 크게 들이켰다. 메모 아래에는 강태섭이 지난 두 달간 오진우에게 직접 하달한 편법 시드 목록, 조작된 <code>seed = 35213</code>의 사전 시뮬레이션 결과표, 그리고 3구역 구호소 폐쇄 후 확보될 예산의 전용 계획서까지 고스란히 첨부되어 있었다. 강태섭이 그토록 꼼꼼하게 지우고 덮어 왔던 모든 비밀이, 오진우의 지독한 게으름 하나 때문에 통째로 백일하에 폭로된 순간이었다.</p>
+
+  <p class="dialogue lead-f">"잡았다...! 백시현, 이거 진짜야! 강태섭 전자 서명까지 원본 그대로 살아 있어! 오진우 그 게으른 인간이 우리를 살렸네!"</p>
+
+  <p>서진의 눈빛이 격정적으로 타올랐다. 청렴한 분노가 마침내 승리의 확신으로 뒤바뀌는 찰나였다. 그녀는 주머니에서 암호화 전송기를 꺼내며 다급하게 말했다.</p>
+
+  <p class="dialogue lead-f">"내가 지금 바로 이 파일이랑 <code>tpump</code> 주석 처리된 제어 코드 통째로 복사해서, 중앙지 사회부 기자랑 감사원 제보 라인에 동시에 쏴 버릴게! 오늘 새벽 안에 강태섭 끝장나!"</p>
+
+  <p class="dialogue lead-m">"손 떼, 윤서진."</p>
+
+  <p>갑작스럽게 떨어진 낮고 서늘한 명령에 서진의 손이 허공에서 멈췄다. 그녀가 고개를 들자, 방금 전까지 함께 코드를 뜯어보던 시현의 표정이 완전히 달라져 있었다. 다정함도, 분노도 사라진 자리에는 십 년 동안 거대한 조직의 생리를 꿰뚫어 본 세속적이고 지배적인 눈빛이 차갑게 빛나고 있었다.</p>
+
+  <div class="scene-break">✦ ✦ ✦</div>
+
+  <p class="dialogue lead-f">"뭐 하는 거야, 시현아? 완벽한 스모킹 건을 잡았잖아. 왜 막아?"</p>
+
+  <p class="dialogue lead-m">"지금 이걸 언론에 그냥 던지면 어떻게 될 것 같아? 강태섭은 행안부랑 언론사 데스크를 꽉 쥐고 있어. 기사가 나가기도 전에 '국가 재난 통제망 해킹 및 문서 위조'로 엠바고 걸리고, 내일 아침엔 네가 제어실 무단 침입범으로 잡혀가."</p>
+
+  <p class="dialogue lead-f">"전자 서명이 있는데 어떻게 위조로 몰아! 넌 지금 또 계산기 두드리는 거야? 바깥에 사람들이 비 맞고 쓰러지기 직전이라고!"</p>
+
+  <p class="dialogue lead-m">"내가 언제 안 터뜨린댔어? 터뜨릴 거면 강태섭이 숨도 못 쉬게, 3구역 구호소 창구 강제 개방부터 본부 통제권까지 한 번에 엎어 버릴 판을 짜야지!"</p>
+
+  <p>시현이 서진의 손에서 전송기를 가볍게 빼앗아 자기 주머니에 넣었다. 대신 그는 콘솔에 남아 있던 오진우의 메모와 원본 시드 조작 패키지를 자기 개인 암호화 드라이브에 빠르게 내려받았다. 그리고 즉시 제3구호소 제어 코드의 <code>if tpump &lt; 0 then tpump = 0</code> 주석을 풀고, <code>prarr</code> 파라미터를 현장 실측치에 맞게 정상 복구해 재가동했다.</p>
+
+  <p><em>위이잉—</em> 제어실 서버 팬이 힘차게 돌아가며 창구 호출 전광판의 먹통이 풀렸다. 복도 너머에서 "1번 창구 정상 복구됐습니다! 다음 분 들어오세요!"라고 외치는 구호 요원의 목소리가 희미하게 들려왔다.</p>
+
+  <p class="dialogue lead-f">"일단 창구는 살렸네. 근데 그 원본 파일, 나한테도 안 주고 네가 챙겨서 대체 누구한테 넘기려는 거야?"</p>
+
+  <p>서진이 방어적으로 눈을 가늘게 뜨며 시현을 추궁했다. 시현은 드라이브를 뽑아 쥐며 잠시 침묵했다. 강태섭의 철벽 언론 통제를 정면으로 뚫으려면, 제도권 바깥에서 정보망을 쥐고 흔들 수 있는 가장 위험하고 유연한 칼이 필요했다.</p>
+
+  <p>바로 그 순간, 시현의 주머니 속 개인 비화폰이 짧게 진동했다. 화면에 뜬 발신자 번호는 알 수 없는 가상 중계 회선이었다. 시현이 화면을 켜자, 장난기 넘치는 짧은 문자 한 통이 떠올랐다.</p>
+
+  <p><em>— 오진우 실장님 게으름 덕분에 대어를 낚으셨네, 백 수석님? 제3구호소 뒤편 비상 주차장에 검정 승합차 대 놨어요. 그 폭탄, 혼자 들고 계시다간 강 국장님한테 뺏길 텐데... 5분 뒤에 잠깐 거래 얘기 좀 할까요? — 민유리.</em></p>
+
+  <p>옆에서 문자 화면을 훔쳐본 서진의 얼굴이 단번에 굳어졌다.</p>
+
+  <p class="dialogue lead-f">"민유리? 사흘 전에 외곽 4중계소 날려 먹은 그 암시장 브로커잖아! 시현아, 설마 저 여자랑 손잡으려는 건 아니지?"</p>
+
+  <p class="dialogue lead-m">"강태섭의 언론 통제를 깰 수 있는 정보망을 가진 건 지금 수도권에서 저 여자뿐이야. 내 방식대로 판을 끝낼 테니 넌 우선 여기서 복구된 <code>totque</code>랑 <code>totarr</code> 실측 로그부터 지켜."</p>
+
+  <p class="dialogue lead-f">"백시현! 그건 악마랑 거래하는 거야! 멈춰!"</p>
+
+  <p>서진의 격정적인 만류를 뒤로한 채, 백시현은 암호화 드라이브를 단단히 움켜쥐고 제어실 철문을 밀고 나갔다. 쏟아지는 폭우 너머, 비상 주차장의 어둠 속에서 검은 승합차의 비상등이 쾌활하게 두 번 깜빡였다.</p>
+</article>
+
+    <details class="study-box">
+      <summary>📘 제4화 핵심 정리 (클릭해서 펼치기)</summary>
+      <div class="study-content">
+        <ul>
+        <li><strong>핵심 변수</strong>: <code>seed</code>(난수 초기값), <code>prarr</code>(분당 도착 비율 = 시간당 도착수/60), <code>mean</code>(평균 봉사시간), <code>totarr</code>(총 도착 고객 수), <code>tpump</code>(남은 봉사시간)</li>
+        <li><strong>도착·봉사 로직</strong>: <code>U &lt; prarr * tstep</code> → 도착(<code>queue+1, totarr+1</code>) / <code>tpump==0 and queue!=0</code> → <code>queue-1</code>, <code>call poissn(seed, mean, p)</code></li>
+     </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제4화 확인 퀴즈 (10문항 중 5문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">기출문제와 핵심 예상문항을 풀어 보며 방금 읽은 개념을 바로 점검하세요.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="5">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-pager">
+      <a class="btn btn-secondary" href="ep03.html">← 제3화</a>
+      <a class="btn btn-primary" href="ep05.html">제5화 계속 읽기 →</a>
+    </nav>
+
+    <footer>
+      예측된 파국, 확률의 방주 · <a href="index.html">시뮬레이션 목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2017-2 기말 기출 (42번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션 코드 <code>tstep=1, prarr=0.25, seed=35213, mean=4</code>에서 <strong>난수의 초기값</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>tstep</code>",
+      "<code>prarr</code>",
+      "<code>seed</code>",
+      "<code>mean</code>"
+    ],
+    "answer": 2,
+    "okMsg": "seed = 난수 초기값!",
+    "explanationHtml": "<code>seed = 35213</code>은 난수 발생기의 초기값(종자값)을 저장하는 변수입니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (43번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 시간당 15명 도착 시 <code>prarr = 0.25</code>로 설정할 때, <strong>고객의 도착 비율</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>tstep</code>",
+      "<code>prarr</code>",
+      "<code>seed</code>",
+      "<code>mean</code>"
+    ],
+    "answer": 1,
+    "okMsg": "prarr = 분당 고객 도착 비율 (15명/60분 = 0.25)!",
+    "explanationHtml": "<code>prarr</code>(probability of arrival)은 단위 시간(1분)당 고객 도착 비율을 나타냅니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (44번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>지금까지 도착한 총 고객의 수</strong>를 표현하는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>totarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 2,
+    "okMsg": "totarr = total arrivals (누적 도착 고객 수)!",
+    "explanationHtml": "고객이 도착할 때마다 <code>totarr = totarr + 1</code>로 증가시키는 변수가 총 도착 고객 수입니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (45번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>고객의 봉사시간(남은 서비스 시간)</strong>을 표현하는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>totarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 3,
+    "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
+    "explanationHtml": "<code>tpump</code>는 창구(주유기)에서 현재 고객에게 남은 봉사시간을 저장하며 매 스텝 <code>tstep</code>만큼 감소합니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "고객 도착 상태가 <strong>시간당 평균 30명</strong>이고 <code>tstep = 1</code>(분)일 때, <code>prarr</code>의 초기값은?",
+    "choices": [
+      "<code>0.5</code> (1/2)",
+      "<code>0.33</code> (1/3)",
+      "<code>0.25</code> (1/4)",
+      "<code>0.2</code> (1/5)"
+    ],
+    "answer": 0,
+    "okMsg": "30명 / 60분 = 0.5!",
+    "explanationHtml": "시간당 30명이므로 1분당 도착 비율은 <code>30 / 60 = 0.5 (1/2)</code>입니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "choices": [
+      "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
+      "봉사가 끝난 고객을 대기열에서 제거한다.",
+      "시뮬레이션 종료 시간을 1분 연장한다.",
+      "난수 초기값을 1 증가시킨다."
+    ],
+    "answer": 0,
+    "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",
+    "explanationHtml": "<code>U[0,1)</code>이 <code>prarr * tstep</code>보다 작을 확률로 고객 도착 사건을 발생시켜 대기열과 총 도착 수를 1 늘립니다."
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 <code>if tpump == 0 and queue != 0</code> 조건이 참일 때 수행하는 동작은?",
+    "choices": [
+      "창구가 비었고 대기 고객이 있으므로 대기열에서 1명을 꺼내 새 봉사시간을 배정한다.",
+      "시뮬레이션을 즉시 종료한다.",
+      "대기 고객 수를 1 증가시킨다.",
+      "현재 시각을 0으로 초기화한다."
+    ],
+    "answer": 0,
+    "okMsg": "tpump == 0 (창구 비어 있음) & queue != 0 (대기자 있음) → queue-1, 새 봉사 시작!",
+    "explanationHtml": "창구가 비어 있고 기다리는 고객이 있으면 <code>queue = queue - 1</code> 후 <code>call poissn(seed, mean, p)</code>로 새 봉사시간을 할당합니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 <code>tpump = tpump - tstep</code> 직후 <code>if tpump < 0 then tpump = 0</code>을 넣는 이유는?",
+    "choices": [
+      "봉사시간이 음수로 떨어져 <code>tpump == 0</code> 판정을 영원히 놓치는 것을 방지하기 위해서다.",
+      "대기열 길이를 음수로 만들기 위해서다.",
+      "도착 고객 수를 줄이기 위해서다.",
+      "난수 생성 속도를 높이기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "실수 감산 오차나 초과 감산으로 음수가 되면 tpump == 0 조건을 못 타므로 0으로 보정!",
+    "explanationHtml": "<code>tpump</code>가 0 미만으로 내려가면 창구가 비어 있음에도 다음 고객을 받지 못하므로 반드시 0으로 클램핑합니다.", "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "<code>call poissn(seed, mean, p)</code> 호출에서 <code>mean = 4</code>가 의미하는 것은?",
+    "choices": [
+      "평균 봉사시간이 4분인 포아송 분포에서 봉사시간 p를 생성한다.",
+      "최대 대기 인원이 4명이다.",
+      "봉사 창구가 4개이다.",
+      "총 시뮬레이션 시간이 4분이다."
+    ],
+    "answer": 0,
+    "okMsg": "mean = 평균 봉사시간(4분)!",
+    "explanationHtml": "포아송 분포 평균 매개변수 <code>mean</code>을 넘겨 새 고객의 봉사시간 <code>p</code>를 얻습니다."
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 매 반복마다 실행되는 <code>totque = totque + queue</code>의 역할은?",
+    "choices": [
+      "매 시간 단위마다 대기열에 서 있는 고객 수를 누적 합산한다.",
+      "현재 창구에서 봉사 중인 고객 수를 센다.",
+      "전체 시뮬레이션 제한 시간을 늘린다.",
+      "도착하지 않은 고객 수를 계산한다."
+    ],
+    "answer": 0,
+    "okMsg": "totque = 전체 시간 스텝에 걸친 대기열 길이의 누적합!",
+    "explanationHtml": "<code>totque</code>는 이후 평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)을 구하는 분자가 됩니다.", "explainDiagram": "sim_queue_single"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
