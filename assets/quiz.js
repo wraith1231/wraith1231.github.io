@@ -1,5 +1,5 @@
 /* =========================================================
-   26-2 전공 웹소설 도서관 — Random Quiz, 25Q Weighted Exam & Theme Engine
+   전공 웹소설 도서관 — Random Quiz, 25Q Weighted Exam & Theme Engine
    Works on iOS/iPadOS/macOS Safari & all modern browsers
    ========================================================= */
 (function () {

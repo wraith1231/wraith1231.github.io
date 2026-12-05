@@ -1,5 +1,5 @@
 /* =========================================================
-   26-2 전공 웹소설 도서관 — 공통 레이아웃 엔진 (Topbar / Pager / Footer)
+   전공 웹소설 도서관 — 공통 레이아웃 엔진 (Topbar / Pager / Footer)
    <body data-subject="..." data-page="portal|subject|ep" data-ep="N">
    ========================================================= */
 (function () {
