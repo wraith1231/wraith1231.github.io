@@ -686,6 +686,57 @@ window.DIAGRAMS = (function () {
       '<rect x="250" y="28" width="56" height="66" rx="6" ' + A + '/><text x="278" y="45" ' + C + '>75</text><text x="278" y="65" ' + C + '>월</text><text x="278" y="84" ' + M + '>→62</text>' +
       '<rect x="310" y="28" width="56" height="66" rx="6" ' + B + '/><text x="338" y="45" ' + M + '>80</text><text x="338" y="65" ' + C + '>토</text><text x="338" y="84" ' + M + '>→33</text>' +
       '<rect x="370" y="28" width="60" height="66" rx="6" ' + B + '/><text x="400" y="45" ' + M + '>124</text><text x="400" y="65" ' + C + '>금</text><text x="400" y="84" ' + M + '>→80</text>'
+    ),
+
+    ds_q_matrix_8x9: (function () {
+      var rows = [
+        [0, 20, 0, 0, 9, 0, 0, 11, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [78, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 67, 0, 0, 0, 0],
+        [0, 31, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 91, 0, 0, 44, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 19, 0, 0, 27, 0]
+      ];
+      var s = "";
+      var x0 = 50, y0 = 24, cw = 40, ch = 22;
+      for (var c = 0; c < 9; c++) {
+        s += '<text x="' + (x0 + c * cw + cw / 2) + '" y="16" ' + M + '>[' + c + ']</text>';
+      }
+      for (var r = 0; r < 8; r++) {
+        var ry = y0 + r * ch;
+        s += '<text x="26" y="' + (ry + 15) + '" ' + M + '>[' + r + ']</text>';
+        for (var col = 0; col < 9; col++) {
+          var v = rows[r][col];
+          var rx = x0 + col * cw;
+          s += '<rect x="' + rx + '" y="' + ry + '" width="' + cw + '" height="' + ch + '" ' + (v ? A : B) + '/>';
+          s += '<text x="' + (rx + cw / 2) + '" y="' + (ry + 15) + '" ' + (v ? C : M) + '>' + v + '</text>';
+        }
+      }
+      return wrap(430, 212, "문제 행렬 A (8×9, 인덱스 [0]~[7] × [0]~[8])", s);
+    })(),
+
+    ds_q_thread_preorder: wrap(360, 140, "문제 스레드 이진트리: 실선(자식 링크) · 점선(스레드 포인터)",
+      '<line x1="180" y1="24" x2="120" y2="66" ' + L + '/><line x1="180" y1="24" x2="240" y2="66" ' + L + '/>' +
+      '<line x1="120" y1="66" x2="82" y2="112" ' + L + '/><line x1="120" y1="66" x2="158" y2="112" ' + L + '/>' +
+      '<path d="M97 112 Q120 132 141 114" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrA)"/>' +
+      '<path d="M173 112 Q218 112 236 83" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrA)"/>' +
+      '<circle cx="180" cy="24" r="15" ' + A + '/><text x="180" y="28" ' + C + '>+</text>' +
+      '<circle cx="120" cy="66" r="15" ' + S + '/><text x="120" y="70" ' + C + '>*</text>' +
+      '<circle cx="240" cy="66" r="15" ' + B + '/><text x="240" y="70" ' + C + '>4</text>' +
+      '<circle cx="82" cy="112" r="15" ' + B + '/><text x="82" y="116" ' + C + '>2</text>' +
+      '<circle cx="158" cy="112" r="15" ' + B + '/><text x="158" y="116" ' + C + '>3</text>'
+    ),
+
+    ds_q_tree_234: wrap(380, 124, "문제 트리: 루트 [4] · 왼쪽 4-노드 [1 | 2 | 3] · 오른쪽 2-노드 [8]",
+      '<line x1="190" y1="42" x2="116" y2="70" ' + L + '/><line x1="190" y1="42" x2="280" y2="70" ' + L + '/>' +
+      '<rect x="165" y="14" width="50" height="28" rx="6" ' + A + '/><text x="190" y="32" ' + C + '>4</text>' +
+      '<rect x="56" y="70" width="120" height="28" rx="6" ' + S + '/><text x="116" y="88" ' + C + '>1 | 2 | 3</text>' +
+      '<line x1="68" y1="98" x2="68" y2="112" ' + L + '/><line x1="100" y1="98" x2="100" y2="112" ' + L + '/>' +
+      '<line x1="132" y1="98" x2="132" y2="112" ' + L + '/><line x1="164" y1="98" x2="164" y2="112" ' + L + '/>' +
+      '<rect x="255" y="70" width="50" height="28" rx="6" ' + S + '/><text x="280" y="88" ' + C + '>8</text>' +
+      '<line x1="268" y1="98" x2="268" y2="112" ' + L + '/><line x1="292" y1="98" x2="292" y2="112" ' + L + '/>'
     )
   };
 })();

@@ -133,7 +133,7 @@ window.QUIZ_POOL = [
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
     "freq": 1,
     "source": "[1단원] 2013-2 출석대체 #17 · 검수정답",
-    "stemHtml": "다음 표에서 (가), (나)의 순서대로 적합한 내용은 무엇인가?\n자료\n연산\n추상화\n(가)\n(나)\n구체화\n자료형\n프로그램",
+    "stemHtml": "다음 표에서 (가), (나)의 순서대로 적합한 내용은 무엇인가?<table class=\"cs-table\" style=\"margin-top:0.6rem;\"><thead><tr><th>구분</th><th>자료</th><th>연산</th></tr></thead><tbody><tr><td><strong>추상화</strong></td><td>(가)</td><td>(나)</td></tr><tr><td><strong>구체화</strong></td><td>자료형</td><td>프로그램</td></tr></tbody></table>",
     "choices": [
       "슈도코드, 자료형",
       "알고리즘, 추상 자료형",
@@ -158,8 +158,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2013-2 출석대체 #20)",
-    "explanationHtml": "시간 복잡도 Tp = Tc + Te에서 Tc는 컴파일 시간, Te는 실행 시간을 의미합니다.<br><small>출처: <strong>2013-2 출석대체 #20</strong> · 1. 자료구조 개요·알고리즘·복잡도 (검수정답)</small>", "explainDiagram": "ds_bigo"
-      },
+    "explanationHtml": "시간 복잡도 Tp = Tc + Te에서 Tc는 컴파일 시간, Te는 실행 시간을 의미합니다.<br><small>출처: <strong>2013-2 출석대체 #20</strong> · 1. 자료구조 개요·알고리즘·복잡도 (검수정답)</small>",
+    "explainDiagram": "ds_bigo"
+  },
   {
     "id": "DS-011",
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
@@ -325,7 +326,7 @@ window.QUIZ_POOL = [
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
     "freq": 1,
     "source": "[1단원] 2012-2 기말 #4 · 검수정답",
-    "stemHtml": "다음 표에서 ( 가 ), ( 나 )에 적합한 내용은?\n자료\n연산\n추상화\n추상 자료형(ADT)\n알고리즘\n구체화\n( 가 )\n( 나 )",
+    "stemHtml": "다음 표에서 ( 가 ), ( 나 )에 적합한 내용은?<table class=\"cs-table\" style=\"margin-top:0.6rem;\"><thead><tr><th>구분</th><th>자료</th><th>연산</th></tr></thead><tbody><tr><td><strong>추상화</strong></td><td>추상 자료형(ADT)</td><td>알고리즘</td></tr><tr><td><strong>구체화</strong></td><td>( 가 )</td><td>( 나 )</td></tr></tbody></table>",
     "choices": [
       "자료, 프로그램",
       "자료, 블록 다이어그램",
@@ -341,10 +342,10 @@ window.QUIZ_POOL = [
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
     "freq": 1,
     "source": "[1단원] 2012-2 기말 #5 · 검수정답",
-    "stemHtml": "다음 알고리즘의 빈도수 분석 결과를 O-notation으로 바르게 나타낸 항은?",
+    "stemHtml": "다음 알고리즘의 빈도수 분석 결과를 O-notation으로 바르게 나타낸 항은?<pre class=\"code-snippet\" style=\"margin:0.65rem 0 0; font-size:0.86rem;\">i = 1;\nwhile (i &lt;= n) {\n    x = x + 1;\n    i = i + 1;\n}</pre>",
     "choices": [
       "O(2n)",
-      "O(n) i=1; while (i<=n) { x=x+1; i=i+1;  }",
+      "O(n)",
       "O(n2)",
       "O(100)"
     ],
@@ -398,8 +399,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2016-2 기말 #57)",
-    "explanationHtml": "출처: <strong>2016-2 기말 #57</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "출처: <strong>2016-2 기말 #57</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-037",
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
@@ -469,7 +471,7 @@ window.QUIZ_POOL = [
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
     "freq": 1,
     "source": "[1단원] 2018-2 기말 #57 · 공식정답",
-    "stemHtml": "다음 표에서 (가), (나)의 순서대로 가장 적합한 내용은 무엇인가? (2점)\n자료\n연산\n추상화\n추상 자료형\n(가)\n구체화\n자료형\n(나)",
+    "stemHtml": "다음 표에서 (가), (나)의 순서대로 가장 적합한 내용은 무엇인가? (2점)<table class=\"cs-table\" style=\"margin-top:0.6rem;\"><thead><tr><th>구분</th><th>자료</th><th>연산</th></tr></thead><tbody><tr><td><strong>추상화</strong></td><td>추상 자료형</td><td>(가)</td></tr><tr><td><strong>구체화</strong></td><td>자료형</td><td>(나)</td></tr></tbody></table>",
     "choices": [
       "프로그램, 알고리즘",
       "자료구조, 알고리즘",
@@ -654,8 +656,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2016-2 출석대체 #29)",
-    "explanationHtml": "출처: <strong>2016-2 출석대체 #29</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "출처: <strong>2016-2 출석대체 #29</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-054",
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
@@ -702,8 +705,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2015-2 출석대체 #20)",
-    "explanationHtml": "출처: <strong>2015-2 출석대체 #20</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)", "explainDiagram": "ds_bigo"
-      },
+    "explanationHtml": "출처: <strong>2015-2 출석대체 #20</strong> · 단원: <strong>1. 자료구조 개요·알고리즘·복잡도</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_bigo"
+  },
   {
     "id": "DS-057",
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
@@ -814,8 +818,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2011-2 기말 #4)",
-    "explanationHtml": "시간 복잡도 식 Tp = Tc + Te에서 Tc는 컴파일 시간, Te는 실행 시간입니다.<br><small>출처: <strong>2011-2 기말 #4</strong> · 1. 자료구조 개요·알고리즘·복잡도 (검수정답)</small>", "explainDiagram": "ds_bigo"
-      },
+    "explanationHtml": "시간 복잡도 식 Tp = Tc + Te에서 Tc는 컴파일 시간, Te는 실행 시간입니다.<br><small>출처: <strong>2011-2 기말 #4</strong> · 1. 자료구조 개요·알고리즘·복잡도 (검수정답)</small>",
+    "explainDiagram": "ds_bigo"
+  },
   {
     "id": "DS-065",
     "topic": "1. 자료구조 개요·알고리즘·복잡도",
@@ -1078,6 +1083,7 @@ window.QUIZ_POOL = [
     "freq": 1,
     "source": "[2단원] 2018-2 출석대체 #20 · 공식정답",
     "stemHtml": "다음 행렬 A를 ‘희소행렬 표현행렬 B’으로 구현할 경우에 B[1,0]의 값은 무엇인가?",
+    "diagram": "ds_q_matrix_8x9",
     "choices": [
       "0",
       "1",
@@ -1086,8 +1092,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2018-2 출석대체 #20)",
-    "explanationHtml": "출처: <strong>2018-2 출석대체 #20</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_sparse"
-      },
+    "explanationHtml": "출처: <strong>2018-2 출석대체 #20</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_sparse"
+  },
   {
     "id": "DS-083",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1134,8 +1141,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018-2 출석대체 #28)",
-    "explanationHtml": "출처: <strong>2018-2 출석대체 #28</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "출처: <strong>2018-2 출석대체 #28</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-086",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1166,8 +1174,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2013-2 출석대체 #22)",
-    "explanationHtml": "m행 n열 배열의 열우선 할당에서는 한 열에 m개의 원소가 있으므로 A[i, j]의 주소는 a + j*m + i입니다.<br><small>출처: <strong>2013-2 출석대체 #22</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "m행 n열 배열의 열우선 할당에서는 한 열에 m개의 원소가 있으므로 A[i, j]의 주소는 a + j*m + i입니다.<br><small>출처: <strong>2013-2 출석대체 #22</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-088",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1198,8 +1207,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2012-2 출석대체 #19)",
-    "explanationHtml": "m행 n열 배열의 열우선 방식 주소는 시작 주소 ⍺에 열 이동량 j×m과 행 이동량 i를 더한 ⍺+j×m+i입니다.<br><small>출처: <strong>2012-2 출석대체 #19</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "m행 n열 배열의 열우선 방식 주소는 시작 주소 ⍺에 열 이동량 j×m과 행 이동량 i를 더한 ⍺+j×m+i입니다.<br><small>출처: <strong>2012-2 출석대체 #19</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-090",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1230,8 +1240,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2014-2 출석대체 #20)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #20</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #20</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-092",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1278,8 +1289,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2013-2 기말 #20)",
-    "explanationHtml": "m행 n열 배열의 행우선 방식에서는 한 행에 n개의 원소가 있으므로 A[i, j]의 주소는 a + i*n + j입니다.<br><small>출처: <strong>2013-2 기말 #20</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "m행 n열 배열의 행우선 방식에서는 한 행에 n개의 원소가 있으므로 A[i, j]의 주소는 a + i*n + j입니다.<br><small>출처: <strong>2013-2 기말 #20</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-095",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1310,8 +1322,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2012-2 기말 #7)",
-    "explanationHtml": "열우선 할당에서는 가장 왼쪽 첨자가 먼저 증가하므로 K[0][0][0]→K[1][0][0]→K[2][0][0] 순으로 할당됩니다.<br><small>출처: <strong>2012-2 기말 #7</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "열우선 할당에서는 가장 왼쪽 첨자가 먼저 증가하므로 K[0][0][0]→K[1][0][0]→K[2][0][0] 순으로 할당됩니다.<br><small>출처: <strong>2012-2 기말 #7</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-097",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1358,8 +1371,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2014-2 기말 #2)",
-    "explanationHtml": "출처: <strong>2014-2 기말 #2</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2014-2 기말 #2</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-100",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1382,6 +1396,7 @@ window.QUIZ_POOL = [
     "freq": 1,
     "source": "[2단원] 2018-2 기말 #42 · 공식정답",
     "stemHtml": "다음과 같은 행렬이 행우선 방식으로 저장된다면, [3,4]의 다음에 저장되는 행렬의 원소는 무엇인가?",
+    "diagram": "ds_q_matrix_8x9",
     "choices": [
       "[3,5]",
       "[3,3]",
@@ -1390,8 +1405,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2018-2 기말 #42)",
-    "explanationHtml": "출처: <strong>2018-2 기말 #42</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2018-2 기말 #42</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-102",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1406,8 +1422,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2019-2 출석대체 #18)",
-    "explanationHtml": "출처: <strong>2019-2 출석대체 #18</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2019-2 출석대체 #18</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-103",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1422,8 +1439,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2019-2 출석대체 #19)",
-    "explanationHtml": "출처: <strong>2019-2 출석대체 #19</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_sparse"
-      },
+    "explanationHtml": "출처: <strong>2019-2 출석대체 #19</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_sparse"
+  },
   {
     "id": "DS-104",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1454,8 +1472,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2016-2 출석대체 #19)",
-    "explanationHtml": "출처: <strong>2016-2 출석대체 #19</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2016-2 출석대체 #19</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-106",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1470,8 +1489,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2016-2 출석대체 #20)",
-    "explanationHtml": "희소행렬의 3원소 쌍 표현에서 B[0]은 (행 수, 열 수, 0이 아닌 원소 수)를 저장하므로 8행 9열 행렬의 B[0, 1]은 열의 수인 9입니다.<br><small>출처: <strong>2016-2 출석대체 #20</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_sparse"
-      },
+    "explanationHtml": "희소행렬의 3원소 쌍 표현에서 B[0]은 (행 수, 열 수, 0이 아닌 원소 수)를 저장하므로 8행 9열 행렬의 B[0, 1]은 열의 수인 9입니다.<br><small>출처: <strong>2016-2 출석대체 #20</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_sparse"
+  },
   {
     "id": "DS-107",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1486,8 +1506,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2016-2 출석대체 #21)",
-    "explanationHtml": "출처: <strong>2016-2 출석대체 #21</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2016-2 출석대체 #21</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-108",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1502,8 +1523,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2017-2 출석대체 #21)",
-    "explanationHtml": "출처: <strong>2017-2 출석대체 #21</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2017-2 출석대체 #21</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-109",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1534,8 +1556,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2011-2 기말 #7)",
-    "explanationHtml": "행우선 순서에서는 같은 행의 열 인덱스가 먼저 증가하므로 A[0][0] → A[0][1] → A[0][2] 순으로 할당됩니다.<br><small>출처: <strong>2011-2 기말 #7</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "행우선 순서에서는 같은 행의 열 인덱스가 먼저 증가하므로 A[0][0] → A[0][1] → A[0][2] 순으로 할당됩니다.<br><small>출처: <strong>2011-2 기말 #7</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-111",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1566,8 +1589,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2015-2 기말 #37)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #37</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #37</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-113",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1598,8 +1622,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2010-2 기말 #42)",
-    "explanationHtml": "열우선 순서에서는 같은 열의 행 인덱스가 먼저 증가하므로 D[0][0] → D[1][0] → D[2][0] 순으로 할당됩니다.<br><small>출처: <strong>2010-2 기말 #42</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "열우선 순서에서는 같은 열의 행 인덱스가 먼저 증가하므로 D[0][0] → D[1][0] → D[2][0] 순으로 할당됩니다.<br><small>출처: <strong>2010-2 기말 #42</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-115",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1630,8 +1655,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2019-2 기말 #48)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #48</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_sparse"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #48</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_sparse"
+  },
   {
     "id": "DS-117",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1646,8 +1672,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2019-2 기말 #49)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #49</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #49</strong> · 단원: <strong>2. 배열·레코드·희소행렬</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-118",
     "topic": "2. 배열·레코드·희소행렬",
@@ -1678,8 +1705,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018 하계 계절 #34)",
-    "explanationHtml": "1부터 시작하는 이진 트리 배열 표현에서 왼쪽 자식은 2i 위치에 저장되므로 J(1), A(2), M(4), aM(8)에 배치됩니다.<br><small>출처: <strong>2018 하계 계절 #34</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "1부터 시작하는 이진 트리 배열 표현에서 왼쪽 자식은 2i 위치에 저장되므로 J(1), A(2), M(4), aM(8)에 배치됩니다.<br><small>출처: <strong>2018 하계 계절 #34</strong> · 2. 배열·레코드·희소행렬 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-120",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1694,8 +1722,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2013-2 기말 #14 · 2014-2 기말 #23 · 2015-2 기말 #52)",
-    "explanationHtml": "출처: <strong>2013-2 기말 #14 · 2014-2 기말 #23 · 2015-2 기말 #52</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2013-2 기말 #14 · 2014-2 기말 #23 · 2015-2 기말 #52</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-121",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1710,8 +1739,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2012-2 출석대체 #24 · 2014-2 출석대체 #22)",
-    "explanationHtml": "출처: <strong>2012-2 출석대체 #24 · 2014-2 출석대체 #22</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2012-2 출석대체 #24 · 2014-2 출석대체 #22</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-122",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1742,8 +1772,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2010-2 기말 #45 · 2011-2 출석대체 #37)",
-    "explanationHtml": "스택의 push 연산은 top을 1 증가시킨 뒤 해당 위치에 새 원소를 삽입합니다.<br><small>출처: <strong>2010-2 기말 #45 · 2011-2 출석대체 #37</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "스택의 push 연산은 top을 1 증가시킨 뒤 해당 위치에 새 원소를 삽입합니다.<br><small>출처: <strong>2010-2 기말 #45 · 2011-2 출석대체 #37</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-124",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1806,8 +1837,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2014-2 출석대체 #16)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #16</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_taxonomy"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #16</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_taxonomy"
+  },
   {
     "id": "DS-129",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1838,8 +1870,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2013-2 기말 #16)",
-    "explanationHtml": "데크(Deque)는 양쪽 끝에서 삽입과 삭제가 모두 가능하여 스택과 큐의 동작을 결합한 자료구조입니다.<br><small>출처: <strong>2013-2 기말 #16</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "데크(Deque)는 양쪽 끝에서 삽입과 삭제가 모두 가능하여 스택과 큐의 동작을 결합한 자료구조입니다.<br><small>출처: <strong>2013-2 기말 #16</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-131",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1870,8 +1903,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2013-2 기말 #30)",
-    "explanationHtml": "여는 괄호 '('는 스택 진입 시 가장 높은 우선순위(PIE=4), 스택 내부에서는 가장 낮은 우선순위(PIS=0)를 가지며, 연산자 우선순위는 +, -(1) < *, /(2) < ↑(3) 순입니다.<br><small>출처: <strong>2013-2 기말 #30</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "여는 괄호 '('는 스택 진입 시 가장 높은 우선순위(PIE=4), 스택 내부에서는 가장 낮은 우선순위(PIS=0)를 가지며, 연산자 우선순위는 +, -(1) < *, /(2) < ↑(3) 순입니다.<br><small>출처: <strong>2013-2 기말 #30</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-134",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1886,8 +1920,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2012-2 기말 #9)",
-    "explanationHtml": "S, T를 push 후 pop(T), 이어 R, P를 push 후 두 번 pop(P, R)하므로 출력 순서는 T, P, R입니다.<br><small>출처: <strong>2012-2 기말 #9</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "S, T를 push 후 pop(T), 이어 R, P를 push 후 두 번 pop(P, R)하므로 출력 순서는 T, P, R입니다.<br><small>출처: <strong>2012-2 기말 #9</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-135",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -1934,8 +1969,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2016-2 기말 #50)",
-    "explanationHtml": "출처: <strong>2016-2 기말 #50</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2016-2 기말 #50</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-140",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2078,8 +2114,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2016-2 출석대체 #23)",
-    "explanationHtml": "출처: <strong>2016-2 출석대체 #23</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2016-2 출석대체 #23</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-151",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2158,8 +2195,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2015-2 출석대체 #30)",
-    "explanationHtml": "출처: <strong>2015-2 출석대체 #30</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2015-2 출석대체 #30</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-156",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2174,8 +2212,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2017-2 출석대체 #30)",
-    "explanationHtml": "출처: <strong>2017-2 출석대체 #30</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2017-2 출석대체 #30</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-157",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2254,8 +2293,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2017-2 기말 #56)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #56</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #56</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-162",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2302,8 +2342,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2010-2 기말 #44)",
-    "explanationHtml": "서브루틴 호출, 수식 계산, 순환 호출은 스택의 응용 분야이며, 버퍼 관리는 선입선출(FIFO) 특성 때문에 큐의 응용 분야이다.<br><small>출처: <strong>2010-2 기말 #44</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "서브루틴 호출, 수식 계산, 순환 호출은 스택의 응용 분야이며, 버퍼 관리는 선입선출(FIFO) 특성 때문에 큐의 응용 분야이다.<br><small>출처: <strong>2010-2 기말 #44</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-165",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2318,8 +2359,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2019-2 기말 #38)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #38</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #38</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-166",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2334,8 +2376,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2019-2 기말 #41)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #41</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #41</strong> · 단원: <strong>3. 스택(Stack)과 수식 변환</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-167",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2366,8 +2409,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2018 하계 계절 #3)",
-    "explanationHtml": "크기가 3인 스택에서 ⑥까지 `[S, R, P]`가 차고 ⑦의 `Push('Q')`는 만원 상태로 무시되므로, ⑧의 `Pop` 후 `[S, R]`이 남고 `top`은 `R`을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #3</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_stack"
-      },
+    "explanationHtml": "크기가 3인 스택에서 ⑥까지 `[S, R, P]`가 차고 ⑦의 `Push('Q')`는 만원 상태로 무시되므로, ⑧의 `Pop` 후 `[S, R]`이 남고 `top`은 `R`을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #3</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_stack"
+  },
   {
     "id": "DS-169",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2398,8 +2442,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2018 하계 계절 #31)",
-    "explanationHtml": "배열 원소를 열 단위(`A[0][0]→A[1][0]→…`)로 세로 방향으로 저장하는 방식은 열우선 행렬이다.<br><small>출처: <strong>2018 하계 계절 #31</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>", "explainDiagram": "ds_array_2d"
-      },
+    "explanationHtml": "배열 원소를 열 단위(`A[0][0]→A[1][0]→…`)로 세로 방향으로 저장하는 방식은 열우선 행렬이다.<br><small>출처: <strong>2018 하계 계절 #31</strong> · 3. 스택(Stack)과 수식 변환 (검수정답)</small>",
+    "explainDiagram": "ds_array_2d"
+  },
   {
     "id": "DS-171",
     "topic": "3. 스택(Stack)과 수식 변환",
@@ -2430,8 +2475,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2017-2 출석대체 #23 · 2018-2 출석대체 #19)",
-    "explanationHtml": "출처: <strong>2017-2 출석대체 #23 · 2018-2 출석대체 #19</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "출처: <strong>2017-2 출석대체 #23 · 2018-2 출석대체 #19</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-173",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2510,8 +2556,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2012-2 출석대체 #25)",
-    "explanationHtml": "데크(deque)는 양쪽 끝에서 삽입과 삭제가 모두 가능하므로 큐의 `front, rear` 대신 양단을 가리키는 `left, right` 인덱스를 사용한다.<br><small>출처: <strong>2012-2 출석대체 #25</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "데크(deque)는 양쪽 끝에서 삽입과 삭제가 모두 가능하므로 큐의 `front, rear` 대신 양단을 가리키는 `left, right` 인덱스를 사용한다.<br><small>출처: <strong>2012-2 출석대체 #25</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-178",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2654,8 +2701,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2019-2 출석대체 #23)",
-    "explanationHtml": "출처: <strong>2019-2 출석대체 #23</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "출처: <strong>2019-2 출석대체 #23</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-187",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2670,8 +2718,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2019-2 출석대체 #25)",
-    "explanationHtml": "출처: <strong>2019-2 출석대체 #25</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "출처: <strong>2019-2 출석대체 #25</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-188",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2766,8 +2815,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2011-2 기말 #11)",
-    "explanationHtml": "원형 큐의 삽입과 삭제 시 `rear`와 `front`는 각각 `(rear+1) % Q_SIZE`와 `(front+1) % Q_SIZE`로 순환 증가한다.<br><small>출처: <strong>2011-2 기말 #11</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "원형 큐의 삽입과 삭제 시 `rear`와 `front`는 각각 `(rear+1) % Q_SIZE`와 `(front+1) % Q_SIZE`로 순환 증가한다.<br><small>출처: <strong>2011-2 기말 #11</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-194",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2862,8 +2912,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2019-2 기말 #50)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #50</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #50</strong> · 단원: <strong>4. 큐(Queue)·원형큐·데크</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-201",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2894,8 +2945,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2018 하계 계절 #33)",
-    "explanationHtml": "늦게 들어온 짧은 작업이 일찍 들어온 긴 작업의 완료를 계속 기다리는 호위 효과는 FCFS 스케줄링의 단점이며, RR은 시간 할당량으로 이를 해결한다.<br><small>출처: <strong>2018 하계 계절 #33</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "늦게 들어온 짧은 작업이 일찍 들어온 긴 작업의 완료를 계속 기다리는 호위 효과는 FCFS 스케줄링의 단점이며, RR은 시간 할당량으로 이를 해결한다.<br><small>출처: <strong>2018 하계 계절 #33</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-203",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2910,8 +2962,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018 하계 계절 #45)",
-    "explanationHtml": "원형 큐는 `rear`를 먼저 1 증가시킨 후 원소를 삽입하므로 `FRONT=0`인 상태에서 A, B, C를 차례로 삽입하면 `[1]=A, [2]=B, [3]=C`가 되고 `REAR`는 `[3]`을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #45</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "원형 큐는 `rear`를 먼저 1 증가시킨 후 원소를 삽입하므로 `FRONT=0`인 상태에서 A, B, C를 차례로 삽입하면 `[1]=A, [2]=B, [3]=C`가 되고 `REAR`는 `[3]`을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #45</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-204",
     "topic": "4. 큐(Queue)·원형큐·데크",
@@ -2942,8 +2995,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2018 하계 계절 #50)",
-    "explanationHtml": "큐의 삭제 연산은 `Front`를 1 증가시킨 위치의 원소를 제거하므로 `Front`가 -1에서 0번 칸으로 이동하여 `A`가 삭제되고 `Rear`는 그대로 2번 칸(`C`)을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #50</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>", "explainDiagram": "ds_queue_circular"
-      },
+    "explanationHtml": "큐의 삭제 연산은 `Front`를 1 증가시킨 위치의 원소를 제거하므로 `Front`가 -1에서 0번 칸으로 이동하여 `A`가 삭제되고 `Rear`는 그대로 2번 칸(`C`)을 가리킨다.<br><small>출처: <strong>2018 하계 계절 #50</strong> · 4. 큐(Queue)·원형큐·데크 (검수정답)</small>",
+    "explainDiagram": "ds_queue_circular"
+  },
   {
     "id": "DS-206",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -2958,8 +3012,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2017-2 기말 #41 · 2018 하계 계절 #12 · 2018-2 기말 #46)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #41 · 2018 하계 계절 #12 · 2018-2 기말 #46</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #41 · 2018 하계 계절 #12 · 2018-2 기말 #46</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-207",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -2974,8 +3029,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2013-2 출석대체 #27 · 2015-2 기말 #41)",
-    "explanationHtml": "출처: <strong>2013-2 출석대체 #27 · 2015-2 기말 #41</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2013-2 출석대체 #27 · 2015-2 기말 #41</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-208",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3006,8 +3062,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2018-2 출석대체 #30)",
-    "explanationHtml": "출처: <strong>2018-2 출석대체 #30</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2018-2 출석대체 #30</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-212",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3038,8 +3095,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2012-2 출석대체 #26)",
-    "explanationHtml": "포인터 `p`가 현재 노드에서 다음 노드로 이동하며 연결 리스트를 순회하려면 `p=p->link;` 연산을 사용한다.<br><small>출처: <strong>2012-2 출석대체 #26</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "포인터 `p`가 현재 노드에서 다음 노드로 이동하며 연결 리스트를 순회하려면 `p=p->link;` 연산을 사용한다.<br><small>출처: <strong>2012-2 출석대체 #26</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-215",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3054,8 +3112,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2014-2 출석대체 #25)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #25</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #25</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-216",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3070,8 +3129,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2014-2 출석대체 #26)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #26</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #26</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-217",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3086,8 +3146,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2013-2 기말 #31)",
-    "explanationHtml": "포인터 선언(1) 후 동적 할당(5)과 데이터 저장(2)을 하고, 기존 연결을 잃지 않도록 `i->link = x->link`(4)를 먼저 수행한 뒤 `x->link = i`(3)로 연결한다.<br><small>출처: <strong>2013-2 기말 #31</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "포인터 선언(1) 후 동적 할당(5)과 데이터 저장(2)을 하고, 기존 연결을 잃지 않도록 `i->link = x->link`(4)를 먼저 수행한 뒤 `x->link = i`(3)로 연결한다.<br><small>출처: <strong>2013-2 기말 #31</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-218",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3102,8 +3163,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2012-2 기말 #8)",
-    "explanationHtml": "연결 리스트의 노드는 데이터를 저장하는 원소(자료) 필드와 다음 노드를 가리키는 주소(링크) 필드로 구성된다.<br><small>출처: <strong>2012-2 기말 #8</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "연결 리스트의 노드는 데이터를 저장하는 원소(자료) 필드와 다음 노드를 가리키는 주소(링크) 필드로 구성된다.<br><small>출처: <strong>2012-2 기말 #8</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-220",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3134,8 +3196,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2016-2 기말 #38)",
-    "explanationHtml": "출처: <strong>2016-2 기말 #38</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2016-2 기말 #38</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-222",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3150,8 +3213,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2016-2 기말 #56)",
-    "explanationHtml": "출처: <strong>2016-2 기말 #56</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2016-2 기말 #56</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-223",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3198,8 +3262,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2019-2 출석대체 #30)",
-    "explanationHtml": "출처: <strong>2019-2 출석대체 #30</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2019-2 출석대체 #30</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-226",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3342,8 +3407,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2011-2 기말 #14)",
-    "explanationHtml": "연결 리스트의 노드는 원소 값을 저장하는 자료 필드와 다음 노드의 주소를 저장하는 주소(링크) 필드가 반드시 필요하다.<br><small>출처: <strong>2011-2 기말 #14</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "연결 리스트의 노드는 원소 값을 저장하는 자료 필드와 다음 노드의 주소를 저장하는 주소(링크) 필드가 반드시 필요하다.<br><small>출처: <strong>2011-2 기말 #14</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-235",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3390,8 +3456,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2011-2 기말 #21)",
-    "explanationHtml": "이진 트리의 빈(NULL) 링크 필드에 순회 순서상의 선행 노드와 후속 노드 포인터(스레드)를 저장하여 순회하는 구조는 스레드 이진트리이다.<br><small>출처: <strong>2011-2 기말 #21</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "이진 트리의 빈(NULL) 링크 필드에 순회 순서상의 선행 노드와 후속 노드 포인터(스레드)를 저장하여 순회하는 구조는 스레드 이진트리이다.<br><small>출처: <strong>2011-2 기말 #21</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-238",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3406,8 +3473,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2017-2 기말 #50)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #50</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "diagram": "ds_q_btree_4_12_8"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #50</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "diagram": "ds_q_btree_4_12_8"
+  },
   {
     "id": "DS-239",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3502,8 +3570,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2019-2 기말 #51)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #51</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #51</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-245",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3550,8 +3619,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2019-2 기말 #54)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #54</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)", "explainDiagram": "ds_linked_list"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #54</strong> · 단원: <strong>5. 연결 리스트(단순·원형·이중)</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_linked_list"
+  },
   {
     "id": "DS-248",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3582,8 +3652,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2018 하계 계절 #7)",
-    "explanationHtml": "스레드 이진 트리의 스레드는 선행 노드를 가리키는 왼쪽 스레드와 후속 노드를 가리키는 오른쪽 스레드로 구분된다.<br><small>출처: <strong>2018 하계 계절 #7</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "스레드 이진 트리의 스레드는 선행 노드를 가리키는 왼쪽 스레드와 후속 노드를 가리키는 오른쪽 스레드로 구분된다.<br><small>출처: <strong>2018 하계 계절 #7</strong> · 5. 연결 리스트(단순·원형·이중) (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-250",
     "topic": "5. 연결 리스트(단순·원형·이중)",
@@ -3630,8 +3701,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2011-2 기말 #18 · 2013-2 출석대체 #29)",
-    "explanationHtml": "공백이 아닌 모든 이진 트리에서 단말 노드의 수 n0은 차수가 2인 노드의 수 n2보다 항상 1개 많으므로 `n0 = n2 + 1`이다.<br><small>출처: <strong>2011-2 기말 #18 · 2013-2 출석대체 #29</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "공백이 아닌 모든 이진 트리에서 단말 노드의 수 n0은 차수가 2인 노드의 수 n2보다 항상 1개 많으므로 `n0 = n2 + 1`이다.<br><small>출처: <strong>2011-2 기말 #18 · 2013-2 출석대체 #29</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-253",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3694,8 +3766,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2014-2 출석대체 #28)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #28</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #28</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-259",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3733,7 +3806,7 @@ window.QUIZ_POOL = [
     "topic": "6. 트리·이진트리·순회·스레드",
     "freq": 1,
     "source": "[6단원] 2016-2 기말 #36 · 공식정답",
-    "stemHtml": "다음 트리에 대한 설명으로 틀린 것은 무엇인가? (4점)\n철학의이해, 자료구조  5－\n(36～60)\n출제범위：교재 전체 (해당 멀티미디어강의 포함)\n2 학년  1 교시",
+    "stemHtml": "다음 트리에 대한 설명으로 틀린 것은 무엇인가? (4점)",
     "choices": [
       "루트 노드 : 트리에서 부모를 갖지 않은 노드",
       "진입 차수 : 트리에 있는 어떤 노드에 대해 그 노드에서 나가는 선의 개수",
@@ -3749,7 +3822,8 @@ window.QUIZ_POOL = [
     "topic": "6. 트리·이진트리·순회·스레드",
     "freq": 1,
     "source": "[6단원] 2016-2 기말 #39 · 공식정답",
-    "stemHtml": "다음 이진 트리에 대한 어떤 방문 순서를 스레드로 나타낸 것인가? (2점)\n=&gt;",
+    "stemHtml": "다음 이진 트리에 대한 어떤 방문 순서를 스레드로 나타낸 것인가? (2점)",
+    "diagram": "ds_q_thread_preorder",
     "choices": [
       "깊이 순회",
       "후위 순회",
@@ -3758,8 +3832,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2016-2 기말 #39)",
-    "explanationHtml": "출처: <strong>2016-2 기말 #39</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2016-2 기말 #39</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-265",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3806,14 +3881,16 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2014-2 기말 #10)",
-    "explanationHtml": "출처: <strong>2014-2 기말 #10</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2014-2 기말 #10</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-268",
     "topic": "6. 트리·이진트리·순회·스레드",
     "freq": 1,
     "source": "[6단원] 2014-2 기말 #11 · 공식정답",
     "stemHtml": "다음 트리의 전위 순회 결과로 알맞은 것은?",
+    "diagram": "ds_q_tree_abcd",
     "choices": [
       "BADC",
       "ADBC",
@@ -3822,8 +3899,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2014-2 기말 #11)",
-    "explanationHtml": "출처: <strong>2014-2 기말 #11</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2014-2 기말 #11</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-271",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3846,6 +3924,7 @@ window.QUIZ_POOL = [
     "freq": 1,
     "source": "[6단원] 2018-2 기말 #52 · 공식정답",
     "stemHtml": "다음과 같은 트리는 무엇인가?",
+    "diagram": "ds_q_tree_234",
     "choices": [
       "이진 트리",
       "1-2 트리",
@@ -3886,8 +3965,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2015-2 출석대체 #25)",
-    "explanationHtml": "출처: <strong>2015-2 출석대체 #25</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_tree_abcd"
-      },
+    "explanationHtml": "출처: <strong>2015-2 출석대체 #25</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_tree_abcd"
+  },
   {
     "id": "DS-275",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3902,8 +3983,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2015-2 출석대체 #26)",
-    "explanationHtml": "출처: <strong>2015-2 출석대체 #26</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2015-2 출석대체 #26</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-277",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3918,8 +4000,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2011-2 기말 #19)",
-    "explanationHtml": "루트의 레벨이 1이고 깊이가 k=4인 이진 트리의 최대 노드 수는 2^4 - 1 = 15개이다.<br><small>출처: <strong>2011-2 기말 #19</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "루트의 레벨이 1이고 깊이가 k=4인 이진 트리의 최대 노드 수는 2^4 - 1 = 15개이다.<br><small>출처: <strong>2011-2 기말 #19</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-278",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3934,8 +4017,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2011-2 기말 #20)",
-    "explanationHtml": "전위 순회(루트→왼쪽→오른쪽) 순서로 방문하면 `A → B → C → D`이므로 결과는 `ABCD`이다.<br><small>출처: <strong>2011-2 기말 #20</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_tree_abcd"
-      },
+    "explanationHtml": "전위 순회(루트→왼쪽→오른쪽) 순서로 방문하면 `A → B → C → D`이므로 결과는 `ABCD`이다.<br><small>출처: <strong>2011-2 기말 #20</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_tree_abcd"
+  },
   {
     "id": "DS-279",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3950,8 +4035,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2011-2 기말 #22)",
-    "explanationHtml": "노드가 n개인 이진 트리는 전체 2n개의 링크 중 n+1개가 널 링크이므로 널 링크의 비율은 대략 1/2이다.<br><small>출처: <strong>2011-2 기말 #22</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "노드가 n개인 이진 트리는 전체 2n개의 링크 중 n+1개가 널 링크이므로 널 링크의 비율은 대략 1/2이다.<br><small>출처: <strong>2011-2 기말 #22</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-281",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -3998,8 +4084,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2015-2 기말 #53)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #53</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_gentree_abcd"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #53</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_gentree_abcd"
+  },
   {
     "id": "DS-284",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4030,8 +4118,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2015-2 기말 #58)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #58</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_tree_abcd"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #58</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_tree_abcd"
+  },
   {
     "id": "DS-286",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4046,8 +4136,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2010-2 기말 #53)",
-    "explanationHtml": "이진 트리의 레벨 i에서의 최대 노드 수는 2^(i-1)이고, 깊이가 k일 때 전체 최대 노드 수는 2^k - 1이다.<br><small>출처: <strong>2010-2 기말 #53</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "이진 트리의 레벨 i에서의 최대 노드 수는 2^(i-1)이고, 깊이가 k일 때 전체 최대 노드 수는 2^k - 1이다.<br><small>출처: <strong>2010-2 기말 #53</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-287",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4062,8 +4153,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2010-2 기말 #54)",
-    "explanationHtml": "루트를 인덱스 1로 두는 이진 트리의 배열 표현에서 노드 i의 왼쪽 자식 위치는 2i(단, 2i <= n)이다.<br><small>출처: <strong>2010-2 기말 #54</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "루트를 인덱스 1로 두는 이진 트리의 배열 표현에서 노드 i의 왼쪽 자식 위치는 2i(단, 2i <= n)이다.<br><small>출처: <strong>2010-2 기말 #54</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-288",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4078,8 +4170,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2010-2 기말 #55)",
-    "explanationHtml": "중위 순회(왼쪽→루트→오른쪽) 순서로 방문하면 `H → N → C → R`이므로 결과는 `HNCR`이다.<br><small>출처: <strong>2010-2 기말 #55</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_tree_cnrh"
-      },
+    "explanationHtml": "중위 순회(왼쪽→루트→오른쪽) 순서로 방문하면 `H → N → C → R`이므로 결과는 `HNCR`이다.<br><small>출처: <strong>2010-2 기말 #55</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_tree_cnrh"
+  },
   {
     "id": "DS-289",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4110,8 +4204,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2019-2 기말 #43)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #43</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #43</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-291",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4126,8 +4221,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2019-2 기말 #55)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #55</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #55</strong> · 단원: <strong>6. 트리·이진트리·순회·스레드</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-292",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4158,8 +4254,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2018 하계 계절 #8)",
-    "explanationHtml": "스레드를 따라 방문하는 순서가 `2 → * → 3 → + → 4`(왼쪽→루트→오른쪽)이므로 중위 순회이다.<br><small>출처: <strong>2018 하계 계절 #8</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "스레드를 따라 방문하는 순서가 `2 → * → 3 → + → 4`(왼쪽→루트→오른쪽)이므로 중위 순회이다.<br><small>출처: <strong>2018 하계 계절 #8</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-294",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4190,8 +4287,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2018 하계 계절 #27)",
-    "explanationHtml": "중위 순회(왼쪽→루트→오른쪽) 순서로 방문하면 `B → A → C → D`이므로 결과는 `BACD`이다.<br><small>출처: <strong>2018 하계 계절 #27</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree", "diagram": "ds_q_tree_abcd"
-      },
+    "explanationHtml": "중위 순회(왼쪽→루트→오른쪽) 순서로 방문하면 `B → A → C → D`이므로 결과는 `BACD`이다.<br><small>출처: <strong>2018 하계 계절 #27</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree",
+    "diagram": "ds_q_tree_abcd"
+  },
   {
     "id": "DS-296",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4222,8 +4321,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2018 하계 계절 #38)",
-    "explanationHtml": "레드-블랙 트리는 2-3-4 트리를 이진 트리 형태로 표현한 균형 이진 탐색 트리이다.<br><small>출처: <strong>2018 하계 계절 #38</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "레드-블랙 트리는 2-3-4 트리를 이진 트리 형태로 표현한 균형 이진 탐색 트리이다.<br><small>출처: <strong>2018 하계 계절 #38</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-298",
     "topic": "6. 트리·이진트리·순회·스레드",
@@ -4238,8 +4338,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2018 하계 계절 #47)",
-    "explanationHtml": "숲을 이진트리로 변환할 때 첫 번째 자식은 왼쪽 자식으로, 형제 및 다음 트리의 루트는 오른쪽 자식으로 연결하므로 A의 왼쪽은 B-C-D, 오른쪽은 E(왼쪽 F)-G(왼쪽 H-I)가 된다.<br><small>출처: <strong>2018 하계 계절 #47</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "숲을 이진트리로 변환할 때 첫 번째 자식은 왼쪽 자식으로, 형제 및 다음 트리의 루트는 오른쪽 자식으로 연결하므로 A의 왼쪽은 B-C-D, 오른쪽은 E(왼쪽 F)-G(왼쪽 H-I)가 된다.<br><small>출처: <strong>2018 하계 계절 #47</strong> · 6. 트리·이진트리·순회·스레드 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-299",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4334,8 +4435,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2013-2 기말 #6)",
-    "explanationHtml": "AVL 트리의 탐색 연산은 일반 이진 탐색 트리와 동일하게 수행되며 삽입과 삭제를 동시에 수행하지 않는다.<br><small>출처: <strong>2013-2 기말 #6</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "AVL 트리의 탐색 연산은 일반 이진 탐색 트리와 동일하게 수행되며 삽입과 삭제를 동시에 수행하지 않는다.<br><small>출처: <strong>2013-2 기말 #6</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-306",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4350,8 +4452,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2013-2 기말 #13)",
-    "explanationHtml": "최대 히프에서 노드를 삭제한 뒤에도 마지막 노드를 루트로 옮겨 재구조화하므로 완전 이진 트리 성질이 유지된다.<br><small>출처: <strong>2013-2 기말 #13</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_bst_heap"
-      },
+    "explanationHtml": "최대 히프에서 노드를 삭제한 뒤에도 마지막 노드를 루트로 옮겨 재구조화하므로 완전 이진 트리 성질이 유지된다.<br><small>출처: <strong>2013-2 기말 #13</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_bst_heap"
+  },
   {
     "id": "DS-308",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4382,8 +4485,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2012-2 기말 #21)",
-    "explanationHtml": "최대 히프는 각 노드의 키값이 자식보다 크거나 같은 최대 트리이면서 완전 이진 트리이다.<br><small>출처: <strong>2012-2 기말 #21</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_bst_heap"
-      },
+    "explanationHtml": "최대 히프는 각 노드의 키값이 자식보다 크거나 같은 최대 트리이면서 완전 이진 트리이다.<br><small>출처: <strong>2012-2 기말 #21</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_bst_heap"
+  },
   {
     "id": "DS-310",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4430,8 +4534,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2014-2 기말 #24)",
-    "explanationHtml": "출처: <strong>2014-2 기말 #24</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2014-2 기말 #24</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-314",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4526,8 +4631,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2011-2 기말 #32)",
-    "explanationHtml": "히프 정렬은 완전 이진 트리 구조인 히프를 활용하여 정렬을 수행하는 기법이다.<br><small>출처: <strong>2011-2 기말 #32</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_bst_heap"
-      },
+    "explanationHtml": "히프 정렬은 완전 이진 트리 구조인 히프를 활용하여 정렬을 수행하는 기법이다.<br><small>출처: <strong>2011-2 기말 #32</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_bst_heap"
+  },
   {
     "id": "DS-321",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4542,8 +4648,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2017-2 기말 #46)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #46</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #46</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-322",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4590,8 +4697,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2015-2 기말 #40)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #40</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)", "explainDiagram": "ds_taxonomy"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #40</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_taxonomy"
+  },
   {
     "id": "DS-325",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4670,8 +4778,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2010-2 기말 #69)",
-    "explanationHtml": "히프 정렬은 완전 이진 트리의 성질을 이용하며, 평균 및 최악 시간 복잡도가 모두 O(n log n)이다.<br><small>출처: <strong>2010-2 기말 #69</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_bst_heap"
-      },
+    "explanationHtml": "히프 정렬은 완전 이진 트리의 성질을 이용하며, 평균 및 최악 시간 복잡도가 모두 O(n log n)이다.<br><small>출처: <strong>2010-2 기말 #69</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_bst_heap"
+  },
   {
     "id": "DS-330",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4686,8 +4795,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2019-2 기말 #42)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #42</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #42</strong> · 단원: <strong>7. 탐색트리(BST·AVL·B트리)·히프</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-332",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4734,8 +4844,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018 하계 계절 #10)",
-    "explanationHtml": "승자 트리는 k-원 합병 등에 사용되는 선택 트리로, 각 내부 노드가 두 자식 노드보다 더 작은 값(승자)을 갖는 완전 이진 트리이다.<br><small>출처: <strong>2018 하계 계절 #10</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "승자 트리는 k-원 합병 등에 사용되는 선택 트리로, 각 내부 노드가 두 자식 노드보다 더 작은 값(승자)을 갖는 완전 이진 트리이다.<br><small>출처: <strong>2018 하계 계절 #10</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-335",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4782,8 +4893,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2018 하계 계절 #35)",
-    "explanationHtml": "루트 1을 삭제하고 마지막 노드 23을 루트로 옮긴 뒤 더 작은 자식(5→10→12)과 순차적으로 교환하면 루트 5, 레벨1(15,10), 레벨2(20,16,12,19), 레벨3(25,30,17,18,23)이 된다.<br><small>출처: <strong>2018 하계 계절 #35</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "루트 1을 삭제하고 마지막 노드 23을 루트로 옮긴 뒤 더 작은 자식(5→10→12)과 순차적으로 교환하면 루트 5, 레벨1(15,10), 레벨2(20,16,12,19), 레벨3(25,30,17,18,23)이 된다.<br><small>출처: <strong>2018 하계 계절 #35</strong> · 7. 탐색트리(BST·AVL·B트리)·히프 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-338",
     "topic": "7. 탐색트리(BST·AVL·B트리)·히프",
@@ -4878,8 +4990,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018 하계 계절 #18 · 2018-2 기말 #54)",
-    "explanationHtml": "출처: <strong>2018 하계 계절 #18 · 2018-2 기말 #54</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_mst_dijkstra"
-      },
+    "explanationHtml": "출처: <strong>2018 하계 계절 #18 · 2018-2 기말 #54</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_mst_dijkstra"
+  },
   {
     "id": "DS-344",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -4926,8 +5039,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2013-2 출석대체 #19)",
-    "explanationHtml": "배열은 자료들이 순차적으로 나열되는 선형 구조이고, 그래프·트리·히프는 비선형 구조이다.<br><small>출처: <strong>2013-2 출석대체 #19</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "explainDiagram": "ds_taxonomy"
-      },
+    "explanationHtml": "배열은 자료들이 순차적으로 나열되는 선형 구조이고, 그래프·트리·히프는 비선형 구조이다.<br><small>출처: <strong>2013-2 출석대체 #19</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "explainDiagram": "ds_taxonomy"
+  },
   {
     "id": "DS-347",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -4942,8 +5056,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2012-2 출석대체 #16)",
-    "explanationHtml": "트리와 그래프는 비선형 자료구조이고, 배열·연결리스트·스택·큐는 선형 자료구조이다.<br><small>출처: <strong>2012-2 출석대체 #16</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "explainDiagram": "ds_taxonomy"
-      },
+    "explanationHtml": "트리와 그래프는 비선형 자료구조이고, 배열·연결리스트·스택·큐는 선형 자료구조이다.<br><small>출처: <strong>2012-2 출석대체 #16</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "explainDiagram": "ds_taxonomy"
+  },
   {
     "id": "DS-348",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -4958,8 +5073,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2014-2 출석대체 #30)",
-    "explanationHtml": "출처: <strong>2014-2 출석대체 #30</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_bst_heap"
-      },
+    "explanationHtml": "출처: <strong>2014-2 출석대체 #30</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_bst_heap"
+  },
   {
     "id": "DS-349",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5049,7 +5165,7 @@ window.QUIZ_POOL = [
     "choices": [
       "인접 : 두 정점이 간선으로 연결되었을 때 두 정점은 인접함",
       "인접 행렬 : 그래프의 표현방법의 하나로 정점 사이의 인접성을 행렬로 나타낸 것",
-      "그래프 : 정점 집합 와 간선 집합 에 대하여 그래프는",
+      "그래프 : 정점 집합 V와 간선 집합 E에 대하여 그래프는 G=(V, E)",
       "간선 : 시작점과 끝점이 같은 경로"
     ],
     "answer": 3,
@@ -5294,8 +5410,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2017-2 기말 #57)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #57</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #57</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-381",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5342,8 +5459,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2017-2 기말 #60)",
-    "explanationHtml": "출처: <strong>2017-2 기말 #60</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_graph_dfs_bfs", "diagram": "ds_q_graph_v1_v7"
-      },
+    "explanationHtml": "출처: <strong>2017-2 기말 #60</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_graph_dfs_bfs",
+    "diagram": "ds_q_graph_v1_v7"
+  },
   {
     "id": "DS-384",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5390,8 +5509,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2015-2 기말 #56)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #56</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_mst_dijkstra"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #56</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_mst_dijkstra"
+  },
   {
     "id": "DS-387",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5422,8 +5542,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2010-2 기말 #38)",
-    "explanationHtml": "배열, 스택, 연결리스트는 모두 선형 자료구조이며, 트리와 그래프는 비선형 자료구조이다.<br><small>출처: <strong>2010-2 기말 #38</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "explainDiagram": "ds_taxonomy"
-      },
+    "explanationHtml": "배열, 스택, 연결리스트는 모두 선형 자료구조이며, 트리와 그래프는 비선형 자료구조이다.<br><small>출처: <strong>2010-2 기말 #38</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "explainDiagram": "ds_taxonomy"
+  },
   {
     "id": "DS-389",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5502,8 +5623,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2019-2 기말 #57)",
-    "explanationHtml": "출처: <strong>2019-2 기말 #57</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)", "explainDiagram": "ds_graph_dfs_bfs", "diagram": "ds_q_graph_v1_v7"
-      },
+    "explanationHtml": "출처: <strong>2019-2 기말 #57</strong> · 단원: <strong>8. 그래프·탐색(DFS/BFS)·신장트리·최단경로</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_graph_dfs_bfs",
+    "diagram": "ds_q_graph_v1_v7"
+  },
   {
     "id": "DS-394",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5550,8 +5673,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2018 하계 계절 #14)",
-    "explanationHtml": "자손(더 깊은 정점)을 먼저 끝까지 방문한 뒤 되돌아와 이전 단계의 형제(다른 인접 정점)를 방문하는 방식은 깊이 우선 탐색(DFS)이다.<br><small>출처: <strong>2018 하계 계절 #14</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "자손(더 깊은 정점)을 먼저 끝까지 방문한 뒤 되돌아와 이전 단계의 형제(다른 인접 정점)를 방문하는 방식은 깊이 우선 탐색(DFS)이다.<br><small>출처: <strong>2018 하계 계절 #14</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-397",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5582,8 +5706,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2018 하계 계절 #39)",
-    "explanationHtml": "정점 4개의 무방향 그래프에서 간선 (1,2), (1,4), (2,3), (2,4), (3,4)를 대칭인 4×4 인접행렬로 나타내면 행1:[0 1 0 1], 행2:[1 0 1 1], 행3:[0 1 0 1], 행4:[1 1 1 0]이 된다.<br><small>출처: <strong>2018 하계 계절 #39</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "diagram": "ds_q_graph_1234"
-      },
+    "explanationHtml": "정점 4개의 무방향 그래프에서 간선 (1,2), (1,4), (2,3), (2,4), (3,4)를 대칭인 4×4 인접행렬로 나타내면 행1:[0 1 0 1], 행2:[1 0 1 1], 행3:[0 1 0 1], 행4:[1 1 1 0]이 된다.<br><small>출처: <strong>2018 하계 계절 #39</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "diagram": "ds_q_graph_1234"
+  },
   {
     "id": "DS-399",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5598,8 +5723,10 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2018 하계 계절 #43)",
-    "explanationHtml": "너비 우선 탐색(BFS)은 시작 정점 a에서 거리가 가까운 레벨 순으로 방문하므로 a-b-c-d-e-f-g-h 순서가 된다.<br><small>출처: <strong>2018 하계 계절 #43</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>", "explainDiagram": "ds_graph_dfs_bfs", "diagram": "ds_q_graph_a_h"
-      },
+    "explanationHtml": "너비 우선 탐색(BFS)은 시작 정점 a에서 거리가 가까운 레벨 순으로 방문하므로 a-b-c-d-e-f-g-h 순서가 된다.<br><small>출처: <strong>2018 하계 계절 #43</strong> · 8. 그래프·탐색(DFS/BFS)·신장트리·최단경로 (검수정답)</small>",
+    "explainDiagram": "ds_graph_dfs_bfs",
+    "diagram": "ds_q_graph_a_h"
+  },
   {
     "id": "DS-400",
     "topic": "8. 그래프·탐색(DFS/BFS)·신장트리·최단경로",
@@ -5646,8 +5773,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2013-2 기말 #11 · 2014-2 출석대체 #29 · 2015-2 기말 #51 외 2회)",
-    "explanationHtml": "출처: <strong>2013-2 기말 #11 · 2014-2 출석대체 #29 · 2015-2 기말 #51 외 2회</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "출처: <strong>2013-2 기말 #11 · 2014-2 출석대체 #29 · 2015-2 기말 #51 외 2회</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-403",
     "topic": "9. 정렬·탐색·해싱",
@@ -5662,8 +5790,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2012-2 기말 #29 · 2014-2 기말 #19)",
-    "explanationHtml": "출처: <strong>2012-2 기말 #29 · 2014-2 기말 #19</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "출처: <strong>2012-2 기말 #29 · 2014-2 기말 #19</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-404",
     "topic": "9. 정렬·탐색·해싱",
@@ -5694,8 +5823,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2010-2 기말 #62 · 2014-2 기말 #18)",
-    "explanationHtml": "출처: <strong>2010-2 기말 #62 · 2014-2 기말 #18</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "출처: <strong>2010-2 기말 #62 · 2014-2 기말 #18</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-406",
     "topic": "9. 정렬·탐색·해싱",
@@ -5774,8 +5904,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2013-2 기말 #5)",
-    "explanationHtml": "중간 제곱 해싱은 키값을 제곱한 뒤 결과의 중간 위치에서 정해진 자리의 숫자를 추출해 버킷 주소로 사용하는 방법이다.<br><small>출처: <strong>2013-2 기말 #5</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "중간 제곱 해싱은 키값을 제곱한 뒤 결과의 중간 위치에서 정해진 자리의 숫자를 추출해 버킷 주소로 사용하는 방법이다.<br><small>출처: <strong>2013-2 기말 #5</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-412",
     "topic": "9. 정렬·탐색·해싱",
@@ -5790,8 +5921,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "정답! (2013-2 기말 #35)",
-    "explanationHtml": "퀵 정렬의 분할 과정에서 왼쪽 인덱스 i는 1씩 증가(i ← i + 1)하고 오른쪽 인덱스 j는 1씩 감소(j ← j - 1)해야 한다.<br><small>출처: <strong>2013-2 기말 #35</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "퀵 정렬의 분할 과정에서 왼쪽 인덱스 i는 1씩 증가(i ← i + 1)하고 오른쪽 인덱스 j는 1씩 감소(j ← j - 1)해야 한다.<br><small>출처: <strong>2013-2 기말 #35</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-413",
     "topic": "9. 정렬·탐색·해싱",
@@ -5806,8 +5938,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2012-2 기말 #19)",
-    "explanationHtml": "깊이가 k이고 노드 수가 최대인 2^k - 1(k≥1)개인 이진 트리는 포화 이진트리이다.<br><small>출처: <strong>2012-2 기말 #19</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>", "explainDiagram": "ds_binary_tree"
-      },
+    "explanationHtml": "깊이가 k이고 노드 수가 최대인 2^k - 1(k≥1)개인 이진 트리는 포화 이진트리이다.<br><small>출처: <strong>2012-2 기말 #19</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>",
+    "explainDiagram": "ds_binary_tree"
+  },
   {
     "id": "DS-414",
     "topic": "9. 정렬·탐색·해싱",
@@ -5822,17 +5955,18 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2012-2 기말 #26)",
-    "explanationHtml": "해시 테이블의 적재밀도는 저장된 자료 수 n을 전체 슬롯 수 bs로 나눈 값인 n/(bs) (≤1)로 정의된다.<br><small>출처: <strong>2012-2 기말 #26</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "해시 테이블의 적재밀도는 저장된 자료 수 n을 전체 슬롯 수 bs로 나눈 값인 n/(bs) (≤1)로 정의된다.<br><small>출처: <strong>2012-2 기말 #26</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-415",
     "topic": "9. 정렬·탐색·해싱",
     "freq": 1,
     "source": "[9단원] 2012-2 기말 #27 · 검수정답",
-    "stemHtml": "다음 순차탐색알고리즘에서 ( 가 )에 적합한 내용은?",
+    "stemHtml": "다음 순차탐색알고리즘에서 ( 가 )에 적합한 내용은?<pre class=\"code-snippet\" style=\"margin:0.65rem 0 0; font-size:0.86rem;\">procedure SEQSRCH(F, n, i, K)\n    K0 ← K; i ← n\n    while Ki ≠ K do\n        (  가  )\n    end\nend SEQSRCH</pre>",
     "choices": [
       "i ← i+k",
-      "i ← i+1 procedure SEQSRCH(F, n, i, K) K0 ← K; i ← n while Ki≠K do (  가  ) end end SEQSRCH",
+      "i ← i+1",
       "i ← i-k",
       "i ← i-1"
     ],
@@ -5918,8 +6052,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "정답! (2011-2 기말 #29)",
-    "explanationHtml": "제산 잔여 해싱에서는 해시 주소를 고르게 분포시켜 충돌을 줄이기 위해 버킷 수보다 작으면서 가장 큰 소수를 제수로 사용한다.<br><small>출처: <strong>2011-2 기말 #29</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "제산 잔여 해싱에서는 해시 주소를 고르게 분포시켜 충돌을 줄이기 위해 버킷 수보다 작으면서 가장 큰 소수를 제수로 사용한다.<br><small>출처: <strong>2011-2 기말 #29</strong> · 9. 정렬·탐색·해싱 (검수정답)</small>",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-423",
     "topic": "9. 정렬·탐색·해싱",
@@ -6062,8 +6197,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 3,
     "okMsg": "정답! (2015-2 기말 #50)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #50</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)", "explainDiagram": "ds_avl_rotate"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #50</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_avl_rotate"
+  },
   {
     "id": "DS-432",
     "topic": "9. 정렬·탐색·해싱",
@@ -6094,8 +6230,9 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "정답! (2015-2 기말 #60)",
-    "explanationHtml": "출처: <strong>2015-2 기말 #60</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)", "explainDiagram": "ds_hash_chaining"
-      },
+    "explanationHtml": "출처: <strong>2015-2 기말 #60</strong> · 단원: <strong>9. 정렬·탐색·해싱</strong> (공식 정답표 기준)",
+    "explainDiagram": "ds_hash_chaining"
+  },
   {
     "id": "DS-434",
     "topic": "9. 정렬·탐색·해싱",
