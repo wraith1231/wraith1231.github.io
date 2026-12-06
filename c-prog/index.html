@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>포인터 끝에서 만난 진실 — C프로그래밍 학습 웹소설</title>
+  <title>널 포인터 공작가의 패배 플래그 — C프로그래밍 학습 웹소설</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-subject="c-prog" data-page="subject">
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span>포인터 끝에서 만난 진실</span>
+        <span>널 포인터 공작가의 패배 플래그</span>
         <span class="brand-tag">C프로그래밍</span>
       </a>
       <nav class="nav-actions">
@@ -29,12 +29,12 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-eyebrow">C프로그래밍 · 72시간 타임리미트 테크 스릴러 · 4막 18화</span>
-      <h1>포인터 끝에서 만난 진실</h1>
+      <span class="hero-eyebrow">C프로그래밍 · 근미래 SF 로판 스포츠 블랙코미디 · 4막 18화 리메이크</span>
+      <h1>널 포인터 공작가의 패배 플래그</h1>
       <p>
-        “네 실수가 아니다. 아테나-9의 커널 안에 누군가 심어 둔 시한폭탄이 있다.<br>
-        72시간 안에 포인터 끝까지 추적해라.”<br>
-        억울한 누명을 쓴 신입 임베디드 개발자가 C 언어와 메모리 구조를 무기로 거대한 기업 음모를 파헤치는 현장 스릴러.
+        “결승 종료 3초 전, 구단주가 끼워 넣은 ‘약혼 폭죽 매크로’ 때문에 내 기체가 뻗었다.”<br>
+        시청률에 미친 공작가 구단에서 쫓겨난 낯가림 천재 코더 백서율.<br>
+        라이벌 에이스 강시우와 손잡고 순수 C 펌웨어로 스폰서 카르텔의 가짜 대본을 산산조각 내는 통쾌한 리메이크 완결편.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#toc">목차 바로 보기 ↓</a>
@@ -42,23 +42,31 @@
       </div>
     </section>
 
-    <h2 class="section-heading">🕵️ 주요 등장인물</h2>
+    <h2 class="section-heading">🎭 주요 등장인물</h2>
     <section class="char-grid">
       <div class="char-card">
-        <h3>한시우 <span class="char-role">신입 임베디드 개발자</span></h3>
-        <p>의료 사고로 어머니를 잃고 무결점 수술 로봇을 꿈꾸며 입사한 신입. 조급한 선택과 뼈아픈 대가 속에서 끝까지 아테나-9을 지켜낸다.</p>
+        <h3>백서율 <span class="char-role">수석 C-펌웨어 감독</span></h3>
+        <p>카메라만 보면 후드 모자를 코끝까지 눌러쓰고 도망치는 낯가림 완벽주의자. 공백 한 칸도 용납하지 않지만 링 위에서는 대범한 도박을 던진다.</p>
       </div>
       <div class="char-card">
-        <h3>차도현 · 윤채린 <span class="char-role">전 수석 아키텍트 · QA 보안</span></h3>
-        <p>축출된 천재 개발자와 원칙주의 QA. 포인터와 이중 포인터로 카르텔의 비밀 금고를 통째로 열어젖히는 최강의 공조자들.</p>
+        <h3>강시우 <span class="char-role">솔라리스 간판 에이스 파일럿</span></h3>
+        <p>정의감 넘치고 솔직한 호감형 라이벌. 가짜 약혼 계약서를 찢어 버리고 “실력으로 붙고 끝나면 떡볶이나 먹읍시다”며 서율에게 직진한다.</p>
       </div>
       <div class="char-card">
-        <h3>정태훈 · 오승민 <span class="char-role">개발팀장 · 야간 서버실 동기</span></h3>
-        <p>권력 앞에서도 시우의 등을 받쳐 주는 든든한 현장 동료들. 작은 실패를 딛고 결정적인 단서와 백업 로그를 지켜낸다.</p>
+        <h3>윤도하 · 한예린 <span class="char-role">아르카 공작 구단주 · 전술 매니저</span></h3>
+        <p>연꽃차를 마시며 웃는 얼굴로 서율을 해고하는 금욕적 블랙 코미디 구단주와, 모든 승부를 수리비와 시청률 단가로 계산하는 냉혈 매니저.</p>
       </div>
       <div class="char-card">
-        <h3>강진혁 · 한명수 <span class="char-role">CTO · 부사장 매각 카르텔</span></h3>
-        <p>시연 실패로 회사를 헐값 매각하려는 흑막들. 증거를 감추기 위해 최민수 보안팀장을 앞세워 잔혹한 꼬리 자르기를 감행한다.</p>
+        <h3>최민재 · 오태준 <span class="char-role">아르카 정비 수석 · 베테랑 파일럿</span></h3>
+        <p>말없이 결정적 블랙박스 USB를 쥐여 주는 은둔형 정비 장인과, 스택 오버플로 속에서도 하품하며 수동 오버라이드를 거는 무던한 챔피언.</p>
+      </div>
+      <div class="char-card">
+        <h3>신도영 · 박진수 <span class="char-role">전 솔라리스 부감독 · 데이터 코치</span></h3>
+        <p>자신의 코더 자격을 포기하며 카르텔의 비리를 폭로하는 의리의 전 부감독과, 밤새 서율 옆에서 보리차를 타며 성장하는 성실한 코치.</p>
+      </div>
+      <div class="char-card">
+        <h3>차현우 · 김나연 · 박서준 <span class="char-role">중계진 · 스타 기자 · PD</span></h3>
+        <p>승부보다 약혼 스캔들과 시청률 50%에 목숨 거는 아레나-C 리그 생태계의 풍자 축. 특종 앞에서는 구단주 카르텔도 가차 없이 중계한다.</p>
       </div>
     </section>
 
@@ -66,15 +74,15 @@
 
     <!-- 1막 -->
     <div class="arc-heading">
-      <span>1막. 누명과 72시간의 카운트다운 (1~5화)</span>
-      <span class="arc-weight">기출 비중 ★★ 약 28.5%</span>
+      <span>1막. 결승전 0.1초 대참사와 패배 플래그 (1~4화)</span>
+      <span class="arc-weight">기출 비중 ★★ 약 23%</span>
     </div>
     <ol class="ep-list">
       <li class="ep-item available">
         <a class="ep-link" href="ep01.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 01</span>
-            <span class="ep-title">main()에서 시작된 비상벨</span>
+            <span class="ep-title">main()에서 터진 결승전 약혼 참사</span>
             <span class="ep-topic">C 프로그램 구조 · 컴파일과 링크 · 식별자와 예약어 · 주석</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -84,7 +92,7 @@
         <a class="ep-link" href="ep02.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 02</span>
-            <span class="ep-title">넘쳐흐른 1바이트</span>
+            <span class="ep-title">오버플로가 삼킨 1바이트의 자존심</span>
             <span class="ep-topic">기본 자료형과 크기 · 부호와 오버플로 · 상수와 변수 · sizeof</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -94,7 +102,7 @@
         <a class="ep-link" href="ep03.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 03</span>
-            <span class="ep-title">로그 파일의 형식 지정자</span>
+            <span class="ep-title">printf로 중계된 가짜 연애 스캔들</span>
             <span class="ep-topic">printf·scanf 서식 지정자 · 폭과 정밀도 · 문자 입출력 함수</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -104,18 +112,8 @@
         <a class="ep-link" href="ep04.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 04</span>
-            <span class="ep-title">우선순위가 뒤바꾼 신호</span>
+            <span class="ep-title">연산자 우선순위와 계약 약혼서</span>
             <span class="ep-topic">산술·관계·논리·증감 연산자 · 단락 평가 · 묵시적·명시적 형변환</span>
-          </div>
-          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
-        </a>
-      </li>
-      <li class="ep-item available">
-        <a class="ep-link" href="ep05.html">
-          <div class="ep-meta">
-            <span class="ep-num">EP. 05</span>
-            <span class="ep-title">레지스터의 비트 마스크</span>
-            <span class="ep-topic">비트 연산자 · 시프트 · 삼항 조건 연산자 · 우선순위와 결합 방향</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
         </a>
@@ -124,15 +122,25 @@
 
     <!-- 2막 -->
     <div class="arc-heading">
-      <span>2막. 설계된 함정과 내부의 배신자 (6~9화)</span>
-      <span class="arc-weight">기출 비중 ★ 약 21.5%</span>
+      <span>2막. 배신, 이적, 그리고 적의 곁에서 (5~9화)</span>
+      <span class="arc-weight">기출 비중 ★ 약 27%</span>
     </div>
     <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep05.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 05</span>
+            <span class="ep-title">비트 마스크 너머의 반칙 승부</span>
+            <span class="ep-topic">비트 연산자 · 시프트 · 삼항 조건 연산자 · 우선순위와 결합 방향</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
       <li class="ep-item available">
         <a class="ep-link" href="ep06.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 06</span>
-            <span class="ep-title">빠져나가지 못한 분기점</span>
+            <span class="ep-title">switch-case에 빠진 공작가의 해고장</span>
             <span class="ep-topic">if-else 중첩 · switch-case · break 누락 연쇄 실행</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -142,7 +150,7 @@
         <a class="ep-link" href="ep07.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 07</span>
-            <span class="ep-title">무한 루프 속 탈출 코드</span>
+            <span class="ep-title">무한 루프 밖에서 내민 적의 손</span>
             <span class="ep-topic">for·while·do-while 반복문 추적 · break와 continue</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -152,7 +160,7 @@
         <a class="ep-link" href="ep08.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 08</span>
-            <span class="ep-title">호출 스택의 흔적</span>
+            <span class="ep-title">값 호출의 거리, 주소 호출의 심박</span>
             <span class="ep-topic">함수 원형 · 실매개변수와 형식매개변수 · 값 호출과 주소 호출 · 재귀</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -162,7 +170,7 @@
         <a class="ep-link" href="ep09.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 09</span>
-            <span class="ep-title">사라지지 않는 기억</span>
+            <span class="ep-title">static으로 남는 밤의 기억</span>
             <span class="ep-topic">지역·전역변수 · 4대 기억클래스 auto·static·extern·register</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -172,15 +180,15 @@
 
     <!-- 3막 -->
     <div class="arc-heading">
-      <span>3막. 메모리의 어둠을 쫓아라 (10~14화)</span>
-      <span class="arc-weight">기출 비중 ★★ 약 29.8%</span>
+      <span>3막. 포인터의 전장, 스폰서 카르텔의 반격 (10~13화)</span>
+      <span class="arc-weight">기출 비중 ★★ 약 24%</span>
     </div>
     <ol class="ep-list">
       <li class="ep-item available">
         <a class="ep-link" href="ep10.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 10</span>
-            <span class="ep-title">연속된 버퍼의 함정</span>
+            <span class="ep-title">2차원 배열 버퍼와 임시 동맹</span>
             <span class="ep-topic">1·2차원 배열 선언과 초기화 · 메모리 배치 · 배열의 함수 전달</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -190,7 +198,7 @@
         <a class="ep-link" href="ep11.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 11</span>
-            <span class="ep-title">널 문자가 끊어 놓은 진실</span>
+            <span class="ep-title">널 문자 '\0'이 잘라낸 폭로</span>
             <span class="ep-topic">문자열과 널 문자 '\0' · strlen·strcpy·strcmp·strcat 함수</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -200,7 +208,7 @@
         <a class="ep-link" href="ep12.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 12</span>
-            <span class="ep-title">주소를 가리키는 손가락</span>
+            <span class="ep-title">포인터가 가리키는 단 하나의 주소</span>
             <span class="ep-topic">포인터 선언과 초기화 · 주소 연산자 &amp;와 간접 참조 * · 포인터 연산</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -210,18 +218,8 @@
         <a class="ep-link" href="ep13.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 13</span>
-            <span class="ep-title">배열의 그림자, 이중 포인터</span>
+            <span class="ep-title">이중 포인터와 뒤늦은 속죄</span>
             <span class="ep-topic">배열명과 포인터 · 포인터 배열 vs 배열 포인터 · 이중 포인터 **p</span>
-          </div>
-          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
-        </a>
-      </li>
-      <li class="ep-item available">
-        <a class="ep-link" href="ep14.html">
-          <div class="ep-meta">
-            <span class="ep-num">EP. 14</span>
-            <span class="ep-title">패킷을 담는 그릇</span>
-            <span class="ep-topic">struct 구조체 · .과 -> 연산자 · typedef · union 공용체 · enum</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
         </a>
@@ -230,15 +228,25 @@
 
     <!-- 4막 -->
     <div class="arc-heading">
-      <span>4막. 최후의 6시간, 제로 버그 릴리스 (15~18화)</span>
-      <span class="arc-weight">기출 비중 ★★ 약 20.1%</span>
+      <span>4막. 2049 결승전 리매치, 블랙 코미디의 완결 (14~18화)</span>
+      <span class="arc-weight">기출 비중 ★★ 약 26%</span>
     </div>
     <ol class="ep-list">
+      <li class="ep-item available">
+        <a class="ep-link" href="ep14.html">
+          <div class="ep-meta">
+            <span class="ep-num">EP. 14</span>
+            <span class="ep-title">구조체 패킷과 공용체의 승부수</span>
+            <span class="ep-topic">struct 구조체 · .과 -> 연산자 · typedef · union 공용체 · enum</span>
+          </div>
+          <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
+        </a>
+      </li>
       <li class="ep-item available">
         <a class="ep-link" href="ep15.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 15</span>
-            <span class="ep-title">힙에서 새어 나간 메모리</span>
+            <span class="ep-title">malloc 힙 위의 3초 도박</span>
             <span class="ep-topic">동적 메모리 할당 malloc·calloc·realloc·free · 메모리 누수</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -248,7 +256,7 @@
         <a class="ep-link" href="ep16.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 16</span>
-            <span class="ep-title">컴파일 전의 설계도</span>
+            <span class="ep-title">#define 매크로의 역습</span>
             <span class="ep-topic">선행처리기 #include·#define 매크로 함정 · 조건부 컴파일</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -258,7 +266,7 @@
         <a class="ep-link" href="ep17.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 17</span>
-            <span class="ep-title">깨진 블랙박스 로그</span>
+            <span class="ep-title">fseek로 되감은 블랙박스</span>
             <span class="ep-topic">파일 입출력 FILE * · fopen 모드 · fprintf·fscanf·fseek·ftell·rewind</span>
           </div>
           <span class="badge badge-ready">열람 가능 · 랜덤 퀴즈</span>
@@ -268,7 +276,7 @@
         <a class="ep-link" href="ep18.html">
           <div class="ep-meta">
             <span class="ep-num">EP. 18 (완결)</span>
-            <span class="ep-title">제로 버그 릴리스</span>
+            <span class="ep-title">제로 버그, 그리고 진짜 첫 데이트</span>
             <span class="ep-topic">에필로그 + C프로그래밍 전 범위 초압축 암기표 + 최종 모의고사</span>
           </div>
           <span class="badge badge-ready">완결 · 최종 모의고사</span>
@@ -295,7 +303,7 @@
     </section>
 
     <footer>
-      포인터 끝에서 만난 진실 · <a href="../index.html">전체 서재로 돌아가기</a>
+      널 포인터 공작가의 패배 플래그 · <a href="../index.html">전체 서재로 돌아가기</a>
     </footer>
   </main>
 

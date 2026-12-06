@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
       id: "c-prog",
       course: "C프로그래밍",
       shortCourse: "C프로그래밍",
-      title: "포인터 끝에서 만난 진실",
+      title: "널 포인터 공작가의 패배 플래그",
       episodes: 18,
       ready: true
     },
