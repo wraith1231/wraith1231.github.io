@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화 인출 사이클의 위험한 악수 — 클럭이 뛰는 심장</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ca" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <span class="ep-eyebrow">컴퓨터구조 · 8강 CPU 레지스터 · 명령어 사이클 마이크로연산</span>
+      <h1>제12화. 인출 사이클의 위험한 악수</h1>
+    </div>
+
+    <article class="story-card">
+<p>밤 열 시 십 분, 크로노스 본관 7층 중앙처리장치 검증실에는 강태석 전무 혼자 셔츠 소매를 걷어붙인 채 오실로스코프 앞에 서 있었다. 문이 열리고 서이안이 들어서자, 강태석은 돌아보며 커다란 손으로 이안의 어깨를 퍽 두드렸다.</p>
+
+<p>“왔구먼, 서이안! 야, 네가 올 줄 알았다. 오승재는 네가 안 올 거라고 내기 걸었는데 내가 이겼네. 자, 잔말 말고 저기 12번 병원용 보드 로그부터 봐.”</p>
+
+<p>“전무님, 조건 하나만 걸죠. 오늘 밤 저는 오직 시립병원용 칩 12대의 정지 버그만 잡습니다. 보안팀 부르거나 제 공구함 뒤지면 저 바로 창문 깨고 나갑니다.”</p>
+
+<p>“하하, 누가 보안팀을 불러? 여기 나 혼자야. 문도 열어 놨잖아. 실용적으로 가자고, 사람 목숨 걸린 보드부터 살려 놓고 싸우든 말든 해.”</p>
+
+<p>이안은 잠시 복도 쪽을 살피고는 콘솔 앞 의자에 털썩 주저앉았다. 주머니에서 꺼낸 절연 테이프가 바닥에 또르르 굴러가자 발로 툭 차서 잡아 올렸다. 화면에는 중앙처리장치 내부 레지스터 덤프가 정지된 채 떠 있었다. CPU는 주기억장치나 캐시, 보조기억장치와 달리 연산장치, 제어장치, 그리고 기억장치 계층 중 액세스 속도가 가장 빠른 임시 저장소인 레지스터들로 이루어진다. 다음에 수행할 명령어 주소를 갖는 프로그램 카운터 PC, 현재 명령어의 연산코드를 보관하는 명령어 레지스터 IR, 메모리 주소를 담는 MAR, 데이터를 임시로 주고받는 MBR, 연산 결과를 누적하는 누산기 AC, 그리고 스택의 최상위 주소를 가리키는 스택 포인터 SP까지.</p>
+
+<p>“여기 보십시오.” 이안이 정지된 인출 사이클 마이크로연산 세 줄을 손가락으로 가리켰다. “명령어 사이클은 인출, 간접, 실행, 인터럽트 네 단계로 돌아가죠. 인출 사이클 T0에서 MAR에 PC 주소를 넘기고, T1에서 주기억장치 M[MAR]을 읽어 MBR에 담으면서 동시에 PC를 1 증가시킵니다. 그리고 T2에서 MBR의 명령어를 IR로 넘기면 인출이 끝나죠.”</p>
+
+<p>“그래, 그건 신입도 아는 기본이잖아. 근데 왜 12번 보드에서 T1 단계가 끝나고도 다음 명령어로 안 넘어가고 멈춰 서는 거야?”</p>
+
+<p>“PC 비트 폭 설정이 꼬였거든요.” 이안이 눈을 가늘게 뜨며 레지스터 명세 창을 열었다. “프로그램 카운터 PC의 비트 수는 명령어 연산코드 비트 수가 아니라 주기억장치의 용량에 따라 결정됩니다. 그런데 시립병원 보드에 들어간 펌웨어 패치가 PC 상위 비트를 연산코드 길이로 잘못 잘라 먹었어요. 그러다 보니 T1에서 PC가 1 증가할 때 상위 주소가 잘려 나가서 엉뚱한 빈 번지로 점프한 겁니다.”</p>
+
+<p>강태석이 무릎을 탁 쳤다.</p>
+
+<p>“어이쿠, 그럼 실행 사이클도 꼬였겠네! 저기 ADD 명령어 실행 사이클 로그 좀 봐 봐.”</p>
+
+<p>이안이 실행 사이클 트레이스를 띄웠다. T0에서 IR의 주소부를 MAR로 옮기고, T1에서 메모리 M[MAR]을 읽어 MBR에 적재한 뒤, T2에서 누산기 AC에 MBR을 더해 다시 AC에 저장하는 전형적인 ADD 명령어 실행 사이클이었다. 만약 T2가 AC에 MBR을 그대로 덮어쓰면 LOAD 명령어가 되고, 논리곱을 하면 AND 명령어가 된다. 그런데 시립병원 칩에서는 T1의 메모리 읽기 직후 인터럽트 사이클 플래그가 잘못 끼어들면서 실행 사이클이 완료되기도 전에 IR 내용이 날아가고 있었다.</p>
+
+<p>“이거 간단한 타이밍 스큐 패치면 15분 안에 고쳐집니다.” 이안이 키보드를 빠르게 두드렸다. “PC 비트 폭을 주기억장치 전체 용량에 맞춰 복구하고, 실행 사이클 T2가 끝나 AC에 결과가 완전히 안착하기 전에는 인터럽트 요청을 보류하도록 마스크를 걸면 끝이에요.”</p>
+
+<p>“좋아, 당장 패치 빌드해! 네가 수정본 서명해서 올려 주면 내가 새벽에 바로 시립병원 의료기기 업체 쪽에 긴급 업데이트 쏠게.”</p>
+
+<p>이안이 컴파일 진행 막대를 지켜보다가 슬쩍 강태석 쪽으로 고개를 돌렸다.</p>
+
+<p>“전무님, 하나만 여쭤봐도 됩니까? 저번에 오승재 본부장이 제 758번지 패치 K-9M으로 빼돌렸을 때, 전무님도 알고 계셨습니까?”</p>
+
+<p>강태석은 잠깐 흠칫하지도 않고 호탕하게 어깨를 으쓱했다.</p>
+
+<p>“알았지. 야, 서이안. 회사가 땅 파서 월급 주는 거 아니잖아? 네가 짠 코드가 기가 막히게 잘 돌아가는데 그걸 군납 모델에 안 쓰면 내가 바보지. 대신 내일이라도 너한테 성과급 두둑이 챙겨 줄 생각이었어. 왜, 아직도 화났냐?”</p>
+
+<p>“화난 게 아니라 기가 막힌 겁니다. 전무님은 그게 사람 목숨이랑 연결돼 있다는 생각은 안 드십니까?”</p>
+
+<p>“그러니까 지금 병원 칩 고치려고 너를 부른 거 아냐!” 강태석이 책상을 툭 치며 목소리를 높였다. “병원용은 병원용대로 완벽하게 살려 놓고, 군납은 군납대로 돈 벌어야 회사도 살고 너희 팀 월급도 올라가지! 난 복잡한 음모 같은 건 몰라. 고장 난 건 고치고, 팔 건 파는 거야.”</p>
+
+<p>이안은 잠시 키보드 위에서 손가락을 멈췄다. 강태석의 투박한 눈빛에는 거짓이 없어 보였다. 적어도 지금 이 순간, 환자 감시장치가 멈추는 걸 막고 싶다는 마음만큼은 진심처럼 느껴졌다. 이안은 결국 길게 숨을 내쉬고 패치 빌드 버튼과 설계자 확인란에 제 전자 서명을 찍었다.</p>
+
+<p>10분 뒤, 12번 병원용 테스트 보드에서 인출·간접·실행·인터럽트 사이클이 매끄럽게 순환하기 시작했다. 오실로스코프의 초록 파형이 안정적으로 뛰는 걸 확인한 강태석이 환하게 웃으며 손을 내밀었다.</p>
+
+<p>“고맙다, 서이안! 역시 네가 최고야. 오늘 밤만은 휴전이야, 악수나 한 번 하자고.”</p>
+
+<p>이안이 마지못해 씩 웃으며 강태석의 손을 맞잡은 바로 그 찰나였다. 복도 유리창 너머로 흰 가운을 입은 여자가 지나가다 걸음을 우뚝 멈췄다. 펌웨어 QA 담당 이수진이었다. 평소 늘 보리차 물병과 소박한 도시락만 싸 들고 다니며 사내 부조리를 참지 못하던 그녀가, 유리창 너머로 환하게 웃으며 강태석과 악수하는 이안의 손을 똑똑히 보아 버린 것이다. 수진은 한참 동안 유리창 앞에 못 박힌 듯 서 있다가, 입술을 굳게 깨물며 조용히 휴대폰 카메라 셔터를 한 번 눌렀다. 그날 밤 그녀는 야근 보고서도 제출하지 않은 채 곧장 회사를 빠져나갔다.</p>
+
+<p>이안은 그 시선을 전혀 눈치채지 못한 채 손을 풀고 빨간 공구함을 챙겨 들었다. 주머니 속의 노란 절연 드라이버가 공구함 철판에 부딪히며 가볍게 딸깍거렸다.</p>
+
+<p>“그럼 전 여기서 빠집니다, 전무님. 이 패치는 오직 시립병원 12대 복구용입니다. 다른 데 쓰시면 저 진짜 가만 안 있습니다.”</p>
+
+<p>“알았어, 알았어! 조심히 들어가! 아, 택시비는 법인카드 영수증 청구해!”</p>
+
+<p>이안이 엘리베이터를 타고 내려간 지 정확히 3분 뒤. 7층 검증실의 문이 다시 열리며 오승재 본부장이 느긋한 걸음으로 들어섰다. 강태석이 방금 이안이 서명한 패치 보고서를 승재에게 툭 내밀었다.</p>
+
+<p>“오 본부장, 서이안이 깔끔하게 고쳐 놓고 갔어. 병원 쪽은 이걸로 바로 업데이트 쏘고… 내일 아침 이사회 긴급 소명 자료에도 이 서명본 첨부해 놔. 최현철 사건 때문에 흔들리는 주주들한테 ‘설계팀 핵심 서이안 선임이 직접 검증 서명한 정상 CPU’라고 보여 주면 당장 유하린 감사관 압박도 절반은 꺾일 거야.”</p>
+
+<p>오승재가 이안의 전자 서명이 찍힌 보고서를 천천히 훑어보며 만족스러운 미소를 지었다.</p>
+
+<p>“훌륭하십니다, 전무님. 역시 적을 꺾는 가장 좋은 방법은 그 적의 손으로 우리 방패를 만들게 하는 것이지요. 내일 오전 아홉 시 이사회 브리핑과 언론 보도자료에 이 서명본을 최전면에 배치하겠습니다.”</p>
+
+<p>비 내리는 본사 로비를 빠져나와 택시를 잡던 이안은, 자기가 방금 환자들을 살리려고 맺은 한시적 동맹이 크로노스 이사회의 가장 단단한 방패로 둔갑하고 있다는 사실을 아직 알지 못했다. 뒷좌석에 올라탄 이안이 한도윤에게 짧게 전화를 걸었다.</p>
+
+<p>“선배, 나 지금 나왔어. 12번 병원용 보드 PC 비트 폭이랑 실행 사이클 인터럽트 충돌 싹 다 잡았어. 생각보다 깔끔하게 끝났네.”</p>
+
+<p>“어? 진짜 함정 아니었어? 이상하네, 강태석이 그렇게 순순히 보냈다고? 야, 혹시 거기서 무슨 서류에 사인 같은 거 안 했지?”</p>
+
+<p>“서류는 무슨. 그냥 시립병원 긴급 패치 배포용 설계자 확인란에 전자 서명 하나 찍어 줬지. 그거 안 찍으면 병원 의료기기 서버가 업데이트를 안 받아 주거든.”</p>
+
+<p>수화기 너머에서 한도윤이 2초쯤 침묵하더니 낮게 한숨을 내쉬었다.</p>
+
+<p>“서이안, 너 진짜 순진한 거냐, 덜렁대는 거냐. 오승재가 그 전자 서명 가만히 놔둘 리가 없잖아. 내일 아침 뉴스 보면 네 이름이 크로노스 공식 대변인처럼 박혀 있을걸.”</p>
+
+<p>이안은 택시 창밖으로 번지는 붉은 가로등 불빛을 바라보다가, 입가에 걸려 있던 가벼운 미소를 천천히 거두었다. 어쩐지 아까 복도 유리창 너머로 스쳐 지나간 흰 가운 자락 하나가 뒤늦게 마음에 걸렸다.</p>
+    </article>
+
+    <section class="study-card">
+      <h2>📘 제12화 핵심 컴퓨터구조 정리</h2>
+<ul>
+  <li><strong>CPU 내부 구성요소와 주요 레지스터</strong>: 제어장치, 연산장치(ALU), 레지스터 (※ 주기억장치·캐시·보조기억장치는 CPU 외부 구성요소).
+    <ul>
+      <li><strong>PC (프로그램 카운터)</strong>: 다음에 수행할 명령어 주소 보관. 비트 수는 <strong>기억장치의 용량</strong>에 따라 결정되며(연산코드 비트 수와 무관!), 인출 후 자동 1 증가.</li>
+      <li><strong>IR (명령어 레지스터)</strong>: 현재 인출된 명령어(연산코드) 보관.</li>
+      <li><strong>MAR / MBR / AC / SP</strong>: 메모리 주소 / 메모리 버퍼 데이터 / 누산기 / 스택 최상위 주소.</li>
+    </ul>
+  </li>
+  <li><strong>명령어 사이클 4단계</strong>: <strong>인출 사이클</strong> → <strong>간접 사이클</strong> → <strong>실행 사이클</strong> → <strong>인터럽트 사이클</strong>.</li>
+  <li><strong>핵심 마이크로연산 (기출 최빈출!)</strong>:
+    <ul>
+      <li><strong>인출 사이클</strong>: <code>T0: MAR←PC</code>, <code>T1: MBR←M[MAR], PC←PC+1</code>, <code>T2: IR←MBR</code>.</li>
+      <li><strong>ADD 실행 사이클</strong>: <code>T0: MAR←IR(adrs)</code>, <code>T1: MBR←M[MAR]</code>, <code>T2: AC←AC+MBR</code>.</li>
+    </ul>
+  </li>
+</ul>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <h2 class="section-heading">🧪 제12화 실전 기출·응용 퀴즈 (20문항 풀)</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+
+    <footer></footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2017-하계 #32",
+    "stemHtml": "다음 중 <strong>중앙처리장치(CPU)</strong>의 구성요소인 것은?",
+    "choices": [
+      "레지스터(Register)",
+      "캐시메모리(Cache Memory)",
+      "주기억장치(Main Memory)",
+      "보조기억장치(Auxiliary Memory)"
+    ],
+    "answer": 0,
+    "okMsg": "정확합니다! CPU는 제어장치, 연산장치(ALU), 레지스터(및 내부 버스)로 구성됩니다.",
+    "explanationHtml": "중앙처리장치(CPU)의 핵심 구성요소는 <strong>연산장치(ALU)</strong>, <strong>제어장치(CU)</strong>, 그리고 고속 임시 저장장치인 <strong>레지스터(Register)</strong>입니다. 주기억장치, 캐시메모리, 보조기억장치는 기억장치 계층에 속하는 장치입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2012-2 대체 #8",
+    "stemHtml": "다음 중 <strong>기억장치의 주소</strong>를 갖고 있지 않는 레지스터는?",
+    "choices": [
+      "MAR (Memory Address Register)",
+      "PC (Program Counter)",
+      "IR (Instruction Register)",
+      "SP (Stack Pointer)"
+    ],
+    "answer": 2,
+    "okMsg": "맞습니다! IR은 주소가 아니라 현재 실행할 '명령어 자체'를 저장합니다.",
+    "explanationHtml": "<strong>PC</strong>(다음 명령어 주소), <strong>SP</strong>(스택 최상위 주소), <strong>MAR</strong>(접근할 기억장치 주소)은 모두 기억장치의 주소를 저장하며 비트 수가 기억장치 용량에 의해 결정됩니다. 반면 <strong>IR(명령어 레지스터)</strong>은 인출된 <strong>명령어 코드 자체</strong>를 보관합니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2016-2 기말 #21",
+    "stemHtml": "다음의 CPU에 있는 특수 레지스터 중에서 <strong>데이터(연산 결과)를 기억하는 레지스터</strong>는?",
+    "choices": [
+      "SP (Stack Pointer)",
+      "PC (Program Counter)",
+      "IR (Instruction Register)",
+      "AC (Accumulator)"
+    ],
+    "answer": 3,
+    "okMsg": "정답입니다! 누산기(AC)는 연산에 쓰이는 데이터와 연산 결과를 임시 저장합니다.",
+    "explanationHtml": "<strong>누산기(AC, Accumulator)</strong>는 ALU의 연산 대상 데이터와 연산 결과를 일시적으로 저장하는 데이터 레지스터입니다. PC와 SP는 주소 레지스터, IR은 명령어 레지스터입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2012-2 기말 #16",
+    "stemHtml": "다음 중 중앙처리장치에서 명령어의 <strong>연산 코드(OP code)</strong>가 보관되는 데 사용되는 레지스터는?",
+    "choices": [
+      "PC",
+      "IR",
+      "SP",
+      "AC"
+    ],
+    "answer": 1,
+    "okMsg": "정확합니다! 명령어 전체(연산 코드 + 주소부)는 명령어 레지스터(IR)에 보관됩니다.",
+    "explanationHtml": "주기억장치에서 인출된 명령어는 MBR을 거쳐 <strong>명령어 레지스터(IR)</strong>로 전송되며, 제어장치는 IR에 담긴 <strong>연산 코드(OP code)</strong>를 해독(decode)하여 실행에 필요한 제어신호를 발생시킵니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2017-하계 #30",
+    "stemHtml": "다음 중 <strong>프로그램 카운터(PC)</strong>에 대한 설명으로 <u>잘못된</u> 것은?",
+    "choices": [
+      "비트 수는 기억장치의 용량에 따라 결정된다.",
+      "비트 수는 명령어의 연산 코드 비트 수와 같다.",
+      "다음에 수행될 명령어가 들어 있는 주소를 갖고 있다.",
+      "현재 명령어를 인출한 후에는 자동적으로 다음 명령어 주소로 증가한다."
+    ],
+    "answer": 1,
+    "okMsg": "핵심 포인트! PC의 비트 수는 연산 코드가 아니라 '기억장치 용량(주소 공간)'에 의해 결정됩니다.",
+    "explanationHtml": "프로그램 카운터(PC)는 기억장치의 번지(주소)를 저장하는 레지스터이므로, 기억장치 용량이 2ⁿ 워드이면 PC의 비트 수는 <strong>n비트</strong>가 됩니다. 명령어의 연산 코드(OP code) 비트 수와는 무관합니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2015-2 기말 #22",
+    "stemHtml": "다음 중 <strong>스택 포인터(SP, Stack Pointer)</strong>에 대한 설명으로 <u>잘못된</u> 것은?",
+    "choices": [
+      "비트 수는 기억장치의 용량에 따라 결정된다.",
+      "PC(Program Counter)와 동일한 비트 수를 갖는다.",
+      "다음에 수행될 명령어가 들어 있는 주소를 갖고 있다.",
+      "스택 공간의 최상위(Top) 주소를 갖고 있다."
+    ],
+    "answer": 2,
+    "okMsg": "맞습니다! 다음에 수행될 명령어 주소를 갖는 것은 SP가 아니라 PC입니다.",
+    "explanationHtml": "스택 포인터(SP)는 주기억장치 내 스택 영역의 최상위 주소(TOS 주소)를 가리키는 주소 레지스터이므로 PC와 동일하게 기억장치 용량에 따른 비트 수를 갖습니다. 다음에 실행할 명령어의 주소를 보관하는 것은 <strong>PC</strong>입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2019-2 기말 #26",
+    "stemHtml": "다음 중 CPU에 있는 레지스터에 대한 설명으로 <u>잘못된</u> 것은?",
+    "choices": [
+      "레지스터는 데이터의 임시 저장장소로서 컴퓨터의 기억장치 중에서 액세스 속도가 가장 빠르다.",
+      "명령어 레지스터(IR)는 현재 수행되는 명령어를 갖고 있다.",
+      "스택 포인터(SP)는 특수 레지스터로서 스택에 있는 데이터를 직접 저장하고 있다.",
+      "프로그램 카운터(PC)는 다음에 수행될 명령어가 들어 있는 주소를 갖고 있다."
+    ],
+    "answer": 2,
+    "okMsg": "정확합니다! SP는 스택의 '데이터'가 아니라 스택 최상위의 '주소'를 저장합니다.",
+    "explanationHtml": "스택 포인터(SP)는 스택 영역의 데이터 자체가 아니라 <strong>스택 최상위(Top)의 기억장치 주소</strong>를 가리키는 포인터 레지스터입니다. 나머지 보기는 모두 옳은 설명입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2013-2 기말 #25",
+    "stemHtml": "다음 중 CPU의 <strong>명령어 수행 사이클(Instruction Cycle)</strong> 4단계에 해당되지 <u>않는</u> 것은?",
+    "choices": [
+      "실행 사이클(Execute Cycle)",
+      "인출 사이클(Fetch Cycle)",
+      "저장 사이클(Store Cycle)",
+      "간접 사이클(Indirect Cycle)"
+    ],
+    "answer": 2,
+    "okMsg": "맞습니다! 명령어 사이클 4단계는 인출·간접·실행·인터럽트 사이클입니다.",
+    "explanationHtml": "명령어 사이클은 <strong>인출(Fetch) → 간접(Indirect) → 실행(Execute) → 인터럽트(Interrupt)</strong>의 4개 부사이클(subcycle)로 구성됩니다. '저장 사이클'이라는 별도 단계는 없으며, 데이터 저장(STORE)은 실행 사이클 내에서 처리됩니다.",
+    "explainDiagram": "ca_inst_cycle"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2015-2 기말 #24",
+    "stemHtml": "다음과 같은 일련의 마이크로연산은 명령어 사이클 중 어느 사이클을 나타내는가?<div class=\"code-box\">T<sub>0</sub> : MAR ← PC<br>T<sub>1</sub> : MBR ← M[MAR], PC ← PC + 1<br>T<sub>2</sub> : IR ← MBR</div>",
+    "choices": [
+      "인출 사이클(Fetch Cycle)",
+      "간접 사이클(Indirect Cycle)",
+      "인터럽트 사이클(Interrupt Cycle)",
+      "실행 사이클(Execute Cycle)"
+    ],
+    "answer": 0,
+    "okMsg": "완벽합니다! PC의 주소로 메모리에서 명령어를 읽어 IR에 적재하고 PC를 증가시키는 인출 사이클입니다.",
+    "explanationHtml": "<strong>인출 사이클</strong>은 <code>MAR ← PC</code>로 명령어 주소를 보내고, <code>MBR ← M[MAR]</code>로 명령어를 읽어오는 동시에 <code>PC ← PC + 1</code>로 다음 주소를 준비한 뒤, <code>IR ← MBR</code>로 명령어를 적재하는 과정입니다.",
+    "explainDiagram": "ca_inst_cycle"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[기출] 2012-2 기말 #22",
+    "stemHtml": "다음과 같은 일련의 마이크로연산은 어느 명령어의 실행 사이클을 수행하는 것인가?<div class=\"code-box\">T<sub>0</sub> : MAR ← IR(adrs)<br>T<sub>1</sub> : MBR ← AC<br>T<sub>2</sub> : M[MAR] ← MBR</div>",
+    "choices": [
+      "ADD 명령어",
+      "STORE 명령어",
+      "LOAD 명령어",
+      "AND 명령어"
+    ],
+    "answer": 1,
+    "okMsg": "정확합니다! 누산기(AC)의 값을 MBR을 거쳐 주기억장치 M[MAR]에 기록하는 STORE 명령어입니다.",
+    "explanationHtml": "<code>IR(adrs)</code>를 MAR에 보내고, 누산기 <code>AC</code>의 내용을 <code>MBR</code>로 옮긴 뒤 <code>M[MAR] ← MBR</code>로 메모리에 저장하므로 <strong>STORE</strong> 명령어의 실행 사이클입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "다음과 같은 일련의 마이크로연산은 어느 명령어의 실행 사이클에 해당하는가?<div class=\"code-box\">T<sub>0</sub> : MAR ← IR(adrs)<br>T<sub>1</sub> : MBR ← M[MAR]<br>T<sub>2</sub> : AC ← MBR</div>",
+    "choices": [
+      "JUMP 명령어",
+      "LOAD 명령어",
+      "STORE 명령어",
+      "ADD 명령어"
+    ],
+    "answer": 1,
+    "okMsg": "정답입니다! 메모리 M[MAR]에서 데이터를 읽어 MBR을 거쳐 누산기(AC)에 적재하는 LOAD 명령어입니다.",
+    "explanationHtml": "메모리의 지정 번지 <code>IR(adrs)</code>에서 데이터를 읽어 <code>MBR</code>에 담고 이를 그대로 <code>AC</code>에 적재(<code>AC ← MBR</code>)하는 연산은 <strong>LOAD</strong> 명령어입니다. (참고: 2016-2 기말 #22 빈출 유형)"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "누산기(AC)의 값과 주기억장치의 지정 번지 데이터를 더해 결과를 다시 AC에 저장하는 <strong>ADD 명령어</strong>의 실행 사이클 마이크로연산으로 옳은 것은?",
+    "choices": [
+      "T<sub>0</sub>: MAR ← IR(adrs) / T<sub>1</sub>: MBR ← M[MAR] / T<sub>2</sub>: AC ← AC + MBR",
+      "T<sub>0</sub>: MAR ← PC / T<sub>1</sub>: MBR ← M[MAR] / T<sub>2</sub>: IR ← MBR",
+      "T<sub>0</sub>: MAR ← IR(adrs) / T<sub>1</sub>: MBR ← M[MAR] / T<sub>2</sub>: IR(adrs) ← MBR",
+      "T<sub>0</sub>: MAR ← IR(adrs) / T<sub>1</sub>: MBR ← AC / T<sub>2</sub>: M[MAR] ← MBR"
+    ],
+    "answer": 0,
+    "okMsg": "정확합니다! M[MAR]에서 피연산자를 MBR로 가져온 뒤 AC ← AC + MBR을 수행합니다.",
+    "explanationHtml": "<strong>ADD</strong> 명령어 실행 사이클은 피연산자 주소를 MAR로 보내(<code>MAR ← IR(adrs)</code>) 데이터를 읽고(<code>MBR ← M[MAR]</code>), 마지막으로 <code>AC ← AC + MBR</code>을 수행합니다. 나머지 보기는 각각 인출(<code>MAR←PC</code>), STORE(<code>M[MAR]←MBR</code>), 간접(<code>IR(adrs)←MBR</code>) 사이클입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "간접 주소지정방식에서 실제 피연산자가 저장된 <strong>유효주소(Effective Address)</strong>를 기억장치로부터 한 번 더 읽어오는 <strong>간접 사이클(Indirect Cycle)</strong>의 마이크로연산은?",
+    "choices": [
+      "T<sub>0</sub>: MBR ← PC / T<sub>1</sub>: MAR ← SP / T<sub>2</sub>: M[MAR] ← MBR",
+      "T<sub>0</sub>: MAR ← PC / T<sub>1</sub>: MBR ← M[MAR], PC ← PC + 1 / T<sub>2</sub>: IR ← MBR",
+      "T<sub>0</sub>: MAR ← IR(adrs) / T<sub>1</sub>: MBR ← M[MAR] / T<sub>2</sub>: AC ← AC ∧ MBR",
+      "T<sub>0</sub>: MAR ← IR(adrs) / T<sub>1</sub>: MBR ← M[MAR] / T<sub>2</sub>: IR(adrs) ← MBR"
+    ],
+    "answer": 3,
+    "okMsg": "맞습니다! 메모리에서 읽어온 유효주소를 다시 IR의 주소 필드 IR(adrs)에 덮어씁니다.",
+    "explanationHtml": "간접 사이클은 명령어 주소부 <code>IR(adrs)</code>가 가리키는 메모리 위치에 실제 유효주소가 들어 있으므로, <code>MAR ← IR(adrs)</code> → <code>MBR ← M[MAR]</code> → <code>IR(adrs) ← MBR</code> 순으로 유효주소를 인출해 IR 주소부를 갱신합니다.",
+    "explainDiagram": "ca_inst_cycle"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "인터럽트 요청이 수락되었을 때 수행되는 <strong>인터럽트 사이클(Interrupt Cycle)</strong>의 핵심 동작으로 옳은 것은?",
+    "choices": [
+      "IR에 저장된 명령어를 삭제하고 누산기(AC)를 0으로 초기화한다.",
+      "MAR에 명령어 연산 코드를 저장하고 제어장치를 정지한다.",
+      "복귀할 현재 PC 값을 스택(주기억장치)에 저장하고, PC에 인터럽트 서비스 루틴의 시작 주소를 적재한다.",
+      "PC를 1 감소시키고 이전 명령어를 다시 인출한다."
+    ],
+    "answer": 2,
+    "okMsg": "정확합니다! 인터럽트 처리 후 원래 프로그램으로 돌아오기 위해 PC를 저장하고 ISR 주소로 분기합니다.",
+    "explanationHtml": "인터럽트 사이클의 대표 마이크로연산은 <code>T0: MBR ← PC</code>, <code>T1: MAR ← SP, PC ← ISR 시작주소</code>, <code>T2: M[MAR] ← MBR</code>입니다. 현재 PC(복귀 주소)를 안전하게 보존한 뒤 인터럽트 서비스 루틴(ISR)을 실행합니다.",
+    "explainDiagram": "ca_inst_cycle"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "CPU와 주기억장치 사이의 인터페이스를 담당하는 <strong>MAR</strong>과 <strong>MBR</strong>의 역할 연결로 옳은 것은?",
+    "choices": [
+      "MAR: 스택 최상위 데이터 저장 / MBR: 입출력 장치 번호 저장",
+      "MAR: 연산 결과 저장 / MBR: 다음 명령어 주소 저장",
+      "MAR: 명령어 해독 / MBR: 상태 플래그 저장",
+      "MAR: 접근할 기억장치 주소 저장 / MBR: 기억장치와 주고받는 데이터·명령어 임시 저장"
+    ],
+    "answer": 3,
+    "okMsg": "정확합니다! MAR은 주소 버스, MBR은 데이터 버스와 직접 연결됩니다.",
+    "explanationHtml": "<strong>MAR(Memory Address Register)</strong>은 읽기/쓰기할 주기억장치의 주소를 주소 버스로 내보내며, <strong>MBR(Memory Buffer Register)</strong>은 주기억장치로부터 읽거나 쓸 데이터·명령어를 데이터 버스를 통해 임시 보관합니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[중·응용] EP.12 응용",
+    "stemHtml": "주기억장치의 용량이 <strong>64K × 16비트</strong>(워드 주소지정, 1K = 2<sup>10</sup>)인 컴퓨터에서 <strong>PC, MAR, MBR</strong>의 비트 수를 순서대로 바르게 나타낸 것은?",
+    "choices": [
+      "16비트, 14비트, 16비트",
+      "16비트, 16비트, 8비트",
+      "14비트, 14비트, 16비트",
+      "16비트, 16비트, 16비트"
+    ],
+    "answer": 3,
+    "okMsg": "정확한 계산입니다! 64K = 2¹⁶이므로 주소 레지스터(PC, MAR)는 16비트, 워드 크기인 MBR도 16비트입니다.",
+    "explanationHtml": "기억장치 워드 수가 <code>64K = 2⁶ × 2¹⁰ = 2¹⁶</code>이므로 주소를 지정하는 <strong>PC</strong>와 <strong>MAR</strong>은 각각 <strong>16비트</strong>가 필요합니다. 또한 한 워드의 크기가 16비트이므로 데이터를 주고받는 <strong>MBR</strong>도 <strong>16비트</strong>입니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[중·응용] EP.12 응용",
+    "stemHtml": "주기억장치의 용량이 <strong>1M × 32비트</strong>(워드 주소지정, 1M = 2<sup>20</sup>)이고, 모든 명령어의 길이가 <strong>1워드(32비트)</strong>인 컴퓨터에서 <strong>PC</strong>와 <strong>IR</strong>의 비트 수는 각각 얼마인가?",
+    "choices": [
+      "PC = 20비트, IR = 32비트",
+      "PC = 20비트, IR = 20비트",
+      "PC = 32비트, IR = 20비트",
+      "PC = 32비트, IR = 32비트"
+    ],
+    "answer": 0,
+    "okMsg": "정확합니다! PC는 주소 개수(2²⁰ → 20비트), IR은 명령어 길이(32비트)로 결정됩니다.",
+    "explanationHtml": "기억장치 용량이 <code>1M = 2²⁰</code> 워드이므로 명령어 주소를 저장하는 <strong>PC는 20비트</strong>입니다. 반면 <strong>IR</strong>은 1개의 명령어 전체를 저장하므로 명령어 길이와 같은 <strong>32비트</strong>가 됩니다."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[중·응용] EP.12 응용",
+    "stemHtml": "현재 누산기 <code>AC = 10110010<sub>(2)</sub></code>이고, 주기억장치 X번지의 내용 <code>M[X] = 11001101<sub>(2)</sub></code>일 때, <strong><code>AND X</code></strong> 명령어의 실행 사이클(<code>AC ← AC ∧ MBR</code>) 완료 후 AC에 저장되는 값은?",
+    "choices": [
+      "10000000<sub>(2)</sub>",
+      "11111111<sub>(2)</sub>",
+      "10110000<sub>(2)</sub>",
+      "01111111<sub>(2)</sub>"
+    ],
+    "answer": 0,
+    "okMsg": "정확합니다! 비트별 AND 연산 결과 최상위 비트만 둘 다 1이므로 10000000₂가 됩니다.",
+    "explanationHtml": "<code>AND X</code>는 <code>MAR ← X</code>, <code>MBR ← M[X]</code> 후 비트별 논리곱(AND) <code>AC ← AC ∧ MBR</code>을 수행합니다.<br><code>10110010 ∧ 11001101 = 10000000<sub>(2)</sub></code> (두 비트가 모두 1인 최상위 비트만 1)."
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[상·심화] EP.12 심화",
+    "stemHtml": "주기억장치 100번지에 간접 주소지정 명령어 <code>ADD @200</code>이 저장되어 있고, <code>M[200] = 350</code>, <code>M[350] = 45</code>, 초기 <code>PC = 100</code>, <code>AC = 120</code>이다. 이 명령어의 <strong>인출 → 간접 → 실행 사이클</strong>이 모두 끝난 직후 <code>(PC, MAR, MBR, AC)</code>의 값으로 옳은 것은?",
+    "choices": [
+      "(101, 350, 165, 165)",
+      "(100, 350, 45, 165)",
+      "(101, 200, 350, 470)",
+      "(101, 350, 45, 165)"
+    ],
+    "answer": 3,
+    "okMsg": "완벽한 추적입니다! 인출(PC=101) → 간접(유효주소 350 획득) → 실행(M[350]=45 가산 → AC=165)!",
+    "explanationHtml": "1) <strong>인출 사이클</strong>: <code>MAR←100</code>, <code>MBR←ADD @200</code>, <code>PC←101</code>, <code>IR←ADD @200</code><br>2) <strong>간접 사이클</strong>: <code>MAR←200</code>, <code>MBR←M[200]=350</code>, <code>IR(adrs)←350</code><br>3) <strong>실행 사이클</strong>: <code>MAR←350</code>, <code>MBR←M[350]=45</code>, <code>AC←120+45=165</code>.<br>따라서 최종 상태는 <strong>(101, 350, 45, 165)</strong>입니다.",
+    "explainDiagram": "ca_inst_cycle"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[상·심화] EP.12 심화",
+    "stemHtml": "바이트 주소지정(byte-addressable) 방식을 사용하는 32비트 CPU에서 모든 명령어 길이가 <strong>4바이트</strong> 고정이다. 현재 <code>0x1000</code>번지에 있는 무조건 분기 명령어 <code>JMP 0x2040</code>을 인출하여 실행할 때, 인출 사이클 직후의 PC 값과 실행 사이클 직후의 PC 값으로 옳은 것은?",
+    "choices": [
+      "인출 직후: 0x1000, 실행 직후: 0x2040",
+      "인출 직후: 0x1004, 실행 직후: 0x2040",
+      "인출 직후: 0x1001, 실행 직후: 0x2040",
+      "인출 직후: 0x1004, 실행 직후: 0x2044"
+    ],
+    "answer": 1,
+    "okMsg": "정확합니다! 바이트 주소지정에서는 명령어 크기(4바이트)만큼 PC가 증가하고, JMP 실행 시 목표 주소로 덮어씁니다.",
+    "explanationHtml": "바이트 주소지정 메모리에서 32비트(4바이트) 명령어를 인출하면 <code>PC ← PC + 4</code>가 되어 인출 직후 <code>PC = 0x1004</code>가 됩니다. 이어지는 <code>JMP 0x2040</code> 실행 사이클에서는 <code>PC ← IR(adrs)</code> 마이크로연산이 수행되어 최종 <strong>0x2040</strong>이 됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

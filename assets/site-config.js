@@ -55,7 +55,7 @@ window.SITE_CONFIG = {
       course: "컴퓨터구조",
       shortCourse: "컴퓨터구조",
       title: "클럭이 뛰는 심장",
-      episodes: 0,
+      episodes: 18,
       ready: true
     }
   ]
