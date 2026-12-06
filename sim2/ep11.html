@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화 정규분포 연료탱크와 차가운 이론 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제11화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제11화. 정규분포 연료탱크와 차가운 이론</h1>
+      <p class="ep-subtitle">주유소 정규확률변수 call normal(nseed, nmean, stdev, liters) · M/M/1 대기행렬 이론(λ, μ, ρ < 1)</p>
+    </header>
+
+    <article class="story-card">
+<p>이튿날 오전, 비가 그친 뒤 차갑게 맑아진 하늘 아래 서울시립병원 장례식장 3호실에는 묵직한 국화 향기만 감돌고 있었다. 검은 양복을 빌려 입은 강서준은 영정 사진 속 환하게 웃는 이민호 앞에서 한참 동안 고개를 들지 못했다. 조문객이라고는 민호의 부모님과 서준, 한지혁 교수, 차유진, 그리고 흰 국화 한 송이만 조용히 내려놓고 돌아선 서혜린 과장뿐이었다. 포털 뉴스가 씌운 ‘내부 간첩’이라는 낙인 때문에 예측원 동료들은 단 한 명도 발걸음을 하지 않았다.</p>
+
+<p>빈소를 나서려던 서준의 손목을 민호의 어머니가 떨리는 두 손으로 붙잡았다. 밤새 울어 퉁퉁 부은 눈이 서준을 애타게 올려다보았다.</p>
+
+<p>“서준 씨… 우리 민호, 정말 나쁜 짓 한 거 아니지? 뉴스에서는 다들 우리 아들 욕만 하는데… 민호 원래 정 많고 착한 애였잖아.”</p>
+
+<p>“어머니, 절대 아닙니다.” 서준이 어머니의 거친 손을 두 손으로 꽉 감싸 쥐었다. 목구멍이 뜨겁게 메였지만 눈물은 삼켰다. “민호는 죄 없는 동네 사람들 살리려고 가짜 보고서 막으려다 당한 겁니다. 제가 제 이름 걸고 꼭 다 밝혀 놓겠습니다. 뉴스에 나온 거짓말, 전부 뒤집어 놓을게요.”</p>
+
+<p>장례식장을 나온 서준이 병원 맞은편 작은 찻집 문을 밀고 들어서자, 안쪽 구석 자리에서 감사실장 대행 박소연이 한 사십 대 남성과 마주 앉아 있었다. 국회 과학기술정보방송통신위원회 수석 전문위원 김도현이었다. 까다롭고 방어적인 눈빛의 김도현은 탁자 위에 서준이 밤새 복원한 2개 창구 출력표를 펼쳐 두고 있었다.</p>
+
+<p>“오셨습니까, 강서준 주임. 한지혁 교수님도 오랜만이군요.” 김도현이 안경을 고쳐 쓰며 건조하게 말했다. “박소연 팀장님 편으로 보내 주신 복수창구 역산 자료와 이민호 주임 의무기록은 꼼꼼히 읽어 봤습니다. 충격적이더군요. 하지만 솔직히 말씀드리죠. 이것만으로는 국회 청문회 소집안을 통과시키기 어렵습니다.”</p>
+
+<p>서준이 의자에 앉자마자 날카롭게 되물었다.</p>
+
+<p>“사람이 2번 창구 자물쇠 때문에 구급차 안에서 9분 기다리다 숨졌습니다. 이보다 더 확실한 증거가 어디 있습니까?”</p>
+
+<p>“정태민 차장이 어젯밤 국회에 반박 기술 보고서를 미리 올려 버렸기 때문입니다.” 김도현이 태블릿을 서준 쪽으로 밀었다. “이번엔 단순 시뮬레이션 표가 아니라, 정통 대기행렬 이론과 정규분포 자원 고갈 시뮬레이션 수식을 들고 나왔습니다. ‘청운 3동은 도착률 람다가 서비스율 뮤를 초과해 수학적으로 붕괴가 확정된 구역이며, 응급실 산소와 혈액 탱크 잔량도 정규분포 시뮬레이션에서 바닥났다’는 논리죠. 의원실 보좌관들도 수학 공식 앞에서는 꼼짝 못 하고 있습니다.”</p>
+
+<p>서준이 주머니 속 민호의 노란 고무공을 한 번 꽉 쥐었다가 태블릿을 집어 들었다. 옆에서 화면을 들여다보던 한지혁 교수가 코웃음을 쳤다.</p>
+
+<p>“허, 정태민 그 녀석, 이제는 교과서 대기행렬 이론까지 꺼내서 의원들 눈을 가리려 드네. 강서준, 네가 직접 김 전문위원님 앞에서 저 두 가지 수식 거짓말부터 찢어 버려 봐라.”</p>
+
+<p>서준의 눈이 태블릿 첫 페이지의 코드 한 줄에 꽂혔다. ‘call normal(nseed, nmean, stdev, liters)’. 주유소 시뮬레이션에서 차 한 대당 주유량을 뽑아낼 때 쓰는 바로 그 정규확률변수 호출문을, 응급실 산소·혈액 소비량 모듈에 그대로 가져다 쓴 것이었다.</p>
+
+<p>“전문위원님, 여기 이 한 줄 보십시오.” 서준이 차분하지만 단단한 목소리로 짚었다. “정규확률변수 함수 call normal은 난수 시드 nseed, 평균 nmean, 표준편차 stdev를 넣으면 종 모양의 정규분포에 따라 환자 한 명당 소비량 liters를 뽑아 주는 함수입니다. 평균 소비량이 50리터라도, 표준편차 stdev가 5리터면 대부분 40에서 60리터 사이에서 얌전하게 움직이죠.”</p>
+
+<p>“그런데 정태민 차장 보고서에서는 뭐가 문제입니까?” 김도현이 눈썹을 치켜세웠다.</p>
+
+<p>“표준편차 stdev를 실제 병원 통계인 5리터가 아니라 25리터로 다섯 배나 부풀려 입력해 뒀습니다! 표준편차를 다섯 배로 늘리면 종 모양 그래프가 양옆으로 미친 듯이 퍼지면서, 한 환자가 산소를 130리터씩 빨아들이는 비현실적인 극단값이 쉴 새 없이 튀어나옵니다. 그렇게 억지로 산소 탱크를 바닥내 놓고 ‘자원 고갈’이라고 우긴 겁니다.”</p>
+
+<p>옆에서 노트북을 두드리던 차유진이 고개를 끄덕이며 두 번째 페이지를 띄웠다.</p>
+
+<p>“그리고 두 번째, 여기 M/M/1 대기행렬 이론 수식도 완전히 사기예요! 전문위원님, 이거 제가 제일 쉽게 설명해 드릴게요. 단위 시간당 들어오는 구급차 수가 도착률 람다, 창구가 단위 시간당 처리할 수 있는 구급차 수가 서비스율 뮤예요. 여기서 도착률을 서비스율로 나눈 값, 즉 람다 나누기 뮤를 시스템 이용률 로라고 부릅니다.”</p>
+
+<p>한지혁 교수가 손가락을 딱 치며 거들었다.</p>
+
+<p>“대기행렬 이론의 철칙은 딱 하나다. 이용률 로가 반드시 1보다 작아야 한다! 들어오는 속도 람다가 처리하는 속도 뮤보다 느려야 대기 줄이 안정적으로 유지되지. 만약 로가 1 이상이 되면 들어오는 차가 나가는 차보다 많으니까 줄이 무한대로 폭발해 버려. 그런데 정태민 차장이 뭘 했는지 보시오.”</p>
+
+<p>서준이 수식 아래의 숫자를 손가락으로 두드렸다.</p>
+
+<p>“청운 3동 구급차 도착률 람다는 시간당 9.2대입니다. 원래 시립병원 2개 창구의 서비스율 뮤는 시간당 16대라서, 이용률 로는 9.2 나누기 16, 즉 0.575입니다. 1보다 한참 작아서 시스템 내 평균 구급차 수도 1.35대 수준으로 지극히 안정적이죠. 그런데 정태민 차장은 2번 창구를 강제로 닫아 버려서 서비스율 뮤를 절반인 8대로 깎아 내린 뒤, 9.2 나누기 8 해서 이용률 1.15를 만들어 냈습니다! 1을 넘겨서 수학적으로 폭발하게 만들어 놓고, ‘봐라, 이론상 붕괴다!’라고 국회를 속인 겁니다.”</p>
+
+<p>찻집 안에 깊은 침묵이 흘렀다. 냉정하고 방어적이던 김도현 전문위원의 얼굴에서 처음으로 확연한 분노의 기색이 스쳐 지나갔다. 그는 천천히 태블릿을 덮고 박소연과 서준을 번갈아 바라보았다.</p>
+
+<p>“…단순 오차가 아니라, 표준편차 조작과 창구 고의 폐쇄를 통한 의도적 발산 유도군요. 박 팀장님, 이건 감사원 징계 수준이 아니라 국회 국정조사감입니다.”</p>
+
+<p>“그래서 제가 직접 모시고 온 겁니다, 위원님.” 박소연이 초연하면서도 흔들림 없는 눈빛으로 대답했다. “청문회 소집안, 언제쯤 올리실 수 있습니까?”</p>
+
+<p>김도현이 안주머니에서 파란색 국회 출입 확인증 한 장을 꺼내 테이블 위에 내려놓았다.</p>
+
+<p>“다음 주 수요일 과학기술위 긴급 현안 질의가 잡혀 있습니다. 다만 정태민 차장과 권석훈 아키텍트가 ‘구버전 고정시간 대기열 모듈은 참고용일 뿐, 실제 경보를 내린 핵심 엔진은 최신 이산사건 시뮬레이션 코어’라고 빠져나갈 구멍을 파 놓았더군요. 그 이산사건 코어가 시간을 어떻게 조작했는지까지 밝혀 오십시오. 그러면 수요일 오전, 정태민 차장을 증인석에 세우겠습니다.”</p>
+
+<p>서준이 파란 국회 출입증을 두 손으로 받아 들었다. 찻집을 나와 차가운 봄바람을 맞으며 걸어가던 차유진이 가방에서 노트북을 슬쩍 두드리며 말했다.</p>
+
+<p>“주임님, 사실 민호 씨 외장하드 맨 밑바닥에 암호가 한 겹 더 걸린 ‘des_core’라는 폴더가 하나 더 있었거든요. 그게 바로 방금 김 위원님이 말한 이산사건 시뮬레이션 코어일 거예요! 오늘 밤 공덕동 가서 바로 깝시다.”</p>
+
+<p>“그래. 시간 간격 1분씩 째깍거리는 고정시간법이랑은 차원이 다른 놈이니까 각오 단단히 해라.” 한지혁이 안경을 고쳐 쓰며 앞장섰다.</p>
+
+<p>한편 같은 시각, 대통령실 정책비서관실. 국회 과기위 긴급 현안 질의 명단에 ‘강서준·한지혁’ 이름이 올라온 것을 확인한 윤채영 비서관은, 조용히 서류를 덮으며 14층 정태민 차장에게 전화를 걸었다. “차장님, 이민호 주임 사고까지 터졌는데 이번엔 선을 너무 넘으신 것 같네요. 제가 언제까지 대통령실 선에서 덮어 드릴 수 있을지 모르겠습니다.” 수화기 너머로 정태민의 짧고 서늘한 침묵이 흘렀다. 대기열의 비극을 넘어, 이제 오라클-S의 진짜 심장부인 ‘이산사건 시뮬레이션’의 문을 열 차례였다. 서준은 차가운 봄바람 속으로 패딩 주머니에 든 민호의 노란 고무공을 다시 한번 꽉 쥐며 공덕동 4층 연구실로 발걸음을 재촉했다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 11화 핵심 정리 (주유소 정규확률변수 call normal(nseed, nmean, stdev, liters) · M/M/1 대기행렬 이론(λ, μ, ρ < 1))</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>주유소 정규확률변수 호출</strong>: <code>call normal(nseed, nmean, stdev, liters)</code>. 난수 시드(<code>nseed</code>), 평균(<code>nmean</code>), 표준편차(<code>stdev</code>)를 입력하면 종 모양의 정규분포를 따르는 소비량(<code>liters</code>)을 생성한다.</li>
+          <li><strong>대기행렬 이론 (M/M/1)</strong>: 도착률 <code>λ</code>(단위 시간당 도착 수), 서비스율 <code>μ</code>(단위 시간당 처리 수)일 때, <strong>이용률(트래픽 밀도) <code>ρ = λ / μ</code></strong>.</li>
+          <li><strong>시스템 안정 조건</strong>: 반드시 <strong><code>ρ &lt; 1</code> (즉 <code>λ &lt; μ</code>)</strong>이어야 대기열이 무한대로 발산하지 않고 안정 상태에 도달한다. 안정 상태에서 시스템 내 평균 고객 수는 <code>L = ρ / (1 - ρ)</code>다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제11화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 11화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep10.html">← 이전 화 (10화)</a>
+      <a class="btn btn-primary" href="ep12.html">다음 화 (12화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제11화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2018-2 / 2019-2 기말 기출 (54/55번)",
+    "stemHtml": "주유소 정규분포 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 평균(연료탱크 평균)</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>liters</code>",
+      "<code>nseed</code>",
+      "<code>nmean</code>",
+      "<code>stdev</code>"
+    ],
+    "answer": 2,
+    "okMsg": "nmean = normal mean (정규분포 평균)!",
+    "explanationHtml": "<code>nmean</code>이 정규분포 평균, <code>stdev</code>가 표준편차, <code>liters</code>가 생성된 급유량입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (49번)",
+    "stemHtml": "단일 창구 주유소 시뮬레이션에서 <strong>연료탱크가 평균 18ℓ, 표준편차 2인 정규분포</strong>를 따를 때, 급유량 <code>liters</code>를 생성하는 빈칸 호출문은?",
+    "choices": [
+      "<code>call random(nseed, nmean, U)</code>",
+      "<code>call random(nseed, nmean, stdev, liters)</code>",
+      "<code>call normal(nseed, nmean, stdev, liters)</code>",
+      "<code>call normal(nseed, prarr, stdev, liters)</code>"
+    ],
+    "answer": 2,
+    "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
+    "explanationHtml": "정규분포 난수 생성은 <code>call normal(nseed, nmean, stdev, liters)</code>로 호출합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2018-2 기말 기출 (55번)",
+    "stemHtml": "위 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 표준편차</strong>를 나타내는 변수는?",
+    "choices": [
+      "<code>liters</code>",
+      "<code>nseed</code>",
+      "<code>nmean</code>",
+      "<code>stdev</code>"
+    ],
+    "answer": 3,
+    "okMsg": "stdev = standard deviation (표준편차)!",
+    "explanationHtml": "<code>stdev</code>는 연료탱크 용량의 표준편차를 전달하는 매개변수입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "최종 모의고사 (2017-2 #49)",
+    "stemHtml": "주유소 대기행렬에서 연료탱크가 정규분포를 따를 때 급유량 <code>liters</code>를 생성하는 호출문은?",
+    "choices": [
+      "<code>call random(nseed, nmean, U)</code>",
+      "<code>call poissn(nseed, nmean, liters)</code>",
+      "<code>call normal(nseed, nmean, stdev, liters)</code>",
+      "<code>call expon(nseed, nmean, liters)</code>"
+    ],
+    "answer": 2,
+    "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
+    "explanationHtml": "평균 <code>nmean</code>, 표준편차 <code>stdev</code>를 넘겨 <code>liters</code>를 생성합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "주유소 시뮬레이션에서 차량의 급유량 <code>liters</code>가 평균 <code>20ℓ</code>, 표준편차 <code>4ℓ</code>인 정규분포 <code>N(20, 4²)</code>를 따르고, 봉사시간이 <code>tpump = 1.0 + liters / 7.0</code>(분)으로 계산된다. 생성된 표준정규난수가 <code>Z = -1.5</code>일 때, 이 차량의 봉사시간 <code>tpump</code>는?",
+    "choices": [
+      "2.0분",
+      "5.0분",
+      "4.0분",
+      "3.0분"
+    ],
+    "answer": 3,
+    "okMsg": "liters = 20 + 4×(-1.5) = 14ℓ → tpump = 1.0 + 14/7 = 3.0분입니다!",
+    "explanationHtml": "정규변환 공식 <code>X = μ + σZ</code>에 따라 <code>liters = 20 + 4 × (-1.5) = 14</code>ℓ입니다. 이를 봉사시간 식에 대입하면 <code>tpump = 1.0 + 14 / 7.0 = 3.0</code>분이 됩니다."
+  },
+  {
+    "source": "[중·응용] EP.10 응용",
+    "stemHtml": "단일 창구 M/M/1 이산사건 주 프로그램에서 <code>marrvt = 4.0</code>(분), <code>mservt = 3.0</code>(분), <code>totarr = 600</code>(명)으로 설정했다. 이 시스템의 이론적 창구 이용률(트래픽 강도 ρ)과 600명 도착까지의 대략적 예상 시뮬레이션 시간은?",
+    "choices": [
+      "ρ = 0.75, 예상 시간 약 1,800분",
+      "ρ = 0.25, 예상 시간 약 1,200분",
+      "ρ = 1.33, 예상 시간 약 2,400분",
+      "ρ = 0.75, 예상 시간 약 2,400분"
+    ],
+    "answer": 3,
+    "okMsg": "ρ = mservt / marrvt = 3.0 / 4.0 = 0.75, 총 예상 시간 ≈ 600 × 4.0 = 2,400분!",
+    "explanationHtml": "도착률 λ = 1/4, 봉사률 μ = 1/3이므로 트래픽 강도 ρ = λ/μ = <code>mservt / marrvt</code> = 3.0/4.0 = <strong>0.75</strong>입니다. 평균 도착 간격이 4분이므로 600명이 도착하는 데 걸리는 기대 시간은 <code>600 × 4.0 = 2,400분</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "도착률 <code>λ = 12명/시간</code>, 서비스율 <code>μ = 15명/시간</code>인 <strong>M/M/1</strong> 대기행렬 시스템의 정상상태에서 평균 대기열 고객 수 <code>L_q</code>와 평균 대기열 대기시간 <code>W_q</code>(분)는?",
+    "choices": [
+      "L_q = 4.0명,  W_q = 20분",
+      "L_q = 2.4명,  W_q = 12분",
+      "L_q = 3.2명,  W_q = 16분",
+      "L_q = 3.2명,  W_q = 20분"
+    ],
+    "answer": 2,
+    "okMsg": "ρ=0.8 → Lq = 0.64/0.2 = 3.2명, Wq = 3.2/12시간 = 16분!",
+    "explanationHtml": "이용률 <code>ρ = λ/μ = 12/15 = 0.8</code>입니다.<br>• <code>L_q = ρ²/(1-ρ) = 0.64/0.2 = 3.2명</code><br>• <code>W_q = L_q/λ = 3.2/12시간 = 3.2 × 5 = 16분</code> (참고: <code>L = 4명, W = 20분</code>).",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "이용률 <code>ρ = 0.6</code>인 정상상태 <strong>M/M/1</strong> 시스템에서 ① 시스템이 완전히 비어 있을 확률 <code>P_0</code>와 ② 시스템 내 고객이 정확히 2명일 확률 <code>P_2</code>의 조합으로 옳은 것은?",
+    "choices": [
+      "P_0 = 0.6,  P_2 = 0.216",
+      "P_0 = 0.4,  P_2 = 0.360",
+      "P_0 = 0.6,  P_2 = 0.144",
+      "P_0 = 0.4,  P_2 = 0.144"
+    ],
+    "answer": 3,
+    "okMsg": "P_0 = 1 - 0.6 = 0.4, P_2 = (1 - 0.6)×0.6² = 0.144!",
+    "explanationHtml": "M/M/1 정상상태 확률 공식 <code>P_n = (1-ρ)ρ^n</code>을 적용하면 <code>P_0 = 1 - 0.6 = 0.4</code>, <code>P_2 = 0.4 × 0.36 = 0.144</code>입니다."
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
+    "choices": [
+      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
+      "ρ = 1 (즉, λ = μ)",
+      "ρ > 1 (즉, λ > μ)",
+      "ρ < 1 (즉, λ < μ)"
+    ],
+    "answer": 3,
+    "okMsg": "도착률이 봉사율보다 엄격히 작아야(ρ < 1) 대기열이 무한히 폭증하지 않고 안정됩니다!",
+    "explanationHtml": "<code>ρ ≥ 1</code>이면 평균적으로 창구가 처리하는 속도보다 고객이 같거나 더 빠르게 도착하므로, 시간이 지날수록 대기열 길이가 무한대로 발산하여 정상상태 분포가 존재하지 않습니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "M/M/1 대기행렬에서 지수분포가 갖는 <strong>무기억성(Memoryless Property)</strong>에 대한 설명으로 가장 알맞은 것은?",
+    "choices": [
+      "창구가 이전 고객의 이름을 기억하지 못한다.",
+      "시뮬레이션이 끝나면 모든 통계 변수가 자동으로 0이 된다.",
+      "시간이 지날수록 남은 봉사시간의 평균이 반드시 선형적으로 감소한다.",
+      "이미 일정 시간 t만큼 경과했더라도, 앞으로 남은 시간이 특정 기간 s를 초과할 확률은 처음 시작할 때와 동일하다."
+    ],
+    "answer": 3,
+    "okMsg": "P(T > t + s | T > t) = P(T > s)가 바로 지수분포의 무기억성입니다!",
+    "explanationHtml": "지수분포는 <code>P(T > t + s | T > t) = P(T > s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

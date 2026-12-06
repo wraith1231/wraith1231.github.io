@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화 단일 창구 앞의 붉은 줄 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제5화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제5화. 단일 창구 앞의 붉은 줄</h1>
+      <p class="ep-subtitle">단일창구 대기행렬 입문 · 도착(Arrival) · 대기열(Queue) · 서비스(Service) · 출발(Departure)</p>
+    </header>
+
+    <article class="story-card">
+<p>새벽 여섯 시, 밤새 내린 비가 그친 뒤 짙은 물안개가 서울시립병원 뒤편 주차장 계단을 감싸고 있었다. 강서준이 검은 패딩 깃을 세우고 계단 2층 난간에 도착했을 때, 입사 동기 이민호가 담배도 피우지 않으면서 빈 라이터만 딸깍이며 초조하게 서성이고 있었다.</p>
+
+<p>“서준아, 왔냐? 뒤 따라온 사람 없지?”</p>
+
+<p>“없어. 버스 두 번 갈아타고 골목으로 걸어왔어.” 서준이 숨을 고르며 물었다. “민호야, 너 얼굴이 왜 그렇게 하얘? 밤새 한숨도 못 잤어?”</p>
+
+<p>“잘 수가 있냐.” 민호가 계단 창문 밖 아래쪽을 턱으로 가리켰다. “저기 응급실 진입로 좀 내려다봐. 지금 네 눈으로 직접 보라고 일부러 여기로 부른 거야.”</p>
+
+<p>서준이 난간 너머로 고개를 내밀었다. 뿌연 새벽 안개 아래, 시립병원 응급실 입구 차선에 붉은 경광등을 켠 119 구급차 네 대가 앞뒤로 꼼짝 못 하고 길게 줄을 서 있었다. 응급실 환자 반입 창구는 원래 1번과 2번 두 곳이 나란히 있었는데, 2번 창구 셔터에는 ‘오라클-S 방역 지침에 따른 임시 폐쇄’라는 노란 테이프가 엑스 자로 붙어 있었다. 결국 모든 구급차가 1번 단일 창구 하나만 바라보며 끝없이 대기하고 있는 꼴이었다.</p>
+
+<p>“저게 뭐야?” 서준의 미간이 좁아졌다. “어제 서혜린 과장님이 청운 3동 환자도 다 받겠다고 하셨는데, 왜 2번 창구 셔터가 내려가 있어?”</p>
+
+<p>“어젯밤에 구청 재난담당관하고 14층 오현주 본부장 쪽에서 시설 점검 명목으로 2번 창구 전원을 강제로 끊어 버렸대.” 민호가 주머니에서 작은 검은색 외장하드를 꺼내 서준의 손바닥에 꾹 쥐여 주었다. “그리고 내가 어제 예측원 내부 서버에서 빼낸 오라클-S 응급실 대기열 모델 원본이 저 안에 다 들어 있어. 너, 대기행렬 시뮬레이션 기초 구조 기억나지?”</p>
+
+<p>“주유소에 주유기가 딱 한 대뿐인 단일창구 대기행렬 말이야?”</p>
+
+<p>“그래, 정확히 그거야.” 민호가 난간을 짚으며 씁쓸하게 웃었다. “시뮬레이션에서 제일 기본이 되는 단일창구 대기행렬은 딱 네 박자로 돌아가잖아. 첫째, 구급차나 손님이 창구에 도착한다. 둘째, 창구가 이미 다른 환자를 보고 있으면 뒤로 줄을 서서 기다린다. 그게 대기열이지. 셋째, 앞사람 서비스가 끝나서 창구가 비면 줄 맨 앞에 서 있던 사람이 들어가 처치를 받는다. 넷째, 처치가 끝나면 창구를 비우고 출발한다.”</p>
+
+<p>서준이 아래쪽 응급실 진입로를 다시 내려다보았다. 마침 맨 앞 구급차에서 들것이 내려져 1번 창구 안으로 들어가자, 뒤에 서 있던 세 대의 구급차가 겨우 한 칸씩 앞으로 굼뜨게 움직였다. 바로 그 뒤로 다섯 번째 구급차가 사이렌을 울리며 또 진입로 끝에 합류했다.</p>
+
+<p>“저렇게 창구가 하나뿐이면… 환자 도착 속도가 처치 속도에 조금만 가까워져도 뒤에 서는 줄이 눈덩이처럼 불어나잖아.”</p>
+
+<p>“맞아. 현실 응급실은 원래 창구가 두 개인데, 오라클-S 시뮬레이션 설정 파일에서는 청운 3동 인근 응급실 창구 개수를 아예 1개짜리 단일창구로 강제 고정해 뒀더라.” 민호의 목소리가 낮고 사납게 가라앉았다. “그래 놓고 시뮬레이션을 돌려서 ‘청운 3동 구급차 대기열 붕괴 임박, 의료 마비 확률 90퍼센트 이상’이라는 보고서를 찍어 낸 거야. 그리고 진짜로 2번 창구 셔터까지 내려서 자기들 예측이 맞는 것처럼 현실을 억지로 구겨 맞추고 있고!”</p>
+
+<p>서준의 손아귀에 쥔 외장하드 모서리가 손바닥을 아프게 파고들었다.</p>
+
+<p>“미친 놈들… 모델을 현실에 맞추는 게 아니라, 가짜 모델에 맞추려고 멀쩡한 응급실 창구를 닫아 버렸다고? 그 안에 타 있는 사람들 목숨은 어쩌고?”</p>
+
+<p>“그 인간들 눈엔 사람 목숨이 아니라 청운 3동 재개발 땅값만 보이니까.” 민호가 손목시계를 힐끗 보더니 초조하게 뒤를 돌아보았다. “서준아, 나 이제 들어가 봐야 해. 어제 야간 당직 근무자 명단에 내 이름 올라가 있어서 너무 오래 비우면 의심받아. 저 외장하드 암호는 네 생일 네 자리 뒤에 01 붙인 거야. 한지혁 교수님한테 가져가서 코드 변수부터 싹 다 뜯어봐.”</p>
+
+<p>민호가 계단 아래로 두 걸음 내려가려던 바로 그 순간이었다. 1층 주차장 출입구 쪽에서 찢어질 듯한 타이어 마찰음과 함께 검은 승합차 한 대가 급정거했다. 차 문이 열리자마자 국립도시예측원 보안 완장을 찬 직원 두 명과, 안경 너머로 붉게 충혈된 눈을 번뜩이는 조민석 대리가 뛰어내렸다.</p>
+
+<p>“저기 있다! 계단 2층 창문! 이민호 주임이랑 강서준이야! 절대 놓치지 마!”</p>
+
+<p>조민석의 날카로운 고함이 새벽 주차장을 갈랐다. 어젯밤 기지국 로그와 차량 번호판 추적 알고리즘을 밤새 돌려 기어이 민호의 차를 찾아낸 것이다. 민호가 욕설을 짧게 내뱉으며 서준의 등을 위층 방향으로 세게 떠밀었다.</p>
+
+<p>“서준아, 너는 3층 연결 통로 타고 본관 응급실 쪽으로 빠져나가! 서혜린 과장님 있는 쪽으로 가면 보안팀도 함부로 못 쳐들어와! 외장하드 절대 뺏기지 마!”</p>
+
+<p>“야, 이민호! 너 혼자 밑으로 내려가면 잡히잖아! 같이 위로 뛰자!”</p>
+
+<p>“같이 뛰면 둘 다 잡혀! 나 차 키 여기 있으니까 주차장 반대편으로 유인해서 빠질게. 빨리 뛰어, 이 멍청아!”</p>
+
+<p>민호가 뒤도 돌아보지 않고 1층 철문을 발로 차고 주차장 기둥 사이로 몸을 날렸다. “이민호 잡아라!” 조민석과 보안 직원들이 일제히 민호의 뒤를 쫓아 우르르 몰려갔다. 서준은 잠시 이를 악물었다가, 민호가 목숨 걸고 넘겨준 검은 외장하드를 패딩 안주머니에 깊숙이 찔러 넣고 3층 연결 통로로 전력 질주했다.</p>
+
+<p>본관 3층 연결 통로 문을 밀고 들어선 순간, 야간 당직을 마치고 텀블러를 들고 나오던 서혜린 과장이 서준과 정면으로 마주쳤다. 거친 숨을 몰아쉬는 서준의 얼굴을 알아본 서혜린이 눈을 크게 떴다.</p>
+
+<p>“강서준 주임님? 여긴 어떻게… 잠깐, 뒤에서 뛰는 소리 들리는데요?”</p>
+
+<p>“과장님, 어제 밤에 2번 응급 반입 창구 셔터 내린 거 구청이랑 예측원 14층 합작입니다! 단일창구 대기행렬 모델에 맞추려고 멀쩡한 창구 하나를 일부러 닫아 놓은 거예요!” 서준이 숨을 헐떡이며 외장하드가 든 안주머니를 짚었다. “이 안에 원본 로그가 있습니다. 지금 보안팀이 쫓아오는데 잠깐만—”</p>
+
+<p>서혜린은 1초도 망설이지 않고 복도 옆에 세워 둔 대형 세탁물 운반 카트 뒤쪽 비상 엘리베이터 버튼을 꾹 눌렀다.</p>
+
+<p>“타세요. 지하 1층 장례식장 옆 직원 출구로 바로 내려갑니다. 거긴 외부 카메라 없어요. 저도 오늘 아침 병원장님께 2번 창구 강제 폐쇄 항의서 정식으로 올리겠습니다. 꼭 진실 밝혀 주세요.”</p>
+
+<p>닫히는 엘리베이터 문 틈새로, 복도 끝에서 달려온 보안 직원을 향해 “방금 이쪽으로 아무도 안 지나갔는데요?”라고 태연하게 대꾸하는 서혜린의 뒷모습이 보였다.</p>
+
+<p>한편, 주차장 기둥 사이를 지그재그로 빠져나가며 좁은 담장을 뛰어넘던 민호는, 그만 철제 펜스 모서리에 겉옷 주머니가 찢어지면서 안에 들어 있던 예측원 출입증과 선불 대포폰을 아스팔트 바닥에 떨어뜨리고 말았다. 뒤돌아 주울 틈도 없이 보안 직원의 손이 코앞까지 뻗어 오자, 민호는 펜스 너머 골목길로 몸을 던져 간신히 시야에서 사라졌다.</p>
+
+<p>거친 숨을 몰아쉬며 펜스 앞에 멈춰 선 조민석이 바닥에 떨어진 민호의 출입증과 대포폰을 천천히 집어 들었다. 화면이 금 간 대포폰에는 방금 전까지 서준과 주고받은 짧은 암호 문자가 그대로 남아 있었다. 조민석의 입꼬리가 히스테리적으로 비틀렸다.</p>
+
+<p>“…이민호 주임. 네가 내부 유출자였구나. 출입증까지 친절하게 흘리고 가 주시니, 14층 차장님께 보고드릴 선물이 아주 근사하겠네.”</p>
+
+<p>삼십 분 뒤, 14층 차장실 테이블 위에 민호의 출입증과 깨진 대포폰이 놓였다. 정태민 차장이 느긋하게 커피를 저으며 옆자리의 신재원 포털 국장을 돌아보았다.</p>
+
+<p>“신 국장님, 마침 아주 좋은 먹잇감이 굴러떨어졌습니다. 강서준 혼자 몰아세우기엔 명분이 좀 약했는데, 내부 데이터 수집관 이민호가 기밀을 빼돌려 청운 3동 조작에 가담했다는 ‘예측원 내부 사보타주 조직’ 프레임을 얹으면 어떨까요?”</p>
+
+<p>“훌륭합니다, 차장님. 오늘 저녁 메인 뉴스에 이민호 주임 실명과 동선부터 띄우죠. 분노한 대중이 알아서 두 사람을 쫓아 줄 겁니다.”</p>
+
+<p>같은 시각, 시립병원 본관 로비를 빠져나와 공덕동으로 향하는 첫차 버스에 올라탄 서준은 떨리는 손으로 안주머니 속 외장하드를 만졌다. 민호가 출입증과 대포폰을 잃어버렸다는 사실을 아직 알지 못한 채, 창밖으로 멀어지는 붉은 구급차 행렬을 보며 주먹을 꽉 쥐었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 5화 핵심 정리 (단일창구 대기행렬 입문 · 도착(Arrival) · 대기열(Queue) · 서비스(Service) · 출발(Departure))</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>단일창구 대기행렬(Single-Server Queueing)</strong>: 주유기 1대짜리 주유소나 접수 창구 1개짜리 응급실처럼, 서비스 창구가 <strong>단 1개</strong>뿐인 대기 시스템이다.</li>
+          <li><strong>대기행렬의 4박자 흐름</strong>: ① <code>도착(Arrival)</code> → ② 창구가 바쁘면 줄 서기(<code>대기열 Queue</code>, 선입선출 FIFO) → ③ 창구가 비면 처치 시작(<code>서비스 Service</code>) → ④ 처치 완료 후 퇴장(<code>출발 Departure</code>).</li>
+          <li><strong>핵심 직관</strong>: 도착하는 차량(환자)의 평균 속도가 창구의 처리 능력에 가까워지거나 넘어서면, 대기 줄과 대기시간은 직선이 아니라 폭발적으로 길어진다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제5화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 5화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep04.html">← 이전 화 (4화)</a>
+      <a class="btn btn-primary" href="ep06.html">다음 화 (6화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제5화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "choices": [
+      "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
+      "봉사가 끝난 고객을 대기열에서 제거한다.",
+      "시뮬레이션 종료 시간을 1분 연장한다.",
+      "난수 초기값을 1 증가시킨다."
+    ],
+    "answer": 0,
+    "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",
+    "explanationHtml": "<code>U[0,1)</code>이 <code>prarr * tstep</code>보다 작을 확률로 고객 도착 사건을 발생시켜 대기열과 총 도착 수를 1 늘립니다."
+  },
+  {
+    "source": "7강 핵심 예상",
+    "stemHtml": "대기행렬 규율 중 먼저 도착한 고객이 먼저 서비스를 받는 가장 기본적인 방식은?",
+    "choices": [
+      "FIFO (FCFS)",
+      "LIFO (LCFS)",
+      "SIRO",
+      "PRI"
+    ],
+    "answer": 0,
+    "okMsg": "FIFO (First-In First-Out) = FCFS (First-Come First-Served)!",
+    "explanationHtml": "선착순 봉사 규율은 <strong>FIFO(FCFS)</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·코드] 4강 추적",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
+    "choices": [
+      "(1, 2, 4)",
+      "(2, 2, 5)",
+      "(2, 1, 4)",
+      "(3, 1, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "t=1:(1,2,2) → t=2:(3,1,3) → t=3:(2,2,5)!",
+    "explanationHtml": "<code>t=1</code>: 도착→<code>q=2</code>, <code>tpump=1</code>, <code>totque=2</code>.<br><code>t=2</code>: 미도착→<code>q=2</code>, <code>tpump=0</code>→봉사개시(<code>q=1, tpump=3</code>), <code>totque=3</code>.<br><code>t=3</code>: 도착→<code>q=2</code>, <code>tpump=2</code>, <code>totque=5</code>. 최종 <strong>(2, 2, 5)</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "도착률 <code>λ = 12명/시간</code>, 서비스율 <code>μ = 15명/시간</code>인 <strong>M/M/1</strong> 대기행렬 시스템의 정상상태에서 평균 대기열 고객 수 <code>L_q</code>와 평균 대기열 대기시간 <code>W_q</code>(분)는?",
+    "choices": [
+      "L_q = 4.0명,  W_q = 20분",
+      "L_q = 2.4명,  W_q = 12분",
+      "L_q = 3.2명,  W_q = 16분",
+      "L_q = 3.2명,  W_q = 20분"
+    ],
+    "answer": 2,
+    "okMsg": "ρ=0.8 → Lq = 0.64/0.2 = 3.2명, Wq = 3.2/12시간 = 16분!",
+    "explanationHtml": "이용률 <code>ρ = λ/μ = 12/15 = 0.8</code>입니다.<br>• <code>L_q = ρ²/(1-ρ) = 0.64/0.2 = 3.2명</code><br>• <code>W_q = L_q/λ = 3.2/12시간 = 3.2 × 5 = 16분</code> (참고: <code>L = 4명, W = 20분</code>).",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "단일 창구(FIFO)에 고객 4명이 아래와 같이 도착해 서비스를 받는다. 모든 고객의 <strong>총 대기시간</strong>과 서버의 <strong>총 유휴시간</strong>은? (시각 0 시작)<br><br><code>고객1: 도착 0, 서비스 4 | 고객2: 도착 2, 서비스 3 | 고객3: 도착 5, 서비스 2 | 고객4: 도착 11, 서비스 3</code>",
+    "choices": [
+      "총 대기시간 = 2,  총 유휴시간 = 4",
+      "총 대기시간 = 4,  총 유휴시간 = 2",
+      "총 대기시간 = 4,  총 유휴시간 = 0",
+      "총 대기시간 = 6,  총 유휴시간 = 2"
+    ],
+    "answer": 1,
+    "okMsg": "대기: 0+2+2+0 = 4, 유휴: 고객3 종료(9)~고객4 도착(11) = 2!",
+    "explanationHtml": "• 고객1: 0~4 (대기0, 유휴0)<br>• 고객2: 4~7 (대기 4-2=2)<br>• 고객3: 7~9 (대기 7-5=2)<br>• 고객4: 11~14 (유휴 11-9=2, 대기0)<br>따라서 총 대기시간 <strong>4</strong>, 총 유휴시간 <strong>2</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (43번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 시간당 15명 도착 시 <code>prarr = 0.25</code>로 설정할 때, <strong>고객의 도착 비율</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>tstep</code>",
+      "<code>prarr</code>",
+      "<code>seed</code>",
+      "<code>mean</code>"
+    ],
+    "answer": 1,
+    "okMsg": "prarr = 분당 고객 도착 비율 (15명/60분 = 0.25)!",
+    "explanationHtml": "<code>prarr</code>(probability of arrival)은 단위 시간(1분)당 고객 도착 비율을 나타냅니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (44번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>지금까지 도착한 총 고객의 수</strong>를 표현하는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>totarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 2,
+    "okMsg": "totarr = total arrivals (누적 도착 고객 수)!",
+    "explanationHtml": "고객이 도착할 때마다 <code>totarr = totarr + 1</code>로 증가시키는 변수가 총 도착 고객 수입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (45번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>고객의 봉사시간(남은 서비스 시간)</strong>을 표현하는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>totarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 3,
+    "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
+    "explanationHtml": "<code>tpump</code>는 창구(주유기)에서 현재 고객에게 남은 봉사시간을 저장하며 매 스텝 <code>tstep</code>만큼 감소합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "고객 도착 상태가 <strong>시간당 평균 30명</strong>이고 <code>tstep = 1</code>(분)일 때, <code>prarr</code>의 초기값은?",
+    "choices": [
+      "<code>0.5</code> (1/2)",
+      "<code>0.33</code> (1/3)",
+      "<code>0.25</code> (1/4)",
+      "<code>0.2</code> (1/5)"
+    ],
+    "answer": 0,
+    "okMsg": "30명 / 60분 = 0.5!",
+    "explanationHtml": "시간당 30명이므로 1분당 도착 비율은 <code>30 / 60 = 0.5 (1/2)</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
+    "choices": [
+      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
+      "ρ = 1 (즉, λ = μ)",
+      "ρ > 1 (즉, λ > μ)",
+      "ρ < 1 (즉, λ < μ)"
+    ],
+    "answer": 3,
+    "okMsg": "도착률이 봉사율보다 엄격히 작아야(ρ < 1) 대기열이 무한히 폭증하지 않고 안정됩니다!",
+    "explanationHtml": "<code>ρ ≥ 1</code>이면 평균적으로 창구가 처리하는 속도보다 고객이 같거나 더 빠르게 도착하므로, 시간이 지날수록 대기열 길이가 무한대로 발산하여 정상상태 분포가 존재하지 않습니다.",
+    "explainDiagram": "sim_queue_single"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

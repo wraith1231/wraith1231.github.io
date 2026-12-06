@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제6화 여덟 개의 변수, 하나의 병목 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="6">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제6화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제6화. 여덟 개의 변수, 하나의 병목</h1>
+      <p class="ep-subtitle">단일창구 대기행렬 핵심 변수 8종(tstep · prarr · seed · mean · queue · totque · totarr · tpump)</p>
+    </header>
+
+    <article class="story-card">
+<p>오전 일곱 시 사십 분. 공덕동 4층 연구실 문을 벌컥 열고 들어선 강서준이 젖은 패딩 안주머니에서 검은 외장하드를 꺼내 책상 위에 툭 올려놓았다. 소파에서 막 일어나 기지개를 켜던 차유진이 눈을 동그랗게 떴다.</p>
+
+<p>“어? 주임님, 새벽부터 어디 갔다 왔어요? 땀이 비 오듯 쏟아지네! 그 검은 건 또 뭐예요?”</p>
+
+<p>“동기 이민호가 시립병원 주차장에서 목숨 걸고 넘겨준 오라클-S 응급실 대기행렬 원본 로그예요. 보안팀이랑 조민석 대리가 쫓아와서 간신히 빠져나왔어요.” 서준이 숨을 몰아쉬며 민호에게 문자를 보냈지만, 읽음 표시가 뜨지 않았다. “민호가 유인하느라 반대편으로 뛰었는데 아직 연락이 없네요. 일단 이것부터 빨리 엽시다. 암호는 제 생일 네 자리 뒤에 01이에요.”</p>
+
+<p>차유진이 번개처럼 케이블을 꽂아 암호를 풀자, 화면에 수백 줄짜리 C 스타일 시뮬레이션 소스 코드와 실행 파라미터 파일이 한꺼번에 쏟아져 나왔다. 구석에서 믹스커피를 타고 있던 한지혁 교수가 슬리퍼를 끌며 다가와 모니터를 들여다보더니 코웃음을 쳤다.</p>
+
+<p>“허, 오라클-S 최첨단 국가 플랫폼이라더니, 속을 까 보니까 교과서에 나오는 단일창구 주유소 대기행렬 코드 그대로 갖다 베껴 썼구먼. 변수 이름까지 안 바꿨네, 이 게으른 놈들.”</p>
+
+<p>서준이 화면에 빼곡히 적힌 영문 약어들을 보며 미간을 찌푸렸다.</p>
+
+<p>“교수님, 저는 예측원에서도 결정적 모델만 만져서 이 대기행렬 변수들이 한눈에 안 들어옵니다. tstep, prarr, tpump, totque… 이게 각각 무슨 뜻입니까?”</p>
+
+<p>“이름만 어렵지, 주유소 알바생 머릿속이랑 똑같아. 딱 여덟 개만 알면 이 코드 전체가 투명 유리처럼 다 보인다.” 한지혁이 커피 스틱으로 모니터 상단 변수 선언부를 하나씩 톡톡 짚었다.</p>
+
+<p>“먼저 시계부터 보자. tstep은 시뮬레이션 시계가 한 번에 째깍 움직이는 시간 단위야. 1분이면 1분마다 한 번씩 창구 상황을 체크하지. 전체 종료 시간은 tlimit이고. 그다음 prarr은 그 1분 동안 새 구급차나 손님이 도착할 확률이다. 예를 들어 prarr이 0.25면 1분마다 25퍼센트 확률로 구급차가 한 대 들어온다는 뜻이지.”</p>
+
+<p>“그럼 seed랑 mean은요?” 차유진이 옆에서 수첩에 받아 적으며 물었다.</p>
+
+<p>“seed는 난수 주사위를 처음 굴릴 때 넣는 초기 씨앗값이고, mean은 환자 한 명을 처치하거나 차 한 대에 기름 넣는 데 걸리는 평균 서비스 시간이다. 이제 제일 중요한 상태 변수 네 개를 봐라.”</p>
+
+<p>한지혁의 손끝이 루프 안쪽 핵심 변수 네 개를 짚었다.</p>
+
+<p>“첫째, queue. 지금 이 순간 창구 앞에 실제로 줄 서서 기다리고 있는 사람 수다. 둘째, totque. 시뮬레이션이 1분씩 흘러갈 때마다 그 시각에 줄 서 있던 queue 값을 계속 누적해서 더한 총합이야. 셋째, totarr. 시뮬레이션 시작부터 끝까지 도착한 전체 손님 수. 그리고 마지막 넷째가 제일 자주 헷갈리는 tpump다. 펌프, 그러니까 창구에 남아 있는 잔여 서비스 시간이야.”</p>
+
+<p>서준이 고개를 끄덕이며 코드를 따라 읽었다.</p>
+
+<p>“아! tpump가 0보다 크면 창구가 아직 앞사람 처치 중이라 바쁘다는 뜻이고, 1분 지날 때마다 tpump에서 tstep을 빼서 0 이하가 되면 비로소 창구가 비는 거군요! 창구가 비었을 때 queue에 기다리는 사람이 있으면 한 명 들여보내고, queue를 1 줄이면서 새 서비스 시간을 tpump에 채워 넣는 구조네요!”</p>
+
+<p>“머리 빨리 돌아가네, 강 주임.” 한지혁이 만족스럽게 턱을 문질렀다. “자, 이제 이민호가 빼 온 청운 3동 파라미터 파일이랑, 원래 시립병원 실제 현장 통계표를 나란히 띄워 봐. 어디에 칼을 댔는지 바로 보일 거다.”</p>
+
+<p>차유진이 두 파일을 화면 좌우로 갈라 띄운 순간, 서준의 눈이 차갑게 번뜩였다.</p>
+
+<p>“여기 보세요! 실제 시립병원 응급실의 1분당 구급차 도착 확률 prarr은 0.14, 환자 한 명 평균 처치 시간 mean은 4.2분입니다. 그런데 오라클-S 청운 3동 파일에는 prarr을 0.26으로 거의 두 배 부풀려 놓고, 평균 서비스 시간 mean도 6.8분으로 조작해 뒀습니다! 거기다 창구도 1개짜리 단일창구로 묶어 놨으니… tpump가 0으로 내려가기도 전에 구급차가 계속 쏟아져 들어와서 queue랑 totque가 천장까지 치솟을 수밖에 없잖아요!”</p>
+
+<p>“진짜 악질이네.” 차유진이 혀를 내둘렀다. “도착 확률 높이고, 처치 시간 늘리고, 창구 하나 닫아 놓고는 ‘봐라, 청운 3동 응급실 마비됐다!’고 전국에 속보를 때렸단 거잖아요!”</p>
+
+<p>바로 그때였다. 조용하던 4층 복도에서 또각, 또각 규칙적인 하이힐 소리가 들려오더니, 연구실 문이 세 번 절도 있게 두드려졌다. 세 사람의 몸이 동시에 굳었다. 차유진이 재빨리 외장하드 케이블을 뽑으려는데, 문 너머에서 서늘하고 고압적인 여성의 목소리가 들렸다.</p>
+
+<p>“문 여세요, 강서준 주임. 한지혁 교수님도 안에 계신 거 다 알고 왔습니다. 국립도시예측원 감사실장 대행 박소연입니다.”</p>
+
+<p>서준이 깜짝 놀라 한지혁을 쳐다보았다. “감사실 박소연 팀장님? 보안팀 데리고 오신 거 아닙니까?!”</p>
+
+<p>“보안팀이랑 같이 왔으면 노크 대신 문부터 땄겠죠. 10초 안에 안 열면 그냥 돌아갑니다.” 문밖의 목소리는 얼음처럼 차분하고 일관되었다.</p>
+
+<p>한지혁이 잠시 눈을 가늘게 뜨다가 고개를 끄덕였다. 서준이 조심스럽게 문을 열자, 단정한 검은 정장 차림의 박소연이 서류 가방 하나만 든 채 홀로 서 있었다. 그녀는 방 안을 한 번 훑어보더니, 어지러운 책상 위 컵라면 용기를 보고 눈살을 미세하게 찌푸리며 안으로 들어섰다.</p>
+
+<p>“어제 제가 충고했죠, 강서준 주임. 14층 차장실 움직임이 이상하니 서명 올릴 때 원본 경로 확인하라고. 결국 자정에 크게 터졌군요.”</p>
+
+<p>“팀장님, 여긴 어떻게 찾아오셨습니까? 저 체포하러 오신 건가요?” 서준이 경계심을 풀지 않고 물었다.</p>
+
+<p>“착각하지 마세요. 전 강 주임 편도, 한 교수님 편도 아닙니다.” 박소연이 의자에 앉지도 않고 서서 냉정하게 서류 봉투 하나를 책상 위에 툭 내려놓았다. “어젯밤 정태민 차장이 감사실 결재도 건너뛰고 오라클-S 파라미터를 무단 변경했습니다. 게다가 오늘 아침엔 이민호 주임 출입증을 핑계로 감사실 서버 접근 권한까지 정지시켰더군요. 전 감사를 방해하는 인간은 차장이든 청장이든 용서 못 합니다. 이 건 제대로 털어서 정태민 차장 끌어내리면 다음 분기 감사실장 정식 발령은 제 몫이니까요.”</p>
+
+<p>차유진이 입을 쩍 벌리며 속삭였다. “우와, 정의감 1도 없고 순수하게 승진 욕심으로 오신 거네요? 오히려 믿음이 가는데?”</p>
+
+<p>“쓸데없는 잡담은 줄이죠.” 박소연이 차유진의 모니터를 차갑게 훑었다.</p>
+
+<p>“허, 박 팀장.” 한지혁이 팔짱을 끼며 삐딱하게 쏘아붙였다. “2년 전에 내가 한강변 침수 조작 감사실에 찔렀을 땐 서류도 안 보고 반려하더니, 이제 와서 감사실 권한 건드렸다고 여기까지 행차하셨나?”</p>
+
+<p>“그때는 한 교수님께서 증거 원본 대신 분노만 들고 오셨으니까요.” 박소연은 눈 하나 깜짝하지 않고 대꾸했다. “하지만 이번엔 다릅니다. 강서준 주임 손에 원본 로그가 있고, 제 손엔 14층 공식 브리핑 초안이 있으니까요. 단일창구 변수 여덟 개 조작한 것만으로는 국회나 언론을 못 뒤집습니다. 신재원 포털 국장이 ‘보수적 안전 기준을 적용했을 뿐’이라고 우기면 끝이니까요. 정태민 차장을 한 방에 날리려면, 오라클-S가 시민들에게 발표한 ‘평균 대기시간’ 수식 자체에 치명적인 계산 오류가 있다는 걸 증명해야 합니다.”</p>
+
+<p>박소연이 내려놓은 서류 봉투에서 붉은 도장이 찍힌 출력 결과표 한 장을 꺼내 펼쳤다. 표 하단에는 ‘청운 3동 응급실 평균 대기행렬 길이 aveque’와 ‘평균 대기시간 avgwt’ 숫자가 굵게 인쇄되어 있었다.</p>
+
+<p>“감사실에서 10분 전에 몰래 뽑아 온 14층 공식 브리핑 초안입니다. 2시간 뒤에 정태민 차장이 이 표를 들고 기자회견을 열 겁니다. 그 전에 이 평균 숫자에 어떤 함정이 숨어 있는지 찾아내세요. 그게 되면 제가 감사실 직권으로 기자회견장 질문권을 열어 드리죠.”</p>
+
+<p>서준과 한지혁의 시선이 동시에 박소연이 펼친 출력 결과표의 두 수식 위로 꽂혔다. 한편 그 시각, 시립병원 주차장에서 도망친 이민호는 다친 다리를 절뚝이며 낡은 고시원 방으로 숨어들어, 휴대폰을 잃어버린 채 불안하게 창밖 사이렌 소리를 듣고 있었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 6화 핵심 정리 (단일창구 대기행렬 핵심 변수 8종(tstep · prarr · seed · mean · queue · totque · totarr · tpump))</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>시간 제어 변수</strong>: <code>tstep</code>(시간 증가 단위, 예: 1분), <code>tlimit</code>(전체 시뮬레이션 종료 시간).</li>
+          <li><strong>도착·서비스 설정 변수</strong>: <code>prarr</code>(단위 시간당 도착 확률), <code>seed</code>(난수 초기 시드값), <code>mean</code>(평균 서비스 시간).</li>
+          <li><strong>상태·누적 추적 변수</strong>: <code>queue</code>(현재 줄 서 있는 대기자 수), <code>totque</code>(매 시각 누적된 총 대기 인원 합), <code>totarr</code>(도착한 총 손님 수), <code>tpump</code>(창구에 남아 있는 잔여 서비스 시간; 0 이하이면 창구 비어 있음).</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제6화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 6화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep05.html">← 이전 화 (5화)</a>
+      <a class="btn btn-primary" href="ep07.html">다음 화 (7화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제6화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "choices": [
+      "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
+      "봉사가 끝난 고객을 대기열에서 제거한다.",
+      "시뮬레이션 종료 시간을 1분 연장한다.",
+      "난수 초기값을 1 증가시킨다."
+    ],
+    "answer": 0,
+    "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",
+    "explanationHtml": "<code>U[0,1)</code>이 <code>prarr * tstep</code>보다 작을 확률로 고객 도착 사건을 발생시켜 대기열과 총 도착 수를 1 늘립니다."
+  },
+  {
+    "source": "2017-2 기말 기출 (42번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션 코드 <code>tstep=1, prarr=0.25, seed=35213, mean=4</code>에서 <strong>난수의 초기값</strong>을 나타내는 변수는?",
+    "choices": [
+      "<code>tstep</code>",
+      "<code>prarr</code>",
+      "<code>seed</code>",
+      "<code>mean</code>"
+    ],
+    "answer": 2,
+    "okMsg": "seed = 난수 초기값!",
+    "explanationHtml": "<code>seed = 35213</code>은 난수 발생기의 초기값(종자값)을 저장하는 변수입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 <code>if tpump == 0 and queue != 0</code> 조건이 참일 때 수행하는 동작은?",
+    "choices": [
+      "창구가 비었고 대기 고객이 있으므로 대기열에서 1명을 꺼내 새 봉사시간을 배정한다.",
+      "시뮬레이션을 즉시 종료한다.",
+      "대기 고객 수를 1 증가시킨다.",
+      "현재 시각을 0으로 초기화한다."
+    ],
+    "answer": 0,
+    "okMsg": "tpump == 0 (창구 비어 있음) & queue != 0 (대기자 있음) → queue-1, 새 봉사 시작!",
+    "explanationHtml": "창구가 비어 있고 기다리는 고객이 있으면 <code>queue = queue - 1</code> 후 <code>call poissn(seed, mean, p)</code>로 새 봉사시간을 할당합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
+    "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
+    "choices": [
+      "<code>totque / totarr</code>",
+      "<code>totque / arrive</code>",
+      "<code>totque / queue</code>",
+      "<code>totque / (tlimit / tstep)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
+    "explanationHtml": "고객 1인당 평균 대기시간이므로 누적 대기열(<code>totque</code>, <code>tstep=1</code>일 때 총 대기시간)을 총 고객 수 <code>totarr</code>로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
+    "choices": [
+      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
+      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
+      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
+      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+    ],
+    "answer": 0,
+    "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
+    "explanationHtml": "<code>aveque = 40 / (100/1) = 0.4</code>, <code>avgwt = 40 / 20 = 2.0</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[상·심화] EP.04 심화",
+    "stemHtml": "단일 창구 고정시간 루프(<code>tstep = 1</code>)에서 시간당 평균 <code>90명</code>이 도착하는 혼잡한 시스템을 모델링하면서 개발자가 <code>tstep = 1</code>(분)을 그대로 두고 <code>prarr = 90 / 60 = 1.5</code>로 설정했다. <code>if U < prarr</code> 문장이 실행될 때 나타나는 치명적 왜곡은?",
+    "choices": [
+      "시뮬레이션이 자동으로 tstep을 0.5분으로 줄여 정확히 90명을 생성한다.",
+      "매 분 1.5명씩 소수점 인원이 대기열에 누적된다.",
+      "조건문이 항상 거짓이 되어 고객이 단 한 명도 도착하지 않는다.",
+      "난수 U ∈ [0, 1)가 항상 1.5보다 작으므로 매 분 정확히 1명씩만 도착해 실제 시간당 90명이 60명으로 잘려 왜곡된다."
+    ],
+    "answer": 3,
+    "okMsg": "prarr ≥ 1이면 매 스텝 100% 1명만 도착해 최대 도착률이 60명/시간으로 포화(잘림)됩니다!",
+    "explanationHtml": "<code>U ∈ [0, 1)</code>이므로 <code>prarr = 1.5</code>이면 조건 <code>U < 1.5</code>가 매 분 참이 되지만, <code>queue = queue + 1</code>은 최대 1명만 추가하므로 시간당 60명 이상을 표현할 수 없습니다. 이런 경우 반드시 <strong><code>tstep</code>을 충분히 작게 줄여</strong> <code>prarr ≪ 1</code>이 되게 해야 합니다."
+  },
+  {
+    "source": "[워크북·코드] 4강 추적",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
+    "choices": [
+      "(1, 2, 4)",
+      "(2, 2, 5)",
+      "(2, 1, 4)",
+      "(3, 1, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "t=1:(1,2,2) → t=2:(3,1,3) → t=3:(2,2,5)!",
+    "explanationHtml": "<code>t=1</code>: 도착→<code>q=2</code>, <code>tpump=1</code>, <code>totque=2</code>.<br><code>t=2</code>: 미도착→<code>q=2</code>, <code>tpump=0</code>→봉사개시(<code>q=1, tpump=3</code>), <code>totque=3</code>.<br><code>t=3</code>: 도착→<code>q=2</code>, <code>tpump=2</code>, <code>totque=5</code>. 최종 <strong>(2, 2, 5)</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (45번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>고객의 봉사시간(남은 서비스 시간)</strong>을 표현하는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>totarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 3,
+    "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
+    "explanationHtml": "<code>tpump</code>는 창구(주유기)에서 현재 고객에게 남은 봉사시간을 저장하며 매 스텝 <code>tstep</code>만큼 감소합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "고객 도착 상태가 <strong>시간당 평균 30명</strong>이고 <code>tstep = 1</code>(분)일 때, <code>prarr</code>의 초기값은?",
+    "choices": [
+      "<code>0.5</code> (1/2)",
+      "<code>0.33</code> (1/3)",
+      "<code>0.25</code> (1/4)",
+      "<code>0.2</code> (1/5)"
+    ],
+    "answer": 0,
+    "okMsg": "30명 / 60분 = 0.5!",
+    "explanationHtml": "시간당 30명이므로 1분당 도착 비율은 <code>30 / 60 = 0.5 (1/2)</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 <code>tpump = tpump - tstep</code> 직후 <code>if tpump < 0 then tpump = 0</code>을 넣는 이유는?",
+    "choices": [
+      "봉사시간이 음수로 떨어져 <code>tpump == 0</code> 판정을 영원히 놓치는 것을 방지하기 위해서다.",
+      "대기열 길이를 음수로 만들기 위해서다.",
+      "도착 고객 수를 줄이기 위해서다.",
+      "난수 생성 속도를 높이기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "실수 감산 오차나 초과 감산으로 음수가 되면 tpump == 0 조건을 못 타므로 0으로 보정!",
+    "explanationHtml": "<code>tpump</code>가 0 미만으로 내려가면 창구가 비어 있음에도 다음 고객을 받지 못하므로 반드시 0으로 클램핑합니다.",
+    "explainDiagram": "sim_queue_single"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

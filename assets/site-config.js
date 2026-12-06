@@ -31,24 +31,32 @@ window.SITE_CONFIG = {
       ready: true
     },
     {
+      id: "sim2",
+      course: "시뮬레이션 · 신작",
+      shortCourse: "시뮬(신작 26화)",
+      title: "확률이라는 이름의 마녀사냥",
+      episodes: 26,
+      ready: true
+    },
+    {
       id: "sim",
-      course: "시뮬레이션 · 1부",
-      shortCourse: "시뮬레이션(1부)",
+      course: "시뮬레이션 · 구작 1부",
+      shortCourse: "시뮬(구작 1부)",
       title: "예측된 파국, 확률의 방주",
       episodes: 18,
       ready: true,
       relatedId: "ml",
-      relatedLabel: "2부 머신러닝 보기"
+      relatedLabel: "구작 2부 머신러닝 보기"
     },
     {
       id: "ml",
-      course: "머신러닝 · 2부",
-      shortCourse: "머신러닝(2부)",
+      course: "머신러닝 · 구작 2부",
+      shortCourse: "머신러닝(구작 2부)",
       title: "손실함수가 0에 수렴할 때",
       episodes: 18,
       ready: true,
       relatedId: "sim",
-      relatedLabel: "1부 시뮬레이션 보기"
+      relatedLabel: "구작 1부 시뮬레이션 보기"
     },
     {
       id: "ca",

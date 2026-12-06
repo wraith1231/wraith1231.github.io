@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제9화 닫혀 있던 두 번째 창구 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="9">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제9화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제9화. 닫혀 있던 두 번째 창구</h1>
+      <p class="ep-subtitle">복수창구 대기행렬 입문·응용 · tpump(i) 배열 · while i < 2 순회 · 창구 증설 효과</p>
+    </header>
+
+    <article class="story-card">
+<p>빗줄기가 얼굴을 따갑게 때리는 어두운 옥상 위, 강서준은 절뚝거리는 이민호의 팔을 자기 어깨에 걸친 채 1미터 남짓한 건물 사이 난간을 향해 이를 악물고 뛰었다. 아래쪽 골목에서는 정문 철문이 열렸는지 스트리머들의 고함과 경찰의 호루라기 소리가 한꺼번에 터져 올라왔다.</p>
+
+<p>“민호야, 딱 한 걸음만 뛰면 옆 건물 약국 옥상이야! 하나, 둘, 셋!”</p>
+
+<p>두 사람이 젖은 콘크리트 난간을 박차고 몸을 날렸다. 쿵, 하는 둔탁한 소리와 함께 빗물 고인 방수 페인트 바닥 위로 나란히 구른 두 사람은, 아픈 무릎을 부여잡을 틈도 없이 약국 건물 비상계단을 타고 1층 뒷골목으로 미끄러져 내려왔다. 마침 공덕동 방향 간선도로에 신호 대기 중이던 빈 택시 한 대가 눈에 띄었다. 서준이 우산을 접어 던지다시피 뒷좌석 문을 열고 민호를 밀어 넣었다.</p>
+
+<p>“기사님, 공덕역 로터리로 가 주세요! 급한 환자가 있어서 좀 빨리 부탁드립니다!”</p>
+
+<p>택시가 빗길을 가르며 골목을 빠져나가는 순간, 백미러 너머로 검은 승합차에서 뛰어내린 조민석 대리가 허공을 향해 무전기를 집어 던지는 모습이 점처럼 멀어졌다.</p>
+
+<p>뒷좌석에 깊게 기댄 민호가 까진 무릎을 손수건으로 꾹 누르며 씁쓸하게 웃었다.</p>
+
+<p>“야, 강서준. 나 평소에 너 보면서 참 순박하고 답답하게 산다고 속으로 비웃었거든? 월급 10원 아끼고 야근 수당 두 시간 찍어 준다고 좋아하던 놈이, 설마 나 구하겠다고 빗속에 옥상까지 뛰어넘을 줄은 몰랐다.”</p>
+
+<p>“시끄러워. 나도 내가 미친 것 같으니까 잔소리 말고 무릎이나 꽉 눌러. 병원 들렀다 가야 하는 거 아니야?”</p>
+
+<p>“병원 가면 내 얼굴 알아보고 바로 신고 들어와. 공덕동 가서 소독약만 좀 바르면 돼.” 민호가 창밖 빗방울을 보며 나직이 중얼거렸다. “나도 원래 세속적이고 출세 욕심 많은 놈이야. 근데 어제 시립병원 2번 창구 셔터가 내려가는데, 그 앞에서 구급차 문 두드리며 울던 보호자 얼굴을 보고 나니까 도저히 못 넘어가겠더라.”</p>
+
+<p>삼십 분 뒤, 공덕동 4층 연구실. 마른 수건을 어깨에 두르고 뜨거운 보리차를 두 손으로 감싸 쥔 이민호는 그제야 덜덜 떨리던 숨을 조금씩 가라앉혔다. 한지혁 교수가 말없이 전기난로를 민호의 젖은 신발 쪽으로 바짝 밀어 주었다.</p>
+
+<p>“야, 강서준. 너 제정신이냐? 진짜 스트리머들 코앞에서 옥상을 뛰어넘어 데려왔다고?” 차유진이 놀란 눈으로 두 사람을 번갈아 보다가 민호에게 따뜻한 수건 한 장을 더 건넸다. “그래도 무사해서 다행이네요, 이민호 주임님. 근데 방금 저쪽 포털 메인 보셨어요? 신재원 국장이 아주 미쳤나 봐요.”</p>
+
+<p>서준이 모니터를 돌아보았다. 포털 최상단 배너에 민호의 사원증 사진과 함께 ‘청운 3동 오라클-S 데이터 탈취 용의자 이민호, 고위험 구역 접촉 후 도주 — 발견 즉시 신고’라는 붉은 자막이 번쩍이고 있었다. 민호의 손에서 종이컵이 움찔 떨렸다.</p>
+
+<p>“…나 이제 진짜 끝장났네. 회사도 잘리고, 전국 수배범에 감염 보균자 취급까지 받고….”</p>
+
+<p>“끝장 안 났어.” 서준이 민호의 어깨를 단단히 붙잡았다. “네가 목숨 걸고 빼 온 외장하드, 아직 반도 안 봤잖아. 아까 시립병원 2번 창구 셔터 내린 거 얘기했지? 외장하드 안에 원래 2개 창구짜리 코드도 들어 있다고 했잖아.”</p>
+
+<p>민호가 마른 입술을 핥으며 고개를 끄덕였다.</p>
+
+<p>“응… 아까 주차장에서 못 다한 얘기가 그거야. 외장하드 두 번째 폴더에 ‘multi_er_orig’라고 숨겨진 파일 열어 봐. 원래 시립병원 응급실은 반입 창구가 2개짜리 복수창구 모델로 돌아가게 설계돼 있었어. 근데 14층이 청운 3동 경보 띄우기 이틀 전에 그 파일 주석 처리해 버리고 1개짜리 단일창구 모델로 몰래 바꿔치기한 거야.”</p>
+
+<p>차유진이 즉시 폴더를 열어 화면에 코드를 띄웠다. 한지혁 교수가 안경을 추켜올리며 서준에게 손짓했다.</p>
+
+<p>“강서준, 아까 배운 단일창구 코드랑 지금 화면에 뜬 복수창구 코드, 딱 두 군데만 비교해 봐라. 뭐가 달라졌냐?”</p>
+
+<p>서준이 코드를 위아래로 훑어 내려가다 눈을 빛냈다.</p>
+
+<p>“어? 단일창구 때는 잔여 서비스 시간 변수가 tpump 하나뿐이었는데, 여기선 창구가 2개라서 배열 tpump(1)과 tpump(2)로 두 개가 생겼습니다! 그리고 매 시각마다 while i < 2 반복문을 돌면서 1번 창구랑 2번 창구를 차례로 검사하네요!”</p>
+
+<p>“정확해!” 한지혁이 보드마커로 창구 두 개를 나란히 그렸다. “단일창구에서는 창구 하나에 중증 환자 한 명이 들어가서 15분 동안 묶여 있으면, 뒤에 온 가벼운 환자 다섯 명이 꼼짝없이 15분을 통째로 기다려야 한다. 하지만 복수창구에서는 1번 창구 tpump(1)이 15분으로 바빠도, while 루프가 바로 옆 2번 창구 tpump(2)를 확인해서 0 이하로 비어 있으면 대기자 queue에서 한 명을 즉시 빼내 2번 창구로 들여보내지.”</p>
+
+<p>“그래서 창구를 1개에서 2개로 딱 하나 늘렸을 뿐인데 대기시간이 절반이 아니라 5분의 1 이하로 뚝 떨어지는 거군요! 예를 들어 1번 구급차가 들어와 10분짜리 처치를 시작해도, 1분 뒤에 온 2번 구급차는 기다리지 않고 바로 비어 있는 2번 창구 tpump(2)로 들어가 3분 만에 빠져나가니까요. 3번 구급차도 10분 기다릴 필요 없이 먼저 끝나는 2번 창구로 쏙 들어가면 되고요!”</p>
+
+<p>“정확해! while 루프가 i를 1에서 2까지 돌며 빈 창구만 찾으면 바로 queue를 1 줄이고 tpump(i)에 새 서비스 시간을 채워 넣거든.” 한지혁이 고개를 끄덕였다.</p>
+
+<p>“맞아. 현실의 시립병원 응급실이 바로 이 2개 창구 복수창구 시스템이었어.” 민호가 씁쓸하게 화면을 노려보았다. “내가 어제 시립병원에서 몰래 찍어 온 실제 2개 창구 운영 출력표를 보면, 청운 3동 환자를 전부 다 받아도 1번과 2번 창구가 번갈아 소화해서 대기시간이 평균 1.4분밖에 안 나와. 의료 마비 따윈 애초에 존재하지도 않았다고!”</p>
+
+<p>바로 그때, 책상 위 차유진의 휴대폰이 요란하게 울렸다. 발신인은 감사실장 대행 박소연이었다. 스피커폰을 켜자 차갑고 다급한 목소리가 흘러나왔다.</p>
+
+<p>“강서준 주임, 이민호 주임 지금 거기 같이 있습니까?”</p>
+
+<p>“네, 팀장님! 무사히 데리고 왔습니다. 지금 복수창구 원본 코드까지 다 확인했습니다!”</p>
+
+<p>“다행이군요. 하지만 지금 상황 아주 안 좋습니다.” 박소연의 목소리가 평소보다 훨씬 낮게 가라앉았다. “조금 전 정태민 차장이 서울교통공사랑 포털 측에 공문을 내려서, 이민호 주임 얼굴을 서울시내 모든 지하철 역사 전광판에 ‘긴급 감염 의심 도주자’로 띄워 버렸습니다. 게다가 14층에서 시립병원 2번 창구 실제 출력표 원본을 아예 삭제하라고 구청 재난담당관에게 지시했다는 첩보가 들어왔어요.”</p>
+
+<p>민호의 얼굴이 하얗게 질렸다. “뭐라고요?! 내가 무슨 감염 의심 도주자야?! 나 어제 보건소 음성 확인서까지 있는데! 지하철 전광판에 내 얼굴이 다 떴다고?!”</p>
+
+<p>“지금 밖으로 나가면 일반 시민들이 마녀사냥하듯 덮칠 겁니다. 절대 공덕동 밖으로 한 발짝도 나가지 마세요.” 박소연이 단호하게 잘라 말했다. “방금 서혜린 과장님이 폐기 직전의 시립병원 2개 창구 출력표 일부를 팩스로 보내 주셨습니다. 다만 중간 열 몇 개가 훼손돼서 숫자가 비어 있어요. 오늘 밤 안에 그 복수창구 출력표를 역산해서 완벽하게 복원해 내세요. 내일 오전 국회 과학기술위 김도현 전문위원에게 제가 직접 넘기겠습니다.”</p>
+
+<p>통화가 끊기고 팩스 용지 사진이 차유진의 노트북에 떴다. 서준과 한지혁이 즉각 모니터 앞으로 고개를 모으는 사이, 방 구석에 앉아 떨던 이민호의 시선은 뉴스 속보 창에 뜬 ‘이민호 부모님 거주지 인근에 스트리머 집결 중 — 주민 항의 빗발’이라는 끔찍한 한 줄 자막에 고정되어 버렸다. 민호의 입술이 하얗게 타들어 갔다.</p>
+
+<p>‘…엄마 아빠한테까지 카메라 들이대고 돌 던지게 둘 순 없어. 내가 가서 내 얼굴 보여 주고 시선이라도 끌어야 해.’</p>
+
+<p>민호는 주머니에서 늘 굴리고 다니던 노란 고무공을 꺼내 서준의 가방 위에 조용히 올려놓았다. 그리고 누구의 눈에도 띄지 않게 현관 옆에 벗어 둔 젖은 운동화를 구겨 신고, 소리 없이 4층 복도 어둠 속으로 빠져나갔다. 찰칵, 현관문이 닫히는 가느다란 소리마저 빗소리와 키보드 타자 소리에 묻혀 아무도 듣지 못했다. 그 노란 공이 민호가 남긴 마지막 흔적이 될 줄은, 방 안의 누구도 상상하지 못했다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 9화 핵심 정리 (복수창구 대기행렬 입문·응용 · tpump(i) 배열 · while i < 2 순회 · 창구 증설 효과)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>복수창구 대기행렬(Multi-Server Queueing)</strong>: 서비스 창구가 2개 이상(예: 주유기 2대, 응급실 반입구 2개)인 대기 시스템. 한 창구가 오래 걸리는 손님 때문에 막혀도 다른 창구로 대기자가 빠져나가 대기시간이 기하급수적으로 줄어든다.</li>
+          <li><strong>단일창구 vs 복수창구 코드 차이</strong>: 단일창구는 잔여 서비스 시간 변수 <code>tpump</code> 1개만 쓰지만, 복수창구(2개)는 배열 <code>tpump(1)</code>, <code>tpump(2)</code>(또는 <code>tpump[i]</code>)로 각 창구를 관리하며 <code>while i &lt; 2</code> 반복문으로 빈 창구를 순회 검사한다.</li>
+          <li><strong>창구 배정 규칙</strong>: <code>tpump(i) &lt;= 0</code>인 빈 창구를 발견하면 대기열(<code>queue &gt; 0</code>)에서 손님 1명을 꺼내 <code>queue = queue - 1</code> 하고 새 서비스 시간을 <code>tpump(i)</code>에 배정한다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제9화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 9화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep08.html">← 이전 화 (8화)</a>
+      <a class="btn btn-primary" href="ep10.html">다음 화 (10화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제9화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2018-2 기말 기출 (47번)",
+    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i < 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
+    "choices": [
+      "<code>totque = totarr + tpump(i)</code>",
+      "<code>totque = totque + totarr</code>",
+      "<code>totque = totque + tstep</code>",
+      "<code>totque = totque + queue</code>"
+    ],
+    "answer": 3,
+    "okMsg": "모든 창구 배정 후 남은 대기자 queue를 totque에 누적!",
+    "explanationHtml": "두 창구 모두 확인해 빈 창구에 대기자를 배정한 뒤 남은 <code>queue</code>를 <code>totque = totque + queue</code>로 합산합니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "최종 모의고사 (2017-2 #48)",
+    "stemHtml": "단일 창구 대기행렬 알고리즘을 <strong>2개 복수창구</strong>로 확장할 때 배열로 직접 수정되는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>tpump</code>",
+      "<code>totarr</code>"
+    ],
+    "answer": 2,
+    "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)!",
+    "explanationHtml": "창구가 늘어나면 각 창구의 봉사시간 <code>tpump(i)</code>를 따로 추적해야 합니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2017-2 기말 기출 (48번)",
+    "stemHtml": "단일 창구 대기행렬 알고리즘에서 <strong>봉사창구를 2개로 늘리려고 한다.</strong> 다음 중 직접 관련되어 알고리즘에서 수정(배열화)되는 변수는?",
+    "choices": [
+      "<code>queue</code>",
+      "<code>totque</code>",
+      "<code>tpump</code>",
+      "<code>totarr</code>"
+    ],
+    "answer": 2,
+    "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)로 배열화!",
+    "explanationHtml": "창구가 2개가 되면 각 창구의 남은 봉사시간을 따로 관리해야 하므로 <code>tpump</code>를 <code>tpump(i)</code>로 수정합니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "7강 핵심 예상",
+    "stemHtml": "복수창구 시뮬레이션에서 창구 수를 1개에서 2개로 늘렸을 때 일반적으로 기대되는 결과는?",
+    "choices": [
+      "평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)이 감소한다.",
+      "총 도착 고객 수(<code>totarr</code>)가 2배로 강제 증가한다.",
+      "난수 초기값(<code>seed</code>)이 자동으로 바뀐다.",
+      "봉사시간 분포가 결정적으로 바뀐다."
+    ],
+    "answer": 0,
+    "okMsg": "창구 증설 → 처리 용량 증가 → 대기열·대기시간 감소!",
+    "explanationHtml": "도착 조건은 동일하므로 처리 능력이 늘어나 평균 대기열과 대기시간이 줄어듭니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "[워크북·코드] 6강 추적",
+    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?<pre class=\"code-snippet\">for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);</pre>",
+    "choices": [
+      "0.40 (40%)",
+      "0.50 (50%)",
+      "0.60 (60%)",
+      "1.20 (120%)"
+    ],
+    "answer": 2,
+    "okMsg": "util = 144 / (2 × 120) = 144 / 240 = 0.60 (60%)!",
+    "explanationHtml": "2개 창구가 120분 동안 제공할 수 있는 최대 가동시간 합은 <code>2 × 120 = 240</code>분입니다. 따라서 평균 창구 이용률은 <code>144 / 240 = 0.60 (60%)</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "[하·이론] EP.18 보강",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션을 <strong>복수창구(예: 2개 창구)</strong>로 확장했을 때의 시스템 동작 설명으로 올바른 것은?",
+    "choices": [
+      "도착한 고객은 두 창구가 모두 유휴 상태일 때 두 창구에서 동시에 봉사를 받는다.",
+      "복수창구에서는 선입선출(FIFO) 대기열을 사용할 수 없다.",
+      "창구 수가 2배가 되면 대기열 길이도 항상 2배로 늘어난다.",
+      "창구별 남은 봉사시간(또는 상태)을 배열로 관리하며, 유휴 창구가 하나라도 있으면 즉시 그 창구에서 봉사를 시작하고 모든 창구가 바쁠 때만 대기열에 진입한다."
+    ],
+    "answer": 3,
+    "okMsg": "복수창구는 창구별 상태/잔여시간을 배열로 관리하며, 빈 창구가 없을 때만 대기열에 들어갑니다!",
+    "explanationHtml": "복수창구 모델은 각 창구의 상태와 잔여 봉사시간을 배열(예: <code>remt[1..c]</code>)로 관리하여 빈 창구가 있으면 즉시 배정하고, 모든 창구가 사용 중일 때만 고객을 대기열에 넣습니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘의 <code>while time < tlimit</code> 루프에서 <code>arrive = 0</code>을 매 스텝 초기에 초기화하는 이유는?",
+    "choices": [
+      "직전 시간 스텝의 도착 기록이 다음 스텝으로 잘못 이어져 중복 가산되는 것을 막기 위해서다.",
+      "총 도착 고객 수 <code>totarr</code>를 0으로 리셋하기 위해서다.",
+      "대기열 <code>queue</code>를 매분 비우기 위해서다.",
+      "창구 봉사시간을 초기화하기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "arrive는 '현재 스텝 도착 여부(0 또는 1)' 플래그이므로 매 스텝 0으로 초기화!",
+    "explanationHtml": "<code>arrive</code>를 0으로 초기화하지 않으면 고객이 안 온 스텝에도 이전 1이 남아 대기열이 부풀려집니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2018-2 기말 기출 (44~46번 통합)",
+    "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 30대, 봉사시간=평균 5분, 창구=2, 시뮬레이션 시간=100, 난수 초기값=12345</strong>일 때, <code>prarr</code>, <code>tlimit</code>, <code>seed</code>의 초기값은 순서대로?",
+    "choices": [
+      "<code>1/2, 100, 12345</code>",
+      "<code>1/4, 100, 12345</code>",
+      "<code>1/2, 30, 5</code>",
+      "<code>1/3, 100, 30</code>"
+    ],
+    "answer": 0,
+    "okMsg": "30대/60분=1/2, tlimit=100, seed=12345!",
+    "explanationHtml": "시간당 30대이므로 분당 <code>prarr = 30/60 = 1/2</code>, <code>tlimit = 100</code>, <code>seed = 12345</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (44~47번 통합)",
+    "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 15대, 봉사시간=평균 5분, 시뮬레이션 시간=150, 난수 초기값=35213</strong>일 때, <code>0.25</code>와 <code>5</code>를 초기값으로 갖는 변수는 순서대로?",
+    "choices": [
+      "<code>tstep, tlimit</code>",
+      "<code>prarr, mean</code>",
+      "<code>seed, mean</code>",
+      "<code>prarr, tlimit</code>"
+    ],
+    "answer": 1,
+    "okMsg": "15대/60분=0.25(prarr), 평균 봉사 5분(mean)!",
+    "explanationHtml": "<code>prarr = 15/60 = 0.25</code>, 평균 봉사시간 <code>mean = 5</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (49번)",
+    "stemHtml": "복수창구 출력표에서 <code>ARRIVE=1</code>인 시각이 <code>TIME = 1, 2, 3, 5, 9</code>일 때, <strong>고객들에 대한 도착 시간</strong>을 순서대로 나열한 것은?",
+    "choices": [
+      "1, 2, 3, 5, 8",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 7, 8",
+      "4, 6, 7, 8, 9"
+    ],
+    "answer": 1,
+    "okMsg": "ARRIVE 열이 1인 TIME 행만 읽으면 1, 2, 3, 5, 9!",
+    "explanationHtml": "<code>ARRIVE = 1</code>인 시각이 곧 고객 도착 시각이므로 <strong>1, 2, 3, 5, 9</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화 출력표 역산과 비극의 밤 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제10화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제10화. 출력표 역산과 비극의 밤</h1>
+      <p class="ep-subtitle">복수창구 출력표 역산 · totque/queue/totarr/tpump 빈칸 복원 · 평균 대기 지표 검증</p>
+    </header>
+
+    <article class="story-card">
+<p>밤 아홉 시, 공덕동 4층 연구실의 형광등 아래로 팩스 용지 사진이 확대되어 떠올랐다. 서혜린 과장이 폐기 직전에 몰래 빼돌려 보낸 서울시립병원 2개 창구 실제 운영 출력표였다. 잉크가 번지고 찢긴 탓에 중간 칸 여섯 군데가 새까맣게 지워져 있었지만, 강서준과 한지혁 교수는 붉은 펜을 들고 곧바로 역산에 들어갔다.</p>
+
+<p>“서준아, 당황할 거 없다. 복수창구 출력표는 빈칸이 뚫려 있어도 앞뒤 줄 숫자만 보면 추리 소설처럼 100퍼센트 역산된다.” 한지혁이 찢긴 5분 행의 빈칸을 가리켰다. “자, 4분 행의 누적대기 totque가 3인데, 5분 행의 totque가 5로 뛰었어. 그럼 5분 시점에 줄 서 있던 queue는 몇 대냐?”</p>
+
+<p>“5 빼기 3 해서 2대입니다! 매분 현재 대기 인원 queue를 이전 totque에 더해서 새 totque를 만드니까요.”</p>
+
+<p>“맞아. 그럼 바로 옆 창구 잔여시간 칸을 봐라. 4분 행에서 1번 창구 tpump(1)이 2였고, 2번 창구 tpump(2)가 1이었다. 시간 간격 tstep이 1분이니까 5분 행이 되면 둘 다 1씩 줄어서 tpump(1)은 1, tpump(2)는 0이 되지. 2번 창구가 0으로 비는 그 순간, 줄 서 있던 2대 중 1대가 즉시 2번 창구로 들어가면서 queue는 1로 줄고, tpump(2)가 0에서 갑자기 4로 튀어 올랐어. 그 말은 새로 들어간 환자의 서비스 시간이 정확히 4분이라는 뜻이다.”</p>
+
+<p>차유진이 고개를 끄덕이며 6분 행의 찢긴 칸을 짚었다.</p>
+
+<p>“어, 그럼 교수님! 6분 행에서 총 도착 수 totarr가 8에서 9로 1 늘었으니까, 6분 정각에 새 구급차가 1대 도착한 거네요? 그런데 6분 행이 되면 1번 창구 tpump(1)이 1에서 0으로 딱 비니까, 기다리던 1대가 1번 창구로 들어가고 방금 도착한 새 구급차가 대기열 queue에 1대로 남는 구조군요!”</p>
+
+<p>“빙고! 이제 기자 양반도 복수창구 출력표 역산 마스터 다 됐네.” 한지혁이 씁쓸하게 웃으며 다음 줄을 넘겼다.</p>
+
+<p>서준이 번진 종이 위 빈칸 여섯 개를 차례로 채워 넣었다. 총 도착 수 totarr가 1씩 늘어나는 시각을 표시해 새 구급차 도착 시점을 전부 복원해 내자, 표 맨 아랫줄의 진짜 성적표가 선명하게 드러났다.</p>
+
+<p>“복원 끝났습니다, 교수님! 2개 창구가 정상 가동됐을 때 600분 동안 누적 대기 totque는 고작 62, 총 도착 구급차 totarr은 45대! 평균 대기행렬 길이는 0.1대, 평균 대기시간은 1.38분입니다! 오라클-S가 떠든 의료 마비와는 하늘과 땅 차이예요!”</p>
+
+<p>“대박! 이걸로 내일 국회 과기위 김도현 전문위원한테 넘기면 정태민 차장 꼼짝 못 하겠는데요?!” 차유진이 환호하며 출력 버튼을 눌렀다. “민호 씨! 우리 다 복원했어요! 이제 억울한 누명 벗을 수 있어요!”</p>
+
+<p>대답이 없었다. 고개를 돌린 서준의 눈앞에는 텅 빈 소파와, 자기 검은 백팩 위에 덩그러니 올려진 낡은 노란 고무공 하나뿐이었다.</p>
+
+<p>“…어? 민호 어디 갔어? 화장실 갔나?”</p>
+
+<p>서준이 서둘러 현관문을 열어 복도와 4층 화장실까지 훑었지만 아무도 없었다. 신발장에 놓여 있던 민호의 젖은 운동화가 사라져 있었다. 불길한 예감이 등줄기를 얼음처럼 훑고 지나갔다. 방으로 뛰어 돌아온 서준이 민호가 보던 보조 모니터 화면을 보고 숨을 멎었다. 화면 구석에 ‘이민호 부모님 자택 골목 스트리머 집결 생중계’ 창이 켜져 있었다.</p>
+
+<p>“유진 씨! 당장 저 스트리머 생방송 소리 키워 봐요! 민호가 부모님 집으로 뛰어갔어요!”</p>
+
+<p>차유진이 급히 스피커 볼륨을 올린 바로 그 순간, 화면 속에서 귀를 찢는 비명과 타이어 마찰음이 동시에 터져 나왔다.</p>
+
+<p>“저기 이민호다! 저 새끼 지금 골목 밖으로 뛰어간다! 잡아! 감염 보균자 도망친다!”</p>
+
+<p>흔들리는 스마트폰 화면 속에서, 빗속을 필사적으로 달리며 스트리머들을 자기 부모님 집 반대편 큰길 쪽으로 유인하던 민호가 젖은 지하차도 횡단보도 앞에서 미끄러졌다. 뒤쫓아오던 군중이 고함을 지르며 다가오는 찰나, 빗길에 제동 거리를 놓친 5톤 탑차의 하이빔 불빛이 화면을 하얗게 덮어 버렸다.</p>
+
+<p>콰아아앙—!</p>
+
+<p>연구실 안의 시간이 얼어붙었다. 서준의 손에서 민호의 노란 고무공이 바닥으로 떨어져, 1화 아침 사무실에서 그랬던 것처럼 똑같은 탄성으로 통, 통, 통 세 번 튀어 오르더니 천천히 굴러 멈추었다. 결정적 모델처럼 아무런 자비도 없이.</p>
+
+<p>“…안 돼. 거짓말이지… 민호야….”</p>
+
+<p>서준이 미친 듯이 계단을 뛰어 내려가 서울시립병원 응급실로 달려갔을 때는 이미 자정이 가까운 시각이었다. 비에 흠뻑 젖은 채 응급실 자동문을 밀고 들어선 서준의 눈에 가장 먼저 들어온 것은, 여전히 노란 통제 테이프가 엑스 자로 붙은 채 굳게 닫혀 있는 2번 응급 반입 창구 셔터였다.</p>
+
+<p>응급실 복도 끝에서 흰 가운 소매에 피가 묻은 서혜린 과장이 천천히 걸어 나왔다. 그녀의 눈가가 붉게 충혈되어 있었다.</p>
+
+<p>“…과장님. 민호… 이민호 주임은요? 수술 들어갔죠?”</p>
+
+<p>서혜린이 한참 동안 입술을 깨물다가 힘겹게 고개를 저었다.</p>
+
+<p>“죄송합니다, 강서준 주임님. 출혈이 너무 심했는데… 구급차가 병원 진입로에 도착하고 나서 1번 단일 창구 앞 대기 줄 때문에 9분 동안 차 안에서 못 내렸습니다. 제가 2번 창구 셔터 열쇠 가져오라고 소리쳤는데, 구청 재난담당관이 자물쇠까지 채워 놓고 철수한 뒤였어요. 2번 창구만 열려 있었어도… 9분만 빨랐어도 살릴 수 있었습니다.”</p>
+
+<p>서준의 무릎이 힘없이 꺾이며 차가운 병원 바닥에 닿았다. 2번 창구. 방금 전까지 자신이 출력표를 역산하며 ‘창구 하나만 열면 대기시간이 1.38분’이라고 증명해 냈던 바로 그 2번 창구 앞에서, 동기가 9분을 기다리다 숨을 거둔 것이다.</p>
+
+<p>응급실 벽면 TV에서는 신재원 국장의 포털 계열 뉴스 속보가 차갑게 흘러나오고 있었다. ‘[속보] 오라클-S 기밀 유출 용의자 이민호, 도주 중 교통사고로 사망 — 국립도시예측원 측, 유출 배후 세력 끝까지 추적할 것.’</p>
+
+<p>무고한 동기를 마녀사냥으로 몰아 죽여 놓고도, 권력은 그 죽음마저 ‘내부 간첩의 자업자득’으로 포장하며 자신들의 명분을 더욱 굳건히 다지고 있었다. 서준의 손바닥 안에서, 바닥에서 주워 온 노란 고무공이 찌그러질 만큼 꽉 쥐어졌다. 공 표면에는 며칠 전 사무실에서 민호가 장난스럽게 유성펜으로 그려 둔 작은 웃는 얼굴이 희미하게 남아 있었다. 유순하던 눈빛은 이제 완전히 얼어붙어, 타오르는 살기마저 감도는 차가운 분노로 변해 있었다.</p>
+
+<p>서준이 천천히 바닥에서 일어났다. 그는 붉게 충혈된 눈으로 TV 속 정태민 차장의 얼굴을 똑바로 노려보며 낮고 거친 목소리로 맹세했다.</p>
+
+<p>“…기다려, 정태민. 내가 네 그 썩어 빠진 오라클-S, 단 한 줄도 남김없이 전부 산산조각 내 줄게.”</p>
+
+<p>그때 응급실 자동문이 열리며 검은 우산을 접은 박소연과 빗물에 젖은 한지혁 교수가 나란히 걸어 들어왔다. 박소연은 자물쇠가 채워진 2번 창구 셔터를 3초간 차갑게 내려다보더니, 서준의 앞에 서서 서류 가방을 고쳐 쥐었다.</p>
+
+<p>“감정에 휩쓸려 소리 지를 시간 없습니다, 강서준 주임. 이민호 주임의 사망 시각과 구급차 9분 대기 기록, 방금 서혜린 과장님께 공식 의무기록 사본으로 요청해 뒀습니다. 내일 오전 국회 과기위 김도현 전문위원에게 방금 복원하신 2개 창구 출력표와 함께 넘길 겁니다.”</p>
+
+<p>“팀장님…” 서준이 떨리는 목소리로 물었다. “그거 올린다고 정태민 차장이 무너질까요? 지금 뉴스 보십시오. 민호 죽음마저 간첩 도주 사고로 덮어 버렸습니다.”</p>
+
+<p>“한 방에 안 무너집니다. 그러니 다음 증거를 파야죠.” 한지혁이 서준의 젖은 어깨 위에 투박하고 뜨거운 손을 얹었다. “강서준, 울고 싶으면 오늘 밤만 울어라. 내일부터는 오라클-S가 숨겨 둔 대기행렬 이론과 이산사건 심장부까지 통째로 뜯어내야 하니까.”</p>
+
+<p>서혜린 과장이 말없이 자물쇠 채워진 2번 창구 셔터 앞에 서서 노란 통제 테이프를 손으로 쫙 찢어 버렸다. “구청이 징계를 내리든 말든, 내일부터 2번 창구는 제가 쇠톱으로라도 열겠습니다.” 서준은 민호의 노란 고무공을 패딩 주머니에 깊숙이 넣었다. 붉은 경광등이 번쩍이는 차가운 응급실 복도에, 비로소 그 누구도 끌 수 없는 반격의 불씨가 거세게 타올랐다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 10화 핵심 정리 (복수창구 출력표 역산 · totque/queue/totarr/tpump 빈칸 복원 · 평균 대기 지표 검증)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>복수창구 출력표 역산 핵심 4규칙</strong>: ① <code>totque(t) = totque(t-1) + queue(t)</code>이므로 빈 <code>queue(t)</code>는 누적대기 차이로 역산한다. ② <code>totarr</code>가 1 증가한 시각이 새 손님 도착 시각이다. ③ <code>tpump(i)</code>가 0에서 양수(예: 5)로 뛴 시각에 창구 i에 손님이 투입되었고 그 값이 서비스 시간이다. ④ 매 스텝마다 사용 중인 <code>tpump(i)</code>는 <code>tstep</code>만큼 줄어든다.</li>
+          <li><strong>평균 지표 역산</strong>: 출력표 마지막 행의 <code>totque</code>, <code>totarr</code>, <code>tlimit</code>만 알면 <code>aveque = totque / (tlimit / tstep)</code>와 <code>avgwt = totque / totarr</code>를 즉시 계산할 수 있다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제10화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 10화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep09.html">← 이전 화 (9화)</a>
+      <a class="btn btn-primary" href="ep11.html">다음 화 (11화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제10화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "2018-2 기말 기출 (51번)",
+    "stemHtml": "2018-2 복수창구 출력표(TIME 1: TPUMP1=3, TIME 2: TPUMP2=5, TIME 4: TPUMP1=5, TIME 7: TPUMP2=3, TIME 9: TPUMP1=9)에서 <strong>고객들에 대한 봉사 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "0, 1, 1, 2, 4",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 9",
+      "3, 5, 5, 3, 9"
+    ],
+    "answer": 3,
+    "okMsg": "새 고객이 창구에 들어갈 때 새로 찍히는 TPUMP 초기값 = 3, 5, 5, 3, 9!",
+    "explanationHtml": "창구가 0이 된 뒤 새로 배정된 초기값들을 순서대로 읽으면 <strong>3, 5, 5, 3, 9</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (52~53번 통합)",
+    "stemHtml": "2018-2 복수창구 출력표에서 <code>TIME=1..11</code> 동안 <code>QUEUE</code> 열에 1이 찍힌 시각이 <code>TIME=3, 5, 6</code> 세 번뿐일 때, <strong>TIME=11 시점의 총 대기시간</strong>과 <strong>4번 고객까지 출발시간</strong>은?",
+    "choices": [
+      "총 대기시간 1 / 출발 1,2,3,4",
+      "총 대기시간 2 / 출발 3,4,7,9",
+      "총 대기시간 3 / 출발 4,7,9,10",
+      "총 대기시간 4 / 출발 5,6,10,12"
+    ],
+    "answer": 2,
+    "okMsg": "QUEUE 합 = 1+1+1 = 3분! 출발시간 = 1+3=4, 2+5=7, 4+5=9, 7+3=10!",
+    "explanationHtml": "<code>totque = Σ QUEUE = 3</code>이며, 각 고객의 봉사 시작+봉사시간으로 1~4번 출발시간은 <strong>4, 7, 9, 10</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (53번)",
+    "stemHtml": "2019-2 복수창구 출력표(TIME 1: TPUMP1=4, TIME 2: TPUMP2=5, TIME 5: TPUMP1=4, TIME 7: TPUMP2=3, TIME 9: TPUMP1=6)에서 <strong>고객들에 대한 봉사 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "4, 2, 4, 4, 6",
+      "4, 3, 4, 3, 6",
+      "4, 5, 4, 3, 6",
+      "4, 4, 4, 5, 6"
+    ],
+    "answer": 2,
+    "okMsg": "새로 배정된 TPUMP 초기값 순서: 4, 5, 4, 3, 6!",
+    "explanationHtml": "TIME 1(4), TIME 2(5), TIME 5(4), TIME 7(3), TIME 9(6)이므로 <strong>4, 5, 4, 3, 6</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
+    "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
+    "choices": [
+      "<code>totque / totarr</code>",
+      "<code>totque / arrive</code>",
+      "<code>totque / queue</code>",
+      "<code>totque / (tlimit / tstep)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
+    "explanationHtml": "고객 1인당 평균 대기시간이므로 누적 대기열(<code>totque</code>, <code>tstep=1</code>일 때 총 대기시간)을 총 고객 수 <code>totarr</code>로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
+    "choices": [
+      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
+      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
+      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
+      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+    ],
+    "answer": 0,
+    "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
+    "explanationHtml": "<code>aveque = 40 / (100/1) = 0.4</code>, <code>avgwt = 40 / 20 = 2.0</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
+    "choices": [
+      "<code>L_q = λ · W_q</code>",
+      "<code>L_q = λ / W_q</code>",
+      "<code>W_q = λ · L_q</code>",
+      "<code>L_q = λ + W_q</code>"
+    ],
+    "answer": 0,
+    "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
+    "explanationHtml": "<code>aveque = totque/T = (totarr/T) × (totque/totarr) = λ · avgwt</code>로 리틀의 법칙과 정확히 일치합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2018-2 기말 기출 (47번)",
+    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i < 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
+    "choices": [
+      "<code>totque = totarr + tpump(i)</code>",
+      "<code>totque = totque + totarr</code>",
+      "<code>totque = totque + tstep</code>",
+      "<code>totque = totque + queue</code>"
+    ],
+    "answer": 3,
+    "okMsg": "모든 창구 배정 후 남은 대기자 queue를 totque에 누적!",
+    "explanationHtml": "두 창구 모두 확인해 빈 창구에 대기자를 배정한 뒤 남은 <code>queue</code>를 <code>totque = totque + queue</code>로 합산합니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2018-2 기말 기출 (49번)",
+    "stemHtml": "복수창구 출력표에서 <code>ARRIVE=1</code>인 시각이 <code>TIME = 1, 2, 3, 5, 9</code>일 때, <strong>고객들에 대한 도착 시간</strong>을 순서대로 나열한 것은?",
+    "choices": [
+      "1, 2, 3, 5, 8",
+      "1, 2, 3, 5, 9",
+      "3, 5, 6, 7, 8",
+      "4, 6, 7, 8, 9"
+    ],
+    "answer": 1,
+    "okMsg": "ARRIVE 열이 1인 TIME 행만 읽으면 1, 2, 3, 5, 9!",
+    "explanationHtml": "<code>ARRIVE = 1</code>인 시각이 곧 고객 도착 시각이므로 <strong>1, 2, 3, 5, 9</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (51~52번 통합)",
+    "stemHtml": "2019-2 복수창구 출력표에서 <code>ARRIVE=1</code>인 시각이 <code>1, 2, 4, 6, 8</code>일 때, <strong>도착시간</strong>과 <strong>도착시간 간격</strong>은?",
+    "choices": [
+      "1,2,4,6,8 / 0,1,2,2,2",
+      "1,2,3,5,9 / 1,1,2,2,2",
+      "3,5,6,7,8 / 1,1,1,2,3",
+      "4,6,7,8,9 / 1,1,2,3,2"
+    ],
+    "answer": 0,
+    "okMsg": "도착 1,2,4,6,8 → 간격 0, 1, 2, 2, 2!",
+    "explanationHtml": "도착시각 <code>1,2,4,6,8</code>의 차이는 <code>0, 1, 2, 2, 2</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "2019-2 기말 기출 (54번)",
+    "stemHtml": "2019-2 복수창구 출력표(봉사 시작: 1번 t=1(봉사4), 2번 t=2(봉사5), 3번 t=5(봉사4), 4번 t=7(봉사3))에서 <strong>4번 고객까지 출발 시간</strong>을 순서대로 구한 것은?",
+    "choices": [
+      "1, 4, 6, 8",
+      "4, 6, 8, 9",
+      "5, 7, 9, 10",
+      "5, 6, 10, 12"
+    ],
+    "answer": 2,
+    "okMsg": "1+4=5, 2+5=7, 5+4=9, 7+3=10 → 5, 7, 9, 10!",
+    "explanationHtml": "각 창구에서 봉사가 끝나는 시각은 <code>1+4=5</code>, <code>2+5=7</code>, <code>5+4=9</code>, <code>7+3=10</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

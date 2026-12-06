@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화 평균의 함정, 숫자가 지운 사람들 — 확률이라는 이름의 마녀사냥</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="sim2" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제7화 · 2막. 멈춰 선 응급실, 끝나지 않는 대기열</span>
+      <h1>제7화. 평균의 함정, 숫자가 지운 사람들</h1>
+      <p class="ep-subtitle">aveque = totque / (tlimit / tstep) vs avgwt = totque / totarr · 창구 증설 효과</p>
+    </header>
+
+    <article class="story-card">
+<p>기자회견 시작까지 남은 시간은 딱 한 시간 사십 분. 공덕동 4층 연구실 테이블 위에 박소연이 가져온 14층 공식 브리핑 초안이 펼쳐졌다. 붉은색 그래프 아래 굵은 고딕체로 적힌 문구가 서준의 눈에 박혔다.</p>
+
+<p>‘청운 3동 거점 응급실 10시간 시뮬레이션 결과 — 평균 대기 구급차 수 8.0대. 진입로 완전 마비 수준.’</p>
+
+<p>강서준이 인상을 찌푸리며 외장하드 속 원본 로그 수치와 브리핑 초안을 번갈아 보았다.</p>
+
+<p>“이상한데요? 이민호가 빼 온 원본 로그에 찍힌 총 시뮬레이션 시간 tlimit은 600분이고, 체크 간격 tstep은 1분입니다. 600분 동안 매분 줄 서 있던 구급차 수를 다 더한 누적 합계 totque가 360이고, 10시간 동안 도착한 전체 구급차 수 totarr은 45대예요. 근데 여기서 대체 어떻게 ‘평균 대기 구급차 8.0대’가 나온 겁니까?”</p>
+
+<p>한지혁 교수가 코웃음을 치며 분필 대신 빨간 볼펜을 집어 들었다. 그는 영수증 옆 빈 종이에 두 개의 분수를 나란히 적었다.</p>
+
+<p>“강서준, 이 두 공식은 시뮬레이션 시험에서도, 현실 감사에서도 사람들이 제일 많이 속아 넘어가는 ‘평균의 함정’이다. 분자는 둘 다 totque, 즉 매분 줄 서 있던 구급차 수를 싹 더한 누적 합계 360으로 똑같아. 그런데 분모가 완전히 다르지.”</p>
+
+<p>“분모가 어떻게 다른데요?” 차유진이 목을 빼고 들여다보았다.</p>
+
+<p>“첫째, 어느 순간 창구 앞을 딱 사진 찍었을 때 평균 몇 대가 줄 서 있느냐를 뜻하는 ‘평균 대기행렬 길이 aveque’는, 누적 합계 totque를 전체 체크 횟수인 tlimit 나누기 tstep으로 나눠야 한다. 지금 600분을 1분 단위로 체크했으니 총 600번 찍은 거지. 360을 600으로 나누면 얼마냐?”</p>
+
+<p>서준이 즉각 암산했다. “0.6입니다! 평균 대기 구급차는 8대가 아니라 고작 0.6대, 그러니까 평소에는 한 대도 안 서 있는 시간이 훨씬 많다는 뜻이잖아요!”</p>
+
+<p>“그럼 8.0은 어디서 튀어나온 숫자냐?” 한지혁이 두 번째 분수를 동그라미 쳤다. “누적 합계 totque 360을 총 도착 구급차 수 totarr 45대로 나누면 딱 8.0이 나온다. 그건 평균 대기 구급차 수가 아니라, 구급차 한 대가 들어왔을 때 평균 몇 분을 기다리느냐를 뜻하는 ‘평균 대기시간 avgwt’야! 분모가 600이냐 45냐에 따라 숫자가 열세 배 넘게 뛰는데, 14층 놈들이 평균 대기시간 8.0분을 슬쩍 ‘평균 대기 구급차 8.0대’로 라벨만 바꿔쳐서 공포를 조장한 거지!”</p>
+
+<p>서준이 고개를 끄덕이며 한 번 더 짚었다.</p>
+
+<p>“만약 시간 간격 tstep이 1분이 아니라 2분 단위로 체크하는 모델이었다면 어떻습니까?”</p>
+
+<p>“좋은 질문이다. 600분을 2분마다 체크하면 총 관측 횟수는 300번이 되니까 aveque 분모는 tlimit 나누기 tstep, 즉 300이 된다. 반대로 평균 대기시간 avgwt는 한 스텝이 2분짜리니까 totque에 tstep 2를 곱한 뒤 totarr로 나눠야 정확한 분 단위 대기시간이 나오지. 그리고 여기 2번 창구까지 열었을 때 시뮬레이션을 돌려 보니 어떻더냐?”</p>
+
+<p>차유진이 방금 실행한 비교 그래프를 띄웠다. “창구 1개일 땐 평균 대기시간이 8분이었는데, 2번 창구 하나만 열어도 1.4분으로 뚝 떨어져요! 절반이 아니라 거의 육 분의 일로 줄어드네요!”</p>
+
+<p>“원래 대기행렬이 그렇다. 창구가 꽉 막히기 직전에 하나만 더 열어 줘도 병목이 눈 녹듯 사라지거든.” 한지혁이 혀를 찼다.</p>
+
+<p>박소연의 차가운 눈매가 그 순간 번뜩였다. 그녀가 손목시계를 확인하며 가방을 챙겨 들었다.</p>
+
+<p>“완벽합니다. 라벨 바꿔치기는 단순 정책 판단이 아니라 명백한 수치 위조예요. 게다가 창구를 1개에서 2개로만 늘려도 평균 대기시간이 절반 이하로 뚝 떨어지는데, 일부러 1개 창구로 돌린 뒤 분모까지 바꿔치기했군요. 차유진 기자, 당장 노트북 챙기세요. 예측원 1층 대강당 기자회견장 출입증은 제가 감사실 직권으로 발급해 두겠습니다.”</p>
+
+<p>“오, 감사실장 대행님 쿨하시네! 바로 가죠!” 차유진이 신이 나서 점퍼를 꿰어 입었다. “근데 주임님이랑 교수님은 어떡해요? 지금 가면 보안팀한테 바로 잡힐 텐데.”</p>
+
+<p>“강서준 주임은 여기 남아서 외장하드 나머지 로그를 분석하세요. 그리고 이민호 주임 연락 닿는 대로 저한테 알리시고요.” 박소연이 문을 열며 서준을 한 번 돌아보았다. “감정 앞세우지 말고 숫자만 보세요. 오늘 기자회견에서 정태민 차장 얼굴에 첫 번째 균열을 내고 오겠습니다.”</p>
+
+<p>한 시간 뒤, 여의도 국립도시예측원 1층 대강당. 수십 대의 방송 카메라 앞에 선 정태민 차장은 늘 그렇듯 느긋하고 완벽하게 다려진 네이비 정장 차림으로 대형 스크린을 가리켰다.</p>
+
+<p>“존경하는 국민 여러분. 오라클-S가 산출한 청운 3동 거점 응급실의 평균 대기 구급차 수는 무려 8.0대에 달합니다. 이미 현장 의료 체계가 한계에 도달했음을 수학이 증명하고 있습니다. 따라서 청운 3동 전면 통제 조치는 불가피한—”</p>
+
+<p>“잠깐만요, 차장님! 독립언론 데이터라인 차유진 기자입니다!”</p>
+
+<p>기자석 2열에서 차유진이 벌떡 일어섰다. 보안 요원 두 명이 황급히 마이크를 뺏으려 다가왔지만, 옆자리에 앉아 있던 친분 있는 사진기자 두 명이 능숙하게 카메라 삼각대로 통로를 슬쩍 막아 주며 생중계 렌즈를 차유진 쪽으로 홱 돌렸다. 차유진이 박소연에게 받은 원본 파라미터 사본을 높이 치켜들었다.</p>
+
+<p>“방금 말씀하신 8.0이라는 숫자는 평균 대기 구급차 길이 aveque가 아니라, 총 대기 합계 360을 총 도착 구급차 45대로 나눈 평균 대기시간 avgwt 8.0분 아닙니까! 진짜 평균 대기 구급차 수는 360을 600스텝으로 나눈 0.6대입니다! 분모가 전혀 다른 두 공식을 일부러 섞어 써서 국민을 속이신 겁니까?!”</p>
+
+<p>회견장이 순식간에 술렁였다. 카메라들이 일제히 정태민 차장의 얼굴로 줌인되었다. 정태민의 완벽하던 미소가 0.5초간 뻣뻣하게 얼어붙었다. 단상 뒤편에 앉아 있던 신재원 포털 국장이 재빨리 마이크 볼륨을 조절하며 정태민에게 눈짓을 보냈다. 영악하고 노련한 정태민은 1초 만에 평정심을 되찾고 인자하게 웃었다.</p>
+
+<p>“아, 차 기자님. 예리한 지적이십니다. 실무진 브리핑 슬라이드 표기에 ‘8.0분’이 ‘8.0대’로 오타가 들어갔군요. 그 부분은 즉시 정정하겠습니다.” 정태민이 여유롭게 손짓하자 스크린 화면이 휙 바뀌었다. “하지만 본질은 평균 숫자가 아닙니다. 응급 환자는 평균으로 죽지 않고, 피크 시각에 한꺼번에 몰릴 때 죽습니다. 지금 화면에 띄운 분 단위 단일창구 대기행렬 실측표를 보십시오. 시각 6분에 도착과 출발이 겹치며 대기열이 폭발하는 순간, 청운 3동 환자들의 골든타임은 완전히 무너집니다.”</p>
+
+<p>기자들이 고개를 끄덕이며 다시 정태민 쪽으로 시선을 돌렸다. 바로 그 순간, 단상 뒤편에서 신재원 포털 국장이 휴대폰으로 편집국에 짧은 지시를 내렸다. 30초도 지나지 않아 기자회견장 안의 기자들 휴대폰에 일제히 빨간 속보 푸시가 울렸다. ‘[단독] 청운 3동 오라클-S 데이터 무단 유출 내부자 이민호 주임 신원 특정 — 경찰 추적 중.’</p>
+
+<p>기자들의 관심이 단숨에 평균 대기시간 오류에서 ‘내부 간첩 색출’ 쪽으로 쏠려 버렸다. 차유진이 이를 갈며 다시 마이크를 잡으려 했지만, 박소연의 문자 한 통이 날아들었다. ‘여기까지. 무리하면 출입 정지당합니다. 새로 띄운 분 단위 대기행렬 표부터 찍어서 공덕동으로 가져오세요.’</p>
+
+<p>강서준이 연구실 모니터로 생중계를 보며 주먹을 꽉 쥐었다. 평균의 함정을 찔러 첫 번째 균열을 내는 데는 성공했지만, 정태민과 신재원은 내부자 마녀사냥 속보로 판을 덮어 버리며 더 교묘한 분 단위 대기행렬 표를 방패로 꺼내 들었다. 그리고 바로 그때, 책상 위 서준의 휴대폰에 발신번호 표시제한 전화가 울렸다. 떨리는 숨소리 너머로 들려온 목소리는 동기 이민호였다.</p>
+
+<p>“…서준아, 나야. 나 지금 청운 3동 근처 고시원에 숨어 있는데… 방금 포털 뉴스에 내 얼굴이랑 실명이 ‘예측원 내부 간첩’으로 떴어. 밖에서 스트리머들이랑 동네 사람들이 고시원 골목까지 몰려오고 있어… 나 어떡하냐….”</p>
+
+<p>“민호야, 절대 문 열지 마! 지금 내가 갈게! 고시원 주소 빨리 불러!”</p>
+
+<p>“안 돼, 서준아. 너까지 오면 너도 잡혀. 그냥… 내가 넘긴 외장하드 꼭 끝까지 까발려 줘. 나 잠시 옥상 쪽으로 피해 있을게—”</p>
+
+<p>뚜, 뚜, 뚜. 전화가 거칠게 끊어졌다. 서준의 손이 차갑게 식어 갔다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 서준의 입문 노트 : 7화 핵심 정리 (aveque = totque / (tlimit / tstep) vs avgwt = totque / totarr · 창구 증설 효과)</summary>
+      <div class="study-content">
+        <ul>
+          <li><strong>평균 대기행렬 길이 (aveque)</strong>: <code>aveque = totque / (tlimit / tstep)</code>. 전체 시간 동안 시뮬레이션이 체크한 총 횟수(<code>tlimit / tstep</code>)로 누적 대기 인원(<code>totque</code>)을 나눈 값이다. '어느 순간 줄 서 있는 평균 인원 수'를 뜻한다.</li>
+          <li><strong>평균 대기시간 (avgwt)</strong>: <code>avgwt = totque / totarr</code> (시간 단위가 <code>tstep</code>일 때는 <code>(totque × tstep) / totarr</code>). 누적 대기 인원 합을 총 도착 손님 수(<code>totarr</code>)로 나눈 값으로, '손님 1명이 평균 몇 분 기다리는가'를 뜻한다.</li>
+          <li><strong>시험 단골 함정</strong>: 두 공식은 분자가 <code>totque</code>로 똑같지만 <strong>분모가 다르다!</strong> <code>aveque</code>는 총 스텝 수(<code>tlimit/tstep</code>), <code>avgwt</code>는 총 도착 수(<code>totarr</code>)로 나눈다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제7화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">시뮬레이션 기출·워크북 문제은행에서 7화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep06.html">← 이전 화 (6화)</a>
+      <a class="btn btn-primary" href="ep08.html">다음 화 (8화) →</a>
+    </nav>
+
+    <footer>
+      확률이라는 이름의 마녀사냥 (시뮬레이션 신작) · 제7화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "4강 핵심 예상",
+    "stemHtml": "단일 창구 알고리즘에서 매 반복마다 실행되는 <code>totque = totque + queue</code>의 역할은?",
+    "choices": [
+      "매 시간 단위마다 대기열에 서 있는 고객 수를 누적 합산한다.",
+      "현재 창구에서 봉사 중인 고객 수를 센다.",
+      "전체 시뮬레이션 제한 시간을 늘린다.",
+      "도착하지 않은 고객 수를 계산한다."
+    ],
+    "answer": 0,
+    "okMsg": "totque = 전체 시간 스텝에 걸친 대기열 길이의 누적합!",
+    "explanationHtml": "<code>totque</code>는 이후 평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)을 구하는 분자가 됩니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 기말 기출 (46번)",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>평균 대기행렬의 길이(<code>aveque</code>)</strong>를 구하는 공식으로 적당한 것은?",
+    "choices": [
+      "<code>totque / totarr</code>",
+      "<code>totque / arrive</code>",
+      "<code>totque / queue</code>",
+      "<code>totque / (tlimit / tstep)</code>"
+    ],
+    "answer": 3,
+    "okMsg": "평균 대기행렬 길이 = 누적 대기열(totque) / 총 시간 스텝 수(tlimit / tstep)!",
+    "explanationHtml": "시간 단위당 평균 대기 인원이므로 <code>totque</code>를 총 스텝 수 <code>tlimit / tstep</code>으로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2019-2 기말 기출 (49번)",
+    "stemHtml": "대기행렬 시뮬레이션 코드에서 <strong>평균 대기행렬 길이</strong>를 저장하는 변수는?",
+    "choices": [
+      "<code>aveque</code>",
+      "<code>queue</code>",
+      "<code>prarr</code>",
+      "<code>tpump</code>"
+    ],
+    "answer": 0,
+    "okMsg": "aveque = average queue length!",
+    "explanationHtml": "<code>aveque = totque / (tlimit / tstep)</code>가 평균 대기행렬 길이를 저장합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
+    "choices": [
+      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
+      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
+      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
+      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+    ],
+    "answer": 0,
+    "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
+    "explanationHtml": "<code>aveque = 40 / (100/1) = 0.4</code>, <code>avgwt = 40 / 20 = 2.0</code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "5강 핵심 예상",
+    "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
+    "choices": [
+      "<code>L_q = λ · W_q</code>",
+      "<code>L_q = λ / W_q</code>",
+      "<code>W_q = λ · L_q</code>",
+      "<code>L_q = λ + W_q</code>"
+    ],
+    "answer": 0,
+    "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
+    "explanationHtml": "<code>aveque = totque/T = (totarr/T) × (totque/totarr) = λ · avgwt</code>로 리틀의 법칙과 정확히 일치합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[상·심화] EP.05 심화",
+    "stemHtml": "빈 시스템(초기 고객 0명, 유휴 상태)에서 출발하는 단일 창구 시뮬레이션을 매우 짧은 시간(<code>tlimit</code> 작음)만 실행해 정상상태 평균 대기열 <code>aveque</code>를 추정할 때 나타나는 대표적 편향과 해결책은?",
+    "choices": [
+      "초기 상태는 짧은 실행에서도 평균에 전혀 영향을 주지 않는다.",
+      "초기 빈 상태의 영향으로 정상상태보다 항상 과대추정되므로, 실행 시간을 최대한 줄여야 한다.",
+      "초기 빈 상태의 영향(과도상태 편향)으로 정상상태보다 과소추정되므로, 워밍업(Warm-up) 구간을 제거하거나 실행 시간을 충분히 늘려야 한다.",
+      "시드를 0으로 바꾸면 과도상태가 즉시 사라진다."
+    ],
+    "answer": 2,
+    "okMsg": "빈 시스템에서 시작하면 초반의 낮은 혼잡도가 평균을 끌어내리므로 워밍업 구간 제거가 필요합니다!",
+    "explanationHtml": "빈 상태로 시작하면 정상상태 혼잡 수준에 도달하기 전까지의 <strong>초기 과도구간(Transient / Warm-up Period)</strong> 동안 대기열이 인위적으로 짧게 기록되어 정상상태 지표가 <strong>과소추정</strong>됩니다. 이를 줄이려면 초기 워밍업 구간 데이터를 버리거나 충분히 길게 실행해야 합니다."
+  },
+  {
+    "source": "[하·이론] EP.11 보강",
+    "stemHtml": "충분히 오래 실행된 정상 상태 단일 창구 이산사건 시뮬레이션에서 <code>report</code>가 출력한 평균 대기열 길이 <code>aveque</code>, 평균 대기시간 <code>avgwt</code>, 평균 도착률 <code>λ = 1/marrvt</code> 사이에 근사적으로 성립하는 법칙은?",
+    "choices": [
+      "<code>aveque ≈ λ + avgwt</code>",
+      "<code>aveque ≈ avgwt / λ</code>",
+      "<code>aveque ≈ λ · avgwt</code> (리틀의 법칙)",
+      "<code>aveque ≈ λ² · avgwt</code>"
+    ],
+    "answer": 2,
+    "okMsg": "리틀의 법칙 L_q = λ · W_q! 시뮬레이션 결과의 내부 정합성 검증에도 널리 쓰입니다!",
+    "explanationHtml": "리틀의 법칙(Little's Law)에 따라 장기 평균 대기열 길이 <code>L_q(aveque)</code>는 평균 도착률 <code>λ</code>와 평균 대기시간 <code>W_q(avgwt)</code>의 곱과 일치합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·코드] 7강 추적",
+    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?<pre class=\"code-snippet\">double aveque = (double)totque / tlimit;</pre>",
+    "choices": [
+      "0.67 — 주유소 창구의 평균 유휴 비율",
+      "1.50 — 고객 1명이 주유하는 평균 봉사시간(분)",
+      "360.0 — 시뮬레이션 동안 도착한 총 차량 수",
+      "1.50 — 단위 시점당 대기행렬에 서 있는 평균 차량 수(대)"
+    ],
+    "answer": 3,
+    "okMsg": "aveque = 360 / 240 = 1.50대 (시간평균 대기행렬 길이)!",
+    "explanationHtml": "<code>totque</code>는 매 단위시간마다 대기열 길이 <code>queue</code>를 누적한 값(대·분)이므로, 이를 총 시뮬레이션 시간 <code>tlimit = 240</code>으로 나눈 <code>aveque = 1.50</code>은 <strong>평균 대기행렬 길이(대)</strong>를 의미합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[중·응용] EP.18 응용",
+    "stemHtml": "단일 창구 시뮬레이션을 <code>T = 1,000분</code> 동안 수행해 총 <code>200명</code>의 고객을 처리한 결과, 누적 대기열 면적 <code>totque = 600</code>(명·분), 누적 창구 가동 시간 <code>totbusy = 750</code>(분)을 얻었다. 평균 대기열 길이(<code>aveque</code>), 창구 이용률(<code>util</code>), 그리고 리틀의 법칙으로 산출한 평균 대기시간(<code>avgwt</code>)은?",
+    "choices": [
+      "<code>aveque = 0.6명, util = 75%, avgwt = 3.0분</code>",
+      "<code>aveque = 0.6명, util = 75%, avgwt = 1.2분</code>",
+      "<code>aveque = 3.0명, util = 75%, avgwt = 0.6분</code>",
+      "<code>aveque = 0.6명, util = 60%, avgwt = 3.0분</code>"
+    ],
+    "answer": 0,
+    "okMsg": "aveque = 600/1000 = 0.6, util = 750/1000 = 75%, λ = 200/1000 = 0.2 → avgwt = 0.6/0.2 = 3.0분!",
+    "explanationHtml": "<code>aveque = 600 / 1000 = <strong>0.6명</strong></code>, <code>util = 750 / 1000 = <strong>75%</strong></code>입니다. 평균 도착률이 <code>λ = 200 / 1000 = 0.2명/분</code>이므로 리틀의 법칙에 의해 <code>avgwt = aveque / λ = 0.6 / 0.2 = <strong>3.0분</strong></code>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
+    "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
+    "choices": [
+      "<code>totque / totarr</code>",
+      "<code>totque / arrive</code>",
+      "<code>totque / queue</code>",
+      "<code>totque / (tlimit / tstep)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
+    "explanationHtml": "고객 1인당 평균 대기시간이므로 누적 대기열(<code>totque</code>, <code>tstep=1</code>일 때 총 대기시간)을 총 고객 수 <code>totarr</code>로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
