@@ -6,49 +6,46 @@
   <title>클럭이 뛰는 심장 — 컴퓨터구조</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-subject="ca">
+<body data-subject="ca" data-page="subject">
   <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../index.html">
-        <span>← 전체 서재</span>
-        <span class="brand-tag">컴퓨터구조</span>
-      </a>
-      <nav class="nav-actions">
-        <label class="theme-toggle" for="dark-mode" title="테마 전환">
-          <span class="icon-moon">🌙 다크</span>
-          <span class="icon-sun">☀️ 라이트</span>
-        </label>
-      </nav>
-    </div>
-  </header>
+  <header class="topbar"></header>
 
   <main class="container">
     <section class="hero">
-      <span class="hero-eyebrow">컴퓨터구조 · 하드웨어 역사물 · 아키텍처 연대기</span>
+      <span class="hero-eyebrow">컴퓨터구조 · 실리콘 아키텍처 스릴러 · 5막 18화 예정</span>
       <h1>클럭이 뛰는 심장</h1>
-      <p>0과 1의 논리회로부터 폰 노이만, 명령어 파이프라인, 캐시 메모리까지. 실리콘 속에 우주를 설계한 엔지니어들의 하드웨어 역사 연대기.</p>
+      <p>
+        0과 1의 논리게이트·4×1 MUX부터 주소지정방식, 제어단어와 마이크로프로그램 ROM, 파이프라인, 캐시, DMA, 병렬처리까지.<br>
+        <strong>10년 치 기출(2010~2019) + 5:3:2 난이도 보강 + 타 단원 연계 복합형 380문항</strong> 문제은행과 <strong>25문항 실전 모의고사</strong>가 먼저 공개되었습니다!
+      </p>
       <div class="cta-row">
-        <a class="btn btn-secondary" href="../index.html">← 전체 서재로 돌아가기</a>
+        <a class="btn btn-primary" href="#quiz">📝 380문항 문제은행 · 25문항 모의고사 바로 풀기 ↓</a>
+        <a class="btn btn-secondary" href="../index.html">← 전체 서재</a>
       </div>
     </section>
 
-    <section class="placeholder-box">
-      <h2>🛠️ 기출 분석 &amp; 시놉시스 기획 중</h2>
+    <section class="placeholder-box" id="episodes" style="margin-bottom: 2rem;">
+      <h2>📖 5막 18화 웹소설 연재 준비 완료 (문제은행 선공개)</h2>
       <p>
-        <strong>주요 예정 단원:</strong><br>
-        데이터 표현과 디지털 논리회로 / 명령어 집합(ISA)과 주소지정방식 / CPU 데이터패스와 파이프라이닝 / 계층적 메모리와 캐시 / 입출력(I/O)과 인터럽트
+        <strong>단원별 출제 비중 구성 (총 9개 영역 · 380문항):</strong><br>
+        1. 개요·논리회로(60) · 2. 명령어·주소지정방식(80) · 3. 처리장치·마이크로연산(40) · 4. 제어장치·마이크로프로그램(40) · 5. CPU·파이프라인·RISC(40) · 6. 기억장치·캐시·가상메모리(20) · 7. 입출력·버스·DMA(40) · 8. 병렬처리시스템(20) · 9. 전범위·복합통합(40)
       </p>
-      <p>프로그래밍 언어론 테스트를 마친 뒤, 이 과목의 기출 비중을 분석해 맞춤 회차와 랜덤 퀴즈로 연재를 시작할 예정입니다.</p>
-      <a class="btn btn-primary" href="../pl/index.html">프로그래밍 언어론 먼저 보러 가기 →</a>
+      <p>메모리 맵·처리장치 블록도·제어단어·마이크로프로그램 제어기 ROM 등 <strong>1:1 원본 도식 SVG</strong>가 문제 바로 아래에 표시됩니다.</p>
     </section>
 
-    <footer>
-      wraith1231.github.io · <a href="../index.html">전체 서재</a>
-    </footer>
+    <section class="quiz-section" id="quiz">
+      <h2 class="section-heading">🧪 컴퓨터구조 전 범위 기출·복합 문제은행 (380문항)</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <footer></footer>
   </main>
 
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="question_bank.js" defer></script>
   <script src="../assets/quiz.js" defer></script>
 </body>
 </html>

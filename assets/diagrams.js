@@ -737,6 +737,196 @@ window.DIAGRAMS = (function () {
       '<line x1="132" y1="98" x2="132" y2="112" ' + L + '/><line x1="164" y1="98" x2="164" y2="112" ' + L + '/>' +
       '<rect x="255" y="70" width="50" height="28" rx="6" ' + S + '/><text x="280" y="88" ' + C + '>8</text>' +
       '<line x1="268" y1="98" x2="268" y2="112" ' + L + '/><line x1="292" y1="98" x2="292" y2="112" ' + L + '/>'
+    ),
+
+    /* ==================== 컴퓨터구조 (CA) 문제 전용 1:1 도식 ==================== */
+    ca_q_mux4_logic: wrap(410, 152, "문제 논리연산장치: 4×1 MUX (S1=하위비트, S0=상위비트)",
+      '<text x="36" y="34" ' + C + '>Ai</text><text x="36" y="54" ' + C + '>Bi</text>' +
+      '<rect x="86" y="20" width="68" height="24" rx="5" ' + B + '/><text x="120" y="36" ' + C + '>AND (A·B)</text>' +
+      '<rect x="86" y="50" width="68" height="24" rx="5" ' + B + '/><text x="120" y="66" ' + C + '>OR (A+B)</text>' +
+      '<rect x="86" y="80" width="68" height="24" rx="5" ' + B + '/><text x="120" y="96" ' + C + '>XOR (A⊕B)</text>' +
+      '<rect x="86" y="110" width="68" height="24" rx="5" ' + B + '/><text x="120" y="126" ' + C + '>NOT (A\')</text>' +
+      '<line x1="154" y1="32" x2="220" y2="42" ' + L + '/><line x1="154" y1="62" x2="220" y2="66" ' + L + '/>' +
+      '<line x1="154" y1="92" x2="220" y2="90" ' + L + '/><line x1="154" y1="122" x2="220" y2="114" ' + L + '/>' +
+      '<rect x="220" y="26" width="84" height="104" rx="8" ' + A + '/>' +
+      '<text x="262" y="74" ' + C + '>4 × 1</text><text x="262" y="92" ' + C + '>MUX</text>' +
+      '<text x="232" y="45" ' + M + '>0</text><text x="232" y="69" ' + M + '>1</text>' +
+      '<text x="232" y="93" ' + M + '>2</text><text x="232" y="117" ' + M + '>3</text>' +
+      '<line x1="250" y1="8" x2="250" y2="26" ' + LA + ' marker-end="url(#arrA)"/><text x="236" y="16" ' + C + '>S0</text>' +
+      '<line x1="276" y1="8" x2="276" y2="26" ' + LA + ' marker-end="url(#arrA)"/><text x="292" y="16" ' + C + '>S1</text>' +
+      '<line x1="304" y1="78" x2="366" y2="78" ' + LA + ' marker-end="url(#arrA)"/><text x="382" y="82" ' + C + '>Gi</text>'
+    ),
+
+    ca_q_ctrl_proc_io: wrap(420, 128, "문제 구성도: (가) ↔ (나) 상호작용 및 신호 (A), (B)",
+      '<line x1="110" y1="12" x2="110" y2="34" ' + LA + ' marker-end="url(#arrA)"/><text x="110" y="10" ' + M + '>제어입력</text>' +
+      '<line x1="310" y1="12" x2="310" y2="34" ' + LA + ' marker-end="url(#arrA)"/><text x="310" y="10" ' + M + '>데이터입력</text>' +
+      '<rect x="60" y="36" width="100" height="52" rx="8" ' + A + '/><text x="110" y="66" ' + C + '>(가)</text>' +
+      '<rect x="260" y="36" width="100" height="52" rx="8" ' + S + '/><text x="310" y="66" ' + C + '>(나)</text>' +
+      '<line x1="160" y1="52" x2="256" y2="52" ' + LA + ' marker-end="url(#arrA)"/><text x="210" y="46" ' + C + '>(A)</text>' +
+      '<line x1="260" y1="74" x2="164" y2="74" ' + L + ' marker-end="url(#arr)"/><text x="210" y="90" ' + C + '>(B)</text>' +
+      '<line x1="110" y1="88" x2="110" y2="112" ' + L + ' marker-end="url(#arr)"/><text x="110" y="124" ' + M + '>제어출력</text>' +
+      '<line x1="310" y1="88" x2="310" y2="112" ' + L + ' marker-end="url(#arr)"/><text x="310" y="124" ' + M + '>데이터출력</text>'
+    ),
+
+    ca_q_proc_block: wrap(430, 184, "문제 처리장치 블록도: ㉮(디코더), ㉯(상태레지스터), ㉰(ALU), ㉱(시프터)",
+      '<rect x="64" y="10" width="136" height="30" rx="6" ' + S + '/><text x="132" y="29" ' + C + '>레지스터 세트</text>' +
+      '<rect x="64" y="54" width="64" height="26" rx="6" ' + A + '/><text x="96" y="71" ' + C + '>㉮</text>' +
+      '<text x="32" y="71" ' + C + '>D →</text><line x1="96" y1="54" x2="96" y2="42" ' + L + ' marker-end="url(#arr)"/>' +
+      '<rect x="210" y="54" width="66" height="26" rx="6" ' + B + '/><text x="243" y="71" ' + C + '>MUX B</text>' +
+      '<rect x="292" y="54" width="66" height="26" rx="6" ' + B + '/><text x="325" y="71" ' + C + '>MUX A</text>' +
+      '<text x="192" y="71" ' + C + '>B→</text><text x="382" y="71" ' + C + '>←A</text>' +
+      '<text x="325" y="24" ' + M + '>입력 데이터</text><line x1="325" y1="28" x2="325" y2="52" ' + L + ' marker-end="url(#arr)"/>' +
+      '<rect x="64" y="96" width="64" height="26" rx="6" ' + A + '/><text x="96" y="113" ' + C + '>㉯</text><text x="32" y="113" ' + C + '>E ←</text>' +
+      '<rect x="210" y="96" width="148" height="28" rx="6" ' + A + '/><text x="284" y="114" ' + C + '>㉰</text><text x="382" y="114" ' + C + '>←F</text>' +
+      '<line x1="210" y1="110" x2="132" y2="110" ' + L + ' marker-end="url(#arr)"/>' +
+      '<rect x="210" y="138" width="148" height="26" rx="6" ' + S + '/><text x="284" y="155" ' + C + '>㉱</text><text x="382" y="155" ' + C + '>←H</text>' +
+      '<line x1="284" y1="124" x2="284" y2="136" ' + L + ' marker-end="url(#arr)"/>' +
+      '<text x="284" y="178" ' + M + '>↓ 출력 데이터 (→ 레지스터 세트 귀환)</text>'
+    ),
+
+    ca_q_ctrl_word: wrap(430, 86, "문제 16비트 제어단어(Control Word) 필드 구성",
+      '<text x="58" y="22" ' + M + '>1~3 (3b)</text><text x="130" y="22" ' + M + '>4~6 (3b)</text><text x="202" y="22" ' + M + '>7~9 (3b)</text>' +
+      '<text x="286" y="22" ' + M + '>10~13 (4b)</text><text x="372" y="22" ' + M + '>14~16 (3b)</text>' +
+      '<rect x="22" y="30" width="72" height="36" rx="5" ' + S + '/><text x="58" y="53" ' + C + '>A</text>' +
+      '<rect x="94" y="30" width="72" height="36" rx="5" ' + S + '/><text x="130" y="53" ' + C + '>B</text>' +
+      '<rect x="166" y="30" width="72" height="36" rx="5" ' + S + '/><text x="202" y="53" ' + C + '>D</text>' +
+      '<rect x="238" y="30" width="96" height="36" rx="5" ' + A + '/><text x="286" y="53" ' + C + '>F</text>' +
+      '<rect x="334" y="30" width="76" height="36" rx="5" ' + B + '/><text x="372" y="53" ' + C + '>H</text>'
+    ),
+
+    ca_q_micro_ctrl_64: wrap(440, 178, "문제 마이크로프로그램 제어기 (주소 6비트 · ROM 26비트 단어)",
+      '<rect x="18" y="20" width="58" height="30" rx="6" ' + B + '/><text x="47" y="39" ' + C + '>MUX1</text><text x="47" y="64" ' + M + '>6비트</text>' +
+      '<rect x="104" y="20" width="64" height="30" rx="6" ' + A + '/><text x="136" y="39" ' + C + '>㉮</text><text x="136" y="64" ' + M + '>증가/적재</text>' +
+      '<line x1="76" y1="35" x2="100" y2="35" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<rect x="202" y="14" width="126" height="72" rx="8" ' + S + '/>' +
+      '<text x="265" y="36" ' + C + '>제어기억장치 ROM</text><text x="265" y="56" ' + C + '>㉯ (? × ?)</text>' +
+      '<text x="265" y="76" ' + M + '>1~16|17|18~20|21~26</text>' +
+      '<line x1="168" y1="35" x2="198" y2="35" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<rect x="104" y="96" width="84" height="32" rx="6" ' + B + '/><text x="146" y="116" ' + C + '>MUX2 (3b)</text>' +
+      '<text x="146" y="142" ' + M + '>0 1 C C\' Z Z\' S V</text>' +
+      '<rect x="250" y="112" width="116" height="38" rx="8" ' + A + '/><text x="308" y="135" ' + C + '>㉰</text>' +
+      '<text x="394" y="106" ' + M + '>㉱ (16비트)</text><text x="218" y="162" ' + M + '>㉲ (상태비트)</text>' +
+      '<path d="M328 32 H390 V130 H370" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>' +
+      '<path d="M250 135 H188" stroke="var(--cs-blue)" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>'
+    ),
+
+    ca_q_micro_ctrl_128: wrap(440, 178, "문제 마이크로프로그램 제어기 (주소 7비트 · ROM 27비트 단어)",
+      '<rect x="18" y="20" width="58" height="30" rx="6" ' + B + '/><text x="47" y="39" ' + C + '>MUX1</text><text x="47" y="64" ' + M + '>7비트</text>' +
+      '<rect x="104" y="20" width="64" height="30" rx="6" ' + A + '/><text x="136" y="39" ' + C + '>㉮</text><text x="136" y="64" ' + M + '>증가/적재</text>' +
+      '<line x1="76" y1="35" x2="100" y2="35" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<rect x="202" y="14" width="126" height="72" rx="8" ' + S + '/>' +
+      '<text x="265" y="36" ' + C + '>제어기억장치 ROM</text><text x="265" y="56" ' + C + '>㉯ (? × ?)</text>' +
+      '<text x="265" y="76" ' + M + '>1~16|17|18~20|21~27</text>' +
+      '<line x1="168" y1="35" x2="198" y2="35" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<rect x="104" y="96" width="84" height="32" rx="6" ' + B + '/><text x="146" y="116" ' + C + '>MUX2 (3b)</text>' +
+      '<text x="146" y="142" ' + M + '>0 1 C C\' Z Z\' S V</text>' +
+      '<rect x="250" y="112" width="116" height="38" rx="8" ' + A + '/><text x="308" y="135" ' + C + '>㉰</text>' +
+      '<text x="394" y="106" ' + M + '>㉱ (16비트)</text><text x="218" y="162" ' + M + '>㉲ (상태비트)</text>' +
+      '<path d="M328 32 H390 V130 H370" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>' +
+      '<path d="M250 135 H188" stroke="var(--cs-blue)" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>'
+    ),
+
+    ca_q_addr_map_256: wrap(430, 198, "문제 메모리 맵: PC=256 · R1=400 · 연산코드: AC에 적재 · ADRS=500",
+      '<rect x="14" y="24" width="112" height="28" rx="6" ' + A + '/><text x="70" y="42" ' + C + '>PC = 256</text>' +
+      '<rect x="14" y="62" width="112" height="28" rx="6" ' + S + '/><text x="70" y="80" ' + C + '>R1 = 400</text>' +
+      '<rect x="14" y="100" width="112" height="44" rx="6" ' + B + '/><text x="70" y="118" ' + C + '>AC</text><text x="70" y="134" ' + M + '>피연산자 적재</text>' +
+      '<text x="280" y="16" ' + C + '>기억장치 (주소 → 내용)</text>' +
+      '<rect x="150" y="22" width="264" height="20" ' + A + '/><text x="282" y="36" ' + C + '>256 : 연산코드 | 주소방식</text>' +
+      '<rect x="150" y="42" width="264" height="20" ' + A + '/><text x="282" y="56" ' + C + '>257 : ADRS, NBR = 500</text>' +
+      '<rect x="150" y="62" width="264" height="20" ' + S + '/><text x="282" y="76" ' + C + '>258 : 다음 명령어</text>' +
+      '<rect x="150" y="84" width="132" height="20" ' + B + '/><text x="216" y="98" ' + C + '>400 : 800</text>' +
+      '<rect x="282" y="84" width="132" height="20" ' + B + '/><text x="348" y="98" ' + C + '>500 : 818</text>' +
+      '<rect x="150" y="104" width="132" height="20" ' + B + '/><text x="216" y="118" ' + C + '>756 : 502</text>' +
+      '<rect x="282" y="104" width="132" height="20" ' + B + '/><text x="348" y="118" ' + C + '>758 : 700</text>' +
+      '<rect x="150" y="124" width="132" height="20" ' + B + '/><text x="216" y="138" ' + C + '>800 : 300</text>' +
+      '<rect x="282" y="124" width="132" height="20" ' + B + '/><text x="348" y="138" ' + C + '>818 : 456</text>' +
+      '<rect x="150" y="144" width="264" height="20" ' + B + '/><text x="282" y="158" ' + C + '>900 : 458</text>'
+    ),
+
+    ca_q_addr_map_200: wrap(430, 198, "문제 메모리 맵: PC=200 · R1=500 · 연산코드: AC에 적재 · ADRS=400",
+      '<rect x="14" y="24" width="112" height="28" rx="6" ' + A + '/><text x="70" y="42" ' + C + '>PC = 200</text>' +
+      '<rect x="14" y="62" width="112" height="28" rx="6" ' + S + '/><text x="70" y="80" ' + C + '>R1 = 500</text>' +
+      '<rect x="14" y="100" width="112" height="44" rx="6" ' + B + '/><text x="70" y="118" ' + C + '>AC</text><text x="70" y="134" ' + M + '>피연산자 적재</text>' +
+      '<text x="280" y="16" ' + C + '>기억장치 (주소 → 내용)</text>' +
+      '<rect x="150" y="22" width="264" height="20" ' + A + '/><text x="282" y="36" ' + C + '>200 : 연산코드 | 주소방식</text>' +
+      '<rect x="150" y="42" width="264" height="20" ' + A + '/><text x="282" y="56" ' + C + '>201 : ADRS, NBR = 400</text>' +
+      '<rect x="150" y="62" width="264" height="20" ' + S + '/><text x="282" y="76" ' + C + '>202 : 다음 명령어</text>' +
+      '<rect x="150" y="84" width="132" height="20" ' + B + '/><text x="216" y="98" ' + C + '>400 : 742</text>' +
+      '<rect x="282" y="84" width="132" height="20" ' + B + '/><text x="348" y="98" ' + C + '>500 : 692</text>' +
+      '<rect x="150" y="104" width="132" height="20" ' + B + '/><text x="216" y="118" ' + C + '>600 : 452</text>' +
+      '<rect x="282" y="104" width="132" height="20" ' + B + '/><text x="348" y="118" ' + C + '>602 : 960</text>' +
+      '<rect x="150" y="124" width="132" height="20" ' + B + '/><text x="216" y="138" ' + C + '>742 : 616</text>' +
+      '<rect x="282" y="124" width="132" height="20" ' + B + '/><text x="348" y="138" ' + C + '>900 : 748</text>'
+    ),
+
+    ca_q_addr_map_100: wrap(430, 198, "문제 메모리 맵: PC=100 · R1=300 · 연산코드: AC에 적재 · ADRS=200",
+      '<rect x="14" y="24" width="112" height="28" rx="6" ' + A + '/><text x="70" y="42" ' + C + '>PC = 100</text>' +
+      '<rect x="14" y="62" width="112" height="28" rx="6" ' + S + '/><text x="70" y="80" ' + C + '>R1 = 300</text>' +
+      '<rect x="14" y="100" width="112" height="44" rx="6" ' + B + '/><text x="70" y="118" ' + C + '>AC</text><text x="70" y="134" ' + M + '>피연산자 적재</text>' +
+      '<text x="280" y="16" ' + C + '>기억장치 (주소 → 내용)</text>' +
+      '<rect x="150" y="22" width="264" height="20" ' + A + '/><text x="282" y="36" ' + C + '>100 : 연산코드 | 주소방식</text>' +
+      '<rect x="150" y="42" width="264" height="20" ' + A + '/><text x="282" y="56" ' + C + '>101 : ADRS, NBR = 200</text>' +
+      '<rect x="150" y="62" width="264" height="20" ' + S + '/><text x="282" y="76" ' + C + '>102 : 다음 명령어</text>' +
+      '<rect x="150" y="84" width="132" height="20" ' + B + '/><text x="216" y="98" ' + C + '>200 : 500</text>' +
+      '<rect x="282" y="84" width="132" height="20" ' + B + '/><text x="348" y="98" ' + C + '>300 : 618</text>' +
+      '<rect x="150" y="104" width="132" height="20" ' + B + '/><text x="216" y="118" ' + C + '>302 : 502</text>' +
+      '<rect x="282" y="104" width="132" height="20" ' + B + '/><text x="348" y="118" ' + C + '>500 : 300</text>' +
+      '<rect x="150" y="124" width="132" height="20" ' + B + '/><text x="216" y="138" ' + C + '>618 : 456</text>' +
+      '<rect x="282" y="124" width="132" height="20" ' + B + '/><text x="348" y="138" ' + C + '>700 : 458</text>'
+    ),
+
+    /* ==================== 컴퓨터구조 (CA) 해설용 개념 도식 ==================== */
+    ca_inst_cycle: wrap(430, 106, "명령어 사이클 4단계: 인출 → 간접 → 실행 → 인터럽트",
+      '<rect x="12" y="24" width="90" height="52" rx="8" ' + A + '/><text x="57" y="46" ' + C + '>1. 인출</text><text x="57" y="64" ' + M + '>MAR←PC</text>' +
+      '<rect x="118" y="24" width="90" height="52" rx="8" ' + B + '/><text x="163" y="46" ' + C + '>2. 간접</text><text x="163" y="64" ' + M + '>EA 계산</text>' +
+      '<rect x="224" y="24" width="90" height="52" rx="8" ' + S + '/><text x="269" y="46" ' + C + '>3. 실행</text><text x="269" y="64" ' + M + '>ALU 연산</text>' +
+      '<rect x="330" y="24" width="90" height="52" rx="8" ' + B + '/><text x="375" y="46" ' + C + '>4. 인터럽트</text><text x="375" y="64" ' + M + '>PC 저장</text>' +
+      '<line x1="102" y1="50" x2="115" y2="50" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<line x1="208" y1="50" x2="221" y2="50" ' + LA + ' marker-end="url(#arrA)"/>' +
+      '<line x1="314" y1="50" x2="327" y2="50" ' + LA + ' marker-end="url(#arrA)"/>'
+    ),
+
+    ca_pipeline_4: wrap(430, 118, "4단계 명령어 파이프라인: IF · ID · OF · EX 중첩 실행",
+      '<text x="30" y="34" ' + C + '>I1</text><rect x="52" y="18" width="60" height="22" rx="4" ' + A + '/><text x="82" y="33" ' + C + '>IF</text>' +
+      '<rect x="116" y="18" width="60" height="22" rx="4" ' + S + '/><text x="146" y="33" ' + C + '>ID</text>' +
+      '<rect x="180" y="18" width="60" height="22" rx="4" ' + B + '/><text x="210" y="33" ' + C + '>OF</text>' +
+      '<rect x="244" y="18" width="60" height="22" rx="4" ' + S + '/><text x="274" y="33" ' + C + '>EX</text>' +
+      '<text x="30" y="64" ' + C + '>I2</text><rect x="116" y="48" width="60" height="22" rx="4" ' + A + '/><text x="146" y="63" ' + C + '>IF</text>' +
+      '<rect x="180" y="48" width="60" height="22" rx="4" ' + S + '/><text x="210" y="63" ' + C + '>ID</text>' +
+      '<rect x="244" y="48" width="60" height="22" rx="4" ' + B + '/><text x="274" y="63" ' + C + '>OF</text>' +
+      '<rect x="308" y="48" width="60" height="22" rx="4" ' + S + '/><text x="338" y="63" ' + C + '>EX</text>' +
+      '<text x="30" y="94" ' + C + '>I3</text><rect x="180" y="78" width="60" height="22" rx="4" ' + A + '/><text x="210" y="93" ' + C + '>IF</text>' +
+      '<rect x="244" y="78" width="60" height="22" rx="4" ' + S + '/><text x="274" y="93" ' + C + '>ID</text>' +
+      '<rect x="308" y="78" width="60" height="22" rx="4" ' + B + '/><text x="338" y="93" ' + C + '>OF</text>' +
+      '<rect x="372" y="78" width="52" height="22" rx="4" ' + S + '/><text x="398" y="93" ' + C + '>EX</text>'
+    ),
+
+    ca_mem_hierarchy: wrap(430, 134, "기억장치 계층구조: 위로 갈수록 속도↑·비용↑ / 아래로 갈수록 용량↑",
+      '<rect x="145" y="10" width="140" height="24" rx="5" ' + A + '/><text x="215" y="26" ' + C + '>레지스터 (최고속)</text>' +
+      '<rect x="115" y="38" width="200" height="24" rx="5" ' + S + '/><text x="215" y="54" ' + C + '>캐시 기억장치 (SRAM · 지역성)</text>' +
+      '<rect x="80" y="66" width="270" height="24" rx="5" ' + B + '/><text x="215" y="82" ' + C + '>주기억장치 (DRAM · 워드 단위)</text>' +
+      '<rect x="40" y="94" width="350" height="26" rx="5" ' + B + '/><text x="215" y="111" ' + C + '>보조기억장치 (SSD/HDD · 대용량 · 가상메모리)</text>'
+    ),
+
+    ca_cache_map: wrap(430, 108, "캐시 사상(Mapping): 직접 vs 완전연관 vs 집합연관",
+      '<rect x="14" y="16" width="124" height="76" rx="8" ' + S + '/><text x="76" y="38" ' + C + '>직접 사상</text><text x="76" y="58" ' + M + '>Tag | Line | Word</text><text x="76" y="76" ' + M + '>간단·충돌↑</text>' +
+      '<rect x="152" y="16" width="126" height="76" rx="8" ' + A + '/><text x="215" y="38" ' + C + '>연관 사상</text><text x="215" y="58" ' + M + '>Tag | Word</text><text x="215" y="76" ' + M + '>유연·비교기 비용↑</text>' +
+      '<rect x="292" y="16" width="124" height="76" rx="8" ' + S + '/><text x="354" y="38" ' + C + '>집합연관 (k-way)</text><text x="354" y="58" ' + M + '>Tag | Set | Word</text><text x="354" y="76" ' + M + '>절충형 (실무 표준)</text>'
+    ),
+
+    ca_io_dma: wrap(430, 108, "입출력 제어: DMA는 CPU 개입 없이 사이클 요청으로 직접 전송",
+      '<rect x="16" y="20" width="96" height="58" rx="8" ' + S + '/><text x="64" y="45" ' + C + '>CPU</text><text x="64" y="63" ' + M + '>초기 설정만</text>' +
+      '<rect x="156" y="20" width="118" height="58" rx="8" ' + A + '/><text x="215" y="43" ' + C + '>DMA 제어기</text><text x="215" y="63" ' + M + '>주소·단어계수·제어</text>' +
+      '<rect x="318" y="20" width="96" height="58" rx="8" ' + B + '/><text x="366" y="45" ' + C + '>주기억장치</text><text x="366" y="63" ' + M + '>직접 전송</text>' +
+      '<line x1="112" y1="49" x2="152" y2="49" ' + L + ' marker-end="url(#arr)"/>' +
+      '<line x1="274" y1="49" x2="314" y2="49" ' + LA + ' marker-end="url(#arrA)"/>'
+    ),
+
+    ca_flynn_feng: wrap(430, 108, "병렬처리 분류: 플린(명령어·데이터 스트림) vs 펭(단어·비트 병렬성)",
+      '<rect x="14" y="16" width="194" height="76" rx="8" ' + A + '/><text x="111" y="36" ' + C + '>플린(Flynn) 분류</text>' +
+      '<text x="111" y="56" ' + M + '>SISD · SIMD(배열)</text><text x="111" y="74" ' + M + '>MISD · MIMD(다중처리기)</text>' +
+      '<rect x="222" y="16" width="194" height="76" rx="8" ' + S + '/><text x="319" y="36" ' + C + '>펭(Feng) 분류</text>' +
+      '<text x="319" y="56" ' + M + '>WSBS · WPBS</text><text x="319" y="74" ' + M + '>WSBP · WPBP</text>'
     )
   };
 })();
