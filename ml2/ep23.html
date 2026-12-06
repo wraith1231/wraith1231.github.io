@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제23화 탐험할 것인가, 활용할 것인가 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="23">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제23화 · 5막. 100번째 에포크, 보상 함수의 끝</span>
+      <h1>제23화. 탐험할 것인가, 활용할 것인가</h1>
+      <p class="ep-subtitle">강화학습(2) · 정책(π) · 탐험(Exploration) vs 활용(Exploitation) · ε-greedy · 가치함수 V(s) vs Q(s,a)</p>
+    </header>
+
+    <article class="story-card">
+<p>23번 방 ‘다섯 문의 회랑’은 다섯 개의 똑같이 생긴 청동 문이 부채꼴로 나란히 서 있는 거대한 석조 광장이었다. 각 문 너머에는 보물 상자나 안전한 지름길이 숨어 있을 수도 있고, 반대로 치명적인 마수 떼가 도사리고 있을 수도 있었다. 어느 문이 진짜 24번 방으로 가는 최단 지름길인지, 문 겉면에는 단 하나의 힌트도 적혀 있지 않았다.</p>
+
+<p>“다들 멈춰요!” 현서가 손목의 푸른 숫자 ‘EPOCH: 082’를 확인하며 수첩을 펼쳤다. “80번째랑 81번째 회귀에서 우리가 1번 문을 두 번 열어 봤을 때, 마정석 50점짜리 안전한 통로가 나왔었죠. 2번 문은 20점짜리 좁은 길이었고요. 하지만 3번, 4번, 5번 문은 아직 한 번도 열어 본 적이 없어요.”</p>
+
+<p>윤태오가 방패를 단단히 쥐며 말했다. “야, 1번 문이 50점짜리 안전 통로인 걸 이미 확인했잖아! 굳이 위험하게 3, 4, 5번 문을 열어 볼 필요가 뭐 있어? 그냥 이미 아는 제일 좋은 1번 문으로 계속 가면 되지!”</p>
+
+<p>“태오 형, 지금 형이 말한 게 바로 강화학습에서 ‘활용(Exploitation)’이에요.” 현서가 수첩에 두 단어를 마주 보게 적었다. “지금까지 경험해 본 것 중에 제일 점수가 좋았던 1번 문만 계속 선택하는 전략이죠. 단골 식당에서 늘 먹던 김치찌개만 시키는 거랑 똑같아요. 실패할 확률은 낮지만, 만약 4번 문 너머에 500점짜리 직통 지름길이 숨어 있다면 평생 그걸 모른 채 50점짜리 길만 빙빙 돌다 시간 초과로 죽게 됩니다.”</p>
+
+<p>서채원이 4번 문 쪽을 턱짓으로 가리키며 피식 웃었다. “그럼 반대로 아직 안 열어 본 3, 4, 5번 문을 과감하게 열어 보는 게 ‘탐험(Exploration)’이겠네?”</p>
+
+<p>“정확해요, 채원 씨! 하지만 무작정 탐험만 계속하면 어떨까요? 이미 500점짜리 최고 지름길을 찾고 나서도 매번 엉뚱한 함정 문을 열어 보다가 체력이 다 깎여 죽겠죠. 그래서 강화학습에서 가장 유명한 딜레마가 바로 ‘탐험과 활용의 균형’입니다.”</p>
+
+<p>한유라가 고개를 끄덕이며 물었다. “그럼 탐험이랑 활용을 어떻게 섞어서 써야 제일 현명한가요?”</p>
+
+<p>“가장 단순하면서도 강력한 해법이 바로 ‘입실론-탐욕 정책’ — ε-greedy입니다!” 현서가 주사위 하나를 손바닥 위에서 굴려 보였다. “카지노에 슬롯머신 다섯 대가 줄지어 서 있는 ‘다중 팔 강도’ 문제를 상상해 봐요. 어느 기계가 잭팟 확률이 제일 높은지 아무도 모르죠? 만약 입실론(ε)을 0.2, 즉 20퍼센트로 정하면 어떻게 될까요? 80퍼센트 확률로는 지금까지 제일 돈이 잘 나왔던 1번 기계를 ‘활용’하고, 나머지 20퍼센트 확률로는 주사위를 굴려 무작위로 아직 안 당겨 본 다른 기계를 ‘탐험’하는 거예요.”</p>
+
+<p>윤태오가 턱을 긁적이며 고개를 끄덕였다. “오, 슬롯머신 비유 들으니까 확 와닿네! 1번 기계에서 5만 원 나왔다고 거기만 죽어라 당기다간, 4번 기계에 숨은 500만 원짜리 잭팟을 평생 못 만나는 거구나!”</p>
+
+<p>김도윤이 눈을 반짝이며 끼어들었다. “오! 그럼 처음 던전에 들어와서 아무것도 모를 때는 입실론을 0.9처럼 크게 둬서 온갖 문을 다 탐험해 보고, 어느 정도 지도가 다 그려진 후반부에는 입실론을 0.05처럼 점점 줄여서 최고 길만 활용하는 게 제일 좋겠네요!”</p>
+
+<p>“완벽해, 도윤아! 그걸 ‘입실론 감쇠(Decay)’라고 불러. 초반엔 넓게 탐험, 후반엔 깊게 활용! 그리고 우리가 매 상태에서 어떤 행동을 고를지 정해 놓은 이 전체 전략 지도를 바로 ‘정책 파이(π)’라고 부르는 거고.”</p>
+
+<p>현서는 수첩 아래쪽에 커다란 알파벳 V와 Q 두 글자를 나란히 적어 보였다. “여기서 입문자들이 자주 헷갈리는 가치함수 두 가지만 딱 구분하고 갈게요. ‘상태 가치함수 V(s)’는 내가 지금 이 23번 방 광장에 서 있는 것 자체가 평균적으로 몇 점짜리 좋은 상황인지 평가하는 점수예요. 반대로 ‘행동 가치함수 Q(s, a)’는 이 광장(s)에서 1번 문을 열기(a1), 4번 문을 열기(a4)처럼 ‘특정 행동을 골랐을 때’ 앞으로 기대할 수 있는 총점을 각각 매긴 점수죠. 지금처럼 어느 문을 열지 행동을 골라야 할 때는 Q(s, a)가 제일 높은 문을 선택하면 됩니다!”</p>
+
+<p>바로 그때, 선봉에 서 있던 협회 정찰조장 정하은이 단검을 쥔 채 가볍게 몸을 풀며 앞으로 나섰다. “현서야, 입실론 0.2 탐험 주사위 지금 던질 차례 맞지? 내가 제일 빠르니까 4번 문 너머부터 정찰하고 올게! 함정이면 바로 빠져나올 테니 걱정 마!”</p>
+
+<p>백서진이 눈썹을 찌푸리며 말리려 했지만, 정하은의 발놀림은 이미 바람처럼 빨랐다. 그녀는 4번 청동 문의 잠금장치를 단 3초 만에 해제하고 어두운 안쪽 회랑으로 미끄러져 들어갔다. 문 너머에서는 묵직한 석조 발소리와 붉은 마력탄이 벽을 스치는 파열음이 두어 차례 울려 퍼졌다. 숨을 죽이고 기다리던 대원들의 귀에, 잠시 뒤 날카로운 쇠사슬 절단음과 함께 경쾌한 휘파람 소리가 들려왔다. 정하은이 4번 문 안쪽을 지키던 중보스급 파수꾼 골렘의 마력 코어를 혼자서 단칼에 끊어 내고, 24번 방으로 직통 연결되는 500점짜리 황금 지름길을 단번에 뚫어 버린 것이다! 게다가 파수꾼이 지키고 있던 보급 상자에서 최고급 마력 회복석 두 개까지 챙겨 나온 완벽한 선제 돌파였다.</p>
+
+<p>“대박! 찾았어! 4번 문이 진짜 24번 방 직통 지름길이야!” 정하은이 파수꾼 골렘의 마력 코어를 높이 들어 올리며 환호했다. 완벽하고도 눈부신 대성공이었다.</p>
+
+<p>하지만 그 환호가 채 끝나기도 전에, 4번 문 천장 깊숙한 곳에서 묵직하고 불길한 붉은 사이렌이 울려 퍼지기 시작했다. 콰릉—! 지축을 울리는 진동과 함께 24번 방과 25번 방 사이에 걸려 있던 강도현의 최종 방어 프로토콜 ‘심층부 강제 가속기’가 예상보다 무려 20분이나 일찍 기동해 버린 것이다.</p>
+
+<p>이수혁의 얼굴이 하얗게 질리며 분석기를 확인했다. “아… 안 돼! 오민재 수석이 보내 준 설계도 주석에 적혀 있었어! 4번 문 파수꾼 골렘의 코어는 단순한 보스가 아니라, 25번 방 최종 보스룸의 ‘타임패러독스 방어막’을 조기 충전시키는 연동 기폭 장치였어! 정하은 씨가 너무 완벽하게 한 방에 코어를 끊어 버리는 바람에, 강도현 쪽 최종 트랩 충전 속도가 두 배로 빨라져 버렸어!”</p>
+
+<p>정하은이 들고 있던 코어를 보며 입술을 깨물었다. “미안해… 난 그냥 제일 좋은 지름길을 뚫으면 되는 줄 알았는데….”</p>
+
+<p>“하은 씨 잘못 아니에요.” 현서가 차분하게 고개를 저으며 4번 문 너머의 직통 통로를 바라보았다. “어차피 탐험 없이는 24번 방으로 갈 최단 경로를 찾을 수 없었어요. 강도현의 최종 트랩이 일찍 켜졌다는 건, 우리도 그만큼 빨리 24번 방을 뚫고 최종 보스룸으로 올라가야 한다는 뜻일 뿐이에요. 다들 회복석 나눠 마시고 바로 출발해요!” 여덟 명의 대원들은 붉은 경고등이 번쩍이는 4번 문 직통 통로를 향해 일제히 발을 내디뎠다.</p>
+
+<p>그 시각, 25번 방 최종 보스룸 최상단 옥좌에 앉아 있던 강도현 길드장의 모니터에 붉은 알림창이 떴다. [4번 문 파수꾼 코어 파괴 감지 — 최종 타임패러독스 방어막 조기 충전 완료!]. 강도현이 차가운 와인 잔을 기울이며 나지막이 웃었다. “협회 특임 정찰조장이라더니 솜씨가 아주 훌륭하군. 덕분에 귀찮은 예열 시간 20분을 공짜로 아꼈어. 어서 올라와 봐라, 차현서. 24번 방의 거대한 Q-테이블 미로가 네 99번째 회귀를 기다리고 있을 테니까.”</p>
+
+<p>***</p>
+
+<p>2038년 인터뷰실. 임서아 PD가 아쉬운 탄식을 내뱉었다. “정하은 정찰조장님이 정말 멋지게 지름길을 뚫으셨는데, 그게 하필 강도현의 최종 트랩 예열을 앞당겨 준 꼴이 됐군요….”</p>
+
+<p>“강화학습의 탐험이 원래 그렇습니다, PD님. 더 큰 보상을 찾아 미지의 문을 열면 때로는 생각지 못한 뼈아픈 페널티도 함께 딸려 오거든요.” 차현서가 수첩의 24번 방 페이지를 펼치며 눈빛을 빛냈다. “하지만 덕분에 저희는 24번 방에 들어설 때 이미 Q-테이블을 완성할 수 있는 마지막 열쇠 — ‘벨만 방정식’과 ‘Q-러닝’의 공식을 손에 쥐고 있었습니다. 그리고 24번 방에서는 그야말로 배꼽 잡을 만한 아군 마법사의 치명적인 오해 하나가 오히려 강도현의 비밀 도주로를 통째로 틀어막아 버리는 기적이 일어났죠.”</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 23화 핵심 정리 (강화학습(2) · 정책(π) · 탐험(Exploration) vs 활용(Exploitation) · ε-greedy · 가치함수 V(s) vs Q(s,a))</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>정</li>
+          <li>책</li>
+          <li> </li>
+          <li>(</li>
+          <li>$</li>
+          <li>\</li>
+          <li>p</li>
+          <li>i</li>
+          <li>(</li>
+          <li>a</li>
+          <li>|</li>
+          <li>s</li>
+          <li>)</li>
+          <li>$</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>에</li>
+          <li>이</li>
+          <li>전</li>
+          <li>트</li>
+          <li>가</li>
+          <li> </li>
+          <li>현</li>
+          <li>재</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>$</li>
+          <li>s</li>
+          <li>$</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>어</li>
+          <li>떤</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li> </li>
+          <li>$</li>
+          <li>a</li>
+          <li>$</li>
+          <li>를</li>
+          <li> </li>
+          <li>선</li>
+          <li>택</li>
+          <li>할</li>
+          <li>지</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li> </li>
+          <li>지</li>
+          <li>침</li>
+          <li>(</li>
+          <li>전</li>
+          <li>략</li>
+          <li>)</li>
+          <li>.</li>
+          <li> </li>
+          <li>강</li>
+          <li>화</li>
+          <li>학</li>
+          <li>습</li>
+          <li>의</li>
+          <li> </li>
+          <li>최</li>
+          <li>종</li>
+          <li> </li>
+          <li>목</li>
+          <li>표</li>
+          <li>는</li>
+          <li> </li>
+          <li>누</li>
+          <li>적</li>
+          <li> </li>
+          <li>보</li>
+          <li>상</li>
+          <li>을</li>
+          <li> </li>
+          <li>최</li>
+          <li>대</li>
+          <li>화</li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>최</li>
+          <li>적</li>
+          <li> </li>
+          <li>정</li>
+          <li>책</li>
+          <li>(</li>
+          <li>$</li>
+          <li>\</li>
+          <li>p</li>
+          <li>i</li>
+          <li>^</li>
+          <li>*</li>
+          <li>$</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>을</li>
+          <li> </li>
+          <li>찾</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li>이</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>탐</li>
+          <li>험</li>
+          <li> </li>
+          <li>(</li>
+          <li>E</li>
+          <li>x</li>
+          <li>p</li>
+          <li>l</li>
+          <li>o</li>
+          <li>r</li>
+          <li>a</li>
+          <li>t</li>
+          <li>i</li>
+          <li>o</li>
+          <li>n</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>활</li>
+          <li>용</li>
+          <li> </li>
+          <li>(</li>
+          <li>E</li>
+          <li>x</li>
+          <li>p</li>
+          <li>l</li>
+          <li>o</li>
+          <li>i</li>
+          <li>t</li>
+          <li>a</li>
+          <li>t</li>
+          <li>i</li>
+          <li>o</li>
+          <li>n</li>
+          <li>)</li>
+          <li> </li>
+          <li>딜</li>
+          <li>레</li>
+          <li>마</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>활</li>
+          <li>용</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>지</li>
+          <li>금</li>
+          <li>까</li>
+          <li>지</li>
+          <li> </li>
+          <li>경</li>
+          <li>험</li>
+          <li>상</li>
+          <li> </li>
+          <li>가</li>
+          <li>장</li>
+          <li> </li>
+          <li>보</li>
+          <li>상</li>
+          <li>이</li>
+          <li> </li>
+          <li>좋</li>
+          <li>았</li>
+          <li>던</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>최</li>
+          <li>선</li>
+          <li>의</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li>만</li>
+          <li> </li>
+          <li>반</li>
+          <li>복</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li> </li>
+          <li>(</li>
+          <li>안</li>
+          <li>전</li>
+          <li>하</li>
+          <li>지</li>
+          <li>만</li>
+          <li> </li>
+          <li>더</li>
+          <li> </li>
+          <li>좋</li>
+          <li>은</li>
+          <li> </li>
+          <li>숨</li>
+          <li>겨</li>
+          <li>진</li>
+          <li> </li>
+          <li>길</li>
+          <li>을</li>
+          <li> </li>
+          <li>영</li>
+          <li>영</li>
+          <li> </li>
+          <li>못</li>
+          <li> </li>
+          <li>찾</li>
+          <li>을</li>
+          <li> </li>
+          <li>위</li>
+          <li>험</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>탐</li>
+          <li>험</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>당</li>
+          <li>장</li>
+          <li> </li>
+          <li>손</li>
+          <li>해</li>
+          <li>를</li>
+          <li> </li>
+          <li>볼</li>
+          <li> </li>
+          <li>수</li>
+          <li> </li>
+          <li>있</li>
+          <li>어</li>
+          <li>도</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>가</li>
+          <li> </li>
+          <li>보</li>
+          <li>지</li>
+          <li> </li>
+          <li>않</li>
+          <li>은</li>
+          <li> </li>
+          <li>새</li>
+          <li>로</li>
+          <li>운</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li>을</li>
+          <li> </li>
+          <li>시</li>
+          <li>도</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>해</li>
+          <li> </li>
+          <li>더</li>
+          <li> </li>
+          <li>큰</li>
+          <li> </li>
+          <li>보</li>
+          <li>상</li>
+          <li>을</li>
+          <li> </li>
+          <li>찾</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>$</li>
+          <li>\</li>
+          <li>v</li>
+          <li>a</li>
+          <li>r</li>
+          <li>e</li>
+          <li>p</li>
+          <li>s</li>
+          <li>i</li>
+          <li>l</li>
+          <li>o</li>
+          <li>n</li>
+          <li>$</li>
+          <li>-</li>
+          <li>탐</li>
+          <li>욕</li>
+          <li> </li>
+          <li>정</li>
+          <li>책</li>
+          <li> </li>
+          <li>(</li>
+          <li>$</li>
+          <li>\</li>
+          <li>v</li>
+          <li>a</li>
+          <li>r</li>
+          <li>e</li>
+          <li>p</li>
+          <li>s</li>
+          <li>i</li>
+          <li>l</li>
+          <li>o</li>
+          <li>n</li>
+          <li>$</li>
+          <li>-</li>
+          <li>g</li>
+          <li>r</li>
+          <li>e</li>
+          <li>e</li>
+          <li>d</li>
+          <li>y</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>확</li>
+          <li>률</li>
+          <li> </li>
+          <li>$</li>
+          <li>\</li>
+          <li>v</li>
+          <li>a</li>
+          <li>r</li>
+          <li>e</li>
+          <li>p</li>
+          <li>s</li>
+          <li>i</li>
+          <li>l</li>
+          <li>o</li>
+          <li>n</li>
+          <li>$</li>
+          <li>만</li>
+          <li>큼</li>
+          <li>은</li>
+          <li> </li>
+          <li>무</li>
+          <li>작</li>
+          <li>위</li>
+          <li>로</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>탐</li>
+          <li>험</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>고</li>
+          <li>,</li>
+          <li> </li>
+          <li>나</li>
+          <li>머</li>
+          <li>지</li>
+          <li> </li>
+          <li>$</li>
+          <li>1</li>
+          <li>-</li>
+          <li>\</li>
+          <li>v</li>
+          <li>a</li>
+          <li>r</li>
+          <li>e</li>
+          <li>p</li>
+          <li>s</li>
+          <li>i</li>
+          <li>l</li>
+          <li>o</li>
+          <li>n</li>
+          <li>$</li>
+          <li> </li>
+          <li>확</li>
+          <li>률</li>
+          <li>로</li>
+          <li>는</li>
+          <li> </li>
+          <li>현</li>
+          <li>재</li>
+          <li> </li>
+          <li>최</li>
+          <li>고</li>
+          <li> </li>
+          <li>가</li>
+          <li>치</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li>을</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>활</li>
+          <li>용</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>전</li>
+          <li>략</li>
+          <li>.</li>
+          <li> </li>
+          <li>보</li>
+          <li>통</li>
+          <li> </li>
+          <li>학</li>
+          <li>습</li>
+          <li> </li>
+          <li>초</li>
+          <li>기</li>
+          <li>에</li>
+          <li>는</li>
+          <li> </li>
+          <li>$</li>
+          <li>\</li>
+          <li>v</li>
+          <li>a</li>
+          <li>r</li>
+          <li>e</li>
+          <li>p</li>
+          <li>s</li>
+          <li>i</li>
+          <li>l</li>
+          <li>o</li>
+          <li>n</li>
+          <li>$</li>
+          <li>을</li>
+          <li> </li>
+          <li>크</li>
+          <li>게</li>
+          <li> </li>
+          <li>두</li>
+          <li>어</li>
+          <li> </li>
+          <li>폭</li>
+          <li>넓</li>
+          <li>게</li>
+          <li> </li>
+          <li>탐</li>
+          <li>험</li>
+          <li>하</li>
+          <li>고</li>
+          <li>,</li>
+          <li> </li>
+          <li>학</li>
+          <li>습</li>
+          <li>이</li>
+          <li> </li>
+          <li>진</li>
+          <li>행</li>
+          <li>될</li>
+          <li>수</li>
+          <li>록</li>
+          <li> </li>
+          <li>점</li>
+          <li>차</li>
+          <li> </li>
+          <li>줄</li>
+          <li>여</li>
+          <li>(</li>
+          <li>D</li>
+          <li>e</li>
+          <li>c</li>
+          <li>a</li>
+          <li>y</li>
+          <li>)</li>
+          <li> </li>
+          <li>최</li>
+          <li>적</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li> </li>
+          <li>활</li>
+          <li>용</li>
+          <li>에</li>
+          <li> </li>
+          <li>집</li>
+          <li>중</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>가</li>
+          <li>치</li>
+          <li>함</li>
+          <li>수</li>
+          <li> </li>
+          <li>$</li>
+          <li>V</li>
+          <li>(</li>
+          <li>s</li>
+          <li>)</li>
+          <li>$</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li> </li>
+          <li>가</li>
+          <li>치</li>
+          <li>함</li>
+          <li>수</li>
+          <li> </li>
+          <li>$</li>
+          <li>Q</li>
+          <li>(</li>
+          <li>s</li>
+          <li>,</li>
+          <li> </li>
+          <li>a</li>
+          <li>)</li>
+          <li>$</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>$</li>
+          <li>V</li>
+          <li>(</li>
+          <li>s</li>
+          <li>)</li>
+          <li>$</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>특</li>
+          <li>정</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>$</li>
+          <li>s</li>
+          <li>$</li>
+          <li>에</li>
+          <li> </li>
+          <li>있</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li> </li>
+          <li>자</li>
+          <li>체</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>의</li>
+          <li> </li>
+          <li>기</li>
+          <li>대</li>
+          <li> </li>
+          <li>누</li>
+          <li>적</li>
+          <li> </li>
+          <li>보</li>
+          <li>상</li>
+          <li>,</li>
+          <li> </li>
+          <li>$</li>
+          <li>Q</li>
+          <li>(</li>
+          <li>s</li>
+          <li>,</li>
+          <li> </li>
+          <li>a</li>
+          <li>)</li>
+          <li>$</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>$</li>
+          <li>s</li>
+          <li>$</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>특</li>
+          <li>정</li>
+          <li> </li>
+          <li>행</li>
+          <li>동</li>
+          <li> </li>
+          <li>$</li>
+          <li>a</li>
+          <li>$</li>
+          <li>를</li>
+          <li> </li>
+          <li>취</li>
+          <li>했</li>
+          <li>을</li>
+          <li> </li>
+          <li>때</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>의</li>
+          <li> </li>
+          <li>기</li>
+          <li>대</li>
+          <li> </li>
+          <li>누</li>
+          <li>적</li>
+          <li> </li>
+          <li>보</li>
+          <li>상</li>
+          <li>이</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제23화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 23화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep22.html">← 이전 화 (22화)</a>
+      <a class="btn btn-primary" href="ep24.html">다음 화 (24화) →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제23화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "강화학습에서 현재까지 알고 있는 최선의 행동을 선택하는 <strong>활용(Exploitation)</strong>과, 더 좋은 보상이 숨어 있을지 모르는 새로운 행동을 시도하는 <strong>탐험(Exploration)</strong>의 균형을 맞추는 대표 기법은?",
+    "choices": [
+      "입실론-그리디 (<code>ε-greedy</code>) 정책",
+      "제로 패딩",
+      "드롭아웃",
+      "배치 정규화"
+    ],
+    "answer": 0,
+    "okMsg": "확률 ε로 무작위 탐험, 확률 1-ε로 현재 최선 행동 활용 = ε-greedy!",
+    "explanationHtml": "학습 초반에는 <code>ε</code>을 크게 해 넓게 탐험하고, 학습이 진행될수록 <code>ε</code>을 점차 줄여 최적 정책에 수렴합니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "강화학습에서 <strong>상태 가치함수 <code>V(s)</code></strong>와 <strong>행동 가치함수 <code>Q(s, a)</code></strong>의 차이는?",
+    "choices": [
+      "<code>V(s)</code>는 상태 <code>s</code> 자체의 기대 누적 보상이고, <code>Q(s, a)</code>는 상태 <code>s</code>에서 특정 행동 <code>a</code>를 취했을 때의 기대 누적 보상이다.",
+      "둘은 완전히 동일한 함수다.",
+      "<code>Q(s, a)</code>는 상태를 고려하지 않는다.",
+      "<code>V(s)</code>는 즉각적 보상 1스텝만 뜻한다."
+    ],
+    "answer": 0,
+    "okMsg": "V(s) = 이 상태가 얼마나 좋은가 / Q(s, a) = 이 상태에서 이 행동이 얼마나 좋은가!",
+    "explanationHtml": "<code>Q(s, a)</code>를 알면 환경의 전이 모델을 몰라도 <code>argmax_a Q(s, a)</code>로 바로 최적 행동을 고를 수 있습니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "<strong>Q-학습(Q-Learning)</strong>의 핵심 업데이트 공식 <code>Q(s,a) ← Q(s,a) + α [ r + γ max_{a'} Q(s', a') - Q(s,a) ]</code>에서 <code>r + γ max_{a'} Q(s', a')</code>가 의미하는 것은?",
+    "choices": [
+      "실제 얻은 보상과 다음 상태 최선 가치로 추정한 시간차 타깃(TD Target)",
+      "현재 상태의 손실함수 미분값",
+      "에이전트의 탐험 확률",
+      "배치 크기"
+    ],
+    "answer": 0,
+    "okMsg": "타깃(r + γ max Q(s',a'))과 현재 추정치(Q(s,a))의 오차(TD Error)만큼 α 비율로 갱신!",
+    "explanationHtml": "Q-학습은 행동 선택 정책(<code>ε-greedy</code>)과 무관하게 다음 상태의 최댓값 <code>max Q</code>를 사용하는 <strong>오프-폴리시(Off-policy)</strong> 시간차 학습입니다."
+  },
+  {
+    "source": "최종 모의고사 (15강-1)",
+    "stemHtml": "강화학습의 수학적 틀인 MDP에서 미래 보상의 현재 가치를 결정하는 <strong>할인율 <code>γ</code></strong>와, 탐험과 활용의 균형을 맞추는 대표 정책은?",
+    "choices": [
+      "<code>γ ∈ [0,1]</code> (1에 가까울수록 장기 중시) / <code>ε-greedy</code>",
+      "<code>γ</code>(항상 음수) / 드롭아웃",
+      "<code>γ</code>(배치 크기) / 소프트맥스",
+      "<code>γ</code>(학습률) / 배깅"
+    ],
+    "answer": 0,
+    "okMsg": "할인율 γ (0:근시안 ↔ 1:장기안) & ε-greedy (탐험 vs 활용)!",
+    "explanationHtml": "강화학습 기본 설계의 핵심 하이퍼파라미터입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[하·이론] EP.16 보강",
+    "stemHtml": "TD 제어 알고리즘인 <strong>SARSA</strong>와 <strong>Q-러닝(Q-Learning)</strong>을 <strong>On-Policy</strong>와 <strong>Off-Policy</strong> 관점에서 바르게 짝지은 것은?",
+    "choices": [
+      "SARSA: Off-Policy / Q-러닝: On-Policy",
+      "둘 다 On-Policy",
+      "SARSA: On-Policy (실제 선택한 다음 행동 a'로 갱신) / Q-러닝: Off-Policy (실제 행동과 무관하게 max_{a'}로 최적 정책 갱신)",
+      "둘 다 Off-Policy"
+    ],
+    "answer": 2,
+    "okMsg": "실제 다음 행동 Q(s', a') 사용 = On-Policy(SARSA), 최댓값 max Q(s', a') 사용 = Off-Policy(Q-러닝)!",
+    "explanationHtml": "<strong>SARSA</strong>는 <code>(S, A, R, S', A')</code>로 실제 따르는 정책의 다음 행동을 그대로 타깃에 쓰므로 On-Policy이고, <strong>Q-러닝</strong>은 탐험 정책으로 움직이면서도 타깃에는 <code>max_{a'} Q(s', a')</code>를 써서 최적 탐욕 정책을 학습하므로 Off-Policy입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[중·응용] EP.16 응용",
+    "stemHtml": "어떤 상태에서 선택 가능한 행동이 총 <code>4</code>개(<code>a_1, a_2, a_3, a_4</code>)이고 현재 <code>Q</code>값이 가장 큰 행동이 <code>a_1</code>이다. <code>ε = 0.2</code>인 <code>ε-greedy</code> 정책(탐험 시 전체 4개 행동 중 균등 무작위 선택)이 <strong><code>a_1</code>을 선택할 총 확률</strong>은?",
+    "choices": [
+      "0.85 (85%)",
+      "0.80 (80%)",
+      "0.75 (75%)",
+      "0.95 (95%)"
+    ],
+    "answer": 0,
+    "okMsg": "활용 확률 (1 - 0.2) = 0.80 + 탐험 중 a_1이 뽑힐 확률 (0.2 / 4 = 0.05) = 0.85(85%)!",
+    "explanationHtml": "최적 행동 선택 확률은 <code>(1 - ε) + ε / |A| = 0.8 + 0.2 / 4 = 0.8 + 0.05 = <strong>0.85 (85%)</strong></code>이고, 나머지 3개 비최적 행동은 각각 <code>0.05 (5%)</code>씩 선택됩니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[상·심화] EP.16 심화",
+    "stemHtml": "유명한 <strong>절벽 걷기(Cliff Walking)</strong> 문제에서 <code>ε-greedy</code> 탐험을 켜 둔 상태로 학습할 때, <strong>SARSA</strong>와 <strong>Q-러닝</strong>이 수렴하는 경로의 차이로 가장 정확한 것은?",
+    "choices": [
+      "SARSA는 절벽 바로 옆 최단 경로를 학습하고, Q-러닝은 절벽에서 멀리 돌아가는 안전 경로를 학습한다.",
+      "Q-러닝은 최적 정책을 가정해 절벽 바로 옆 최단 경로를 학습하지만 탐험 중 추락 위험이 크고, SARSA는 자신의 ε 탐험으로 인한 추락 패널티까지 반영해 절벽에서 멀리 돌아가는 안전한 경로를 학습한다.",
+      "둘 다 절벽으로 뛰어드는 경로로 수렴한다.",
+      "둘 다 완전히 동일한 경로와 온라인 평균 보상을 얻는다."
+    ],
+    "answer": 1,
+    "okMsg": "Off-Policy(Q-러닝) = 이상적 최단 위험 경로, On-Policy(SARSA) = 탐험 위험을 고려한 안전 우회 경로!",
+    "explanationHtml": "Q-러닝은 탐험 없는 최적 정책(<code>max</code>)의 가치를 학습하므로 절벽 바로 옆 최단 경로를 찾지만, 실제 <code>ε</code> 탐험 중 절벽으로 떨어질 수 있습니다. 반면 <strong>SARSA</strong>는 자신이 탐험한다는 사실까지 가치에 반영하므로 안전하게 우회하는 경로를 선택합니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[워크북·계산] 15강 계산",
+    "stemHtml": "할인율 <code>γ = 0.8</code>인 MDP에서 정책 <code>π</code>가 현재 상태 <code>s</code>에서 행동 <code>a₁</code>(확률 0.6)과 <code>a₂</code>(확률 0.4)를 선택한다. <code>a₁</code>은 즉시 보상 <code>2</code>를 받고 가치 <code>V(s₁) = 10</code>인 상태로, <code>a₂</code>는 즉시 보상 <code>5</code>를 받고 가치 <code>V(s₂) = 0</code>인 상태로 확정 전이할 때, 벨만 기대 방정식에 따른 상태가치 <code>V(s)</code>는?",
+    "choices": [
+      "6.8",
+      "7.5",
+      "9.2",
+      "8.0"
+    ],
+    "answer": 3,
+    "okMsg": "V(s) = 0.6×(2 + 0.8×10) + 0.4×(5 + 0.8×0) = 0.6×10 + 0.4×5 = 8.0!",
+    "explanationHtml": "각 행동의 행동가치 <code>Q(s, a) = r + γV(s')</code>를 먼저 구하면:<br>• <code>Q(s, a₁) = 2 + 0.8 × 10 = 10</code><br>• <code>Q(s, a₂) = 5 + 0.8 × 0 = 5</code><br>따라서 <code>V(s) = 0.6 × 10 + 0.4 × 5 = 6.0 + 2.0 = 8.0</code>입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "현재 상태의 가치를 '즉각적 보상 + 할인된 다음 상태의 가치'로 재귀적으로 분해해 강화학습 알고리즘의 토대가 되는 핵심 방정식은?",
+    "choices": [
+      "벨만 방정식 (Bellman Equation)",
+      "정규방정식",
+      "베이즈 정리",
+      "피타고라스 정리"
+    ],
+    "answer": 0,
+    "okMsg": "Q*(s,a) = E[ R + γ max_{a'} Q*(s', a') ] — 강화학습의 심장, 벨만 방정식!",
+    "explanationHtml": "<strong>벨만 최적 방정식</strong>을 반복 근사하여 최적 가치함수와 최적 정책을 구합니다."
+  },
+  {
+    "source": "[중·응용] EP.15 응용",
+    "stemHtml": "어떤 상태 <code>s</code>에서 정책 <code>π</code>가 행동 <code>a_1</code>을 확률 <code>0.6</code>, 행동 <code>a_2</code>를 확률 <code>0.4</code>로 선택한다. 행동 가치함수가 <code>Q^π(s, a_1) = 10</code>, <code>Q^π(s, a_2) = 5</code>일 때, 상태 가치함수 <code>V^π(s)</code>는?",
+    "choices": [
+      "15",
+      "7.5",
+      "8",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "V^π(s) = Σ_a π(a|s) Q^π(s, a) = 0.6×10 + 0.4×5 = 6 + 2 = 8!",
+    "explanationHtml": "상태 가치함수는 정책에 따른 행동 가치함수의 기댓값이므로 <code>V^π(s) = 0.6 × 10 + 0.4 × 5 = 6 + 2 = <strong>8</strong></code>입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

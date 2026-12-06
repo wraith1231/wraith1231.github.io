@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100번째 회귀의 손실함수 — 머신러닝 신작 26화</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="subject">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">머신러닝 · 현대 판타지 헌터물 타임루프 · 5막 26화 입문자 계단식 완결</span>
+      <h1>100번째 회귀의 손실함수</h1>
+      <p>
+        “완벽한 손실 0은 과적합일 뿐, 적당한 오차를 품고 일반화하며 살아가는 게 인생이야.”<br>
+        99번의 회귀 끝에 동료 전원 생존을 이뤄 낸 C급 분석관 차현서가 2038년 인터뷰실에서 펼치는 《EPOCH 001~100》 생존 수첩.<br>
+        기반지식 0 입문자도 헌터 타임루프를 따라 읽으며 지도·비지도·강화학습, KNN·베이즈·회귀, 군집·PCA·트리·앙상블·SVM, MLP·역전파·CNN·YOLO, RNN·LSTM·트랜스포머, MDP·Q-러닝·DQN까지 계단식으로 정복하는 26화 장편.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="ep01.html">1화부터 읽기 →</a>
+        <a class="btn btn-secondary" href="#quiz">🎲 전체 410문항 문제은행 풀기</a>
+      </div>
+    </section>
+
+    <h2 class="section-heading" id="episodes">🗺️ 입문자 계단식 전체 목차 (5막 26화 · 전 410문항 연동)</h2>
+
+    <!-- 1막 -->
+    <div class="arc-heading">
+      <span>1막. 첫 번째 에포크, 과적합의 저주 (1~5화 · 기초 &amp; 지도학습)</span>
+      <span class="arc-weight">입문 핵심 · 지도학습 기초</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available"><a class="ep-link" href="ep01.html"><div class="ep-meta"><span class="ep-num">EP. 01</span><span class="ep-title">100번째 회귀, 인터뷰실의 첫 문장</span><span class="ep-topic">[입문] AI·ML·DL 관계 · 지도학습 / 비지도학습 / 강화학습 직관 구분</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep02.html"><div class="ep-meta"><span class="ep-num">EP. 02</span><span class="ep-title">암기만 한 헌터는 두 번째 방에서 죽는다</span><span class="ep-topic">[입문→응용] 과적합·과소적합 · 편향-분산 트레이드오프 · K-Fold 교차검증 · 혼동행렬(정밀도·재현율·F1)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep03.html"><div class="ep-meta"><span class="ep-num">EP. 03</span><span class="ep-title">가장 가까운 세 마리의 거리</span><span class="ep-topic">[입문→응용] 지도학습 분류(1) KNN · 유클리드/맨해튼 거리 · K값 선택 · 피처 스케일링(정규화/표준화)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep04.html"><div class="ep-meta"><span class="ep-num">EP. 04</span><span class="ep-title">사후확률의 덫, 나이브한 가정</span><span class="ep-topic">[응용→심화] 지도학습 분류(2) 베이즈 정리 · 사전확률·우도·사후확률(MAP) · 나이브 베이즈 · 라플라스 스무딩</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep05.html"><div class="ep-meta"><span class="ep-num">EP. 05</span><span class="ep-title">직선으로 그은 생존 확률</span><span class="ep-topic">[응용→심화] 선형회귀(MSE · L2 릿지 / L1 라쏘 규제) vs 로지스틱 회귀(시그모이드 · BCE)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+    </ol>
+
+    <!-- 2막 -->
+    <div class="arc-heading">
+      <span>2막. 이름 없는 군집과 최대 마진의 벽 (6~10화 · 비지도·트리·앙상블·SVM)</span>
+      <span class="arc-weight">고전 ML 핵심 완성</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available"><a class="ep-link" href="ep06.html"><div class="ep-meta"><span class="ep-num">EP. 06</span><span class="ep-title">정답표 없는 던전, 네 개의 군집</span><span class="ep-topic">[입문→응용] 비지도 군집화 · K-Means · K-Means++ · 엘보우 기법 · 계층적 군집화(덴드로그램) · 실루엣 계수</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep07.html"><div class="ep-meta"><span class="ep-num">EP. 07</span><span class="ep-title">차원의 저주, 100개의 스탯을 두 줄로</span><span class="ep-topic">[응용→심화] 차원의 저주 · PCA(비지도, 분산 최대화) vs LDA(지도, 클래스 분리) · t-SNE</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep08.html"><div class="ep-meta"><span class="ep-num">EP. 08</span><span class="ep-title">엔트로피가 0이 되는 분기점</span><span class="ep-topic">[입문→응용] 결정 트리 · 엔트로피 · 정보 이득 · 지니 불순도 · 과적합과 가지치기(Pruning)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep09.html"><div class="ep-meta"><span class="ep-num">EP. 09</span><span class="ep-title">약한 헌터 백 명의 숲</span><span class="ep-topic">[응용→심화] 앙상블 · 배깅(부트스트랩 · 랜덤 포레스트, 분산↓) vs 부스팅(AdaBoost · GBM · XGBoost, 편향↓)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep10.html"><div class="ep-meta"><span class="ep-num">EP. 10</span><span class="ep-title">서포트 벡터, 최후의 방어선</span><span class="ep-topic">[응용→심화] SVM(서포트 벡터 머신) · 최대 마진 · 서포트 벡터 · 소프트 마진(C) · 커널 트릭(RBF γ)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+    </ol>
+
+    <!-- 3막 -->
+    <div class="arc-heading">
+      <span>3막. 역전파되는 트라우마, 합성곱의 눈 (11~16화 · 딥러닝 &amp; CNN)</span>
+      <span class="arc-weight">딥러닝 핵심 집중</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available"><a class="ep-link" href="ep11.html"><div class="ep-meta"><span class="ep-num">EP. 11</span><span class="ep-title">단층의 한계, XOR의 벽</span><span class="ep-topic">[입문] 퍼셉트론 · 단층의 선형분리 한계(XOR 불가) · 다층 퍼셉트론(MLP) · 은닉층과 비선형성</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep12.html"><div class="ep-meta"><span class="ep-num">EP. 12</span><span class="ep-title">죽어 가는 기울기, ReLU의 숨결</span><span class="ep-topic">[입문→응용] 활성화 함수 · 시그모이드(기울기 소실) · Tanh · ReLU(죽은 ReLU) · Leaky ReLU · 소프트맥스</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep13.html"><div class="ep-meta"><span class="ep-num">EP. 13</span><span class="ep-title">과거로 거슬러 올라가는 오차</span><span class="ep-topic">[응용→심화] 손실함수 · 경사하강법(배치/SGD/미니배치) · 학습률 · 오류 역전파(연쇄법칙)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep14.html"><div class="ep-meta"><span class="ep-num">EP. 14</span><span class="ep-title">드롭아웃과 조기 종료의 미학</span><span class="ep-topic">[응용→심화] 최적화(Momentum · RMSProp · Adam) · 과적합 방지(Dropout · L2 · BatchNorm · 조기 종료)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep15.html"><div class="ep-meta"><span class="ep-num">EP. 15</span><span class="ep-title">필터가 훑어 낸 보스의 약점</span><span class="ep-topic">[입문→응용] CNN(1) · 합성곱 필터(커널) · 패딩 · 스트라이드 · 출력 크기 공식 손계산 · 파라미터 공유</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep16.html"><div class="ep-meta"><span class="ep-num">EP. 16</span><span class="ep-title">파라미터 0의 풀링, 잔차의 지름길</span><span class="ep-topic">[응용→심화] CNN(2) · 풀링(파라미터 0) · 1×1 Conv · GAP · AlexNet · VGG · GoogLeNet · ResNet F(x)+x</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+    </ol>
+
+    <!-- 4막 -->
+    <div class="arc-heading">
+      <span>4막. 기억의 게이트, 시선의 전쟁 (17~21화 · 비전응용·RNN·트랜스포머)</span>
+      <span class="arc-weight">시퀀스 &amp; LLM 핵심</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available"><a class="ep-link" href="ep17.html"><div class="ep-meta"><span class="ep-num">EP. 17</span><span class="ep-title">한 번만 보고 쏘는 사수</span><span class="ep-topic">[응용] 객체 탐지 · Faster R-CNN(2-Stage) vs YOLO(1-Stage) · IoU &amp; NMS · 세그멘테이션(Semantic vs Instance)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep18.html"><div class="ep-meta"><span class="ep-num">EP. 18</span><span class="ep-title">잊혀지는 기억, 시간 속의 역전파</span><span class="ep-topic">[입문→응용] 순환신경망(RNN) · 은닉 상태 · BPTT(시간 축 역전파) · 장기 의존성(기울기 소실/폭발) · 클리핑</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep19.html"><div class="ep-meta"><span class="ep-num">EP. 19</span><span class="ep-title">망각 게이트를 닫고, 셀 상태를 지켜라</span><span class="ep-topic">[응용→심화] LSTM(셀 상태 · 망각/입력/출력 3게이트) vs GRU(리셋/업데이트 2게이트 · 경량화)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep20.html"><div class="ep-meta"><span class="ep-num">EP. 20</span><span class="ep-title">단어의 벡터, 시선이 닿는 곳</span><span class="ep-topic">[입문→응용] 자연어 처리 · 원-핫 인코딩 한계 · Word2Vec(CBOW · Skip-gram) · Seq2Seq 병목 · 어텐션</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep21.html"><div class="ep-meta"><span class="ep-num">EP. 21</span><span class="ep-title">쿼리, 키, 밸류 — 평행의 시간</span><span class="ep-topic">[응용→심화] 트랜스포머 · 셀프 어텐션(Q, K, V · √d_k) · 멀티헤드 · 위치 인코딩 · BERT(인코더) vs GPT(디코더)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+    </ol>
+
+    <!-- 5막 -->
+    <div class="arc-heading">
+      <span>5막. 100번째 에포크, 보상 함수의 끝 (22~26화 · 강화학습 &amp; 대단원)</span>
+      <span class="arc-weight">강화학습 &amp; 총정리</span>
+    </div>
+    <ol class="ep-list">
+      <li class="ep-item available"><a class="ep-link" href="ep22.html"><div class="ep-meta"><span class="ep-num">EP. 22</span><span class="ep-title">에이전트, 환경, 그리고 할인율 γ</span><span class="ep-topic">[입문] 강화학습(1) · 에이전트 · 환경 · MDP(S, A, P, R, γ) · 마르코프 성질 · 할인율(γ)과 반환값</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep23.html"><div class="ep-meta"><span class="ep-num">EP. 23</span><span class="ep-title">탐험할 것인가, 활용할 것인가</span><span class="ep-topic">[응용] 강화학습(2) · 정책(π) · 탐험 vs 활용 딜레마 · ε-greedy · 가치함수 V(s) vs Q(s,a)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep24.html"><div class="ep-meta"><span class="ep-num">EP. 24</span><span class="ep-title">벨만 방정식, 99번의 Q-테이블</span><span class="ep-topic">[응용→심화] 강화학습(3) · 벨만 방정식 · 시간차 학습(TD) · Q-Learning(오프폴리시) vs SARSA(온폴리시)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep25.html"><div class="ep-meta"><span class="ep-num">EP. 25</span><span class="ep-title">경험 리플레이와 타깃 네트워크의 붕괴</span><span class="ep-topic">[심화] 강화학습(4) · DQN(심층 Q-네트워크) · 경험 리플레이(Experience Replay) · 타깃 네트워크(Target Network)</span></div><span class="badge badge-ready">열람 가능 · 퀴즈</span></a></li>
+      <li class="ep-item available"><a class="ep-link" href="ep26.html"><div class="ep-meta"><span class="ep-num">EP. 26 (완결)</span><span class="ep-title">손실함수가 0에 닿지 않아도 괜찮아</span><span class="ep-topic">액자식 대단원 완결 · 머신러닝 전 범위 초압축 총정리 · 최종 모의고사(20문항)</span></div><span class="badge badge-ready">완결 · 최종 모의고사</span></a></li>
+    </ol>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>🎲 머신러닝 전체 기출·워크북 은행 (410문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">기존 머신러닝 검증 문제은행 410문항(기출+계산+워크북)과 100% 연동됩니다. 실전 25문항 가중 모의고사도 지원합니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="10">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 문제은행을 사용하려면 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작 26화) · <a href="../ml/index.html">구작 보기</a> · <a href="../index.html">전체 서재로 돌아가기</a>
+    </footer>
+  </main>
+
+  <script src="../ml/question_bank.js"></script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

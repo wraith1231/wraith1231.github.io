@@ -39,6 +39,14 @@ window.SITE_CONFIG = {
       ready: true
     },
     {
+      id: "ml2",
+      course: "머신러닝 · 신작",
+      shortCourse: "머신러닝(신작 26화)",
+      title: "100번째 회귀의 손실함수",
+      episodes: 26,
+      ready: true
+    },
+    {
       id: "sim",
       course: "시뮬레이션 · 구작 1부",
       shortCourse: "시뮬(구작 1부)",

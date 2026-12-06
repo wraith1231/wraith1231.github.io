@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제26화 손실함수가 0에 닿지 않아도 괜찮아 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="26">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제26화 · 5막. 100번째 에포크, 보상 함수의 끝</span>
+      <h1>제26화. 손실함수가 0에 닿지 않아도 괜찮아</h1>
+      <p class="ep-subtitle">액자식 대단원 완결 · 머신러닝 전 범위 초압축 총정리 & 최종 모의고사 20문항</p>
+    </header>
+
+    <article class="story-card">
+<p>2038년 서울 헌터협회 4층 인터뷰실. 어느새 창밖의 겨울비가 그치고, 구름 사이로 투명한 오후 햇살이 유리창을 타고 테이블 위로 길게 내려앉았다. 차현서는 낡은 가죽 수첩의 마지막 100번째 페이지를 조용히 덮고, 그 위에 검정 볼펜을 나란히 올려놓았다.</p>
+
+<p>한동안 인터뷰실 안에는 시계 초침 소리만 나지막이 울렸다. 임서아 PD는 녹화 버튼에 올려 둔 손가락을 떼지 못한 채, 한참 만에 깊은 숨을 내쉬며 고개를 들었다. “선생님… 정말 믿기지 않는 이야기였습니다. 1번 방의 지도학습부터 25번 방의 심층 강화학습까지, 99번의 죽음과 100번째 생존이 전부 하나의 거대한 공부 노트처럼 이어져 있었군요.”</p>
+
+<p>송지훈 감사관이 두꺼운 감사 보고서 철을 덮으며 차현서를 향해 정중하게 고개를 숙였다. “2035년 아포칼립스 던전 사태에 대한 헌터협회 공식 감사 기록은 오늘로 완전히 종결하겠습니다. 크로노스 길드의 데이터 조작과 불법 봉쇄 혐의는 오민재 수석의 공익 제보와 오늘 선생님의 증언으로 완벽히 입증되었습니다. 정말 고생 많으셨습니다, 차현서 분석관님.”</p>
+
+<p>“감사합니다, 감사관님.” 차현서가 식어 버린 유자차 잔을 가볍게 들어 올리며 편안하게 웃었다. “이제 ‘전 분석관’이죠. 은퇴한 지 벌써 3년이나 지났는데요.”</p>
+
+<p>임서아 PD가 카메라를 끄기 전 마지막 질문을 조심스럽게 꺼냈다. “선생님, 다큐멘터리 시청자분들이 가장 궁금해하실 질문 두 가지만 여쭤봐도 될까요? 먼저, 그때 함께 살아 돌아온 제4예비대 동료분들은 지금 다들 어떻게 지내고 계신가요?”</p>
+
+<p>차현서의 눈매가 봄볕처럼 부드럽게 휘어졌다. “다들 아주 시끄럽고 건강하게 잘 지냅니다. 윤태오 형이랑 서채원 씨는 19번 방에서 화해한 뒤로 아예 둘이 합동 훈련소를 차렸어요. 맨날 신입들 앞에서 방패랑 불꽃 시범 보이느라 아직도 티격태격하지만, 코사인 유사도는 거의 1.0에 가깝죠. 백서진 형은 협회 수석 교관이 됐고, 한유라 씨는 서울 중앙 치유센터에서 여전히 밤낮없이 사람들을 살리고 있어요.”</p>
+
+<p>“김도윤 감정사님은요?” 송지훈 감사관이 웃으며 물었다.</p>
+
+<p>“도윤이는 그때 고글로 만지작거리던 분석기를 아예 본격적으로 개발해서, 지금 협회 공식 머신러닝 전술 연구소 최연소 팀장이 됐습니다. 정하은 씨랑 이수혁 선배는 협회 구조특임대에서 함께 뛰고 있고, 오민재 수석님은 조용한 지방 대학 연구실에서 정직한 데이터 윤리를 가르치고 계세요. 다들 자기 자리에서 아주 멋지게 일반화해서 잘 살고 있습니다.”</p>
+
+<p>임서아 PD가 따뜻한 미소를 지으며 두 번째 질문을 건넸다. “그럼 마지막 질문입니다. 시청자분들 중에 머신러닝을 처음 공부하려는 입문자분들이 정말 많으실 텐데요. 선생님께서 100번의 회귀를 거치며 정리하신 머신러닝 전체 지도를, 딱 한 번에 머릿속에 그려 볼 수 있게 정리해 주신다면 어떻게 말씀해 주시겠어요?”</p>
+
+<p>차현서가 낡은 가죽 수첩을 손바닥으로 톡톡 두드리며 차분하게 말을 이었다. “크게 다섯 걸음만 기억하시면 됩니다. 첫째, 정답표가 있으면 지도학습, 없으면 비지도학습, 시행착오와 보상으로 배우면 강화학습이에요. 이때 훈련 문제만 달달 외우는 과적합을 막고 새로운 문제에서도 잘 맞히는 ‘일반화’가 모든 머신러닝의 유일한 목표죠. KNN은 거리와 스케일링, 나이브 베이즈는 조건부 독립과 사후확률, 선형회귀는 숫자 예측, 로지스틱 회귀는 시그모이드로 0과 1을 가르는 분류입니다.”</p>
+
+<p>“둘째, 정답표가 없을 땐 K-Means와 계층적 군집화로 무리를 나누고, 변수가 너무 많아 차원의 저주에 걸리면 비지도 분산 최대화인 PCA나 지도 클래스 분리인 LDA로 축을 압축해요. 그리고 엔트로피와 정보 이득으로 스무고개를 푸는 결정 트리, 그걸 여러 그루 모아 병렬로 분산을 줄이는 배깅·랜덤 포레스트와 순차로 편향을 줄이는 부스팅, 그리고 가장 넓은 여백 마진과 커널 트릭으로 경계를 긋는 SVM까지가 고전 머신러닝의 뼈대입니다.”</p>
+
+<p>송지훈 감사관이 연신 고개를 끄덕이며 메모를 받아 적었다. 현서가 이어서 세 손가락을 세웠다. “셋째, 직선 하나인 단층 퍼셉트론이 XOR 앞에서 멈췄을 때, 은닉층과 비선형 활성화 함수를 쌓아 딥러닝이 태어났어요. 시그모이드의 기울기 소실을 깬 ReLU, 거꾸로 오차의 책임을 추적하는 오류 역전파와 경사하강법, 아담 옵티마이저와 드롭아웃·배치 정규화·조기 종료가 신경망을 단단하게 키워 주죠. 그리고 이미지의 공간 정보를 살리는 합성곱 CNN은 출력 크기 공식과 파라미터 0의 풀링, 152층의 벽을 뚫은 레즈넷의 스킵 연결로 완성됩니다.”</p>
+
+<p>“넷째, 사진 속 여러 물체를 실시간으로 잡는 YOLO와 정밀한 Faster R-CNN을 넘어, 시간 순서를 다루는 RNN이 등장했어요. RNN이 먼 과거를 잊는 장기 의존성 문제를 셀 상태와 3개 게이트로 해결한 게 LSTM, 2개 게이트로 줄인 게 GRU고요. 마침내 단어를 의미 벡터로 바꾼 Word2Vec과 어텐션을 거쳐, RNN마저 버리고 Q·K·V 셀프 어텐션과 위치 인코딩으로 문장 전체를 평행하게 읽어 내는 트랜스포머 — 이해의 BERT와 생성의 GPT 시대가 열렸습니다.”</p>
+
+<p>“그리고 마지막 다섯째가 바로 제 100번째 회귀를 끝내 준 강화학습이에요. 에이전트가 환경 속에서 상태, 행동, 보상, 그리고 미래를 내다보는 할인율 감마의 MDP를 따라 움직이며, 탐험과 활용의 입실론-탐욕 균형을 잡죠. 현재 가치가 즉시 보상과 다음 가치의 합이라는 벨만 방정식을 따라 Q-러닝이 표를 채우고, 표로 감당 못 할 거대한 세상에선 경험 리플레이와 타깃 네트워크를 단 DQN이 최적의 길을 찾아냅니다.”</p>
+
+<p>임서아 PD가 감탄 섞인 숨을 내쉬며 물었다. “선생님, 99번이나 동료들을 잃고 다시 깨어났던 그 끔찍한 기억이 아직도 악몽으로 찾아오진 않으세요? 손실함수를 기어이 0으로 만들어야 한다는 강박 같은 건 이제 완전히 사라지셨나요?”</p>
+
+<p>차현서는 자신의 왼쪽 손목을 가만히 내려다보았다. 한때 푸른 숫자가 차갑게 타올랐던 자리에는 이제 아무런 흔적도 없이 평범하고 따뜻한 살결만 남아 있었다. 그는 고개를 들어 두 사람을 바라보며 환하게 웃었다.</p>
+
+<p>“예전에는 저도 손실함수가 완벽히 0이 되어야만 성공인 줄 알았어요. 단 하나의 실수도, 단 하나의 상처도 없는 완벽한 에포크만 쫓으며 스스로를 괴롭혔죠. 하지만 머신러닝이 저한테 가르쳐 준 가장 큰 진실은 정반대였습니다. 훈련 데이터에서 오차가 완벽하게 0에 닿아 버린 모델은, 사실 세상과 단절된 채 과거의 잡음만 껴안고 굳어 버린 ‘과적합’일 뿐이에요.”</p>
+
+<p>“조금 틀리고, 가끔 삐끗하고, 완벽하지 않은 적당한 오차를 품고 있어야만, 내일 찾아올 낯설고 새로운 세상 앞에서도 무너지지 않고 단단하게 일반화하며 살아갈 수 있거든요. 그러니까… 손실함수가 0에 닿지 않아도 괜찮습니다.”</p>
+
+<p>인터뷰실의 녹화 램프가 부드럽게 꺼졌다. 차현서는 낡은 가죽 수첩을 코트 주머니에 쏙 넣고 자리에서 일어났다. “자, 그럼 오늘 인터뷰는 여기까지 할까요? 이따가 6시에 태오 형 훈련소 앞에서 다 같이 모여 유자차 말고 진짜 고기 구워 먹기로 했거든요. 늦으면 채원 씨한테 불꽃 세례 맞습니다.”</p>
+
+<p>세 사람이 함께 웃음을 터뜨리며 인터뷰실 문을 열었다. 유리창 너머 서울의 겨울 하늘은 맑게 개어 있었고, 더 이상 되감기지 않는 평범하고 소중한 내일이 차현서의 발걸음 앞에 잔잔하게 펼쳐지고 있었다.</p>
+
+<p>***</p>
+
+<p>헌터협회 1층 로비 회전문 밖으로 나서자, 차가운 겨울 바람 사이로 낯익은 고함 소리가 날아들었다. “야, 차현서! 인터뷰한다더니 무슨 세 시간이나 떠들고 나와! 고기 다 식겠다!”</p>
+
+<p>횡단보도 앞 가로수 아래에 커다란 패딩을 껴입은 윤태오가 손을 흔들고 있었고, 그 옆에서 서채원이 팔짱을 낀 채 피식 웃고 있었다. “내버려 둬, 팀장님. 어차피 또 유자차 마시면서 수첩 자랑하느라 시간 가는 줄 몰랐겠지.”</p>
+
+<p>“현서 씨, 고생 많으셨어요! 밖이 추운데 이거 먼저 마셔요.” 한유라가 따뜻한 종이컵 하나를 두 손으로 내밀었고, 그 뒤에서 백서진이 무심하게 고개를 끄덕였다. “잘 끝냈나 보군.”</p>
+
+<p>“형! 저 오늘 협회 연구소에서 새로 뽑은 초경량 분석 고글 프로토타입 가져왔어요! 고기 먹으면서 꼭 봐 주세요!” 김도윤이 배낭을 들썩이며 뛰어왔다.</p>
+
+<p>현서는 따뜻한 유자차 컵을 받아 들며 눈앞의 다섯 얼굴을 천천히 둘러보았다. 아흔아홉 번의 실패와 백 번째의 기적을 함께 지나온, 더 이상 어떤 손실함수에도 꺾이지 않을 그의 가장 소중한 동료들이었다. “네, 다들 오래 기다렸죠? 오늘은 계산도, 예측도 다 접어 두고 그냥 맛있게 먹어요.”</p>
+
+<p>여섯 명의 웃음소리가 겨울 오후의 맑은 햇살 속으로 길게 번져 나갔다. 이제 현서의 시간은 더 이상 거꾸로 돌아가지 않았다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 26화 핵심 정리 (액자식 대단원 완결 · 머신러닝 전 범위 초압축 총정리 & 최종 모의고사 20문항)</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>[</li>
+          <li>1</li>
+          <li>단</li>
+          <li>계</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>머</li>
+          <li>신</li>
+          <li>러</li>
+          <li>닝</li>
+          <li> </li>
+          <li>기</li>
+          <li>초</li>
+          <li> </li>
+          <li>&</li>
+          <li>a</li>
+          <li>m</li>
+          <li>p</li>
+          <li>;</li>
+          <li> </li>
+          <li>지</li>
+          <li>도</li>
+          <li>학</li>
+          <li>습</li>
+          <li>]</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>지</li>
+          <li>도</li>
+          <li>/</li>
+          <li>비</li>
+          <li>지</li>
+          <li>도</li>
+          <li>/</li>
+          <li>강</li>
+          <li>화</li>
+          <li>학</li>
+          <li>습</li>
+          <li> </li>
+          <li>구</li>
+          <li>분</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>과</li>
+          <li>적</li>
+          <li>합</li>
+          <li>(</li>
+          <li>높</li>
+          <li>은</li>
+          <li> </li>
+          <li>분</li>
+          <li>산</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>과</li>
+          <li>소</li>
+          <li>적</li>
+          <li>합</li>
+          <li>(</li>
+          <li>높</li>
+          <li>은</li>
+          <li> </li>
+          <li>편</li>
+          <li>향</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>K</li>
+          <li>-</li>
+          <li>F</li>
+          <li>o</li>
+          <li>l</li>
+          <li>d</li>
+          <li> </li>
+          <li>교</li>
+          <li>차</li>
+          <li> </li>
+          <li>검</li>
+          <li>증</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>혼</li>
+          <li>동</li>
+          <li>행</li>
+          <li>렬</li>
+          <li>(</li>
+          <li>정</li>
+          <li>밀</li>
+          <li>도</li>
+          <li>·</li>
+          <li>재</li>
+          <li>현</li>
+          <li>율</li>
+          <li>·</li>
+          <li>F</li>
+          <li>1</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>K</li>
+          <li>N</li>
+          <li>N</li>
+          <li>(</li>
+          <li>피</li>
+          <li>처</li>
+          <li> </li>
+          <li>스</li>
+          <li>케</li>
+          <li>일</li>
+          <li>링</li>
+          <li> </li>
+          <li>필</li>
+          <li>수</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>나</li>
+          <li>이</li>
+          <li>브</li>
+          <li> </li>
+          <li>베</li>
+          <li>이</li>
+          <li>즈</li>
+          <li>(</li>
+          <li>조</li>
+          <li>건</li>
+          <li>부</li>
+          <li> </li>
+          <li>독</li>
+          <li>립</li>
+          <li>·</li>
+          <li>M</li>
+          <li>A</li>
+          <li>P</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>선</li>
+          <li>형</li>
+          <li>회</li>
+          <li>귀</li>
+          <li>(</li>
+          <li>M</li>
+          <li>S</li>
+          <li>E</li>
+          <li>·</li>
+          <li>L</li>
+          <li>1</li>
+          <li> </li>
+          <li>라</li>
+          <li>쏘</li>
+          <li>/</li>
+          <li>L</li>
+          <li>2</li>
+          <li> </li>
+          <li>릿</li>
+          <li>지</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>로</li>
+          <li>지</li>
+          <li>스</li>
+          <li>틱</li>
+          <li> </li>
+          <li>회</li>
+          <li>귀</li>
+          <li>(</li>
+          <li>시</li>
+          <li>그</li>
+          <li>모</li>
+          <li>이</li>
+          <li>드</li>
+          <li>·</li>
+          <li>분</li>
+          <li>류</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>[</li>
+          <li>2</li>
+          <li>단</li>
+          <li>계</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>비</li>
+          <li>지</li>
+          <li>도</li>
+          <li>·</li>
+          <li>트</li>
+          <li>리</li>
+          <li>·</li>
+          <li>앙</li>
+          <li>상</li>
+          <li>블</li>
+          <li>·</li>
+          <li>S</li>
+          <li>V</li>
+          <li>M</li>
+          <li>]</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>K</li>
+          <li>-</li>
+          <li>M</li>
+          <li>e</li>
+          <li>a</li>
+          <li>n</li>
+          <li>s</li>
+          <li>+</li>
+          <li>+</li>
+          <li>·</li>
+          <li>엘</li>
+          <li>보</li>
+          <li>우</li>
+          <li>·</li>
+          <li>계</li>
+          <li>층</li>
+          <li>적</li>
+          <li> </li>
+          <li>덴</li>
+          <li>드</li>
+          <li>로</li>
+          <li>그</li>
+          <li>램</li>
+          <li>·</li>
+          <li>실</li>
+          <li>루</li>
+          <li>엣</li>
+          <li> </li>
+          <li>계</li>
+          <li>수</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>차</li>
+          <li>원</li>
+          <li>의</li>
+          <li> </li>
+          <li>저</li>
+          <li>주</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>P</li>
+          <li>C</li>
+          <li>A</li>
+          <li>(</li>
+          <li>비</li>
+          <li>지</li>
+          <li>도</li>
+          <li>,</li>
+          <li> </li>
+          <li>분</li>
+          <li>산</li>
+          <li> </li>
+          <li>최</li>
+          <li>대</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>L</li>
+          <li>D</li>
+          <li>A</li>
+          <li>(</li>
+          <li>지</li>
+          <li>도</li>
+          <li>,</li>
+          <li> </li>
+          <li>클</li>
+          <li>래</li>
+          <li>스</li>
+          <li> </li>
+          <li>분</li>
+          <li>리</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>t</li>
+          <li>-</li>
+          <li>S</li>
+          <li>N</li>
+          <li>E</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li> </li>
+          <li>트</li>
+          <li>리</li>
+          <li>(</li>
+          <li>엔</li>
+          <li>트</li>
+          <li>로</li>
+          <li>피</li>
+          <li>·</li>
+          <li>정</li>
+          <li>보</li>
+          <li> </li>
+          <li>이</li>
+          <li>득</li>
+          <li>·</li>
+          <li>지</li>
+          <li>니</li>
+          <li> </li>
+          <li>불</li>
+          <li>순</li>
+          <li>도</li>
+          <li>·</li>
+          <li>가</li>
+          <li>지</li>
+          <li>치</li>
+          <li>기</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>배</li>
+          <li>깅</li>
+          <li>/</li>
+          <li>랜</li>
+          <li>덤</li>
+          <li> </li>
+          <li>포</li>
+          <li>레</li>
+          <li>스</li>
+          <li>트</li>
+          <li>(</li>
+          <li>병</li>
+          <li>렬</li>
+          <li>·</li>
+          <li>분</li>
+          <li>산</li>
+          <li>↓</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>부</li>
+          <li>스</li>
+          <li>팅</li>
+          <li>/</li>
+          <li>A</li>
+          <li>d</li>
+          <li>a</li>
+          <li>B</li>
+          <li>o</li>
+          <li>o</li>
+          <li>s</li>
+          <li>t</li>
+          <li>/</li>
+          <li>G</li>
+          <li>B</li>
+          <li>M</li>
+          <li>(</li>
+          <li>순</li>
+          <li>차</li>
+          <li>·</li>
+          <li>편</li>
+          <li>향</li>
+          <li>↓</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>S</li>
+          <li>V</li>
+          <li>M</li>
+          <li>(</li>
+          <li>최</li>
+          <li>대</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>·</li>
+          <li>서</li>
+          <li>포</li>
+          <li>트</li>
+          <li> </li>
+          <li>벡</li>
+          <li>터</li>
+          <li>·</li>
+          <li>소</li>
+          <li>프</li>
+          <li>트</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li> </li>
+          <li>C</li>
+          <li>·</li>
+          <li>커</li>
+          <li>널</li>
+          <li> </li>
+          <li>트</li>
+          <li>릭</li>
+          <li> </li>
+          <li>R</li>
+          <li>B</li>
+          <li>F</li>
+          <li> </li>
+          <li>γ</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>[</li>
+          <li>3</li>
+          <li>단</li>
+          <li>계</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>신</li>
+          <li>경</li>
+          <li>망</li>
+          <li> </li>
+          <li>&</li>
+          <li>a</li>
+          <li>m</li>
+          <li>p</li>
+          <li>;</li>
+          <li> </li>
+          <li>C</li>
+          <li>N</li>
+          <li>N</li>
+          <li>]</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>단</li>
+          <li>층</li>
+          <li> </li>
+          <li>퍼</li>
+          <li>셉</li>
+          <li>트</li>
+          <li>론</li>
+          <li> </li>
+          <li>X</li>
+          <li>O</li>
+          <li>R</li>
+          <li> </li>
+          <li>불</li>
+          <li>가</li>
+          <li> </li>
+          <li>→</li>
+          <li> </li>
+          <li>M</li>
+          <li>L</li>
+          <li>P</li>
+          <li> </li>
+          <li>은</li>
+          <li>닉</li>
+          <li>층</li>
+          <li>+</li>
+          <li>비</li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>활</li>
+          <li>성</li>
+          <li>화</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>시</li>
+          <li>그</li>
+          <li>모</li>
+          <li>이</li>
+          <li>드</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li> </li>
+          <li>소</li>
+          <li>실</li>
+          <li> </li>
+          <li>→</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li>/</li>
+          <li>L</li>
+          <li>e</li>
+          <li>a</li>
+          <li>k</li>
+          <li>y</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>다</li>
+          <li>중</li>
+          <li>분</li>
+          <li>류</li>
+          <li> </li>
+          <li>S</li>
+          <li>o</li>
+          <li>f</li>
+          <li>t</li>
+          <li>m</li>
+          <li>a</li>
+          <li>x</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>경</li>
+          <li>사</li>
+          <li>하</li>
+          <li>강</li>
+          <li>법</li>
+          <li>(</li>
+          <li>B</li>
+          <li>G</li>
+          <li>D</li>
+          <li>/</li>
+          <li>S</li>
+          <li>G</li>
+          <li>D</li>
+          <li>/</li>
+          <li>M</li>
+          <li>i</li>
+          <li>n</li>
+          <li>i</li>
+          <li>-</li>
+          <li>b</li>
+          <li>a</li>
+          <li>t</li>
+          <li>c</li>
+          <li>h</li>
+          <li>)</li>
+          <li>·</li>
+          <li>오</li>
+          <li>류</li>
+          <li> </li>
+          <li>역</li>
+          <li>전</li>
+          <li>파</li>
+          <li>(</li>
+          <li>연</li>
+          <li>쇄</li>
+          <li>법</li>
+          <li>칙</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>A</li>
+          <li>d</li>
+          <li>a</li>
+          <li>m</li>
+          <li>·</li>
+          <li>D</li>
+          <li>r</li>
+          <li>o</li>
+          <li>p</li>
+          <li>o</li>
+          <li>u</li>
+          <li>t</li>
+          <li>·</li>
+          <li>B</li>
+          <li>a</li>
+          <li>t</li>
+          <li>c</li>
+          <li>h</li>
+          <li>N</li>
+          <li>o</li>
+          <li>r</li>
+          <li>m</li>
+          <li>·</li>
+          <li>조</li>
+          <li>기</li>
+          <li> </li>
+          <li>종</li>
+          <li>료</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>C</li>
+          <li>N</li>
+          <li>N</li>
+          <li> </li>
+          <li>합</li>
+          <li>성</li>
+          <li>곱</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li> </li>
+          <li>$</li>
+          <li>\</li>
+          <li>l</li>
+          <li>f</li>
+          <li>l</li>
+          <li>o</li>
+          <li>o</li>
+          <li>r</li>
+          <li>(</li>
+          <li>W</li>
+          <li>-</li>
+          <li>F</li>
+          <li>+</li>
+          <li>2</li>
+          <li>P</li>
+          <li>)</li>
+          <li>/</li>
+          <li>S</li>
+          <li>\</li>
+          <li>r</li>
+          <li>f</li>
+          <li>l</li>
+          <li>o</li>
+          <li>o</li>
+          <li>r</li>
+          <li>+</li>
+          <li>1</li>
+          <li>$</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>풀</li>
+          <li>링</li>
+          <li>(</li>
+          <li>파</li>
+          <li>라</li>
+          <li>미</li>
+          <li>터</li>
+          <li> </li>
+          <li>0</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>1</li>
+          <li>×</li>
+          <li>1</li>
+          <li> </li>
+          <li>C</li>
+          <li>o</li>
+          <li>n</li>
+          <li>v</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>G</li>
+          <li>A</li>
+          <li>P</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>s</li>
+          <li>N</li>
+          <li>e</li>
+          <li>t</li>
+          <li> </li>
+          <li>잔</li>
+          <li>차</li>
+          <li> </li>
+          <li>연</li>
+          <li>결</li>
+          <li>(</li>
+          <li>$</li>
+          <li>F</li>
+          <li>(</li>
+          <li>x</li>
+          <li>)</li>
+          <li>+</li>
+          <li>x</li>
+          <li>$</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>[</li>
+          <li>4</li>
+          <li>단</li>
+          <li>계</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>비</li>
+          <li>전</li>
+          <li> </li>
+          <li>응</li>
+          <li>용</li>
+          <li>·</li>
+          <li>시</li>
+          <li>퀀</li>
+          <li>스</li>
+          <li>·</li>
+          <li>트</li>
+          <li>랜</li>
+          <li>스</li>
+          <li>포</li>
+          <li>머</li>
+          <li>]</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>F</li>
+          <li>a</li>
+          <li>s</li>
+          <li>t</li>
+          <li>e</li>
+          <li>r</li>
+          <li> </li>
+          <li>R</li>
+          <li>-</li>
+          <li>C</li>
+          <li>N</li>
+          <li>N</li>
+          <li>(</li>
+          <li>2</li>
+          <li>-</li>
+          <li>S</li>
+          <li>t</li>
+          <li>a</li>
+          <li>g</li>
+          <li>e</li>
+          <li>,</li>
+          <li> </li>
+          <li>정</li>
+          <li>확</li>
+          <li>도</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>Y</li>
+          <li>O</li>
+          <li>L</li>
+          <li>O</li>
+          <li>(</li>
+          <li>1</li>
+          <li>-</li>
+          <li>S</li>
+          <li>t</li>
+          <li>a</li>
+          <li>g</li>
+          <li>e</li>
+          <li>,</li>
+          <li> </li>
+          <li>실</li>
+          <li>시</li>
+          <li>간</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>I</li>
+          <li>o</li>
+          <li>U</li>
+          <li>·</li>
+          <li>N</li>
+          <li>M</li>
+          <li>S</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>S</li>
+          <li>e</li>
+          <li>m</li>
+          <li>a</li>
+          <li>n</li>
+          <li>t</li>
+          <li>i</li>
+          <li>c</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>I</li>
+          <li>n</li>
+          <li>s</li>
+          <li>t</li>
+          <li>a</li>
+          <li>n</li>
+          <li>c</li>
+          <li>e</li>
+          <li> </li>
+          <li>세</li>
+          <li>그</li>
+          <li>멘</li>
+          <li>테</li>
+          <li>이</li>
+          <li>션</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>R</li>
+          <li>N</li>
+          <li>N</li>
+          <li>·</li>
+          <li>B</li>
+          <li>P</li>
+          <li>T</li>
+          <li>T</li>
+          <li>·</li>
+          <li>장</li>
+          <li>기</li>
+          <li> </li>
+          <li>의</li>
+          <li>존</li>
+          <li>성</li>
+          <li> </li>
+          <li>→</li>
+          <li> </li>
+          <li>L</li>
+          <li>S</li>
+          <li>T</li>
+          <li>M</li>
+          <li>(</li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>·</li>
+          <li>3</li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>G</li>
+          <li>R</li>
+          <li>U</li>
+          <li>(</li>
+          <li>2</li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>W</li>
+          <li>o</li>
+          <li>r</li>
+          <li>d</li>
+          <li>2</li>
+          <li>V</li>
+          <li>e</li>
+          <li>c</li>
+          <li>(</li>
+          <li>C</li>
+          <li>B</li>
+          <li>O</li>
+          <li>W</li>
+          <li>/</li>
+          <li>S</li>
+          <li>k</li>
+          <li>i</li>
+          <li>p</li>
+          <li>-</li>
+          <li>g</li>
+          <li>r</li>
+          <li>a</li>
+          <li>m</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>S</li>
+          <li>e</li>
+          <li>q</li>
+          <li>2</li>
+          <li>S</li>
+          <li>e</li>
+          <li>q</li>
+          <li> </li>
+          <li>병</li>
+          <li>목</li>
+          <li> </li>
+          <li>→</li>
+          <li> </li>
+          <li>A</li>
+          <li>t</li>
+          <li>t</li>
+          <li>e</li>
+          <li>n</li>
+          <li>t</li>
+          <li>i</li>
+          <li>o</li>
+          <li>n</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>T</li>
+          <li>r</li>
+          <li>a</li>
+          <li>n</li>
+          <li>s</li>
+          <li>f</li>
+          <li>o</li>
+          <li>r</li>
+          <li>m</li>
+          <li>e</li>
+          <li>r</li>
+          <li>(</li>
+          <li>병</li>
+          <li>렬</li>
+          <li>·</li>
+          <li>셀</li>
+          <li>프</li>
+          <li> </li>
+          <li>어</li>
+          <li>텐</li>
+          <li>션</li>
+          <li> </li>
+          <li>Q</li>
+          <li>,</li>
+          <li>K</li>
+          <li>,</li>
+          <li>V</li>
+          <li>·</li>
+          <li>$</li>
+          <li>\</li>
+          <li>s</li>
+          <li>q</li>
+          <li>r</li>
+          <li>t</li>
+          <li>{</li>
+          <li>d</li>
+          <li>_</li>
+          <li>k</li>
+          <li>}</li>
+          <li>$</li>
+          <li>·</li>
+          <li>위</li>
+          <li>치</li>
+          <li> </li>
+          <li>인</li>
+          <li>코</li>
+          <li>딩</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>B</li>
+          <li>E</li>
+          <li>R</li>
+          <li>T</li>
+          <li>(</li>
+          <li>인</li>
+          <li>코</li>
+          <li>더</li>
+          <li>,</li>
+          <li> </li>
+          <li>양</li>
+          <li>방</li>
+          <li>향</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>G</li>
+          <li>P</li>
+          <li>T</li>
+          <li>(</li>
+          <li>디</li>
+          <li>코</li>
+          <li>더</li>
+          <li>,</li>
+          <li> </li>
+          <li>단</li>
+          <li>방</li>
+          <li>향</li>
+          <li> </li>
+          <li>생</li>
+          <li>성</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>[</li>
+          <li>5</li>
+          <li>단</li>
+          <li>계</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>강</li>
+          <li>화</li>
+          <li>학</li>
+          <li>습</li>
+          <li>]</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>M</li>
+          <li>D</li>
+          <li>P</li>
+          <li>(</li>
+          <li>S</li>
+          <li>,</li>
+          <li>A</li>
+          <li>,</li>
+          <li>P</li>
+          <li>,</li>
+          <li>R</li>
+          <li>,</li>
+          <li>γ</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>할</li>
+          <li>인</li>
+          <li>율</li>
+          <li> </li>
+          <li>γ</li>
+          <li>(</li>
+          <li>근</li>
+          <li>시</li>
+          <li>안</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>원</li>
+          <li>시</li>
+          <li>안</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>탐</li>
+          <li>험</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>활</li>
+          <li>용</li>
+          <li>(</li>
+          <li>ε</li>
+          <li>-</li>
+          <li>g</li>
+          <li>r</li>
+          <li>e</li>
+          <li>e</li>
+          <li>d</li>
+          <li>y</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>$</li>
+          <li>V</li>
+          <li>(</li>
+          <li>s</li>
+          <li>)</li>
+          <li>$</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>$</li>
+          <li>Q</li>
+          <li>(</li>
+          <li>s</li>
+          <li>,</li>
+          <li>a</li>
+          <li>)</li>
+          <li>$</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>벨</li>
+          <li>만</li>
+          <li> </li>
+          <li>방</li>
+          <li>정</li>
+          <li>식</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>Q</li>
+          <li>-</li>
+          <li>L</li>
+          <li>e</li>
+          <li>a</li>
+          <li>r</li>
+          <li>n</li>
+          <li>i</li>
+          <li>n</li>
+          <li>g</li>
+          <li>(</li>
+          <li>오</li>
+          <li>프</li>
+          <li>폴</li>
+          <li>리</li>
+          <li>시</li>
+          <li> </li>
+          <li>T</li>
+          <li>D</li>
+          <li>)</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>S</li>
+          <li>A</li>
+          <li>R</li>
+          <li>S</li>
+          <li>A</li>
+          <li>(</li>
+          <li>온</li>
+          <li>폴</li>
+          <li>리</li>
+          <li>시</li>
+          <li>)</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>D</li>
+          <li>Q</li>
+          <li>N</li>
+          <li>(</li>
+          <li>경</li>
+          <li>험</li>
+          <li> </li>
+          <li>리</li>
+          <li>플</li>
+          <li>레</li>
+          <li>이</li>
+          <li>·</li>
+          <li>타</li>
+          <li>깃</li>
+          <li> </li>
+          <li>네</li>
+          <li>트</li>
+          <li>워</li>
+          <li>크</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제26화 개념 확인 퀴즈 (20문항 중 10문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 26화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="10">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep25.html">← 이전 화 (25화)</a>
+      <a class="btn btn-primary" href="index.html">목차 · 410문항 은행 →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제26화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "서로 다른 종류의 기반 모델(예: KNN, SVM, 랜덤 포레스트)의 예측 결과를 새로운 입력 특징으로 삼아, 별도의 <strong>메타 모델(Meta Learner)</strong>이 최종 예측을 학습하는 앙상블 기법은?",
+    "choices": [
+      "에이다부스트 (AdaBoost)",
+      "스태킹 (Stacking)",
+      "가지치기 (Pruning)",
+      "배깅 (Bagging)"
+    ],
+    "answer": 1,
+    "okMsg": "단순 투표 대신 기반 모델들의 예측을 입력으로 받아 메타 모델이 최종 학습 = 스태킹(Stacking)!",
+    "explanationHtml": "<strong>스태킹(Stacking / Stacked Generalization)</strong>은 이질적인 여러 기반 학습기의 출력을 모아 메타 모델이 최적의 결합 가중치나 비선형 조합을 학습하는 계층적 앙상블입니다."
+  },
+  {
+    "source": "11강 핵심 예상",
+    "stemHtml": "CNN 아키텍처의 마지막 분류 단계에서 2차원 특징맵을 1차원 벡터로 펼치는(Flatten) 대신, 각 채널의 평균값 하나만 뽑아 파라미터 수와 과적합을 크게 줄이는 기법은?",
+    "choices": [
+      "전역 평균 풀링 (Global Average Pooling, GAP)",
+      "제로 패딩",
+      "드롭아웃 100%",
+      "원-핫 인코딩"
+    ],
+    "answer": 0,
+    "okMsg": "거대한 FC층 대신 채널별 평균값 1개씩 추출 = Global Average Pooling!",
+    "explanationHtml": "GoogLeNet과 ResNet 이후 최신 CNN에서 완전연결층의 과적합을 줄이기 위해 널리 쓰입니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "13강 핵심 예상",
+    "stemHtml": "이미지를 입력받아 내용을 설명하는 자연어 문장을 생성하는 <strong>이미지 캡셔닝(Show and Tell)</strong> 모델의 대표적 결합 구조는?",
+    "choices": [
+      "인코더 CNN(영상 특징 추출) + 디코더 RNN/LSTM(문장 순차 생성)",
+      "인코더 K-Means + 디코더 PCA",
+      "인코더 SVM + 디코더 KNN",
+      "인코더 Q-학습 + 디코더 선형회귀"
+    ],
+    "answer": 0,
+    "okMsg": "CNN으로 이미지를 보고 → RNN/LSTM으로 문장을 말한다 (Show and Tell)!",
+    "explanationHtml": "CNN이 추출한 이미지 특징 벡터를 RNN/LSTM 디코더의 초기 상태로 넘겨 단어를 순차 생성합니다."
+  },
+  {
+    "source": "14강 핵심 예상",
+    "stemHtml": "RNN과 CNN을 완전히 제거하고 오직 <strong>셀프 어텐션(Self-Attention)</strong>과 피드포워드 네트워크만으로 구성되어 대규모 병렬 학습을 실현한 혁신적 아키텍처는?",
+    "choices": [
+      "트랜스포머 (Transformer)",
+      "LeNet-5",
+      "AlexNet",
+      "Perceptron"
+    ],
+    "answer": 0,
+    "okMsg": "Attention Is All You Need → 순차 병목을 없앤 Transformer!",
+    "explanationHtml": "<strong>트랜스포머</strong>는 문장 내 모든 토큰 쌍의 관계를 한 번에 병렬 계산하며 현대 LLM의 표준 기반이 되었습니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "강화학습에서 <strong>지연된 보상(Delayed Reward / 신용 할당 문제)</strong>이 학습을 어렵게 만드는 이유는?",
+    "choices": [
+      "최종 승패나 보상이 여러 스텝 뒤에야 주어지므로, 앞서 취한 수많은 행동 중 어느 행동이 결정적이었는지 판단하기 어렵기 때문이다.",
+      "보상이 매 스텝 무한대로 주어지기 때문이다.",
+      "에이전트가 행동을 할 수 없기 때문이다.",
+      "상태가 단 1개뿐이기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "바둑 200수 끝에 승리했을 때 어느 수가 결정타였는지 역추적하는 Credit Assignment 문제!",
+    "explanationHtml": "가치함수와 시간차(TD) 학습·벨만 방정식이 미래 보상을 앞선 상태·행동으로 역전파해 이 문제를 풉니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[상·심화] EP.11 심화",
+    "stemHtml": "CNN에서 공간 해상도를 줄이는 <strong>풀링(Pooling)</strong> 대신 <strong>스트라이드 합성곱(Strided Convolution, 예: S=2)</strong>을 사용하는 현대 아키텍처의 관점으로 가장 적절한 것은?",
+    "choices": [
+      "스트라이드 합성곱은 학습 파라미터가 0개이므로 풀링보다 항상 메모리를 덜 쓴다.",
+      "풀링은 역전파가 불가능하지만 스트라이드 합성곱만 역전파가 가능하다.",
+      "풀링은 정보 축약 방식이 고정(최대/평균)되어 세밀한 위치 정보가 손실될 수 있는 반면, 스트라이드 합성곱은 다운샘플링 가중치 자체를 데이터로부터 학습할 수 있다.",
+      "스트라이드 합성곱을 쓰면 활성화 함수를 전혀 쓰지 않아도 비선형 분류가 된다."
+    ],
+    "answer": 2,
+    "okMsg": "고정 규칙(Pooling) vs 학습 가능한 다운샘플링(Strided Conv)의 차이를 정확히 파악했습니다!",
+    "explanationHtml": "풀링도 역전파(Max 위치로 기울기 전달 등)가 가능하지만 다운샘플링 방식이 고정되어 있습니다. 반면 <strong>스트라이드 합성곱</strong>은 어떤 공간 정보를 남길지 가중치로 학습할 수 있어 ResNet, 생성 모델 등에서 널리 활용됩니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "ImageNet으로 사전학습된 CNN을 가져와 <strong>데이터 양이 매우 적고(예: 수백 장) 원본 도메인과 유사한</strong> 새 분류 문제에 <strong>전이 학습(Transfer Learning)</strong>을 적용할 때 가장 과적합 위험이 낮은 전략은?",
+    "choices": [
+      "사전학습 가중치를 전부 버리고 처음부터 무작위 초기화로 학습한다.",
+      "사전학습된 합성곱 특징 추출기 가중치는 동결(Freeze)하고, 새로 교체한 최상단 분류기(FC 층)만 학습한다.",
+      "학습률을 10.0으로 매우 크게 설정해 전체 층을 500에폭 학습한다.",
+      "입력 이미지를 모두 1×1 크기로 축소한다."
+    ],
+    "answer": 1,
+    "okMsg": "소규모·유사 도메인 → 특징 추출기 Freeze + 최상단 분류기만 학습이 과적합 방지의 정석!",
+    "explanationHtml": "데이터가 적은데 수천만 파라미터의 전체 백본을 한꺼번에 미세 조정(Fine-tuning)하면 즉시 과적합됩니다. 먼저 백본을 동결해 분류기만 학습하고, 데이터가 충분할 때 상위 몇 층부터 매우 작은 학습률로 조금씩 해제하는 것이 정석입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "전통적인 테이블 기반 <strong>Q-학습(Q-Table)</strong>을 아타리 게임 영상이나 복잡한 현실 제어 문제에 그대로 적용할 수 없는 근본적 이유는?",
+    "choices": [
+      "상태(영상 픽셀 등)와 행동의 조합 수가 천문학적으로 폭발해 Q-테이블에 저장·탐색하는 것이 불가능하기 때문이다.",
+      "Q-학습은 미로 찾기도 풀 수 없기 때문이다.",
+      "보상이 정수일 때만 작동하기 때문이다.",
+      "할인율을 쓸 수 없기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "무한에 가까운 연속·고차원 상태 공간 → 테이블 불가 → 신경망으로 Q를 근사하는 Q-신경망(DQN)!",
+    "explanationHtml": "이 한계를 돌파하기 위해 딥러닝(CNN 등)으로 Q-함수를 근사한 것이 <strong>DQN(Deep Q-Network)</strong>입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "15강 핵심 예상",
+    "stemHtml": "DQN에서 아타리 게임 화면 이미지를 입력받아 각 행동의 Q-값을 출력할 때, 영상의 공간적 특징을 추출하기 위해 Q-신경망 앞단에 배치하는 구조는?",
+    "choices": [
+      "합성곱 신경망 (CNN)",
+      "K-평균 군집화",
+      "선형회귀",
+      "나이브 베이즈"
+    ],
+    "answer": 0,
+    "okMsg": "게임 화면(이미지) → CNN으로 특징 추출 → FC층에서 각 행동별 Q(s, a) 출력 = DQN!",
+    "explanationHtml": "연속된 4프레임의 게임 화면을 CNN에 넣어 공의 이동 방향(속도)까지 포착합니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[상·심화] EP.18 심화",
+    "stemHtml": "전 범위 머신러닝·딥러닝 실전 아키텍처 선택 관점에서, <strong>(A) 소~중규모 정형 표(Tabular) 데이터, (B) 대용량 이미지 인식, (C) 장문 자연어 생성, (D) 순차적 시행착오 의사결정</strong>에 각각 가장 우선적으로 고려되는 대표 모델 계보의 올바른 연결은?",
+    "choices": [
+      "(A) RNN — (B) K-Means — (C) SVM — (D) PCA",
+      "(A) GAN — (B) 선형 회귀 — (C) 결정 트리 — (D) KNN",
+      "(A) 그래디언트 부스팅 트리(XGBoost·LightGBM) — (B) CNN·ViT — (C) 트랜스포머 디코더(LLM) — (D) 강화학습(DQN·PPO)",
+      "(A) 나이브 베이즈 — (B) Word2Vec — (C) ResNet — (D) 오토인코더"
+    ],
+    "answer": 2,
+    "okMsg": "정형 표=GBDT, 이미지=CNN/ViT, 장문 NLP=Transformer(LLM), 순차 의사결정=강화학습(DQN/PPO)!",
+    "explanationHtml": "실무에서는 무조건 딥러닝만 쓰는 것이 아니라 데이터 구조에 맞는 최적 도구를 고릅니다. 정형 표 데이터는 <strong>트리 기반 부스팅(XGBoost/LightGBM)</strong>이 여전히 최강이며, 비전은 <strong>CNN/ViT</strong>, 언어는 <strong>트랜스포머 LLM</strong>, 순차 제어는 <strong>강화학습</strong>이 표준입니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "1강 핵심 예상",
+    "stemHtml": "훈련 데이터에서는 오차가 매우 낮지만 새로운 테스트 데이터에서는 성능이 급격히 떨어지는 현상은?",
+    "choices": [
+      "과다적합 (Overfitting)",
+      "과소적합 (Underfitting)",
+      "차원 축소",
+      "정규화"
+    ],
+    "answer": 0,
+    "okMsg": "훈련 데이터에만 과하게 암기되어 일반화 성능이 떨어지는 현상 = 과다적합(Overfitting)!",
+    "explanationHtml": "모델이 훈련 데이터의 잡음까지 외워 일반화 능력을 잃는 현상을 <strong>과다적합(과적합)</strong>이라 합니다."
+  },
+  {
+    "source": "1강 핵심 예상",
+    "stemHtml": "편향-분산 트레이드오프(Bias-Variance Trade-off)에서 <strong>모델이 지나치게 복잡해 과적합</strong>되었을 때 나타나는 특징은?",
+    "choices": [
+      "낮은 편향(Bias), 높은 분산(Variance)",
+      "높은 편향(Bias), 낮은 분산(Variance)",
+      "높은 편향(Bias), 높은 분산(Variance)",
+      "편향과 분산이 모두 0"
+    ],
+    "answer": 0,
+    "okMsg": "복잡한 모델(과적합) = 낮은 편향 + 높은 분산 / 단순한 모델(과소적합) = 높은 편향 + 낮은 분산!",
+    "explanationHtml": "과적합 모델은 훈련 데이터에 딱 맞아 편향은 낮지만, 데이터 변화에 민감하게 요동쳐 분산이 매우 큽니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "1강 핵심 예상",
+    "stemHtml": "정답 레이블이 전혀 없는 상태에서 데이터의 숨겨진 구조나 패턴을 스스로 찾아내는 학습 유형은?",
+    "choices": [
+      "비지도학습 (Unsupervised Learning)",
+      "지도학습 (Supervised Learning)",
+      "강화학습 (Reinforcement Learning)",
+      "전위학습"
+    ],
+    "answer": 0,
+    "okMsg": "레이블 없이 패턴·군집·주성분 탐색 = 비지도학습!",
+    "explanationHtml": "군집화(K-Means)와 차원축소(PCA)가 대표적인 비지도학습입니다."
+  },
+  {
+    "source": "2강 핵심 예상",
+    "stemHtml": "<strong>K-최근접이웃(KNN)</strong> 분류기가 게으른 학습(Lazy Learning / 사례 기반 학습)이라 불리는 이유는?",
+    "choices": [
+      "훈련 단계에서 별도의 명시적 모델 파라미터를 학습하지 않고 훈련 데이터를 저장해 두었다가, 예측 시점에 거리를 계산하기 때문이다.",
+      "컴퓨터 전원을 꺼 둔 채 학습하기 때문이다.",
+      "항상 K=0만 사용하기 때문이다.",
+      "확률분포를 정규분포로만 가정하기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "훈련 시간 거의 0, 예측 시점에 모든 훈련 데이터와 거리 계산 → Lazy Learning!",
+    "explanationHtml": "KNN은 비모수적(Non-parametric) 모델로, 테스트 시점에 가장 가까운 K개 이웃의 다수결로 분류합니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "2강 핵심 예상",
+    "stemHtml": "KNN 분류기에서 이웃 수 <strong><code>K</code>를 너무 작게(예: <code>K = 1</code>)</strong> 설정했을 때 나타나는 현상은?",
+    "choices": [
+      "결정경계가 매우 복잡해지고 잡음(이상치)에 민감해져 과적합 위험이 커진다.",
+      "결정경계가 지나치게 단순해져 과소적합이 발생한다.",
+      "항상 가장 빈도가 높은 단일 클래스만 예측한다.",
+      "거리 계산을 전혀 하지 않는다."
+    ],
+    "answer": 0,
+    "okMsg": "K가 너무 작으면 과적합(높은 분산), K가 너무 크면 과소적합(높은 편향)!",
+    "explanationHtml": "<code>K = 1</code>은 이상치 하나에도 경계가 휘어지며, 반대로 <code>K</code>가 너무 크면 경계가 뭉개집니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "2강 핵심 예상",
+    "stemHtml": "이진 분류 문제에서 KNN의 <code>K</code> 값으로 보통 <strong>홀수</strong>(3, 5, 7 등)를 선호하는 이유는?",
+    "choices": [
+      "다수결 투표 시 동률(Tie)이 발생하는 것을 방지하기 위해서다.",
+      "짝수면 유클리드 거리가 음수가 되기 때문이다.",
+      "컴퓨터가 홀수만 저장할 수 있기 때문이다.",
+      "사전확률이 0이 되는 것을 막기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "이진 분류에서 K가 홀수이면 동률(50:50) 원천 방지!",
+    "explanationHtml": "두 클래스 간 동점을 피하기 위해 홀수 <code>K</code>를 선택하는 것이 일반적입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "2강 핵심 예상",
+    "stemHtml": "KNN처럼 거리 기반 알고리즘을 적용하기 전에 <strong>특징 스케일링(표준화·정규화)</strong>이 필수적인 이유는?",
+    "choices": [
+      "값의 범위(단위)가 큰 특정 특징이 거리 계산 전체를 지배해 다른 특징의 영향이 무시되는 것을 막기 위해서다.",
+      "클래스 개수를 절반으로 줄이기 위해서다.",
+      "훈련 데이터를 삭제하기 위해서다.",
+      "비지도학습으로 바꾸기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "예: 연봉(수천만)과 나이(수십)를 그냥 거리 계산하면 연봉이 거리를 독점 → 스케일링 필수!",
+    "explanationHtml": "유클리드·맨해튼 거리는 축의 스케일에 직접 영향을 받으므로 표준화(Z-score)나 Min-Max 정규화가 필수입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "2강 핵심 예상",
+    "stemHtml": "가우시안 베이즈 분류기와 KNN 분류기의 근본적 차이를 바르게 설명한 것은?",
+    "choices": [
+      "가우시안 베이즈는 데이터가 특정 확률분포를 따른다고 가정하는 모수적 방법이고, KNN은 분포 가정이 없는 비모수적·데이터 기반 방법이다.",
+      "둘 다 분포 가정이 없는 비모수적 방법이다.",
+      "KNN이 가우시안 베이즈보다 테스트 시점 예측 속도가 항상 빠르다.",
+      "가우시안 베이즈는 비지도학습, KNN은 강화학습이다."
+    ],
+    "answer": 0,
+    "okMsg": "가우시안 베이즈 = 모수적(확률분포 가정) / KNN = 비모수적(데이터 기반)!",
+    "explanationHtml": "모수적 분류기는 분포 파라미터만 저장해 예측이 빠르고, 비모수적 KNN은 분포 가정이 자유롭지만 예측 비용이 큽니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "3강 핵심 예상",
+    "stemHtml": "선형회귀에서 과적합을 방지하기 위해 손실함수에 가중치 제곱합 <code>λ Σ w_j²</code> 페널티를 추가하는 <strong>L2 정규화</strong> 회귀는?",
+    "choices": [
+      "릿지 회귀 (Ridge Regression)",
+      "라쏘 회귀 (Lasso Regression)",
+      "로지스틱 회귀",
+      "단순 선형회귀"
+    ],
+    "answer": 0,
+    "okMsg": "L2 정규화(제곱합) = 릿지(Ridge) / L1 정규화(절댓값합, 희소 가중치) = 라쏘(Lasso)!",
+    "explanationHtml": "릿지(L2)는 가중치를 고르게 작게 만들고, 라쏘(L1)는 불필요한 특징의 가중치를 정확히 0으로 만듭니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "<strong>가중 KNN(Distance-Weighted KNN)</strong>이 단순 다수결 KNN의 단점을 개선하는 방식은?",
+    "choices": [
+      "이웃 수 K를 항상 짝수로만 제한해 동률을 유도한다.",
+      "훈련 시 모든 점의 좌표를 평균값 하나로 압축해 저장한다.",
+      "쿼리 점과의 거리가 가까울수록(예: 1/d 또는 1/d²) 더 큰 투표 가중치를 부여한다.",
+      "가장 먼 이웃에게 가장 큰 투표권을 부여해 경계를 평탄화한다."
+    ],
+    "answer": 2,
+    "okMsg": "가중 KNN = 가까울수록 큰 가중치(1/d 등)를 주어 먼 이웃의 영향력을 축소!",
+    "explanationHtml": "단순 KNN은 K개 이웃이 거리에 상관없이 동일한 1표를 행사하지만, <strong>가중 KNN</strong>은 거리 역수(<code>1/d</code> 등)로 가중치를 부여해 쿼리 점에 더 가까운 이웃의 의견을 강하게 반영합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

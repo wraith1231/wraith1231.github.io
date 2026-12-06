@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화 죽어 가는 기울기, ReLU의 숨결 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제12화 · 3막. 역전파되는 트라우마, 합성곱의 눈</span>
+      <h1>제12화. 죽어 가는 기울기, ReLU의 숨결</h1>
+      <p class="ep-subtitle">활성화 함수 · 시그모이드(기울기 소실) · Tanh · ReLU(죽은 ReLU) · Leaky ReLU · 소프트맥스(다중 분류)</p>
+    </header>
+
+    <article class="story-card">
+<p>12번 방 ‘십 층의 수로’는 어두운 지하 성당을 닮아 있었다. 천장에서 바닥까지 열 개의 투명한 마력 수조가 계단식으로 차곡차곡 쌓여 있었고, 맨 아래 수조에서 쏘아 올린 푸른 마력 신호가 열 개의 수조를 차례로 통과해 맨 위 천장의 봉인석까지 닿아야 다음 문이 열리는 구조였다.</p>
+
+<p>하지만 수조 옆의 낡은 제어반 앞에는 정체불명의 수정 골렘 두 기가 서서 수조의 출력을 0과 1 사이로 억누르는 S자 모양의 밸브를 지키고 있었다. 윤태오가 방패를 고쳐 쥐며 수조를 올려다보았다. “어? 저 S자 밸브, 아까 5번 방 용암 다리에서 봤던 시그모이드 아니야? 그때는 생존 확률 구할 때 엄청 유용했잖아!”</p>
+
+<p>“5번 방처럼 마지막 출력 한 번만 확률로 바꿀 땐 시그모이드가 최고예요.” 현서가 수조 벽면을 손으로 짚으며 낮게 말했다. “하지만 열 개의 은닉층을 통과해야 하는 지금 이 방에 시그모이드를 끼워 넣으면, 신호가 꼭대기까지 올라가기도 전에 도중에 숨이 끊어져 버려요.”</p>
+
+<p>현서의 말이 끝나기도 전에 김도윤이 호기심 반, 확인 반으로 맨 아래 수조의 시그모이드 밸브를 열어 테스트 신호를 쏘아 보았다. 1.0의 세기로 출발한 푸른 신호가 첫 번째 S자 밸브를 통과하자마자 세기가 4분의 1인 0.25로 뚝 떨어졌다. 두 번째 수조를 지나자 0.0625, 세 번째를 지나자 0.015… 불과 다섯 번째 수조에 닿기도 전에 푸른 빛은 육안으로 보이지 않을 만큼 희미해지더니 아예 까맣게 꺼져 버렸다.</p>
+
+<p>“어?! 진짜로 다섯 번째 층에서 빛이 아예 사라졌어요!” 김도윤이 눈을 크게 떴다. “왜 저렇게 빨리 줄어들어요?”</p>
+
+<p>“시그모이드 곡선은 아무리 가파른 한가운데 지점에서도 기울기, 즉 미분값의 최댓값이 고작 0.25밖에 안 되거든요.” 현서가 수첩에 0.25를 열 번 곱하는 식을 적으며 설명했다. “뒤쪽 층에서 생긴 오차 신호를 앞쪽 층으로 전달하며 학습할 때, 층을 하나 거슬러 올라갈 때마다 0.25 이하의 숫자가 계속 곱해져요. 0.25를 열 번만 곱해도 100만분의 1보다 작아지죠. 결국 맨 앞쪽 층에는 ‘어떻게 고쳐야 할지’ 알려 주는 기울기 신호가 0이 되어 아예 도착하지 못해요. 이게 바로 깊은 신경망의 천적 — ‘기울기 소실’입니다.”</p>
+
+<p>한유라가 안타까운 표정으로 어두워진 수조를 바라보았다. “앞쪽 층이 자기가 뭘 잘못했는지 전혀 전달받지 못하니, 열 개의 층을 쌓아 놓고도 학습이 멈춰 버리는 거군요.”</p>
+
+<p>“정확해요, 유라 씨. 그래서 옛날 연구자들이 먼저 시도한 게 시그모이드를 아래위로 늘려 놓은 ‘하이퍼볼릭 탄젠트’, Tanh 밸브였어요.” 현서가 두 번째 예비 밸브를 들어 보였다. “시그모이드는 출력이 0에서 1 사이 양수만 나오지만, Tanh는 마이너스 1에서 플러스 1 사이로 중심이 0에 맞춰져 있어요. 미분 최댓값도 1까지 커져서 시그모이드보다는 훨씬 빠르고 안정적으로 수렴하죠. 하지만 여전히 양쪽 끝으로 갈수록 곡선이 납작하게 누워 버려서, 열 개씩 깊게 쌓으면 결국 끝부분에서 기울기 소실이 또 터집니다.”</p>
+
+<p>백서진이 천장 쪽에서 꿈틀거리는 수정 골렘들을 경계하며 물었다. “그럼 양쪽 끝이 눕지 않게 만들면 되지 않나? 양수 쪽으로 갈수록 그냥 똑바로 뻗어 나가게.”</p>
+
+<p>“바로 그 단순하고 천재적인 발상이 현대 딥러닝의 문을 연 구원자, ‘ReLU’입니다!” 현서가 수첩에 꺾인 직선 하나를 시원하게 그었다. 0보다 작은 왼쪽은 바닥에 딱 붙은 0, 0보다 큰 오른쪽은 45도 각도로 시원하게 뻗어 올라가는 직선이었다. “공식도 초등학생이 외울 만큼 쉬워요. 입력이 0 이하이면 0을 내보내고, 0보다 크면 입력값 그대로 내보낸다 — max(0, x)가 전부예요.”</p>
+
+<p>서채원이 수첩의 꺾인 직선을 보고 헛웃음을 터뜨렸다. “아니, 저렇게 단순한 게 그렇게 대단해? 곡선도 아니고 그냥 0에서 한 번 꺾인 선이잖아!”</p>
+
+<p>“단순해서 위대한 거예요, 채원 씨! 첫째, 0보다 큰 구간에서는 기울기가 언제나 정확히 1이에요. 열 개의 층을 지나든 백 개의 층을 지나든 1을 백 번 곱해 봐야 여전히 1이니까, 기울기 소실이 드라마틱하게 사라지죠. 둘째, 시그모이드처럼 복잡한 지수 함수 계산 없이 그냥 0보다 큰지만 비교하면 되니까 계산 속도가 압도적으로 빨라요. 그리고 0에서 한 번 꺾여 있기 때문에 선형이 아니라 엄연한 비선형 함수이기도 하고요!”</p>
+
+<p>현서는 수조 제어반의 S자 시그모이드 밸브들을 전부 뽑아내고 ReLU 직선 밸브로 교체하기 시작했다. 밸브를 갈아 끼우자마자 수조를 지키던 수정 골렘 두 기가 붉은 경고음을 내며 달려들었다. “윤태오, 서채원! 밸브 다 갈아 끼울 때까지 2분만 막아 줘!” 백서진이 검을 휘둘러 첫 번째 골렘의 팔을 쳐 냈고, 윤태오가 방패로 두 번째 골렘의 돌진을 정면으로 틀어막았다.</p>
+
+<p>서채원의 화염파가 골렘의 관절을 녹이는 사이, 현서와 도윤이 열 번째 수조까지 ReLU 밸브를 전부 꽂아 넣었다. “도윤아, 신호 쏴!”</p>
+
+<p>맨 아래 수조에서 쏘아 올린 푸른 마력 신호가 1층, 3층, 7층을 지나 단 한 치의 감쇠도 없이 열 번째 수조 꼭대기까지 폭발적인 빛줄기를 뿜어내며 치솟았다. 천장의 봉인석이 강렬한 푸른빛으로 공명하기 시작했다. 하지만 바로 그 순간, 왼쪽 네 번째와 일곱 번째 수조의 빛이 갑자기 뚝 꺼지더니 아예 먹통이 되어 버렸다.</p>
+
+<p>“어?! 형! 4번이랑 7번 수조가 아예 죽었어요! 입력을 아무리 바꿔도 출력이 계속 0만 나와요!” 도윤이 당황하며 외쳤다.</p>
+
+<p>현서가 재빠르게 4번 수조 계기판을 확인하고 혀를 찼다. “아까 골렘 충격 때문에 가중치가 음수 쪽으로 너무 크게 튀어 버렸어! ReLU의 유일한 치명적 약점 — ‘죽은 ReLU’ 현상이 터진 거야.”</p>
+
+<p>“죽은 ReLU요?” 한유라가 치유 마력을 흘려보내며 물었다.</p>
+
+<p>“ReLU는 입력이 0 이하로 내려가면 출력도 0이고 기울기도 0이 돼 버리거든요. 그래서 가중치가 한 번 큰 음수로 밀려나면, 그 뉴런은 기울기가 영원히 0이 되어 다시는 깨어나지 못하고 죽어 버려요. 이럴 땐 음수 구간을 완전히 0으로 막아 버리지 말고, 아주 작은 틈새 기울기를 열어 둬야 해요.”</p>
+
+<p>현서는 예비 부품 상자에서 음수 쪽이 살짝 아래로 기울어진 미세 밸브 두 개를 꺼내 4번과 7번 수조에 끼워 넣었다. “이게 바로 ‘Leaky ReLU’예요. 음수 구간에서도 0.01x처럼 아주 작은 기울기를 남겨 둬서, 뉴런이 음수 쪽으로 밀려나도 영영 죽지 않고 다시 살아날 숨구멍을 열어 주는 거죠.”</p>
+
+<p>4번과 7번 수조에 희미하지만 끈질긴 푸른 숨결이 다시 살아났다. 열 개의 수조가 모두 완벽하게 공명하며 마지막 천장 출력부에 도달하자, 천장 봉인석에 다섯 개의 문양이 동시에 떠올랐다. 불, 물, 바람, 땅, 빛 중 어느 속성이 출구인지 맞혀야 하는 다중 분류 출력문이었다.</p>
+
+<p>“자, 마지막 출력층에는 ReLU가 아니라 뭘 써야 할까요?” 현서가 미소 지으며 도윤을 바라보았다.</p>
+
+<p>“다섯 개 중에 하나를 고르는 다중 분류니까… 모든 점수를 0에서 1 사이로 바꾸고 다섯 개 합을 정확히 1로 만들어 주는 ‘소프트맥스’요!” 도윤이 자신 있게 외치며 출력층 다이얼을 Softmax에 맞췄다.</p>
+
+<p>그러자 다섯 문양 위에 확률이 선명하게 떠올랐다. 불 0.03, 물 0.05, 바람 0.04, 땅 0.06, 그리고 빛 0.82! 다섯 숫자의 합은 정확히 1.00이었다. 현서가 ‘빛’ 문양을 향해 마력 스위치를 누르자, 묵직한 공명음과 함께 수정 골렘 두 기가 정지했고, 13번 방으로 향하는 거대한 아치형 문이 서서히 열렸다.</p>
+
+<p>***</p>
+
+<p>2038년 인터뷰실. 임서아 PD가 손가락을 접어 가며 정리했다. “은닉층에 시그모이드를 쓰면 최대 미분값이 0.25라 깊은 층에서 기울기 소실이 생기고, 그래서 양수 기울기가 1인 ReLU를 쓰되 죽은 ReLU가 걱정되면 Leaky ReLU를 쓴다. 그리고 마지막 다중 분류 출력층에서는 총합이 1인 확률로 바꿔 주는 소프트맥스를 쓴다! 선생님, 이거 입문자가 들어도 머릿속에 그림이 딱 그려지네요.”</p>
+
+<p>“감사합니다, PD님. 실제로 딥러닝 입문에서 활성화 함수 선택 기준만 제대로 잡아도 절반은 먹고 들어가거든요.” 차현서가 수첩의 다음 장을 넘기자, 붉은 화살표들이 출력층에서 입력층으로 거꾸로 솟구치는 복잡한 그림이 드러났다.</p>
+
+<p>송지훈 감사관이 그 그림을 보며 진지한 목소리로 물었다. “13번 방은 드디어 신경망이 스스로 가중치를 고쳐 나가는 핵심 엔진 — 경사하강법과 오류 역전파의 방이군요. 그리고 감사실 기록을 보니… 바로 이 13번 방 시점에 크로노스 길드의 오민재 수석에게 아주 기묘한 사건이 하나 보고되어 있던데요.”</p>
+
+<p>차현서의 눈매가 잠시 부드럽게 풀렸다. “네. 10번 방에서 큰 실수를 저지르고 깊은 죄책감에 빠져 있던 오민재 수석이, 13번 방 바깥에서 처음으로 자신의 양심을 따라 아주 뜻밖의 속죄를 선택한 날이었죠. 그 덕분에 저희가 직접 이득을 본 건 아니었지만, 적어도 던전 밖에서 중립을 지키려던 협회 구조팀에게는 숨통이 트이는 계기가 됐습니다.”</p>
+
+<p>2035년 던전 심층부 13번 방의 문 너머에서는, 거대한 붉은 오차의 파도가 거꾸로 흘러내리는 ‘역전파의 회랑’이 제4예비대를 향해 깊은 입을 벌리고 있었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 12화 핵심 정리 (활성화 함수 · 시그모이드(기울기 소실) · Tanh · ReLU(죽은 ReLU) · Leaky ReLU · 소프트맥스(다중 분류))</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>시</li>
+          <li>그</li>
+          <li>모</li>
+          <li>이</li>
+          <li>드</li>
+          <li> </li>
+          <li>(</li>
+          <li>S</li>
+          <li>i</li>
+          <li>g</li>
+          <li>m</li>
+          <li>o</li>
+          <li>i</li>
+          <li>d</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>을</li>
+          <li> </li>
+          <li>$</li>
+          <li>(</li>
+          <li>0</li>
+          <li>,</li>
+          <li> </li>
+          <li>1</li>
+          <li>)</li>
+          <li>$</li>
+          <li>로</li>
+          <li> </li>
+          <li>압</li>
+          <li>축</li>
+          <li>.</li>
+          <li> </li>
+          <li>이</li>
+          <li>진</li>
+          <li> </li>
+          <li>분</li>
+          <li>류</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>층</li>
+          <li>에</li>
+          <li>는</li>
+          <li> </li>
+          <li>유</li>
+          <li>용</li>
+          <li>하</li>
+          <li>지</li>
+          <li>만</li>
+          <li>,</li>
+          <li> </li>
+          <li>미</li>
+          <li>분</li>
+          <li> </li>
+          <li>최</li>
+          <li>댓</li>
+          <li>값</li>
+          <li>이</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>0</li>
+          <li>.</li>
+          <li>2</li>
+          <li>5</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>에</li>
+          <li> </li>
+          <li>불</li>
+          <li>과</li>
+          <li>해</li>
+          <li> </li>
+          <li>깊</li>
+          <li>은</li>
+          <li> </li>
+          <li>은</li>
+          <li>닉</li>
+          <li>층</li>
+          <li>을</li>
+          <li> </li>
+          <li>거</li>
+          <li>칠</li>
+          <li>수</li>
+          <li>록</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li>가</li>
+          <li> </li>
+          <li>0</li>
+          <li>으</li>
+          <li>로</li>
+          <li> </li>
+          <li>사</li>
+          <li>라</li>
+          <li>지</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li> </li>
+          <li>소</li>
+          <li>실</li>
+          <li>(</li>
+          <li>V</li>
+          <li>a</li>
+          <li>n</li>
+          <li>i</li>
+          <li>s</li>
+          <li>h</li>
+          <li>i</li>
+          <li>n</li>
+          <li>g</li>
+          <li> </li>
+          <li>G</li>
+          <li>r</li>
+          <li>a</li>
+          <li>d</li>
+          <li>i</li>
+          <li>e</li>
+          <li>n</li>
+          <li>t</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>을</li>
+          <li> </li>
+          <li>유</li>
+          <li>발</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>이</li>
+          <li>퍼</li>
+          <li>볼</li>
+          <li>릭</li>
+          <li> </li>
+          <li>탄</li>
+          <li>젠</li>
+          <li>트</li>
+          <li> </li>
+          <li>(</li>
+          <li>T</li>
+          <li>a</li>
+          <li>n</li>
+          <li>h</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>을</li>
+          <li> </li>
+          <li>$</li>
+          <li>(</li>
+          <li>-</li>
+          <li>1</li>
+          <li>,</li>
+          <li> </li>
+          <li>1</li>
+          <li>)</li>
+          <li>$</li>
+          <li>로</li>
+          <li> </li>
+          <li>압</li>
+          <li>축</li>
+          <li>해</li>
+          <li> </li>
+          <li>평</li>
+          <li>균</li>
+          <li>이</li>
+          <li> </li>
+          <li>0</li>
+          <li> </li>
+          <li>중</li>
+          <li>심</li>
+          <li>이</li>
+          <li>라</li>
+          <li> </li>
+          <li>시</li>
+          <li>그</li>
+          <li>모</li>
+          <li>이</li>
+          <li>드</li>
+          <li>보</li>
+          <li>다</li>
+          <li> </li>
+          <li>수</li>
+          <li>렴</li>
+          <li>이</li>
+          <li> </li>
+          <li>빠</li>
+          <li>르</li>
+          <li>지</li>
+          <li>만</li>
+          <li>,</li>
+          <li> </li>
+          <li>양</li>
+          <li> </li>
+          <li>끝</li>
+          <li> </li>
+          <li>포</li>
+          <li>화</li>
+          <li> </li>
+          <li>영</li>
+          <li>역</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>여</li>
+          <li>전</li>
+          <li>히</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li> </li>
+          <li>소</li>
+          <li>실</li>
+          <li>이</li>
+          <li> </li>
+          <li>발</li>
+          <li>생</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li> </li>
+          <li>(</li>
+          <li>$</li>
+          <li>\</li>
+          <li>m</li>
+          <li>a</li>
+          <li>x</li>
+          <li>(</li>
+          <li>0</li>
+          <li>,</li>
+          <li> </li>
+          <li>x</li>
+          <li>)</li>
+          <li>$</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>$</li>
+          <li>x</li>
+          <li> </li>
+          <li>></li>
+          <li> </li>
+          <li>0</li>
+          <li>$</li>
+          <li> </li>
+          <li>구</li>
+          <li>간</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>미</li>
+          <li>분</li>
+          <li>이</li>
+          <li> </li>
+          <li>항</li>
+          <li>상</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>1</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>이</li>
+          <li>므</li>
+          <li>로</li>
+          <li> </li>
+          <li>깊</li>
+          <li>은</li>
+          <li> </li>
+          <li>층</li>
+          <li>에</li>
+          <li>서</li>
+          <li>도</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li> </li>
+          <li>소</li>
+          <li>실</li>
+          <li>이</li>
+          <li> </li>
+          <li>크</li>
+          <li>게</li>
+          <li> </li>
+          <li>완</li>
+          <li>화</li>
+          <li>되</li>
+          <li>고</li>
+          <li> </li>
+          <li>연</li>
+          <li>산</li>
+          <li>이</li>
+          <li> </li>
+          <li>매</li>
+          <li>우</li>
+          <li> </li>
+          <li>빠</li>
+          <li>르</li>
+          <li>다</li>
+          <li>.</li>
+          <li> </li>
+          <li>단</li>
+          <li>,</li>
+          <li> </li>
+          <li>$</li>
+          <li>x</li>
+          <li> </li>
+          <li>\</li>
+          <li>l</li>
+          <li>e</li>
+          <li> </li>
+          <li>0</li>
+          <li>$</li>
+          <li> </li>
+          <li>구</li>
+          <li>간</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li>가</li>
+          <li> </li>
+          <li>0</li>
+          <li>이</li>
+          <li> </li>
+          <li>되</li>
+          <li>어</li>
+          <li> </li>
+          <li>뉴</li>
+          <li>런</li>
+          <li>이</li>
+          <li> </li>
+          <li>영</li>
+          <li>영</li>
+          <li> </li>
+          <li>학</li>
+          <li>습</li>
+          <li>을</li>
+          <li> </li>
+          <li>멈</li>
+          <li>추</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>죽</li>
+          <li>은</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li>(</li>
+          <li>D</li>
+          <li>y</li>
+          <li>i</li>
+          <li>n</li>
+          <li>g</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>가</li>
+          <li> </li>
+          <li>생</li>
+          <li>길</li>
+          <li> </li>
+          <li>수</li>
+          <li> </li>
+          <li>있</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>L</li>
+          <li>e</li>
+          <li>a</li>
+          <li>k</li>
+          <li>y</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li> </li>
+          <li>/</li>
+          <li> </li>
+          <li>E</li>
+          <li>L</li>
+          <li>U</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>음</li>
+          <li>수</li>
+          <li> </li>
+          <li>구</li>
+          <li>간</li>
+          <li>에</li>
+          <li> </li>
+          <li>작</li>
+          <li>은</li>
+          <li> </li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li>(</li>
+          <li>예</li>
+          <li>:</li>
+          <li> </li>
+          <li>$</li>
+          <li>0</li>
+          <li>.</li>
+          <li>0</li>
+          <li>1</li>
+          <li>x</li>
+          <li>$</li>
+          <li>)</li>
+          <li>를</li>
+          <li> </li>
+          <li>남</li>
+          <li>겨</li>
+          <li> </li>
+          <li>죽</li>
+          <li>은</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>L</li>
+          <li>U</li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>를</li>
+          <li> </li>
+          <li>해</li>
+          <li>결</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>소</li>
+          <li>프</li>
+          <li>트</li>
+          <li>맥</li>
+          <li>스</li>
+          <li> </li>
+          <li>(</li>
+          <li>S</li>
+          <li>o</li>
+          <li>f</li>
+          <li>t</li>
+          <li>m</li>
+          <li>a</li>
+          <li>x</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>다</li>
+          <li>중</li>
+          <li> </li>
+          <li>클</li>
+          <li>래</li>
+          <li>스</li>
+          <li> </li>
+          <li>분</li>
+          <li>류</li>
+          <li>의</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>층</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>각</li>
+          <li> </li>
+          <li>클</li>
+          <li>래</li>
+          <li>스</li>
+          <li> </li>
+          <li>점</li>
+          <li>수</li>
+          <li>를</li>
+          <li> </li>
+          <li>0</li>
+          <li>~</li>
+          <li>1</li>
+          <li> </li>
+          <li>사</li>
+          <li>이</li>
+          <li>,</li>
+          <li> </li>
+          <li>총</li>
+          <li>합</li>
+          <li>이</li>
+          <li> </li>
+          <li>1</li>
+          <li>이</li>
+          <li> </li>
+          <li>되</li>
+          <li>는</li>
+          <li> </li>
+          <li>확</li>
+          <li>률</li>
+          <li> </li>
+          <li>분</li>
+          <li>포</li>
+          <li>로</li>
+          <li> </li>
+          <li>변</li>
+          <li>환</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제12화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 12화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep11.html">← 이전 화 (11화)</a>
+      <a class="btn btn-primary" href="ep13.html">다음 화 (13화) →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제12화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "9강 / 출석수업 핵심 예상",
+    "stemHtml": "심층 신경망에서 시그모이드(Sigmoid) 대신 가장 널리 쓰이며 <code>f(x) = max(0, x)</code>로 정의되어 양수 구간 기울기 소실을 크게 완화하는 활성화 함수는?",
+    "choices": [
+      "ReLU",
+      "Sigmoid",
+      "Step Function",
+      "Softmax"
+    ],
+    "answer": 0,
+    "okMsg": "ReLU = max(0, x) — 양수 구간 미분값이 1이라 기울기 소실 완화 & 초고속 연산!",
+    "explanationHtml": "<strong>ReLU</strong>는 계산이 단순하고 양수 구간 포화가 없어 딥러닝 도약의 핵심 열쇠가 되었습니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[워크북·빈칸] 10강 보강",
+    "stemHtml": "다층 신경망의 학습 원리에 관한 다음 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 말로 옳은 것은?<br><br>오류 역전파(Backpropagation)는 합성함수의 미분법인 <strong>(가)</strong>을(를) 이용해 출력층의 손실 기울기를 은닉층과 입력층 방향으로 효율적으로 전달한다. 이때 은닉층에 시그모이드 함수를 깊게 쌓으면 최대 0.25 이하인 도함수가 반복 곱해져 앞쪽 층의 기울기가 0에 가까워지는 <strong>(나)</strong> 현상이 발생한다.",
+    "choices": [
+      "(가) 베이즈 정리, (나) 차원의 저주(Curse of Dimensionality)",
+      "(가) 연쇄법칙(Chain Rule), (나) 기울기 소실(Vanishing Gradient)",
+      "(가) 연쇄법칙(Chain Rule), (나) 과소적합(Underfitting)",
+      "(가) 라그랑주 승수법, (나) 기울기 폭발(Exploding Gradient)"
+    ],
+    "answer": 1,
+    "okMsg": "역전파 핵심 = 연쇄법칙(Chain Rule), 시그모이드 도함수(≤0.25) 반복 곱 = 기울기 소실!",
+    "explanationHtml": "역전파는 미적분학의 <strong>연쇄법칙</strong>을 적용해 각 가중치의 편미분을 계산합니다. 시그모이드 미분 최댓값이 0.25이므로 층이 깊어지면 <strong>기울기 소실</strong>이 발생하며, 이를 완화하기 위해 ReLU 활성화 함수가 널리 쓰입니다.",
+    "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "출석수업 핵심 예상",
+    "stemHtml": "ReLU 활성화 함수에서 음수 입력이 계속 들어와 뉴런 출력과 기울기가 영구히 0이 되어 학습이 멈추는 <strong>죽은 ReLU(Dying ReLU)</strong> 문제를 해결하기 위해 음수 구간에 작은 기울기(예: 0.01)를 부여한 함수는?",
+    "choices": [
+      "Leaky ReLU",
+      "Step Function",
+      "Linear Function",
+      "Sigmoid"
+    ],
+    "answer": 0,
+    "okMsg": "음수 구간에도 작은 기울기 αx를 남겨 죽은 뉴런 방지 = Leaky ReLU!",
+    "explanationHtml": "<code>f(x) = x (x>0), αx (x≤0)</code>인 <strong>Leaky ReLU</strong>는 음수 영역에서도 기울기가 흐르도록 유지합니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 / 출석수업 핵심 예상",
+    "stemHtml": "출력 범위가 <code>(-1, +1)</code>로 원점 중심(Zero-centered)이라 시그모이드<code>(0, 1)</code>보다 최적화에 유리하지만, 여전히 양극단 포화 시 기울기 소실이 발생하는 활성화 함수는?",
+    "choices": [
+      "Tanh (하이퍼볼릭 탄젠트)",
+      "ReLU",
+      "Leaky ReLU",
+      "Softmax"
+    ],
+    "answer": 0,
+    "okMsg": "Sigmoid는 (0, 1), Tanh는 (-1, 1) 원점 중심!",
+    "explanationHtml": "<strong>Tanh</strong>는 평균이 0에 가까워 지그재그 업데이트를 줄이지만 <code>|x|</code>가 크면 기울기가 0에 수렴합니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "출석수업 핵심 예상",
+    "stemHtml": "신경망의 모든 가중치를 <strong>전부 0으로 동일하게 초기화</strong>했을 때 발생하는 치명적인 문제는?",
+    "choices": [
+      "같은 층의 모든 뉴런이 똑같은 기울기를 받아 똑같이 업데이트되는 대칭성 문제(Symmetry Breaking 실패)로 학습이 진행되지 않는다.",
+      "학습 속도가 10배 빨라진다.",
+      "과적합이 완벽히 해결된다.",
+      "ReLU가 시그모이드로 바뀐다."
+    ],
+    "answer": 0,
+    "okMsg": "가중치 0 초기화 → 모든 뉴런이 복제인간처럼 똑같이 움직임 → 무작위 초기화(Xavier/He) 필수!",
+    "explanationHtml": "대칭성을 깨뜨리기 위해 Xavier(Sigmoid/Tanh)나 He(ReLU) 같은 적절한 무작위 초기화를 사용합니다."
+  },
+  {
+    "source": "10강 핵심 예상",
+    "stemHtml": "시그모이드 활성화 함수를 쓰는 깊은 신경망에서 역전파 시 시그모이드 도함수 최댓값(<code>0.25</code>)이 계속 곱해져 앞쪽 층의 기울기가 0에 수렴해 학습이 멈추는 현상은?",
+    "choices": [
+      "기울기 소실 문제 (Vanishing Gradient)",
+      "차원의 저주",
+      "거짓 포화",
+      "오버플로우"
+    ],
+    "answer": 0,
+    "okMsg": "0.25 × 0.25 × ... → 0! 깊은 층 앞부분이 학습 안 되는 기울기 소실 문제!",
+    "explanationHtml": "<strong>기울기 소실</strong>은 ReLU 활성화 함수, He 초기화, 배치 정규화, ResNet 잔차 연결 등으로 해결합니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "LSTM 셀에서 새로운 정보를 셀 상태에 얼마나 추가할지 결정하는 <strong>입력 게이트(<code>i_t</code>)</strong>와 <strong>후보 셀 상태(<code>C̃_t</code>)</strong>에 각각 주로 사용되는 활성화 함수 쌍은?",
+    "choices": [
+      "입력 게이트: ReLU / 후보 셀 상태: Softmax",
+      "입력 게이트: tanh / 후보 셀 상태: Sigmoid",
+      "입력 게이트: Sigmoid (0~1 비율) / 후보 셀 상태: tanh (-1~1 새 정보)",
+      "둘 다 선형(항등) 함수"
+    ],
+    "answer": 2,
+    "okMsg": "게이트(비율 조절 0~1) = Sigmoid, 새 정보 후보(-1~1) = tanh!",
+    "explanationHtml": "LSTM의 모든 게이트(망각·입력·출력)는 정보를 통과시킬 비율을 <code>[0, 1]</code>로 조절하기 위해 <strong>Sigmoid</strong>를 쓰고, 실제 값 후보인 <code>C̃_t</code>는 양·음 방향 정보를 담기 위해 <strong>tanh</strong>를 사용합니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "출석수업 핵심 예상",
+    "stemHtml": "ReLU 계열 활성화 함수를 쓰는 심층 신경망에서 순전파·역전파 신호의 분산을 유지하기 위해 가장 적합한 가중치 초기화 방법은?",
+    "choices": [
+      "He 초기화 (Kaiming Initialization)",
+      "전부 0으로 초기화",
+      "전부 1로 초기화",
+      "무한대 초기화"
+    ],
+    "answer": 0,
+    "okMsg": "Sigmoid/Tanh = Xavier(Glorot) 초기화 / ReLU 계열 = He(Kaiming) 초기화!",
+    "explanationHtml": "ReLU는 음수 절반을 0으로 만들므로 분산이 반감되지 않도록 <code>Var(W) = 2 / n_in</code>인 <strong>He 초기화</strong>를 사용합니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "ReLU의 음수 구간 완전 차단(죽은 ReLU)과 <code>x = 0</code>에서의 비미분성 한계를 완화하기 위해 제안된 <strong>ELU, Swish, GELU</strong> 등 현대적 활성화 함수들의 공통된 설계 의도는?",
+    "choices": [
+      "은닉층의 비선형성을 제거해 선형 모델로 환원한다.",
+      "모든 입력을 무조건 0 또는 1의 이진값으로 양자화한다.",
+      "양수 구간의 출력을 항상 1 이하로 포화시킨다.",
+      "음수 구간에서도 매끄럽고 0이 아닌 작은 기울기 흐름을 허용해 안정적인 학습을 유도한다."
+    ],
+    "answer": 3,
+    "okMsg": "ELU·Swish·GELU = 음수 구간에도 부드러운 기울기를 남겨 Dying ReLU 완화 및 최적화 성능 향상!",
+    "explanationHtml": "<strong>ELU, Swish, GELU</strong>는 양수 구간에서는 ReLU처럼 선형에 가깝게 동작하면서도, 0 부근과 음수 구간에서 매끄러운 곡선과 비영(Non-zero) 기울기를 유지해 심층 모델 수렴을 돕습니다."
+  },
+  {
+    "source": "[상·심화] EP.08 심화",
+    "stemHtml": "은닉층 활성화 함수로 <strong>시그모이드(Sigmoid)</strong>를 쓸 때 출력이 항상 양수<code>(0, 1)</code>인 <strong>비원점 중심(Non-zero-centered)</strong> 특성이 경사하강법 최적화에 미치는 부작용은?",
+    "choices": [
+      "가중치가 항상 음수로만 수렴해 모든 뉴런이 죽는다.",
+      "다음 층 가중치 기울기 ∂L/∂w_i = (∂L/∂z)·x_i의 부호가 모든 i에 대해 동일해져 가중치가 동시에 증가하거나 감소하는 지그재그(Zig-zag) 경로로 수렴이 느려진다.",
+      "순전파 출력이 음수 무한대로 발산한다.",
+      "편향(Bias) 항의 미분값이 항상 0이 된다."
+    ],
+    "answer": 1,
+    "okMsg": "입력 x_i가 전부 양수 → 모든 w_i의 기울기 부호가 동일 → 최적점을 향해 지그재그 비효율 경로!",
+    "explanationHtml": "이전 층 출력 <code>x_i > 0</code>이면 상류 기울기 <code>∂L/∂z</code>의 부호에 따라 한 뉴런의 모든 가중치 기울기가 전부 양수이거나 전부 음수가 됩니다. 이 때문에 대각선 방향 이동이 제한되어 <strong>지그재그 경로</strong>로 수렴이 느려집니다.",
+    "explainDiagram": "ml_mlp_act"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

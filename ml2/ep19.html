@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제19화 망각 게이트를 닫고, 셀 상태를 지켜라 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="19">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제19화 · 4막. 기억의 게이트, 시선의 전쟁</span>
+      <h1>제19화. 망각 게이트를 닫고, 셀 상태를 지켜라</h1>
+      <p class="ep-subtitle">LSTM(셀 상태 · 망각/입력/출력 3게이트) vs GRU(리셋/업데이트 2게이트 · 경량화)</p>
+    </header>
+
+    <article class="story-card">
+<p>19번 방 ‘천 년의 기억실’은 거대한 모래시계 모양의 지하 원형 홀이었다. 천장 중앙에서는 끝없이 푸른 모래가 쏟아져 내리고 있었고, 벽면 전체를 감싼 천 개의 수정 종이 차례대로 울리며 무려 1,000박자 길이의 거대한 암호 서사시를 연주하고 있었다. 첫 번째 종이 울린 지 900박자가 지나도록 그 첫 음을 기억해야만 마지막 출구 석판이 열리는 지옥의 장기 기억 시험장이었다.</p>
+
+<p>쿠콰광—! 200박자째에서 거대한 화염 석상이 깨어나 바닥을 내리쳤다. 윤태오가 금이 간 방패를 들어 올려 충격을 막아 냈지만, 왼쪽 무릎이 꺾이며 바닥에 털썩 주저앉고 말았다. 방패 안쪽에서 핏방울이 뚝뚝 떨어졌다. “태오 형! 방패가 더 못 버텨요!” 한유라가 급히 달려가 치유 빛을 쏟아부었다.</p>
+
+<p>바로 그때, 화염 석상의 두 번째 철퇴가 무릎 꿇은 윤태오의 머리 위로 떨어지려는 찰나, 서채원이 몸을 날려 붉은 화염 장벽으로 철퇴를 정면으로 받아 냈다. 불꽃이 사방으로 튀며 서채원의 소매가 검게 그을렸다. “야, 윤태오! 내가 뒤에서 화력 맞춰 줄 테니까 무리해서 혼자 다 막지 말라고 몇 번을 말해!”</p>
+
+<p>윤태오가 땀과 피로 범벅된 얼굴을 들어 서채원을 바라보았다. “네가… 네가 너무 앞으로 튀어나가니까 그렇지! 3년 전 옛날 팀에서도 화염 술사 하나가 앞으로 너무 나갔다가 내 눈앞에서 죽었어. 그래서 난 네가 나설 때마다 심장이 철렁 내려앉는다고!”</p>
+
+<p>서채원의 눈동자가 크게 흔들렸다. 그동안 태오가 사사건건 자신을 제지하고 보수적으로 굴었던 게 불신 때문이 아니라, 자신을 잃을까 봐 두려워했던 트라우마 때문이었다는 걸 처음 안 것이다. 서채원은 화염을 거두고 윤태오의 굳은 손등 위에 자신의 손을 꾹 얹었다. “바보야… 그걸 이제 말하면 어떡해. 난 안 죽어. 그러니까 이제 나 좀 믿고 등 뒤를 맡겨 줘, 팀장님.”</p>
+
+<p>윤태오가 붉어진 눈시울을 훔치며 피식 웃었다. “그래… 미안하다, 채원아. 이제 네 화력 믿고 갈게.”</p>
+
+<p>내내 날을 세우던 두 사람이 마침내 진심으로 화해하며 마주 웃은 그 따뜻한 30초 동안, 서채원이 평소 천장을 향해 펼쳐 두던 화염 전파 교란막이 잠시 꺼지고 말았다. 바로 그 틈을 놓치지 않고 천장 모래시계 틈새에 숨어 있던 크로노스 소속 초소형 감청 드론 하나가 두 사람의 무전기 암호 주파수를 완벽하게 복제해 바깥의 강도현 지휘 본부로 쏘아 올려 버렸다. 두 주역의 감동적인 화해가 하필이면 적군에게 제4예비대의 실시간 통신망을 통째로 열어 주는 치명적인 허점이 되고 만 것이다.</p>
+
+<p>물론 방 안의 대원들은 천장 위의 미세한 감청 신호를 전혀 눈치채지 못했다. 현서는 손목의 푸른 숫자 ‘EPOCH: 061’을 확인하며 분석기를 높이 들어 올렸다. “두 분 화해하신 건 정말 다행인데, 지금 300박자째 진입했어요! 단순 RNN은 벌써 1번째 종소리를 까먹었습니다. 이제부터 ‘LSTM’을 가동할게요!”</p>
+
+<p>김도윤이 고글을 고쳐 쓰며 물었다. “형, LSTM은 단순 RNN이랑 뭐가 달라서 1,000박자 전 기억까지 안 까먹는 거예요?”</p>
+
+<p>“단순 RNN은 기억을 담는 통이 ‘은닉 상태’ 딱 하나뿐이라서, 매 박자마다 새 정보를 곱하고 덮어쓰다가 오래된 기억이 0으로 증발해 버렸지?” 현서가 수첩 위쪽에 아주 길고 곧게 뻗은 직선 화살표 하나를 굵게 그었다. “그래서 LSTM은 은닉 상태 말고, 위쪽에 아주 특별한 고속 컨베이어 벨트를 하나 더 깔았어! 바로 ‘셀 상태’야.”</p>
+
+<p>한유라가 그 직선 화살표를 손가락으로 따라가며 눈을 반짝였다. “고속 컨베이어 벨트요? 아까 ResNet의 스킵 연결 고속도로랑 느낌이 비슷하네요!”</p>
+
+<p>“완벽한 통찰이에요, 유라 씨! 셀 상태 위를 달리는 기억은 복잡한 곱셈 대신 주로 ‘덧셈’으로만 업데이트되기 때문에, 1,000박자를 지나도 기울기 소실 없이 맨 처음 1번째 종소리 기억이 생생하게 끝까지 살아남아요! 그리고 이 컨베이어 벨트 위에서 무엇을 버리고 무엇을 새로 올릴지 정밀하게 조절하는 세 개의 문 — ‘3대 게이트’가 붙어 있습니다.”</p>
+
+<p>현서가 세 개의 시그모이드 스위치 그림을 차례로 짚었다. “모든 게이트는 0에서 1 사이 숫자를 내보내는 수도꼭지예요. 0이면 완전히 잠그고, 1이면 100퍼센트 통과시키죠. 첫째, ‘망각 게이트’는 과거 셀 상태 기억 중에서 이제 쓸모없는 잡음은 0을 곱해 버리고, 1번째 종소리처럼 끝까지 지켜야 할 핵심 기억에는 1을 곱해 그대로 보존합니다!”</p>
+
+<p>“그럼 둘째는요?” 윤태오가 방패를 다시 단단히 세우며 물었다.</p>
+
+<p>“둘째, ‘입력 게이트’는 방금 새로 들어온 301번째 종소리 중에서 정말 중요한 정보만 골라서 셀 상태 컨베이어 벨트에 새로 더해 줘요. 마지막 셋째, ‘출력 게이트’는 컨베이어 벨트에 담긴 전체 기억 중에서 지금 당장 발판을 밟는 데 필요한 정보만 뽑아 현재 은닉 상태로 내보냅니다!”</p>
+
+<p>김도윤이 즉시 LSTM 모듈을 가동했다. “망각 게이트 1.0 고정! 1번째 종소리 ‘솔-미-도’ 기억이 셀 상태 컨베이어 벨트에 잠겼습니다! 400박자, 600박자, 800박자 지나도 1번째 기억 손실률 0.01퍼센트 미만이에요!”</p>
+
+<p>하지만 850박자째에 들어서자 천장에서 모래 폭풍과 함께 수정 골렘 여섯 기가 동시에 쏟아져 내렸다. 연산해야 할 시퀀스 속도가 갑자기 세 배로 빨라지자, 도윤의 휴대용 분석기에서 삐빅거리는 연산 지연 경고등이 켜졌다. “형! LSTM은 게이트가 세 개나 되다 보니 파라미터가 단순 RNN의 네 배나 많아서, 지금처럼 속도가 세 배 빨라지니까 계산이 살짝 밀려요!”</p>
+
+<p>“그럼 즉시 다이어트 버전 형제 — ‘GRU’로 갈아타!” 현서가 단번에 스위치를 돌렸다. “GRU는 LSTM의 셀 상태와 은닉 상태를 하나로 합치고, 게이트도 세 개에서 딱 두 개 — 과거 기억을 얼마나 지울지 정하는 ‘리셋 게이트’와 과거와 현재의 비율을 한꺼번에 조절하는 ‘업데이트 게이트’로 줄인 모델이야! 파라미터 수가 확 줄어서 훨씬 빠르게 돌아가면서도, 장기 기억 성능은 LSTM이랑 맞먹지!”</p>
+
+<p>GRU 모드로 전환하자마자 도윤의 연산기 지연이 즉시 0밀리초로 떨어졌다. “GRU 가동 완료! 1,000번째 마지막 종소리 울렸습니다! 1번째 기억이랑 대조 끝 — 정답은 북서쪽 청색 석판 세 개 연속 밟기입니다!”</p>
+
+<p>“태오 형, 채원 씨, 이번엔 둘이 같이 뚫어 줘요!” 현서의 외침에 윤태오와 서채원이 눈빛을 맞추며 동시에 돌진했다. 태오가 방패로 골렘 세 기를 밀어내며 길을 열자, 채원의 화염이 한 치의 망설임도 없이 태오의 어깨 너머로 뿜어져 나가 남은 골렘들을 단숨에 쓸어 버렸다. 두 사람의 완벽한 합공 끝에 여섯 명은 1,000박자짜리 청색 석판을 정확히 밟고 20번 방으로 향하는 거대한 문을 열어젖혔다.</p>
+
+<p>***</p>
+
+<p>같은 시각, 던전 바깥 크로노스 임시 지휘 본부. 강도현 길드장이 감청 드론에서 수신된 제4예비대의 암호 주파수 복제본을 손에 쥐고 서늘하게 웃었다. “하하하… 19번 방에서 탱커랑 화염 술사가 사이좋게 화해하느라 30초 동안 교란막을 꺼 줬다고? 덕분에 녀석들 통신망을 통째로 훔쳐 들을 수 있게 됐군. 오 수석, 20번 방에 들어가는 녀석들 목소리 전부 실시간으로 녹음해.”</p>
+
+<p>강도현의 옆에 서 있던 오민재 데이터 수석은 아무 말 없이 모니터를 내려다보았다. 화면 속 제4예비대는 방금 19번 방을 뚫고 20번 방 ‘언어의 탑’으로 걸어 들어가고 있었다. 오민재의 손끝이 조용히 주머니 속의 비상 관리자 보안 키를 꽉 쥐었다. 그의 머릿속에서는 이미 하나의 돌이킬 수 없는 결심이 서서히 굳어 가고 있었다.</p>
+
+<p>***</p>
+
+<p>2038년 인터뷰실. 임서아 PD가 안타까운 표정으로 입을 가렸다. “아… 윤태오 팀장님이랑 서채원 부팀장님이 화해하신 그 감동적인 30초 사이에 감청이 뚫렸던 거군요.”</p>
+
+<p>“네. 하지만 그때 저희는 감청 사실을 꿈에도 모른 채 20번 방 ‘언어의 탑’으로 들어갔습니다.” 차현서가 유자차를 한 모금 마시며 차분하게 말을 이었다. “20번 방은 몬스터의 숫자가 아니라 고대 언어 문장 전체를 실시간으로 번역해야 열리는 방이었어요. 거기서 저희는 단어를 숫자로 바꾸는 ‘워드 임베딩’과, 문장 전체를 한 점에 욱여넣다 숨이 막히는 Seq2Seq의 한계를 깨부순 천재적 아이디어 — ‘어텐션’을 만나게 됩니다.”</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 19화 핵심 정리 (LSTM(셀 상태 · 망각/입력/출력 3게이트) vs GRU(리셋/업데이트 2게이트 · 경량화))</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>L</li>
+          <li>S</li>
+          <li>T</li>
+          <li>M</li>
+          <li> </li>
+          <li>(</li>
+          <li>L</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li> </li>
+          <li>S</li>
+          <li>h</li>
+          <li>o</li>
+          <li>r</li>
+          <li>t</li>
+          <li>-</li>
+          <li>T</li>
+          <li>e</li>
+          <li>r</li>
+          <li>m</li>
+          <li> </li>
+          <li>M</li>
+          <li>e</li>
+          <li>m</li>
+          <li>o</li>
+          <li>r</li>
+          <li>y</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>단</li>
+          <li>순</li>
+          <li> </li>
+          <li>R</li>
+          <li>N</li>
+          <li>N</li>
+          <li>의</li>
+          <li> </li>
+          <li>장</li>
+          <li>기</li>
+          <li> </li>
+          <li>의</li>
+          <li>존</li>
+          <li>성</li>
+          <li>(</li>
+          <li>기</li>
+          <li>울</li>
+          <li>기</li>
+          <li> </li>
+          <li>소</li>
+          <li>실</li>
+          <li>)</li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>를</li>
+          <li> </li>
+          <li>해</li>
+          <li>결</li>
+          <li>하</li>
+          <li>기</li>
+          <li> </li>
+          <li>위</li>
+          <li>해</li>
+          <li>,</li>
+          <li> </li>
+          <li>기</li>
+          <li>억</li>
+          <li>이</li>
+          <li> </li>
+          <li>거</li>
+          <li>의</li>
+          <li> </li>
+          <li>손</li>
+          <li>실</li>
+          <li> </li>
+          <li>없</li>
+          <li>이</li>
+          <li> </li>
+          <li>길</li>
+          <li>게</li>
+          <li> </li>
+          <li>흐</li>
+          <li>르</li>
+          <li>는</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>(</li>
+          <li>C</li>
+          <li>e</li>
+          <li>l</li>
+          <li>l</li>
+          <li> </li>
+          <li>S</li>
+          <li>t</li>
+          <li>a</li>
+          <li>t</li>
+          <li>e</li>
+          <li>,</li>
+          <li> </li>
+          <li>$</li>
+          <li>C</li>
+          <li>_</li>
+          <li>t</li>
+          <li>$</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>라</li>
+          <li>는</li>
+          <li> </li>
+          <li>고</li>
+          <li>속</li>
+          <li> </li>
+          <li>컨</li>
+          <li>베</li>
+          <li>이</li>
+          <li>어</li>
+          <li> </li>
+          <li>벨</li>
+          <li>트</li>
+          <li>와</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>3</li>
+          <li>개</li>
+          <li>의</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>를</li>
+          <li> </li>
+          <li>도</li>
+          <li>입</li>
+          <li>한</li>
+          <li> </li>
+          <li>구</li>
+          <li>조</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>L</li>
+          <li>S</li>
+          <li>T</li>
+          <li>M</li>
+          <li>의</li>
+          <li> </li>
+          <li>3</li>
+          <li>대</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>(</li>
+          <li>시</li>
+          <li>그</li>
+          <li>모</li>
+          <li>이</li>
+          <li>드</li>
+          <li> </li>
+          <li>0</li>
+          <li>~</li>
+          <li>1</li>
+          <li> </li>
+          <li>스</li>
+          <li>위</li>
+          <li>치</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>망</li>
+          <li>각</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>(</li>
+          <li>F</li>
+          <li>o</li>
+          <li>r</li>
+          <li>g</li>
+          <li>e</li>
+          <li>t</li>
+          <li> </li>
+          <li>G</li>
+          <li>a</li>
+          <li>t</li>
+          <li>e</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>과</li>
+          <li>거</li>
+          <li> </li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>기</li>
+          <li>억</li>
+          <li> </li>
+          <li>중</li>
+          <li> </li>
+          <li>버</li>
+          <li>릴</li>
+          <li> </li>
+          <li>것</li>
+          <li>(</li>
+          <li>0</li>
+          <li>)</li>
+          <li>과</li>
+          <li> </li>
+          <li>유</li>
+          <li>지</li>
+          <li>할</li>
+          <li> </li>
+          <li>것</li>
+          <li>(</li>
+          <li>1</li>
+          <li>)</li>
+          <li>을</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>입</li>
+          <li>력</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>(</li>
+          <li>I</li>
+          <li>n</li>
+          <li>p</li>
+          <li>u</li>
+          <li>t</li>
+          <li> </li>
+          <li>G</li>
+          <li>a</li>
+          <li>t</li>
+          <li>e</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>현</li>
+          <li>재</li>
+          <li> </li>
+          <li>들</li>
+          <li>어</li>
+          <li>온</li>
+          <li> </li>
+          <li>새</li>
+          <li>로</li>
+          <li>운</li>
+          <li> </li>
+          <li>정</li>
+          <li>보</li>
+          <li> </li>
+          <li>중</li>
+          <li> </li>
+          <li>얼</li>
+          <li>마</li>
+          <li>만</li>
+          <li>큼</li>
+          <li> </li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>에</li>
+          <li> </li>
+          <li>추</li>
+          <li>가</li>
+          <li>할</li>
+          <li>지</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>출</li>
+          <li>력</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>(</li>
+          <li>O</li>
+          <li>u</li>
+          <li>t</li>
+          <li>p</li>
+          <li>u</li>
+          <li>t</li>
+          <li> </li>
+          <li>G</li>
+          <li>a</li>
+          <li>t</li>
+          <li>e</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li> </li>
+          <li>중</li>
+          <li> </li>
+          <li>어</li>
+          <li>떤</li>
+          <li> </li>
+          <li>정</li>
+          <li>보</li>
+          <li>를</li>
+          <li> </li>
+          <li>현</li>
+          <li>재</li>
+          <li> </li>
+          <li>은</li>
+          <li>닉</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>(</li>
+          <li>$</li>
+          <li>h</li>
+          <li>_</li>
+          <li>t</li>
+          <li>$</li>
+          <li>)</li>
+          <li>로</li>
+          <li> </li>
+          <li>내</li>
+          <li>보</li>
+          <li>낼</li>
+          <li>지</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li> </li>
+          <li> </li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>G</li>
+          <li>R</li>
+          <li>U</li>
+          <li> </li>
+          <li>(</li>
+          <li>G</li>
+          <li>a</li>
+          <li>t</li>
+          <li>e</li>
+          <li>d</li>
+          <li> </li>
+          <li>R</li>
+          <li>e</li>
+          <li>c</li>
+          <li>u</li>
+          <li>r</li>
+          <li>r</li>
+          <li>e</li>
+          <li>n</li>
+          <li>t</li>
+          <li> </li>
+          <li>U</li>
+          <li>n</li>
+          <li>i</li>
+          <li>t</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>L</li>
+          <li>S</li>
+          <li>T</li>
+          <li>M</li>
+          <li>을</li>
+          <li> </li>
+          <li>단</li>
+          <li>순</li>
+          <li>화</li>
+          <li>한</li>
+          <li> </li>
+          <li>모</li>
+          <li>델</li>
+          <li>.</li>
+          <li> </li>
+          <li>셀</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>와</li>
+          <li> </li>
+          <li>은</li>
+          <li>닉</li>
+          <li> </li>
+          <li>상</li>
+          <li>태</li>
+          <li>를</li>
+          <li> </li>
+          <li>하</li>
+          <li>나</li>
+          <li>로</li>
+          <li> </li>
+          <li>합</li>
+          <li>치</li>
+          <li>고</li>
+          <li>,</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li>를</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>2</li>
+          <li>개</li>
+          <li>(</li>
+          <li>리</li>
+          <li>셋</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>·</li>
+          <li> </li>
+          <li>업</li>
+          <li>데</li>
+          <li>이</li>
+          <li>트</li>
+          <li> </li>
+          <li>게</li>
+          <li>이</li>
+          <li>트</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>로</li>
+          <li> </li>
+          <li>줄</li>
+          <li>여</li>
+          <li> </li>
+          <li>파</li>
+          <li>라</li>
+          <li>미</li>
+          <li>터</li>
+          <li> </li>
+          <li>수</li>
+          <li>가</li>
+          <li> </li>
+          <li>적</li>
+          <li>고</li>
+          <li> </li>
+          <li>연</li>
+          <li>산</li>
+          <li>이</li>
+          <li> </li>
+          <li>빠</li>
+          <li>르</li>
+          <li>면</li>
+          <li>서</li>
+          <li>도</li>
+          <li> </li>
+          <li>L</li>
+          <li>S</li>
+          <li>T</li>
+          <li>M</li>
+          <li>과</li>
+          <li> </li>
+          <li>비</li>
+          <li>슷</li>
+          <li>한</li>
+          <li> </li>
+          <li>성</li>
+          <li>능</li>
+          <li>을</li>
+          <li> </li>
+          <li>낸</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제19화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 19화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep18.html">← 이전 화 (18화)</a>
+      <a class="btn btn-primary" href="ep20.html">다음 화 (20화) →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제19화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "12강 핵심 예상",
+    "stemHtml": "LSTM의 구조를 간소화하여 셀 상태와 은닉 상태를 하나로 합치고, 게이트 수를 <strong>2개(리셋 게이트, 업데이트 게이트)</strong>로 줄여 연산 효율을 높인 순환 신경망은?",
+    "choices": [
+      "GRU (Gated Recurrent Unit)",
+      "AlexNet",
+      "ResNet",
+      "GAN"
+    ],
+    "answer": 0,
+    "okMsg": "LSTM(3게이트, C+h) → 경량화한 GRU(2게이트: Reset·Update, h 단독)!",
+    "explanationHtml": "<strong>GRU</strong>는 파라미터 수가 LSTM보다 적어 빠르면서도 유사한 성능을 보입니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "<strong>GRU(Gated Recurrent Unit)</strong>의 두 게이트인 <strong>업데이트 게이트(<code>z_t</code>)</strong>와 <strong>리셋 게이트(<code>r_t</code>)</strong>의 역할을 바르게 설명한 것은?",
+    "choices": [
+      "업데이트 게이트는 과거 은닉 상태 유지와 새 정보 반영 비율을 조절하고, 리셋 게이트는 새 후보 상태 계산 시 과거 은닉 상태를 얼마나 무시할지 결정한다.",
+      "업데이트 게이트는 학습률을 바꾸고, 리셋 게이트는 가중치를 0으로 초기화한다.",
+      "리셋 게이트는 출력층 소프트맥스를 대체한다.",
+      "두 게이트는 항상 같은 값 0.5로 고정된다."
+    ],
+    "answer": 0,
+    "okMsg": "z_t(업데이트) = 과거 유지 vs 새 정보 보간, r_t(리셋) = 후보 계산 시 과거 정보 차단 정도!",
+    "explanationHtml": "GRU는 LSTM의 망각·입력 게이트 역할을 하나의 <strong>업데이트 게이트</strong> <code>z_t</code>로 통합해 <code>(1-z_t)h_{t-1} + z_t h̃_t</code>로 보간하고, <strong>리셋 게이트</strong> <code>r_t</code>로 후보 상태 <code>h̃_t</code> 생성 시 과거 기억을 얼마나 지울지 조절합니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "12강 핵심 예상",
+    "stemHtml": "LSTM에서 이전 셀 상태 <code>C_{t-1}</code>의 정보 중 얼마만큼을 버리고 얼마만큼을 유지할지(0이면 완전 삭제, 1이면 완전 보존) 결정하는 게이트는?",
+    "choices": [
+      "망각 게이트 (Forget Gate)",
+      "입력 게이트 (Input Gate)",
+      "출력 게이트 (Output Gate)",
+      "소프트맥스 게이트"
+    ],
+    "answer": 0,
+    "okMsg": "과거 기억 C_{t-1} 유지/삭제 비율 결정 = 망각 게이트(Forget Gate)!",
+    "explanationHtml": "망각 게이트 출력 <code>f_t ∈ (0, 1)</code>을 <code>C_{t-1}</code>에 원소별 곱셈(<code>f_t ⊙ C_{t-1}</code>)하여 적용합니다."
+  },
+  {
+    "source": "[중·응용] EP.12 응용",
+    "stemHtml": "LSTM의 셀 상태 갱신식 <code>C_t = f_t · C_{t-1} + i_t · C̃_t</code>에서 이전 셀 상태 <code>C_{t-1} = 4.0</code>, 망각 게이트 <code>f_t = 0.5</code>, 입력 게이트 <code>i_t = 0.25</code>, 후보 셀 상태 <code>C̃_t = 0.8</code>일 때, 갱신된 셀 상태 <code>C_t</code>는?",
+    "choices": [
+      "2.0",
+      "2.2",
+      "2.8",
+      "1.8"
+    ],
+    "answer": 1,
+    "okMsg": "0.5 × 4.0 + 0.25 × 0.8 = 2.0 + 0.2 = 2.2!",
+    "explanationHtml": "과거 기억 보존량 <code>f_t · C_{t-1} = 0.5 × 4.0 = 2.0</code>과 새 정보 유입량 <code>i_t · C̃_t = 0.25 × 0.8 = 0.2</code>를 더하면 <code>C_t = <strong>2.2</strong></code>입니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[상·심화] EP.12 심화",
+    "stemHtml": "<strong>LSTM</strong>이 기본 RNN과 달리 장기 의존성 학습에서 기울기 소실을 구조적으로 완화할 수 있는 핵심 미분 경로 특성은?",
+    "choices": [
+      "LSTM은 역전파를 수행하지 않고 유전 알고리즘으로만 학습한다.",
+      "LSTM은 모든 활성화 함수를 ReLU로만 대체한다.",
+      "셀 상태가 C_t = f_t ⊙ C_{t-1} + i_t ⊙ C̃_t처럼 덧셈(Additive) 경로로 갱신되어, 망각 게이트 f_t가 1에 가까우면 가중치 행렬 곱셈 없이 기울기가 멀리까지 거의 그대로 전파된다.",
+      "LSTM은 은닉 상태 차원을 시퀀스 길이마다 2배씩 늘린다."
+    ],
+    "answer": 2,
+    "okMsg": "곱셈(W_hh 반복) 대신 덧셈(C_t = f_t⊙C_{t-1} + ...) 경로 → ∂C_t/∂C_{t-1} = f_t 고속도로!",
+    "explanationHtml": "기본 RNN은 매 스텝 <code>W_hh</code>와 <code>tanh</code>를 강제로 통과하지만, LSTM의 셀 상태는 <strong>덧셈 연결</strong>로 이어져 <code>∂C_t / ∂C_{t-1} = f_t</code>가 됩니다. 망각 게이트 <code>f_t ≈ 1</code>이면 기울기가 소실되지 않고 수십~수백 스텝 앞까지 흐릅니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "12강 핵심 예상",
+    "stemHtml": "기본(Vanilla) RNN이 긴 문장이나 긴 시계열 데이터를 처리할 때 겪는 가장 치명적인 문제점은?",
+    "choices": [
+      "시퀀스가 길어질수록 기울기 소실·폭발로 인해 초반 시점의 중요한 정보를 잊어버리는 장기 의존성(Long-Term Dependency) 문제",
+      "파라미터를 시간마다 공유하지 못하는 문제",
+      "길이가 2인 시퀀스를 처리하지 못하는 문제",
+      "입력을 실수로 받지 못하는 문제"
+    ],
+    "answer": 0,
+    "okMsg": "긴 시퀀스 BPTT 시 기울기 소실 → 앞부분 기억 상실(장기 의존성 문제)!",
+    "explanationHtml": "이 장기 의존성 문제를 해결하기 위해 게이트 구조를 도입한 <strong>LSTM</strong>과 <strong>GRU</strong>가 탄생했습니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "12강 핵심 예상",
+    "stemHtml": "<strong>LSTM(Long Short-Term Memory)</strong> 셀이 장기 기억을 손실 없이 멀리까지 전달하기 위해 은닉 상태 <code>h_t</code> 외에 별도로 두는 고속도로 통로는?",
+    "choices": [
+      "셀 상태 (Cell State, <code>C_t</code>)",
+      "풀링 맵",
+      "서포트 벡터",
+      "경험 리플레이 버퍼"
+    ],
+    "answer": 0,
+    "okMsg": "컨베이어 벨트처럼 장기 기억을 실어 나르는 셀 상태(Cell State) C_t!",
+    "explanationHtml": "<strong>셀 상태</strong>는 덧셈 연산 위주로 갱신되므로 기울기가 소실되지 않고 먼 시점까지 흐를 수 있습니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "RNN의 BPTT 학습 중 기울기가 기하급수적으로 커져 가중치가 <code>NaN</code>으로 발산하는 <strong>기울기 폭발(Exploding Gradient)</strong>을 막기 위해 가장 널리 쓰이는 직접적 처방은?",
+    "choices": [
+      "학습률을 10배로 키운다.",
+      "기울기 클리핑(Gradient Clipping)으로 기울기 벡터의 노름(Norm)이 임계값을 넘으면 크기만 축소한다.",
+      "모든 은닉 상태를 0으로 고정한다.",
+      "배치 크기를 1로 줄인다."
+    ],
+    "answer": 1,
+    "okMsg": "방향은 유지하고 크기만 임계값으로 자르는 기울기 클리핑(Gradient Clipping)이 폭발 방지의 정석!",
+    "explanationHtml": "기울기 소실은 LSTM/GRU 같은 구조 변경이 필요하지만, <strong>기울기 폭발</strong>은 <code>||g|| > threshold</code>일 때 <code>g ← g × (threshold / ||g||)</code>로 스케일링하는 <strong>기울기 클리핑</strong>으로 효과적으로 제어할 수 있습니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[하·이론] EP.12 보강",
+    "stemHtml": "LSTM 셀에서 새로운 정보를 셀 상태에 얼마나 추가할지 결정하는 <strong>입력 게이트(<code>i_t</code>)</strong>와 <strong>후보 셀 상태(<code>C̃_t</code>)</strong>에 각각 주로 사용되는 활성화 함수 쌍은?",
+    "choices": [
+      "입력 게이트: ReLU / 후보 셀 상태: Softmax",
+      "입력 게이트: tanh / 후보 셀 상태: Sigmoid",
+      "입력 게이트: Sigmoid (0~1 비율) / 후보 셀 상태: tanh (-1~1 새 정보)",
+      "둘 다 선형(항등) 함수"
+    ],
+    "answer": 2,
+    "okMsg": "게이트(비율 조절 0~1) = Sigmoid, 새 정보 후보(-1~1) = tanh!",
+    "explanationHtml": "LSTM의 모든 게이트(망각·입력·출력)는 정보를 통과시킬 비율을 <code>[0, 1]</code>로 조절하기 위해 <strong>Sigmoid</strong>를 쓰고, 실제 값 후보인 <code>C̃_t</code>는 양·음 방향 정보를 담기 위해 <strong>tanh</strong>를 사용합니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[중·응용] EP.12 응용",
+    "stemHtml": "GRU의 은닉 상태 갱신식 <code>h_t = (1 - z_t) h_{t-1} + z_t h̃_t</code>에서 이전 은닉 상태 <code>h_{t-1} = 10</code>, 후보 은닉 상태 <code>h̃_t = 2</code>, 업데이트 게이트 <code>z_t = 0.3</code>일 때, 새로운 은닉 상태 <code>h_t</code>는?",
+    "choices": [
+      "7.6",
+      "4.4",
+      "6.0",
+      "8.4"
+    ],
+    "answer": 0,
+    "okMsg": "(1 - 0.3)×10 + 0.3×2 = 7.0 + 0.6 = 7.6!",
+    "explanationHtml": "과거 상태 비중 <code>0.7 × 10 = 7.0</code>과 새 후보 비중 <code>0.3 × 2 = 0.6</code>을 합산하면 <code>h_t = <strong>7.6</strong></code>입니다. (참고: 표기 관례에 따라 <code>z_t</code>와 <code>1-z_t</code> 위치가 바뀔 수 있으므로 문제에 주어진 식을 정확히 따라야 합니다.)",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

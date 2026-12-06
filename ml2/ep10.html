@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화 서포트 벡터, 최후의 방어선 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제10화 · 2막. 이름 없는 군집과 최대 마진의 벽</span>
+      <h1>제10화. 서포트 벡터, 최후의 방어선</h1>
+      <p class="ep-subtitle">SVM(서포트 벡터 머신) · 최대 마진 · 서포트 벡터 · 소프트 마진(C) · 커널 트릭(RBF · γ)</p>
+    </header>
+
+    <article class="story-card">
+<p>10번 방 ‘최후의 방어선’에 발을 디딘 순간, 제4예비대 여섯 명의 머리 위로 귀를 찢는 금속성 프로펠러 소음이 쏟아져 내렸다. 끝이 보이지 않는 좁은 흑요석 평원 위에서, 왼쪽에서는 푸른 마력을 띤 야수형 마수 떼가, 오른쪽에서는 크로노스 길드의 문장이 박힌 검은 전투 드론 사십 대가 협공 진형을 짜며 서서히 좁혀 들어오고 있었다.</p>
+
+<p>“저거 크로노스 1군 소속 자율 드론이잖아!” 백서진이 검자루를 꽉 쥐며 눈을 치켜떴다. “협회 규정상 던전 안에서 타 팀을 향해 전투 드론을 띄우는 건 중징계감인데, 강도현 저 미친놈이 아예 대놓고 선을 넘었군!”</p>
+
+<p>“선배님들, 지금 두 진영 사이로 안전 통로를 그어야 해요!” 현서가 손목의 푸른 숫자 ‘EPOCH: 031’을 확인하며 수첩을 펼쳤다. 지난 세 번의 회귀에서 그는 로지스틱 회귀로 왼쪽 마수 떼와 오른쪽 드론 떼 사이의 중앙선을 그어 돌파를 시도했지만, 선이 왼쪽 마수 한 마리에게 너무 바짝 붙어 버리는 바람에 윤태오의 방패 끝이 긁히며 진형이 무너졌다.</p>
+
+<p>“야, 그냥 양쪽 사이 아무 직선이나 그어서 지나가면 되는 거 아니야?” 윤태오가 방패를 고쳐 쥐며 소리쳤다. “어차피 둘 다 안 닿기만 하면 되잖아!”</p>
+
+<p>“안 돼요, 태오 형! 그냥 안 닿는 선이 아니라, 양쪽 어느 쪽에서도 가장 멀리 떨어진 ‘가장 넓은 안전도로’를 그어야 해요!” 현서가 수첩에 왼쪽의 파란 점들과 오른쪽의 빨간 점들을 찍고, 그사이를 가르는 직선 두 개를 그려 보였다. “선이 왼쪽이나 오른쪽에 살짝만 치우쳐도, 마수나 드론이 1미터만 흔들리면 바로 충돌해요. 그래서 양쪽 가장자리와의 여백, 즉 ‘마진’을 최대치로 넓혀 주는 단 하나의 최적 직선 — 초평면을 찾는 모델이 바로 ‘서포트 벡터 머신’, SVM입니다!”</p>
+
+<p>한유라가 수첩의 직선을 들여다보며 물었다. “현서 씨, 그럼 저 멀리 구석에 떨어져 있는 마수 서른 마리 위치도 다 계산해야 하나요? 시간이 너무 부족한데….”</p>
+
+<p>“아니요! 그게 바로 SVM의 가장 멋진 점이에요.” 현서가 파란 무리와 빨간 무리에서 경계선 바로 코앞에 튀어나와 있는 딱 세 개의 점에 굵은 동그라미를 쳤다. “저 멀리 뒤에 처져 있는 놈들은 아무리 움직여도 우리 안전도로 폭에 영향을 못 줘요. 오직 경계선 맨 앞에 바짝 붙어서 도로의 폭을 결정짓는 소수의 최전방 개체들 — 이 핵심 점들을 ‘서포트 벡터’라고 부릅니다. 서포트 벡터 딱 몇 개만 정확히 잡아내면, 나머지 수백 개가 어디로 가든 우리의 최후 방어선은 흔들리지 않아요!”</p>
+
+<p>김도윤이 고글로 최전방 서포트 벡터 네 개를 찍어 내며 외쳤다. “좌표 잡았어요! 왼쪽 최전방 마수 두 마리, 오른쪽 최전방 드론 두 대! 지금 마진 폭 14미터 확보됐습니다! 어? 잠깐만요, 형! 왼쪽 마수 무리에서 미친 놈 한 마리가 오른쪽 드론 진영 한가운데로 혼자 튀어나왔어요!”</p>
+
+<p>고글 화면을 본 현서의 미간이 좁혀졌다. 파란 마수 한 마리가 폭주해 빨간 드론 진영 깊숙이 뛰어들어 버린 것이다. “저런 놈이 바로 ‘이상치’야. 만약 예외를 단 하나도 허용하지 않는 ‘하드 마진’을 고집하면, 저 폭주한 한 마리까지 억지로 구분하려다가 안전도로가 종잇장처럼 좁아지거나 아예 직선 자체를 못 긋게 돼.”</p>
+
+<p>“그럼 저 한 마리는 무시하고 지나가야 해?” 서채원이 손끝에 불꽃을 모으며 물었다.</p>
+
+<p>“응, 약간의 오분류를 눈감아 주는 대신 전체 도로 폭을 넓게 지키는 ‘소프트 마진’을 써야 해!” 현서가 분석기 화면의 규제 파라미터 C 다이얼을 왼쪽으로 천천히 돌렸다. “여기서 조절하는 손잡이가 바로 하이퍼파라미터 C예요. C 값을 아주 크게 올리면 ‘단 하나의 실수도 용서 못 해!’라는 깐깐한 벌점이 붙어서 마진이 좁아지고 과적합 위험이 커져요. 반대로 C 값을 적당히 낮추면 ‘저 이상치 한 마리쯤은 내가 막아 줄 테니 도로를 넓게 쓰자’며 너그럽게 마진을 넓혀 주죠. 너무 낮추면 과소적합이 되니까 딱 적당한 C로 균형을 잡는 게 핵심이에요.”</p>
+
+<p>“좋아, 소프트 마진 경로 떴어! 저 튀어나온 한 마리는 내가 태워 버릴 테니까 전원 중앙 마진 통로로 돌파해!” 서채원의 화염창이 폭주한 이상치 마수를 정확히 저격해 밀어 냈고, 제4예비대는 14미터 폭의 널찍한 안전도로를 따라 10번 방 중앙까지 단숨에 질주했다.</p>
+
+<p>하지만 바로 그때, 던전 바깥 크로노스 임시 지휘 본부에서 믿기지 않는 사고가 터졌다. 오민재 데이터 수석이 드론 진형을 재배치하려던 순간, 아까 출격 전에 미처 발견하지 못했던 좌표 부호 반전 오류가 한꺼번에 연쇄 폭발을 일으킨 것이다. 경고음이 본부 전체를 뒤흔들었다.</p>
+
+<p>“오 수석! 드론 20대가 서로 충돌하고 있잖아! 당장 수동 제어로 돌려!” 강도현이 콘솔을 내리치며 고함을 질렀다. 오민재의 손가락이 키보드 위에서 창백하게 굳었다. 크로노스 길드의 주력 자율 드론 절반인 스무 대가 10번 방 공중에서 서로 뒤엉켜 폭발하며 거대한 불기둥을 일으켰다. 50억 원이 넘는 최첨단 드론 부대를 통째로 날려 버린, 오민재 경력 사상 최악의 대형 실패였다.</p>
+
+<p>그런데 그 참혹한 실패의 불똥이 믿을 수 없는 방향으로 튀었다. 추락한 드론 스무 대의 마력 코어가 바닥에서 터져 나오며, 10번 방 평원 한가운데에 거대한 동심원 모양의 전자기 포위망을 만들어 버린 것이다. 왼쪽과 오른쪽으로 나뉘어 있던 마수와 남은 드론들이 순식간에 제4예비대의 사방을 도넛 모양으로 둥글게 에워싸 버렸다.</p>
+
+<p>“크악! 사방이 완전히 포위됐어!” 윤태오가 방패를 돌리며 외쳤다. “현서야! 이제는 왼쪽 오른쪽이 아니라 바깥쪽 동그라미가 적이고 안쪽 동그라미가 우리야! 직선 하나를 아무리 그어 봐야 도넛 모양은 절대 못 가르잖아!”</p>
+
+<p>지휘 본부에서 화면을 지켜보던 강도현의 표정이 분노에서 소름 끼치는 환희로 순식간에 뒤바뀌었다. 그는 고개를 숙인 오민재의 어깨를 툭 치며 비릿하게 웃었다. “하하하! 오 수석, 잘했어! 아주 끝내주는 실수였군! 드론 스무 대 날린 덕에 저 녀석들이 도넛 포위망에 갇혔을 뿐만 아니라, 방금 던전 심층부 비상 봉쇄까지 작동해서 10번 방 출구 뒤쪽은 협회 구조대도 못 들어오는 심층 구역으로 잠겨 버렸어! 게다가 ‘불법 예비대가 우리 길드 탐사 드론 스무 대를 격추했다’고 협회에 보고하면, 구조 허가 자체를 일주일 동안 묶어 둘 수 있겠군!”</p>
+
+<p>오민재는 입술을 꾹 깨물었다. 자신의 대형 실수가 오히려 강도현에게 완벽한 명분과 봉쇄망을 선물해 준 꼴이었다. 그는 모니터 속 도넛 포위망에 갇힌 여섯 명의 푸른 점을 죄책감 어린 눈으로 바라볼 수밖에 없었다.</p>
+
+<p>그 시각, 10번 방 한가운데. 사방에서 좁혀 오는 드론과 마수의 도넛 포위망 속에서 현서가 침착하게 수첩을 들어 올렸다. “맞아요, 태오 형. 2차원 바닥 위에서는 어떤 직선을 그어도 안쪽 원과 바깥쪽 원을 가를 수 없어요. 그럼 어떻게 하면 될까요? 2차원 종이를 3차원 공중으로 들어 올리면 됩니다!”</p>
+
+<p>김도윤이 눈을 동그랗게 떴다. “바닥을 공중으로 들어 올린다고요?”</p>
+
+<p>“상상해 봐, 도윤아! 테이블 위에 빨간 구슬들이 바깥쪽 원을 이루고, 파란 구슬들이 한가운데 모여 있어. 테이블 위에서는 자 하나로 둘을 못 가르지? 그런데 가운데 파란 구슬들만 바닥에서 1미터 위로 붕 띄워 올린다고 생각해 봐. 그럼 3차원 공간에서 종이 한 장만 수평으로 쓱 밀어 넣으면 위쪽 파란 구슬과 아래쪽 빨간 구슬이 단번에 갈라지잖아!”</p>
+
+<p>서채원이 숨을 삼키며 물었다. “그렇게 차원을 높여서 계산하려면 아까 7번 방처럼 차원의 저주에 걸려서 계산량이 폭발하지 않아?”</p>
+
+<p>“그래서 쓰는 마법 같은 수학이 바로 ‘커널 트릭’이에요!” 현서가 분석기에서 RBF 커널 버튼을 눌렀다. “실제로 모든 점을 고차원 좌표로 일일이 변환해서 계산하는 게 아니라, 두 점 사이의 유사도를 재는 커널 함수 딱 하나만 계산하면, 실제로 고차원에 올려서 내적한 것과 똑같은 결과를 순식간에 얻어 낼 수 있어요. 특히 가우시안 RBF 커널을 쓰면 무한 차원 공간으로 들어 올려서 도넛 모양이든 나선 모양이든 깔끔하게 찢어 버릴 수 있죠!”</p>
+
+<p>현서는 이어서 화면 옆의 감마 슬라이더를 조심스럽게 맞췄다. “여기서 감마 값이 너무 크면 각 마수 코앞에만 좁고 구불구불한 방울이 생겨서 과적합이 터져요. 반대로 감마가 적당하면 부드럽고 매끄러운 돔형 방어막이 형성됩니다. 도윤아, RBF 커널에 적정 감마 세팅 끝났어! 지금 우리 머리 위 3미터 지점이 고차원 투영 출구야!”</p>
+
+<p>“어? 진짜다! 드론 포위망 상단 레이저가 고장 난 빈틈이 딱 돔 꼭대기예요!” 도윤이 환호했다.</p>
+
+<p>“태오 형, 방패 발판 만들어! 서진 형이랑 채원 씨가 위로 뚫고, 내가 유라 씨랑 도윤이 올려 보낼게!” 현서의 구령과 함께 윤태오가 방패를 수평으로 받쳐 올렸다. 백서진과 서채원이 방패를 딛고 3미터 공중의 레이저 사각지대로 솟구쳐 올라 남은 드론 세 대의 센서를 단숨에 베어 냈다. 순식간에 동심원 포위망의 상단 고리가 끊어졌고, 여섯 명은 무너진 드론 잔해 너머로 열린 11번 방의 거대한 석문을 향해 몸을 날렸다.</p>
+
+<p>쾅! 11번 방의 육중한 철문이 등 뒤에서 닫히며 붉은 봉쇄 램프가 점등되었다. 10번 방까지의 고전 머신러닝 구역을 마침내 돌파했지만, 이제 퇴로는 완전히 차단되었고 그들 앞에는 차원이 다른 심층 구역이 기다리고 있었다.</p>
+
+<p>***</p>
+
+<p>2038년 인터뷰실. 송지훈 감사관이 깊은 숨을 내쉬며 고개를 저었다. “그때 크로노스가 협회에 제출했던 ‘제4예비대 드론 20대 불법 파괴 보고서’가 사실 오민재 수석의 제어 오류였다니… 그것 때문에 협회 구조팀 투입이 사흘이나 지연됐던 겁니다.”</p>
+
+<p>“아이러니하죠.” 차현서가 씁쓸하게 웃으며 수첩의 10번 방 페이지를 덮었다. “오민재 수석의 대형 실패가 결과적으로는 저희를 퇴로 없는 심층 구역, 그러니까 11번 방 ‘딥러닝의 미궁’으로 몰아넣고 말았으니까요. 하지만 그 덕분에 저희는 고전 모델의 한계를 넘어, 인간의 뇌를 본뜬 인공신경망의 첫 번째 벽과 마주할 수 있었습니다.”</p>
+
+<p>임서아 PD가 새 녹화 테이프를 갈아 끼우며 눈을 빛냈다. “선생님, 드디어 딥러닝 이야기군요! 그럼 11번 방에서는 어떤 괴물이 기다리고 있었나요?”</p>
+
+<p>“괴물이 아니라, 단 하나의 직선으로는 절대 풀 수 없는 기묘한 두 개의 스위치였어요.” 차현서가 유자차 잔을 내려놓으며 나지막이 말했다. “인공지능 역사 전체를 첫 번째 겨울로 얼어붙게 만들었던 전설의 벽 — XOR 게이트의 방이었습니다.”</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 10화 핵심 정리 (SVM(서포트 벡터 머신) · 최대 마진 · 서포트 벡터 · 소프트 마진(C) · 커널 트릭(RBF · γ))</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>S</li>
+          <li>V</li>
+          <li>M</li>
+          <li> </li>
+          <li>(</li>
+          <li>서</li>
+          <li>포</li>
+          <li>트</li>
+          <li> </li>
+          <li>벡</li>
+          <li>터</li>
+          <li> </li>
+          <li>머</li>
+          <li>신</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>두</li>
+          <li> </li>
+          <li>클</li>
+          <li>래</li>
+          <li>스</li>
+          <li> </li>
+          <li>사</li>
+          <li>이</li>
+          <li>를</li>
+          <li> </li>
+          <li>가</li>
+          <li>르</li>
+          <li>는</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>(</li>
+          <li>초</li>
+          <li>평</li>
+          <li>면</li>
+          <li>)</li>
+          <li> </li>
+          <li>중</li>
+          <li>,</li>
+          <li> </li>
+          <li>양</li>
+          <li>쪽</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>와</li>
+          <li>의</li>
+          <li> </li>
+          <li>여</li>
+          <li>백</li>
+          <li>인</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>마</li>
+          <li>진</li>
+          <li>(</li>
+          <li>M</li>
+          <li>a</li>
+          <li>r</li>
+          <li>g</li>
+          <li>i</li>
+          <li>n</li>
+          <li>)</li>
+          <li>을</li>
+          <li> </li>
+          <li>최</li>
+          <li>대</li>
+          <li>화</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>선</li>
+          <li>을</li>
+          <li> </li>
+          <li>찾</li>
+          <li>는</li>
+          <li> </li>
+          <li>분</li>
+          <li>류</li>
+          <li> </li>
+          <li>모</li>
+          <li>델</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>서</li>
+          <li>포</li>
+          <li>트</li>
+          <li> </li>
+          <li>벡</li>
+          <li>터</li>
+          <li> </li>
+          <li>(</li>
+          <li>S</li>
+          <li>u</li>
+          <li>p</li>
+          <li>p</li>
+          <li>o</li>
+          <li>r</li>
+          <li>t</li>
+          <li> </li>
+          <li>V</li>
+          <li>e</li>
+          <li>c</li>
+          <li>t</li>
+          <li>o</li>
+          <li>r</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>에</li>
+          <li> </li>
+          <li>가</li>
+          <li>장</li>
+          <li> </li>
+          <li>가</li>
+          <li>까</li>
+          <li>이</li>
+          <li> </li>
+          <li>붙</li>
+          <li>어</li>
+          <li> </li>
+          <li>있</li>
+          <li>어</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>의</li>
+          <li> </li>
+          <li>폭</li>
+          <li>과</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>선</li>
+          <li>의</li>
+          <li> </li>
+          <li>위</li>
+          <li>치</li>
+          <li>를</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>직</li>
+          <li>접</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li>·</li>
+          <li>지</li>
+          <li>지</li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>소</li>
+          <li>수</li>
+          <li>의</li>
+          <li> </li>
+          <li>핵</li>
+          <li>심</li>
+          <li> </li>
+          <li>데</li>
+          <li>이</li>
+          <li>터</li>
+          <li> </li>
+          <li>포</li>
+          <li>인</li>
+          <li>트</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>.</li>
+          <li> </li>
+          <li>멀</li>
+          <li>리</li>
+          <li> </li>
+          <li>떨</li>
+          <li>어</li>
+          <li>진</li>
+          <li> </li>
+          <li>점</li>
+          <li>들</li>
+          <li>은</li>
+          <li> </li>
+          <li>이</li>
+          <li>동</li>
+          <li>해</li>
+          <li>도</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>선</li>
+          <li>이</li>
+          <li> </li>
+          <li>바</li>
+          <li>뀌</li>
+          <li>지</li>
+          <li> </li>
+          <li>않</li>
+          <li>는</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>하</li>
+          <li>드</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li> </li>
+          <li>v</li>
+          <li>s</li>
+          <li> </li>
+          <li>소</li>
+          <li>프</li>
+          <li>트</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li> </li>
+          <li>(</li>
+          <li>규</li>
+          <li>제</li>
+          <li> </li>
+          <li><</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>C</li>
+          <li><</li>
+          <li>/</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>이</li>
+          <li>상</li>
+          <li>치</li>
+          <li>를</li>
+          <li> </li>
+          <li>하</li>
+          <li>나</li>
+          <li>도</li>
+          <li> </li>
+          <li>허</li>
+          <li>용</li>
+          <li>하</li>
+          <li>지</li>
+          <li> </li>
+          <li>않</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li>이</li>
+          <li> </li>
+          <li>하</li>
+          <li>드</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>,</li>
+          <li> </li>
+          <li>일</li>
+          <li>부</li>
+          <li> </li>
+          <li>오</li>
+          <li>분</li>
+          <li>류</li>
+          <li>를</li>
+          <li> </li>
+          <li>허</li>
+          <li>용</li>
+          <li>해</li>
+          <li> </li>
+          <li>일</li>
+          <li>반</li>
+          <li>화</li>
+          <li>를</li>
+          <li> </li>
+          <li>높</li>
+          <li>이</li>
+          <li>는</li>
+          <li> </li>
+          <li>것</li>
+          <li>이</li>
+          <li> </li>
+          <li>소</li>
+          <li>프</li>
+          <li>트</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>.</li>
+          <li> </li>
+          <li><</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>C</li>
+          <li><</li>
+          <li>/</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>가</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>클</li>
+          <li>수</li>
+          <li>록</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>오</li>
+          <li>분</li>
+          <li>류</li>
+          <li> </li>
+          <li>벌</li>
+          <li>점</li>
+          <li>이</li>
+          <li> </li>
+          <li>커</li>
+          <li>져</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>이</li>
+          <li> </li>
+          <li>좁</li>
+          <li>아</li>
+          <li>지</li>
+          <li>고</li>
+          <li>(</li>
+          <li>과</li>
+          <li>적</li>
+          <li>합</li>
+          <li> </li>
+          <li>위</li>
+          <li>험</li>
+          <li>)</li>
+          <li>,</li>
+          <li> </li>
+          <li><</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>C</li>
+          <li><</li>
+          <li>/</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>가</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>작</li>
+          <li>을</li>
+          <li>수</li>
+          <li>록</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li> </li>
+          <li>오</li>
+          <li>분</li>
+          <li>류</li>
+          <li>를</li>
+          <li> </li>
+          <li>너</li>
+          <li>그</li>
+          <li>럽</li>
+          <li>게</li>
+          <li> </li>
+          <li>허</li>
+          <li>용</li>
+          <li>해</li>
+          <li> </li>
+          <li>마</li>
+          <li>진</li>
+          <li>이</li>
+          <li> </li>
+          <li>넓</li>
+          <li>어</li>
+          <li>진</li>
+          <li>다</li>
+          <li>(</li>
+          <li>과</li>
+          <li>소</li>
+          <li>적</li>
+          <li>합</li>
+          <li> </li>
+          <li>위</li>
+          <li>험</li>
+          <li>)</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>커</li>
+          <li>널</li>
+          <li> </li>
+          <li>트</li>
+          <li>릭</li>
+          <li> </li>
+          <li>(</li>
+          <li>K</li>
+          <li>e</li>
+          <li>r</li>
+          <li>n</li>
+          <li>e</li>
+          <li>l</li>
+          <li> </li>
+          <li>T</li>
+          <li>r</li>
+          <li>i</li>
+          <li>c</li>
+          <li>k</li>
+          <li>,</li>
+          <li> </li>
+          <li>R</li>
+          <li>B</li>
+          <li>F</li>
+          <li> </li>
+          <li>등</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>2</li>
+          <li>D</li>
+          <li> </li>
+          <li>평</li>
+          <li>면</li>
+          <li>에</li>
+          <li>서</li>
+          <li> </li>
+          <li>직</li>
+          <li>선</li>
+          <li>으</li>
+          <li>로</li>
+          <li> </li>
+          <li>나</li>
+          <li>눌</li>
+          <li> </li>
+          <li>수</li>
+          <li> </li>
+          <li>없</li>
+          <li>는</li>
+          <li> </li>
+          <li>비</li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>데</li>
+          <li>이</li>
+          <li>터</li>
+          <li>를</li>
+          <li>,</li>
+          <li> </li>
+          <li>실</li>
+          <li>제</li>
+          <li>로</li>
+          <li> </li>
+          <li>고</li>
+          <li>차</li>
+          <li>원</li>
+          <li> </li>
+          <li>좌</li>
+          <li>표</li>
+          <li>를</li>
+          <li> </li>
+          <li>직</li>
+          <li>접</li>
+          <li> </li>
+          <li>계</li>
+          <li>산</li>
+          <li>하</li>
+          <li>지</li>
+          <li> </li>
+          <li>않</li>
+          <li>고</li>
+          <li> </li>
+          <li>커</li>
+          <li>널</li>
+          <li> </li>
+          <li>함</li>
+          <li>수</li>
+          <li>(</li>
+          <li>내</li>
+          <li>적</li>
+          <li>)</li>
+          <li>만</li>
+          <li>으</li>
+          <li>로</li>
+          <li> </li>
+          <li>고</li>
+          <li>차</li>
+          <li>원</li>
+          <li>에</li>
+          <li> </li>
+          <li>사</li>
+          <li>상</li>
+          <li>한</li>
+          <li> </li>
+          <li>효</li>
+          <li>과</li>
+          <li>를</li>
+          <li> </li>
+          <li>내</li>
+          <li>어</li>
+          <li> </li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>분</li>
+          <li>리</li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>기</li>
+          <li>법</li>
+          <li>.</li>
+          <li> </li>
+          <li>R</li>
+          <li>B</li>
+          <li>F</li>
+          <li> </li>
+          <li>커</li>
+          <li>널</li>
+          <li>의</li>
+          <li> </li>
+          <li><</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>g</li>
+          <li>a</li>
+          <li>m</li>
+          <li>m</li>
+          <li>a</li>
+          <li>(</li>
+          <li>γ</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>c</li>
+          <li>o</li>
+          <li>d</li>
+          <li>e</li>
+          <li>></li>
+          <li>가</li>
+          <li> </li>
+          <li>크</li>
+          <li>면</li>
+          <li> </li>
+          <li>결</li>
+          <li>정</li>
+          <li> </li>
+          <li>경</li>
+          <li>계</li>
+          <li>가</li>
+          <li> </li>
+          <li>구</li>
+          <li>불</li>
+          <li>구</li>
+          <li>불</li>
+          <li>해</li>
+          <li>져</li>
+          <li> </li>
+          <li>과</li>
+          <li>적</li>
+          <li>합</li>
+          <li>된</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제10화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 10화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep09.html">← 이전 화 (9화)</a>
+      <a class="btn btn-primary" href="ep11.html">다음 화 (11화) →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제10화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "<strong>서포트 벡터 머신(SVM)</strong>이 수많은 선형 결정경계 중 최적의 초평면을 선택하는 핵심 기준은?",
+    "choices": [
+      "두 클래스 사이의 여백인 <strong>마진(Margin)을 최대화</strong>하는 초평면",
+      "마진을 0으로 만드는 초평면",
+      "훈련 데이터 평균점만 지나는 초평면",
+      "무작위 각도의 초평면"
+    ],
+    "answer": 0,
+    "okMsg": "SVM = 최대 마진 분류기 (Maximum Margin Classifier) → 일반화 오차 최소화!",
+    "explanationHtml": "마진이 넓을수록 새로운 테스트 데이터가 들어와도 오분류될 확률이 낮아집니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "소프트 마진 SVM의 목적함수에 대응하는 <strong>힌지 손실(Hinge Loss)</strong> <code>max(0, 1 - y_i(w^T x_i + b))</code>의 핵심 특성은?",
+    "choices": [
+      "확률값 0~1을 직접 출력하는 로그 손실과 완전히 동일한 식이다.",
+      "마진 바깥에 안전하게 분류된 샘플(y_i f(x_i) ≥ 1)에 대해서는 손실과 기울기가 정확히 0이 되어 결정경계에 영향을 주지 않는다.",
+      "오분류된 샘플에는 0의 손실을 부여해 무시한다.",
+      "모든 훈련 샘플에 대해 항상 양수의 손실을 부과해 평균을 맞춘다."
+    ],
+    "answer": 1,
+    "okMsg": "힌지 손실은 마진 바깥 안전 샘플(y·f(x) ≥ 1)에서 0! 오직 서포트 벡터와 위반 샘플만 경계 결정!",
+    "explanationHtml": "<strong>힌지 손실</strong>은 <code>y_i f(x_i) ≥ 1</code>이면 손실이 0이므로, 경계에서 멀리 떨어진 대다수 샘플은 무시하고 경계 부근의 <strong>서포트 벡터</strong>와 마진 위반 점들만 집중적으로 반영합니다."
+  },
+  {
+    "source": "[하·이론] EP.18 보강",
+    "stemHtml": "서포트 벡터 머신(SVM)의 <strong>소프트 마진(Soft Margin)</strong>에서 오분류 벌점 하이퍼파라미터 <strong><code>C</code>를 매우 크게</strong> 설정했을 때 나타나는 변화는?",
+    "choices": [
+      "마진 폭이 넓어지고 오분류를 관대하게 허용해 과소적합 경향이 강해진다.",
+      "마진 위반에 대한 벌점이 커져 마진 폭이 좁아지고 훈련 데이터에 더 빡빡하게 맞춰져 과적합 위험이 높아진다.",
+      "모든 서포트 벡터가 삭제된다.",
+      "커널 트릭이 자동으로 비활성화된다."
+    ],
+    "answer": 1,
+    "okMsg": "큰 C = 오분류 엄격 처벌 → 좁은 마진(하드 마진에 근접) & 과적합 위험 증가!",
+    "explanationHtml": "목적함수 <code>(1/2)||w||² + C Σ ξ_i</code>에서 <code>C</code>가 클수록 슬랙 변수 <code>ξ_i</code>(마진 위반)를 강하게 억제하므로 마진이 좁아지고 분산이 커집니다. 반대로 <code>C</code>가 작을수록 넓은 마진을 허용하는 강한 규제가 됩니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "데이터에 잡음이나 이상치가 섞여 완벽한 선형 분리가 불가능할 때, 약간의 마진 위반(슬랙 변수 <code>ξ_i</code>)을 허용하는 SVM 기법은?",
+    "choices": [
+      "소프트 마진 SVM (Soft Margin SVM)",
+      "하드 마진 SVM",
+      "단일 연결 군집화",
+      "정규방정식"
+    ],
+    "answer": 0,
+    "okMsg": "오류 허용 없이 빡빡하게 = 하드 마진 / 슬랙 변수로 유연하게 허용 = 소프트 마진!",
+    "explanationHtml": "소프트 마진 SVM은 <code>(1/2)||w||² + C Σ ξ_i</code>를 최소화해 마진 최대화와 오분류 허용의 균형을 맞춥니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "소프트 마진 SVM에서 규제 하이퍼파라미터 <strong><code>C</code>를 매우 크게</strong> 설정했을 때 나타나는 현상은?",
+    "choices": [
+      "오분류 페널티가 커져 마진이 좁아지고 훈련 데이터에 빡빡하게 맞춰져 과적합 위험이 커진다.",
+      "오분류를 매우 관대하게 허용해 마진이 넓어지고 과소적합된다.",
+      "서포트 벡터가 모두 사라진다.",
+      "선형 커널이 자동으로 RBF 커널로 바뀐다."
+    ],
+    "answer": 0,
+    "okMsg": "C 큼 = 오분류 엄격 금지(좁은 마진, 과적합 위험) / C 작음 = 관대한 마진(넓은 마진, 과소적합 위험)!",
+    "explanationHtml": "<code>C</code>는 마진 위반에 대한 벌점 가중치입니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "SVM에서 가장 널리 쓰이는 비선형 커널로, 두 점 사이의 거리에 따라 유사도를 지수적으로 감소시키는 <code>K(x, z) = exp(-γ ||x - z||²)</code> 커널은?",
+    "choices": [
+      "RBF 커널 (가우시안 커널)",
+      "선형 커널",
+      "다항 커널",
+      "시그모이드 손실"
+    ],
+    "answer": 0,
+    "okMsg": "exp(-γ ||x - z||²) = RBF (Radial Basis Function, 가우시안) 커널!",
+    "explanationHtml": "RBF 커널은 데이터를 사실상 무한 차원으로 매핑해 매우 유연한 비선형 경계를 만듭니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "RBF 커널 SVM에서 하이퍼파라미터 <strong><code>γ</code>(감마)가 매우 클 때</strong> 결정경계의 변화는?",
+    "choices": [
+      "각 훈련 샘플의 영향 범위가 좁아져 결정경계가 매우 구불구불해지며 과적합 위험이 높아진다.",
+      "결정경계가 직선에 가깝게 매우 부드러워진다.",
+      "마진이 무한대로 넓어진다.",
+      "연산이 선형 커널과 완전히 같아진다."
+    ],
+    "answer": 0,
+    "okMsg": "γ 큼 = 좁은 영향 반경(뾰족한 섬 모양 경계, 과적합) / γ 작음 = 넓은 반경(부드러운 경계)!",
+    "explanationHtml": "<code>γ</code>는 가우시안 종 모양의 폭을 조절하는 역분산 파라미터입니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "8강 핵심 예상",
+    "stemHtml": "SVM 학습 전 입력 특징의 <strong>스케일링(표준화)</strong>이 매우 중요한 이유는?",
+    "choices": [
+      "마진 거리 계산과 커널 내적이 특징 스케일에 직접 의존하므로, 스케일이 다르면 결정경계가 왜곡되기 때문이다.",
+      "SVM은 0과 1만 입력받을 수 있기 때문이다.",
+      "스케일링을 안 하면 결정 트리로 바뀌기 때문이다.",
+      "서포트 벡터 개수가 0이 되기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "거리·내적 기반(KNN, SVM, K-Means, PCA)은 특징 스케일링 필수!",
+    "explanationHtml": "특징 단위가 다르면 큰 단위 축에 마진이 지배당해 최적 초평면이 크게 망가집니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "<strong>하드 마진(Hard Margin) SVM</strong>이 실무 데이터에서 잘 사용되지 못하고 소프트 마진 SVM으로 대체되는 주된 이유는?",
+    "choices": [
+      "하드 마진 SVM은 회귀 문제에만 적용할 수 있기 때문이다.",
+      "하드 마진 SVM은 항상 비선형 커널만 사용하므로 계산이 불가능하기 때문이다.",
+      "데이터가 완벽히 선형 분리 가능해야만 해가 존재하며, 단 하나의 이상치(Outlier)에도 마진이 급격히 좁아지거나 해를 찾지 못하기 때문이다.",
+      "하드 마진 SVM은 서포트 벡터를 전혀 사용하지 않기 때문이다."
+    ],
+    "answer": 2,
+    "okMsg": "하드 마진 = 오분류·마진 침범 절대 불허 → 선형 분리 불가 시 해 없음 & 이상치에 극도로 취약!",
+    "explanationHtml": "현실 데이터에는 잡음과 겹침이 흔합니다. <strong>하드 마진 SVM</strong>은 모든 훈련 점이 마진 바깥에 완벽히 분리되어야 한다는 제약 때문에 이상치 하나에도 치명적으로 흔들리거나 실행 불가능(Infeasible)해집니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "소프트 마진 SVM에서 각 샘플 i의 마진 위반 정도를 나타내는 <strong>슬랙 변수 <code>ξ_i</code></strong>의 값에 따른 기하학적 위치 해석으로 옳은 것은?",
+    "choices": [
+      "ξ_i = 0: 마진 경계 위 또는 바깥에 정상 분류 / 0 < ξ_i < 1: 마진 내부이나 정상 분류 / ξ_i > 1: 결정경계를 넘어 오분류",
+      "ξ_i는 모든 샘플에 대해 항상 동일한 상수 C 값을 갖는다.",
+      "ξ_i = 0: 오분류됨 / ξ_i > 1: 마진 바깥에 안전하게 분류됨",
+      "ξ_i < 0: 서포트 벡터 / ξ_i = 1: 이상치 제거"
+    ],
+    "answer": 0,
+    "okMsg": "ξ_i = 0 (안전), 0 < ξ_i < 1 (마진 안쪽 정상), ξ_i > 1 (결정경계 넘어 오분류)!",
+    "explanationHtml": "제약식 <code>y_i(w^T x_i + b) ≥ 1 - ξ_i (ξ_i ≥ 0)</code>에서 <code>ξ_i = 0</code>이면 마진 이상 안전 영역, <code>0 < ξ_i < 1</code>이면 마진 안쪽이지만 부호는 맞음, <code>ξ_i > 1</code>이면 부호가 뒤집혀 <strong>오분류</strong>된 상태입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

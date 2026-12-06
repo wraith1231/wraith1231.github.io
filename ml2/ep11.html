@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화 단층의 한계, XOR의 벽 — 100번째 회귀의 손실함수</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ml2" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제11화 · 3막. 역전파되는 트라우마, 합성곱의 눈</span>
+      <h1>제11화. 단층의 한계, XOR의 벽</h1>
+      <p class="ep-subtitle">신경망 기초 · 퍼셉트론 · 단층의 선형분리 한계(XOR 불가) · 다층 퍼셉트론(MLP) · 은닉층과 비선형성</p>
+    </header>
+
+    <article class="story-card">
+<p>2038년 서울 헌터협회 인터뷰실. 잠시 쉬어 가는 시간, 임서아 PD가 식어 버린 유자차 잔을 새것으로 바꿔 주며 조심스럽게 물었다. “선생님, 10번 방에서 봉쇄가 걸린 뒤 11번 방으로 넘어가셨을 때 솔직히 무섭지 않으셨나요? 밖에서는 구조 허가까지 묶였고, 대원들도 이미 지칠 대로 지쳤을 텐데요.”</p>
+
+<p>차현서는 따뜻한 찻잔을 두 손으로 감싸 쥐며 잠시 창밖을 바라보았다. 겨울비가 유리창을 따라 가느다란 물줄기를 그리고 있었다. “무서웠죠. 10번 방까지는 그래도 ‘고전 머신러닝’ 구역이라 사람이 공식을 눈으로 보며 하나씩 풀 수 있었거든요. 그런데 11번 방부터는 분위기가 완전히 달라졌습니다. 괴물이 달려드는 대신, 거대한 고대 유적 같은 정적 속에서 뇌의 구조를 그대로 시험하는 방들이 이어졌어요.”</p>
+
+<p>송지훈 감사관이 수첩의 11번 방 페이지를 펼치며 물었다. “수첩에 ‘EPOCH: 032, 첫 번째 AI 겨울의 문’이라고 적혀 있군요. 거기서 대체 무슨 일이 있었던 겁니까?”</p>
+
+<p>“11번 방은 저희가 처음으로 ‘신경망’을 이해해야만 열 수 있었던 정적의 방이었습니다.” 현서가 부드럽게 눈을 감았다. “그리고 그 첫 관문이 바로, 인류가 인공지능을 처음 만들고도 수십 년 동안 막혀 좌절했던 그 유명한 퍼즐 — XOR의 벽이었죠.”</p>
+
+<p>***</p>
+
+<p>2035년 던전 심층부, 11번 방 ‘정적의 전당’. 육중한 철문이 등 뒤에서 잠기자, 방 안을 감싸던 굉음이 거짓말처럼 사라졌다. 사방은 차가운 흰색 대리석으로 둘러싸여 있었고, 천장에서는 은은한 백색광이 쏟아져 내렸다. 괴물은 단 한 마리도 보이지 않았다. 대신 방 중앙에 거대한 투명 석판 하나가 서 있었고, 석판 앞 바닥에는 두 개의 거대한 압력 발판 A와 B가 나란히 놓여 있었다.</p>
+
+<p>윤태오가 방패를 내려놓고 숨을 몰아쉬며 주위를 둘러보았다. “어? 괴물이 없네? 함정도 안 보이고… 그냥 퍼즐 방인가?”</p>
+
+<p>“방심하지 마.” 백서진이 석판 위의 빛나는 룬 문자를 가리켰다. “저기 천장에 매달린 마력 포탑 보이지? 발판을 잘못 조합하거나 제한 시간 안에 규칙을 못 찾으면 방 전체를 태워 버리는 구조야.”</p>
+
+<p>한유라가 지친 대원들의 상처에 은은한 치유 마력을 불어넣으며 석판 가까이 다가갔다. “석판에 동그라미랑 엑스 표가 네 개 그려져 있어요. 발판 A랑 B를 둘 다 안 밟으면 엑스, 둘 다 밟아도 엑스… 그런데 A만 밟거나 B만 밟을 때만 동그라미가 켜지네요?”</p>
+
+<p>김도윤이 고글로 석판 회로를 스캔하더니 고개를 갸웃거렸다. “잠깐만요, 이거 그냥 스위치 두 개잖아요! 석판 오른쪽에 단층 마력 회로 슬롯이 하나 있는데, 여기다 가중치랑 임계치 숫자만 넣으면 문이 열리는 것 같아요! 제가 해 볼게요!”</p>
+
+<p>도윤이 호기롭게 석판 옆 다이얼을 돌렸다. 석판에는 ‘인공 뉴런 1개 — 단층 퍼셉트론’이라는 도식이 떠 있었다. 발판 A의 입력값과 발판 B의 입력값에 각각 가중치를 곱해 더하고, 거기에 기준선 역할을 하는 편향 값을 더한 뒤, 그 합이 0을 넘으면 문이 열리고 0 이하면 닫히는 아주 단순한 장치였다.</p>
+
+<p>“봐요, 형! 만약 둘 다 밟아야 열리는 AND 규칙이면, A 가중치 1, B 가중치 1, 편향 마이너스 1.5를 넣으면 끝이에요! 둘 다 밟으면 합이 0.5라서 0을 넘고, 하나만 밟으면 마이너스 0.5라서 안 열리죠. 둘 중 하나라도 밟으면 열리는 OR 규칙도 편향만 마이너스 0.5로 바꾸면 바로 풀려요! 그럼 이것도 숫자만 잘 맞추면—”</p>
+
+<p>도윤이 다이얼을 이리저리 돌리며 십 분 넘게 숫자를 맞춰 보았지만, 석판에서는 계속 붉은 오답 경고음만 삐빅거렸다. 천장의 마력 포탑이 서서히 푸른빛을 머금으며 충전되기 시작했다. 도윤의 이마에서 식은땀이 뚝뚝 떨어졌다. “이상해요! A만 밟았을 때 열리게 맞추면 둘 다 밟았을 때도 열려 버리고, 둘 다 밟았을 때 닫히게 맞추면 하나만 밟았을 때도 닫혀 버려요! 숫자가 왜 안 맞지?!”</p>
+
+<p>“도윤아, 그만 돌려. 백 년을 돌려도 단층 퍼셉트론 하나로는 절대 못 풀어.” 현서가 도윤의 어깨에 손을 얹으며 조용히 수첩을 펼쳤다. “사실 32번째 회귀에서 내가 똑같이 30분 동안 저 다이얼을 돌리다가 천장 포탑에 통구이가 됐거든.”</p>
+
+<p>서채원이 팔짱을 낀 채 석판의 네 점을 노려보았다. “왜 못 풀어? 고작 네 가지 경우의 수잖아.”</p>
+
+<p>“네 점을 네모난 종이 위에 찍어 보면 바로 이유를 알 수 있어요.” 현서가 수첩에 정사각형 네 꼭짓점을 그렸다. 왼쪽 아래 (0, 0)과 오른쪽 위 (1, 1)에는 빨간 엑스, 왼쪽 위 (0, 1)과 오른쪽 아래 (1, 0)에는 파란 동그라미를 표시했다. “두 입력이 서로 다를 때만 1이 되는 이 규칙을 ‘XOR’이라고 불러요. 지금 종이 위를 봐요. 자를 딱 한 번만 대서, 직선 하나로 파란 동그라미 두 개와 빨간 엑스 두 개를 갈라놓을 수 있나요?”</p>
+
+<p>윤태오가 수첩을 들여다보며 손가락을 이리저리 대 보았다. “어… 가로로 그어도 섞이고, 세로로 그어도 섞이고, 대각선으로 그어도 무조건 한쪽에 다른 색이 껴 있네? 야, 이건 직선 하나로는 절대 못 자르잖아!”</p>
+
+<p>“정확해요, 태오 형! 단층 퍼셉트론은 수학적으로 2차원 평면에 직선 딱 하나만 긋는 장치예요. 그래서 AND나 OR, NAND처럼 직선 하나로 딱 갈라지는 선형 분리 문제는 완벽하게 풀지만, 대각선으로 엇갈린 XOR 앞에서는 완전히 무력해집니다. 실제로 1969년에 수학자들이 ‘단층 퍼셉트론은 XOR도 못 푼다’고 증명한 뒤, 전 세계 인공지능 연구가 십수 년 동안 얼어붙는 첫 번째 AI 겨울이 찾아왔을 정도니까요.”</p>
+
+<p>한유라가 천장의 포탑을 올려다보며 조심스럽게 물었다. “그럼 직선 하나로 못 자르면… 직선 두 개를 그으면 되지 않을까요? 왼쪽 아래 엑스 하나 자르고, 오른쪽 위 엑스 하나 자르면 가운데 파란 동그라미 두 개만 남잖아요!”</p>
+
+<p>현서가 환하게 웃으며 손뼉을 쳤다. “완벽한 정답이에요, 유라 씨! 직선 하나가 아니라 직선 두 개를 긋고, 그 결과를 한 번 더 합치면 됩니다. 입력층과 출력층 사이에 중간 다리 역할을 하는 층 — ‘은닉층’을 하나 더 끼워 넣는 거예요. 그게 바로 딥러닝의 진짜 출발점, ‘다층 퍼셉트론’ — MLP입니다!”</p>
+
+<p>현서는 석판 옆의 봉인된 보조 슬롯 덮개를 열어젖혔다. 그 안에는 은닉 뉴런 두 개를 추가로 연결할 수 있는 소켓이 숨어 있었다. “자, 머릿속으로 아주 쉽게 조립해 볼게요. 첫 번째 은닉 뉴런에는 ‘둘 다 밟았을 때만 0, 나머지는 다 1’이 되는 NAND 직선을 긋습니다. 두 번째 은닉 뉴런에는 ‘하나라도 밟으면 1’이 되는 OR 직선을 그어요. 그리고 마지막 출력 뉴런에서 그 두 결과를 AND로 합치는 겁니다!”</p>
+
+<p>김도윤이 눈을 번쩍 뜨며 손가락으로 네 경우를 검산했다. “잠깐만요! 둘 다 안 밟으면 NAND는 1, OR은 0이니까 AND 결과는 0! 둘 다 밟으면 NAND는 0, OR은 1이니까 AND 결과는 0! 하나만 밟으면 NAND도 1, OR도 1이니까 AND 결과는 1! 우와! 직선 두 개를 은닉층에 넣어서 조합하니까 진짜로 XOR이 완벽하게 풀렸어요!”</p>
+
+<p>현서가 은닉 소켓 두 개에 가중치 칩을 꽂으며 한 가지 중요한 경고를 덧붙였다. “그런데 여기서 입문자들이 제일 많이 놓치는 함정이 하나 있어. 은닉층을 10층, 100층으로 아무리 깊게 쌓아도, 각 뉴런이 결과를 내보낼 때 구부려 주는 ‘비선형 활성화 함수’가 없으면 전부 헛수고야.”</p>
+
+<p>“왜요? 층이 많아지면 무조건 복잡해지는 거 아니에요?” 도윤이 물었다.</p>
+
+<p>“곱셈을 생각해 봐. 첫 번째 층이 입력에 2를 곱하고, 두 번째 층이 거기에 또 3을 곱하면 결국 한 번에 6을 곱한 거랑 똑같지? 직선에 직선을 아무리 덧씌워 봐야 결과는 여전히 직선 하나뿐이야. 그래서 각 층을 통과할 때마다 출력을 꺾어 주고 휘어 주는 비선형 활성화 함수가 반드시 들어가야만, 은닉층이 진짜 곡선과 복잡한 경계를 그려 낼 수 있어.”</p>
+
+<p>현서가 마지막 출력 소켓의 비선형 계단 스위치를 딸깍 올리자, 거대한 투명 석판 위의 붉은 경고등이 일제히 청록색으로 바뀌었다. 천장에서 충전되던 마력 포탑이 소음을 멈추고 천천히 접혀 들어갔으며, 대리석 벽면 한가운데가 양쪽으로 갈라지며 12번 방으로 이어지는 깊은 계단이 모습을 드러냈다.</p>
+
+<p>서채원이 어깨를 으쓱하며 계단 아래를 내려다보았다. “고작 직선 두 개 합치는 아이디어 하나로 얼어붙었던 문을 열다니, 좀 허무하면서도 묘하게 멋있네.”</p>
+
+<p>“맞아요. 하지만 계단 아래부터는 진짜 깊은 층이 기다리고 있어요.” 현서가 손목의 푸른 숫자 ‘EPOCH: 033’을 바라보며 조용히 말했다. “층을 두 개, 세 개가 아니라 수십 개로 깊게 쌓기 시작하면, 신호가 뒤로 갈수록 힘없이 죽어 버리는 아주 무서운 병에 걸리거든요. 다음 방에서는 그 죽어 가는 기울기를 살려 낼 새로운 숨결을 찾아야 합니다.”</p>
+
+<p>***</p>
+
+<p>2038년 인터뷰실. 송지훈 감사관이 수첩을 넘기며 감탄했다. “단층 퍼셉트론이 직선 하나라서 XOR을 못 풀고, 은닉층을 추가한 다층 퍼셉트론으로 선형 결합 여러 개와 비선형 활성화 함수를 조합해 비선형 문제를 해결한다는 흐름이 한 편의 퍼즐처럼 이어지네요.”</p>
+
+<p>“네. 그리고 12번 방에 내려갔을 때, 저희는 바로 그 ‘비선형 활성화 함수’를 잘못 고르면 깊은 신경망 전체가 어떻게 마비되는지 뼈저리게 겪게 됩니다.” 차현서가 따뜻한 유자차를 한 모금 마시며 말을 이었다. “예전에 모두가 정답이라고 믿었던 S자 시그모이드 함수가 깊은 던전 속에서 어떻게 신호를 질식시켰는지, 그리고 그걸 깨부순 ReLU가 어떤 숨결을 불어넣었는지 말이죠.”</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 현서의 회귀 노트 : 11화 핵심 정리 (신경망 기초 · 퍼셉트론 · 단층의 선형분리 한계(XOR 불가) · 다층 퍼셉트론(MLP) · 은닉층과 비선형성)</summary>
+      <div class="study-content">
+        <ul>
+          <li><</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>퍼</li>
+          <li>셉</li>
+          <li>트</li>
+          <li>론</li>
+          <li> </li>
+          <li>(</li>
+          <li>P</li>
+          <li>e</li>
+          <li>r</li>
+          <li>c</li>
+          <li>e</li>
+          <li>p</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>여</li>
+          <li>러</li>
+          <li> </li>
+          <li>입</li>
+          <li>력</li>
+          <li> </li>
+          <li>$</li>
+          <li>x</li>
+          <li>_</li>
+          <li>i</li>
+          <li>$</li>
+          <li>에</li>
+          <li> </li>
+          <li>가</li>
+          <li>중</li>
+          <li>치</li>
+          <li> </li>
+          <li>$</li>
+          <li>w</li>
+          <li>_</li>
+          <li>i</li>
+          <li>$</li>
+          <li>를</li>
+          <li> </li>
+          <li>곱</li>
+          <li>해</li>
+          <li> </li>
+          <li>더</li>
+          <li>하</li>
+          <li>고</li>
+          <li> </li>
+          <li>편</li>
+          <li>향</li>
+          <li> </li>
+          <li>$</li>
+          <li>b</li>
+          <li>$</li>
+          <li>를</li>
+          <li> </li>
+          <li>더</li>
+          <li>한</li>
+          <li> </li>
+          <li>값</li>
+          <li>(</li>
+          <li>$</li>
+          <li>\</li>
+          <li>s</li>
+          <li>u</li>
+          <li>m</li>
+          <li> </li>
+          <li>w</li>
+          <li>_</li>
+          <li>i</li>
+          <li> </li>
+          <li>x</li>
+          <li>_</li>
+          <li>i</li>
+          <li> </li>
+          <li>+</li>
+          <li> </li>
+          <li>b</li>
+          <li>$</li>
+          <li>)</li>
+          <li>이</li>
+          <li> </li>
+          <li>임</li>
+          <li>계</li>
+          <li>치</li>
+          <li>를</li>
+          <li> </li>
+          <li>넘</li>
+          <li>으</li>
+          <li>면</li>
+          <li> </li>
+          <li>1</li>
+          <li>,</li>
+          <li> </li>
+          <li>아</li>
+          <li>니</li>
+          <li>면</li>
+          <li> </li>
+          <li>0</li>
+          <li>을</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>하</li>
+          <li>는</li>
+          <li> </li>
+          <li>가</li>
+          <li>장</li>
+          <li> </li>
+          <li>기</li>
+          <li>본</li>
+          <li>적</li>
+          <li>인</li>
+          <li> </li>
+          <li>인</li>
+          <li>공</li>
+          <li> </li>
+          <li>뉴</li>
+          <li>런</li>
+          <li> </li>
+          <li>모</li>
+          <li>델</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>단</li>
+          <li>층</li>
+          <li> </li>
+          <li>퍼</li>
+          <li>셉</li>
+          <li>트</li>
+          <li>론</li>
+          <li>의</li>
+          <li> </li>
+          <li>한</li>
+          <li>계</li>
+          <li> </li>
+          <li>(</li>
+          <li>X</li>
+          <li>O</li>
+          <li>R</li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>단</li>
+          <li>층</li>
+          <li> </li>
+          <li>퍼</li>
+          <li>셉</li>
+          <li>트</li>
+          <li>론</li>
+          <li>은</li>
+          <li> </li>
+          <li>직</li>
+          <li>선</li>
+          <li>(</li>
+          <li>초</li>
+          <li>평</li>
+          <li>면</li>
+          <li>)</li>
+          <li> </li>
+          <li>하</li>
+          <li>나</li>
+          <li>만</li>
+          <li> </li>
+          <li>그</li>
+          <li>을</li>
+          <li> </li>
+          <li>수</li>
+          <li> </li>
+          <li>있</li>
+          <li>으</li>
+          <li>므</li>
+          <li>로</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>A</li>
+          <li>N</li>
+          <li>D</li>
+          <li>,</li>
+          <li> </li>
+          <li>O</li>
+          <li>R</li>
+          <li>,</li>
+          <li> </li>
+          <li>N</li>
+          <li>A</li>
+          <li>N</li>
+          <li>D</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>처</li>
+          <li>럼</li>
+          <li> </li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>분</li>
+          <li>리</li>
+          <li> </li>
+          <li>가</li>
+          <li>능</li>
+          <li>한</li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>는</li>
+          <li> </li>
+          <li>풀</li>
+          <li>지</li>
+          <li>만</li>
+          <li>,</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>X</li>
+          <li>O</li>
+          <li>R</li>
+          <li>(</li>
+          <li>두</li>
+          <li> </li>
+          <li>입</li>
+          <li>력</li>
+          <li>이</li>
+          <li> </li>
+          <li>다</li>
+          <li>를</li>
+          <li> </li>
+          <li>때</li>
+          <li>만</li>
+          <li> </li>
+          <li>1</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>은</li>
+          <li> </li>
+          <li>직</li>
+          <li>선</li>
+          <li> </li>
+          <li>하</li>
+          <li>나</li>
+          <li>로</li>
+          <li> </li>
+          <li>절</li>
+          <li>대</li>
+          <li> </li>
+          <li>나</li>
+          <li>눌</li>
+          <li> </li>
+          <li>수</li>
+          <li> </li>
+          <li>없</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>다</li>
+          <li>층</li>
+          <li> </li>
+          <li>퍼</li>
+          <li>셉</li>
+          <li>트</li>
+          <li>론</li>
+          <li> </li>
+          <li>(</li>
+          <li>M</li>
+          <li>L</li>
+          <li>P</li>
+          <li>,</li>
+          <li> </li>
+          <li>M</li>
+          <li>u</li>
+          <li>l</li>
+          <li>t</li>
+          <li>i</li>
+          <li>-</li>
+          <li>L</li>
+          <li>a</li>
+          <li>y</li>
+          <li>e</li>
+          <li>r</li>
+          <li> </li>
+          <li>P</li>
+          <li>e</li>
+          <li>r</li>
+          <li>c</li>
+          <li>e</li>
+          <li>p</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>입</li>
+          <li>력</li>
+          <li>층</li>
+          <li>과</li>
+          <li> </li>
+          <li>출</li>
+          <li>력</li>
+          <li>층</li>
+          <li> </li>
+          <li>사</li>
+          <li>이</li>
+          <li>에</li>
+          <li> </li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>은</li>
+          <li>닉</li>
+          <li>층</li>
+          <li>(</li>
+          <li>H</li>
+          <li>i</li>
+          <li>d</li>
+          <li>d</li>
+          <li>e</li>
+          <li>n</li>
+          <li> </li>
+          <li>L</li>
+          <li>a</li>
+          <li>y</li>
+          <li>e</li>
+          <li>r</li>
+          <li>)</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>을</li>
+          <li> </li>
+          <li>추</li>
+          <li>가</li>
+          <li>해</li>
+          <li> </li>
+          <li>직</li>
+          <li>선</li>
+          <li> </li>
+          <li>여</li>
+          <li>러</li>
+          <li> </li>
+          <li>개</li>
+          <li>를</li>
+          <li> </li>
+          <li>조</li>
+          <li>합</li>
+          <li>(</li>
+          <li>예</li>
+          <li>:</li>
+          <li> </li>
+          <li>N</li>
+          <li>A</li>
+          <li>N</li>
+          <li>D</li>
+          <li> </li>
+          <li>+</li>
+          <li> </li>
+          <li>O</li>
+          <li>R</li>
+          <li> </li>
+          <li>→</li>
+          <li> </li>
+          <li>A</li>
+          <li>N</li>
+          <li>D</li>
+          <li>)</li>
+          <li>함</li>
+          <li>으</li>
+          <li>로</li>
+          <li>써</li>
+          <li> </li>
+          <li>비</li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>문</li>
+          <li>제</li>
+          <li>인</li>
+          <li> </li>
+          <li>X</li>
+          <li>O</li>
+          <li>R</li>
+          <li>을</li>
+          <li> </li>
+          <li>완</li>
+          <li>벽</li>
+          <li>히</li>
+          <li> </li>
+          <li>해</li>
+          <li>결</li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li><</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>비</li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>활</li>
+          <li>성</li>
+          <li>화</li>
+          <li> </li>
+          <li>함</li>
+          <li>수</li>
+          <li>의</li>
+          <li> </li>
+          <li>필</li>
+          <li>수</li>
+          <li>성</li>
+          <li><</li>
+          <li>/</li>
+          <li>s</li>
+          <li>t</li>
+          <li>r</li>
+          <li>o</li>
+          <li>n</li>
+          <li>g</li>
+          <li>></li>
+          <li>:</li>
+          <li> </li>
+          <li>은</li>
+          <li>닉</li>
+          <li>층</li>
+          <li>을</li>
+          <li> </li>
+          <li>아</li>
+          <li>무</li>
+          <li>리</li>
+          <li> </li>
+          <li>많</li>
+          <li>이</li>
+          <li> </li>
+          <li>쌓</li>
+          <li>아</li>
+          <li>도</li>
+          <li> </li>
+          <li>활</li>
+          <li>성</li>
+          <li>화</li>
+          <li> </li>
+          <li>함</li>
+          <li>수</li>
+          <li>가</li>
+          <li> </li>
+          <li>선</li>
+          <li>형</li>
+          <li>(</li>
+          <li>$</li>
+          <li>f</li>
+          <li>(</li>
+          <li>x</li>
+          <li>)</li>
+          <li>=</li>
+          <li>a</li>
+          <li>x</li>
+          <li>$</li>
+          <li>)</li>
+          <li>이</li>
+          <li>면</li>
+          <li> </li>
+          <li>결</li>
+          <li>국</li>
+          <li> </li>
+          <li>단</li>
+          <li>층</li>
+          <li> </li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>변</li>
+          <li>환</li>
+          <li>과</li>
+          <li> </li>
+          <li>같</li>
+          <li>아</li>
+          <li>지</li>
+          <li>므</li>
+          <li>로</li>
+          <li>,</li>
+          <li> </li>
+          <li>반</li>
+          <li>드</li>
+          <li>시</li>
+          <li> </li>
+          <li>비</li>
+          <li>선</li>
+          <li>형</li>
+          <li> </li>
+          <li>함</li>
+          <li>수</li>
+          <li>를</li>
+          <li> </li>
+          <li>통</li>
+          <li>과</li>
+          <li>시</li>
+          <li>켜</li>
+          <li>야</li>
+          <li> </li>
+          <li>한</li>
+          <li>다</li>
+          <li>.</li>
+          <li><</li>
+          <li>/</li>
+          <li>l</li>
+          <li>i</li>
+          <li>></li>
+          <li>
+</li>
+          <li><</li>
+          <li>/</li>
+          <li>u</li>
+          <li>l</li>
+          <li>></li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제11화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">머신러닝 기출·워크북 문제은행에서 11화 주제에 맞춘 문제를 엄선했습니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep10.html">← 이전 화 (10화)</a>
+      <a class="btn btn-primary" href="ep12.html">다음 화 (12화) →</a>
+    </nav>
+
+    <footer>
+      100번째 회귀의 손실함수 (머신러닝 신작) · 제11화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+    window.QUIZ_POOL = [
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "프랑크 로젠블라트가 제안한 <strong>단층 퍼셉트론(Single-layer Perceptron)</strong>이 원천적으로 해결할 수 없는 대표적 비선형 논리 문제는?",
+    "choices": [
+      "XOR 문제",
+      "AND 문제",
+      "OR 문제",
+      "NOT 문제"
+    ],
+    "answer": 0,
+    "okMsg": "AND·OR·NOT은 직선 하나로 분리 가능, XOR은 선형 분리 불가 → 단층 퍼셉트론의 한계!",
+    "explanationHtml": "단층 퍼셉트론은 선형 결정경계만 만들 수 있어 비선형인 <strong>XOR</strong> 문제를 풀지 못했고, 이는 은닉층을 둔 다층 퍼셉트론(MLP)으로 해결되었습니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "2입력 이진 논리 게이트 중 <strong>단층 퍼셉트론(Single-layer Perceptron)</strong> 하나만으로 완벽하게 구현할 수 있는 게이트들만 모은 것은?",
+    "choices": [
+      "OR, XOR, XNOR",
+      "AND, OR, XOR",
+      "AND, OR, NAND",
+      "XOR, XNOR"
+    ],
+    "answer": 2,
+    "okMsg": "AND·OR·NAND·NOR = 선형 분리 가능(단층 OK), XOR·XNOR = 선형 분리 불가(다층 MLP 필요)!",
+    "explanationHtml": "2차원 평면에서 직선 하나로 0과 1을 가를 수 있는 <strong>AND, OR, NAND</strong>는 단층 퍼셉트론으로 구현 가능하지만, 대각선끼리 같은 출력을 갖는 <strong>XOR, XNOR</strong>은 은닉층이 있는 다층 퍼셉트론(MLP)이 필요합니다."
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "다층 퍼셉트론(MLP)의 은닉층에서 <strong>비선형 활성화 함수</strong>를 반드시 사용해야 하는 이유는?",
+    "choices": [
+      "선형 함수만 여러 층 쌓아도 결국 하나의 단층 선형 변환과 수학적으로 동일해져 비선형 문제를 표현할 수 없기 때문이다.",
+      "비선형 함수를 쓰면 행렬 곱셈이 사라지기 때문이다.",
+      "출력을 항상 정수로 만들기 위해서다.",
+      "가중치를 모두 0으로 만들기 위해서다."
+    ],
+    "answer": 0,
+    "okMsg": "선형 × 선형 = 선형! 층을 쌓는 의미(비선형 표현력)를 얻으려면 비선형 활성화 함수 필수!",
+    "explanationHtml": "비선형 활성화 함수가 있어야 다층 신경망이 임의의 복잡한 비선형 결정경계를 근사할 수 있습니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "은닉층이 1개 이상이고 충분한 뉴런과 비선형 활성화 함수를 갖춘 다층 퍼셉트론은 어떤 연속 함수든 원하는 정밀도로 근사할 수 있다는 정리는?",
+    "choices": [
+      "보편 근사 정리 (Universal Approximation Theorem)",
+      "중심극한정리",
+      "리틀의 법칙",
+      "베이즈 정리"
+    ],
+    "answer": 0,
+    "okMsg": "충분한 은닉 뉴런이 있으면 어떤 연속 함수도 근사 가능 = 보편 근사 정리!",
+    "explanationHtml": "MLP의 강력한 이론적 표현력을 뒷받침하는 핵심 정리입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "완전연결 다층 퍼셉트론(MLP)의 구조가 <strong>입력층 10노드 → 은닉층1 20노드 → 은닉층2 10노드 → 출력층 3노드</strong>이고, 은닉층과 출력층의 모든 노드에 편향(Bias)이 1개씩 포함될 때 이 신경망의 총 학습 파라미터 수는?",
+    "choices": [
+      "430개",
+      "443개",
+      "463개",
+      "473개"
+    ],
+    "answer": 2,
+    "okMsg": "(10×20+20) + (20×10+10) + (10×3+3) = 220 + 210 + 33 = 463개!",
+    "explanationHtml": "각 층별 파라미터 수 = <code>(입력 노드 수 × 출력 노드 수) + 출력 편향 수</code>:<br>• 입력→은닉1: <code>10 × 20 + 20 = 220</code><br>• 은닉1→은닉2: <code>20 × 10 + 10 = 210</code><br>• 은닉2→출력: <code>10 × 3 + 3 = 33</code><br>• <strong>총합</strong> = <code>220 + 210 + 33 = 463</code>개 (편향을 빠뜨리면 430개가 되어 오답!)",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "최종 모의고사 (9강)",
+    "stemHtml": "단층 퍼셉트론이 해결하지 못한 비선형 문제와, 이를 극복한 다층 퍼셉트론(MLP)에서 기울기 소실을 줄이기 위해 가장 널리 쓰이는 활성화 함수는?",
+    "choices": [
+      "XOR 문제 / ReLU (및 Leaky ReLU)",
+      "AND 문제 / 계단 함수",
+      "OR 문제 / 선형 함수",
+      "NOT 문제 / 항등 함수"
+    ],
+    "answer": 0,
+    "okMsg": "단층 퍼셉트론의 벽 = XOR / 은닉층 + 비선형 활성화 ReLU로 돌파!",
+    "explanationHtml": "선형 활성화만 쌓으면 단층과 같아지므로 비선형 활성화 함수가 필수입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[중·응용] EP.18 응용",
+    "stemHtml": "입력 특성 <code>10</code>개, 은닉층 1개(뉴런 <code>20</code>개), 다중 분류 출력층 <code>4</code>클래스로 구성된 완전연결 다층 퍼셉트론(MLP, 모든 층에 편향 포함)의 <strong>총 학습 파라미터 수</strong>는?",
+    "choices": [
+      "304",
+      "280",
+      "314",
+      "244"
+    ],
+    "answer": 0,
+    "okMsg": "1층(10×20 + 20 = 220) + 2층(20×4 + 4 = 84) = 총 304개!",
+    "explanationHtml": "입력→은닉층 파라미터는 <code>10×20 + 20 = 220</code>개, 은닉→출력층 파라미터는 <code>20×4 + 4 = 84</code>개이므로 합계는 <code>220 + 84 = <strong>304</strong></code>개입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "9강 핵심 예상",
+    "stemHtml": "입력층 4개, 은닉층 5개, 출력층 3개로 구성된 완전연결 다층 퍼셉트론(편향 포함)의 총 학습 파라미터(가중치+편향) 개수는?",
+    "choices": [
+      "<code>(4×5 + 5) + (5×3 + 3) = 43</code>개",
+      "<code>4×5 + 5×3 = 35</code>개",
+      "<code>4 + 5 + 3 = 12</code>개",
+      "<code>4×5×3 = 60</code>개"
+    ],
+    "answer": 0,
+    "okMsg": "입력→은닉: 20+5=25개, 은닉→출력: 15+3=18개 → 총 43개!",
+    "explanationHtml": "각 층 연결 가중치 <code>(이전×현재)</code>에 현재 층 편향 개수를 더해 총 43개입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "10강 핵심 예상",
+    "stemHtml": "다층 퍼셉트론에서 출력층의 오차를 입력층 방향으로 거꾸로 전파하며 각 가중치에 대한 손실함수의 기울기를 효율적으로 계산하는 알고리즘은?",
+    "choices": [
+      "오류 역전파 (Error Backpropagation)",
+      "K-평균 군집화",
+      "선형 합동법",
+      "주성분분석"
+    ],
+    "answer": 0,
+    "okMsg": "순전파(예측·손실 계산) → 역전파(연쇄법칙으로 기울기 계산) → 가중치 갱신!",
+    "explanationHtml": "<strong>오류 역전파</strong>는 미분의 연쇄법칙(Chain Rule)을 적용해 다층 신경망 학습을 가능하게 했습니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "XOR을 구현하는 2층 MLP에서 은닉 뉴런이 <code>h_1 = step(x_1 + x_2 - 0.5)</code>(OR), <code>h_2 = step(-x_1 - x_2 + 1.5)</code>(NAND)이고 출력 뉴런이 <code>y = step(h_1 + h_2 - 1.5)</code>(AND)이다. 입력 <code>(x_1, x_2) = (1, 1)</code>일 때 <code>(h_1, h_2, y)</code>의 값은?",
+    "choices": [
+      "(1, 1, 1)",
+      "(0, 1, 0)",
+      "(1, 0, 0)",
+      "(0, 0, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "x=(1,1) → h_1=step(1.5)=1, h_2=step(-0.5)=0 → y=step(1+0-1.5)=0! XOR(1,1)=0 완성!",
+    "explanationHtml": "<code>x=(1, 1)</code>을 대입하면 <code>h_1 = step(1+1-0.5) = 1</code>, <code>h_2 = step(-1-1+1.5) = 0</code>이며, 최종 출력은 <code>y = step(1+0-1.5) = 0</code>이 되어 <code>XOR(1,1) = 0</code>을 정확히 계산합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
