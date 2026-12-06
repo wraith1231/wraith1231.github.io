@@ -5803,5 +5803,615 @@ window.QUIZ_POOL = [
     "explanationHtml": "① 오퍼랜드 주소 비트 = <code>32 - (8 + 2 + 2) = 20</code>비트 → 최대 직접 주소 공간 = <code>2<sup>20</sup>B = 1MB</code>.<br>② <code>Offset = log<sub>2</sub>(32) = 5</code>비트, 총 라인 수 = <code>16384 / 32 = 512</code>개, 4-웨이 세트 수 = <code>512 / 4 = 128</code>개 → <code>Index = log<sub>2</sub>(128) = 7</code>비트.<br>③ <code>Tag = 20 - 7 - 5 = 8</code>비트입니다.",
     "explainDiagram": "ca_cache_map",
     "id": "CA-380"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·빈칸] 1강 보강",
+    "stemHtml": "다음은 폰 노이만이 제안한 프로그램 내장방식(Stored-Program Concept)에 대한 설명이다. 빈칸 (가), (나)에 들어갈 알맞은 말은?<br><blockquote>명령어와 데이터를 모두 2진 코드 형태로 <b>(가)</b>에 저장해 두고, CPU가 프로그램 카운터(PC)를 이용해 명령어를 <b>(나)</b>으로 인출하여 실행한다.</blockquote>",
+    "choices": [
+      "(가) 주기억장치, (나) 순차적",
+      "(가) 보조기억장치, (나) 병렬적",
+      "(가) 캐시 메모리, (나) 임의적",
+      "(가) 레지스터, (나) 비동기적"
+    ],
+    "answer": 0,
+    "okMsg": "프로그램 내장방식은 명령어와 데이터를 2진 코드로 주기억장치에 저장하고 순차적으로 실행합니다.",
+    "explanationHtml": "폰 노이만 구조의 핵심인 <b>프로그램 내장방식</b>은 프로그램(명령어)과 데이터를 구분 없이 2진 코드로 <b>주기억장치(Main Memory)</b>에 저장한 뒤, 분기 명령이 없는 한 <b>순차적</b>으로 인출·해독·실행하는 원리입니다.",
+    "id": "CA-381"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·빈칸] 4강 보강",
+    "stemHtml": "다음은 기계어 명령어의 기본 구조에 관한 설명이다. 빈칸 (가), (나)에 알맞은 용어는?<br><blockquote>명령어는 CPU가 수행할 연산의 종류를 지정하는 <b>(가)</b> 필드와, 연산 대상이 되는 데이터 자체 또는 데이터가 저장된 주소를 지정하는 <b>(나)</b> 필드로 구성된다.</blockquote>",
+    "choices": [
+      "(가) 오퍼랜드(Operand), (나) 연산코드(OP code)",
+      "(가) 연산코드(OP code), (나) 오퍼랜드(Operand)",
+      "(가) 주소모드(Mode), (나) 플래그(Flag)",
+      "(가) 레지스터(Register), (나) 세그먼트(Segment)"
+    ],
+    "answer": 1,
+    "okMsg": "명령어의 기본 두 필드는 연산 종류를 나타내는 연산코드(OP code)와 피연산자/주소를 나타내는 오퍼랜드(Operand)입니다.",
+    "explanationHtml": "명령어 형식은 크게 수행할 동작을 지시하는 <b>연산코드(OP code)</b>와 연산 대상 데이터나 기억장치 주소를 나타내는 <b>오퍼랜드(Operand, 주소 필드)</b>로 나뉘며, 필요에 따라 주소지정방식을 표시하는 모드(Mode) 비트가 추가됩니다.",
+    "id": "CA-382"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "다음은 CPU 내부의 제어장치와 처리장치 간 신호 흐름에 대한 설명이다. 빈칸 (가), (나)에 들어갈 용어로 옳은 것은?<br><blockquote>제어장치는 처리장치의 레지스터·ALU·시프터 동작을 지시하기 위해 <b>(가)</b>를(을) 전달하고, 처리장치는 연산 결과의 자리올림·오버플로·제로·부호 정보를 담은 <b>(나)</b>를(을) 제어장치로 피드백한다.</blockquote>",
+    "choices": [
+      "(가) 상태신호(상태비트), (나) 제어단어(제어신호)",
+      "(가) 인터럽트 벡터, (나) 버스 중재신호",
+      "(가) 제어단어(제어신호), (나) 상태신호(상태비트)",
+      "(가) 유효주소, (나) 페이지 폴트 신호"
+    ],
+    "answer": 2,
+    "okMsg": "제어장치→처리장치는 제어단어(제어신호), 처리장치→제어장치는 상태신호(C, V, Z, S)가 전달됩니다.",
+    "explanationHtml": "CPU 내부에서 제어장치는 <code>[A|B|D|F|H]</code>로 구성된 <b>제어단어(제어신호)</b>를 처리장치로 보내 마이크로연산을 수행하게 하며, 처리장치는 연산 결과의 <code>C, V, Z, S</code> 등 <b>상태신호(상태비트)</b>를 제어장치로 되돌려 분기 결정 등에 활용합니다.",
+    "id": "CA-383"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[워크북·빈칸] 8강 보강",
+    "stemHtml": "다음은 기본 명령어 사이클(Instruction Cycle)의 주요 단계에 관한 설명이다. 빈칸 (가), (나)에 들어갈 알맞은 말은?<br><blockquote>PC가 가리키는 주기억장치 번지에서 명령어를 읽어 명령어 레지스터(IR)에 적재하는 단계를 <b>(가)</b>이라 하고, 명령어의 주소 필드가 간접 주소지정방식일 때 유효주소를 구하기 위해 메모리를 한 번 더 참조하는 단계를 <b>(나)</b>이라 한다.</blockquote>",
+    "choices": [
+      "(가) 실행(Execute) 사이클, (나) 인터럽트(Interrupt) 사이클",
+      "(가) 간접(Indirect) 사이클, (나) 인출(Fetch) 사이클",
+      "(가) 해독(Decode) 사이클, (나) 쓰기(Write-Back) 사이클",
+      "(가) 인출(Fetch) 사이클, (나) 간접(Indirect) 사이클"
+    ],
+    "answer": 3,
+    "okMsg": "명령어를 IR로 읽어오는 단계는 인출 사이클, 간접 주소의 유효주소를 얻는 단계는 간접 사이클입니다.",
+    "explanationHtml": "명령어 사이클은 <b>인출(Fetch) → 간접(Indirect) → 실행(Execute) → 인터럽트(Interrupt)</b> 사이클로 구성됩니다. 인출 사이클에서 <code>IR ← M[PC]</code>가 수행되고, 간접 비트가 1이면 간접 사이클에서 유효주소를 메모리로부터 한 번 더 읽어옵니다.",
+    "explainDiagram": "ca_inst_cycle",
+    "id": "CA-384"
+  },
+  {
+    "topic": "6. 기억장치·캐시·가상메모리",
+    "source": "[워크북·빈칸] 10강 보강",
+    "stemHtml": "다음은 기억장치의 접근 방식에 대한 설명이다. 빈칸 (가), (나)에 들어갈 알맞은 용어는?<br><blockquote>물리적 위치와 무관하게 주소를 통해 어느 셀이든 동일한 시간에 접근하는 방식을 <b>(가)</b>이라 하고, 주소 대신 저장된 데이터 내용의 일부를 병렬로 비교하여 일치하는 워드를 탐색하는 방식을 <b>(나)</b>이라 한다.</blockquote>",
+    "choices": [
+      "(가) 순차접근(Sequential Access), (나) 직접접근(Direct Access)",
+      "(가) 임의접근(Random Access), (나) 연관접근(Associative Access)",
+      "(가) 직접접근(Direct Access), (나) 순차접근(Sequential Access)",
+      "(가) 연관접근(Associative Access), (나) 임의접근(Random Access)"
+    ],
+    "answer": 1,
+    "okMsg": "주소에 관계없이 동일 시간에 접근하는 것은 임의접근(RAM), 내용 비교로 병렬 탐색하는 것은 연관접근(CAM)입니다.",
+    "explanationHtml": "기억장치 접근 방식은 <b>순차접근</b>(자기테이프), <b>직접접근</b>(자기디스크), <b>임의접근</b>(주기억장치 RAM), <b>연관접근</b>(연관기억장치 CAM·캐시 태그/TLB)의 4가지로 구분됩니다.",
+    "explainDiagram": "ca_mem_hierarchy",
+    "id": "CA-385"
+  },
+  {
+    "topic": "7. 입출력·버스·DMA",
+    "source": "[워크북·빈칸] 12강 보강",
+    "stemHtml": "다음은 시스템 버스의 중앙집중식 중재(Arbitration) 방식에 대한 설명이다. 빈칸 (가), (나)에 들어갈 알맞은 말은?<br><blockquote>버스 허가(BG) 신호선을 모든 장치에 직렬로 통과시켜 중재기와 물리적으로 가까운 장치에 높은 우선순위를 부여하는 방식을 <b>(가)</b> 방식이라 하고, 각 장치가 중재기와 독립된 요구(BR)·허가(BG) 신호선 쌍을 가지는 방식을 <b>(나)</b> 방식이라 한다.</blockquote>",
+    "choices": [
+      "(가) 폴링(Polling), (나) 데이지 체인(Daisy-Chain)",
+      "(가) 분산 중재, (나) 사이클 스틸링",
+      "(가) 데이지 체인(Daisy-Chain), (나) 독립 요구(병렬 중재)",
+      "(가) 라운드 로빈, (나) 인터럽트 벡터"
+    ],
+    "answer": 2,
+    "okMsg": "직렬 허가선으로 물리적 위치 우선순위를 정하는 것은 데이지 체인, 각 장치별 독립 BR/BG선을 두는 것은 독립 요구(병렬 중재)입니다.",
+    "explanationHtml": "<b>데이지 체인</b>은 배선이 간단하지만 우선순위가 고정되고 기아(Starvation) 현상이 발생할 수 있습니다. 반면 <b>독립 요구(병렬 중재)</b> 방식은 중재 속도가 빠르고 우선순위 정책을 유연하게 바꿀 수 있으나 제어선 수가 많아집니다.",
+    "id": "CA-386"
+  },
+  {
+    "topic": "7. 입출력·버스·DMA",
+    "source": "[워크북·빈칸] 13강 보강",
+    "stemHtml": "다음은 DMA(직접기억장치접근) 제어기 내부의 핵심 레지스터에 관한 설명이다. 빈칸 (가), (나)에 알맞은 것은?<br><blockquote>DMA 전송 시 데이터가 읽히거나 쓰일 주기억장치의 시작 주소를 보관하고 전송마다 1씩 증가하는 레지스터는 <b>(가)</b>이며, 전송할 전체 워드 수를 보관하다가 매 전송마다 1씩 감소해 0이 되면 CPU에 완료 인터럽트를 보내는 레지스터는 <b>(나)</b>이다.</blockquote>",
+    "choices": [
+      "(가) 워드 카운터(WC), (나) 데이터 버퍼 레지스터(DBR)",
+      "(가) 프로그램 카운터(PC), (나) 상태 레지스터(SR)",
+      "(가) 제어 레지스터(CR), (나) 명령어 레지스터(IR)",
+      "(가) 주소 레지스터(AR), (나) 워드 카운터(WC)"
+    ],
+    "answer": 3,
+    "okMsg": "DMA 제어기에서 메모리 주소를 관리하는 것은 주소 레지스터(AR), 남은 전송량을 계수하는 것은 워드 카운터(WC)입니다.",
+    "explanationHtml": "DMA 제어기는 <b>주소 레지스터(AR)</b>, <b>워드 카운터(WC)</b>, <b>데이터 레지스터</b>, <b>제어/상태 레지스터</b>로 구성됩니다. 블록 전송이 진행될 때마다 AR은 증가하고 WC는 감소하여 <code>WC = 0</code>이 되면 CPU에 인터럽트로 종료를 알립니다.",
+    "explainDiagram": "ca_io_dma",
+    "id": "CA-387"
+  },
+  {
+    "topic": "8. 병렬처리시스템",
+    "source": "[워크북·빈칸] 15강 보강",
+    "stemHtml": "다음은 병렬처리 컴퓨터의 대표적인 분류 체계에 대한 설명이다. 빈칸 (가), (나)에 들어갈 학자 이름으로 옳은 것은?<br><blockquote>명령어 스트림과 데이터 스트림의 개수에 따라 SISD, SIMD, MISD, MIMD의 4가지로 분류하는 체계는 <b>(가)</b>의 분류이고, 동시에 처리하는 워드 길이(W)와 비트 슬라이스 길이(B)의 곱으로 병렬도를 나타내는 체계는 <b>(나)</b>의 분류이다.</blockquote>",
+    "choices": [
+      "(가) 플린(Flynn), (나) 펭(Feng)",
+      "(가) 펭(Feng), (나) 플린(Flynn)",
+      "(가) 암달(Amdahl), (나) 폰 노이만(von Neumann)",
+      "(가) 핸들러(Händler), (나) 무어(Moore)"
+    ],
+    "answer": 0,
+    "okMsg": "명령어·데이터 스트림 기반 4분류는 플린(Flynn), 워드 길이×비트 슬라이스 기반 분류는 펭(Feng)입니다.",
+    "explanationHtml": "<b>플린(Flynn)</b>은 명령어/데이터 스트림 수로 SISD·SIMD·MISD·MIMD를 구분했고, <b>펭(Feng)</b>은 <code>(W, B)</code> 쌍으로 단어 직렬/병렬과 비트 직렬/병렬 조합(WSBS, WPBS, WSBP, WPBP)을 분류했습니다.",
+    "explainDiagram": "ca_flynn_feng",
+    "id": "CA-388"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "10진수 <code>219.625<sub>(10)</sub></code>을 2진수와 16진수로 각각 바르게 변환한 것은?",
+    "choices": [
+      "<code>11011011.110<sub>(2)</sub></code>, <code>DB.C<sub>(16)</sub></code>",
+      "<code>11010111.101<sub>(2)</sub></code>, <code>D7.A<sub>(16)</sub></code>",
+      "<code>11011011.101<sub>(2)</sub></code>, <code>DB.A<sub>(16)</sub></code>",
+      "<code>11011011.101<sub>(2)</sub></code>, <code>DB.5<sub>(16)</sub></code>"
+    ],
+    "answer": 2,
+    "okMsg": "219 = 11011011(2) = DB(16), 0.625 = 0.101(2) = 0.A(16)입니다.",
+    "explanationHtml": "정수부 <code>219 = 128 + 64 + 16 + 8 + 2 + 1 = 1101 1011<sub>(2)</sub></code>이며 4비트씩 묶으면 <code>1101=D</code>, <code>1011=B</code>이므로 <code>DB<sub>(16)</sub></code>입니다. 소수부 <code>0.625 = 0.5 + 0.125 = 0.101<sub>(2)</sub></code>이며 소수점 아래 4비트 <code>1010<sub>(2)</sub> = 10 = A<sub>(16)</sub></code>이므로 <code>DB.A<sub>(16)</sub></code>입니다.",
+    "id": "CA-389"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "10진수 <code>-54</code>를 8비트 <b>1의 보수</b> 표현과 <b>2의 보수</b> 표현으로 각각 순서대로 바르게 나타낸 것은?",
+    "choices": [
+      "<code>11001010</code>, <code>11001001</code>",
+      "<code>10110110</code>, <code>11001010</code>",
+      "<code>11001000</code>, <code>11001001</code>",
+      "<code>11001001</code>, <code>11001010</code>"
+    ],
+    "answer": 3,
+    "okMsg": "+54 = 00110110이므로 1의 보수는 비트 반전한 11001001, 2의 보수는 여기에 1을 더한 11001010입니다.",
+    "explanationHtml": "먼저 <code>+54 = 32 + 16 + 4 + 2 = 00110110<sub>(2)</sub></code>입니다. 모든 비트를 반전하면 1의 보수 <code>11001001</code>이 되고, 여기에 <code>1</code>을 더하면 2의 보수 <code>11001010</code>이 됩니다. 참고로 <code>10110110</code>은 부호화 크기(Sign-Magnitude) 표현입니다.",
+    "id": "CA-390"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 5강 계산",
+    "stemHtml": "8비트 부호 있는 2의 보수 레지스터 <code>R1 = 00110101</code>(+53), <code>R2 = 01001110</code>(+78)에 대하여 뺄셈 마이크로연산 <code>R1 ← R1 + R2' + 1</code>을 수행했을 때, 8비트 결과와 상태 플래그 <code>(C, V, Z, S)</code>로 옳은 것은?",
+    "choices": [
+      "결과 <code>11100111</code>, <code>(C=0, V=0, Z=0, S=1)</code>",
+      "결과 <code>11100111</code>, <code>(C=1, V=0, Z=0, S=1)</code>",
+      "결과 <code>11100111</code>, <code>(C=0, V=1, Z=0, S=1)</code>",
+      "결과 <code>11100110</code>, <code>(C=0, V=0, Z=0, S=1)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "53 - 78 = -25(11100111)이며, 최상위 자리올림 C=0, 오버플로 없음 V=0, 0 아님 Z=0, 음수 S=1입니다.",
+    "explanationHtml": "<code>R2' = 10110001</code>, <code>R2' + 1 = 10110010</code>(-78)입니다. <code>00110101 + 10110010 = 11100111</code>(-25)이 되며, MSB로 들어오는 캐리(<code>C<sub>7</sub>=0</code>)와 나가는 캐리(<code>C<sub>8</sub>=0</code>)가 같으므로 <code>C=0</code>, <code>V = C<sub>7</sub> ⊕ C<sub>8</sub> = 0</code>, 결과가 0이 아니므로 <code>Z=0</code>, 부호 비트가 1이므로 <code>S=1</code>입니다.",
+    "id": "CA-391"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 5강 계산",
+    "stemHtml": "8비트 부호 있는 2의 보수 레지스터 <code>R1 = 01011010</code>(+90), <code>R2 = 11001100</code>(-52)에 대하여 뺄셈 마이크로연산 <code>R1 ← R1 + R2' + 1</code>을 수행했을 때, 8비트 결과와 상태 플래그 <code>(C, V, Z, S)</code>로 옳은 것은?",
+    "choices": [
+      "결과 <code>10001110</code>, <code>(C=0, V=0, Z=0, S=1)</code>",
+      "결과 <code>10001110</code>, <code>(C=0, V=1, Z=0, S=1)</code>",
+      "결과 <code>10001110</code>, <code>(C=1, V=1, Z=0, S=1)</code>",
+      "결과 <code>10001101</code>, <code>(C=0, V=1, Z=0, S=1)</code>"
+    ],
+    "answer": 1,
+    "okMsg": "+90 - (-52) = +142는 8비트 부호 범위(+127)를 초과하므로 오버플로 V=1이 발생합니다.",
+    "explanationHtml": "<code>R2' = 00110011</code>, <code>R2' + 1 = 00110100</code>(+52)입니다. <code>01011010 + 00110100 = 10001110</code>이 되며, MSB로 들어오는 캐리 <code>C<sub>7</sub>=1</code>, 밖으로 나가는 캐리 <code>C<sub>8</sub>=0</code>이므로 <code>C=0</code>, <code>V = 1 ⊕ 0 = 1</code>(양수+양수=음수 꼴로 오버플로), <code>Z=0</code>, <code>S=1</code>입니다.",
+    "id": "CA-392"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "논리함수 <code>F = ((A' + B)' + (A · B'))'</code>을 드모르간 정리와 불대수 법칙으로 가장 간단히 간소화한 식은?",
+    "choices": [
+      "<code>A · B'</code>",
+      "<code>A' + B</code>",
+      "<code>A + B'</code>",
+      "<code>A' · B</code>"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 항 (A'+B)' = A·B'이므로 중복 제거 후 드모르간 정리를 적용하면 A' + B가 됩니다.",
+    "explanationHtml": "먼저 <code>(A' + B)' = A · B'</code>입니다. 따라서 <code>F = (A·B' + A·B')'</code>가 되고, 멱등법칙(<code>X + X = X</code>)에 의해 <code>F = (A · B')'</code>입니다. 다시 드모르간 정리를 적용하면 <code>A' + B</code>가 됩니다.",
+    "id": "CA-393"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "3변수 논리함수 <code>F(A, B, C) = Σm(1, 3, 4, 5, 6, 7)</code>을 카르노맵(K-Map)으로 간소화한 최소 곱의 합(SOP)은?",
+    "choices": [
+      "<code>A + B</code>",
+      "<code>A·B + C</code>",
+      "<code>A + C</code>",
+      "<code>A' + C</code>"
+    ],
+    "answer": 2,
+    "okMsg": "최소항 {4,5,6,7} 묶음은 A, {1,3,5,7} 묶음은 C이므로 간소화 결과는 A + C입니다.",
+    "explanationHtml": "3변수 카르노맵에서 <code>m(4, 5, 6, 7)</code> 4칸을 묶으면 <code>B, C</code>가 소거되어 <code>A</code>가 되고, <code>m(1, 3, 5, 7)</code> 4칸을 묶으면 <code>A, B</code>가 소거되어 <code>C</code>가 됩니다. 따라서 최소식은 <code>A + C</code>입니다.",
+    "id": "CA-394"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "4변수 논리함수 <code>F(A, B, C, D) = Σm(0, 2, 5, 7, 8, 10, 13, 15)</code>을 카르노맵(K-Map)으로 간소화한 최소 곱의 합(SOP)은?",
+    "choices": [
+      "<code>A'C' + AC</code>",
+      "<code>B'D + BD'</code>",
+      "<code>A'D' + BD</code>",
+      "<code>B'D' + BD</code>"
+    ],
+    "answer": 3,
+    "okMsg": "네 모서리 묶음 m(0,2,8,10)=B'D'와 중앙 4칸 묶음 m(5,7,13,15)=BD의 합인 B'D' + BD입니다.",
+    "explanationHtml": "4변수 카르노맵에서 <code>m(0, 2, 8, 10)</code>은 <code>A, C</code>가 변하고 <code>B=0, D=0</code>으로 고정되므로 <code>B'D'</code>입니다. <code>m(5, 7, 13, 15)</code>는 <code>A, C</code>가 변하고 <code>B=1, D=1</code>로 고정되므로 <code>BD</code>입니다. 따라서 <code>F = B'D' + BD</code>(즉 <code>B ⊙ D</code>)입니다.",
+    "id": "CA-395"
+  },
+  {
+    "topic": "1. 개요·논리회로",
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "전가산기(Full Adder)의 입력이 <code>X = 1, Y = 0, C<sub>in</sub> = 1</code>일 때, 전가산기의 출력 합 <code>S</code>와 자리올림 <code>C<sub>out</sub></code>을 4×1 멀티플렉서(MUX)의 선택선 <code>(S<sub>1</sub> = S, S<sub>0</sub> = C<sub>out</sub>)</code>에 연결하였다. MUX의 데이터 입력이 <code>(I<sub>0</sub>, I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>) = (0, 1, 0, 1)</code>일 때, <code>(S, C<sub>out</sub>, MUX 출력)</code>은?",
+    "choices": [
+      "<code>(0, 1, 1)</code>",
+      "<code>(1, 0, 0)</code>",
+      "<code>(0, 1, 0)</code>",
+      "<code>(1, 1, 1)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "전가산기(1,0,1)의 출력은 S=0, Cout=1이며 선택선 (0,1)은 MUX 입력 I1=1을 선택합니다.",
+    "explanationHtml": "전가산기에서 <code>S = X ⊕ Y ⊕ C<sub>in</sub> = 1 ⊕ 0 ⊕ 1 = 0</code>이고, <code>C<sub>out</sub> = XY + C<sub>in</sub>(X ⊕ Y) = 0 + 1·1 = 1</code>입니다. 따라서 MUX 선택선은 <code>(S<sub>1</sub>, S<sub>0</sub>) = (0, 1)<sub>(2)</sub> = 1</code>이 되어 <code>I<sub>1</sub> = 1</code>이 출력됩니다.",
+    "id": "CA-396"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "다음 0-주소(스택 구조) 명령어 프로그램을 <code>A = 6, B = 4, C = 9, D = 2</code> 조건으로 실행할 때, 최종적으로 <code>X</code>에 저장되는 값과 실행 중 스택의 최대 깊이(저장된 최대 원소 수)는?<br><blockquote><code>PUSH A → PUSH B → ADD → PUSH C → PUSH D → SUB → MUL → POP X</code></blockquote>",
+    "choices": [
+      "<code>X = 70</code>, 최대 스택 깊이 <code>4</code>",
+      "<code>X = 56</code>, 최대 스택 깊이 <code>3</code>",
+      "<code>X = 110</code>, 최대 스택 깊이 <code>2</code>",
+      "<code>X = 70</code>, 최대 스택 깊이 <code>3</code>"
+    ],
+    "answer": 3,
+    "okMsg": "스택 추적 결과 X = (6+4)×(9-2) = 70이며, PUSH D 직후 [10, 9, 2]로 최대 깊이 3에 도달합니다.",
+    "explanationHtml": "스택 변화를 순서대로 추적하면 <code>[6] → [6, 4] → [10] → [10, 9] → [10, 9, 2]</code>(최대 깊이 3) <code>→ [10, 7] → [70] → []</code>(<code>X=70</code>)입니다. <code>SUB</code>는 나중에 넣은 <code>D(2)</code>를 <code>C(9)</code>에서 빼므로 <code>9 - 2 = 7</code>입니다.",
+    "id": "CA-397"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "다음 1-주소(누산기 AC 기반) 명령어 프로그램을 <code>A = 15, B = 6, C = 4, D = 7</code> 조건으로 실행할 때, 최종적으로 <code>X</code>에 저장되는 값은?<br><blockquote><code>LOAD A → SUB B → STORE T → LOAD C → MUL T → ADD D → STORE X</code></blockquote>",
+    "choices": [
+      "<code>43</code>",
+      "<code>36</code>",
+      "<code>64</code>",
+      "<code>91</code>"
+    ],
+    "answer": 0,
+    "okMsg": "AC 추적 결과 T = 15-6 = 9, X = 4×9 + 7 = 43입니다.",
+    "explanationHtml": "누산기(AC) 값을 순서대로 추적하면 <code>LOAD A</code>(AC=15) → <code>SUB B</code>(AC=9) → <code>STORE T</code>(T=9) → <code>LOAD C</code>(AC=4) → <code>MUL T</code>(AC=36) → <code>ADD D</code>(AC=43) → <code>STORE X</code>(X=43)입니다. 수식으로는 <code>X = C × (A - B) + D</code>에 해당합니다.",
+    "id": "CA-398"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "수식 <code>X = (A + B) × (C - D)</code>를 아래와 같은 3-주소 명령어 3개로 구현하였다. <code>R1, R2</code>는 CPU 내부 레지스터이고 <code>A, B, C, D, X</code>는 주기억장치 오퍼랜드이며 각 명령어는 1워드 크기일 때, 이 프로그램 전체 실행 시 발생하는 <b>총 주기억장치 참조 횟수</b>(명령어 인출 + 데이터 읽기/쓰기)는?<br><blockquote><code>ADD R1, A, B</code><br><code>SUB R2, C, D</code><br><code>MUL X, R1, R2</code></blockquote>",
+    "choices": [
+      "<code>5</code>회",
+      "<code>8</code>회",
+      "<code>9</code>회",
+      "<code>12</code>회"
+    ],
+    "answer": 1,
+    "okMsg": "명령어 인출 3회 + 메모리 읽기 4회(A,B,C,D) + 메모리 쓰기 1회(X) = 총 8회입니다.",
+    "explanationHtml": "CPU 내부 레지스터(<code>R1, R2</code>) 접근은 주기억장치 참조에 포함되지 않습니다.<br>• <code>ADD R1, A, B</code>: 명령어 인출 1 + <code>A, B</code> 읽기 2 = 3회<br>• <code>SUB R2, C, D</code>: 명령어 인출 1 + <code>C, D</code> 읽기 2 = 3회<br>• <code>MUL X, R1, R2</code>: 명령어 인출 1 + <code>X</code> 쓰기 1 = 2회<br>따라서 총 <code>3 + 3 + 2 = 8</code>회입니다.",
+    "id": "CA-399"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "아래 주기억장치 상태에서 200번지의 <code>LOAD 400</code> 명령어(오퍼랜드 주소 필드 = <code>400</code>)를 실행할 때, <b>직접(Direct) 주소지정방식</b>과 <b>간접(Indirect) 주소지정방식</b>으로 누산기(AC)에 적재되는 값을 순서대로 고르면?<table class=\"cs-table\"><thead><tr><th>주소</th><th>200</th><th>400</th><th>500</th><th>820</th></tr></thead><tbody><tr><td><b>기억 내용</b></td><td>LOAD 400</td><td>500</td><td>820</td><td>990</td></tr></tbody></table>",
+    "choices": [
+      "직접: <code>400</code>, 간접: <code>500</code>",
+      "직접: <code>500</code>, 간접: <code>990</code>",
+      "직접: <code>500</code>, 간접: <code>820</code>",
+      "직접: <code>820</code>, 간접: <code>990</code>"
+    ],
+    "answer": 2,
+    "okMsg": "직접 주소지정은 M[400]=500을, 간접 주소지정은 EA=M[400]=500이므로 M[500]=820을 적재합니다.",
+    "explanationHtml": "• <b>직접 주소지정</b>: <code>EA = 400</code> → <code>AC ← M[400] = 500</code><br>• <b>간접 주소지정</b>: <code>EA = M[400] = 500</code> → <code>AC ← M[500] = 820</code><br>간접 주소지정은 유효주소를 얻기 위해 메모리를 한 번 더 참조합니다.",
+    "id": "CA-400"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "레지스터 <code>R1 = 450</code>이고 아래 주기억장치 상태일 때, 오퍼랜드 필드가 <code>450</code>(또는 <code>R1</code>)인 적재 명령을 <b>즉시(Immediate) 주소지정방식</b>(오퍼랜드 <code>450</code>)과 <b>레지스터 간접(Register Indirect) 주소지정방식</b>(레지스터 <code>R1</code>)으로 각각 실행했을 때 AC에 적재되는 값은?<table class=\"cs-table\"><thead><tr><th>주소</th><th>450</th><th>730</th><th>910</th></tr></thead><tbody><tr><td><b>기억 내용</b></td><td>730</td><td>910</td><td>120</td></tr></tbody></table>",
+    "choices": [
+      "즉시: <code>450</code>, 레지스터 간접: <code>910</code>",
+      "즉시: <code>730</code>, 레지스터 간접: <code>910</code>",
+      "즉시: <code>730</code>, 레지스터 간접: <code>450</code>",
+      "즉시: <code>450</code>, 레지스터 간접: <code>730</code>"
+    ],
+    "answer": 3,
+    "okMsg": "즉시 주소지정은 오퍼랜드 값 450 자체를 적재하고, 레지스터 간접은 EA=R1=450이므로 M[450]=730을 적재합니다.",
+    "explanationHtml": "• <b>즉시 주소지정</b>: 명령어의 오퍼랜드 필드 자체가 데이터이므로 메모리 참조 없이 <code>AC ← 450</code>입니다.<br>• <b>레지스터 간접 주소지정</b>: 레지스터 <code>R1</code>의 값이 유효주소(<code>EA = 450</code>)가 되어 <code>AC ← M[450] = 730</code>이 적재됩니다.",
+    "id": "CA-401"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "아래 메모리에서 <code>300</code>번지와 <code>301</code>번지에 걸쳐 저장된 <b>2워드 크기</b>의 <b>PC 상대(Relative) 주소지정</b> 명령어(변위 <code>+48</code>)를 인출하여 실행할 때, 유효주소(EA)와 AC에 적재되는 값은?<table class=\"cs-table\"><thead><tr><th>주소</th><th>300</th><th>301</th><th>348</th><th>349</th><th>350</th><th>352</th></tr></thead><tbody><tr><td><b>기억 내용</b></td><td>LOAD (PC상대)</td><td>+48</td><td>510</td><td>575</td><td>640</td><td>710</td></tr></tbody></table>",
+    "choices": [
+      "<code>EA = 350</code>, <code>AC = 640</code>",
+      "<code>EA = 348</code>, <code>AC = 510</code>",
+      "<code>EA = 349</code>, <code>AC = 575</code>",
+      "<code>EA = 352</code>, <code>AC = 710</code>"
+    ],
+    "answer": 0,
+    "okMsg": "2워드 명령어 인출 후 PC는 다음 명령어 주소 302가 되므로 EA = 302 + 48 = 350, AC = M[350] = 640입니다.",
+    "explanationHtml": "PC 상대 주소지정에서 기준이 되는 PC 값은 <b>현재 명령어 인출이 끝난 뒤 증가된 다음 명령어의 주소</b>입니다. 300~301번지의 2워드 명령어를 인출하면 <code>PC = 302</code>가 되므로 <code>EA = 302 + 48 = 350</code>이고, <code>AC ← M[350] = 640</code>입니다.",
+    "id": "CA-402"
+  },
+  {
+    "topic": "2. 명령어·주소지정방식",
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "인덱스 레지스터 <code>XR = 30</code>, 베이스 레지스터 <code>BR = 500</code>이고 명령어의 주소(변위) 필드가 <code>120</code>일 때, 아래 주기억장치에서 <b>인덱스(Indexed) 주소지정방식</b>과 <b>베이스 레지스터(Base-Register) 주소지정방식</b>으로 AC에 적재되는 값을 순서대로 고르면?<table class=\"cs-table\"><thead><tr><th>주소</th><th>120</th><th>150</th><th>500</th><th>620</th><th>650</th></tr></thead><tbody><tr><td><b>기억 내용</b></td><td>410</td><td>880</td><td>700</td><td>940</td><td>990</td></tr></tbody></table>",
+    "choices": [
+      "인덱스: <code>410</code>, 베이스 레지스터: <code>700</code>",
+      "인덱스: <code>880</code>, 베이스 레지스터: <code>940</code>",
+      "인덱스: <code>880</code>, 베이스 레지스터: <code>990</code>",
+      "인덱스: <code>940</code>, 베이스 레지스터: <code>880</code>"
+    ],
+    "answer": 1,
+    "okMsg": "인덱스는 EA = 120 + 30 = 150(값 880), 베이스 레지스터는 EA = 500 + 120 = 620(값 940)입니다.",
+    "explanationHtml": "• <b>인덱스 주소지정</b>: <code>EA = 주소필드 + XR = 120 + 30 = 150</code> → <code>AC ← M[150] = 880</code><br>• <b>베이스 레지스터 주소지정</b>: <code>EA = BR + 변위 = 500 + 120 = 620</code> → <code>AC ← M[620] = 940</code>",
+    "id": "CA-403"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "내부 레지스터가 <b>8개</b>(<code>R1~R8</code>, 외부 입출력 경로 포함)이고, ALU 연산이 <b>16종류</b>, 시프터 연산이 <b>4종류</b>인 처리장치에서 제어단어 <code>[A | B | D | F | H]</code>의 총 비트 수는?",
+    "choices": [
+      "<code>18</code>비트",
+      "<code>15</code>비트",
+      "<code>17</code>비트",
+      "<code>20</code>비트"
+    ],
+    "answer": 0,
+    "okMsg": "외부 입출력(1)을 포함해 8+1=9가지 선택이 필요하므로 A, B, D는 각 4비트! 4+4+4+4+2 = 18비트입니다.",
+    "explanationHtml": "레지스터 <code>R=8</code>개에 외부 입력/출력 경로 1개를 더하면 <code>8 + 1 = 9</code>가지를 구분해야 하므로 <code>A, B, D</code>는 각각 <code>⌈log<sub>2</sub> 9⌉ = 4</code>비트입니다. <code>F = ⌈log<sub>2</sub> 16⌉ = 4</code>비트, <code>H = ⌈log<sub>2</sub> 4⌉ = 2</code>비트이므로 총 <code>4 + 4 + 4 + 4 + 2 = 18</code>비트입니다.",
+    "id": "CA-404"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "내부 레지스터가 <b>16개</b>(외부 입출력 경로 포함), ALU 연산이 <b>12종류</b>, 시프터 연산이 <b>6종류</b>인 처리장치에서 제어단어 <code>[A | B | D | F | H]</code>의 총 비트 수는?",
+    "choices": [
+      "<code>19</code>비트",
+      "<code>22</code>비트",
+      "<code>21</code>비트",
+      "<code>23</code>비트"
+    ],
+    "answer": 1,
+    "okMsg": "16+1=17가지이므로 A, B, D는 각 5비트, F=4비트, H=3비트로 총 5+5+5+4+3 = 22비트입니다.",
+    "explanationHtml": "<code>A, B, D</code> 각 필드는 외부 입출력을 포함해 <code>16 + 1 = 17</code>가지를 표현해야 하므로 <code>⌈log<sub>2</sub> 17⌉ = 5</code>비트씩 필요합니다. ALU는 <code>⌈log<sub>2</sub> 12⌉ = 4</code>비트, 시프터는 <code>⌈log<sub>2</sub> 6⌉ = 3</code>비트이므로 총 <code>5×3 + 4 + 3 = 22</code>비트입니다.",
+    "id": "CA-405"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "내부 레지스터가 <b>32개</b>(외부 입출력 경로 포함), ALU 연산이 <b>20종류</b>, 시프터 연산이 <b>8종류</b>인 처리장치에서 제어단어 <code>[A | B | D | F | H]</code>의 총 비트 수는?",
+    "choices": [
+      "<code>23</code>비트",
+      "<code>25</code>비트",
+      "<code>26</code>비트",
+      "<code>27</code>비트"
+    ],
+    "answer": 2,
+    "okMsg": "32+1=33가지이므로 A, B, D 각 6비트, F=5비트(20종), H=3비트(8종)로 총 6+6+6+5+3 = 26비트입니다.",
+    "explanationHtml": "<code>R + 1 = 33</code>이므로 <code>A, B, D</code>는 각각 <code>⌈log<sub>2</sub> 33⌉ = 6</code>비트입니다. <code>F = ⌈log<sub>2</sub> 20⌉ = 5</code>비트, <code>H = ⌈log<sub>2</sub> 8⌉ = 3</code>비트이므로 총 <code>6×3 + 5 + 3 = 26</code>비트입니다.",
+    "id": "CA-406"
+  },
+  {
+    "topic": "3. 처리장치·마이크로연산",
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "내부 레지스터가 <b>64개</b>(외부 입출력 경로 포함), ALU 연산이 <b>32종류</b>, 시프터 연산이 <b>4종류</b>인 처리장치에서 제어단어 <code>[A | B | D | F | H]</code>의 총 비트 수는?",
+    "choices": [
+      "<code>25</code>비트",
+      "<code>27</code>비트",
+      "<code>30</code>비트",
+      "<code>28</code>비트"
+    ],
+    "answer": 3,
+    "okMsg": "64+1=65가지이므로 A, B, D 각 7비트, F=5비트, H=2비트로 총 7+7+7+5+2 = 28비트입니다.",
+    "explanationHtml": "<code>R + 1 = 65</code>이므로 <code>A, B, D</code>는 각각 <code>⌈log<sub>2</sub> 65⌉ = 7</code>비트입니다. <code>F = ⌈log<sub>2</sub> 32⌉ = 5</code>비트, <code>H = ⌈log<sub>2</sub> 4⌉ = 2</code>비트이므로 총 <code>7×3 + 5 + 2 = 28</code>비트입니다.",
+    "id": "CA-407"
+  },
+  {
+    "topic": "4. 제어장치·마이크로프로그램",
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "마이크로프로그램 제어기의 제어기억장치(Control ROM)에 최대 <b>64개</b>의 마이크로명령어를 저장할 수 있고, 처리장치 제어단어 <code>CW = 18</code>비트, 분기 제어(Load) <code>1</code>비트, 상태조건 <b>8종</b> 선택 필드(<code>S</code>), 다음 주소 필드(<code>k</code>)로 구성될 때, 제어 ROM의 규격(워드 수 × 단어 비트 수)은?",
+    "choices": [
+      "<code>64 × 22</code>비트",
+      "<code>64 × 28</code>비트",
+      "<code>64 × 27</code>비트",
+      "<code>64 × 30</code>비트"
+    ],
+    "answer": 1,
+    "okMsg": "k=6(2^6=64), S=3(8종)이므로 단어 길이는 18 + 1 + 3 + 6 = 28비트, 규격은 64 × 28비트입니다.",
+    "explanationHtml": "마이크로명령어 64개를 주소지정하려면 <code>k = log<sub>2</sub> 64 = 6</code>비트가 필요하고, 상태조건 8종은 <code>S = log<sub>2</sub> 8 = 3</code>비트입니다. 따라서 1워드 길이 = <code>CW + 1 + S + k = 18 + 1 + 3 + 6 = 28</code>비트이며 ROM 규격은 <code>64 × 28</code>비트입니다.",
+    "id": "CA-408"
+  },
+  {
+    "topic": "4. 제어장치·마이크로프로그램",
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "제어주소레지스터(CAR)가 <b>8비트</b>이고, 각 마이크로명령어가 제어단어 <code>CW = 20</code>비트, 분기 제어 <code>1</code>비트, 상태조건 <b>16종</b> 선택 필드, 다음 주소 필드로 구성될 때, 이 제어 ROM의 총 비트 용량은?",
+    "choices": [
+      "<code>6,400</code>비트 (<code>800</code>바이트)",
+      "<code>8,192</code>비트 (<code>1,024</code>바이트)",
+      "<code>8,448</code>비트 (<code>1,056</code>바이트)",
+      "<code>8,704</code>비트 (<code>1,088</code>바이트)"
+    ],
+    "answer": 2,
+    "okMsg": "워드 수 2^8=256, 단어 길이 20+1+4+8=33비트이므로 총 256 × 33 = 8,448비트(1,056바이트)입니다.",
+    "explanationHtml": "<code>k = 8</code>이므로 워드 수는 <code>2<sup>8</sup> = 256</code>개, 상태조건 16종이므로 <code>S = log<sub>2</sub> 16 = 4</code>비트입니다. 1워드 길이는 <code>20 + 1 + 4 + 8 = 33</code>비트이므로 총 용량은 <code>256 × 33 = 8,448</code>비트(= <code>1,056</code>바이트)입니다.",
+    "id": "CA-409"
+  },
+  {
+    "topic": "4. 제어장치·마이크로프로그램",
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "내부 레지스터 <b>7개</b>(외부 입출력 포함), ALU 연산 <b>16종</b>, 시프터 <b>4종</b>인 처리장치를 제어하기 위해, 마이크로명령어 최대 <b>128개</b>, 상태조건 <b>4종</b>, 분기 제어 <code>1</code>비트를 포함하는 마이크로프로그램 제어 ROM을 설계할 때, ROM의 규격과 총 비트 용량은?",
+    "choices": [
+      "<code>128 × 28</code>비트 (총 <code>3,584</code>비트)",
+      "<code>128 × 24</code>비트 (총 <code>3,072</code>비트)",
+      "<code>128 × 23</code>비트 (총 <code>2,944</code>비트)",
+      "<code>128 × 25</code>비트 (총 <code>3,200</code>비트)"
+    ],
+    "answer": 3,
+    "okMsg": "CW = 3+3+3+4+2 = 15비트, k=7, S=2이므로 단어 길이 15+1+2+7 = 25비트, 총 128×25 = 3,200비트입니다.",
+    "explanationHtml": "먼저 <code>R = 7</code>이므로 <code>R + 1 = 8</code> → <code>A, B, D</code>는 각 3비트, <code>F = 4</code>비트, <code>H = 2</code>비트로 <code>CW = 15</code>비트입니다. 128워드이므로 <code>k = 7</code>, 상태조건 4종이므로 <code>S = 2</code>가 되어 단어 길이 = <code>15 + 1 + 2 + 7 = 25</code>비트, 총 용량은 <code>128 × 25 = 3,200</code>비트입니다.",
+    "id": "CA-410"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[워크북·계산] 8강 계산",
+    "stemHtml": "주기억장치의 용량이 <b>1M × 32비트</b>이고 1워드가 1개의 명령어 길이에 해당하는 컴퓨터에서, <code>(MAR, PC, MBR, IR)</code>의 비트 수를 순서대로 바르게 나열한 것은?",
+    "choices": [
+      "<code>(20, 20, 32, 32)</code>",
+      "<code>(20, 32, 20, 32)</code>",
+      "<code>(16, 16, 32, 32)</code>",
+      "<code>(32, 20, 32, 20)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "주소 공간 1M = 2^20이므로 주소를 담는 MAR·PC는 20비트, 워드를 담는 MBR·IR은 32비트입니다.",
+    "explanationHtml": "주기억장치 워드 수가 <code>1M = 2<sup>20</sup></code>개이므로 주소를 지정하는 <b>MAR</b>과 <b>PC</b>는 <code>20</code>비트입니다. 또한 1워드가 <code>32</code>비트이고 1명령어 = 1워드이므로 데이터·명령어를 저장하는 <b>MBR</b>과 <b>IR</b>은 <code>32</code>비트입니다.",
+    "id": "CA-411"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "4단계(<code>k = 4</code>) 명령어 파이프라인 프로세서에서 해저드 없이 <code>n = 100</code>개의 명령어를 연속 실행할 때 소요되는 <b>총 클럭 수</b>와 비파이프라인 방식(명령어당 4클럭) 대비 <b>속도향상률(Speedup)</b>은? (소수점 셋째 자리에서 반올림)",
+    "choices": [
+      "<code>104</code>클럭, 약 <code>3.85</code>배",
+      "<code>103</code>클럭, 약 <code>3.88</code>배",
+      "<code>100</code>클럭, <code>4.00</code>배",
+      "<code>103</code>클럭, 약 <code>3.96</code>배"
+    ],
+    "answer": 1,
+    "okMsg": "총 클럭 수는 k+(n-1) = 4+99 = 103클럭, 속도향상률은 400 / 103 ≈ 3.88배입니다.",
+    "explanationHtml": "파이프라인 총 클럭 수는 <code>k + (n - 1) = 4 + (100 - 1) = 103</code>클럭입니다. 비파이프라인 실행에는 <code>4 × 100 = 400</code>클럭이 걸리므로 속도향상률 <code>S = 400 / 103 ≈ 3.883</code> → 약 <code>3.88</code>배입니다.",
+    "explainDiagram": "ca_pipeline_4",
+    "id": "CA-412"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "5단계 파이프라인의 각 단계 처리 시간이 <code>IF = 18ns, ID = 22ns, EX = 25ns, MEM = 20ns, WB = 15ns</code>이고, 단계 간 파이프라인 레지스터(래치) 지연이 <code>5ns</code>일 때, <b>1클럭 주기</b>와 해저드 없이 <code>n = 50</code>개 명령어를 실행하는 <b>총 실행시간</b>은?",
+    "choices": [
+      "클럭 주기 <code>25ns</code>, 총 실행시간 <code>1,350ns</code>",
+      "클럭 주기 <code>30ns</code>, 총 실행시간 <code>1,500ns</code>",
+      "클럭 주기 <code>30ns</code>, 총 실행시간 <code>1,620ns</code>",
+      "클럭 주기 <code>30ns</code>, 총 실행시간 <code>1,650ns</code>"
+    ],
+    "answer": 2,
+    "okMsg": "클럭 주기 = max(단계)+래치 = 25+5 = 30ns, 총 클럭 수 = 5+(50-1) = 54클럭이므로 54 × 30 = 1,620ns입니다.",
+    "explanationHtml": "파이프라인 1클럭 주기는 가장 느린 단계에 래치 지연을 더한 <code>max(18, 22, 25, 20, 15) + 5 = 30ns</code>입니다. 50개 명령어 실행에 필요한 클럭 수는 <code>5 + (50 - 1) = 54</code>클럭이므로 총 시간은 <code>54 × 30ns = 1,620ns</code>입니다.",
+    "explainDiagram": "ca_pipeline_4",
+    "id": "CA-413"
+  },
+  {
+    "topic": "5. CPU·파이프라인·RISC",
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "이상적인 기본 CPI가 <code>1.0</code>인 파이프라인 프로세서에서 전체 명령어 중 분기 명령어 비율이 <b>20%</b>, 분기 명령어 중 실제로 분기가 발생하는(Taken) 비율이 <b>60%</b>이며, 분기 발생 시 <b>3클럭</b>의 스톨(지연)이 발생한다면 이 프로세서의 <b>유효 CPI</b>는?",
+    "choices": [
+      "<code>1.60</code>",
+      "<code>1.24</code>",
+      "<code>1.18</code>",
+      "<code>1.36</code>"
+    ],
+    "answer": 3,
+    "okMsg": "유효 CPI = 1.0 + (0.20 × 0.60 × 3) = 1.0 + 0.36 = 1.36입니다.",
+    "explanationHtml": "분기 해저드에 의한 명령어당 평균 지연 클럭 수는 <code>분기 비율 × 분기 발생 확률 × 지연 클럭 = 0.20 × 0.60 × 3 = 0.36</code>입니다. 따라서 <code>유효 CPI = 1.0 + 0.36 = 1.36</code>입니다.",
+    "id": "CA-414"
+  },
+  {
+    "topic": "6. 기억장치·캐시·가상메모리",
+    "source": "[워크북·계산] 10강 계산",
+    "stemHtml": "주기억장치 주소가 <b>32비트</b>(바이트 주소지정)이고, 캐시 데이터 용량이 <b>64KB</b>, 블록(라인) 크기가 <b>32B</b>인 <b>직접 사상(Direct Mapping)</b> 캐시에서 주소 분할 <code>(Tag, Index, Offset)</code>의 비트 수는?",
+    "choices": [
+      "<code>(15, 12, 5)</code>",
+      "<code>(16, 10, 6)</code>",
+      "<code>(16, 11, 5)</code>",
+      "<code>(17, 10, 5)</code>"
+    ],
+    "answer": 2,
+    "okMsg": "Offset=log2(32)=5, 라인 수=64KB/32B=2048(Index=11), Tag=32-11-5=16비트입니다.",
+    "explanationHtml": "• <code>Offset = log<sub>2</sub>(32B) = 5</code>비트<br>• 캐시 라인 수 = <code>64KB / 32B = 2<sup>16</sup> / 2<sup>5</sup> = 2<sup>11</sup></code> → <code>Index = 11</code>비트<br>• <code>Tag = 32 - 11 - 5 = 16</code>비트입니다.",
+    "explainDiagram": "ca_cache_map",
+    "id": "CA-415"
+  },
+  {
+    "topic": "6. 기억장치·캐시·가상메모리",
+    "source": "[워크북·계산] 10강 계산",
+    "stemHtml": "주기억장치 주소가 <b>24비트</b>(바이트 주소지정)이고, 캐시 용량이 <b>16KB</b>, 블록 크기가 <b>64B</b>인 <b>4-way 집합연관(Set-Associative)</b> 캐시에서 주소 분할 <code>(Tag, Set, Offset)</code>의 비트 수는?",
+    "choices": [
+      "<code>(10, 8, 6)</code>",
+      "<code>(11, 7, 6)</code>",
+      "<code>(12, 8, 4)</code>",
+      "<code>(12, 6, 6)</code>"
+    ],
+    "answer": 3,
+    "okMsg": "Offset=6비트, 총 블록 256개 ÷ 4-way = 64집합(Set=6비트), Tag=24-6-6=12비트입니다.",
+    "explanationHtml": "• <code>Offset = log<sub>2</sub>(64B) = 6</code>비트<br>• 총 블록 수 = <code>16KB / 64B = 256</code>개, 4-way이므로 집합 수 = <code>256 / 4 = 64 = 2<sup>6</sup></code> → <code>Set = 6</code>비트<br>• <code>Tag = 24 - 6 - 6 = 12</code>비트입니다.",
+    "explainDiagram": "ca_cache_map",
+    "id": "CA-416"
+  },
+  {
+    "topic": "6. 기억장치·캐시·가상메모리",
+    "source": "[워크북·계산] 10강 계산",
+    "stemHtml": "캐시 적중률 <code>h = 0.95</code>, 캐시 접근시간 <code>T<sub>c</sub> = 4ns</code>, 미스 시 주기억장치 접근시간 <code>T<sub>m</sub> = 84ns</code>일 때, 평균 메모리 접근시간 <code>AMAT = h·T<sub>c</sub> + (1 - h)·T<sub>m</sub></code>은?",
+    "choices": [
+      "<code>8.0ns</code>",
+      "<code>8.2ns</code>",
+      "<code>6.4ns</code>",
+      "<code>12.0ns</code>"
+    ],
+    "answer": 0,
+    "okMsg": "AMAT = 0.95 × 4 + 0.05 × 84 = 3.8 + 4.2 = 8.0ns입니다.",
+    "explanationHtml": "주어진 식에 대입하면 <code>AMAT = 0.95 × 4ns + (1 - 0.95) × 84ns = 3.8ns + 4.2ns = 8.0ns</code>입니다. 적중률이 95%로 높아 주기억장치 단독(84ns)보다 10배 이상 빠른 평균 접근시간을 얻습니다.",
+    "explainDiagram": "ca_mem_hierarchy",
+    "id": "CA-417"
+  },
+  {
+    "topic": "6. 기억장치·캐시·가상메모리",
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "가상주소 공간이 <b>4GB</b>(32비트 바이트 주소), 물리적 주기억장치가 <b>512MB</b>, 페이지 크기가 <b>4KB</b>인 페이징 가상메모리 시스템에서 <code>(가상 페이지 번호 비트 수, 페이지 오프셋 비트 수, 물리 프레임 수)</code>는?",
+    "choices": [
+      "<code>(20비트, 12비트, 65,536개)</code>",
+      "<code>(20비트, 12비트, 131,072개)</code>",
+      "<code>(22비트, 10비트, 131,072개)</code>",
+      "<code>(17비트, 12비트, 131,072개)</code>"
+    ],
+    "answer": 1,
+    "okMsg": "4KB 페이지 → 오프셋 12비트, 가상 페이지 번호 = 32-12 = 20비트, 물리 프레임 수 = 512MB/4KB = 2^17 = 131,072개입니다.",
+    "explanationHtml": "• 페이지 크기 <code>4KB = 2<sup>12</sup>B</code> → <b>오프셋 12비트</b><br>• 가상주소 32비트 중 <b>가상 페이지 번호(VPN) = 32 - 12 = 20비트</b><br>• 물리 프레임 수 = <code>512MB / 4KB = 2<sup>29</sup> / 2<sup>12</sup> = 2<sup>17</sup> = 131,072</code>개(128K개)입니다.",
+    "id": "CA-418"
+  },
+  {
+    "topic": "7. 입출력·버스·DMA",
+    "source": "[워크북·계산] 13강 계산",
+    "stemHtml": "시스템 버스의 최대 대역폭이 <b>100MB/s</b>인 컴퓨터에서 전송 속도가 <b>10MB/s</b>인 디스크 장치가 <b>DMA 사이클 스틸링(Cycle Stealing)</b> 방식으로 <b>4MB</b> 데이터를 주기억장치로 전송할 때, <code>(DMA의 버스 점유율, 총 전송 소요 시간)</code>은?",
+    "choices": [
+      "버스 점유율 <code>10%</code>, 소요 시간 <code>0.4초(400ms)</code>",
+      "버스 점유율 <code>10%</code>, 소요 시간 <code>0.04초(40ms)</code>",
+      "버스 점유율 <code>25%</code>, 소요 시간 <code>0.4초(400ms)</code>",
+      "버스 점유율 <code>4%</code>, 소요 시간 <code>0.25초(250ms)</code>"
+    ],
+    "answer": 0,
+    "okMsg": "DMA 버스 점유율은 10/100 = 10%, 총 전송 시간은 4MB / (10MB/s) = 0.4초(400ms)입니다.",
+    "explanationHtml": "• <b>버스 점유율</b>: 디스크 전송률 <code>10MB/s</code> ÷ 버스 대역폭 <code>100MB/s</code> = <code>10%</code> (나머지 90% 사이클은 CPU가 버스 사용)<br>• <b>총 전송 시간</b>: <code>4MB ÷ 10MB/s = 0.4초 = 400ms</code>입니다.",
+    "explainDiagram": "ca_io_dma",
+    "id": "CA-419"
+  },
+  {
+    "topic": "9. 전범위·복합통합",
+    "source": "[워크북·계산] 15강 계산",
+    "stemHtml": "실행 명령어 수가 <code>10<sup>10</sup></code>개인 프로그램을 <b>200 MIPS</b> 성능의 단일 프로세서에서 실행할 때, 전체 실행시간 중 병렬화 가능한 비율이 <code>p = 0.8</code>(80%)이다. 이 프로그램을 <code>N = 8</code>개의 동일 프로세서로 병렬 실행할 때, 암달의 법칙(<code>S = 1 / ((1 - p) + p / N)</code>)에 의한 <code>(단일 실행시간, 속도향상률 S, 병렬 실행시간)</code>은?",
+    "choices": [
+      "단일 <code>50초</code>, <code>S = 4.00배</code>, 병렬 <code>12.5초</code>",
+      "단일 <code>50초</code>, <code>S ≈ 5.00배</code>, 병렬 <code>10초</code>",
+      "단일 <code>50초</code>, <code>S ≈ 3.33배</code>, 병렬 <code>15초</code>",
+      "단일 <code>20초</code>, <code>S ≈ 3.33배</code>, 병렬 <code>6초</code>"
+    ],
+    "answer": 2,
+    "okMsg": "단일 실행시간 10^10/(200×10^6) = 50초, S = 1/(0.2 + 0.1) ≈ 3.33배, 병렬 실행시간 50 / (10/3) = 15초입니다.",
+    "explanationHtml": "• <b>단일 실행시간</b>: <code>T<sub>1</sub> = 10<sup>10</sup> / (200 × 10<sup>6</sup>) = 50초</code><br>• <b>암달의 법칙 속도향상률</b>: <code>S = 1 / ((1 - 0.8) + 0.8 / 8) = 1 / (0.2 + 0.1) = 10/3 ≈ 3.33배</code><br>• <b>병렬 실행시간</b>: <code>T<sub>8</sub> = 50초 ÷ (10/3) = 15초</code>(순차 10초 + 병렬 40/8=5초)입니다.",
+    "id": "CA-420"
   }
 ];

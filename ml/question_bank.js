@@ -992,6 +992,117 @@ window.QUIZ_POOL = [
     "explanationHtml": "초기 할당 결과 <code>{2, 4}</code>는 c_1(3)에, <code>{10, 12, 14}</code>는 c_2(11)에 배정됩니다. 새 중심점은 <code>c_1' = (2+4)/2 = 3</code>, <code>c_2' = (10+12+14)/3 = 12</code>이며, <code>SSE = (2-3)²+(4-3)² + (10-12)²+(12-12)²+(14-12)² = 1+1+4+0+4 = 10</code>입니다."
   },
   {
+    "source": "[워크북·빈칸] 1강 보강",
+    "stemHtml": "머신러닝의 3대 학습 패러다임에 관한 다음 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 용어로 옳은 것은?<br><br>정답 레이블이 없는 데이터에서 숨겨진 군집이나 저차원 구조를 스스로 찾는 방식을 <strong>(가)</strong>이라 하며, 에이전트가 환경과 상호작용하며 시행착오를 통해 누적 보상을 최대화하는 정책을 찾는 방식을 <strong>(나)</strong>이라 한다.",
+    "choices": [
+      "(가) 지도학습, (나) 비지도학습",
+      "(가) 강화학습, (나) 지도학습",
+      "(가) 비지도학습, (나) 강화학습",
+      "(가) 비지도학습, (나) 지도학습"
+    ],
+    "answer": 2,
+    "okMsg": "레이블 없음 = 비지도학습, 환경·보상 기반 정책 학습 = 강화학습!",
+    "explanationHtml": "<strong>비지도학습(Unsupervised Learning)</strong>은 정답 레이블 없이 군집화·차원축소 등을 수행하며, <strong>강화학습(Reinforcement Learning)</strong>은 환경으로부터 받는 보상 신호를 최대화하는 행동 정책을 학습합니다."
+  },
+  {
+    "source": "[워크북·빈칸] 2강 보강",
+    "stemHtml": "베이즈 정리 <code>P(C|x) = P(x|C)P(C) / P(x)</code>의 각 항에 대한 명칭으로 <code>(가)</code>, <code>(나)</code>, <code>(다)</code>에 들어갈 말이 순서대로 옳게 짝지어진 것은?<br><br>• <code>P(C|x)</code>: 데이터 <code>x</code>가 관측된 뒤 갱신된 클래스 확률인 <strong>(가)</strong><br>• <code>P(x|C)</code>: 클래스 <code>C</code>가 주어졌을 때 데이터 <code>x</code>가 관측될 확률인 <strong>(나)</strong><br>• <code>P(C)</code>: 데이터를 보기 전에 알고 있는 클래스의 기본 발생 확률인 <strong>(다)</strong>",
+    "choices": [
+      "(가) 사후확률, (나) 우도(가능도), (다) 사전확률",
+      "(가) 사전확률, (나) 사후확률, (다) 우도(가능도)",
+      "(가) 우도(가능도), (나) 사전확률, (다) 사후확률",
+      "(가) 사후확률, (나) 사전확률, (다) 증거(Evidence)"
+    ],
+    "answer": 0,
+    "okMsg": "P(C|x)=사후확률(Posterior), P(x|C)=우도(Likelihood), P(C)=사전확률(Prior)!",
+    "explanationHtml": "베이즈 정리는 <strong>사후확률 ∝ 우도 × 사전확률</strong>의 구조로, 관측 증거 <code>x</code>를 반영해 사전 믿음을 사후 확률로 갱신합니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[워크북·빈칸] 1강 보강",
+    "stemHtml": "모델 복잡도와 일반화 오차의 관계(편향-분산 트레이드오프)에서 <code>(가)</code>, <code>(나)</code>에 들어갈 말로 옳은 것은?<br><br>모델이 지나치게 단순하여 데이터의 본질적인 패턴조차 학습하지 못하는 과소적합(Underfitting) 상태에서는 예측값이 참값에서 크게 벗어나는 <strong>(가)</strong>이(가) 높고, 훈련 데이터 변화에 따른 모델 변동 폭인 <strong>(나)</strong>은(는) 낮다.",
+    "choices": [
+      "(가) 분산(Variance), (나) 편향(Bias)",
+      "(가) 정규화(Regularization), (나) 잡음(Noise)",
+      "(가) 분산(Variance), (나) 일반화 오차",
+      "(가) 편향(Bias), (나) 분산(Variance)"
+    ],
+    "answer": 3,
+    "okMsg": "과소적합 = 높은 편향(Bias) + 낮은 분산(Variance)!",
+    "explanationHtml": "단순한 모델은 가정이 강해 <strong>편향(Bias)</strong>이 크지만 데이터 변화에 덜 흔들려 <strong>분산(Variance)</strong>이 작습니다. 반대로 지나치게 복잡한 과적합 모델은 편향이 낮고 분산이 높습니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[워크북·빈칸] 3강 보강",
+    "stemHtml": "선형회귀의 과적합을 방지하는 정규화(Regularization) 기법에 관한 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 용어로 옳은 것은?<br><br>손실함수에 가중치 절댓값의 합(<code>λΣ|w_j|</code>)을 더해 불필요한 특성의 가중치를 정확히 0으로 만들어 특징 선택 효과를 내는 기법은 <strong>(가)</strong>이고, 가중치 제곱합(<code>λΣw_j²</code>)을 더해 가중치 크기를 전반적으로 작게 축소하는 기법은 <strong>(나)</strong>이다.",
+    "choices": [
+      "(가) L2 정규화(Ridge), (나) L1 정규화(Lasso)",
+      "(가) L1 정규화(Lasso), (나) L2 정규화(Ridge)",
+      "(가) 드롭아웃(Dropout), (나) 조기종료(Early Stopping)",
+      "(가) 배치정규화(BatchNorm), (나) L1 정규화(Lasso)"
+    ],
+    "answer": 1,
+    "okMsg": "절댓값 합(희소 해·특징 선택) = L1(Lasso), 제곱합(가중치 축소) = L2(Ridge)!",
+    "explanationHtml": "<strong>L1 정규화(Lasso)</strong>는 마름모꼴 제약 영역의 꼭짓점에서 해가 형성되어 일부 가중치가 정확히 0이 되며, <strong>L2 정규화(Ridge)</strong>는 원형 제약 영역으로 가중치를 부드럽게 0에 가깝게 줄입니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[워크북·빈칸] 6강 보강",
+    "stemHtml": "앙상블 학습의 두 대표 기법에 관한 다음 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 말로 옳은 것은?<br><br>복원 추출(Bootstrap)로 여러 부분 데이터셋을 만들어 모델을 독립적·병렬적으로 학습한 뒤 투표/평균으로 결합하는 <strong>배깅(Bagging)</strong>은 주로 모델의 <strong>(가)</strong>을(를) 줄이는 데 효과적이며, 이전 모델이 틀린 샘플에 가중치를 높여 순차적으로 학습하는 <strong>부스팅(Boosting)</strong>은 주로 <strong>(나)</strong>을(를) 줄이는 데 효과적이다.",
+    "choices": [
+      "(가) 분산(Variance), (나) 편향(Bias)",
+      "(가) 편향(Bias), (나) 분산(Variance)",
+      "(가) 차원(Dimension), (나) 표본 크기(Sample Size)",
+      "(가) 학습률(Learning Rate), (나) 정규화 항"
+    ],
+    "answer": 0,
+    "okMsg": "배깅(병렬·평균화) = 분산 감소, 부스팅(순차·오차 보완) = 편향 감소!",
+    "explanationHtml": "<strong>배깅</strong>(예: 랜덤 포레스트)은 서로 다른 부트스트랩 표본으로 학습한 모델들을 평균 내어 분산을 낮추고, <strong>부스팅</strong>(예: AdaBoost, Gradient Boosting)은 약한 학습기의 잔여 오차를 순차적으로 보완해 편향을 크게 낮춥니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[워크북·빈칸] 7강 보강",
+    "stemHtml": "결정트리(Decision Tree)의 노드 분할 기준에 관한 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 용어로 옳은 것은?<br><br>ID3/C4.5 알고리즘은 정보이론에서 데이터의 무질서도를 측정하는 <strong>(가)</strong>의 감소량인 정보이득(Information Gain)을 기준으로 분할하며, CART 알고리즘은 분류 트리에서 클래스 혼합도를 <code>1 - Σp_k²</code>로 계산하는 <strong>(나)</strong>을(를) 분할 기준으로 사용한다.",
+    "choices": [
+      "(가) 지니 불순도(Gini Impurity), (나) 엔트로피(Entropy)",
+      "(가) 분산(Variance), (나) 유클리드 거리",
+      "(가) 엔트로피(Entropy), (나) 지니 불순도(Gini Impurity)",
+      "(가) 교차엔트로피, (나) 마할라노비스 거리"
+    ],
+    "answer": 2,
+    "okMsg": "ID3/C4.5 = 엔트로피(정보이득), CART 분류 = 지니 불순도(1 - Σp_k²)!",
+    "explanationHtml": "<strong>엔트로피</strong>는 <code>-Σp_k log₂ p_k</code>로 계산되어 정보이득의 기반이 되고, <strong>지니 불순도</strong>는 로그 연산 없이 <code>1 - Σp_k²</code>로 빠르게 계산할 수 있어 CART에서 널리 쓰입니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[워크북·빈칸] 10강 보강",
+    "stemHtml": "다층 신경망의 학습 원리에 관한 다음 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 말로 옳은 것은?<br><br>오류 역전파(Backpropagation)는 합성함수의 미분법인 <strong>(가)</strong>을(를) 이용해 출력층의 손실 기울기를 은닉층과 입력층 방향으로 효율적으로 전달한다. 이때 은닉층에 시그모이드 함수를 깊게 쌓으면 최대 0.25 이하인 도함수가 반복 곱해져 앞쪽 층의 기울기가 0에 가까워지는 <strong>(나)</strong> 현상이 발생한다.",
+    "choices": [
+      "(가) 베이즈 정리, (나) 차원의 저주(Curse of Dimensionality)",
+      "(가) 연쇄법칙(Chain Rule), (나) 기울기 소실(Vanishing Gradient)",
+      "(가) 연쇄법칙(Chain Rule), (나) 과소적합(Underfitting)",
+      "(가) 라그랑주 승수법, (나) 기울기 폭발(Exploding Gradient)"
+    ],
+    "answer": 1,
+    "okMsg": "역전파 핵심 = 연쇄법칙(Chain Rule), 시그모이드 도함수(≤0.25) 반복 곱 = 기울기 소실!",
+    "explanationHtml": "역전파는 미적분학의 <strong>연쇄법칙</strong>을 적용해 각 가중치의 편미분을 계산합니다. 시그모이드 미분 최댓값이 0.25이므로 층이 깊어지면 <strong>기울기 소실</strong>이 발생하며, 이를 완화하기 위해 ReLU 활성화 함수가 널리 쓰입니다.",
+    "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "[워크북·빈칸] 10강 보강",
+    "stemHtml": "신경망 최적화 기법(Optimizer)에 관한 다음 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 용어로 옳은 것은?<br><br>이전 스텝 기울기의 지수이동평균(관성)을 누적해 진동을 줄이고 학습 속도를 높이는 기법은 <strong>(가)</strong>이고, 파라미터별 기울기 제곱의 지수이동평균을 이용해 학습률을 적응적으로 조절하는 기법은 <strong>(나)</strong>이다. 이 두 기법의 장점을 결합한 대표 옵티마이저가 Adam이다.",
+    "choices": [
+      "(가) RMSProp, (나) 모멘텀(Momentum)",
+      "(가) 배치정규화, (나) 드롭아웃",
+      "(가) SGD, (나) 조기종료",
+      "(가) 모멘텀(Momentum), (나) RMSProp"
+    ],
+    "answer": 3,
+    "okMsg": "Adam = Momentum(1차 모멘트·관성) + RMSProp(2차 모멘트·적응적 학습률)!",
+    "explanationHtml": "<strong>Adam(Adaptive Moment Estimation)</strong>은 기울기의 1차 모멘트(<strong>모멘텀</strong>)와 기울기 제곱의 2차 모멘트(<strong>RMSProp</strong>)를 함께 추정하고 편향 보정을 수행합니다.",
+    "explainDiagram": "ml_backprop_opt"
+  },
+  {
     "source": "4강 핵심 예상",
     "stemHtml": "병합적 계층 군집화에서 두 군집 간 거리를 <strong>각 군집에서 가장 가까운 두 점 사이의 거리</strong>로 정의하는 연결법은?",
     "choices": [
@@ -1994,6 +2105,116 @@ window.QUIZ_POOL = [
     "okMsg": "계단 함수는 거의 모든 곳에서 미분값 = 0 → 기울기가 전달되지 않아 경사하강법 불가!",
     "explanationHtml": "경사하강법은 손실함수의 기울기 정보를 따라 가중치를 조금씩 갱신해야 하는데, <strong>계단 함수</strong>는 임계점 외의 모든 곳에서 미분값이 0이므로 오차 기울기가 앞층으로 전혀 전달되지 않습니다.",
     "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[워크북·빈칸] 14강 보강",
+    "stemHtml": "트랜스포머(Transformer)의 Scaled Dot-Product Attention <code>Attention(Q, K, V) = softmax(QK^T / √d_k)V</code>에 관한 설명에서 <code>(가)</code>, <code>(나)</code>, <code>(다)</code>에 들어갈 용어로 옳은 것은?<br><br>현재 토큰이 다른 토큰들과의 연관도를 질의하기 위해 사용하는 벡터는 <strong>(가)</strong>, 각 토큰이 어떤 정보를 담고 있는지 비교 대상(색인)이 되는 벡터는 <strong>(나)</strong>, 계산된 어텐션 가중치를 곱해 실제로 합산(추출)하는 정보 벡터는 <strong>(다)</strong>이다.",
+    "choices": [
+      "(가) Key(K), (나) Query(Q), (다) Value(V)",
+      "(가) Value(V), (나) Key(K), (다) Query(Q)",
+      "(가) Query(Q), (나) Key(K), (다) Value(V)",
+      "(가) Query(Q), (나) Value(V), (다) Key(K)"
+    ],
+    "answer": 2,
+    "okMsg": "질의 = Query(Q), 비교 색인 = Key(K), 가중합 대상 정보 = Value(V)!",
+    "explanationHtml": "어텐션은 <strong>Query(Q)</strong>와 <strong>Key(K)</strong>의 내적으로 유사도(가중치)를 구하고, 이를 <code>√d_k</code>로 스케일링한 뒤 소프트맥스를 취해 <strong>Value(V)</strong>의 가중합으로 문맥 벡터를 생성합니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[워크북·빈칸] 15강 보강",
+    "stemHtml": "강화학습의 마르코프 결정 과정(MDP) <code>(S, A, P, R, γ)</code>에 관한 설명에서 <code>(가)</code>, <code>(나)</code>에 들어갈 용어로 옳은 것은?<br><br>미래에 받을 보상을 현재 가치로 얼마나 환산할지 결정하는 0과 1 사이의 계수 <code>γ</code>를 <strong>(가)</strong>이라 하며, 주어진 상태 <code>s</code>에서 어떤 행동 <code>a</code>를 선택할지 결정하는 에이전트의 행동 규칙 <code>π(a|s)</code>를 <strong>(나)</strong>이라 한다.",
+    "choices": [
+      "(가) 학습률(Learning Rate), (나) 전이확률(Transition Probability)",
+      "(가) 할인율(Discount Factor), (나) 정책(Policy)",
+      "(가) 정책(Policy), (나) 할인율(Discount Factor)",
+      "(가) 가치함수(Value Function), (나) 보상함수(Reward Function)"
+    ],
+    "answer": 1,
+    "okMsg": "γ = 할인율(Discount Factor), π(a|s) = 정책(Policy)!",
+    "explanationHtml": "<strong>할인율 γ</strong>가 0에 가까우면 즉각적인 보상을 중시하고 1에 가까우면 장기적 보상을 중시합니다. 강화학습의 최종 목표는 기대 누적 보상을 최대화하는 최적 <strong>정책 π*</strong>를 찾는 것입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[워크북·계산] 1강 계산",
+    "stemHtml": "이진 분류 모델의 테스트 결과 100개 샘플에 대한 혼동행렬(Confusion Matrix)이 다음과 같을 때, <strong>정확도(Accuracy)</strong>와 <strong>정밀도(Precision)</strong>를 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 40</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 20</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 10</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 30</td></tr></table>",
+    "choices": [
+      "정확도 = 0.70, 정밀도 = 0.67",
+      "정확도 = 0.70, 정밀도 = 0.80",
+      "정확도 = 0.80, 정밀도 = 0.70",
+      "정확도 = 0.60, 정밀도 = 0.75"
+    ],
+    "answer": 1,
+    "okMsg": "Accuracy = (40+30)/100 = 0.70, Precision = 40/(40+10) = 0.80!",
+    "explanationHtml": "• <strong>정확도(Accuracy)</strong> = <code>(TP + TN) / N = (40 + 30) / 100 = 0.70</code><br>• <strong>정밀도(Precision)</strong> = <code>TP / (TP + FP) = 40 / (40 + 10) = 40 / 50 = 0.80</code><br>• 참고로 재현율(Recall)은 <code>TP / (TP + FN) = 40 / 60 ≈ 0.67</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 1강 계산",
+    "stemHtml": "다음 혼동행렬에서 <strong>F1-Score</strong>, <strong>특이도(Specificity)</strong>, <strong>위양성률(FPR)</strong>을 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 18</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 42</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 12</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 28</td></tr></table>",
+    "choices": [
+      "F1-Score = 0.45, 특이도 = 0.70, FPR = 0.30",
+      "F1-Score = 0.40, 특이도 = 0.30, FPR = 0.70",
+      "F1-Score = 0.45, 특이도 = 0.60, FPR = 0.40",
+      "F1-Score = 0.40, 특이도 = 0.70, FPR = 0.30"
+    ],
+    "answer": 3,
+    "okMsg": "Precision=0.6, Recall=0.3 → F1=2×0.6×0.3/0.9=0.40, 특이도=28/40=0.70, FPR=12/40=0.30!",
+    "explanationHtml": "• 정밀도 <code>P = 18 / (18 + 12) = 0.60</code>, 재현율(TPR) <code>R = 18 / (18 + 42) = 0.30</code><br>• <strong>F1-Score</strong> = <code>2PR / (P + R) = (2 × 0.60 × 0.30) / (0.60 + 0.30) = 0.36 / 0.90 = 0.40</code><br>• <strong>특이도(Specificity)</strong> = <code>TN / (TN + FP) = 28 / 40 = 0.70</code><br>• <strong>위양성률(FPR)</strong> = <code>1 - 특이도 = FP / (TN + FP) = 12 / 40 = 0.30</code>"
+  },
+  {
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "공장 품질검사에서 전체 제품의 불량률(사전확률)이 <code>P(불량) = 0.25</code>, 정상률이 <code>P(정상) = 0.75</code>이다. 센서가 불량품에 경고를 울릴 확률은 <code>P(경고|불량) = 0.60</code>, 정상품에 오경고를 울릴 확률은 <code>P(경고|정상) = 0.20</code>일 때, 경고가 울린 제품이 실제로 불량품일 사후확률 <code>P(불량|경고)</code>는?",
+    "choices": [
+      "0.50 (50%)",
+      "0.15 (15%)",
+      "0.60 (60%)",
+      "0.75 (75%)"
+    ],
+    "answer": 0,
+    "okMsg": "P(불량|경고) = (0.60×0.25) / (0.60×0.25 + 0.20×0.75) = 0.15 / 0.30 = 0.50!",
+    "explanationHtml": "베이즈 정리에 대입하면:<br>• 분자(불량이면서 경고): <code>0.60 × 0.25 = 0.15</code><br>• 분모 <code>P(경고)</code>: <code>0.60 × 0.25 + 0.20 × 0.75 = 0.15 + 0.15 = 0.30</code><br>• 따라서 <code>P(불량|경고) = 0.15 / 0.30 = 0.50</code>입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "나이브 베이즈 스팸 분류기에서 스팸 클래스 문서들에 등장한 전체 단어 토큰 수가 <code>N = 15</code>, 전체 어휘 사전의 고유 단어 수가 <code>V = 5</code>이다. 스팸 클래스에서 단어 '당첨'은 3회, 단어 '쿠폰'은 0회 등장했을 때, <strong>라플라스 스무딩(Laplace Smoothing, α=1)</strong>을 적용한 <code>P(당첨|Spam)</code>과 <code>P(쿠폰|Spam)</code>은?",
+    "choices": [
+      "P(당첨|Spam) = 0.20, P(쿠폰|Spam) = 0.00",
+      "P(당첨|Spam) = 0.25, P(쿠폰|Spam) = 0.05",
+      "P(당첨|Spam) = 0.20, P(쿠폰|Spam) = 0.05",
+      "P(당첨|Spam) = 0.15, P(쿠폰|Spam) = 0.05"
+    ],
+    "answer": 2,
+    "okMsg": "라플라스 스무딩 = (count + 1) / (N + V) → 4/20 = 0.20, 1/20 = 0.05!",
+    "explanationHtml": "라플라스 스무딩 공식 <code>(count + 1) / (N + V)</code>를 적용하면 분모는 <code>15 + 5 = 20</code>이 됩니다.<br>• <code>P(당첨|Spam) = (3 + 1) / 20 = 4 / 20 = 0.20</code><br>• <code>P(쿠폰|Spam) = (0 + 1) / 20 = 1 / 20 = 0.05</code> (0 확률 문제 방지!)",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "2차원 평면의 테스트 데이터 <code>Q(3, 4)</code>에 대해 다음 5개 훈련 데이터와의 <strong>유클리드 거리</strong>를 계산할 때, <code>K = 1</code>과 <code>K = 3</code>에서의 KNN 분류 예측 결과(다수결)로 옳은 것은?<br><br><code>A(3, 1): +</code>, &nbsp;<code>B(7, 4): -</code>, &nbsp;<code>C(3, 6): +</code>, &nbsp;<code>D(0, 0): -</code>, &nbsp;<code>E(4, 4): -</code>",
+    "choices": [
+      "K = 1일 때 (+), K = 3일 때 (-)",
+      "K = 1일 때 (-), K = 3일 때 (-)",
+      "K = 1일 때 (+), K = 3일 때 (+)",
+      "K = 1일 때 (-), K = 3일 때 (+)"
+    ],
+    "answer": 3,
+    "okMsg": "거리순 E(1,-) < C(2,+) < A(3,+) < B(4,-) < D(5,-) → K=1: (-), K=3: (+)!",
+    "explanationHtml": "<code>Q(3, 4)</code>로부터 각 점까지의 유클리드 거리:<br>• <code>E(4,4)</code>: <code>√(1²+0²) = 1</code> (-)<br>• <code>C(3,6)</code>: <code>√(0²+2²) = 2</code> (+)<br>• <code>A(3,1)</code>: <code>√(0²+3²) = 3</code> (+)<br>• <code>B(7,4)</code>: <code>4</code> (-), <code>D(0,0)</code>: <code>√(3²+4²) = 5</code> (-)<br>따라서 <code>K=1</code>은 <code>{E(-)} → (-)</code>, <code>K=3</code>은 <code>{E(-), C(+), A(+)} → (+)</code>입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[워크북·계산] 2강 계산",
+    "stemHtml": "테스트 점 <code>Q(2, 3)</code>에 대해 <strong>맨해튼 거리(L1 거리, <code>|x₁-x₂| + |y₁-y₂|</code>)</strong>를 사용하는 <code>K = 3</code> KNN 회귀 모델의 예측값(최근접 3개 이웃 타깃값의 단순 평균)은?<br><br><code>P₁(2, 4), y=10</code> &nbsp;|&nbsp; <code>P₂(4, 3), y=14</code> &nbsp;|&nbsp; <code>P₃(1, 1), y=12</code> &nbsp;|&nbsp; <code>P₄(5, 5), y=30</code>",
+    "choices": [
+      "12",
+      "14",
+      "16.5",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "맨해튼 거리 P₁(1), P₂(2), P₃(3)이 최근접 3개 → (10 + 14 + 12) / 3 = 12!",
+    "explanationHtml": "<code>Q(2, 3)</code>과의 맨해튼 거리:<br>• <code>P₁</code>: <code>|2-2| + |4-3| = 1</code> (y=10)<br>• <code>P₂</code>: <code>|4-2| + |3-3| = 2</code> (y=14)<br>• <code>P₃</code>: <code>|1-2| + |1-3| = 3</code> (y=12)<br>• <code>P₄</code>: <code>|5-2| + |5-3| = 5</code> (y=30)<br>가까운 3개 <code>{P₁, P₂, P₃}</code>의 평균 = <code>(10 + 14 + 12) / 3 = 12</code>입니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "9강 핵심 예상",
@@ -3009,6 +3230,116 @@ window.QUIZ_POOL = [
     "okMsg": "각 행 내적 (1-2) + (0-1) + (2-0) = 0, 여기에 편향 +1을 더하면 최종 출력 1!",
     "explanationHtml": "원소별 곱의 합: 1행 <code>1(1)+0(0)+2(-1) = -1</code>, 2행 <code>0(1)+3(0)+1(-1) = -1</code>, 3행 <code>2(1)+1(0)+0(-1) = +2</code>. 합계 <code>-1 - 1 + 2 = 0</code>에 편향 <code>b = 1</code>을 더해 <strong>1</strong>입니다.",
     "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "어느 회귀 모델의 실제값 <code>y = [2, 4, 6, 8]</code>과 예측값 <code>ŷ = [3, 3, 7, 7]</code>에 대해 <strong>평균제곱오차(MSE)</strong>, <strong>평균절대오차(MAE)</strong>, <strong>결정계수(R²)</strong>를 순서대로 바르게 구한 것은?",
+    "choices": [
+      "MSE = 4.0, MAE = 1.0, R² = 0.80",
+      "MSE = 1.0, MAE = 1.0, R² = 0.80",
+      "MSE = 1.0, MAE = 1.0, R² = 0.20",
+      "MSE = 1.0, MAE = 2.0, R² = 0.75"
+    ],
+    "answer": 1,
+    "okMsg": "잔차 모두 ±1 → MSE=1, MAE=1, SSE=4, SST=20 → R² = 1 - 4/20 = 0.80!",
+    "explanationHtml": "• 잔차 <code>y - ŷ = [-1, +1, -1, +1]</code><br>• <strong>MAE</strong> = <code>(1+1+1+1)/4 = 1.0</code>, <strong>MSE</strong> = <code>(1+1+1+1)/4 = 1.0</code><br>• 실제값 평균 <code>ȳ = 5</code>이므로 <code>SST = (2-5)²+(4-5)²+(6-5)²+(8-5)² = 9+1+1+9 = 20</code>, <code>SSE = 4</code><br>• <strong>R²</strong> = <code>1 - SSE/SST = 1 - 4/20 = 0.80</code>"
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "어떤 선형회귀 모델의 기본 평균제곱오차 <code>MSE = 2.0</code>, 학습된 가중치 벡터 <code>w = [2, -3, 1]</code>, 정규화 계수 <code>λ = 0.5</code>이다. <strong>L1 정규화(Lasso) 총 손실</strong> <code>MSE + λΣ|w_i|</code>과 <strong>L2 정규화(Ridge) 총 손실</strong> <code>MSE + λΣw_i²</code>을 순서대로 바르게 계산한 것은?",
+    "choices": [
+      "Lasso = 5.0, Ridge = 7.0",
+      "Lasso = 3.0, Ridge = 9.0",
+      "Lasso = 5.0, Ridge = 9.0",
+      "Lasso = 8.0, Ridge = 16.0"
+    ],
+    "answer": 2,
+    "okMsg": "L1: 2.0 + 0.5×(2+3+1) = 5.0 / L2: 2.0 + 0.5×(4+9+1) = 9.0!",
+    "explanationHtml": "• L1 노름 합: <code>|2| + |-3| + |1| = 6</code> → Lasso 손실 = <code>2.0 + 0.5 × 6 = 5.0</code><br>• L2 제곱합: <code>2² + (-3)² + 1² = 4 + 9 + 1 = 14</code> → Ridge 손실 = <code>2.0 + 0.5 × 14 = 9.0</code>",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "손실함수가 <code>L(w) = (w - 5)²</code>이고 초기 가중치 <code>w₀ = 1</code>, 학습률 <code>η = 0.25</code>일 때, 표준 경사하강법(<code>w_{t+1} = w_t - η · dL/dw</code>)을 <strong>2스텝</strong> 수행한 뒤의 가중치 <code>w₂</code>는?",
+    "choices": [
+      "4",
+      "3",
+      "4.5",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: 1 - 0.25×(-8) = 3 → 2스텝: 3 - 0.25×(-4) = 4!",
+    "explanationHtml": "도함수는 <code>dL/dw = 2(w - 5)</code>입니다.<br>• <strong>1스텝</strong>: <code>g₀ = 2(1 - 5) = -8</code> → <code>w₁ = 1 - 0.25 × (-8) = 3</code><br>• <strong>2스텝</strong>: <code>g₁ = 2(3 - 5) = -4</code> → <code>w₂ = 3 - 0.25 × (-4) = 4</code>",
+    "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "[워크북·계산] 10강 계산",
+    "stemHtml": "모멘텀(Momentum) 경사하강법의 갱신식이 <code>v_t = βv_{t-1} + g_t</code>, <code>w_t = w_{t-1} - ηv_t</code>로 주어졌다. 초기값 <code>w₀ = 10</code>, <code>v₀ = 0</code>, 모멘텀 계수 <code>β = 0.5</code>, 학습률 <code>η = 0.1</code>이고, 1~2스텝의 기울기가 모두 <code>g₁ = 4</code>, <code>g₂ = 4</code>일 때 2스텝 후의 가중치 <code>w₂</code>는?",
+    "choices": [
+      "9.2",
+      "9.4",
+      "9.6",
+      "9.0"
+    ],
+    "answer": 3,
+    "okMsg": "1스텝: v₁=4, w₁=9.6 → 2스텝: v₂=0.5(4)+4=6, w₂=9.6-0.6=9.0!",
+    "explanationHtml": "• <strong>1스텝</strong>: <code>v₁ = 0.5(0) + 4 = 4</code>, <code>w₁ = 10 - 0.1(4) = 9.6</code><br>• <strong>2스텝</strong>: <code>v₂ = 0.5(4) + 4 = 6</code>, <code>w₂ = 9.6 - 0.1(6) = 9.0</code><br>일반 경사하강법(<code>9.2</code>)보다 관성이 누적되어 더 빠르게 이동합니다.",
+    "explainDiagram": "ml_backprop_opt"
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "로지스틱 회귀 모델에서 어떤 입력 샘플의 선형 결합값이 <code>z = 0</code>이고 실제 레이블이 <code>y = 1</code>일 때, <strong>시그모이드 예측확률 <code>p = σ(z)</code></strong>, <strong>오즈(Odds = <code>p / (1-p)</code>)</strong>, 그리고 밑이 2인 <strong>이진 교차엔트로피 손실</strong> <code>-[y log₂ p + (1-y) log₂(1-p)]</code>을 순서대로 바르게 구한 것은?",
+    "choices": [
+      "p = 0.5, Odds = 0.5, 손실 = 0.5",
+      "p = 0.0, Odds = 0, 손실 = 1.0",
+      "p = 0.5, Odds = 1, 손실 = 1.0",
+      "p = 0.5, Odds = 1, 손실 = 0.0"
+    ],
+    "answer": 2,
+    "okMsg": "σ(0) = 1/(1+e⁰) = 0.5, Odds = 0.5/0.5 = 1, BCE = -log₂(0.5) = 1.0!",
+    "explanationHtml": "• <strong>시그모이드</strong>: <code>p = 1 / (1 + e⁻⁰) = 1 / 2 = 0.5</code><br>• <strong>오즈(Odds)</strong>: <code>p / (1 - p) = 0.5 / 0.5 = 1</code> (로짓 <code>ln(Odds) = 0 = z</code>)<br>• <strong>이진 교차엔트로피(밑 2)</strong>: <code>-1 × log₂(0.5) = -(-1) = 1.0</code>"
+  },
+  {
+    "source": "[워크북·계산] 8강 계산",
+    "stemHtml": "선형 서포트 벡터 머신(SVM)의 결정경계가 가중치 <code>w = (3, 4)</code>, 편향 <code>b = -10</code>으로 학습되었다. 이 SVM의 <strong>마진 폭(<code>2 / ‖w‖</code>)</strong>과 새로운 데이터 <code>x = (2, 2)</code>에 대한 <strong>결정함수 값(<code>w^T x + b</code>) 및 분류 판정</strong>으로 옳은 것은?",
+    "choices": [
+      "마진 폭 = 0.2, f(x) = +4 (양성 클래스 +1)",
+      "마진 폭 = 0.4, f(x) = +4 (양성 클래스 +1)",
+      "마진 폭 = 0.4, f(x) = -4 (음성 클래스 -1)",
+      "마진 폭 = 2.5, f(x) = +4 (양성 클래스 +1)"
+    ],
+    "answer": 1,
+    "okMsg": "‖w‖ = √(3²+4²) = 5 → 마진 폭 = 2/5 = 0.4, f(2,2) = 6+8-10 = +4 > 0 (+1)!",
+    "explanationHtml": "• 가중치 노름: <code>‖w‖ = √(3² + 4²) = √25 = 5</code> → 마진 폭 = <code>2 / 5 = 0.4</code><br>• 결정함수: <code>f(x) = 3(2) + 4(2) - 10 = 6 + 8 - 10 = +4 > 0</code>이므로 양성(<code>+1</code>)으로 분류합니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[워크북·계산] 8강 계산",
+    "stemHtml": "SVM에서 2차 다항식 커널 함수가 <code>K(x, y) = (x·y + 1)²</code>로 정의되어 있다. 두 입력 벡터 <code>x = (1, 2)</code>, <code>y = (2, 1)</code>에 대한 커널 함수값 <code>K(x, y)</code>는?",
+    "choices": [
+      "25",
+      "16",
+      "9",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "x·y = 1×2 + 2×1 = 4 → K(x, y) = (4 + 1)² = 25!",
+    "explanationHtml": "먼저 두 벡터의 내적을 구하면 <code>x·y = (1 × 2) + (2 × 1) = 4</code>입니다. 이를 커널 식에 대입하면 <code>K(x, y) = (4 + 1)² = 5² = 25</code>가 됩니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "총 16개의 샘플(양성 8, 음성 8)로 이루어진 루트 노드 <code>S</code>를 속성 <code>A</code>의 값에 따라 다음 3개의 자식 노드로 분할했다. 이때 <strong>루트 엔트로피 <code>H(S)</code></strong>와 속성 <code>A</code>의 <strong>정보이득 <code>IG(S, A)</code></strong>는?<br><br>• <code>A = 1</code>: 4개 (양성 4, 음성 0)<br>• <code>A = 2</code>: 4개 (양성 0, 음성 4)<br>• <code>A = 3</code>: 8개 (양성 4, 음성 4)",
+    "choices": [
+      "H(S) = 1.0, IG(S, A) = 1.0",
+      "H(S) = 0.5, IG(S, A) = 0.5",
+      "H(S) = 1.0, IG(S, A) = 0.25",
+      "H(S) = 1.0, IG(S, A) = 0.5"
+    ],
+    "answer": 3,
+    "okMsg": "H(S)=1.0, 분할 후 가중 엔트로피 = (4/16)×0 + (4/16)×0 + (8/16)×1 = 0.5 → IG = 0.5!",
+    "explanationHtml": "• <code>H(S) = -(0.5 log₂ 0.5 + 0.5 log₂ 0.5) = 1.0</code><br>• 자식 노드 엔트로피: <code>H(A=1) = 0</code>, <code>H(A=2) = 0</code>, <code>H(A=3) = 1.0</code><br>• 조건부 엔트로피: <code>(4/16)×0 + (4/16)×0 + (8/16)×1.0 = 0.5</code><br>• <strong>정보이득</strong>: <code>IG(S, A) = 1.0 - 0.5 = 0.5</code>",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "12강 핵심 예상",
@@ -4033,6 +4364,118 @@ window.QUIZ_POOL = [
     "okMsg": "환경 동역학 모델(P, R)을 학습·활용하면 Model-based, 경험만으로 가치·정책을 직접 학습하면 Model-free!",
     "explanationHtml": "Q-러닝·DQN·PPO 등은 환경의 전이 모델을 따로 만들지 않고 상호작용 경험에서 직접 가치나 정책을 학습하는 <strong>모델 프리(Model-free)</strong> 계열입니다.",
     "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "총 10개 샘플(A클래스 5, B클래스 5)인 부모 노드 <code>S</code>를 이진 분할하여 왼쪽 자식 <code>S₁</code>(5개: A=4, B=1)과 오른쪽 자식 <code>S₂</code>(5개: A=1, B=4)를 얻었다. 이때 <strong>부모 노드의 지니 불순도 <code>Gini(S)</code></strong>와 분할로 얻은 <strong>지니이득(Gini Gain)</strong>은?",
+    "choices": [
+      "Gini(S) = 0.50, 지니이득 = 0.32",
+      "Gini(S) = 0.50, 지니이득 = 0.18",
+      "Gini(S) = 1.00, 지니이득 = 0.68",
+      "Gini(S) = 0.50, 지니이득 = 0.25"
+    ],
+    "answer": 1,
+    "okMsg": "Gini(S)=0.50, Gini(S₁)=Gini(S₂)=1-(0.64+0.04)=0.32 → 지니이득 = 0.50 - 0.32 = 0.18!",
+    "explanationHtml": "• <code>Gini(S) = 1 - (0.5² + 0.5²) = 0.50</code><br>• <code>Gini(S₁) = 1 - (0.8² + 0.2²) = 1 - 0.68 = 0.32</code>, <code>Gini(S₂) = 0.32</code><br>• 가중 평균 지니 = <code>0.5×0.32 + 0.5×0.32 = 0.32</code><br>• <strong>지니이득</strong> = <code>0.50 - 0.32 = 0.18</code>",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "부스팅 앙상블 중 AdaBoost에서 어떤 약한 분류기의 가중 오분류율이 <code>ε_t = 0.1</code>로 측정되었다. 이 분류기의 발언권 가중치 <code>α_t = 0.5 · ln((1 - ε_t) / ε_t)</code>를 계산한 값은? (단, <code>ln 3 ≈ 1.099</code>)",
+    "choices": [
+      "1.099",
+      "2.197",
+      "0.549",
+      "-1.099"
+    ],
+    "answer": 0,
+    "okMsg": "(1 - 0.1) / 0.1 = 9 = 3² → α_t = 0.5 × ln(9) = ln(3) ≈ 1.099!",
+    "explanationHtml": "<code>(1 - ε_t) / ε_t = 0.9 / 0.1 = 9</code>입니다.<br>따라서 <code>α_t = 0.5 × ln(9) = 0.5 × ln(3²) = ln(3) ≈ 1.099</code>입니다. 오분류율이 매우 낮을수록 최종 투표 가중치 <code>α_t</code>가 커집니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "K-평균(K-Means) 군집화에서 한 군집에 할당된 3개의 2차원 데이터가 <code>(1, 2), (3, 4), (5, 0)</code>일 때, 갱신된 <strong>새 중심점(Centroid)</strong>과 이 중심점을 기준으로 한 <strong>군집 내 오차제곱합(SSE)</strong>은?",
+    "choices": [
+      "중심점 = (3, 2), SSE = 8",
+      "중심점 = (3, 3), SSE = 16",
+      "중심점 = (3, 2), SSE = 12",
+      "중심점 = (3, 2), SSE = 16"
+    ],
+    "answer": 3,
+    "okMsg": "중심점 = ((1+3+5)/3, (2+4+0)/3) = (3, 2), SSE = 4 + 4 + 8 = 16!",
+    "explanationHtml": "• 새 중심점: <code>μ = ((1+3+5)/3, (2+4+0)/3) = (3, 2)</code><br>• 각 점과 중심점 간 유클리드 거리 제곱:<br>&nbsp;&nbsp;- <code>(1,2)</code>: <code>(1-3)² + (2-2)² = 4</code><br>&nbsp;&nbsp;- <code>(3,4)</code>: <code>(3-3)² + (4-2)² = 4</code><br>&nbsp;&nbsp;- <code>(5,0)</code>: <code>(5-3)² + (0-2)² = 4 + 4 = 8</code><br>• <strong>SSE</strong> = <code>4 + 4 + 8 = 16</code>",
+    "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "[워크북·계산] 5강 계산",
+    "stemHtml": "4차원 데이터에 대해 주성분 분석(PCA)을 수행한 결과 공분산 행렬의 고유값(Eigenvalue)이 큰 순서대로 <code>λ₁ = 5.0, λ₂ = 3.0, λ₃ = 1.5, λ₄ = 0.5</code>로 구해졌다. 상위 2개의 주성분(PC1, PC2)만 선택하여 2차원으로 축소할 때 <strong>누적 분산설명률</strong>은?",
+    "choices": [
+      "50%",
+      "75%",
+      "80%",
+      "95%"
+    ],
+    "answer": 2,
+    "okMsg": "전체 분산 합 = 5.0+3.0+1.5+0.5 = 10.0, 상위 2개 합 = 8.0 → 8.0 / 10.0 = 80%!",
+    "explanationHtml": "PCA에서 각 고유값은 해당 주성분 축의 분산을 의미합니다.<br>• 전체 분산 합 = <code>5.0 + 3.0 + 1.5 + 0.5 = 10.0</code><br>• 상위 2개 누적 분산설명률 = <code>(5.0 + 3.0) / 10.0 = 0.80 (80%)</code>",
+    "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "[워크북·계산] 5강 계산",
+    "stemHtml": "평균 중심화(Mean-centered)된 2차원 데이터 벡터 <code>x = (4, 2)</code>를 제1주성분 단위 고유벡터 <code>u₁ = (0.6, 0.8)</code> 방향으로 1차원 사영(Projection)했을 때의 변환된 좌표값 <code>z = x · u₁</code>는?",
+    "choices": [
+      "3.2",
+      "4.0",
+      "4.4",
+      "6.0"
+    ],
+    "answer": 1,
+    "okMsg": "내적 z = 4×0.6 + 2×0.8 = 2.4 + 1.6 = 4.0!",
+    "explanationHtml": "단위 고유벡터 <code>u₁</code>(<code>0.6² + 0.8² = 1</code>) 위로의 1차원 사영은 두 벡터의 내적으로 계산합니다.<br><code>z = 4 × 0.6 + 2 × 0.8 = 2.4 + 1.6 = 4.0</code>",
+    "explainDiagram": "ml_kmeans_pca"
+  },
+  {
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "단층 퍼셉트론의 입력이 <code>x = (2, -1, 3)</code>, 가중치가 <code>w = (0.5, -2.0, -1.0)</code>, 편향이 <code>b = 0.5</code>이다. 활성화 함수로 <strong>계단함수(<code>z ≥ 0</code>이면 1, 아니면 0)</strong>를 사용할 때와 <strong>ReLU(<code>max(0, z)</code>)</strong>를 사용할 때의 출력값을 순서대로 바르게 구한 것은?",
+    "choices": [
+      "계단함수 = 1, ReLU = 0.5",
+      "계단함수 = 0, ReLU = 0.0",
+      "계단함수 = 1, ReLU = 1.5",
+      "계단함수 = 1, ReLU = 1.0"
+    ],
+    "answer": 0,
+    "okMsg": "순입력 z = 2(0.5) + (-1)(-2) + 3(-1) + 0.5 = 0.5 → 계단함수=1, ReLU=0.5!",
+    "explanationHtml": "• 순입력 <code>z = w·x + b = (2×0.5) + (-1×-2.0) + (3×-1.0) + 0.5 = 1 + 2 - 3 + 0.5 = 0.5</code><br>• <code>z = 0.5 ≥ 0</code>이므로 <strong>계단함수 출력 = 1</strong>, <strong>ReLU 출력 = max(0, 0.5) = 0.5</strong>입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "다중 클래스 분류기에서 출력층 직전 점수(Logit)가 <code>z = [ln 2, ln 3, ln 5]</code>로 계산되었을 때, 소프트맥스 변환 <code>p_i = e^{z_i} / Σ e^{z_j}</code>을 적용한 각 클래스의 예측 확률 분포는?",
+    "choices": [
+      "[0.10, 0.30, 0.60]",
+      "[0.25, 0.25, 0.50]",
+      "[0.20, 0.40, 0.40]",
+      "[0.20, 0.30, 0.50]"
+    ],
+    "answer": 3,
+    "okMsg": "e^z = [2, 3, 5], 합=10 → [2/10, 3/10, 5/10] = [0.20, 0.30, 0.50]!",
+    "explanationHtml": "각 로짓에 지수함수를 취하면 <code>e^{ln 2} = 2</code>, <code>e^{ln 3} = 3</code>, <code>e^{ln 5} = 5</code>입니다.<br>전체 합은 <code>2 + 3 + 5 = 10</code>이므로, 예측 확률 분포는 <code>[0.20, 0.30, 0.50]</code>입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "완전연결 다층 퍼셉트론(MLP)의 구조가 <strong>입력층 10노드 → 은닉층1 20노드 → 은닉층2 10노드 → 출력층 3노드</strong>이고, 은닉층과 출력층의 모든 노드에 편향(Bias)이 1개씩 포함될 때 이 신경망의 총 학습 파라미터 수는?",
+    "choices": [
+      "430개",
+      "443개",
+      "463개",
+      "473개"
+    ],
+    "answer": 2,
+    "okMsg": "(10×20+20) + (20×10+10) + (10×3+3) = 220 + 210 + 33 = 463개!",
+    "explanationHtml": "각 층별 파라미터 수 = <code>(입력 노드 수 × 출력 노드 수) + 출력 편향 수</code>:<br>• 입력→은닉1: <code>10 × 20 + 20 = 220</code><br>• 은닉1→은닉2: <code>20 × 10 + 10 = 210</code><br>• 은닉2→출력: <code>10 × 3 + 3 = 33</code><br>• <strong>총합</strong> = <code>220 + 210 + 33 = 463</code>개 (편향을 빠뜨리면 430개가 되어 오답!)",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "15강 핵심 예상",
@@ -5064,5 +5507,117 @@ window.QUIZ_POOL = [
     "okMsg": "정형 표=GBDT, 이미지=CNN/ViT, 장문 NLP=Transformer(LLM), 순차 의사결정=강화학습(DQN/PPO)!",
     "explanationHtml": "실무에서는 무조건 딥러닝만 쓰는 것이 아니라 데이터 구조에 맞는 최적 도구를 고릅니다. 정형 표 데이터는 <strong>트리 기반 부스팅(XGBoost/LightGBM)</strong>이 여전히 최강이며, 비전은 <strong>CNN/ViT</strong>, 언어는 <strong>트랜스포머 LLM</strong>, 순차 제어는 <strong>강화학습</strong>이 표준입니다.",
     "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "크기가 <code>32 × 32 × 3</code>인 입력 컬러 영상에 크기 <code>5 × 5</code>인 합성곱 필터 <code>16</code>개를 <strong>패딩 <code>P = 2</code></strong>, <strong>스트라이드 <code>S = 2</code></strong>로 적용할 때, 출력 특징맵(Feature Map)의 크기(높이 × 너비 × 채널)는?",
+    "choices": [
+      "15 × 15 × 16",
+      "16 × 16 × 16",
+      "16 × 16 × 3",
+      "17 × 17 × 16"
+    ],
+    "answer": 1,
+    "okMsg": "⌊(32 - 5 + 2×2) / 2⌋ + 1 = ⌊31/2⌋ + 1 = 15 + 1 = 16, 채널=필터 수 16 → 16×16×16!",
+    "explanationHtml": "출력 공간 크기 공식 <code>⌊(W - F + 2P) / S⌋ + 1</code>에 대입하면:<br>• <code>⌊(32 - 5 + 4) / 2⌋ + 1 = ⌊31 / 2⌋ + 1 = 15 + 1 = 16</code><br>• 출력 채널 수는 사용한 필터 개수(<code>16</code>)와 같으므로 <code>16 × 16 × 16</code>입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "다음 <code>3 × 3</code> 입력 패치에 <code>3 × 3</code> 필터를 적용해 합성곱(원소별 곱의 합)을 수행하고 편향 <code>b = 2</code>를 더한 최종 출력값은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><td style='padding-right:16px;'><strong>입력 패치</strong><br><code>[1, 2, 0]</code><br><code>[0, 1, 3]</code><br><code>[2, 1, 1]</code></td><td><strong>3×3 필터</strong><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code></td></tr></table>",
+    "choices": [
+      "1",
+      "-1",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "행별 내적: (1-0) + (0-3) + (2-1) = -1, 편향 b=2를 더하면 -1 + 2 = 1!",
+    "explanationHtml": "원소별 곱의 합을 행 단위로 계산하면:<br>• 1행: <code>1(1) + 2(0) + 0(-1) = 1</code><br>• 2행: <code>0(1) + 1(0) + 3(-1) = -3</code><br>• 3행: <code>2(1) + 1(0) + 1(-1) = 1</code><br>• 내적 합 = <code>1 - 3 + 1 = -1</code>, 여기에 편향 <code>b = 2</code>를 더하면 <code>-1 + 2 = 1</code>입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "입력 채널 수가 <code>3</code>인 영상에 <code>3 × 3</code> 크기의 필터 <code>32</code>개를 사용하는 합성곱층(필터당 편향 1개 포함)과, 그 바로 뒤에 이어지는 <code>2 × 2</code> 최대 풀링(Max Pooling) 층이 있을 때, 두 층을 합한 <strong>총 학습 파라미터 수</strong>는?",
+    "choices": [
+      "864개",
+      "928개",
+      "320개",
+      "896개"
+    ],
+    "answer": 3,
+    "okMsg": "합성곱층: (3×3×3 + 1) × 32 = 28 × 32 = 896개, Max Pooling: 0개 → 총 896개!",
+    "explanationHtml": "• <strong>합성곱층</strong>: 필터 1개당 <code>3 × 3 × 3(입력채널) + 1(편향) = 28</code>개 × <code>32</code>개 필터 = <code>896</code>개<br>• <strong>최대 풀링층</strong>: 영역 내 최댓값만 선택하므로 학습 가중치가 <code>0</code>개입니다.<br>• 따라서 총 파라미터 수는 <code>896</code>개입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[워크북·계산] 14강 계산",
+    "stemHtml": "트랜스포머의 Scaled Dot-Product Attention에서 Key 벡터 차원이 <code>d_k = 4</code>이다. Query 벡터 <code>q = [2, 0, 1, -1]</code>와 두 개의 Key 벡터 <code>k₁ = [1, 3, 2, 0]</code>, <code>k₂ = [0, 1, 2, 2]</code>가 주어졌을 때, 스케일링된 어텐션 스코어 <code>(q·k₁)/√d_k</code>와 <code>(q·k₂)/√d_k</code>는?",
+    "choices": [
+      "s₁ = 4.0, s₂ = 0.0",
+      "s₁ = 1.0, s₂ = 0.0",
+      "s₁ = 2.0, s₂ = 0.0",
+      "s₁ = 2.0, s₂ = 1.0"
+    ],
+    "answer": 2,
+    "okMsg": "√d_k = 2, q·k₁ = 4 → s₁ = 2.0, q·k₂ = 0 → s₂ = 0.0!",
+    "explanationHtml": "스케일링 분모는 <code>√d_k = √4 = 2</code>입니다.<br>• <code>q·k₁ = 2(1) + 0(3) + 1(2) + (-1)(0) = 4</code> → <code>s₁ = 4 / 2 = 2.0</code><br>• <code>q·k₂ = 2(0) + 0(1) + 1(2) + (-1)(2) = 0</code> → <code>s₂ = 0 / 2 = 0.0</code>",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[워크북·계산] 14강 계산",
+    "stemHtml": "BERT-Base 인코더처럼 임베딩 차원이 <code>d_model = 768</code>이고 어텐션 헤드 수가 <code>h = 12</code>인 멀티헤드 어텐션(Multi-Head Attention)에서, <strong>각 헤드당 차원 <code>d_k = d_model / h</code></strong>와 <strong>12개 헤드 출력을 연결(Concat)한 차원</strong>을 순서대로 바르게 구한 것은?",
+    "choices": [
+      "헤드당 차원 = 64, 연결(Concat) 후 차원 = 768",
+      "헤드당 차원 = 64, 연결(Concat) 후 차원 = 64",
+      "헤드당 차원 = 96, 연결(Concat) 후 차원 = 1152",
+      "헤드당 차원 = 128, 연결(Concat) 후 차원 = 768"
+    ],
+    "answer": 0,
+    "okMsg": "d_k = 768 / 12 = 64, 12개 헤드 Concat → 12 × 64 = 768!",
+    "explanationHtml": "멀티헤드 어텐션은 전체 차원 <code>d_model = 768</code>을 헤드 수 <code>h = 12</code>로 나누어 각 헤드가 <code>d_k = d_v = 64</code>차원에서 병렬로 어텐션을 계산한 뒤, 다시 연결(Concat)하여 원래 크기인 <code>768</code>차원으로 복원합니다.",
+    "explainDiagram": "ml_rnn_lstm_tf"
+  },
+  {
+    "source": "[워크북·계산] 15강 계산",
+    "stemHtml": "강화학습 에피소드에서 할인율이 <code>γ = 0.5</code>이고, 에이전트가 시점 1, 2, 3에 받은 보상 시퀀스가 <code>R₁ = 10, R₂ = 4, R₃ = 8</code>(이후 종료)일 때, 초기 시점의 <strong>할인 누적보상(Return) <code>G₀ = R₁ + γR₂ + γ²R₃</code></strong>는?",
+    "choices": [
+      "16",
+      "14",
+      "18",
+      "22"
+    ],
+    "answer": 1,
+    "okMsg": "G₀ = 10 + 0.5×4 + 0.25×8 = 10 + 2 + 2 = 14!",
+    "explanationHtml": "할인 누적보상 식에 대입하면:<br><code>G₀ = 10 + (0.5)¹ × 4 + (0.5)² × 8 = 10 + 2 + 2 = 14</code>입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[워크북·계산] 15강 계산",
+    "stemHtml": "할인율 <code>γ = 0.8</code>인 MDP에서 정책 <code>π</code>가 현재 상태 <code>s</code>에서 행동 <code>a₁</code>(확률 0.6)과 <code>a₂</code>(확률 0.4)를 선택한다. <code>a₁</code>은 즉시 보상 <code>2</code>를 받고 가치 <code>V(s₁) = 10</code>인 상태로, <code>a₂</code>는 즉시 보상 <code>5</code>를 받고 가치 <code>V(s₂) = 0</code>인 상태로 확정 전이할 때, 벨만 기대 방정식에 따른 상태가치 <code>V(s)</code>는?",
+    "choices": [
+      "6.8",
+      "7.5",
+      "9.2",
+      "8.0"
+    ],
+    "answer": 3,
+    "okMsg": "V(s) = 0.6×(2 + 0.8×10) + 0.4×(5 + 0.8×0) = 0.6×10 + 0.4×5 = 8.0!",
+    "explanationHtml": "각 행동의 행동가치 <code>Q(s, a) = r + γV(s')</code>를 먼저 구하면:<br>• <code>Q(s, a₁) = 2 + 0.8 × 10 = 10</code><br>• <code>Q(s, a₂) = 5 + 0.8 × 0 = 5</code><br>따라서 <code>V(s) = 0.6 × 10 + 0.4 × 5 = 6.0 + 2.0 = 8.0</code>입니다.",
+    "explainDiagram": "ml_rl_dqn"
+  },
+  {
+    "source": "[워크북·계산] 15강 계산",
+    "stemHtml": "현재 <code>Q(s, a) = 4.0</code>, 학습률 <code>α = 0.5</code>, 할인율 <code>γ = 0.8</code>이며, 행동 <code>a</code> 수행 후 즉시 보상 <code>r = 2.0</code>을 받고 다음 상태 <code>s'</code>에 도달했다. <code>s'</code>에서 가능한 두 행동의 Q값이 <code>Q(s', a₁) = 10.0</code>, <code>Q(s', a₂) = 5.0</code>이고, 에이전트가 실제로 다음 행동 <code>a' = a₂</code>를 선택했을 때 <strong>Q-러닝(Off-policy)</strong>과 <strong>SARSA(On-policy)</strong>로 갱신된 <code>Q(s, a)</code> 값은?",
+    "choices": [
+      "Q-러닝 = 5.0, SARSA = 7.0",
+      "Q-러닝 = 7.0, SARSA = 7.0",
+      "Q-러닝 = 7.0, SARSA = 5.0",
+      "Q-러닝 = 10.0, SARSA = 6.0"
+    ],
+    "answer": 2,
+    "okMsg": "Q-러닝(max=10): 4 + 0.5(2 + 8 - 4) = 7.0 / SARSA(실제 a₂=5): 4 + 0.5(2 + 4 - 4) = 5.0!",
+    "explanationHtml": "• <strong>Q-러닝(Off-policy)</strong>: 다음 상태 최대값 <code>max Q = 10.0</code> 사용<br>&nbsp;&nbsp;<code>Q_new = 4.0 + 0.5 × (2.0 + 0.8 × 10.0 - 4.0) = 4.0 + 3.0 = 7.0</code><br>• <strong>SARSA(On-policy)</strong>: 실제 선택된 <code>Q(s', a₂) = 5.0</code> 사용<br>&nbsp;&nbsp;<code>Q_new = 4.0 + 0.5 × (2.0 + 0.8 × 5.0 - 4.0) = 4.0 + 1.0 = 5.0</code>",
+    "explainDiagram": "ml_rl_dqn"
   }
 ];

@@ -980,6 +980,110 @@ window.QUIZ_POOL = [
     "explanationHtml": "시간 단위를 맞추면 <code>λ = 12</code>명/시간, 평균 봉사시간 4분은 <code>μ = 60 / 4 = 15</code>명/시간입니다. 따라서 <code>ρ = λ / μ = 12 / 15 = 0.80</code>이고, 유휴 확률은 <code>P<sub>0</sub> = 1 - ρ = 0.20</code>입니다."
   },
   {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 모델의 4가지 역할 중 다음 빈칸에 알맞은 용어는?<br><br>\"시스템이나 문제를 명확히 정의하고 구성요소 간 관계를 이해하도록 돕는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )\"",
+    "choices": [
+      "설명도구",
+      "분석도구",
+      "설계평가도구",
+      "예측도구"
+    ],
+    "answer": 0,
+    "okMsg": "시스템·문제를 정의하고 이해를 주는 역할 = 설명도구!",
+    "explanationHtml": "교재 5강에서는 시뮬레이션 모델의 4가지 역할을 <strong>설명도구</strong>(정의·이해), <strong>분석도구</strong>(한계적 구성요소 결정), <strong>설계평가도구</strong>(제한된 해결 방안 종합·평가), <strong>예측도구</strong>(미래 계획 지원)로 구분합니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 모델의 4가지 역할 중 댐의 최대 저수량 한계처럼 시스템의 <strong>한계적 구성요소를 결정하는</strong> 역할을 가리키는 빈칸 용어는?",
+    "choices": [
+      "설명도구",
+      "분석도구",
+      "설계평가도구",
+      "예측도구"
+    ],
+    "answer": 1,
+    "okMsg": "한계적 구성요소를 결정하는 역할 = 분석도구!",
+    "explanationHtml": "시스템 구성요소와 상호관계를 살펴 병목이나 <strong>한계적 구성요소를 결정</strong>하는 역할이 <strong>분석도구</strong>입니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 모델의 역할에 대한 다음 설명의 빈칸에 들어갈 알맞은 말은?<br><br>\"주어진 제약 범위 내에서 <strong>제한된 해결 방안을 종합하고 평가하여</strong> 대안을 비교하는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )\"",
+    "choices": [
+      "설명도구",
+      "분석도구",
+      "설계평가도구",
+      "예측도구"
+    ],
+    "answer": 2,
+    "okMsg": "제한된 해결 방안을 종합·평가하는 역할 = 설계평가도구!",
+    "explanationHtml": "분석 결과를 바탕으로 <strong>제한된 해결 방안을 종합하고 평가</strong>하는 역할이 <strong>설계평가도구</strong>입니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 모델의 4가지 역할 중 다양한 시나리오 실험을 통해 <strong>미래의 계획을 돕는</strong> 역할을 뜻하는 빈칸 용어는?",
+    "choices": [
+      "설명도구",
+      "분석도구",
+      "설계평가도구",
+      "예측도구"
+    ],
+    "answer": 3,
+    "okMsg": "미래의 계획을 돕는 역할 = 예측도구!",
+    "explanationHtml": "앞으로 발생할 수 있는 시나리오를 사전 모의실험하여 <strong>미래의 계획을 돕는</strong> 역할이 <strong>예측도구</strong>입니다."
+  },
+  {
+    "source": "[워크북·빈칸] 1강 보강",
+    "stemHtml": "다음 빈칸 (가), (나)에 들어갈 시뮬레이션 기본 용어로 옳게 짝지어진 것은?<br><br>\"실세계의 대상인 시스템을 수학적·논리적으로 추상화하여 모델을 설계하는 과정을 ( 가 )이라 하며, 설계된 모델을 컴퓨터 위에서 실제로 실행하는 도구를 ( 나 )라 한다.\"",
+    "choices": [
+      "(가) 모델링 &nbsp;/&nbsp; (나) 시뮬레이터",
+      "(가) 시뮬레이터 &nbsp;/&nbsp; (나) 모델링",
+      "(가) 타당성 검토 &nbsp;/&nbsp; (나) 엔티티",
+      "(가) 애니메이션 &nbsp;/&nbsp; (나) 시스템"
+    ],
+    "answer": 0,
+    "okMsg": "모델 설계 과정 = 모델링, 실행 도구 = 시뮬레이터!",
+    "explanationHtml": "실시스템을 추상화해 모델로 구성하는 과정이 <strong>모델링(Modeling)</strong>이고, 이를 컴퓨터 프로그램 등으로 구동해 실험하는 장치가 <strong>시뮬레이터(Simulator)</strong>입니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 과정의 (가), (나) 빈칸에 들어갈 용어로 옳은 것은?<br><br>• ( 가 ): 시뮬레이션 모델이 표현한 내용이 정확하게 컴퓨터 프로그램으로 옮겨져 의도대로 수행되는지 확인<br>• ( 나 ): 시뮬레이션 모델의 결과와 실제 시스템 간의 관계가 일치하는지 확인",
+    "choices": [
+      "(가) 타당성(Validation) &nbsp;/&nbsp; (나) 검증(Verification)",
+      "(가) 검증(Verification) &nbsp;/&nbsp; (나) 타당성(Validation)",
+      "(가) 실험계획 &nbsp;/&nbsp; (나) 문서화",
+      "(가) 자료수집 &nbsp;/&nbsp; (나) 모델변환"
+    ],
+    "answer": 1,
+    "okMsg": "프로그램 정확 구현 = 검증(Verification), 실시스템 일치 = 타당성(Validation)!",
+    "explanationHtml": "<strong>검증(Verification)</strong>은 모델을 프로그램으로 오류 없이 구현했는지 확인(디버깅)하는 단계이며, <strong>타당성(Validation)</strong>은 모델이 실제 시스템을 정확히 대변하는지 확인하는 단계입니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "교재에서 제시하는 일반적인 시뮬레이션 수행 7단계 순서로 빈칸 (가) → (나)에 들어갈 올바른 흐름은?<br><br><code>문제 정의 → 모델 설계 및 자료 수집 → ( 가 ) → ( 나 ) → 실험 계획 및 실행 → 결과 분석 → 구현 및 문서화</code>",
+    "choices": [
+      "(가) 결과 분석 → (나) 자료 수집",
+      "(가) 타당성 검토 → (나) 문제 정의",
+      "(가) 모델 변환(프로그래밍) → (나) 검증 및 타당성 검토",
+      "(가) 문서화 → (나) 검증 및 타당성 검토"
+    ],
+    "answer": 2,
+    "okMsg": "모델 설계·자료 수집 후 → 모델 변환(코딩) → 검증·타당성 검토 순!",
+    "explanationHtml": "모델을 설계하고 입력 자료를 수집한 뒤 컴퓨터 언어로 <strong>모델 변환</strong>을 수행하고, 이어서 <strong>검증(Verification) 및 타당성 검토(Validation)</strong>를 거쳐 실험을 실행합니다."
+  },
+  {
+    "source": "[워크북·빈칸] 5강 보강",
+    "stemHtml": "시뮬레이션 모델의 분류 기준과 대표 예시에 관한 빈칸 채우기로 <strong>옳은</strong> 것은?<br><br>\"시간의 흐름과 무관하게 특정 시점의 시스템이나 면적을 확률적으로 추정하는 몬테칼로 원주율 모델은 ( 가 ) 모델이며, 고객의 도착·출발 시점에만 상태변수가 불연속적으로 변하는 대기행렬 모델은 ( 나 ) 모델이다.\"",
+    "choices": [
+      "(가) 동적·연속 &nbsp;/&nbsp; (나) 정적·결정적",
+      "(가) 결정적·이산 &nbsp;/&nbsp; (나) 정적·연속",
+      "(가) 물리적·동적 &nbsp;/&nbsp; (나) 수리적·연속",
+      "(가) 정적·확률적 &nbsp;/&nbsp; (나) 동적·이산"
+    ],
+    "answer": 3,
+    "okMsg": "몬테칼로 π = 정적·확률적, 대기행렬 = 동적·이산!",
+    "explanationHtml": "몬테칼로 원주율 추정은 시간 축이 없는 <strong>정적·확률적 모델</strong>이고, 대기행렬 시스템은 시간 진행에 따라 사건 시점마다 상태가 도약하는 <strong>동적·이산 모델</strong>입니다."
+  },
+  {
     "source": "4강 핵심 예상",
     "stemHtml": "<code>call poissn(seed, mean, p)</code> 호출에서 <code>mean = 4</code>가 의미하는 것은?",
     "choices": [
@@ -1975,6 +2079,114 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "U[0,1)의 분산이 1/12이라 정확히 12개를 더하면 분산이 12×(1/12)=1이 되는 절묘한 중심극한정리 응용입니다!",
     "explanationHtml": "<code>U<sub>i</sub> ~ U[0, 1)</code>의 평균은 <code>1/2</code>, 분산은 <code>1/12</code>입니다. 12개를 더하면 평균 <code>6</code>, 분산 <code>1</code>이 되므로 6을 빼면 중심극한정리에 의해 <code>N(0, 1)</code>에 매우 잘 근사합니다."
+  },
+  {
+    "source": "[워크북·빈칸] 10강 보강",
+    "stemHtml": "시뮬레이션 전용언어에 대한 다음 설명의 빈칸 (가), (나)에 알맞은 것은?<br><br>\"( 가 )는 트랜잭션(Transaction)이 <code>GENERATE</code>·<code>SEIZE</code>·<code>ADVANCE</code>·<code>RELEASE</code> 블록을 통과하는 프로세스 지향 언어이며, ( 나 )는 SIMAN 언어를 기반으로 그래픽 순서도 모듈을 제공하는 대표적 상용 시뮬레이션 환경이다.\"",
+    "choices": [
+      "(가) GPSS &nbsp;/&nbsp; (나) Arena",
+      "(가) DYNAMO &nbsp;/&nbsp; (나) FORTRAN",
+      "(가) Arena &nbsp;/&nbsp; (나) GPSS",
+      "(가) C++ &nbsp;/&nbsp; (나) OPNET"
+    ],
+    "answer": 0,
+    "okMsg": "블록 기반 트랜잭션 = GPSS, SIMAN 기반 그래픽 환경 = Arena!",
+    "explanationHtml": "<strong>GPSS</strong>는 <code>GENERATE/SEIZE/ADVANCE/RELEASE</code> 등의 블록으로 흐름을 기술하며, <strong>Arena</strong>는 <strong>SIMAN</strong> 시뮬레이션 언어를 기반으로 시각적 모델링을 지원합니다."
+  },
+  {
+    "source": "[워크북·빈칸] 14강 보강",
+    "stemHtml": "시뮬레이션 출력의 신뢰구간 폭을 줄이기 위한 <strong>분산감소기법(VRT)</strong>의 빈칸 (가), (나)에 알맞은 기법은?<br><br>• ( 가 ): 두 대안 시스템을 비교할 때 동일한 난수열을 적용해 양(+)의 공분산을 유도하여 차이의 분산을 줄이는 기법<br>• ( 나 ): 난수 <code>U</code>와 보수 <code>1-U</code> 쌍을 함께 사용해 음(-)의 공분산을 유도하여 평균 추정량의 분산을 줄이는 기법",
+    "choices": [
+      "(가) 대조변수법(AV) &nbsp;/&nbsp; (나) 공통난수법(CRN)",
+      "(가) 공통난수법(CRN) &nbsp;/&nbsp; (나) 대조변수법(Antithetic Variates)",
+      "(가) 카이제곱 검정 &nbsp;/&nbsp; (나) 런 검정",
+      "(가) 고정시간 증분법 &nbsp;/&nbsp; (나) 다음사건 진행법"
+    ],
+    "answer": 1,
+    "okMsg": "대안 비교에 동일 난수 = 공통난수법(CRN), U와 1-U 쌍 = 대조변수법(AV)!",
+    "explanationHtml": "<strong>공통난수법(CRN)</strong>은 <code>Cov(X1, X2) &gt; 0</code>으로 <code>Var(X1-X2)</code>를 줄이고, <strong>대조변수법(AV)</strong>은 <code>U</code>와 <code>1-U</code>로 <code>Cov(X, X') &lt; 0</code>을 만들어 <code>Var((X+X')/2)</code>를 줄입니다."
+  },
+  {
+    "source": "[워크북·코드] 5강 추적",
+    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?<pre class=\"code-snippet\">long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}</pre>",
+    "choices": [
+      "25,000개",
+      "50,000개",
+      "100,000개",
+      "200,000개"
+    ],
+    "answer": 2,
+    "okMsg": "2차원 좌표 (x, y) 1쌍당 1차원 난수 2개 필요 → 50,000 × 2 = 100,000개!",
+    "explanationHtml": "반복 1회마다 <code>x</code>와 <code>y</code> 좌표를 위해 1차원 난수를 <strong>2번</strong> 발생시키므로, <code>limit = 50000</code>이면 총 <code>50000 × 2 = 100,000</code>개의 1차원 난수가 필요합니다.",
+    "explainDiagram": "sim_montecarlo"
+  },
+  {
+    "source": "[워크북·코드] 5강 추적",
+    "stemHtml": "몬테칼로 사분원 시뮬레이션 코드에서 원 내부 판정 조건 <code>if (x*x + y*y &lt;= 1.0) count++;</code>에 대해 다음 4개의 2차원 난수 쌍이 순서대로 생성되었을 때, 최종 <code>count</code> 값은?<pre class=\"code-snippet\">(0.6, 0.8),  (0.7, 0.7),  (0.8, 0.7),  (0.9, 0.4)</pre>",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "0.36+0.64=1.00(O), 0.49+0.49=0.98(O), 0.64+0.49=1.13(X), 0.81+0.16=0.97(O) → count=3!",
+    "explanationHtml": "각 점의 <code>x*x + y*y</code>는 차례로 <code>1.00</code>(포함), <code>0.98</code>(포함), <code>1.13</code>(제외), <code>0.97</code>(포함)이므로 조건을 만족해 누적되는 <code>count</code>는 <strong>3</strong>입니다.",
+    "explainDiagram": "sim_montecarlo"
+  },
+  {
+    "source": "[워크북·코드] 5강 추적",
+    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?<pre class=\"code-snippet\">double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;</pre>",
+    "choices": [
+      "a = 0.7855,  pi = 3.1420",
+      "a = 0.7855,  pi = 1.5710",
+      "a = 3.1420,  pi = 0.7855",
+      "a = 0.3928,  pi = 3.1420"
+    ],
+    "answer": 0,
+    "okMsg": "a = 39275/50000 = 0.7855, pi = 4 × 0.7855 = 3.1420!",
+    "explanationHtml": "단위 정사각형 면적 <code>1</code> 대비 사분원 면적 비율이 <code>a = count / limit = 39275 / 50000 = 0.7855</code>이며, 원주율은 사분원 면적의 4배인 <code>pi = 4.0 * 0.7855 = 3.1420</code>입니다.",
+    "explainDiagram": "sim_montecarlo"
+  },
+  {
+    "source": "[워크북·코드] 5강 추적",
+    "stemHtml": "5강 몬테칼로 C 프로그램에서 난수발생기의 초기 시드 <code>ix</code>를 <code>9965</code>처럼 <strong>짝수보다 홀수로 설정하도록 권장하는 주된 이유</strong>는?",
+    "choices": [
+      "C 언어에서 짝수 정수는 오버플로를 일으키기 때문이다.",
+      "선형합동(LCG) 기반 난수기에서 2의 거듭제곱 법(m=2^k)과 서로소를 유지해 주기와 균등 분포 품질을 보장하기 때문이다.",
+      "원 내부 판정 조건 x*x + y*y <= 1.0이 홀수 시드에서만 참이 되기 때문이다.",
+      "홀수 시드를 쓰면 1차원 난수 호출 횟수가 절반으로 줄어들기 때문이다."
+    ],
+    "answer": 1,
+    "okMsg": "m = 2^k 법에서 홀수 시드가 서로소 조건을 만족해 긴 주기와 양호한 분포를 보장!",
+    "explanationHtml": "교재 5강(및 7장·11강 LCG 이론)에서 승법적 선형합동 발생기(법 <code>m = 2^k</code>)에 짝수 시드를 넣으면 하위 비트가 고정되거나 주기가 급감하므로 <strong>홀수 초기값</strong>을 권장합니다.",
+    "explainDiagram": "sim_montecarlo"
+  },
+  {
+    "source": "[워크북·코드] 1강 추적",
+    "stemHtml": "다음은 결정적 시뮬레이션인 <strong>저축문제(복리)</strong> C 코드이다. 실행 완료 후 출력되는 <code>balance</code> 값은?<pre class=\"code-snippet\">double balance = 1000.0, rate = 0.10;\nfor (int year = 1; year &lt;= 3; year++) {\n    balance = balance + balance * rate;\n}\nprintf(\"%.1f\", balance);</pre>",
+    "choices": [
+      "1200.0",
+      "1300.0",
+      "1331.0",
+      "1464.1"
+    ],
+    "answer": 2,
+    "okMsg": "1000 → 1100 → 1210 → 1331.0 (복리 3년)!",
+    "explanationHtml": "매년 이자가 원리금에 합산되는 복리 구조이므로 1년차 <code>1100.0</code>, 2년차 <code>1210.0</code>, 3년차 <code>1210 × 1.1 = 1331.0</code>이 출력됩니다."
+  },
+  {
+    "source": "[워크북·코드] 1강 추적",
+    "stemHtml": "다음은 <strong>공의 탄성문제</strong>에서 반발계수 <code>e = 0.5</code>일 때 매 충돌 후 도달 높이를 추적하는 C 코드이다. <code>bounce == 3</code> 반복이 끝난 직후 <code>h</code>의 값은?<pre class=\"code-snippet\">double h = 100.0, e = 0.5;\nfor (int bounce = 1; bounce &lt;= 3; bounce++) {\n    h = e * e * h;\n}</pre>",
+    "choices": [
+      "12.50",
+      "6.25",
+      "3.125",
+      "1.5625"
+    ],
+    "answer": 3,
+    "okMsg": "e² = 0.25씩 곱해짐 → 100 → 25 → 6.25 → 1.5625!",
+    "explanationHtml": "매 충돌마다 높이가 <code>e² = 0.25</code>배로 줄어듭니다. 1회 후 <code>25</code>, 2회 후 <code>6.25</code>, 3회 후 <code>6.25 × 0.25 = 1.5625</code>가 됩니다."
   },
   {
     "source": "7강 핵심 예상",
@@ -2992,6 +3204,116 @@ window.QUIZ_POOL = [
     "explainDiagram": "sim_queue_single"
   },
   {
+    "source": "[워크북·코드] 5강 추적",
+    "stemHtml": "다음은 5강 <strong>포식자-피식자(prey-predator)</strong> 모델에서 토끼 개체수 <code>r</code>을 1개월(<code>dt=1.0</code>) 갱신하는 C 코드이다. <code>r=500, rmax=1000, f=10</code>일 때 갱신 후 <code>r</code> 값은?<pre class=\"code-snippet\">double dr = (2.0 * r * (1.0 - r / rmax)\n            - 15.0 * f * (r / rmax)) * dt;\nr = r + dr;</pre>",
+    "choices": [
+      "925.0",
+      "850.0",
+      "1000.0",
+      "425.0"
+    ],
+    "answer": 0,
+    "okMsg": "증가항 2×500×0.5=500, 포식항 15×10×0.5=75 → dr=425 → r=925.0!",
+    "explanationHtml": "<code>r/rmax = 0.5</code>이므로 번식항은 <code>2.0 × 500 × (1 - 0.5) = 500</code>, 여우 포식항은 <code>15.0 × 10 × 0.5 = 75</code>입니다. 따라서 <code>dr = 500 - 75 = 425</code>이고 갱신 후 <code>r = 500 + 425 = 925.0</code>입니다."
+  },
+  {
+    "source": "[워크북·코드] 4강 추적",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
+    "choices": [
+      "(1, 2, 4)",
+      "(2, 2, 5)",
+      "(2, 1, 4)",
+      "(3, 1, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "t=1:(1,2,2) → t=2:(3,1,3) → t=3:(2,2,5)!",
+    "explanationHtml": "<code>t=1</code>: 도착→<code>q=2</code>, <code>tpump=1</code>, <code>totque=2</code>.<br><code>t=2</code>: 미도착→<code>q=2</code>, <code>tpump=0</code>→봉사개시(<code>q=1, tpump=3</code>), <code>totque=3</code>.<br><code>t=3</code>: 도착→<code>q=2</code>, <code>tpump=2</code>, <code>totque=5</code>. 최종 <strong>(2, 2, 5)</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·코드] 6강 추적",
+    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?<pre class=\"code-snippet\">for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);</pre>",
+    "choices": [
+      "0.40 (40%)",
+      "0.50 (50%)",
+      "0.60 (60%)",
+      "1.20 (120%)"
+    ],
+    "answer": 2,
+    "okMsg": "util = 144 / (2 × 120) = 144 / 240 = 0.60 (60%)!",
+    "explanationHtml": "2개 창구가 120분 동안 제공할 수 있는 최대 가동시간 합은 <code>2 × 120 = 240</code>분입니다. 따라서 평균 창구 이용률은 <code>144 / 240 = 0.60 (60%)</code>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "[워크북·코드] 7강 추적",
+    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?<pre class=\"code-snippet\">double aveque = (double)totque / tlimit;</pre>",
+    "choices": [
+      "0.67 — 주유소 창구의 평균 유휴 비율",
+      "1.50 — 고객 1명이 주유하는 평균 봉사시간(분)",
+      "360.0 — 시뮬레이션 동안 도착한 총 차량 수",
+      "1.50 — 단위 시점당 대기행렬에 서 있는 평균 차량 수(대)"
+    ],
+    "answer": 3,
+    "okMsg": "aveque = 360 / 240 = 1.50대 (시간평균 대기행렬 길이)!",
+    "explanationHtml": "<code>totque</code>는 매 단위시간마다 대기열 길이 <code>queue</code>를 누적한 값(대·분)이므로, 이를 총 시뮬레이션 시간 <code>tlimit = 240</code>으로 나눈 <code>aveque = 1.50</code>은 <strong>평균 대기행렬 길이(대)</strong>를 의미합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·코드] 9강 추적",
+    "stemHtml": "다음은 9강 다음사건 이산사건 시뮬레이션의 <code>timing()</code>과 <code>depart()</code> 일부이다. 대기열이 비어 서버가 유휴(<code>status = 0</code>)로 바뀔 때 <code>tne[2] = 1.0e+30;</code>을 대입하는 이유로 가장 옳은 것은?<pre class=\"code-snippet\">/* depart() 내 */\nif (queue == 0) {\n    status = 0;\n    tne[2] = 1.0e+30;\n}\n/* timing() 내 */\nif (tne[1] &lt;= tne[2]) { next_event = 1; time = tne[1]; }\nelse                  { next_event = 2; time = tne[2]; }</pre>",
+    "choices": [
+      "예정된 출발 사건이 없으므로 다음사건 비교(tne[1] <= tne[2])에서 출발 사건이 선택되지 않도록 무한대 시각으로 설정하기 위해서이다.",
+      "시뮬레이션 시계 time을 즉시 1.0e+30으로 점프시켜 프로그램을 종료하기 위해서이다.",
+      "고객 도착 간격을 지수분포 대신 상수 1.0e+30으로 고정하기 위해서이다.",
+      "배열 인덱스 오버플로를 방지하기 위해 tne[1]을 삭제하기 위해서이다."
+    ],
+    "answer": 0,
+    "okMsg": "유휴 상태에는 출발 사건이 없으므로 무한대(1.0e+30)를 넣어 도착 사건이 선택되게 함!",
+    "explanationHtml": "<code>tne[1]</code>은 다음 도착시각, <code>tne[2]</code>는 다음 출발시각입니다. 서버가 비면 출발 사건이 존재하지 않으므로 <code>tne[2] = 1.0e+30</code>(사실상 ∞)을 넣어 <code>timing()</code>이 반드시 도착 사건을 선택하도록 만듭니다.",
+    "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "[워크북·코드] 9강 추적",
+    "stemHtml": "다음사건 이산사건 시뮬레이션에서 사건 발생 직전 상태가 <code>tlast = 4.0</code>, <code>queue = 3</code>, <code>totque = 12.0</code>이었고, 새 사건이 <code>time = 9.5</code>에 발생해 아래 코드가 실행되었다. 실행 직후 <code>totque</code>와 <code>tlast</code>의 값은?<pre class=\"code-snippet\">double time_since_last = time - tlast;\ntlast = time;\ntotque += queue * time_since_last;</pre>",
+    "choices": [
+      "totque = 16.5,  tlast = 4.0",
+      "totque = 28.5,  tlast = 9.5",
+      "totque = 28.5,  tlast = 4.0",
+      "totque = 40.5,  tlast = 9.5"
+    ],
+    "answer": 1,
+    "okMsg": "Δt = 9.5 - 4.0 = 5.5 → 12.0 + 3×5.5 = 28.5, tlast = 9.5!",
+    "explanationHtml": "직전 사건 시각 <code>tlast = 4.0</code>부터 현재 시각 <code>time = 9.5</code>까지 <code>5.5</code> 동안 <code>queue = 3</code>이 유지되었으므로 면적 <code>3 × 5.5 = 16.5</code>가 더해져 <code>totque = 28.5</code>, <code>tlast = 9.5</code>가 됩니다.",
+    "explainDiagram": "sim_time_advance"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "도착률 <code>λ = 12명/시간</code>, 서비스율 <code>μ = 15명/시간</code>인 <strong>M/M/1</strong> 대기행렬 시스템의 정상상태에서 평균 대기열 고객 수 <code>L_q</code>와 평균 대기열 대기시간 <code>W_q</code>(분)는?",
+    "choices": [
+      "L_q = 4.0명,  W_q = 20분",
+      "L_q = 2.4명,  W_q = 12분",
+      "L_q = 3.2명,  W_q = 16분",
+      "L_q = 3.2명,  W_q = 20분"
+    ],
+    "answer": 2,
+    "okMsg": "ρ=0.8 → Lq = 0.64/0.2 = 3.2명, Wq = 3.2/12시간 = 16분!",
+    "explanationHtml": "이용률 <code>ρ = λ/μ = 12/15 = 0.8</code>입니다.<br>• <code>L_q = ρ²/(1-ρ) = 0.64/0.2 = 3.2명</code><br>• <code>W_q = L_q/λ = 3.2/12시간 = 3.2 × 5 = 16분</code> (참고: <code>L = 4명, W = 20분</code>).",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "이용률 <code>ρ = 0.6</code>인 정상상태 <strong>M/M/1</strong> 시스템에서 ① 시스템이 완전히 비어 있을 확률 <code>P_0</code>와 ② 시스템 내 고객이 정확히 2명일 확률 <code>P_2</code>의 조합으로 옳은 것은?",
+    "choices": [
+      "P_0 = 0.6,  P_2 = 0.216",
+      "P_0 = 0.4,  P_2 = 0.360",
+      "P_0 = 0.6,  P_2 = 0.144",
+      "P_0 = 0.4,  P_2 = 0.144"
+    ],
+    "answer": 3,
+    "okMsg": "P_0 = 1 - 0.6 = 0.4, P_2 = (1 - 0.6)×0.6² = 0.144!",
+    "explanationHtml": "M/M/1 정상상태 확률 공식 <code>P_n = (1-ρ)ρ^n</code>을 적용하면 <code>P_0 = 1 - 0.6 = 0.4</code>, <code>P_2 = 0.4 × 0.36 = 0.144</code>입니다."
+  },
+  {
     "source": "2018-2 기말 기출 (62번)",
     "stemHtml": "다음은 범용언어와 시뮬레이션 언어에 대한 설명들이다. <strong>틀린</strong> 것은?",
     "choices": [
@@ -3988,6 +4310,116 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>U_i ~ U(0,1)</code>의 평균은 0.5, 분산은 1/12이므로 12개 합에서 6을 빼면 정확히 평균 0, 분산 1이 됩니다. 다만 근사법이므로 정밀한 정규변량이 필요할 때는 Box-Muller나 Polar 방법을 씁니다."
   },
   {
+    "source": "[워크북·계산] 7강 계산",
+    "stemHtml": "어느 고객센터에 시간당 평균 <strong>36명</strong>이 도착하고, 고객 1명이 시스템에 머무는 평균 총 체류시간 <code>W</code>가 <strong>10분</strong>, 평균 서비스시간이 <strong>2.5분</strong>이다. <strong>리틀의 법칙(<code>L = λW</code>)</strong>으로 구한 시스템 내 평균 고객 수 <code>L</code>과 대기열 평균 고객 수 <code>L_q</code>는?",
+    "choices": [
+      "L = 6명,  L_q = 4.5명",
+      "L = 360명,  L_q = 90명",
+      "L = 6명,  L_q = 1.5명",
+      "L = 4.5명,  L_q = 3.0명"
+    ],
+    "answer": 0,
+    "okMsg": "λ = 36/60 = 0.6명/분 → L = 0.6×10 = 6명, Lq = 0.6×7.5 = 4.5명!",
+    "explanationHtml": "단위를 분으로 통일하면 <code>λ = 36명/60분 = 0.6명/분</code>입니다.<br>• <code>L = λW = 0.6 × 10 = 6명</code><br>• <code>W_q = 10 - 2.5 = 7.5분</code>이므로 <code>L_q = λW_q = 0.6 × 7.5 = 4.5명</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 4강 계산",
+    "stemHtml": "단일 창구(FIFO)에 고객 4명이 아래와 같이 도착해 서비스를 받는다. 모든 고객의 <strong>총 대기시간</strong>과 서버의 <strong>총 유휴시간</strong>은? (시각 0 시작)<br><br><code>고객1: 도착 0, 서비스 4 | 고객2: 도착 2, 서비스 3 | 고객3: 도착 5, 서비스 2 | 고객4: 도착 11, 서비스 3</code>",
+    "choices": [
+      "총 대기시간 = 2,  총 유휴시간 = 4",
+      "총 대기시간 = 4,  총 유휴시간 = 2",
+      "총 대기시간 = 4,  총 유휴시간 = 0",
+      "총 대기시간 = 6,  총 유휴시간 = 2"
+    ],
+    "answer": 1,
+    "okMsg": "대기: 0+2+2+0 = 4, 유휴: 고객3 종료(9)~고객4 도착(11) = 2!",
+    "explanationHtml": "• 고객1: 0~4 (대기0, 유휴0)<br>• 고객2: 4~7 (대기 4-2=2)<br>• 고객3: 7~9 (대기 7-5=2)<br>• 고객4: 11~14 (유휴 11-9=2, 대기0)<br>따라서 총 대기시간 <strong>4</strong>, 총 유휴시간 <strong>2</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[워크북·계산] 6강 계산",
+    "stemHtml": "<strong>2개의 동일 창구</strong>(먼저 비는 창구에 배정, 동시이면 창구1 우선)에 고객 5명이 아래와 같이 도착한다. 5명 고객의 <strong>총 대기시간</strong>과 <strong>마지막 고객의 서비스 종료시각</strong>은?<br><br><code>C1(도착0, 서비스5), C2(도착1, 서비스3), C3(도착2, 서비스4), C4(도착5, 서비스2), C5(도착6, 서비스3)</code>",
+    "choices": [
+      "총 대기시간 = 2,  종료시각 = 9",
+      "총 대기시간 = 4,  종료시각 = 11",
+      "총 대기시간 = 3,  종료시각 = 10",
+      "총 대기시간 = 1,  종료시각 = 10"
+    ],
+    "answer": 2,
+    "okMsg": "C3 대기 2(4-2), C5 대기 1(7-6) → 총 대기 3, C5 종료시각 10!",
+    "explanationHtml": "• C1→창구1: 0~5 (대기0)<br>• C2→창구2: 1~4 (대기0)<br>• C3→창구2(4에 빈다): 4~8 (대기 4-2=2)<br>• C4→창구1(5에 빈다): 5~7 (대기0)<br>• C5→창구1(7에 빈다): 7~10 (대기 7-6=1)<br>총 대기시간 <strong>3</strong>, 마지막 종료시각 <strong>10</strong>입니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "[워크북·계산] 9강 계산",
+    "stemHtml": "시뮬레이션 구간 <code>[0, 20]</code> 동안 대기행렬 길이 <code>Q(t)</code>가 아래와 같이 변했다. 시간가중 면적 적분 <code>totque = ∑ Q(t)·Δt</code>와 시간평균 대기행렬 길이 <code>aveque</code>는?<br><br><code>[0,3): Q=0 | [3,7): Q=1 | [7,12): Q=3 | [12,16): Q=2 | [16,20): Q=0</code>",
+    "choices": [
+      "totque = 24,  aveque = 1.20",
+      "totque = 30,  aveque = 1.50",
+      "totque = 27,  aveque = 1.50",
+      "totque = 27,  aveque = 1.35"
+    ],
+    "answer": 3,
+    "okMsg": "0×3 + 1×4 + 3×5 + 2×4 + 0×4 = 27, aveque = 27/20 = 1.35!",
+    "explanationHtml": "각 구간 면적 합은 <code>0(3) + 1(4) + 3(5) + 2(4) + 0(4) = 0 + 4 + 15 + 8 + 0 = 27</code>이며, 시간평균은 <code>27 / 20 = 1.35</code>입니다.",
+    "explainDiagram": "sim_time_advance"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "선형합동발생기(LCG) <code>X_{n+1} = (5X_n + 3) mod 16</code>에서 초기 시드 <code>X_0 = 7</code>일 때, <code>X_1, X_2, X_3</code>와 정규화 난수 <code>U_3 = X_3 / 16</code>으로 옳은 것은?",
+    "choices": [
+      "X_1=6, X_2=1, X_3=8,  U_3 = 0.50",
+      "X_1=6, X_2=3, X_3=2,  U_3 = 0.125",
+      "X_1=4, X_2=7, X_3=6,  U_3 = 0.375",
+      "X_1=6, X_2=1, X_3=4,  U_3 = 0.25"
+    ],
+    "answer": 0,
+    "okMsg": "X1=(35+3)%16=6, X2=(30+3)%16=1, X3=(5+3)%16=8 → U3 = 8/16 = 0.50!",
+    "explanationHtml": "• <code>X_1 = (5×7 + 3) mod 16 = 38 mod 16 = 6</code><br>• <code>X_2 = (5×6 + 3) mod 16 = 33 mod 16 = 1</code><br>• <code>X_3 = (5×1 + 3) mod 16 = 8</code>, <code>U_3 = 8/16 = 0.50</code>입니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "승법적 선형합동발생기 <code>X_{n+1} = 3X_n mod 16</code>에서 초기값 <code>X_0 = 1</code>로 생성되는 난수열의 <strong>주기(Period)</strong>는?",
+    "choices": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "1 → 3 → 9 → 11 → 1 이므로 주기는 4!",
+    "explanationHtml": "<code>X_0=1 → X_1=3 → X_2=9 → X_3=27 mod 16=11 → X_4=33 mod 16=1</code>로 4단계 만에 초기값으로 복귀하므로 주기는 <strong>4</strong>입니다 (<code>m=2^k</code> 승법적 LCG 최대주기는 <code>m/4 = 4</code>).",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[워크북·계산] 11강 계산",
+    "stemHtml": "4자리 <strong>중간제곱법(Mid-Square Method)</strong>에서 초기값 <code>Z_0 = 2345</code>일 때, <code>Z_1</code>과 <code>Z_2</code>의 값으로 옳은 것은? (제곱수가 8자리 미만이면 앞에 0을 채운 뒤 가운데 4자리 추출)",
+    "choices": [
+      "Z_1 = 5499,  Z_2 = 2390",
+      "Z_1 = 4990,  Z_2 = 2490",
+      "Z_1 = 4990,  Z_2 = 9001",
+      "Z_1 = 9902,  Z_2 = 0496"
+    ],
+    "answer": 2,
+    "okMsg": "2345²=05499025 → Z1=4990; 4990²=24900100 → Z2=9001!",
+    "explanationHtml": "• <code>2345² = 5,499,025 → 05[4990]25</code>이므로 <code>Z_1 = 4990</code><br>• <code>4990² = 24,900,100 → 24[9001]00</code>이므로 <code>Z_2 = 9001</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 12강 계산",
+    "stemHtml": "난수 <code>N = 100</code>개를 <code>k = 5</code>개의 등간격 구간으로 나누어 균등분포 <strong>카이제곱(χ²) 적합도 검정</strong>을 수행한 결과 관측도수가 <code>[16, 24, 22, 18, 20]</code>이었다. 검정통계량 <code>χ²</code>와 자유도 <code>df</code>는?",
+    "choices": [
+      "χ² = 1.6,  df = 5",
+      "χ² = 2.0,  df = 5",
+      "χ² = 4.0,  df = 4",
+      "χ² = 2.0,  df = 4"
+    ],
+    "answer": 3,
+    "okMsg": "기대도수 E=20 → (16+16+4+4+0)/20 = 2.0, df = 5 - 1 = 4!",
+    "explanationHtml": "각 구간 기대도수는 <code>E_i = 100/5 = 20</code>입니다.<br><code>χ² = ((-4)² + 4² + 2² + (-2)² + 0²) / 20 = 40 / 20 = 2.0</code>, 자유도는 <code>df = k - 1 = 4</code>입니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
     "source": "14강 핵심 예상",
     "stemHtml": "시뮬레이션 결과의 신뢰구간 폭을 좁혀 통계적 정확도를 높이는 가장 기본적인 방법은?",
     "choices": [
@@ -4973,5 +5405,112 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "워밍업(편향 제거) + CRN·역변환법(동기화·분산 감소 극대화) + 쌍체 t-구간(정확한 차이 추론)의 완벽한 조합입니다!",
     "explanationHtml": "정상상태 대안 비교의 모범 설계는 ① 워밍업으로 초기 편향을 없애고, ② 역변환법과 분리된 난수 스트림으로 CRN의 양의 상관을 극대화하며, ③ 짝지은 차이 <code>D_j</code>에 쌍체 t-신뢰구간을 적용해 적은 반복으로도 좁고 신뢰할 수 있는 신뢰구간을 얻는 것입니다."
+  },
+  {
+    "source": "[워크북·계산] 12강 계산",
+    "stemHtml": "크기 <code>N = 4</code>인 정렬된 난수 표본 <code>[0.10, 0.45, 0.65, 0.90]</code>에 대해 <strong>콜모고로프-스미르노프(K-S)</strong> 검정통계량 <code>D = max(D^+, D^-)</code>를 구하면?",
+    "choices": [
+      "D = 0.20 (D^+ = 0.15, D^- = 0.20)",
+      "D = 0.15 (D^+ = 0.15, D^- = 0.10)",
+      "D = 0.25 (D^+ = 0.25, D^- = 0.15)",
+      "D = 0.10 (D^+ = 0.10, D^- = 0.10)"
+    ],
+    "answer": 0,
+    "okMsg": "D+ = max(0.15, 0.05, 0.10, 0.10)=0.15, D- = max(0.10, 0.20, 0.15, 0.15)=0.20 → D=0.20!",
+    "explanationHtml": "• <code>D^+ = max(i/4 - R_i) = max(0.25-0.10, 0.50-0.45, 0.75-0.65, 1.00-0.90) = 0.15</code><br>• <code>D^- = max(R_i - (i-1)/4) = max(0.10-0, 0.45-0.25, 0.65-0.50, 0.90-0.75) = 0.20</code><br>따라서 <code>D = max(0.15, 0.20) = 0.20</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 12강 계산",
+    "stemHtml": "다음 8개 난수열에 대해 <strong>상승·하강 런(Runs Up and Down)</strong> 검정을 수행할 때, 인접 부호열과 총 <strong>런(Run)의 개수</strong>는?<br><br><code>0.21,  0.54,  0.78,  0.32,  0.19,  0.65,  0.83,  0.40</code>",
+    "choices": [
+      "부호열: + + - - + + -,  런 개수 = 3",
+      "부호열: + + - - + + -,  런 개수 = 4",
+      "부호열: + - - + + - +,  런 개수 = 5",
+      "부호열: + + - - + + -,  런 개수 = 7"
+    ],
+    "answer": 1,
+    "okMsg": "부호열 (++ / -- / ++ / -) → 총 4개의 런!",
+    "explanationHtml": "인접한 두 수의 증감을 비교하면 <code>+ + | - - | + + | -</code>로 같은 부호가 연속된 덩어리(런)는 총 <strong>4개</strong>입니다."
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "<strong>역변환법</strong>을 사용하여 ① <code>U(10, 30)</code> 균등분포에서 난수 <code>u_1 = 0.35</code>로 생성한 값 <code>X_1</code>과, ② 평균이 <code>β = 5</code>인 지수분포에서 <code>1 - u_2 = e^{-2}</code>일 때 생성한 값 <code>X_2 = -β ln(1 - u_2)</code>는?",
+    "choices": [
+      "X_1 = 13.5,  X_2 = 10.0",
+      "X_1 = 17.0,  X_2 = 2.5",
+      "X_1 = 17.0,  X_2 = 10.0",
+      "X_1 = 20.5,  X_2 = 5.0"
+    ],
+    "answer": 2,
+    "okMsg": "X1 = 10 + 20×0.35 = 17.0, X2 = -5 × (-2) = 10.0!",
+    "explanationHtml": "• 균등분포: <code>X_1 = 10 + (30 - 10) × 0.35 = 17.0</code><br>• 지수분포: <code>X_2 = -5 × ln(e^{-2}) = -5 × (-2) = 10.0</code>입니다.",
+    "explainDiagram": "sim_inverse_transform"
+  },
+  {
+    "source": "[워크북·계산] 3강 계산",
+    "stemHtml": "이산 확률변수 <code>X</code>의 확률분포가 <code>P(1)=0.20, P(2)=0.35, P(3)=0.25, P(4)=0.20</code>일 때, 역변환법으로 균등난수 <code>u_1 = 0.52</code>와 <code>u_2 = 0.81</code>에 대응되는 <code>(X_1, X_2)</code>는?",
+    "choices": [
+      "(2, 3)",
+      "(3, 4)",
+      "(1, 3)",
+      "(2, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "CDF: 0.20 / 0.55 / 0.80 / 1.00 → 0.52는 X=2, 0.81은 X=4!",
+    "explanationHtml": "누적확률분포는 <code>F(1)=0.20, F(2)=0.55, F(3)=0.80, F(4)=1.00</code>입니다. <code>0.20 &lt; 0.52 ≤ 0.55</code>이므로 <code>X_1 = 2</code>, <code>0.80 &lt; 0.81 ≤ 1.00</code>이므로 <code>X_2 = 4</code>입니다.",
+    "explainDiagram": "sim_inverse_transform"
+  },
+  {
+    "source": "[워크북·계산] 13강 계산",
+    "stemHtml": "최솟값 <code>a = 0</code>, 최빈값 <code>c = 4</code>, 최댓값 <code>b = 10</code>인 <strong>삼각분포</strong>에서 역변환법으로 난수 <code>u_1 = 0.10</code>과 <code>u_2 = 0.85</code>를 변환한 <code>(X_1, X_2)</code>는? (단, <code>F(c) = (c-a)/(b-a)</code>)",
+    "choices": [
+      "X_1 = 2.0,  X_2 = 7.0",
+      "X_1 = 1.0,  X_2 = 8.5",
+      "X_1 = 2.0,  X_2 = 8.5",
+      "X_1 = 4.0,  X_2 = 7.0"
+    ],
+    "answer": 0,
+    "okMsg": "F(c)=0.4 → u1=0.10≤0.4: √(0.1×10×4)=2.0; u2=0.85>0.4: 10-√(0.15×10×6)=7.0!",
+    "explanationHtml": "분기점 <code>F(4) = 4/10 = 0.4</code>입니다.<br>• <code>u_1 = 0.10 ≤ 0.4</code>: <code>X_1 = 0 + √(0.10 × 10 × 4) = √4 = 2.0</code><br>• <code>u_2 = 0.85 &gt; 0.4</code>: <code>X_2 = 10 - √(0.15 × 10 × 6) = 10 - √9 = 7.0</code>입니다.",
+    "explainDiagram": "sim_inverse_transform"
+  },
+  {
+    "source": "[워크북·계산] 13강 계산",
+    "stemHtml": "<strong>Box-Muller 변환</strong> <code>Z_1 = √(-2 ln U_1) cos(2πU_2)</code>, <code>Z_2 = √(-2 ln U_1) sin(2πU_2)</code>에 <code>U_1 = e^{-2}</code>, <code>U_2 = 0.25</code>를 대입하여 얻은 표준정규난수 <code>(Z_1, Z_2)</code>와, <code>Z_2</code>를 평균 50·표준편차 10인 정규분포로 변환한 <code>X_2</code>는?",
+    "choices": [
+      "Z_1 = 2, Z_2 = 0,  X_2 = 50",
+      "Z_1 = 0, Z_2 = 2,  X_2 = 70",
+      "Z_1 = 0, Z_2 = 1,  X_2 = 60",
+      "Z_1 = -2, Z_2 = 0,  X_2 = 30"
+    ],
+    "answer": 1,
+    "okMsg": "√(-2×(-2))=2, 2π(0.25)=π/2 → Z1=0, Z2=2 → X2=50+10×2=70!",
+    "explanationHtml": "<code>√(-2 ln e^{-2}) = √4 = 2</code>이고, <code>2π × 0.25 = π/2</code>이므로 <code>cos(π/2) = 0</code>, <code>sin(π/2) = 1</code>입니다. 따라서 <code>Z_1 = 0, Z_2 = 2</code>이며, <code>X_2 = 50 + 10 × 2 = 70</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 14강 계산",
+    "stemHtml": "독립 반복 실험 <code>n = 25</code>회 결과 95% 신뢰구간의 반폭(Half-Width)이 <code>h = 6.0</code>이었다. 동일한 신뢰수준에서 반폭을 <strong><code>h' = 2.0</code>(1/3 수준)</strong>으로 줄이기 위해 필요한 <strong>총 반복 횟수 <code>n'</code></strong>는? (표본표준편차 <code>S</code>와 <code>t</code>값은 근사 일정 가정)",
+    "choices": [
+      "75회 (3배)",
+      "100회 (4배)",
+      "225회 (9배)",
+      "400회 (16배)"
+    ],
+    "answer": 2,
+    "okMsg": "반폭은 1/√n에 비례 → 1/3로 줄이려면 3² = 9배인 225회 필요!",
+    "explanationHtml": "신뢰구간 반폭 <code>h ∝ 1/√n</code>이므로 반폭을 <code>1/2</code>로 줄이려면 <code>4배</code>, <strong><code>1/3</code>로 줄이려면 <code>3² = 9배</code></strong>의 반복이 필요합니다. 따라서 <code>n' = 25 × 9 = 225회</code>입니다."
+  },
+  {
+    "source": "[워크북·계산] 14강 계산",
+    "stemHtml": "두 대안 시스템의 성능 출력 <code>X_1, X_2</code>의 분산이 <code>Var(X_1) = 16</code>, <code>Var(X_2) = 25</code>이다. <strong>공통난수법(CRN)</strong>을 적용해 <code>Cov(X_1, X_2) = 12</code>를 얻었을 때, 독립 실험 대비 <code>Var(X_1 - X_2)</code>의 변화로 옳은 것은?",
+    "choices": [
+      "독립 41 → CRN 65 (분산 증가)",
+      "독립 41 → CRN 29 (12 감소)",
+      "독립 9 → CRN 17 (분산 증가)",
+      "독립 41 → CRN 17 (24 감소)"
+    ],
+    "answer": 3,
+    "okMsg": "독립: 16+25=41, CRN: 16+25 - 2(12) = 17 (24 감소)!",
+    "explanationHtml": "<code>Var(X_1 - X_2) = Var(X_1) + Var(X_2) - 2Cov(X_1, X_2)</code>입니다.<br>• 독립 실험(<code>Cov=0</code>): <code>16 + 25 = 41</code><br>• CRN 적용(<code>Cov=12</code>): <code>41 - 2(12) = 17</code>로 분산이 <strong>24</strong> 감소합니다."
   }
 ];
