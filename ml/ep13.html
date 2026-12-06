@@ -180,7 +180,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -212,7 +212,8 @@
     ],
     "answer": 0,
     "okMsg": "2012년 이미지넷 혁명의 주역 = AlexNet!",
-    "explanationHtml": "<strong>AlexNet</strong>은 기존 전통 비전 기법을 큰 격차로 누르며 딥러닝 시대를 열었습니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "<strong>AlexNet</strong>은 기존 전통 비전 기법을 큰 격차로 누르며 딥러닝 시대를 열었습니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "13강 핵심 예상",
@@ -238,7 +239,8 @@
     ],
     "answer": 0,
     "okMsg": "멀티스케일 병렬 블록(Inception 모듈) + 1×1 병목 = GoogLeNet!",
-    "explanationHtml": "<strong>GoogLeNet</strong>은 1×1 합성곱으로 차원을 줄여 연산 효율을 극대화했습니다.", "explainDiagram": "ml_cnn_pool"
+    "explanationHtml": "<strong>GoogLeNet</strong>은 1×1 합성곱으로 차원을 줄여 연산 효율을 극대화했습니다.",
+    "explainDiagram": "ml_cnn_pool"
   },
   {
     "source": "13강 핵심 예상",
@@ -251,7 +253,8 @@
     ],
     "answer": 0,
     "okMsg": "H(x) = F(x) + x (잔차 학습 + 지름길 연결) = ResNet!",
-    "explanationHtml": "<strong>ResNet</strong>의 스킵 연결은 역전파 시 기울기가 막힘없이 앞층으로 흐르는 고속도로 역할을 합니다.", "explainDiagram": "ml_backprop_opt"
+    "explanationHtml": "<strong>ResNet</strong>의 스킵 연결은 역전파 시 기울기가 막힘없이 앞층으로 흐르는 고속도로 역할을 합니다.",
+    "explainDiagram": "ml_backprop_opt"
   },
   {
     "source": "13강 핵심 예상",
@@ -277,7 +280,8 @@
     ],
     "answer": 0,
     "okMsg": "정확도 강점 2-Stage(R-CNN → Fast → Faster R-CNN) vs 실시간 속도 최강 1-Stage(YOLO, SSD)!",
-    "explanationHtml": "<strong>YOLO(You Only Look Once)</strong>는 영역 제안 단계를 없애 실시간 영상 탐지를 구현했습니다.", "explainDiagram": "ml_cnn_pool"
+    "explanationHtml": "<strong>YOLO(You Only Look Once)</strong>는 영역 제안 단계를 없애 실시간 영상 탐지를 구현했습니다.",
+    "explainDiagram": "ml_cnn_pool"
   },
   {
     "source": "13강 핵심 예상",
@@ -329,7 +333,148 @@
     ],
     "answer": 0,
     "okMsg": "IoU = (예측 ∩ 정답) / (예측 ∪ 정답) — 1에 가까울수록 위치 정확!",
-    "explanationHtml": "IoU 임계치(예: 0.5 이상)를 기준으로 객체 탐지 성공 여부를 판정해 mAP를 계산합니다.", "explainDiagram": "ml_cnn_pool"
+    "explanationHtml": "IoU 임계치(예: 0.5 이상)를 기준으로 객체 탐지 성공 여부를 판정해 mAP를 계산합니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "입력 데이터를 저차원 잠재 벡터(Latent Vector)로 압축하는 <strong>인코더</strong>와 이를 다시 원본으로 복원하는 <strong>디코더</strong>로 구성되어, 입력과 복원 출력의 차이를 최소화하도록 학습하는 신경망은?",
+    "choices": [
+      "오토인코더 (Autoencoder, AE)",
+      "서포트 벡터 머신 (SVM)",
+      "랜덤 포레스트 (Random Forest)",
+      "나이브 베이즈 (Naive Bayes)"
+    ],
+    "answer": 0,
+    "okMsg": "입력 → 저차원 병목 압축(인코더) → 원본 복원(디코더) = 오토인코더(Autoencoder)!",
+    "explanationHtml": "<strong>오토인코더</strong>는 별도 정답 레이블 없이 입력 자체를 타깃으로 삼아 재구성 오차(MSE 등)를 최소화하며, 비선형 차원 축소·잡음 제거·이상 탐지에 널리 쓰입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "<strong>변이 오토인코더(VAE, Variational Autoencoder)</strong>가 일반 오토인코더와 달리 새로운 데이터를 매끄럽게 생성할 수 있는 핵심 설계는?",
+    "choices": [
+      "인코더를 완전히 제거하고 디코더만 사용한다.",
+      "잠재 공간을 단일 고정 점이 아니라 평균(μ)과 분산(σ²)을 갖는 확률분포로 인코딩하고, KL 발산 정규화를 더해 연속적이고 구조화된 잠재 공간을 만든다.",
+      "모든 가중치를 이진수(0 또는 1)로만 제한한다.",
+      "판별자 신경망을 추가해 진짜·가짜를 분류한다."
+    ],
+    "answer": 1,
+    "okMsg": "잠재 변수를 확률분포(μ, σ²)로 모델링 + KL 발산 정규화(표준정규분포 근사) = VAE!",
+    "explanationHtml": "일반 AE는 잠재 공간에 빈틈이 생겨 임의 샘플링 시 깨진 이미지가 나오지만, <strong>VAE</strong>는 재구성 손실 + <strong>KL 발산</strong> 손실로 잠재 분포를 표준정규분포 <code>N(0, I)</code>에 가깝게 정렬해 자연스러운 샘플 생성을 가능케 합니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "<strong>생성적 적대 신경망(GAN)</strong>을 구성하는 <strong>생성자(Generator)</strong>와 <strong>판별자(Discriminator)</strong>의 학습 구도를 가장 정확하게 설명한 것은?",
+    "choices": [
+      "생성자와 판별자가 서로 같은 손실함수를 함께 최소화하는 협동 게임이다.",
+      "판별자는 이미지를 생성하고 생성자는 클래스를 분류한다.",
+      "생성자는 진짜 같은 가짜 데이터를 만들어 판별자를 속이려 하고, 판별자는 진짜와 가짜를 정확히 구별하려 경쟁하는 미니맥스(Minimax) 게임이다.",
+      "GAN은 지도학습 레이블이 모든 픽셀에 주어져야만 학습할 수 있다."
+    ],
+    "answer": 2,
+    "okMsg": "위조지폐범(생성자) vs 감별사(판별자)의 적대적 미니맥스 경쟁 = GAN!",
+    "explanationHtml": "<strong>GAN</strong>은 <code>min_G max_D V(D, G)</code> 구도로 두 네트워크가 번갈아 경쟁하며 발전해, 결국 실제 데이터 분포와 구별하기 어려운 고품질 샘플을 생성합니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "ImageNet으로 사전학습된 CNN을 가져와 <strong>데이터 양이 매우 적고(예: 수백 장) 원본 도메인과 유사한</strong> 새 분류 문제에 <strong>전이 학습(Transfer Learning)</strong>을 적용할 때 가장 과적합 위험이 낮은 전략은?",
+    "choices": [
+      "사전학습 가중치를 전부 버리고 처음부터 무작위 초기화로 학습한다.",
+      "사전학습된 합성곱 특징 추출기 가중치는 동결(Freeze)하고, 새로 교체한 최상단 분류기(FC 층)만 학습한다.",
+      "학습률을 10.0으로 매우 크게 설정해 전체 층을 500에폭 학습한다.",
+      "입력 이미지를 모두 1×1 크기로 축소한다."
+    ],
+    "answer": 1,
+    "okMsg": "소규모·유사 도메인 → 특징 추출기 Freeze + 최상단 분류기만 학습이 과적합 방지의 정석!",
+    "explanationHtml": "데이터가 적은데 수천만 파라미터의 전체 백본을 한꺼번에 미세 조정(Fine-tuning)하면 즉시 과적합됩니다. 먼저 백본을 동결해 분류기만 학습하고, 데이터가 충분할 때 상위 몇 층부터 매우 작은 학습률로 조금씩 해제하는 것이 정석입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "GoogLeNet의 Inception 모듈이나 ResNet-50의 병목(Bottleneck) 블록에서 <code>3×3</code> 또는 <code>5×5</code> 합성곱 앞에 <strong><code>1×1</code> 합성곱</strong>을 먼저 배치하는 가장 큰 목적은?",
+    "choices": [
+      "이미지의 가로·세로 해상도를 2배로 키우기 위해",
+      "출력 클래스 개수를 자동으로 1,000개로 늘리기 위해",
+      "활성화 함수를 완전히 제거하기 위해",
+      "입력 채널 수(깊이)를 먼저 압축하여 뒤따르는 큰 커널 합성곱의 파라미터 수와 연산량(FLOPs)을 크게 줄이기 위해"
+    ],
+    "answer": 3,
+    "okMsg": "1×1 Conv로 채널 차원을 줄이는 병목(Bottleneck) 설계 → 연산량·파라미터 대폭 절감!",
+    "explanationHtml": "<code>1×1</code> 합성곱은 공간 크기는 유지하면서 채널 간 선형 결합으로 채널 수만 자유롭게 줄이거나 늘릴 수 있어, 깊은 CNN의 연산 병목을 해소하는 핵심 도구입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "객체 탐지 평가에서 정답 바운딩 박스가 <code>(0, 0) ~ (4, 4)</code>이고, 모델의 예측 바운딩 박스가 <code>(2, 0) ~ (6, 4)</code>일 때, 두 박스의 <strong>IoU(Intersection over Union)</strong> 값은?",
+    "choices": [
+      "1/3 (약 0.333)",
+      "1/2 (0.500)",
+      "1/4 (0.250)",
+      "2/3 (약 0.667)"
+    ],
+    "answer": 0,
+    "okMsg": "정답 면적 16, 예측 면적 16, 교집합 (2~4)×(0~4)=8, 합집합=16+16-8=24 → IoU = 8/24 = 1/3!",
+    "explanationHtml": "교집합 영역은 <code>x ∈ [2, 4], y ∈ [0, 4]</code>로 면적이 <code>2 × 4 = 8</code>입니다. 합집합 면적은 <code>16 + 16 - 8 = 24</code>이므로 <code>IoU = 8 / 24 = <strong>1/3 (≈ 0.333)</strong></code>입니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "입력 채널이 <code>192</code>개인 특징맵에 <code>5 × 5</code> 필터 <code>32</code>개를 직접 적용할 때의 가중치 수(편향 제외)와, <code>1 × 1</code> 필터 <code>16</code>개로 채널을 먼저 줄인 뒤 <code>5 × 5</code> 필터 <code>32</code>개를 적용할 때의 총 가중치 수는 각각 얼마인가?",
+    "choices": [
+      "직접: 76,800 / 병목: 30,720",
+      "직접: 153,600 / 병목: 15,872",
+      "직접: 153,600 / 병목: 51,200",
+      "직접: 30,720 / 병목: 15,872"
+    ],
+    "answer": 1,
+    "okMsg": "직접 = 5×5×192×32 = 153,600 vs 병목 = (1×1×192×16)+(5×5×16×32) = 3,072+12,800 = 15,872(약 1/10)!",
+    "explanationHtml": "직접 적용은 <code>25 × 192 × 32 = <strong>153,600</strong></code>개입니다. 반면 <code>1×1</code> 병목을 거치면 <code>(1×1×192×16) + (25×16×32) = 3,072 + 12,800 = <strong>15,872</strong></code>개로 약 10배 가까이 줄어듭니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "ResNet에서 잔차 블록 <code>y = F(x) + x</code>를 통과할 때, 스트라이드 2 다운샘플링으로 인해 출력 <code>F(x)</code>의 공간 크기가 절반이 되고 채널 수가 <code>64 → 128</code>로 늘어났다면, 스킵 연결의 차원을 맞추기 위해 가장 널리 쓰는 방법은?",
+    "choices": [
+      "스킵 연결을 제거하고 일반 평면 CNN으로 바꾼다.",
+      "출력 F(x)의 채널 절반을 무작위로 버린다.",
+      "스킵 경로에 스트라이드 2인 1×1 합성곱 투영(Projection Shortcut, W_s x)을 적용해 크기와 채널을 맞춘다.",
+      "입력 x의 모든 원소를 2배로 곱한다."
+    ],
+    "answer": 2,
+    "okMsg": "차원이 바뀌는 전환 블록에서는 스트라이드 2인 1×1 Conv 투영(W_s x)으로 크기·채널을 일치시킵니다!",
+    "explanationHtml": "원소별 덧셈 <code>F(x) + x</code>는 두 텐서의 <code>(H, W, C)</code>가 정확히 같아야 합니다. 크기가 줄고 채널이 변할 때는 스킵 경로에 <strong>스트라이드 2, 1×1 합성곱</strong>(<code>W_s x</code>)을 두어 차원을 정렬합니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[상·심화] EP.13 심화",
+    "stemHtml": "ResNet의 잔차 연결 <code>y = F(x) + x</code>가 100층 이상의 초심층 신경망에서도 기울기 소실을 효과적으로 방지하는 <strong>미분적 원리</strong>는?",
+    "choices": [
+      "역전파 시 ∂L/∂x = (∂L/∂y) · (∂F(x)/∂x + I)에서 항등 항(+I) 덕분에 ∂F/∂x가 매우 작아지더라도 상위 층 기울기가 하위 층으로 직접 전달되는 경로가 보존되기 때문이다.",
+      "잔차 연결이 모든 음수 가중치를 자동으로 양수로 바꾸기 때문이다.",
+      "F(x)의 미분값이 항상 무한대가 되기 때문이다.",
+      "역전파 시 가중치 업데이트를 마지막 1개 층에만 적용하기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "∂y/∂x = ∂F/∂x + I의 '+I' 항등 경로가 기울기 고속도로 역할을 합니다!",
+    "explanationHtml": "일반 심층망은 각 층의 야코비안이 곱해져 기울기가 쉽게 0으로 죽지만, 잔차 블록은 <code>∂L/∂x = (∂L/∂y)(∂F/∂x + I)</code>의 덧셈 항 <code>+I</code>를 통해 상위 손실 기울기가 감쇠 없이 하위 층까지 직통으로 흐릅니다.",
+    "explainDiagram": "ml_cnn_pool"
+  },
+  {
+    "source": "[상·심화] EP.13 심화",
+    "stemHtml": "GAN을 학습시킬 때 자주 겪는 대표적인 실패 현상인 <strong>모드 붕괴(Mode Collapse)</strong>를 바르게 설명한 것은?",
+    "choices": [
+      "판별자의 정확도가 항상 100%가 되어 생성자 손실이 0이 되는 현상",
+      "잠재 벡터의 차원이 자동으로 1차원으로 줄어드는 현상",
+      "생성된 이미지의 해상도가 에폭마다 절반으로 줄어드는 현상",
+      "생성자가 실제 데이터의 다양한 분포를 포착하지 못하고, 판별자를 속이기 쉬운 극소수의 비슷한 샘플만 반복 생성하는 현상"
+    ],
+    "answer": 3,
+    "okMsg": "다양성 상실 + 판별자를 속이는 소수 패턴만 반복 출력 = 모드 붕괴(Mode Collapse)!",
+    "explanationHtml": "예를 들어 0~9 손글씨를 학습하는데 생성자가 판별자를 잘 속이는 숫자 '3'만 계속 찍어 내는 현상이 <strong>모드 붕괴</strong>입니다. 이를 완화하기 위해 WGAN(Wasserstein 거리), 미니배치 판별 등이 제안되었습니다.",
+    "explainDiagram": "ml_overfit"
   }
 ];
   </script>

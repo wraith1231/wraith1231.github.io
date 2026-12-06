@@ -180,7 +180,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -212,7 +212,8 @@
     ],
     "answer": 1,
     "okMsg": "3-1=2, 6-3=3, 8-6=2 → 2, 3, 2!",
-    "explanationHtml": "도착간격은 직전 고객과의 도착시간 차이이므로 <code>3-1=2</code>, <code>6-3=3</code>, <code>8-6=2</code>입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "도착간격은 직전 고객과의 도착시간 차이이므로 <code>3-1=2</code>, <code>6-3=3</code>, <code>8-6=2</code>입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (52번)",
@@ -225,7 +226,8 @@
     ],
     "answer": 3,
     "okMsg": "2번: max(3,6)+3=9, 3번: max(6,9)+2=11, 4번: max(8,11)+4=15!",
-    "explanationHtml": "출발시간 = <code>max(도착시간, 앞고객 출발시간) + 봉사시간</code>이므로 2번 <code>6+3=9</code>, 3번 <code>9+2=11</code>, 4번 <code>11+4=15</code>입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "출발시간 = <code>max(도착시간, 앞고객 출발시간) + 봉사시간</code>이므로 2번 <code>6+3=9</code>, 3번 <code>9+2=11</code>, 4번 <code>11+4=15</code>입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (53번)",
@@ -264,7 +266,8 @@
     ],
     "answer": 0,
     "okMsg": "1번 출발(6) < 2번 도착(8)이므로 창구가 비어 있어 대기 0, 출발 8+3=11!",
-    "explanationHtml": "앞 고객이 시각 6에 이미 떠났으므로 2번 고객은 시각 8에 즉시 봉사를 받아 <code>8 + 3 = 11</code>에 출발합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "앞 고객이 시각 6에 이미 떠났으므로 2번 고객은 시각 8에 즉시 봉사를 받아 <code>8 + 3 = 11</code>에 출발합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "6강 핵심 예상",
@@ -277,7 +280,8 @@
     ],
     "answer": 0,
     "okMsg": "(0 + 3 + 3 + 3) / 4 = 9 / 4 = 2.25분!",
-    "explanationHtml": "총 대기시간 9분을 총 고객 수 4명으로 나누면 <code>2.25</code>분입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "총 대기시간 9분을 총 고객 수 4명으로 나누면 <code>2.25</code>분입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "6강 핵심 예상",
@@ -290,7 +294,8 @@
     ],
     "answer": 0,
     "okMsg": "체류시간 = 대기시간 + 봉사시간!",
-    "explanationHtml": "고객이 도착해 떠날 때까지의 시간은 기다린 시간(대기시간)과 서비스 받은 시간(봉사시간)의 합입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "고객이 도착해 떠날 때까지의 시간은 기다린 시간(대기시간)과 서비스 받은 시간(봉사시간)의 합입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "6강 핵심 예상",
@@ -303,7 +308,8 @@
     ],
     "answer": 0,
     "okMsg": "앞 고객이 떠난 뒤 다음 고객이 늦게 오면 그 사이가 창구 유휴시간!",
-    "explanationHtml": "<code>도착시간 > 직전 출발시간</code>일 때 창구가 쉬는 유휴시간이 발생합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>도착시간 > 직전 출발시간</code>일 때 창구가 쉬는 유휴시간이 발생합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "6강 핵심 예상",
@@ -329,7 +335,138 @@
     ],
     "answer": 0,
     "okMsg": "창구가 비어 있으면 도착 즉시, 바쁘면 직전 고객이 떠난 직후 시작 → max!",
-    "explanationHtml": "자신이 도착해 있고 동시에 앞 고객이 떠나야 봉사가 시작되므로 둘 중 큰 값(<code>max</code>)입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "자신이 도착해 있고 동시에 앞 고객이 떠나야 봉사가 시작되므로 둘 중 큰 값(<code>max</code>)입니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "단일 창구(FIFO) 대기행렬 사건표에서 <code>i</code>번째 고객(<code>i ≥ 2</code>)의 대기시간 <code>W<sub>q,i</sub></code>를 직전 고객의 출발시각 <code>D<sub>i-1</sub></code>과 자신의 도착시각 <code>A<sub>i</sub></code>로 나타낸 공식은?",
+    "choices": [
+      "D<sub>i-1</sub> + A<sub>i</sub>",
+      "max(0, A<sub>i</sub> - D<sub>i-1</sub>)",
+      "max(0, D<sub>i-1</sub> - A<sub>i</sub>)",
+      "min(0, D<sub>i-1</sub> - A<sub>i</sub>)"
+    ],
+    "answer": 2,
+    "okMsg": "이전 고객이 아직 안 끝났으면(D_{i-1} > A_i) 그 차이만큼 기다리고, 이미 끝났으면 0입니다!",
+    "explanationHtml": "<code>i</code>번 고객이 도착했을 때 <code>i-1</code>번 고객의 출발시각 <code>D<sub>i-1</sub></code>이 더 뒤라면 <code>D<sub>i-1</sub> - A<sub>i</sub></code>만큼 대기해야 하고, 이미 떠났다면 대기시간은 0이므로 <code>max(0, D<sub>i-1</sub> - A<sub>i</sub>)</code>입니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "단일 창구 사건표에서 <code>i</code>번 고객 도착 직전에 발생하는 <strong>창구 유휴시간(Idle Time)</strong>과 전체 시뮬레이션 기간 <code>T</code> 동안의 <strong>창구 가동률</strong> 계산식으로 올바른 것은?",
+    "choices": [
+      "유휴시간 = D<sub>i</sub> - A<sub>i</sub>, 가동률 = (총 도착 고객 수) / T",
+      "유휴시간 = max(0, D<sub>i-1</sub> - A<sub>i</sub>), 가동률 = (총 대기시간) / T",
+      "유휴시간 = A<sub>i</sub> - A<sub>i-1</sub>, 가동률 = (총 유휴시간) / T",
+      "유휴시간 = max(0, A<sub>i</sub> - D<sub>i-1</sub>), 가동률 = (총 봉사시간) / T"
+    ],
+    "answer": 3,
+    "okMsg": "이전 출발 후 다음 도착까지의 빈 틈이 유휴시간이고, 총 시간 중 실제 봉사한 비율이 가동률입니다!",
+    "explanationHtml": "<code>i-1</code>번 고객이 떠난 뒤(<code>D<sub>i-1</sub></code>) <code>i</code>번 고객이 올 때까지(<code>A<sub>i</sub></code>) 창구가 쉬게 되므로 유휴시간은 <code>max(0, A<sub>i</sub> - D<sub>i-1</sub>)</code>이며, 창구 가동률은 <code>(∑봉사시간) / T = 1 - (∑유휴시간) / T</code>입니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "단일 창구 사건표에서 이전 고객의 <strong>출발시각</strong>과 다음 고객의 <strong>도착시각</strong>이 정확히 일치하는 동시사건(예: 시각 6)이 발생했을 때, 일반적으로 <strong>출발 사건을 먼저 처리</strong>하는 주된 이유는?",
+    "choices": [
+      "창구를 먼저 비워야 새로 도착한 고객이 불필요한 대기나 정원 초과 거절 없이 즉시 서비스를 받을 수 있기 때문",
+      "도착 사건을 먼저 처리하면 시뮬레이션 시계가 거꾸로 흐르기 때문",
+      "출발 사건이 항상 도착 사건보다 코드 길이가 짧기 때문",
+      "동시사건에서는 출발 고객의 봉사시간을 0으로 만들어야 하기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "선출발-후도착으로 처리해야 창구가 즉시 비워져 새 고객의 자연스러운 입장과 통계 일관성이 보장됩니다!",
+    "explanationHtml": "동시 시각에 출발을 먼저 처리하면 창구가 유휴 상태가 된 뒤 새 고객이 도착하므로 대기열에 불필요하게 거치거나 유한 용량 시스템에서 억울하게 거절(차단)되는 모순을 방지할 수 있습니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "시각 <code>0</code>부터 <code>T</code>까지 모든 고객이 서비스를 마치고 시스템이 비워졌을 때, 대기열 길이 곡선 아래 면적 <code>∫<sub>0</sub><sup>T</sup> Q(t)dt</code>와 모든 고객의 대기시간 총합 <code>∑W<sub>q,i</sub></code>의 관계는?",
+    "choices": [
+      "면적이 항상 고객 대기시간 총합의 2배이다.",
+      "두 값은 항상 정확히 같다.",
+      "면적이 항상 총 봉사시간과 같다.",
+      "두 값 사이에는 아무런 수학적 관계가 없다."
+    ],
+    "answer": 1,
+    "okMsg": "세로(시간별 대기 인원)로 더하나 가로(고객별 대기시간)로 더하나 같은 직사각형 면적의 합입니다!",
+    "explanationHtml": "각 고객 <code>i</code>가 대기열에 머문 시간 구간만큼 <code>Q(t)</code>를 1씩 높이므로, 전체 면적 <code>∫<sub>0</sub><sup>T</sup> Q(t)dt</code>는 고객별 대기시간 합 <code>∑W<sub>q,i</sub></code>와 정확히 일치합니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "봉사시간이 모두 양수(<code>S<sub>i</sub> > 0</code>)인 선입선출(FIFO) 단일 창구에서 <code>i</code>번 고객의 출발시각 <code>D<sub>i</sub></code>와 <code>i+1</code>번 고객의 출발시각 <code>D<sub>i+1</sub></code> 사이의 관계로 항상 참인 것은?",
+    "choices": [
+      "도착간격에 따라 D<sub>i+1</sub>이 D<sub>i</sub>보다 작을 수도 있다.",
+      "D<sub>i+1</sub> < D<sub>i</sub> (앞지르기가 자주 발생한다)",
+      "D<sub>i+1</sub> = D<sub>i</sub> (항상 동시에 출발한다)",
+      "D<sub>i+1</sub> > D<sub>i</sub> (항상 엄격히 증가한다)"
+    ],
+    "answer": 3,
+    "okMsg": "단일 창구 FIFO에서는 앞 고객이 끝난 뒤에야 다음 고객이 시작하므로 출발시각은 절대 역전되지 않습니다!",
+    "explanationHtml": "<code>D<sub>i+1</sub> = max(A<sub>i+1</sub>, D<sub>i</sub>) + S<sub>i+1</sub> ≥ D<sub>i</sub> + S<sub>i+1</sub> > D<sub>i</sub></code>이므로 단일 창구 FIFO에서는 추월이 불가능합니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "단일 창구에서 고객 1~4의 도착시각이 <code>[0, 3, 5, 10]</code>, 봉사시간이 <code>[4, 3, 2, 3]</code>일 때, 4명의 <strong>총 대기시간</strong>, <strong>총 창구 유휴시간</strong>, <strong>4번 고객 출발시각</strong>을 순서대로 구하면?",
+    "choices": [
+      "총 대기시간 3, 총 유휴시간 1, 4번 출발시각 13",
+      "총 대기시간 2, 총 유휴시간 1, 4번 출발시각 13",
+      "총 대기시간 3, 총 유휴시간 0, 4번 출발시각 12",
+      "총 대기시간 4, 총 유휴시간 2, 4번 출발시각 14"
+    ],
+    "answer": 0,
+    "okMsg": "C1(0~4), C2(4~7, 대기1), C3(7~9, 대기2), C4(10~13, 유휴1) → 총 대기 3, 유휴 1, 출발 13!",
+    "explanationHtml": "· 1번: 도착 0, 시작 0, 출발 4 (대기 0, 유휴 0)<br>· 2번: 도착 3, 시작 4, 출발 7 (대기 1, 유휴 0)<br>· 3번: 도착 5, 시작 7, 출발 9 (대기 2, 유휴 0)<br>· 4번: 도착 10, 시작 10, 출발 13 (대기 0, 유휴 1)<br>따라서 총 대기시간 3, 총 유휴시간 1, 4번 출발시각 13입니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "단일 창구에서 고객 1~3의 도착시각이 <code>[0, 6, 9]</code>, 봉사시간이 <code>[3, 5, 4]</code>일 때, 시각 <code>0</code>부터 3번 고객의 출발시각까지의 <strong>창구 가동률</strong>은?",
+    "choices": [
+      "60%",
+      "80%",
+      "75%",
+      "100%"
+    ],
+    "answer": 1,
+    "okMsg": "총 봉사시간 12분 / 최종 출발시각 15분 = 80%입니다!",
+    "explanationHtml": "1번(0~3), 2번(6~11, 유휴 3분), 3번(11~15, 대기 2분)입니다. 전체 관찰 시간은 <code>15분</code>, 총 봉사시간은 <code>3 + 5 + 4 = 12분</code>이므로 창구 가동률은 <code>12 / 15 = 0.80 (80%)</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "단일 창구에서 고객 1~4의 도착시각이 <code>[1, 2, 3, 7]</code>, 봉사시간이 <code>[4, 2, 3, 2]</code>일 때, <strong>시각 <code>t = 4</code></strong> 순간의 대기열 길이 <code>Q(4)</code>와 시스템 내 총 고객 수 <code>N(4)</code>는?",
+    "choices": [
+      "Q(4) = 1, N(4) = 2",
+      "Q(4) = 3, N(4) = 3",
+      "Q(4) = 2, N(4) = 3",
+      "Q(4) = 3, N(4) = 4"
+    ],
+    "answer": 2,
+    "okMsg": "시각 4에는 1번이 봉사 중(1~5)이고 2번·3번이 대기 중이므로 Q(4)=2, N(4)=3입니다!",
+    "explanationHtml": "1번 고객은 시각 1~5에 봉사 중이며, 2번(도착 2)과 3번(도착 3)은 이미 도착해 줄을 서 있고, 4번(도착 7)은 아직 도착 전입니다. 따라서 시각 4에 대기열 <code>Q(4) = 2</code>명, 시스템 전체 <code>N(4) = 3</code>명입니다."
+  },
+  {
+    "source": "[상·심화] EP.06 심화",
+    "stemHtml": "대기 공간이 전혀 없는(시스템 최대 용량 <code>K = 1</code>) 단일 창구에서, 시각 <code>6</code>에 1번 고객의 출발과 2번 고객의 도착이 <strong>동시에</strong> 발생했다. 동시사건 처리 순서에 따른 결과 차이로 올바른 것은?",
+    "choices": [
+      "'출발 먼저'와 '도착 먼저' 어느 순서로 처리해도 2번 고객은 항상 서비스를 받는다.",
+      "'출발 먼저' 처리하면 2번 고객이 즉시 서비스를 받지만, '도착 먼저' 처리하면 창구가 찬 것으로 판단되어 2번 고객이 거절(손실)된다.",
+      "'도착 먼저' 처리해야 2번 고객이 서비스를 받고, '출발 먼저' 처리하면 거절된다.",
+      "두 고객 모두 시스템에서 강제 퇴장된다."
+    ],
+    "answer": 1,
+    "okMsg": "유한 용량 시스템에서는 동시사건 타이브레이킹(선출발 vs 선도착)이 고객 손실 여부를 갈라놓습니다!",
+    "explanationHtml": "<code>K = 1</code> 시스템에서는 창구가 사용 중일 때 도착한 고객이 즉시 거절(Blocked)됩니다. 시각 6에 <strong>출발을 먼저</strong> 처리하면 창구가 비어 2번 고객이 입장하지만, <strong>도착을 먼저</strong> 처리하면 아직 1번이 점유 중이라 2번이 손실 처리됩니다."
+  },
+  {
+    "source": "[상·심화] EP.06 심화",
+    "stemHtml": "단일 창구(FIFO) 사건표의 일부가 지워져 고객 1~3의 <strong>출발시각 <code>[5, 9, 14]</code></strong>, <strong>대기시간 <code>[0, 2, 0]</code></strong>, <strong>봉사시간 <code>[5, 4, 3]</code></strong>만 남아 있다. 이로부터 역추론한 <strong>2번·3번 고객의 도착시각</strong>과 <strong>3번 고객 직전 창구 유휴시간</strong>은?",
+    "choices": [
+      "2번 도착 2, 3번 도착 11, 유휴시간 3",
+      "2번 도착 5, 3번 도착 9, 유휴시간 0",
+      "2번 도착 3, 3번 도착 9, 유휴시간 2",
+      "2번 도착 3, 3번 도착 11, 유휴시간 2"
+    ],
+    "answer": 3,
+    "okMsg": "봉사시작 = 출발 - 봉사시간 → 도착 = 봉사시작 - 대기시간으로 완벽히 역추론됩니다!",
+    "explanationHtml": "· 2번: 시작 <code>9 - 4 = 5</code>, 대기 2이므로 도착 <code>5 - 2 = 3</code>.<br>· 3번: 시작 <code>14 - 3 = 11</code>, 대기 0이므로 도착 <code>11 - 0 = 11</code>.<br>· 3번 직전 유휴시간: 3번 시작(11) - 2번 출발(9) = <strong>2</strong>입니다."
   }
 ];
   </script>

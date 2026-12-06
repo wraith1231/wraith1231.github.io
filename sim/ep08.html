@@ -153,7 +153,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -185,7 +185,8 @@
     ],
     "answer": 2,
     "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
-    "explanationHtml": "정규분포 난수 생성은 <code>call normal(nseed, nmean, stdev, liters)</code>로 호출합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "정규분포 난수 생성은 <code>call normal(nseed, nmean, stdev, liters)</code>로 호출합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (50번)",
@@ -198,7 +199,8 @@
     ],
     "answer": 2,
     "okMsg": "liters는 급유량, tpump가 최종 봉사시간!",
-    "explanationHtml": "기본 준비 1분 + 리터당 1/8분 급유시간을 합친 <strong><code>tpump</code></strong>가 봉사시간입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "기본 준비 1분 + 리터당 1/8분 급유시간을 합친 <strong><code>tpump</code></strong>가 봉사시간입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2018-2 / 2019-2 기말 기출 (54/55번)",
@@ -211,7 +213,8 @@
     ],
     "answer": 2,
     "okMsg": "nmean = normal mean (정규분포 평균)!",
-    "explanationHtml": "<code>nmean</code>이 정규분포 평균, <code>stdev</code>가 표준편차, <code>liters</code>가 생성된 급유량입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>nmean</code>이 정규분포 평균, <code>stdev</code>가 표준편차, <code>liters</code>가 생성된 급유량입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2018-2 기말 기출 (55번)",
@@ -224,7 +227,8 @@
     ],
     "answer": 3,
     "okMsg": "stdev = standard deviation (표준편차)!",
-    "explanationHtml": "<code>stdev</code>는 연료탱크 용량의 표준편차를 전달하는 매개변수입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>stdev</code>는 연료탱크 용량의 표준편차를 전달하는 매개변수입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "7강 핵심 예상",
@@ -237,7 +241,8 @@
     ],
     "answer": 1,
     "okMsg": "1.0 + (24 / 8.0) = 1.0 + 3.0 = 4.0분!",
-    "explanationHtml": "<code>1.0 + 24 / 8.0 = 4.0</code>분입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>1.0 + 24 / 8.0 = 4.0</code>분입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "7강 핵심 예상",
@@ -250,7 +255,8 @@
     ],
     "answer": 3,
     "okMsg": "대기행렬 요소: 도착분포·봉사분포·창구수·시스템용량·모집단크기·대기규율!",
-    "explanationHtml": "대기행렬 이론은 도착·봉사·창구 수·용량·모집단·대기규율로 시스템을 정의합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "대기행렬 이론은 도착·봉사·창구 수·용량·모집단·대기규율로 시스템을 정의합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "7강 핵심 예상",
@@ -263,7 +269,8 @@
     ],
     "answer": 0,
     "okMsg": "난수 스트림 분리 → 도착/봉사 독립성 확보 및 분산 감소 실험 유리!",
-    "explanationHtml": "서로 다른 사건(도착 vs 봉사)에 별도 시드를 쓰면 한쪽 조건을 바꿔도 다른 쪽 난수열이 틀어지지 않아 공정한 비교가 가능합니다.", "explainDiagram": "sim_lcg_chi2"
+    "explanationHtml": "서로 다른 사건(도착 vs 봉사)에 별도 시드를 쓰면 한쪽 조건을 바꿔도 다른 쪽 난수열이 틀어지지 않아 공정한 비교가 가능합니다.",
+    "explainDiagram": "sim_lcg_chi2"
   },
   {
     "source": "7강 핵심 예상",
@@ -276,7 +283,8 @@
     ],
     "answer": 0,
     "okMsg": "FIFO (First-In First-Out) = FCFS (First-Come First-Served)!",
-    "explanationHtml": "선착순 봉사 규율은 <strong>FIFO(FCFS)</strong>입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "선착순 봉사 규율은 <strong>FIFO(FCFS)</strong>입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "7강 핵심 예상",
@@ -289,7 +297,8 @@
     ],
     "answer": 0,
     "okMsg": "M(Markovian/지수·포아송) / M(지수) / 1(단일창구)!",
-    "explanationHtml": "<code>M</code>은 마르코프(무기억성 지수/포아송) 분포를, <code>1</code>은 단일 창구를 뜻합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>M</code>은 마르코프(무기억성 지수/포아송) 분포를, <code>1</code>은 단일 창구를 뜻합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "7강 핵심 예상",
@@ -302,7 +311,138 @@
     ],
     "answer": 0,
     "okMsg": "창구 증설 → 처리 용량 증가 → 대기열·대기시간 감소!",
-    "explanationHtml": "도착 조건은 동일하므로 처리 능력이 늘어나 평균 대기열과 대기시간이 줄어듭니다.", "explainDiagram": "sim_queue_multi"
+    "explanationHtml": "도착 조건은 동일하므로 처리 능력이 늘어나 평균 대기열과 대기시간이 줄어듭니다.",
+    "explainDiagram": "sim_queue_multi"
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>을 따르는 확률변수에서 값이 평균을 중심으로 <code>μ ± 1σ</code>, <code>μ ± 2σ</code>, <code>μ ± 3σ</code> 구간 안에 들어갈 대략적 확률(경험적 규칙)은?",
+    "choices": [
+      "약 50%, 75%, 90%",
+      "약 70%, 90%, 99%",
+      "약 60%, 80%, 95%",
+      "약 68%, 95%, 99.7%"
+    ],
+    "answer": 3,
+    "okMsg": "정규분포의 대표적 경험적 규칙은 68% – 95% – 99.7%입니다!",
+    "explanationHtml": "정규분포에서는 <code>±1σ</code>에 약 68.3%, <code>±2σ</code>에 약 95.4%, <code>±3σ</code>에 약 99.7%의 데이터가 분포합니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "독립적인 12개의 표준 균등난수 <code>U<sub>1</sub>, ..., U<sub>12</sub> ~ U[0, 1)</code>을 이용해 <code>Z = (∑<sub>i=1</sub><sup>12</sup> U<sub>i</sub>) - 6</code>으로 표준정규난수를 근사 생성할 때, 이 공식의 이론적 배경은?",
+    "choices": [
+      "역변환법: 정규분포의 누적분포함수가 12차 다항식이기 때문이다.",
+      "리틀의 법칙: 12개의 대기열을 합치면 정규분포가 된다.",
+      "중심극한정리(Central Limit Theorem): U<sub>i</sub> 하나의 평균이 0.5, 분산이 1/12이므로 12개의 합은 평균 6, 분산 1인 정규분포에 근사한다.",
+      "오일러 방법: 미분방정식을 12스텝 적분하면 표준정규분포가 나온다."
+    ],
+    "answer": 2,
+    "okMsg": "U[0,1)의 분산이 1/12이라 정확히 12개를 더하면 분산이 12×(1/12)=1이 되는 절묘한 중심극한정리 응용입니다!",
+    "explanationHtml": "<code>U<sub>i</sub> ~ U[0, 1)</code>의 평균은 <code>1/2</code>, 분산은 <code>1/12</code>입니다. 12개를 더하면 평균 <code>6</code>, 분산 <code>1</code>이 되므로 6을 빼면 중심극한정리에 의해 <code>N(0, 1)</code>에 매우 잘 근사합니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "켄달 표기법(Kendall's Notation) <code>A/B/c</code>에서 도착은 포아송 분포(지수 도착간격), 주유 봉사시간은 <strong>정규분포</strong>, 주유기는 <strong>1대</strong>인 주유소 시뮬레이션 모델의 올바른 표기는?",
+    "choices": [
+      "M / M / 1",
+      "M / G / 1",
+      "G / M / 1",
+      "D / G / 1"
+    ],
+    "answer": 1,
+    "okMsg": "포아송 도착(M), 일반 분포인 정규분포 봉사(G), 단일 창구(1)이므로 M/G/1입니다!",
+    "explanationHtml": "켄달 표기법에서 <code>M</code>은 마르코프(지수/포아송), <code>D</code>는 결정적(상수), <code>G</code>는 일반 확률분포(정규·균등·삼각 등)를 의미합니다. 따라서 정규분포 봉사시간을 갖는 단일 주유소는 <strong>M/G/1</strong>입니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "연속형 시뮬레이션에서 미분방정식 <code>dy/dt = f(t, y)</code>를 시간 간격 <code>h</code>로 근사 풀이하는 <strong>오일러 방법(Euler's Method)</strong>의 갱신식은?",
+    "choices": [
+      "y<sub>n+1</sub> = y<sub>n</sub> + h · f(t<sub>n</sub>, y<sub>n</sub>)",
+      "y<sub>n+1</sub> = y<sub>n</sub> - h · f(t<sub>n</sub>, y<sub>n</sub>)",
+      "y<sub>n+1</sub> = h · y<sub>n</sub> + f(t<sub>n</sub>, y<sub>n</sub>)",
+      "y<sub>n+1</sub> = y<sub>n</sub> / (h · f(t<sub>n</sub>, y<sub>n</sub>))"
+    ],
+    "answer": 0,
+    "okMsg": "현재 값 y_n에 현재 기울기 f(t_n, y_n) × 시간 간격 h를 더해 다음 값을 예측합니다!",
+    "explanationHtml": "오일러 방법은 현재 시점의 접선 기울기 <code>f(t<sub>n</sub>, y<sub>n</sub>)</code>가 구간 <code>h</code> 동안 일정하다고 근사하여 <code>y<sub>n+1</sub> = y<sub>n</sub> + h · f(t<sub>n</sub>, y<sub>n</sub>)</code>로 상태를 전진시킵니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "연료탱크의 잔량이 미분방정식에 따라 연속적으로 줄어들다가, 잔량이 특정 임계치 이하로 떨어지는 순간 보충 주문 사건이 발생하는 모델은 어떤 시뮬레이션 유형에 해당하는가?",
+    "choices": [
+      "순수 정적 시뮬레이션",
+      "순수 이산사건 시뮬레이션",
+      "혼합형(Hybrid, 연속+이산) 시뮬레이션",
+      "몬테칼로 시뮬레이션"
+    ],
+    "answer": 2,
+    "okMsg": "연속적 상태 변화(연료 소모)와 이산적 사건(임계치 도달 시 보충)이 결합된 혼합형 시뮬레이션입니다!",
+    "explanationHtml": "<strong>혼합형(Hybrid) 시뮬레이션</strong>은 연속형 상태변수(연료 잔량, 온도 등)가 임계값에 도달해 이산 사건(밸브 개폐, 주문 발주)을 촉발하거나, 이산 사건이 연속 변수의 변화율을 바꾸는 시스템을 다룹니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "주유소 시뮬레이션에서 차량의 급유량 <code>liters</code>가 평균 <code>20ℓ</code>, 표준편차 <code>4ℓ</code>인 정규분포 <code>N(20, 4²)</code>를 따르고, 봉사시간이 <code>tpump = 1.0 + liters / 7.0</code>(분)으로 계산된다. 생성된 표준정규난수가 <code>Z = -1.5</code>일 때, 이 차량의 봉사시간 <code>tpump</code>는?",
+    "choices": [
+      "2.0분",
+      "5.0분",
+      "4.0분",
+      "3.0분"
+    ],
+    "answer": 3,
+    "okMsg": "liters = 20 + 4×(-1.5) = 14ℓ → tpump = 1.0 + 14/7 = 3.0분입니다!",
+    "explanationHtml": "정규변환 공식 <code>X = μ + σZ</code>에 따라 <code>liters = 20 + 4 × (-1.5) = 14</code>ℓ입니다. 이를 봉사시간 식에 대입하면 <code>tpump = 1.0 + 14 / 7.0 = 3.0</code>분이 됩니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "연료 탱크의 누출 모델이 미분방정식 <code>dy/dt = -0.5y</code>, 초기값 <code>y(0) = 100</code>으로 주어졌다. 시간 간격 <code>h = 0.2</code>로 <strong>오일러 방법</strong>을 2스텝 적용해 구한 <code>t = 0.4</code>에서의 근사값 <code>y<sub>2</sub></code>는?",
+    "choices": [
+      "81.0",
+      "80.0",
+      "82.0",
+      "90.0"
+    ],
+    "answer": 0,
+    "okMsg": "y₁ = 100 - 10 = 90, y₂ = 90 - 9 = 81.0입니다!",
+    "explanationHtml": "· 1스텝(<code>t=0.2</code>): <code>y<sub>1</sub> = 100 + 0.2 × (-0.5 × 100) = 100 - 10 = 90</code><br>· 2스텝(<code>t=0.4</code>): <code>y<sub>2</sub> = 90 + 0.2 × (-0.5 × 90) = 90 - 9 = 81.0</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "<code>(s, S) = (20, 60)</code> 재고 시뮬레이션에서 초기 재고 <code>35</code>개, 일별 수요가 1~3일차 각각 <code>[10, 12, 8]</code>개이다. 하루 마감 재고가 <code>s = 20</code> 이하이면 <code>S - 현재재고</code>만큼 발주하고, 주문품은 <strong>다음 날 시작 시(조달기간 1일)</strong> 입고된다. 주문이 발생하는 날과 3일차 마감 재고는?",
+    "choices": [
+      "1일차 주문, 3일차 마감 재고 40개",
+      "2일차 주문, 3일차 마감 재고 52개",
+      "2일차 주문, 3일차 마감 재고 47개",
+      "3일차 주문, 3일차 마감 재고 5개"
+    ],
+    "answer": 1,
+    "okMsg": "1일차 마감 25 → 2일차 마감 13(≤20, 47개 주문) → 3일차 (13+47)-8 = 52개!",
+    "explanationHtml": "· 1일차: <code>35 - 10 = 25</code> (> 20, 주문 없음)<br>· 2일차: <code>25 - 12 = 13</code> (≤ 20 → <code>60 - 13 = 47</code>개 발주)<br>· 3일차: 시작 시 47개 입고로 <code>60</code>개 → 수요 8개 차감 → 마감 재고 <strong>52개</strong>입니다."
+  },
+  {
+    "source": "[상·심화] EP.08 심화",
+    "stemHtml": "시뮬레이션에서 봉사시간이나 급유량을 정규분포 <code>N(μ, σ²)</code>으로 직접 생성할 때(특히 <code>μ / σ</code>가 크지 않을 때) 주의해야 할 <strong>수학적 에지 케이스</strong>와 적절한 대응책은?",
+    "choices": [
+      "정규분포의 이론적 정의역이 (-∞, +∞)이므로 드물게 음수 값이 생성될 수 있어, 재추출(절단 정규분포)이나 양수 하한 제한 처리가 필요하다.",
+      "정규분포는 항상 0과 1 사이의 값만 생성하므로 반드시 100을 곱해야 한다.",
+      "정규분포는 정수만 생성하므로 소수점 봉사시간을 표현할 수 없다.",
+      "정규분포는 분산이 무한대이므로 평균 대기시간을 계산할 수 없다."
+    ],
+    "answer": 0,
+    "okMsg": "정규분포의 왼쪽 꼬리는 음수 영역까지 뻗어 있어 봉사시간·급유량 모델에서는 음수 방어 처리가 필수입니다!",
+    "explanationHtml": "정규분포는 <code>(-∞, +∞)</code> 전 구간에서 양의 확률밀도를 가지므로 극단적인 음수 <code>Z</code>가 뽑히면 음수 급유량이나 음수 봉사시간이 발생할 수 있습니다. 실무 시뮬레이션에서는 <strong>음수 발생 시 재추출(절단 정규분포)</strong>하거나 최소 양수 하한을 두어 예외를 방지합니다."
+  },
+  {
+    "source": "[상·심화] EP.08 심화",
+    "stemHtml": "감쇠 미분방정식 <code>dy/dt = -ky</code>(<code>k > 0</code>, 이론해는 <code>y(0)e<sup>-kt</sup> → 0</code>)에 오일러 방법 <code>y<sub>n+1</sub> = (1 - kh)y<sub>n</sub></code>을 적용할 때, 시간 간격 <code>h</code>를 너무 크게 잡아 <code>kh > 2</code>가 되면 나타나는 현상은?",
+    "choices": [
+      "오일러 방법이 자동으로 4차 룽게-쿠타 방법으로 전환된다.",
+      "해가 이론해보다 더 빠르게 정확히 0으로 수렴한다.",
+      "해가 초기값 y(0)으로 영원히 고정된다.",
+      "|1 - kh| > 1 이 되어 해가 0으로 수렴하지 않고 부호가 교대하며 진동·발산한다."
+    ],
+    "answer": 3,
+    "okMsg": "kh > 2이면 증폭인자 (1 - kh) < -1이 되어 매 스텝 부호가 뒤집히며 절대값이 폭발하는 수치 불안정이 발생합니다!",
+    "explanationHtml": "오일러 갱신식 <code>y<sub>n</sub> = (1 - kh)<sup>n</sup> y<sub>0</sub></code>이 0으로 감쇠하려면 안정성 조건 <code>|1 - kh| < 1</code>, 즉 <code>0 < kh < 2</code>를 만족해야 합니다. <code>kh > 2</code>이면 <code>1 - kh < -1</code>이 되어 해가 양·음을 오가며 무한대로 발산합니다."
   }
 ];
   </script>

@@ -152,7 +152,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -184,7 +184,8 @@
     ],
     "answer": 2,
     "okMsg": "seed = 난수 초기값!",
-    "explanationHtml": "<code>seed = 35213</code>은 난수 발생기의 초기값(종자값)을 저장하는 변수입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>seed = 35213</code>은 난수 발생기의 초기값(종자값)을 저장하는 변수입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (43번)",
@@ -197,7 +198,8 @@
     ],
     "answer": 1,
     "okMsg": "prarr = 분당 고객 도착 비율 (15명/60분 = 0.25)!",
-    "explanationHtml": "<code>prarr</code>(probability of arrival)은 단위 시간(1분)당 고객 도착 비율을 나타냅니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>prarr</code>(probability of arrival)은 단위 시간(1분)당 고객 도착 비율을 나타냅니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (44번)",
@@ -210,7 +212,8 @@
     ],
     "answer": 2,
     "okMsg": "totarr = total arrivals (누적 도착 고객 수)!",
-    "explanationHtml": "고객이 도착할 때마다 <code>totarr = totarr + 1</code>로 증가시키는 변수가 총 도착 고객 수입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "고객이 도착할 때마다 <code>totarr = totarr + 1</code>로 증가시키는 변수가 총 도착 고객 수입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (45번)",
@@ -223,7 +226,8 @@
     ],
     "answer": 3,
     "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
-    "explanationHtml": "<code>tpump</code>는 창구(주유기)에서 현재 고객에게 남은 봉사시간을 저장하며 매 스텝 <code>tstep</code>만큼 감소합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>tpump</code>는 창구(주유기)에서 현재 고객에게 남은 봉사시간을 저장하며 매 스텝 <code>tstep</code>만큼 감소합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "4강 핵심 예상",
@@ -236,7 +240,8 @@
     ],
     "answer": 0,
     "okMsg": "30명 / 60분 = 0.5!",
-    "explanationHtml": "시간당 30명이므로 1분당 도착 비율은 <code>30 / 60 = 0.5 (1/2)</code>입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "시간당 30명이므로 1분당 도착 비율은 <code>30 / 60 = 0.5 (1/2)</code>입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "4강 핵심 예상",
@@ -262,7 +267,8 @@
     ],
     "answer": 0,
     "okMsg": "tpump == 0 (창구 비어 있음) & queue != 0 (대기자 있음) → queue-1, 새 봉사 시작!",
-    "explanationHtml": "창구가 비어 있고 기다리는 고객이 있으면 <code>queue = queue - 1</code> 후 <code>call poissn(seed, mean, p)</code>로 새 봉사시간을 할당합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "창구가 비어 있고 기다리는 고객이 있으면 <code>queue = queue - 1</code> 후 <code>call poissn(seed, mean, p)</code>로 새 봉사시간을 할당합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "4강 핵심 예상",
@@ -275,7 +281,8 @@
     ],
     "answer": 0,
     "okMsg": "실수 감산 오차나 초과 감산으로 음수가 되면 tpump == 0 조건을 못 타므로 0으로 보정!",
-    "explanationHtml": "<code>tpump</code>가 0 미만으로 내려가면 창구가 비어 있음에도 다음 고객을 받지 못하므로 반드시 0으로 클램핑합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>tpump</code>가 0 미만으로 내려가면 창구가 비어 있음에도 다음 고객을 받지 못하므로 반드시 0으로 클램핑합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "4강 핵심 예상",
@@ -301,7 +308,139 @@
     ],
     "answer": 0,
     "okMsg": "totque = 전체 시간 스텝에 걸친 대기열 길이의 누적합!",
-    "explanationHtml": "<code>totque</code>는 이후 평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)을 구하는 분자가 됩니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>totque</code>는 이후 평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)을 구하는 분자가 됩니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
+    "choices": [
+      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
+      "ρ = 1 (즉, λ = μ)",
+      "ρ > 1 (즉, λ > μ)",
+      "ρ < 1 (즉, λ < μ)"
+    ],
+    "answer": 3,
+    "okMsg": "도착률이 봉사율보다 엄격히 작아야(ρ < 1) 대기열이 무한히 폭증하지 않고 안정됩니다!",
+    "explanationHtml": "<code>ρ ≥ 1</code>이면 평균적으로 창구가 처리하는 속도보다 고객이 같거나 더 빠르게 도착하므로, 시간이 지날수록 대기열 길이가 무한대로 발산하여 정상상태 분포가 존재하지 않습니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "단위 시간당 고객 도착 수가 평균 <code>λ</code>인 <strong>포아송(Poisson) 분포</strong>를 따를 때, 연속해서 도착하는 두 고객 사이의 <strong>도착간격 시간</strong>이 따르는 확률분포와 그 평균은?",
+    "choices": [
+      "정규분포, 평균 λ",
+      "지수분포, 평균 1 / λ",
+      "균등분포, 평균 λ / 2",
+      "이항분포, 평균 1 / λ"
+    ],
+    "answer": 1,
+    "okMsg": "포아송 도착 과정(도착률 λ)은 지수분포 도착간격(평균 1/λ)과 수학적으로 동치입니다!",
+    "explanationHtml": "단위 시간당 도착 횟수가 모수 <code>λ</code>인 포아송 분포를 따르면, 다음 고객이 올 때까지의 시간 간격은 평균이 <code>1 / λ</code>인 <strong>지수분포(Exponential Distribution)</strong>를 따릅니다."
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "고정시간 진행법 기반 단일 창구 시뮬레이션에서 매 스텝마다 <code>if U < prarr</code>로 최대 1명의 고객 도착을 판정한다. 이 근사가 현실의 포아송 도착을 타당하게 모사하기 위한 조건으로 옳은 것은?",
+    "choices": [
+      "tstep을 매우 크게 잡아 prarr > 1 이 되도록 설정한다.",
+      "prarr을 항상 0.5로 고정한다.",
+      "tstep을 충분히 작게 잡아 한 스텝 내에 2명 이상 동시 도착할 확률을 무시할 수 있게 한다.",
+      "난수 시드(seed)를 매 스텝마다 0으로 초기화한다."
+    ],
+    "answer": 2,
+    "okMsg": "베르누이 근사는 한 스텝에 최대 1명만 처리하므로 tstep이 작아 동시 도착 확률이 무시 가능해야 합니다!",
+    "explanationHtml": "<code>if U < prarr</code>는 한 시간 간격 <code>tstep</code> 동안 0명 또는 1명만 도착한다고 가정합니다. 따라서 <code>tstep</code>이 충분히 작아 <code>prarr ≪ 1</code>일 때 포아송 과정을 잘 근사합니다."
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 어떤 시점에 고객 1명이 창구에서 서비스를 받고 있고, 3명이 줄을 서서 기다리고 있다. 이때 <strong>대기열 길이(<code>queue</code>)</strong>와 <strong>시스템 내 총 고객 수</strong>는 각각 얼마인가?",
+    "choices": [
+      "queue = 3, 시스템 내 총 고객 수 = 4",
+      "queue = 4, 시스템 내 총 고객 수 = 4",
+      "queue = 3, 시스템 내 총 고객 수 = 3",
+      "queue = 4, 시스템 내 총 고객 수 = 3"
+    ],
+    "answer": 0,
+    "okMsg": "대기열(queue)은 줄 서 있는 3명만 세고, 시스템 내 총 인원은 봉사 중인 1명을 합쳐 4명입니다!",
+    "explanationHtml": "대기행렬 이론과 시뮬레이션 코드에서 <code>queue</code>(또는 <code>L<sub>q</sub></code>)는 <strong>서비스를 시작하지 못하고 대기 중인 인원</strong>만을 의미하며, 시스템 내 총 고객 수(<code>L</code>)는 여기에 현재 봉사 중인 고객 수를 더한 값입니다."
+  },
+  {
+    "source": "[하·이론] EP.04 보강",
+    "stemHtml": "M/M/1 대기행렬에서 지수분포가 갖는 <strong>무기억성(Memoryless Property)</strong>에 대한 설명으로 가장 알맞은 것은?",
+    "choices": [
+      "창구가 이전 고객의 이름을 기억하지 못한다.",
+      "시뮬레이션이 끝나면 모든 통계 변수가 자동으로 0이 된다.",
+      "시간이 지날수록 남은 봉사시간의 평균이 반드시 선형적으로 감소한다.",
+      "이미 일정 시간 t만큼 경과했더라도, 앞으로 남은 시간이 특정 기간 s를 초과할 확률은 처음 시작할 때와 동일하다."
+    ],
+    "answer": 3,
+    "okMsg": "P(T > t + s | T > t) = P(T > s)가 바로 지수분포의 무기억성입니다!",
+    "explanationHtml": "지수분포는 <code>P(T > t + s | T > t) = P(T > s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
+  },
+  {
+    "source": "[중·응용] EP.04 응용",
+    "stemHtml": "어떤 단일 창구(M/M/1)에 고객이 시간당 평균 <code>12명</code> 도착하고, 1명당 평균 봉사시간이 <code>4분</code>이다. 이 시스템의 가동률 <code>ρ</code>와 창구가 비어 있을 확률 <code>P<sub>0</sub></code>는?",
+    "choices": [
+      "ρ = 0.80, P<sub>0</sub> = 0.20",
+      "ρ = 0.75, P<sub>0</sub> = 0.25",
+      "ρ = 0.60, P<sub>0</sub> = 0.40",
+      "ρ = 0.48, P<sub>0</sub> = 0.52"
+    ],
+    "answer": 0,
+    "okMsg": "λ = 12명/시간, μ = 60/4 = 15명/시간이므로 ρ = 12/15 = 0.80, P₀ = 1 - 0.80 = 0.20입니다!",
+    "explanationHtml": "시간 단위를 맞추면 <code>λ = 12</code>명/시간, 평균 봉사시간 4분은 <code>μ = 60 / 4 = 15</code>명/시간입니다. 따라서 <code>ρ = λ / μ = 12 / 15 = 0.80</code>이고, 유휴 확률은 <code>P<sub>0</sub> = 1 - ρ = 0.20</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.04 응용",
+    "stemHtml": "고정시간 진행법 단일 창구 시뮬레이션에서 고객 도착률이 시간당 평균 <code>18명</code>이고, 시간 증분 <code>tstep = 2</code>(분)으로 설정했다. 한 스텝당 고객 도착 확률 <code>prarr</code>의 값은?",
+    "choices": [
+      "0.3",
+      "0.9",
+      "0.6",
+      "0.18"
+    ],
+    "answer": 2,
+    "okMsg": "분당 도착률 (18/60 = 0.3명/분) × tstep(2분) = 0.6입니다!",
+    "explanationHtml": "시간당 18명은 분당 <code>18 / 60 = 0.3</code>명입니다. 한 스텝이 <code>tstep = 2</code>분이므로 <code>prarr = 0.3 × 2 = 0.6</code>이 됩니다."
+  },
+  {
+    "source": "[중·응용] EP.04 응용",
+    "stemHtml": "가동률 <code>ρ = 0.5</code>인 정상상태 M/M/1 대기행렬에서 시스템 내에 고객이 정확히 <code>2명</code> 있을 확률 <code>P<sub>2</sub> = (1 - ρ)ρ²</code>는?",
+    "choices": [
+      "0.500 (50%)",
+      "0.125 (12.5%)",
+      "0.250 (25%)",
+      "0.0625 (6.25%)"
+    ],
+    "answer": 1,
+    "okMsg": "(1 - 0.5) × 0.5² = 0.5 × 0.25 = 0.125 (12.5%)입니다!",
+    "explanationHtml": "M/M/1 정상상태에서 시스템 내 고객 수 분포는 기하분포 <code>P<sub>n</sub> = (1 - ρ)ρ<sup>n</sup></code>을 따릅니다. <code>n = 2, ρ = 0.5</code>를 대입하면 <code>0.5 × 0.25 = 0.125</code>입니다."
+  },
+  {
+    "source": "[상·심화] EP.04 심화",
+    "stemHtml": "단일 창구 고정시간 루프(<code>tstep = 1</code>)에서 시간당 평균 <code>90명</code>이 도착하는 혼잡한 시스템을 모델링하면서 개발자가 <code>tstep = 1</code>(분)을 그대로 두고 <code>prarr = 90 / 60 = 1.5</code>로 설정했다. <code>if U < prarr</code> 문장이 실행될 때 나타나는 치명적 왜곡은?",
+    "choices": [
+      "시뮬레이션이 자동으로 tstep을 0.5분으로 줄여 정확히 90명을 생성한다.",
+      "매 분 1.5명씩 소수점 인원이 대기열에 누적된다.",
+      "조건문이 항상 거짓이 되어 고객이 단 한 명도 도착하지 않는다.",
+      "난수 U ∈ [0, 1)가 항상 1.5보다 작으므로 매 분 정확히 1명씩만 도착해 실제 시간당 90명이 60명으로 잘려 왜곡된다."
+    ],
+    "answer": 3,
+    "okMsg": "prarr ≥ 1이면 매 스텝 100% 1명만 도착해 최대 도착률이 60명/시간으로 포화(잘림)됩니다!",
+    "explanationHtml": "<code>U ∈ [0, 1)</code>이므로 <code>prarr = 1.5</code>이면 조건 <code>U < 1.5</code>가 매 분 참이 되지만, <code>queue = queue + 1</code>은 최대 1명만 추가하므로 시간당 60명 이상을 표현할 수 없습니다. 이런 경우 반드시 <strong><code>tstep</code>을 충분히 작게 줄여</strong> <code>prarr ≪ 1</code>이 되게 해야 합니다."
+  },
+  {
+    "source": "[상·심화] EP.04 심화",
+    "stemHtml": "단일 창구 고정시간 알고리즘에서 루프 한 스텝의 처리 순서로 다음 두 버전이 있다.<br><small>· 버전 A: [1] 기존 tpump 차감 → [2] 새 고객 도착 → [3] tpump==0이면 대기 고객 배정<br>· 버전 B: [1] 새 고객 도착 → [2] tpump==0이면 대기 고객 배정 → [3] tpump 차감</small><br>봉사시간 <code>p = 3</code>분인 고객이 빈 창구에 도착했을 때, 두 버전에서 이 고객의 <strong>방금 배정된 스텝 종료 시점 <code>tpump</code> 값</strong> 차이는?",
+    "choices": [
+      "버전 A는 tpump = 0, 버전 B는 tpump = 3이 된다.",
+      "버전 A와 버전 B 모두 tpump = 3으로 완전히 같다.",
+      "버전 A는 tpump = 3, 버전 B는 tpump = 2로 1스텝(off-by-one) 차이가 발생한다.",
+      "버전 A는 음수가 되고 버전 B는 4가 된다."
+    ],
+    "answer": 2,
+    "okMsg": "배정 직후 같은 스텝에서 바로 차감(버전 B)하면 첫 스텝이 이미 1분 진행된 것으로 계산됩니다!",
+    "explanationHtml": "버전 A는 배정 후 차감하지 않으므로 스텝 말에 <code>tpump = 3</code>이 남고, 버전 B는 배정 직후 바로 <code>tpump = tpump - 1</code>을 실행하므로 스텝 말에 <code>tpump = 2</code>가 됩니다. 코드 작성 시 <strong>현재 스텝의 시간 경과를 봉사 시작 전으로 볼지 후로 볼지</strong> 일관되게 설계해야 off-by-one 오류를 피할 수 있습니다."
   }
 ];
   </script>

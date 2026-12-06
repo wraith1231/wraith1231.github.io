@@ -171,7 +171,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -203,7 +203,8 @@
     ],
     "answer": 0,
     "okMsg": "SVM = 최대 마진 분류기 (Maximum Margin Classifier) → 일반화 오차 최소화!",
-    "explanationHtml": "마진이 넓을수록 새로운 테스트 데이터가 들어와도 오분류될 확률이 낮아집니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "마진이 넓을수록 새로운 테스트 데이터가 들어와도 오분류될 확률이 낮아집니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -216,7 +217,8 @@
     ],
     "answer": 0,
     "okMsg": "경계선을 떠받치는 가장 가까운 핵심 점들 = 서포트 벡터!",
-    "explanationHtml": "서포트 벡터가 아닌 멀리 떨어진 점들은 제거해도 결정경계가 전혀 변하지 않습니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "서포트 벡터가 아닌 멀리 떨어진 점들은 제거해도 결정경계가 전혀 변하지 않습니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -229,7 +231,8 @@
     ],
     "answer": 0,
     "okMsg": "오류 허용 없이 빡빡하게 = 하드 마진 / 슬랙 변수로 유연하게 허용 = 소프트 마진!",
-    "explanationHtml": "소프트 마진 SVM은 <code>(1/2)||w||² + C Σ ξ_i</code>를 최소화해 마진 최대화와 오분류 허용의 균형을 맞춥니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "소프트 마진 SVM은 <code>(1/2)||w||² + C Σ ξ_i</code>를 최소화해 마진 최대화와 오분류 허용의 균형을 맞춥니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -242,7 +245,8 @@
     ],
     "answer": 0,
     "okMsg": "C 큼 = 오분류 엄격 금지(좁은 마진, 과적합 위험) / C 작음 = 관대한 마진(넓은 마진, 과소적합 위험)!",
-    "explanationHtml": "<code>C</code>는 마진 위반에 대한 벌점 가중치입니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "<code>C</code>는 마진 위반에 대한 벌점 가중치입니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -255,7 +259,8 @@
     ],
     "answer": 0,
     "okMsg": "고차원 매핑 Φ(x)·Φ(z)를 직접 계산하지 않고 K(x, z)로 한 번에 계산 = 커널 트릭!",
-    "explanationHtml": "<strong>커널 트릭</strong> 덕분에 무한 차원(RBF 커널)에서도 효율적으로 비선형 결정경계를 구할 수 있습니다.", "explainDiagram": "ml_kmeans_pca"
+    "explanationHtml": "<strong>커널 트릭</strong> 덕분에 무한 차원(RBF 커널)에서도 효율적으로 비선형 결정경계를 구할 수 있습니다.",
+    "explainDiagram": "ml_kmeans_pca"
   },
   {
     "source": "8강 핵심 예상",
@@ -268,7 +273,8 @@
     ],
     "answer": 0,
     "okMsg": "exp(-γ ||x - z||²) = RBF (Radial Basis Function, 가우시안) 커널!",
-    "explanationHtml": "RBF 커널은 데이터를 사실상 무한 차원으로 매핑해 매우 유연한 비선형 경계를 만듭니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "RBF 커널은 데이터를 사실상 무한 차원으로 매핑해 매우 유연한 비선형 경계를 만듭니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -281,7 +287,8 @@
     ],
     "answer": 0,
     "okMsg": "γ 큼 = 좁은 영향 반경(뾰족한 섬 모양 경계, 과적합) / γ 작음 = 넓은 반경(부드러운 경계)!",
-    "explanationHtml": "<code>γ</code>는 가우시안 종 모양의 폭을 조절하는 역분산 파라미터입니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "<code>γ</code>는 가우시안 종 모양의 폭을 조절하는 역분산 파라미터입니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -294,7 +301,8 @@
     ],
     "answer": 0,
     "okMsg": "마진 = 2 / ||w|| → 마진 최대화 ⇔ (1/2)||w||² 최소화 (이차계획법 볼록 최적화)!",
-    "explanationHtml": "이 변환 덕분에 SVM은 전역 최솟값이 유일하게 존재하는 볼록 최적화 문제로 풀립니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "이 변환 덕분에 SVM은 전역 최솟값이 유일하게 존재하는 볼록 최적화 문제로 풀립니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -307,7 +315,8 @@
     ],
     "answer": 0,
     "okMsg": "OvR(K개 분류기) vs OvO(K(K-1)/2개 쌍별 분류기)!",
-    "explanationHtml": "SVM은 이진 초평면 기반이므로 OvR 또는 OvO 전략으로 다중 클래스를 처리합니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "SVM은 이진 초평면 기반이므로 OvR 또는 OvO 전략으로 다중 클래스를 처리합니다.",
+    "explainDiagram": "ml_svm_margin"
   },
   {
     "source": "8강 핵심 예상",
@@ -320,7 +329,140 @@
     ],
     "answer": 0,
     "okMsg": "거리·내적 기반(KNN, SVM, K-Means, PCA)은 특징 스케일링 필수!",
-    "explanationHtml": "특징 단위가 다르면 큰 단위 축에 마진이 지배당해 최적 초평면이 크게 망가집니다.", "explainDiagram": "ml_svm_margin"
+    "explanationHtml": "특징 단위가 다르면 큰 단위 축에 마진이 지배당해 최적 초평면이 크게 망가집니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "<strong>하드 마진(Hard Margin) SVM</strong>이 실무 데이터에서 잘 사용되지 못하고 소프트 마진 SVM으로 대체되는 주된 이유는?",
+    "choices": [
+      "하드 마진 SVM은 회귀 문제에만 적용할 수 있기 때문이다.",
+      "하드 마진 SVM은 항상 비선형 커널만 사용하므로 계산이 불가능하기 때문이다.",
+      "데이터가 완벽히 선형 분리 가능해야만 해가 존재하며, 단 하나의 이상치(Outlier)에도 마진이 급격히 좁아지거나 해를 찾지 못하기 때문이다.",
+      "하드 마진 SVM은 서포트 벡터를 전혀 사용하지 않기 때문이다."
+    ],
+    "answer": 2,
+    "okMsg": "하드 마진 = 오분류·마진 침범 절대 불허 → 선형 분리 불가 시 해 없음 & 이상치에 극도로 취약!",
+    "explanationHtml": "현실 데이터에는 잡음과 겹침이 흔합니다. <strong>하드 마진 SVM</strong>은 모든 훈련 점이 마진 바깥에 완벽히 분리되어야 한다는 제약 때문에 이상치 하나에도 치명적으로 흔들리거나 실행 불가능(Infeasible)해집니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "소프트 마진 SVM에서 각 샘플 i의 마진 위반 정도를 나타내는 <strong>슬랙 변수 <code>ξ_i</code></strong>의 값에 따른 기하학적 위치 해석으로 옳은 것은?",
+    "choices": [
+      "ξ_i = 0: 마진 경계 위 또는 바깥에 정상 분류 / 0 < ξ_i < 1: 마진 내부이나 정상 분류 / ξ_i > 1: 결정경계를 넘어 오분류",
+      "ξ_i는 모든 샘플에 대해 항상 동일한 상수 C 값을 갖는다.",
+      "ξ_i = 0: 오분류됨 / ξ_i > 1: 마진 바깥에 안전하게 분류됨",
+      "ξ_i < 0: 서포트 벡터 / ξ_i = 1: 이상치 제거"
+    ],
+    "answer": 0,
+    "okMsg": "ξ_i = 0 (안전), 0 < ξ_i < 1 (마진 안쪽 정상), ξ_i > 1 (결정경계 넘어 오분류)!",
+    "explanationHtml": "제약식 <code>y_i(w^T x_i + b) ≥ 1 - ξ_i (ξ_i ≥ 0)</code>에서 <code>ξ_i = 0</code>이면 마진 이상 안전 영역, <code>0 < ξ_i < 1</code>이면 마진 안쪽이지만 부호는 맞음, <code>ξ_i > 1</code>이면 부호가 뒤집혀 <strong>오분류</strong>된 상태입니다."
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "소프트 마진 SVM의 목적함수에 대응하는 <strong>힌지 손실(Hinge Loss)</strong> <code>max(0, 1 - y_i(w^T x_i + b))</code>의 핵심 특성은?",
+    "choices": [
+      "확률값 0~1을 직접 출력하는 로그 손실과 완전히 동일한 식이다.",
+      "마진 바깥에 안전하게 분류된 샘플(y_i f(x_i) ≥ 1)에 대해서는 손실과 기울기가 정확히 0이 되어 결정경계에 영향을 주지 않는다.",
+      "오분류된 샘플에는 0의 손실을 부여해 무시한다.",
+      "모든 훈련 샘플에 대해 항상 양수의 손실을 부과해 평균을 맞춘다."
+    ],
+    "answer": 1,
+    "okMsg": "힌지 손실은 마진 바깥 안전 샘플(y·f(x) ≥ 1)에서 0! 오직 서포트 벡터와 위반 샘플만 경계 결정!",
+    "explanationHtml": "<strong>힌지 손실</strong>은 <code>y_i f(x_i) ≥ 1</code>이면 손실이 0이므로, 경계에서 멀리 떨어진 대다수 샘플은 무시하고 경계 부근의 <strong>서포트 벡터</strong>와 마진 위반 점들만 집중적으로 반영합니다."
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "이진 분류 모델의 임계값 변화에 따른 전반적 판별 성능을 평가하는 <strong>ROC 곡선</strong>과 <strong>AUC</strong>에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "AUC가 0에 가까울수록 가장 우수한 분류기다.",
+      "가로축은 위양성률(FPR), 세로축은 진양성률(TPR/재현율)이며 AUC = 0.5는 무작위 추측, AUC = 1.0은 완벽한 분류기다.",
+      "가로축은 정밀도(Precision), 세로축은 정확도(Accuracy)이며 AUC = 0.5가 완벽한 분류기다.",
+      "ROC 곡선은 단일 임계값(0.5)에서의 성능만 한 점으로 표시한다."
+    ],
+    "answer": 1,
+    "okMsg": "ROC = X축 FPR vs Y축 TPR(Recall)! AUC=1.0 완벽, 0.5 무작위 추측!",
+    "explanationHtml": "<strong>ROC 곡선</strong>은 임계값을 1에서 0으로 낮추며 변하는 <code>(FPR, TPR)</code> 궤적을 그린 것이며, 곡선 아래 면적인 <strong>AUC</strong>가 1에 가까울수록 양성 샘플에 음성보다 높은 점수를 부여하는 판별력이 뛰어납니다."
+  },
+  {
+    "source": "[하·이론] EP.07 보강",
+    "stemHtml": "SVM의 <strong>다항식 커널(Polynomial Kernel)</strong> <code>K(x, z) = (γ x^T z + r)^d</code>에서 차수 하이퍼파라미터 <code>d</code>를 크게 늘릴 때 나타나는 변화는?",
+    "choices": [
+      "더 고차원의 특징 조합을 반영해 결정경계가 복잡하고 유연해지지만, 과적합 위험과 계산 민감도가 커진다.",
+      "결정경계가 항상 직선(선형)으로 단순화된다.",
+      "특징 스케일링의 필요성이 완전히 사라진다.",
+      "서포트 벡터의 개수가 항상 0이 된다."
+    ],
+    "answer": 0,
+    "okMsg": "다항식 커널 차수 d↑ → 고차 비선형 경계(표현력↑), 지나치면 과적합!",
+    "explanationHtml": "<code>d = 1</code>이면 선형 커널과 같고, <code>d</code>가 커질수록 입력 특징들의 고차 항과 상호작용을 암묵적으로 포함해 비선형 결정경계가 복잡해집니다."
+  },
+  {
+    "source": "[중·응용] EP.07 응용",
+    "stemHtml": "2차원 선형 SVM이 학습한 최적 초평면이 <code>3x_1 + 4x_2 - 10 = 0</code>일 때, 이 SVM의 <strong>최대 마진 폭(2 / ||w||)</strong>과 새로운 점 <code>x = (2, 2)</code>의 예측 클래스 부호는?",
+    "choices": [
+      "마진 폭 5.0, 양성(+1)",
+      "마진 폭 0.4, 음성(-1)",
+      "마진 폭 0.2, 양성(+1)",
+      "마진 폭 0.4, 양성(+1)"
+    ],
+    "answer": 3,
+    "okMsg": "||w|| = √(3²+4²) = 5 → 마진 폭 = 2/5 = 0.4! 점 (2,2): 3(2)+4(2)-10 = +4 > 0 → 양성(+1)!",
+    "explanationHtml": "가중치 벡터 <code>w = (3, 4)</code>의 크기는 <code>||w|| = √(9+16) = 5</code>이므로 마진 폭은 <code>2/5 = 0.4</code>입니다. 점 <code>(2, 2)</code>를 대입하면 <code>3(2)+4(2)-10 = +4 > 0</code>이므로 양성(+1)으로 분류됩니다."
+  },
+  {
+    "source": "[중·응용] EP.07 응용",
+    "stemHtml": "두 2차원 벡터 <code>x = (1, 2)</code>, <code>z = (3, 1)</code>에 대해 동차 2차 다항식 커널 <code>K(x, z) = (x^T z)²</code>의 값은? (고차원 매핑 <code>φ(x) = (x_1², √2 x_1 x_2, x_2²)</code>의 내적과 동일)",
+    "choices": [
+      "5",
+      "25",
+      "36",
+      "13"
+    ],
+    "answer": 1,
+    "okMsg": "x^T z = 1×3 + 2×1 = 5 → K(x, z) = 5² = 25! 고차원 φ(x)·φ(z) = 9 + 12 + 4 = 25와 정확히 일치!",
+    "explanationHtml": "내적 <code>x^T z = (1)(3) + (2)(1) = 5</code>이므로 커널 값은 <code>5² = 25</code>입니다. 실제로 3차원 매핑 <code>φ(x)=(1, 2√2, 4)</code>와 <code>φ(z)=(9, 3√2, 1)</code>의 내적도 <code>9 + 12 + 4 = 25</code>로 동일합니다."
+  },
+  {
+    "source": "[중·응용] EP.07 응용",
+    "stemHtml": "클래스가 총 <strong>K = 5</strong>개인 다중 분류 문제에 이진 SVM을 확장 적용할 때, <strong>일대다(OvR/OvA)</strong> 전략과 <strong>일대일(OvO)</strong> 전략이 각각 학습해야 하는 이진 분류기의 총 개수는?",
+    "choices": [
+      "OvR: 5개, OvO: 10개",
+      "OvR: 10개, OvO: 5개",
+      "OvR: 5개, OvO: 20개",
+      "OvR: 4개, OvO: 25개"
+    ],
+    "answer": 0,
+    "okMsg": "OvR = K = 5개, OvO = K(K-1)/2 = 5×4/2 = 10개!",
+    "explanationHtml": "<strong>OvR(One-vs-Rest)</strong>은 각 클래스당 1개씩 총 <code>K = 5</code>개, <strong>OvO(One-vs-One)</strong>은 모든 클래스 쌍마다 1개씩 총 <code>K(K-1)/2 = 10</code>개의 이진 SVM을 학습합니다."
+  },
+  {
+    "source": "[상·심화] EP.07 심화",
+    "stemHtml": "SVM의 <strong>쌍대 문제(Dual Problem)</strong>에서 최적 가중치가 <code>w = Σ α_i y_i x_i</code>로 표현될 때, 라그랑주 승수 <code>α_i</code>의 희소성(Sparsity)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "서포트 벡터만 α_i = 0이고 나머지 모든 점이 α_i > 0이다.",
+      "모든 훈련 샘플에 대해 α_i > 0이므로 예측 시 전체 훈련 데이터를 모두 내적해야 한다.",
+      "쌍대 문제에서는 커널 트릭을 적용할 수 없다.",
+      "KKT 상보성 조건에 따라 서포트 벡터가 아닌 마진 바깥 안전 샘플은 α_i = 0이 되므로, 예측 시 α_i > 0인 서포트 벡터들과의 커널 계산만 필요하다."
+    ],
+    "answer": 3,
+    "okMsg": "서포트 벡터만 α_i > 0, 나머지 안전 샘플은 α_i = 0 → 희소 해(Sparse Solution) + 커널 트릭 가능!",
+    "explanationHtml": "쌍대 정식화의 결정함수 <code>f(x) = Σ α_i y_i K(x_i, x) + b</code>에서 마진 바깥 안전 샘플은 KKT 조건에 의해 <code>α_i = 0</code>이므로 오직 <strong>서포트 벡터</strong>만 합산에 참여합니다.",
+    "explainDiagram": "ml_svm_margin"
+  },
+  {
+    "source": "[상·심화] EP.07 심화",
+    "stemHtml": "양성 비율이 0.5% 미만인 극심한 불균형 데이터셋(예: 사기 탐지)에서 <strong>ROC-AUC</strong>보다 <strong>PR-AUC(Precision-Recall AUC)</strong>가 모델의 결함을 더 민감하게 드러내는 이유는?",
+    "choices": [
+      "ROC-AUC는 이진 분류에서 정의되지 않기 때문이다.",
+      "PR-AUC는 거짓 음성(FN)을 계산에서 완전히 제외하기 때문이다.",
+      "ROC 곡선의 가로축 FPR = FP/(FP+TN)은 압도적으로 큰 TN 때문에 FP가 크게 늘어도 변화가 미미해 낙관적으로 보이지만, 정밀도 TP/(TP+FP)는 TN을 쓰지 않아 FP 증가를 즉각 반영하기 때문이다.",
+      "PR-AUC는 항상 ROC-AUC보다 높은 수치를 출력하기 때문이다."
+    ],
+    "answer": 2,
+    "okMsg": "음성(TN)이 압도적일 때 FPR은 둔감하지만 Precision은 TN 없이 FP에 즉각 반응 → 불균형엔 PR-AUC!",
+    "explanationHtml": "음성이 99,500개일 때 오탐(FP)이 100개에서 1,000개로 10배 폭증해도 <code>FPR</code>은 0.1%에서 1%로 미세하게 변해 ROC-AUC가 여전히 높게 유지됩니다. 반면 <strong>정밀도(Precision)</strong>는 급락하므로 PR-AUC가 실질적 성능을 훨씬 정직하게 보여 줍니다."
   }
 ];
   </script>

@@ -189,7 +189,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -286,7 +286,8 @@
     ],
     "answer": 0,
     "okMsg": "복잡한 모델(과적합) = 낮은 편향 + 높은 분산 / 단순한 모델(과소적합) = 높은 편향 + 낮은 분산!",
-    "explanationHtml": "과적합 모델은 훈련 데이터에 딱 맞아 편향은 낮지만, 데이터 변화에 민감하게 요동쳐 분산이 매우 큽니다.", "explainDiagram": "ml_overfit"
+    "explanationHtml": "과적합 모델은 훈련 데이터에 딱 맞아 편향은 낮지만, 데이터 변화에 민감하게 요동쳐 분산이 매우 큽니다.",
+    "explainDiagram": "ml_overfit"
   },
   {
     "source": "1강 핵심 예상",
@@ -339,6 +340,138 @@
     "answer": 0,
     "okMsg": "F1-Score = 2 × (Precision × Recall) / (Precision + Recall)!",
     "explanationHtml": "클래스 불균형이 클 때 단순 정확도(Accuracy)의 함정을 피하기 위해 <strong>F1-Score</strong>를 사용합니다."
+  },
+  {
+    "source": "[하·이론] EP.01 보강",
+    "stemHtml": "강화학습(Reinforcement Learning)의 핵심 학습 메커니즘을 가장 정확하게 설명한 것은?",
+    "choices": [
+      "미리 주어진 정답 레이블과 모델 예측값의 차이를 최소화하도록 지도한다.",
+      "에이전트(Agent)가 환경(Environment)과 상호작용하며 누적 보상(Reward)을 최대화하는 정책을 학습한다.",
+      "레이블이 없는 데이터를 유사도 기준으로 여러 군집으로 자동 분할한다.",
+      "고차원 입력 데이터를 저차원 주성분 공간으로 선형 사영해 분산만 보존한다."
+    ],
+    "answer": 1,
+    "okMsg": "강화학습 = 에이전트가 환경에서 행동을 선택하고 누적 보상을 최대화하는 정책 학습!",
+    "explanationHtml": "<strong>강화학습</strong>은 정답 레이블을 직접 알려 주는 대신, 에이전트가 상태(State)에서 행동(Action)을 취했을 때 환경으로부터 받는 <strong>보상(Reward)</strong>의 장기적 합을 최대화하는 정책(Policy)을 학습합니다."
+  },
+  {
+    "source": "[하·이론] EP.01 보강",
+    "stemHtml": "머신러닝 모델이 <strong>과소적합(Underfitting)</strong> 상태에 빠졌을 때 나타나는 전형적인 특징은?",
+    "choices": [
+      "훈련 오차는 0에 가깝지만 테스트 오차만 비정상적으로 높다.",
+      "훈련 오차와 테스트 오차가 모두 높고, 모델의 편향(Bias)이 크다.",
+      "모델 파라미터 수가 너무 많아 훈련 데이터의 잡음까지 암기했다.",
+      "분산(Variance)이 지나치게 커서 훈련 데이터가 조금만 바뀌어도 예측이 요동친다."
+    ],
+    "answer": 1,
+    "okMsg": "과소적합 = 모델이 너무 단순 → 높은 편향(Bias), 훈련·테스트 오차 모두 높음!",
+    "explanationHtml": "<strong>과소적합</strong>은 모델 표현력이 부족해 데이터의 본질적 패턴조차 학습하지 못한 상태로, <strong>높은 편향(Bias)</strong>과 함께 훈련·검증 오차가 모두 높게 나타납니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[하·이론] EP.01 보강",
+    "stemHtml": "데이터 전처리 과정에서 훈련·테스트 데이터를 분할하기 <strong>이전</strong>에 전체 데이터셋의 평균과 표준편차로 표준화(Standardization)를 수행하면 발생할 수 있는 문제는?",
+    "choices": [
+      "과소적합으로 인해 훈련 정확도가 항상 0%가 된다.",
+      "모델이 지도학습에서 비지도학습으로 자동 전환된다.",
+      "테스트 데이터의 통계 정보가 훈련 과정에 스며드는 데이터 누수(Data Leakage)가 발생한다.",
+      "교차 검증의 폴드 개수 K가 자동으로 1로 줄어든다."
+    ],
+    "answer": 2,
+    "okMsg": "전처리 파라미터(평균·표준편차 등)는 반드시 훈련 데이터만으로 fit하고 테스트에 transform!",
+    "explanationHtml": "테스트 세트의 분포 정보가 전처리 단계에서 모델 학습에 유입되는 현상을 <strong>데이터 누수(Data Leakage)</strong>라 하며, 실제 배포 환경보다 일반화 성능이 과대평가되는 원인이 됩니다."
+  },
+  {
+    "source": "[하·이론] EP.01 보강",
+    "stemHtml": "양성 클래스 비율이 5%에 불과한 불균형 데이터셋을 훈련·검증·테스트로 분할할 때, 각 분할의 클래스 비율을 원본과 동일하게 유지하는 기법은?",
+    "choices": [
+      "층화 추출 (Stratified Splitting)",
+      "무작위 복원 추출 (Bootstrap Sampling)",
+      "단순 순차 분할 (Sequential Splitting)",
+      "주성분 분할 (Principal Splitting)"
+    ],
+    "answer": 0,
+    "okMsg": "불균형 데이터 분할 시 클래스 비율을 유지하는 기법 = 층화 추출(Stratified Splitting)!",
+    "explanationHtml": "<strong>층화 추출(Stratified Split / Stratified K-Fold)</strong>은 각 클래스의 비율이 모든 분할(또는 폴드)에 원본과 동일하게 보존되도록 샘플링해 평가 분산을 줄입니다."
+  },
+  {
+    "source": "[하·이론] EP.01 보강",
+    "stemHtml": "이진 분류 모델이 양성 확률을 출력할 때, 양성 판정 임계값(Threshold)을 기본값 0.5에서 0.85로 크게 높이면 일반적으로 나타나는 변화는?",
+    "choices": [
+      "정밀도(Precision)와 재현율(Recall)이 모두 항상 1.0에 도달한다.",
+      "임계값 변화는 정밀도와 재현율에 전혀 영향을 주지 않는다.",
+      "정밀도(Precision)는 낮아지고, 재현율(Recall)은 높아진다.",
+      "정밀도(Precision)는 높아지는 경향이 있고, 재현율(Recall)은 낮아진다."
+    ],
+    "answer": 3,
+    "okMsg": "임계값 상향 → 확실한 것만 양성 판정 → FP 감소(정밀도↑), FN 증가(재현율↓)!",
+    "explanationHtml": "임계값을 높이면 모델이 매우 확신하는 샘플만 양성으로 분류하므로 거짓 양성(FP)이 줄어 <strong>정밀도</strong>는 올라가지만, 실제 양성을 놓치는 거짓 음성(FN)이 늘어 <strong>재현율</strong>은 떨어집니다."
+  },
+  {
+    "source": "[중·응용] EP.01 응용",
+    "stemHtml": "어느 이진 분류 모델의 테스트 결과 혼동행렬이 <code>TP = 30, FP = 10, FN = 30, TN = 30</code>일 때, <strong>정밀도(Precision)</strong>, <strong>재현율(Recall)</strong>, <strong>F1-Score</strong>를 순서대로 올바르게 구한 것은?",
+    "choices": [
+      "정밀도 0.50, 재현율 0.75, F1-Score 0.625",
+      "정밀도 0.60, 재현율 0.60, F1-Score 0.60",
+      "정밀도 0.75, 재현율 0.50, F1-Score 0.625",
+      "정밀도 0.75, 재현율 0.50, F1-Score 0.60"
+    ],
+    "answer": 3,
+    "okMsg": "P = 30/40 = 0.75, R = 30/60 = 0.50, F1 = 2×0.75×0.50/(0.75+0.50) = 0.60!",
+    "explanationHtml": "정밀도 = <code>TP/(TP+FP) = 30/40 = 0.75</code>, 재현율 = <code>TP/(TP+FN) = 30/60 = 0.50</code>입니다. F1-Score는 산술평균(0.625)이 아니라 조화평균 <code>2×0.75×0.50 / (0.75+0.50) = 0.75 / 1.25 = 0.60</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.01 응용",
+    "stemHtml": "총 1,000개의 샘플로 이루어진 데이터셋에 대해 <strong>5-겹 교차검증(5-Fold CV)</strong>과 <strong>LOOCV(Leave-One-Out CV)</strong>를 각각 수행할 때, 1회 평가당 훈련 샘플 수와 총 모델 학습 횟수로 올바른 것은?",
+    "choices": [
+      "5-Fold: 훈련 800개·학습 5회 / LOOCV: 훈련 999개·학습 1,000회",
+      "5-Fold: 훈련 950개·학습 5회 / LOOCV: 훈련 500개·학습 2회",
+      "5-Fold: 훈련 800개·학습 1회 / LOOCV: 훈련 999개·학습 1회",
+      "5-Fold: 훈련 200개·학습 5회 / LOOCV: 훈련 1개·학습 1,000회"
+    ],
+    "answer": 0,
+    "okMsg": "5-Fold는 4/5(800개)로 5번 학습, LOOCV는 N-1(999개)로 N(1,000)번 학습!",
+    "explanationHtml": "5-Fold CV는 데이터를 200개씩 5등분해 매번 4개 폴드(800개)로 훈련하고 1개 폴드(200개)로 검증하는 과정을 5회 반복합니다. LOOCV는 <code>K = N</code>인 특수 경우로 매번 999개로 훈련하고 1개로 검증하며 총 1,000회 학습합니다."
+  },
+  {
+    "source": "[중·응용] EP.01 응용",
+    "stemHtml": "1,000명 중 실제 환자(양성)가 20명, 정상인(음성)이 980명인 희귀질환 데이터셋에서, 모든 입력을 무조건 <strong>음성(정상)</strong>으로만 예측하는 더미 분류기의 <strong>정확도(Accuracy)</strong>와 <strong>재현율(Recall)</strong>은 각각 얼마인가?",
+    "choices": [
+      "정확도 98%, 재현율 0%",
+      "정확도 2%, 재현율 0%",
+      "정확도 50%, 재현율 2%",
+      "정확도 98%, 재현율 98%"
+    ],
+    "answer": 0,
+    "okMsg": "정확도의 함정! 전부 음성으로 찍어도 정확도는 98%지만 실제 환자를 한 명도 못 찾아 재현율은 0%!",
+    "explanationHtml": "<code>TP=0, FP=0, FN=20, TN=980</code>이므로 정확도는 <code>(0+980)/1000 = 98%</code>이지만, 재현율은 <code>0/(0+20) = 0%</code>입니다. 불균형 데이터에서 정확도만 보면 안 되는 이유(Accuracy Paradox)를 보여 줍니다."
+  },
+  {
+    "source": "[상·심화] EP.01 심화",
+    "stemHtml": "회귀 모델의 기대 제곱오차를 <strong>편향-분산 분해(Bias-Variance Decomposition)</strong>로 나타내면 <code>E[(y - ŷ)²] = Bias² + Variance + σ²</code>이다. 이에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "모델 복잡도를 무한히 높이면 σ²(줄일 수 없는 오차)도 0으로 수렴한다.",
+      "σ²는 데이터 자체에 내재된 본질적 잡음(Irreducible Error)이므로 어떤 모델로도 그 이하로 오차를 줄일 수 없다.",
+      "훈련 데이터 개수를 크게 늘리면 모델의 편향(Bias)이 항상 0이 된다.",
+      "과소적합 상태에서는 Variance 항이 지배적이고 Bias² 항은 0에 가깝다."
+    ],
+    "answer": 1,
+    "okMsg": "σ²는 측정 잡음 등 데이터 고유의 줄일 수 없는 오차(Irreducible Error)!",
+    "explanationHtml": "<code>σ²</code>은 관측 잡음이나 관측되지 않은 변수에 기인하는 <strong>줄일 수 없는 오차(Irreducible Error)</strong>입니다. 반면 모델 복잡도를 높이면 <code>Bias²</code>는 줄고 <code>Variance</code>는 커지며, 데이터량을 늘리면 주로 <code>Variance</code>가 감소합니다.",
+    "explainDiagram": "ml_overfit"
+  },
+  {
+    "source": "[상·심화] EP.01 심화",
+    "stemHtml": "단일 K-겹 교차검증(Single K-Fold CV)으로 여러 하이퍼파라미터 조합 중 최고 점수를 낸 모델을 선택한 뒤, <strong>그 동일한 교차검증 점수</strong>를 최종 일반화 성능으로 보고할 때 발생하는 문제와 해결책은?",
+    "choices": [
+      "성능이 과소평가되므로 테스트 데이터를 훈련에 합쳐 다시 학습한다.",
+      "검증 폴드 수가 부족하므로 K를 데이터 수의 2배로 늘린다.",
+      "검증 폴드에 대한 선택 편향으로 성능이 낙관적으로 과대평가되므로, 외부 루프(성능 평가)와 내부 루프(튜닝)를 분리하는 중첩 교차검증(Nested CV)을 사용한다.",
+      "훈련 시간이 부족해지므로 K를 2로 줄여 단일 분할만 수행한다."
+    ],
+    "answer": 2,
+    "okMsg": "튜닝과 최종 평가를 같은 검증 점수로 겸하면 낙관적 편향 발생 → Nested CV로 분리!",
+    "explanationHtml": "수많은 하이퍼파라미터 후보 중 우연히 검증 폴드에서 가장 높은 점수를 얻은 모델을 고르면 <strong>선택 편향(Selection Bias)</strong>이 발생합니다. 이를 막기 위해 별도 홀드아웃 테스트셋을 두거나 <strong>중첩 교차검증(Nested CV)</strong>을 사용합니다."
   }
 ];
   </script>

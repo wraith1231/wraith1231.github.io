@@ -146,7 +146,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -178,7 +178,8 @@
     ],
     "answer": 0,
     "okMsg": "P(ω_i | x) = 사후확률, P(ω_i) = 사전확률, P(x | ω_i) = 우도(가능도)!",
-    "explanationHtml": "베이즈 정리 <code>P(ω_i|x) = P(x|ω_i)P(ω_i) / P(x)</code>에서 사후확률이 가장 큰 클래스를 선택(MAP)합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "베이즈 정리 <code>P(ω_i|x) = P(x|ω_i)P(ω_i) / P(x)</code>에서 사후확률이 가장 큰 클래스를 선택(MAP)합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -191,7 +192,8 @@
     ],
     "answer": 0,
     "okMsg": "사후확률 P(ω_i|x) 최대화 = MAP (Maximum A Posteriori)!",
-    "explanationHtml": "사전확률이 모두 같으면 우도 <code>P(x|ω_i)</code>만 최대화하는 최대우도추정(MLE)과 동일해집니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "사전확률이 모두 같으면 우도 <code>P(x|ω_i)</code>만 최대화하는 최대우도추정(MLE)과 동일해집니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -204,7 +206,8 @@
     ],
     "answer": 0,
     "okMsg": "조건부 독립 가정 → P(x1, x2, ... | ω) = Π P(x_j | ω)로 곱셈 분해!",
-    "explanationHtml": "특징 간 조건부 독립 가정 덕분에 고차원 텍스트(스팸 필터 등)에서도 빠르고 강력하게 작동합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "특징 간 조건부 독립 가정 덕분에 고차원 텍스트(스팸 필터 등)에서도 빠르고 강력하게 작동합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -217,7 +220,8 @@
     ],
     "answer": 0,
     "okMsg": "가우시안(정규) 분포는 평균 벡터 μ와 공분산 행렬 Σ로 완전히 결정!",
-    "explanationHtml": "클래스별 공분산이 모두 같으면 선형 결정경계, 다르면 이차(곡선) 결정경계가 형성됩니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "클래스별 공분산이 모두 같으면 선형 결정경계, 다르면 이차(곡선) 결정경계가 형성됩니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -230,7 +234,8 @@
     ],
     "answer": 0,
     "okMsg": "훈련 시간 거의 0, 예측 시점에 모든 훈련 데이터와 거리 계산 → Lazy Learning!",
-    "explanationHtml": "KNN은 비모수적(Non-parametric) 모델로, 테스트 시점에 가장 가까운 K개 이웃의 다수결로 분류합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "KNN은 비모수적(Non-parametric) 모델로, 테스트 시점에 가장 가까운 K개 이웃의 다수결로 분류합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -243,7 +248,8 @@
     ],
     "answer": 0,
     "okMsg": "K가 너무 작으면 과적합(높은 분산), K가 너무 크면 과소적합(높은 편향)!",
-    "explanationHtml": "<code>K = 1</code>은 이상치 하나에도 경계가 휘어지며, 반대로 <code>K</code>가 너무 크면 경계가 뭉개집니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<code>K = 1</code>은 이상치 하나에도 경계가 휘어지며, 반대로 <code>K</code>가 너무 크면 경계가 뭉개집니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -256,7 +262,8 @@
     ],
     "answer": 0,
     "okMsg": "이진 분류에서 K가 홀수이면 동률(50:50) 원천 방지!",
-    "explanationHtml": "두 클래스 간 동점을 피하기 위해 홀수 <code>K</code>를 선택하는 것이 일반적입니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "두 클래스 간 동점을 피하기 위해 홀수 <code>K</code>를 선택하는 것이 일반적입니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -269,7 +276,8 @@
     ],
     "answer": 0,
     "okMsg": "예: 연봉(수천만)과 나이(수십)를 그냥 거리 계산하면 연봉이 거리를 독점 → 스케일링 필수!",
-    "explanationHtml": "유클리드·맨해튼 거리는 축의 스케일에 직접 영향을 받으므로 표준화(Z-score)나 Min-Max 정규화가 필수입니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "유클리드·맨해튼 거리는 축의 스케일에 직접 영향을 받으므로 표준화(Z-score)나 Min-Max 정규화가 필수입니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "2강 핵심 예상",
@@ -295,7 +303,140 @@
     ],
     "answer": 0,
     "okMsg": "가우시안 베이즈 = 모수적(확률분포 가정) / KNN = 비모수적(데이터 기반)!",
-    "explanationHtml": "모수적 분류기는 분포 파라미터만 저장해 예측이 빠르고, 비모수적 KNN은 분포 가정이 자유롭지만 예측 비용이 큽니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "모수적 분류기는 분포 파라미터만 저장해 예측이 빠르고, 비모수적 KNN은 분포 가정이 자유롭지만 예측 비용이 큽니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "나이브 베이즈(Naive Bayes) 텍스트 분류기에서 <strong>라플라스 스무딩(Laplace Smoothing / Add-one Smoothing)</strong>을 적용하는 핵심 이유는?",
+    "choices": [
+      "특징 간 조건부 독립 가정을 제거하고 공분산 행렬을 추정하기 위해",
+      "모든 클래스의 사전확률 P(ω_i)를 강제로 0으로 만들기 위해",
+      "훈련 데이터에 한 번도 등장하지 않은 단어가 테스트 문서에 나올 때 조건부 확률이 0이 되어 전체 사후확률 곱이 0으로 붕괴하는 것을 방지하기 위해",
+      "텍스트 문서의 길이를 모두 1단어로 통일하기 위해"
+    ],
+    "answer": 2,
+    "okMsg": "미등장 단어로 인한 영빈도(Zero-frequency) 곱셈 붕괴 방지 = 라플라스 스무딩!",
+    "explanationHtml": "나이브 베이즈는 단어별 조건부 확률을 모두 곱하므로 단 하나의 미등장 단어라도 확률이 0이 되면 전체 사후확률이 0이 됩니다. 분자에 <code>α(보통 1)</code>, 분모에 <code>α|V|</code>를 더하는 <strong>라플라스 스무딩</strong>으로 이를 해결합니다."
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "베이즈 정리 <code>P(ω_i | x) = P(x | ω_i) P(ω_i) / P(x)</code>에서 각 항의 명칭이 올바르게 짝지어진 것은?",
+    "choices": [
+      "P(ω_i): 증거(Evidence), P(x | ω_i): 사후확률, P(x): 우도",
+      "P(ω_i): 사전확률(Prior), P(x | ω_i): 우도(Likelihood), P(ω_i | x): 사후확률(Posterior)",
+      "P(x): 사전확률, P(ω_i): 우도, P(x | ω_i): 사후확률",
+      "P(ω_i): 사후확률, P(x | ω_i): 사전확률, P(ω_i | x): 우도"
+    ],
+    "answer": 1,
+    "okMsg": "P(ω_i)=사전확률, P(x|ω_i)=우도(가능도), P(ω_i|x)=사후확률, P(x)=증거!",
+    "explanationHtml": "데이터 관측 전 클래스 비율이 <strong>사전확률 P(ω_i)</strong>, 클래스가 주어졌을 때 데이터가 관측될 확률이 <strong>우도 P(x|ω_i)</strong>, 데이터를 관측한 뒤 갱신된 클래스 확률이 <strong>사후확률 P(ω_i|x)</strong>입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "<strong>가중 KNN(Distance-Weighted KNN)</strong>이 단순 다수결 KNN의 단점을 개선하는 방식은?",
+    "choices": [
+      "이웃 수 K를 항상 짝수로만 제한해 동률을 유도한다.",
+      "훈련 시 모든 점의 좌표를 평균값 하나로 압축해 저장한다.",
+      "쿼리 점과의 거리가 가까울수록(예: 1/d 또는 1/d²) 더 큰 투표 가중치를 부여한다.",
+      "가장 먼 이웃에게 가장 큰 투표권을 부여해 경계를 평탄화한다."
+    ],
+    "answer": 2,
+    "okMsg": "가중 KNN = 가까울수록 큰 가중치(1/d 등)를 주어 먼 이웃의 영향력을 축소!",
+    "explanationHtml": "단순 KNN은 K개 이웃이 거리에 상관없이 동일한 1표를 행사하지만, <strong>가중 KNN</strong>은 거리 역수(<code>1/d</code> 등)로 가중치를 부여해 쿼리 점에 더 가까운 이웃의 의견을 강하게 반영합니다."
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "민코프스키 거리(Minkowski Distance) <code>d_p(x, y) = (Σ |x_i - y_i|^p)^(1/p)</code>에서 <code>p = 1</code>과 <code>p = 2</code>일 때의 거리 척도는 각각 무엇인가?",
+    "choices": [
+      "p = 1: 맨해튼 거리(L1), p = 2: 유클리드 거리(L2)",
+      "p = 1: 체비쇼프 거리, p = 2: 맨해튼 거리",
+      "p = 1: 마할라노비스 거리, p = 2: 해밍 거리",
+      "p = 1: 유클리드 거리, p = 2: 코사인 거리"
+    ],
+    "answer": 0,
+    "okMsg": "민코프스키 거리: p=1은 맨해튼(L1), p=2는 유클리드(L2), p→∞는 체비쇼프(L∞)!",
+    "explanationHtml": "민코프스키 거리는 여러 노름(Norm) 거리를 일반화한 식입니다. <code>p=1</code>이면 좌표 차이 절댓값의 합인 <strong>맨해튼 거리(L1)</strong>, <code>p=2</code>이면 직선 거리인 <strong>유클리드 거리(L2)</strong>가 됩니다."
+  },
+  {
+    "source": "[하·이론] EP.02 보강",
+    "stemHtml": "KNN 알고리즘을 분류가 아닌 <strong>회귀(Regression)</strong> 문제에 적용할 때, 새로운 입력 점 x의 예측값을 산출하는 표준 방식은?",
+    "choices": [
+      "가장 가까운 K개 이웃의 타깃값의 평균(또는 거리 가중 평균)을 계산한다.",
+      "K개 이웃의 클래스 사전확률을 곱해 시그모이드에 통과시킨다.",
+      "가장 가까운 K개 이웃의 타깃값 중 최빈값(다수결)을 선택한다.",
+      "전체 훈련 데이터 중 가장 먼 K개 점의 중앙값을 구한다."
+    ],
+    "answer": 0,
+    "okMsg": "KNN 분류 = 다수결(최빈값), KNN 회귀 = K개 최근접 이웃 타깃값의 평균!",
+    "explanationHtml": "<strong>KNN 회귀</strong>는 연속형 타깃을 예측하므로, 쿼리 점에 가장 가까운 K개 훈련 샘플의 타깃값들을 평균(또는 거리 역수 가중 평균)내어 예측값으로 출력합니다."
+  },
+  {
+    "source": "[중·응용] EP.02 응용",
+    "stemHtml": "전체 이메일 중 스팸(S)이 20%, 정상(H)이 80%이다. 스팸 메일에 단어 '무료'가 포함될 확률은 60%, 정상 메일에 '무료'가 포함될 확률은 10%이다. 단어 '무료'가 포함된 메일이 <strong>스팸일 사후확률 P(S | 무료)</strong>는?",
+    "choices": [
+      "0.75 (75%)",
+      "0.50 (50%)",
+      "0.60 (60%)",
+      "0.40 (40%)"
+    ],
+    "answer": 2,
+    "okMsg": "P(S|무료) = (0.6×0.2) / (0.6×0.2 + 0.1×0.8) = 0.12 / 0.20 = 0.60!",
+    "explanationHtml": "베이즈 정리에 따라 <code>P(S|무료) = P(무료|S)P(S) / [P(무료|S)P(S) + P(무료|H)P(H)] = (0.6×0.2) / (0.12 + 0.08) = 0.12 / 0.20 = 0.60</code>(60%)입니다."
+  },
+  {
+    "source": "[중·응용] EP.02 응용",
+    "stemHtml": "어휘 사전 크기 <code>|V| = 5</code>인 나이브 베이즈 분류기에서, 스팸 클래스 훈련 문서들의 총 단어 출현 횟수는 15회이며 단어 '당첨'은 스팸 문서에 0회 등장했다. <code>α = 1</code> 라플라스 스무딩을 적용한 조건부 확률 <code>P(당첨 | 스팸)</code>은?",
+    "choices": [
+      "0.10 (2/20)",
+      "0.00",
+      "0.20 (1/5)",
+      "0.05 (1/20)"
+    ],
+    "answer": 3,
+    "okMsg": "(0 + 1) / (15 + 1×5) = 1/20 = 0.05!",
+    "explanationHtml": "라플라스 스무딩 공식 <code>(count(w, c) + α) / (total_words(c) + α|V|)</code>에 대입하면 <code>(0 + 1) / (15 + 5) = 1/20 = 0.05</code>가 되어 0 확률 붕괴를 방지합니다."
+  },
+  {
+    "source": "[중·응용] EP.02 응용",
+    "stemHtml": "2차원 평면에 훈련 데이터 <code>A(0,0):양성, B(1,0):양성, C(0,3):음성, D(3,1):음성, E(4,1):음성</code>이 있다. 유클리드 거리 기준 쿼리 점 <code>Q(1,1)</code>에 대해 <strong>K = 3</strong>일 때와 <strong>K = 5</strong>일 때의 단순 다수결 KNN 예측 결과는 각각?",
+    "choices": [
+      "K=3: 양성, K=5: 양성",
+      "K=3: 음성, K=5: 음성",
+      "K=3: 음성, K=5: 양성",
+      "K=3: 양성, K=5: 음성"
+    ],
+    "answer": 3,
+    "okMsg": "거리순 B(1.0,양성) < A(√2,양성) < D(2.0,음성) < C(√5,음성) < E(3.0,음성) → K=3 양성, K=5 음성!",
+    "explanationHtml": "Q(1,1)과의 거리는 <code>B:1, A:√2(≈1.41), D:2, C:√5(≈2.24), E:3</code> 순입니다. <strong>K=3</strong>이면 {B, A, D}로 양성 2 vs 음성 1 → <strong>양성</strong>, <strong>K=5</strong>이면 전체 5개 중 양성 2 vs 음성 3 → <strong>음성</strong>으로 예측됩니다."
+  },
+  {
+    "source": "[상·심화] EP.02 심화",
+    "stemHtml": "수천 개의 단어가 포함된 긴 문서에 나이브 베이즈 분류기를 적용할 때, 작은 조건부 확률들을 반복 곱하면서 발생하는 <strong>수치 언더플로(Numerical Underflow)</strong>를 해결하는 표준 방법은?",
+    "choices": [
+      "우도 대신 사전확률 P(ω_i)만 사용해 분류한다.",
+      "확률이 0.01 미만인 단어는 모두 1.0으로 치환한다.",
+      "모든 조건부 확률에 100을 곱한 뒤 최대값을 선택한다.",
+      "단조증가함수인 로그(log)를 취해 확률의 곱셈을 로그 확률의 덧셈으로 변환해 최대화한다."
+    ],
+    "answer": 3,
+    "okMsg": "log(a×b) = log(a) + log(b)! 로그는 단조증가함수이므로 argmax 결과가 동일하며 언더플로 방지!",
+    "explanationHtml": "0과 1 사이의 작은 확률을 수백 번 곱하면 부동소수점 표현 한계로 0이 됩니다. <code>log P(ω_i) + Σ log P(x_j | ω_i)</code>처럼 로그 합으로 바꾸면 단조성 덕분에 <code>argmax</code> 클래스는 유지되면서 수치적으로 매우 안정적입니다."
+  },
+  {
+    "source": "[상·심화] EP.02 심화",
+    "stemHtml": "다변량 가우시안 베이즈 분류기에서 각 클래스의 공분산 행렬 <code>Σ_i</code>에 대한 가정과 그에 따라 형성되는 결정경계의 기하학적 형태로 올바른 것은?",
+    "choices": [
+      "클래스마다 공분산 행렬이 다르면 결정경계는 반드시 선형 직선이 된다.",
+      "모든 클래스가 동일한 공분산 행렬(Σ_1 = Σ_2 = Σ)을 공유하면 이차항이 소거되어 선형(초평면) 결정경계가 형성된다.",
+      "공분산 행렬은 결정경계의 모양에 영향을 주지 않고 평균 벡터만 영향을 준다.",
+      "모든 클래스가 동일한 공분산 행렬을 공유하면 항상 원형(이차) 결정경계가 형성된다."
+    ],
+    "answer": 1,
+    "okMsg": "동일 공분산 Σ 공유 → x^T Σ^-1 x 이차항 소거 → 선형 결정경계(LDA), 다르면 이차 경계(QDA)!",
+    "explanationHtml": "가우시안 로그 사후확률 비교 시 모든 클래스의 공분산 <code>Σ</code>가 같으면 <code>-½ x^T Σ⁻¹ x</code> 항이 양변에서 상쇄되어 <strong>선형 결정경계(LDA)</strong>가 되며, 클래스별 공분산이 다르면 이차항이 남아 <strong>이차 결정경계(QDA)</strong>가 됩니다.",
+    "explainDiagram": "ml_knn_bayes"
   }
 ];
   </script>

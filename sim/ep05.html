@@ -190,7 +190,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -222,7 +222,8 @@
     ],
     "answer": 3,
     "okMsg": "평균 대기행렬 길이 = 누적 대기열(totque) / 총 시간 스텝 수(tlimit / tstep)!",
-    "explanationHtml": "시간 단위당 평균 대기 인원이므로 <code>totque</code>를 총 스텝 수 <code>tlimit / tstep</code>으로 나눕니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "시간 단위당 평균 대기 인원이므로 <code>totque</code>를 총 스텝 수 <code>tlimit / tstep</code>으로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
@@ -235,7 +236,8 @@
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
-    "explanationHtml": "고객 1인당 평균 대기시간이므로 누적 대기열(<code>totque</code>, <code>tstep=1</code>일 때 총 대기시간)을 총 고객 수 <code>totarr</code>로 나눕니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "고객 1인당 평균 대기시간이므로 누적 대기열(<code>totque</code>, <code>tstep=1</code>일 때 총 대기시간)을 총 고객 수 <code>totarr</code>로 나눕니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2017-2 기말 기출 (48번)",
@@ -248,7 +250,8 @@
     ],
     "answer": 2,
     "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)로 배열화!",
-    "explanationHtml": "창구가 2개가 되면 각 창구의 남은 봉사시간을 따로 관리해야 하므로 <code>tpump</code>를 <code>tpump(i)</code>로 수정합니다.", "explainDiagram": "sim_queue_multi"
+    "explanationHtml": "창구가 2개가 되면 각 창구의 남은 봉사시간을 따로 관리해야 하므로 <code>tpump</code>를 <code>tpump(i)</code>로 수정합니다.",
+    "explainDiagram": "sim_queue_multi"
   },
   {
     "source": "2019-2 기말 기출 (49번)",
@@ -261,7 +264,8 @@
     ],
     "answer": 0,
     "okMsg": "aveque = average queue length!",
-    "explanationHtml": "<code>aveque = totque / (tlimit / tstep)</code>가 평균 대기행렬 길이를 저장합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>aveque = totque / (tlimit / tstep)</code>가 평균 대기행렬 길이를 저장합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "2019-2 기말 기출 (48번)",
@@ -274,7 +278,8 @@
     ],
     "answer": 0,
     "okMsg": "포아송 함수가 생성해 돌려주는 봉사시간 변수 = p!",
-    "explanationHtml": "<code>poissn</code> 부프로그램이 생성한 봉사시간 값이 출력 매개변수 <code>p</code>에 저장됩니다.", "explainDiagram": "sim_queue_multi"
+    "explanationHtml": "<code>poissn</code> 부프로그램이 생성한 봉사시간 값이 출력 매개변수 <code>p</code>에 저장됩니다.",
+    "explainDiagram": "sim_queue_multi"
   },
   {
     "source": "5강 핵심 예상",
@@ -287,7 +292,8 @@
     ],
     "answer": 0,
     "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
-    "explanationHtml": "<code>aveque = 40 / (100/1) = 0.4</code>, <code>avgwt = 40 / 20 = 2.0</code>입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>aveque = 40 / (100/1) = 0.4</code>, <code>avgwt = 40 / 20 = 2.0</code>입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
@@ -300,7 +306,8 @@
     ],
     "answer": 0,
     "okMsg": "도착률 > 처리율이면 시스템 불안정(대기열 무한 폭증)!",
-    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ < μ</code>(교통밀도 <code>ρ = λ/μ < 1</code>)입니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ < μ</code>(교통밀도 <code>ρ = λ/μ < 1</code>)입니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
@@ -313,7 +320,8 @@
     ],
     "answer": 0,
     "okMsg": "arrive는 '현재 스텝 도착 여부(0 또는 1)' 플래그이므로 매 스텝 0으로 초기화!",
-    "explanationHtml": "<code>arrive</code>를 0으로 초기화하지 않으면 고객이 안 온 스텝에도 이전 1이 남아 대기열이 부풀려집니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>arrive</code>를 0으로 초기화하지 않으면 고객이 안 온 스텝에도 이전 1이 남아 대기열이 부풀려집니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
@@ -326,7 +334,8 @@
     ],
     "answer": 2,
     "okMsg": "tlimit / tstep = 100 / 0.5 = 200회!",
-    "explanationHtml": "총 반복 횟수는 <code>tlimit / tstep = 100 / 0.5 = 200</code>회로 2배 증가합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "총 반복 횟수는 <code>tlimit / tstep = 100 / 0.5 = 200</code>회로 2배 증가합니다.",
+    "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
@@ -339,7 +348,138 @@
     ],
     "answer": 0,
     "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
-    "explanationHtml": "<code>aveque = totque/T = (totarr/T) × (totque/totarr) = λ · avgwt</code>로 리틀의 법칙과 정확히 일치합니다.", "explainDiagram": "sim_queue_single"
+    "explanationHtml": "<code>aveque = totque/T = (totarr/T) × (totque/totarr) = λ · avgwt</code>로 리틀의 법칙과 정확히 일치합니다.",
+    "explainDiagram": "sim_queue_single"
+  },
+  {
+    "source": "[하·이론] EP.05 보강",
+    "stemHtml": "대기행렬의 4대 성능지표 <code>L, L<sub>q</sub>, W, W<sub>q</sub></code>의 의미 연결이 <strong>올바른</strong> 것은?",
+    "choices": [
+      "L: 대기열 평균 고객 수, L<sub>q</sub>: 시스템 내 평균 고객 수",
+      "W: 시스템 내 평균 체류시간(대기+봉사), W<sub>q</sub>: 대기열 평균 대기시간",
+      "W: 평균 봉사시간, W<sub>q</sub>: 시스템 내 평균 체류시간",
+      "L: 창구 평균 유휴시간, W: 총 도착 고객 수"
+    ],
+    "answer": 1,
+    "okMsg": "아래첨자 q(queue)가 붙으면 대기열 기준(Lq, Wq), 없으면 시스템 전체 기준(L, W)입니다!",
+    "explanationHtml": "<code>L</code>은 시스템 내 평균 고객 수, <code>L<sub>q</sub></code>는 대기열 평균 고객 수, <code>W</code>는 시스템 내 평균 체류시간(대기+봉사), <code>W<sub>q</sub></code>는 순수 평균 대기시간을 뜻합니다."
+  },
+  {
+    "source": "[하·이론] EP.05 보강",
+    "stemHtml": "평균 봉사율이 <code>μ</code>인 대기행렬 시스템에서 시스템 내 평균 체류시간 <code>W</code>와 평균 대기시간 <code>W<sub>q</sub></code> 사이의 관계식은?",
+    "choices": [
+      "W = W<sub>q</sub> + 1 / μ",
+      "W = W<sub>q</sub> + μ",
+      "W = W<sub>q</sub> - 1 / μ",
+      "W = W<sub>q</sub> × μ"
+    ],
+    "answer": 0,
+    "okMsg": "총 체류시간(W) = 대기시간(Wq) + 평균 봉사시간(1/μ) 입니다!",
+    "explanationHtml": "고객이 시스템에 머무는 시간은 줄 서서 기다린 시간과 실제로 서비스를 받은 시간의 합이므로, 항상 <code>W = W<sub>q</sub> + (1 / μ)</code>가 성립합니다."
+  },
+  {
+    "source": "[하·이론] EP.05 보강",
+    "stemHtml": "정상상태 단일 창구 대기행렬(M/M/1)에서 시스템 내 평균 고객 수 <code>L</code>과 대기열 평균 고객 수 <code>L<sub>q</sub></code>의 차이 <code>L - L<sub>q</sub></code>와 항상 같은 값은?",
+    "choices": [
+      "도착률 λ",
+      "유휴 확률 1 - ρ",
+      "가동률 ρ (= λ / μ)",
+      "봉사율 μ"
+    ],
+    "answer": 2,
+    "okMsg": "L - Lq는 '창구에서 평균적으로 봉사 중인 고객 수'이며, 단일 창구에서는 곧 가동률 ρ입니다!",
+    "explanationHtml": "리틀의 법칙을 <code>W = W<sub>q</sub> + 1/μ</code> 양변에 <code>λ</code>를 곱해 적용하면 <code>L = L<sub>q</sub> + λ/μ = L<sub>q</sub> + ρ</code>가 됩니다."
+  },
+  {
+    "source": "[하·이론] EP.05 보강",
+    "stemHtml": "리틀의 법칙(Little's Law, <code>L = λW</code> 및 <code>L<sub>q</sub> = λW<sub>q</sub></code>)의 적용 범위에 대한 설명으로 가장 올바른 것은?",
+    "choices": [
+      "도착이 포아송, 봉사가 지수분포인 M/M/1 시스템에서만 성립한다.",
+      "선입선출(FIFO) 규율에서만 성립하고 후입선출(LIFO)에서는 깨진다.",
+      "창구가 1개인 경우에만 성립하고 다중 창구(M/M/c)에서는 성립하지 않는다.",
+      "도착·봉사 확률분포의 형태나 서비스 규율과 무관하게 안정된 대기행렬 시스템 전반에서 성립한다."
+    ],
+    "answer": 3,
+    "okMsg": "리틀의 법칙은 분포·규율·창구 수에 무관하게 안정된 시스템 전반에서 성립하는 보편 법칙입니다!",
+    "explanationHtml": "리틀의 법칙 <code>L = λW</code>는 도착/봉사 분포나 대기행렬 규율(FIFO, LIFO, 우선순위 등), 창구 수에 관계없이 시스템이 안정 상태(정상상태)에 있으면 매우 광범위하게 성립합니다."
+  },
+  {
+    "source": "[하·이론] EP.05 보강",
+    "stemHtml": "M/M/1 대기행렬에서 도착률이 서서히 증가해 가동률 <code>ρ</code>가 1에 가까워질 때, 평균 대기시간 <code>W<sub>q</sub> = ρ / [μ(1 - ρ)]</code>의 거동으로 옳은 것은?",
+    "choices": [
+      "가동률에 비례해 완만하게 직선으로 증가한다.",
+      "분모 (1 - ρ)가 0에 가까워지면서 비선형적으로 급격히 폭증(발산)한다.",
+      "ρ = 0.8 이후에는 일정한 상수값에 수렴한다.",
+      "가동률이 높을수록 효율이 좋아져 대기시간이 0에 가까워진다."
+    ],
+    "answer": 1,
+    "okMsg": "가동률이 1에 근접하면 대기시간이 폭증하는 '비선형 병목(평균의 함정)'이 발생합니다!",
+    "explanationHtml": "<code>W<sub>q</sub></code>의 분모에 <code>(1 - ρ)</code>가 있으므로 <code>ρ → 1<sup>-</sup></code>일 때 대기시간과 대기열 길이가 급격히 치솟습니다. 따라서 창구 가동률을 95~99%로 꽉 채워 운영하면 극심한 혼잡을 피할 수 없습니다."
+  },
+  {
+    "source": "[중·응용] EP.05 응용",
+    "stemHtml": "도착률 <code>λ = 4</code>명/시간, 봉사율 <code>μ = 5</code>명/시간인 M/M/1 대기행렬의 시스템 내 평균 고객 수 <code>L</code>과 평균 체류시간 <code>W</code>는?",
+    "choices": [
+      "L = 3.2명, W = 48분",
+      "L = 5.0명, W = 75분",
+      "L = 4.0명, W = 60분(1시간)",
+      "L = 0.8명, W = 12분"
+    ],
+    "answer": 2,
+    "okMsg": "ρ = 0.8이므로 L = 0.8 / 0.2 = 4명, W = 1 / (5 - 4) = 1시간(60분)입니다!",
+    "explanationHtml": "<code>ρ = 4/5 = 0.8</code>입니다. M/M/1 공식에 따라 <code>L = ρ / (1 - ρ) = 0.8 / 0.2 = 4</code>명, <code>W = 1 / (μ - λ) = 1 / (5 - 4) = 1</code>시간(60분)입니다. (리틀의 법칙 검산: <code>L = λW = 4 × 1 = 4</code>)"
+  },
+  {
+    "source": "[중·응용] EP.05 응용",
+    "stemHtml": "도착률 <code>λ = 3</code>명/시간, 봉사율 <code>μ = 6</code>명/시간인 M/M/1 시스템의 평균 대기열 길이 <code>L<sub>q</sub></code>와 평균 대기시간 <code>W<sub>q</sub></code>는?",
+    "choices": [
+      "L<sub>q</sub> = 0.25명, W<sub>q</sub> = 5분",
+      "L<sub>q</sub> = 1.0명, W<sub>q</sub> = 20분",
+      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 20분",
+      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 10분"
+    ],
+    "answer": 3,
+    "okMsg": "ρ = 0.5 → Lq = 0.25 / 0.5 = 0.5명, Wq = 0.5 / 3시간 = 10분입니다!",
+    "explanationHtml": "<code>ρ = 3/6 = 0.5</code>이므로 <code>L<sub>q</sub> = ρ² / (1 - ρ) = 0.25 / 0.5 = 0.5</code>명입니다. 리틀의 법칙으로 <code>W<sub>q</sub> = L<sub>q</sub> / λ = 0.5 / 3 = 1/6</code>시간 = <strong>10분</strong>입니다."
+  },
+  {
+    "source": "[중·응용] EP.05 응용",
+    "stemHtml": "어떤 안정된 대기행렬 시스템을 장시간 관측한 결과, 평균 대기열 길이 <code>L<sub>q</sub> = 2.4</code>명, 고객 1인당 평균 대기시간 <code>W<sub>q</sub> = 12</code>분이었다. 리틀의 법칙을 이용해 추정한 시간당 평균 도착률 <code>λ</code>는?",
+    "choices": [
+      "12명/시간",
+      "10명/시간",
+      "6명/시간",
+      "20명/시간"
+    ],
+    "answer": 0,
+    "okMsg": "12분 = 0.2시간이므로 λ = Lq / Wq = 2.4 / 0.2 = 12명/시간입니다!",
+    "explanationHtml": "단위를 시간으로 통일하면 <code>W<sub>q</sub> = 12 / 60 = 0.2</code>시간입니다. 리틀의 법칙 <code>L<sub>q</sub> = λW<sub>q</sub></code>에서 <code>λ = 2.4 / 0.2 = 12</code>명/시간을 구할 수 있습니다."
+  },
+  {
+    "source": "[상·심화] EP.05 심화",
+    "stemHtml": "봉사율 <code>μ</code>가 고정된 M/M/1 시스템에서 도착률이 늘어 가동률 <code>ρ</code>가 <code>0.5</code>에서 <code>0.9</code>로 증가(1.8배)했다. 이때 평균 대기열 길이 <code>L<sub>q</sub> = ρ² / (1 - ρ)</code>는 몇 배로 폭증하는가?",
+    "choices": [
+      "1.8배",
+      "16.2배",
+      "9.0배",
+      "3.24배"
+    ],
+    "answer": 1,
+    "okMsg": "ρ=0.5일 때 Lq=0.5명, ρ=0.9일 때 Lq=8.1명으로 무려 16.2배 폭증합니다!",
+    "explanationHtml": "<code>ρ = 0.5</code>일 때 <code>L<sub>q</sub> = 0.25 / 0.5 = 0.5</code>명이고, <code>ρ = 0.9</code>일 때 <code>L<sub>q</sub> = 0.81 / 0.1 = 8.1</code>명입니다. 비율은 <code>8.1 / 0.5 = 16.2</code>배로, 수요가 1.8배 늘었을 뿐인데 대기줄은 16배 이상 길어집니다."
+  },
+  {
+    "source": "[상·심화] EP.05 심화",
+    "stemHtml": "빈 시스템(초기 고객 0명, 유휴 상태)에서 출발하는 단일 창구 시뮬레이션을 매우 짧은 시간(<code>tlimit</code> 작음)만 실행해 정상상태 평균 대기열 <code>aveque</code>를 추정할 때 나타나는 대표적 편향과 해결책은?",
+    "choices": [
+      "초기 상태는 짧은 실행에서도 평균에 전혀 영향을 주지 않는다.",
+      "초기 빈 상태의 영향으로 정상상태보다 항상 과대추정되므로, 실행 시간을 최대한 줄여야 한다.",
+      "초기 빈 상태의 영향(과도상태 편향)으로 정상상태보다 과소추정되므로, 워밍업(Warm-up) 구간을 제거하거나 실행 시간을 충분히 늘려야 한다.",
+      "시드를 0으로 바꾸면 과도상태가 즉시 사라진다."
+    ],
+    "answer": 2,
+    "okMsg": "빈 시스템에서 시작하면 초반의 낮은 혼잡도가 평균을 끌어내리므로 워밍업 구간 제거가 필요합니다!",
+    "explanationHtml": "빈 상태로 시작하면 정상상태 혼잡 수준에 도달하기 전까지의 <strong>초기 과도구간(Transient / Warm-up Period)</strong> 동안 대기열이 인위적으로 짧게 기록되어 정상상태 지표가 <strong>과소추정</strong>됩니다. 이를 줄이려면 초기 워밍업 구간 데이터를 버리거나 충분히 길게 실행해야 합니다."
   }
 ];
   </script>

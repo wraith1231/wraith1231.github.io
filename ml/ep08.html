@@ -169,7 +169,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -201,7 +201,8 @@
     ],
     "answer": 0,
     "okMsg": "AND·OR·NOT은 직선 하나로 분리 가능, XOR은 선형 분리 불가 → 단층 퍼셉트론의 한계!",
-    "explanationHtml": "단층 퍼셉트론은 선형 결정경계만 만들 수 있어 비선형인 <strong>XOR</strong> 문제를 풀지 못했고, 이는 은닉층을 둔 다층 퍼셉트론(MLP)으로 해결되었습니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "단층 퍼셉트론은 선형 결정경계만 만들 수 있어 비선형인 <strong>XOR</strong> 문제를 풀지 못했고, 이는 은닉층을 둔 다층 퍼셉트론(MLP)으로 해결되었습니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "9강 핵심 예상",
@@ -214,7 +215,8 @@
     ],
     "answer": 0,
     "okMsg": "선형 × 선형 = 선형! 층을 쌓는 의미(비선형 표현력)를 얻으려면 비선형 활성화 함수 필수!",
-    "explanationHtml": "비선형 활성화 함수가 있어야 다층 신경망이 임의의 복잡한 비선형 결정경계를 근사할 수 있습니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "비선형 활성화 함수가 있어야 다층 신경망이 임의의 복잡한 비선형 결정경계를 근사할 수 있습니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "9강 / 출석수업 핵심 예상",
@@ -227,7 +229,8 @@
     ],
     "answer": 0,
     "okMsg": "ReLU = max(0, x) — 양수 구간 미분값이 1이라 기울기 소실 완화 & 초고속 연산!",
-    "explanationHtml": "<strong>ReLU</strong>는 계산이 단순하고 양수 구간 포화가 없어 딥러닝 도약의 핵심 열쇠가 되었습니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<strong>ReLU</strong>는 계산이 단순하고 양수 구간 포화가 없어 딥러닝 도약의 핵심 열쇠가 되었습니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "출석수업 핵심 예상",
@@ -240,7 +243,8 @@
     ],
     "answer": 0,
     "okMsg": "음수 구간에도 작은 기울기 αx를 남겨 죽은 뉴런 방지 = Leaky ReLU!",
-    "explanationHtml": "<code>f(x) = x (x>0), αx (x≤0)</code>인 <strong>Leaky ReLU</strong>는 음수 영역에서도 기울기가 흐르도록 유지합니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "<code>f(x) = x (x>0), αx (x≤0)</code>인 <strong>Leaky ReLU</strong>는 음수 영역에서도 기울기가 흐르도록 유지합니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "9강 / 출석수업 핵심 예상",
@@ -253,7 +257,8 @@
     ],
     "answer": 0,
     "okMsg": "Sigmoid는 (0, 1), Tanh는 (-1, 1) 원점 중심!",
-    "explanationHtml": "<strong>Tanh</strong>는 평균이 0에 가까워 지그재그 업데이트를 줄이지만 <code>|x|</code>가 크면 기울기가 0에 수렴합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<strong>Tanh</strong>는 평균이 0에 가까워 지그재그 업데이트를 줄이지만 <code>|x|</code>가 크면 기울기가 0에 수렴합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "9강 핵심 예상",
@@ -279,7 +284,8 @@
     ],
     "answer": 0,
     "okMsg": "가중치 w는 기울기(방향), 편향 b는 절편(평행 이동)!",
-    "explanationHtml": "편향이 없으면 결정경계가 항상 원점 <code>(0,0)</code>을 지나야 하는 심각한 제약이 생깁니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "편향이 없으면 결정경계가 항상 원점 <code>(0,0)</code>을 지나야 하는 심각한 제약이 생깁니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "9강 핵심 예상",
@@ -292,7 +298,8 @@
     ],
     "answer": 0,
     "okMsg": "충분한 은닉 뉴런이 있으면 어떤 연속 함수도 근사 가능 = 보편 근사 정리!",
-    "explanationHtml": "MLP의 강력한 이론적 표현력을 뒷받침하는 핵심 정리입니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "MLP의 강력한 이론적 표현력을 뒷받침하는 핵심 정리입니다.",
+    "explainDiagram": "ml_mlp_act"
   },
   {
     "source": "출석수업 핵심 예상",
@@ -318,7 +325,140 @@
     ],
     "answer": 0,
     "okMsg": "입력→은닉: 20+5=25개, 은닉→출력: 15+3=18개 → 총 43개!",
-    "explanationHtml": "각 층 연결 가중치 <code>(이전×현재)</code>에 현재 층 편향 개수를 더해 총 43개입니다.", "explainDiagram": "ml_mlp_act"
+    "explanationHtml": "각 층 연결 가중치 <code>(이전×현재)</code>에 현재 층 편향 개수를 더해 총 43개입니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "2입력 이진 논리 게이트 중 <strong>단층 퍼셉트론(Single-layer Perceptron)</strong> 하나만으로 완벽하게 구현할 수 있는 게이트들만 모은 것은?",
+    "choices": [
+      "OR, XOR, XNOR",
+      "AND, OR, XOR",
+      "AND, OR, NAND",
+      "XOR, XNOR"
+    ],
+    "answer": 2,
+    "okMsg": "AND·OR·NAND·NOR = 선형 분리 가능(단층 OK), XOR·XNOR = 선형 분리 불가(다층 MLP 필요)!",
+    "explanationHtml": "2차원 평면에서 직선 하나로 0과 1을 가를 수 있는 <strong>AND, OR, NAND</strong>는 단층 퍼셉트론으로 구현 가능하지만, 대각선끼리 같은 출력을 갖는 <strong>XOR, XNOR</strong>은 은닉층이 있는 다층 퍼셉트론(MLP)이 필요합니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "초기 퍼셉트론에 쓰이던 <strong>계단 함수(Step Function)</strong>를 현대 심층 신경망의 은닉층 활성화 함수로 사용하지 않는 결정적인 이유는?",
+    "choices": [
+      "선형 함수이므로 층을 쌓아도 비선형성이 없기 때문이다.",
+      "출력값이 음수 무한대로 발산하기 때문이다.",
+      "계산 복잡도가 지수 함수보다 훨씬 높기 때문이다.",
+      "x = 0에서 불연속이고 나머지 모든 구간에서 미분값(기울기)이 0이어서 경사하강법과 역전파 학습이 불가능하기 때문이다."
+    ],
+    "answer": 3,
+    "okMsg": "계단 함수는 거의 모든 곳에서 미분값 = 0 → 기울기가 전달되지 않아 경사하강법 불가!",
+    "explanationHtml": "경사하강법은 손실함수의 기울기 정보를 따라 가중치를 조금씩 갱신해야 하는데, <strong>계단 함수</strong>는 임계점 외의 모든 곳에서 미분값이 0이므로 오차 기울기가 앞층으로 전혀 전달되지 않습니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "신경망의 문제 유형과 출력층 활성화 함수의 표준 조합으로 <strong>잘못</strong> 짝지어진 것은?",
+    "choices": [
+      "연속값 회귀(Regression) — 소프트맥스(Softmax)",
+      "이진 분류(Binary Classification) — 시그모이드(Sigmoid)",
+      "상호 배타적 다중 클래스 분류 — 소프트맥스(Softmax)",
+      "연속값 회귀(Regression) — 항등(선형) 함수"
+    ],
+    "answer": 0,
+    "okMsg": "소프트맥스는 합이 1인 확률 분포(다중 분류) 출력용! 연속 실수 회귀 출력층에는 선형(항등) 함수!",
+    "explanationHtml": "<strong>소프트맥스(Softmax)</strong>는 출력을 0~1 사이, 합이 1인 확률 벡터로 제한하므로 임의의 실수를 예측해야 하는 <strong>회귀 문제</strong>의 출력층에는 사용할 수 없습니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "ReLU의 음수 구간 완전 차단(죽은 ReLU)과 <code>x = 0</code>에서의 비미분성 한계를 완화하기 위해 제안된 <strong>ELU, Swish, GELU</strong> 등 현대적 활성화 함수들의 공통된 설계 의도는?",
+    "choices": [
+      "은닉층의 비선형성을 제거해 선형 모델로 환원한다.",
+      "모든 입력을 무조건 0 또는 1의 이진값으로 양자화한다.",
+      "양수 구간의 출력을 항상 1 이하로 포화시킨다.",
+      "음수 구간에서도 매끄럽고 0이 아닌 작은 기울기 흐름을 허용해 안정적인 학습을 유도한다."
+    ],
+    "answer": 3,
+    "okMsg": "ELU·Swish·GELU = 음수 구간에도 부드러운 기울기를 남겨 Dying ReLU 완화 및 최적화 성능 향상!",
+    "explanationHtml": "<strong>ELU, Swish, GELU</strong>는 양수 구간에서는 ReLU처럼 선형에 가깝게 동작하면서도, 0 부근과 음수 구간에서 매끄러운 곡선과 비영(Non-zero) 기울기를 유지해 심층 모델 수렴을 돕습니다."
+  },
+  {
+    "source": "[하·이론] EP.08 보강",
+    "stemHtml": "소프트맥스(Softmax) 함수 <code>softmax(z)_i = e^(z_i) / Σ e^(z_j)</code>를 실제 코드로 구현할 때 모든 로짓에서 최댓값 <code>max(z)</code>를 빼고 <code>e^(z_i - max(z))</code>로 계산하는 이유는?",
+    "choices": [
+      "로짓이 클 때 발생하는 지수 함수 오버플로(Overflow, inf/NaN)를 방지하면서도 수학적으로 동일한 확률 분포를 얻기 위해",
+      "가장 큰 클래스의 확률을 0으로 만들기 위해",
+      "출력 확률의 합을 1에서 0으로 바꾸기 위해",
+      "소프트맥스를 시그모이드 함수로 변환하기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "소프트맥스 이동 불변성(Shift Invariance): 분자·분모에 e^(-c)를 곱해도 약분되어 값 동일 + 오버플로 방지!",
+    "explanationHtml": "로짓이 1000처럼 크면 <code>e^1000</code>이 부동소수점 오버플로(<code>inf</code>)를 일으킵니다. 모든 로짓에서 <code>c = max(z)</code>를 빼면 지수 입력이 항상 0 이하가 되어 오버플로를 막고 확률값은 정확히 보존됩니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "가중치 <code>w_1 = 0.5, w_2 = 0.5</code>, 편향 <code>b = -0.7</code>이고 활성화 함수가 계단 함수(<code>z ≥ 0</code>이면 1, 아니면 0)인 단층 퍼셉트론이 구현하는 논리 게이트는?",
+    "choices": [
+      "NAND 게이트",
+      "AND 게이트",
+      "OR 게이트",
+      "XOR 게이트"
+    ],
+    "answer": 1,
+    "okMsg": "(0,0)→-0.7(0), (0,1)→-0.2(0), (1,0)→-0.2(0), (1,1)→+0.3(1) ⇒ AND 게이트!",
+    "explanationHtml": "<code>z = 0.5x_1 + 0.5x_2 - 0.7</code>을 계산하면 <code>(0,0):-0.7</code>, <code>(0,1):-0.2</code>, <code>(1,0):-0.2</code>, <code>(1,1):+0.3</code>이므로 오직 <code>(1, 1)</code>일 때만 1을 출력하는 <strong>AND 게이트</strong>입니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "XOR을 구현하는 2층 MLP에서 은닉 뉴런이 <code>h_1 = step(x_1 + x_2 - 0.5)</code>(OR), <code>h_2 = step(-x_1 - x_2 + 1.5)</code>(NAND)이고 출력 뉴런이 <code>y = step(h_1 + h_2 - 1.5)</code>(AND)이다. 입력 <code>(x_1, x_2) = (1, 1)</code>일 때 <code>(h_1, h_2, y)</code>의 값은?",
+    "choices": [
+      "(1, 1, 1)",
+      "(0, 1, 0)",
+      "(1, 0, 0)",
+      "(0, 0, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "x=(1,1) → h_1=step(1.5)=1, h_2=step(-0.5)=0 → y=step(1+0-1.5)=0! XOR(1,1)=0 완성!",
+    "explanationHtml": "<code>x=(1, 1)</code>을 대입하면 <code>h_1 = step(1+1-0.5) = 1</code>, <code>h_2 = step(-1-1+1.5) = 0</code>이며, 최종 출력은 <code>y = step(1+0-1.5) = 0</code>이 되어 <code>XOR(1,1) = 0</code>을 정확히 계산합니다."
+  },
+  {
+    "source": "[중·응용] EP.08 응용",
+    "stemHtml": "3-클래스 분류 신경망의 출력층 로짓 벡터가 <code>z = [0, ln 2, ln 2]</code>일 때, 소프트맥스(Softmax) 함수를 통과한 출력 확률 벡터는?",
+    "choices": [
+      "[0.1, 0.45, 0.45]",
+      "[0.25, 0.375, 0.375]",
+      "[0.0, 0.5, 0.5]",
+      "[0.2, 0.4, 0.4]"
+    ],
+    "answer": 3,
+    "okMsg": "e^z = [1, 2, 2], 합 = 5 → 확률 = [1/5, 2/5, 2/5] = [0.2, 0.4, 0.4]!",
+    "explanationHtml": "각 원소에 지수함수를 취하면 <code>[e^0, e^(ln 2), e^(ln 2)] = [1, 2, 2]</code>이고 총합은 5입니다. 따라서 소프트맥스 출력 확률은 <code>[1/5, 2/5, 2/5] = [0.2, 0.4, 0.4]</code>입니다."
+  },
+  {
+    "source": "[상·심화] EP.08 심화",
+    "stemHtml": "은닉층 활성화 함수로 <strong>시그모이드(Sigmoid)</strong>를 쓸 때 출력이 항상 양수<code>(0, 1)</code>인 <strong>비원점 중심(Non-zero-centered)</strong> 특성이 경사하강법 최적화에 미치는 부작용은?",
+    "choices": [
+      "가중치가 항상 음수로만 수렴해 모든 뉴런이 죽는다.",
+      "다음 층 가중치 기울기 ∂L/∂w_i = (∂L/∂z)·x_i의 부호가 모든 i에 대해 동일해져 가중치가 동시에 증가하거나 감소하는 지그재그(Zig-zag) 경로로 수렴이 느려진다.",
+      "순전파 출력이 음수 무한대로 발산한다.",
+      "편향(Bias) 항의 미분값이 항상 0이 된다."
+    ],
+    "answer": 1,
+    "okMsg": "입력 x_i가 전부 양수 → 모든 w_i의 기울기 부호가 동일 → 최적점을 향해 지그재그 비효율 경로!",
+    "explanationHtml": "이전 층 출력 <code>x_i > 0</code>이면 상류 기울기 <code>∂L/∂z</code>의 부호에 따라 한 뉴런의 모든 가중치 기울기가 전부 양수이거나 전부 음수가 됩니다. 이 때문에 대각선 방향 이동이 제한되어 <strong>지그재그 경로</strong>로 수렴이 느려집니다.",
+    "explainDiagram": "ml_mlp_act"
+  },
+  {
+    "source": "[상·심화] EP.08 심화",
+    "stemHtml": "심층 신경망의 은닉층에서 <strong>ReLU</strong>가 시그모이드 대비 계산 효율과 표현 특성 면에서 우월한 이유를 모두 바르게 묶은 것은?",
+    "choices": [
+      "음수 구간에서 도함수가 1이므로 죽은 뉴런 문제가 원천적으로 발생하지 않는다.",
+      "출력이 항상 양수이므로 원점 중심(Zero-centered) 특성을 완벽히 만족한다.",
+      "지수 연산 없이 단순 비교로 연산이 빠르고, 양수 구간 도함수가 1이라 기울기 감쇠가 없으며, 음수 입력을 0으로 꺼 희소 활성화(Sparse Activation)를 유도한다.",
+      "모든 구간에서 2차 미분 가능하며 출력이 항상 (-1, 1) 범위에 제한된다."
+    ],
+    "answer": 2,
+    "okMsg": "ReLU 3대 강점 = 빠른 연산(max) + 양수 기울기 1(소실 완화) + 자연스러운 희소 활성화(Sparsity)!",
+    "explanationHtml": "ReLU는 <code>max(0, x)</code>로 지수 연산 부담이 없고, 양수 구간 기울기가 상수 1이라 깊은 층에서도 기울기가 보존되며, 일부 뉴런만 활성화되는 <strong>희소 표현</strong>을 자연스럽게 형성합니다."
   }
 ];
   </script>

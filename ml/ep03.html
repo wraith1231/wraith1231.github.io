@@ -138,7 +138,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -183,7 +183,8 @@
     ],
     "answer": 0,
     "okMsg": "선형회귀 대표 손실함수 = MSE = (1/N) Σ (y_i - ŷ_i)²!",
-    "explanationHtml": "<strong>최소제곱법(OLS)</strong>은 잔차 제곱합(SSE) 또는 평균제곱오차(MSE)를 최소화하는 가중치를 찾습니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<strong>최소제곱법(OLS)</strong>은 잔차 제곱합(SSE) 또는 평균제곱오차(MSE)를 최소화하는 가중치를 찾습니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -196,7 +197,8 @@
     ],
     "answer": 0,
     "okMsg": "정규방정식: w = (XᵀX)⁻¹ Xᵀy!",
-    "explanationHtml": "손실함수의 그래디언트를 0으로 두고 풀면 닫힌 해 <code>(X^T X)^(-1) X^T y</code>가 도출됩니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "손실함수의 그래디언트를 0으로 두고 풀면 닫힌 해 <code>(X^T X)^(-1) X^T y</code>가 도출됩니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -209,7 +211,8 @@
     ],
     "answer": 0,
     "okMsg": "역행렬 계산 O(d³) 부담 & 다중공선성 시 역행렬 불가 → 고차원에선 경사하강법!",
-    "explanationHtml": "고차원 대용량 데이터에서는 반복적으로 기울기 반대 방향으로 이동하는 경사하강법이 훨씬 효율적입니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "고차원 대용량 데이터에서는 반복적으로 기울기 반대 방향으로 이동하는 경사하강법이 훨씬 효율적입니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -235,7 +238,8 @@
     ],
     "answer": 0,
     "okMsg": "z = 0일 때 σ(0) = 1/(1+1) = 0.5 → 결정경계는 선형 초평면 wᵀx + b = 0!",
-    "explanationHtml": "<code>σ(z) >= 0.5</code>는 <code>z = w^T x + b >= 0</code>과 동치이므로 로지스틱 회귀는 선형 결정경계를 형성합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<code>σ(z) >= 0.5</code>는 <code>z = w^T x + b >= 0</code>과 동치이므로 로지스틱 회귀는 선형 결정경계를 형성합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -248,7 +252,8 @@
     ],
     "answer": 0,
     "okMsg": "로지스틱 회귀 + 교차 엔트로피 = 전역 최솟값이 보장되는 볼록(Convex) 최적화!",
-    "explanationHtml": "교차 엔트로피는 최대우도추정(MLE)에서 자연스럽게 유도되며, 오답 확신이 클수록 큰 페널티를 부과합니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "교차 엔트로피는 최대우도추정(MLE)에서 자연스럽게 유도되며, 오답 확신이 클수록 큰 페널티를 부과합니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -261,7 +266,8 @@
     ],
     "answer": 0,
     "okMsg": "이진 분류 = 시그모이드, 다중 클래스 분류 = 소프트맥스(확률 합 = 1)!",
-    "explanationHtml": "<strong>소프트맥스</strong>는 각 클래스의 로짓 지수값을 전체 합으로 나누어 확률 분포를 만듭니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "<strong>소프트맥스</strong>는 각 클래스의 로짓 지수값을 전체 합으로 나누어 확률 분포를 만듭니다.",
+    "explainDiagram": "ml_knn_bayes"
   },
   {
     "source": "3강 핵심 예상",
@@ -274,7 +280,8 @@
     ],
     "answer": 0,
     "okMsg": "L2 정규화(제곱합) = 릿지(Ridge) / L1 정규화(절댓값합, 희소 가중치) = 라쏘(Lasso)!",
-    "explanationHtml": "릿지(L2)는 가중치를 고르게 작게 만들고, 라쏘(L1)는 불필요한 특징의 가중치를 정확히 0으로 만듭니다.", "explainDiagram": "ml_overfit"
+    "explanationHtml": "릿지(L2)는 가중치를 고르게 작게 만들고, 라쏘(L1)는 불필요한 특징의 가중치를 정확히 0으로 만듭니다.",
+    "explainDiagram": "ml_overfit"
   },
   {
     "source": "3강 핵심 예상",
@@ -287,7 +294,138 @@
     ],
     "answer": 0,
     "okMsg": "R² = 1 - (SSE / SST) — 1에 가까울수록 회귀 모델 설명력 우수!",
-    "explanationHtml": "결정계수 <code>R²</code>는 전체 변동 중 회귀 모델이 설명하는 변동의 비율입니다.", "explainDiagram": "ml_knn_bayes"
+    "explanationHtml": "결정계수 <code>R²</code>는 전체 변동 중 회귀 모델이 설명하는 변동의 비율입니다.",
+    "explainDiagram": "ml_knn_bayes"
+  },
+  {
+    "source": "[하·이론] EP.03 보강",
+    "stemHtml": "선형회귀 손실함수에 가중치 절댓값의 합 <code>λ Σ |w_j|</code>를 페널티로 추가하여, 중요도가 낮은 특징의 가중치를 <strong>정확히 0</strong>으로 만들어 자동 특징 선택 효과를 내는 정규화 회귀는?",
+    "choices": [
+      "릿지 회귀 (Ridge Regression, L2)",
+      "로지스틱 회귀 (Logistic Regression)",
+      "라쏘 회귀 (Lasso Regression, L1)",
+      "일반 최소제곱법 (OLS)"
+    ],
+    "answer": 2,
+    "okMsg": "L1 정규화(라쏘) = 가중치를 정확히 0으로 축소해 희소(Sparse) 모델 & 특징 선택 효과!",
+    "explanationHtml": "<strong>라쏘(Lasso) 회귀</strong>는 L1 노름 페널티를 사용해 불필요한 변수의 가중치를 정확히 0으로 만들어 모델을 간결하게(희소하게) 만듭니다. 반면 L2 릿지는 가중치를 0에 가깝게 줄이지만 정확히 0으로 만들지는 않습니다."
+  },
+  {
+    "source": "[하·이론] EP.03 보강",
+    "stemHtml": "L1(라쏘) 정규화와 L2(릿지) 정규화 페널티를 선형 결합하여, 상관관계가 높은 특징 그룹을 안정적으로 다루면서도 희소성을 함께 얻는 회귀 모델은?",
+    "choices": [
+      "나이브 회귀 (Naive Regression)",
+      "다항 회귀 (Polynomial Regression)",
+      "단계적 회귀 (Stepwise Regression)",
+      "엘라스틱넷 (Elastic Net)"
+    ],
+    "answer": 3,
+    "okMsg": "엘라스틱넷(Elastic Net) = L1(라쏘) + L2(릿지) 하이브리드 정규화!",
+    "explanationHtml": "라쏘는 상관성이 높은 변수들 중 하나만 임의로 선택하는 경향이 있습니다. <strong>엘라스틱넷</strong>은 L1과 L2 페널티를 혼합비율로 결합해 두 정규화의 장점을 동시에 취합니다."
+  },
+  {
+    "source": "[하·이론] EP.03 보강",
+    "stemHtml": "회귀 손실함수 <strong>MSE(평균제곱오차)</strong>와 <strong>MAE(평균절대오차)</strong>를 이상치(Outlier) 민감도 관점에서 바르게 비교한 것은?",
+    "choices": [
+      "MSE는 오차를 제곱해 큰 잔차에 훨씬 큰 패널티를 주므로, MAE보다 이상치에 더 민감하다.",
+      "MAE는 오차를 제곱하므로 이상치에 매우 민감하다.",
+      "MSE는 이상치를 자동으로 제거하는 내장 필터를 포함한다.",
+      "MSE와 MAE는 이상치에 대한 민감도가 완전히 동일하다."
+    ],
+    "answer": 0,
+    "okMsg": "오차가 10이면 MAE는 10이지만 MSE는 100! 따라서 MAE가 이상치에 더 강건(Robust)!",
+    "explanationHtml": "<strong>MSE</strong>는 잔차를 제곱하므로 소수의 극단적 이상치가 전체 손실과 회귀선을 크게 끌어당깁니다. 반면 <strong>MAE</strong>는 잔차의 절댓값을 쓰므로 이상치에 훨씬 강건(Robust)합니다."
+  },
+  {
+    "source": "[하·이론] EP.03 보강",
+    "stemHtml": "입력 특징을 고차항으로 확장한 <code>ŷ = w_0 + w_1 x + w_2 x² + w_3 x³</code> 형태의 <strong>다항 회귀(Polynomial Regression)</strong>가 여전히 '선형 모델(Linear Model)' 범주에 속하는 이유는?",
+    "choices": [
+      "입력 x에 대해서는 비선형이지만, 학습해야 할 가중치 파라미터 w에 대해서는 선형 결합이기 때문이다.",
+      "다항식의 차수가 항상 1 이하로 제한되기 때문이다.",
+      "손실함수로 교차 엔트로피만 사용하기 때문이다.",
+      "출력 그래프가 항상 직선으로만 그려지기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "선형 모델의 '선형'은 입력 x가 아니라 학습 파라미터 w에 대한 선형성!",
+    "explanationHtml": "<code>x², x³</code>을 새로운 입력 특징으로 변환해 놓으면 모델은 가중치 벡터 <code>w</code>의 선형 결합이므로, 정규방정식이나 선형회귀 경사하강법을 그대로 적용할 수 있습니다."
+  },
+  {
+    "source": "[하·이론] EP.03 보강",
+    "stemHtml": "로지스틱 회귀에서 사건이 발생할 확률 <code>p</code>에 대해 <code>ln(p / (1 - p)) = w^T x + b</code>로 표현되는 <strong>로그 오즈(Log-Odds)</strong> 변환의 이름은?",
+    "choices": [
+      "힌지 (Hinge) 함수",
+      "커널 (Kernel) 함수",
+      "가우시안 (Gaussian) 함수",
+      "로짓 (Logit) 함수"
+    ],
+    "answer": 3,
+    "okMsg": "로짓(Logit) = 시그모이드의 역함수 = 로그 오즈 ln(p/(1-p))!",
+    "explanationHtml": "확률 <code>p ∈ (0, 1)</code>을 실수 전체 <code>(-∞, +∞)</code>로 매핑하는 <code>ln(p/(1-p))</code>가 <strong>로짓(Logit)</strong> 함수이며, 그 역함수가 바로 시그모이드(로지스틱) 함수입니다."
+  },
+  {
+    "source": "[중·응용] EP.03 응용",
+    "stemHtml": "데이터 <code>(x, y) = (1, 3), (2, 5)</code>에 대해 편향 없는 선형 모델 <code>ŷ = wx</code>와 손실함수 <code>L(w) = (1/n) Σ (ŷ_i - y_i)²</code>을 사용한다. 현재 <code>w = 1</code>, 학습률 <code>η = 0.1</code>일 때, 경사하강법 1회 업데이트 후의 새로운 <code>w</code>는?",
+    "choices": [
+      "2.0",
+      "1.8",
+      "1.4",
+      "0.2"
+    ],
+    "answer": 1,
+    "okMsg": "dL/dw = (2/2)[(1-3)·1 + (2-5)·2] = -8 → w_new = 1 - 0.1×(-8) = 1.8!",
+    "explanationHtml": "<code>w=1</code>일 때 예측값은 <code>ŷ=(1, 2)</code>, 잔차 <code>(ŷ-y)=(-2, -3)</code>입니다. 기울기는 <code>(2/2)[(-2)(1) + (-3)(2)] = -8</code>이므로, <code>w_new = 1 - 0.1×(-8) = 1.8</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.03 응용",
+    "stemHtml": "실제값 <code>y = [2, 4, 6]</code>에 대해 어떤 회귀 모델이 <code>ŷ = [3, 4, 5]</code>를 예측했다. 이 모델의 <strong>결정계수 R²</strong> 값은?",
+    "choices": [
+      "0.25",
+      "0.75",
+      "0.50",
+      "0.80"
+    ],
+    "answer": 1,
+    "okMsg": "평균 ȳ=4 → SST=(4+0+4)=8, SSE=(1+0+1)=2 → R² = 1 - 2/8 = 0.75!",
+    "explanationHtml": "실제값 평균 <code>ȳ = 4</code>이므로 총변동 <code>SST = (2-4)² + (4-4)² + (6-4)² = 8</code>, 잔차제곱합 <code>SSE = (2-3)² + (4-4)² + (6-5)² = 2</code>입니다. 따라서 <code>R² = 1 - SSE/SST = 1 - 2/8 = 0.75</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.03 응용",
+    "stemHtml": "로지스틱 회귀 모델의 선형 결합 출력(로짓)이 <code>z = w^T x + b = ln 3</code>일 때, 시그모이드 함수 <code>σ(z) = 1 / (1 + e^(-z))</code>가 출력하는 양성 클래스 확률은?",
+    "choices": [
+      "0.25",
+      "0.90",
+      "0.75",
+      "0.50"
+    ],
+    "answer": 2,
+    "okMsg": "e^(-ln 3) = 1/3 → σ(ln 3) = 1 / (1 + 1/3) = 3/4 = 0.75!",
+    "explanationHtml": "<code>e^(-ln 3) = 1/3</code>이므로 <code>σ(ln 3) = 1 / (1 + 1/3) = 3/4 = 0.75</code>입니다. 오즈 <code>p/(1-p) = 0.75/0.25 = 3</code>과 정확히 일치합니다."
+  },
+  {
+    "source": "[상·심화] EP.03 심화",
+    "stemHtml": "입력 특징들 사이에 강한 선형 종속성(<strong>다중공선성, Multicollinearity</strong>)이 존재할 때 정규방정식 <code>(X^T X)⁻¹ X^T y</code>에 생기는 문제와 <strong>릿지 회귀</strong>가 이를 해결하는 수학적 원리는?",
+    "choices": [
+      "X^T X의 크기가 0이 되므로, 릿지는 모든 입력 특징을 0으로 덮어쓴다.",
+      "릿지는 역행렬 계산을 위해 데이터 샘플 수 n을 강제로 특징 수 d보다 작게 줄인다.",
+      "X^T X가 특이행렬에 가까워져 가중치 분산이 폭발하지만, 릿지는 대각에 λI를 더해 (X^T X + λI)를 항상 가역(양의 정부호)으로 만든다.",
+      "다중공선성은 선형회귀의 예측 성능을 무조건 높이므로 릿지는 λ를 음수로 설정한다."
+    ],
+    "answer": 2,
+    "okMsg": "다중공선성 → X^T X 고유값≈0(불안정) → 릿지 (X^T X + λI)로 모든 고유값을 +λ만큼 끌어올려 안정화!",
+    "explanationHtml": "특징 간 다중공선성이 심하면 <code>X^T X</code>의 최소 고유값이 0에 가까워져 역행렬이 불안정해집니다. 릿지 회귀의 정규방정식 <code>(X^T X + λI)⁻¹ X^T y</code>는 모든 고유값에 <code>λ > 0</code>을 더해 수치적 안정성을 보장합니다."
+  },
+  {
+    "source": "[상·심화] EP.03 심화",
+    "stemHtml": "2차원 가중치 공간 <code>(w_1, w_2)</code>에서 L1(라쏘) 정규화가 L2(릿지) 정규화와 달리 <strong>정확히 0인 가중치(희소해)</strong>를 훨씬 잘 만들어 내는 기하학적 이유는?",
+    "choices": [
+      "L1 제약 영역(|w_1| + |w_2| ≤ t)은 좌표축 위에 뾰족한 꼭짓점이 있는 마름모 형태여서 MSE 타원 등고선이 축 위의 꼭짓점에서 접할 가능성이 높기 때문이다.",
+      "L1 제약 영역은 매끄러운 원형이고 L2 제약 영역은 마름모형이기 때문이다.",
+      "L1 페널티는 미분값이 항상 0이어서 가중치가 이동하지 않기 때문이다.",
+      "L2 페널티는 가중치가 음수가 되는 것을 금지하기 때문이다."
+    ],
+    "answer": 0,
+    "okMsg": "L1 = 좌표축에 모서리가 있는 마름모(다이아몬드) → 등고선이 축 위 꼭짓점(w_j=0)에서 접점 형성!",
+    "explanationHtml": "L2 제약 영역 <code>w_1² + w_2² ≤ t</code>는 매끄러운 원이어서 타원 등고선이 축 밖에서 접하기 쉽지만, L1 제약 영역 <code>|w_1| + |w_2| ≤ t</code>는 좌표축에 뾰족한 꼭짓점이 있어 최적해가 축 위(한 변수가 0)에 놓일 확률이 높습니다."
   }
 ];
   </script>

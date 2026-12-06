@@ -175,7 +175,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -220,7 +220,8 @@
     ],
     "answer": 0,
     "okMsg": "복원추출 + 병렬 독립 학습 + 분산 감소 = 배깅(Bagging)!",
-    "explanationHtml": "<strong>배깅(Bootstrap Aggregating)</strong>은 과적합되기 쉬운 고분산 모델(깊은 결정 트리 등)의 분산을 효과적으로 낮춥니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "<strong>배깅(Bootstrap Aggregating)</strong>은 과적합되기 쉬운 고분산 모델(깊은 결정 트리 등)의 분산을 효과적으로 낮춥니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "6강 핵심 예상",
@@ -233,7 +234,8 @@
     ],
     "answer": 0,
     "okMsg": "오답 집중 + 순차 학습 + 편향 감소 = 부스팅(AdaBoost, Gradient Boosting, XGBoost)!",
-    "explanationHtml": "<strong>부스팅</strong>은 약한 학습기를 순차적으로 보완해 강한 학습기를 만듭니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "<strong>부스팅</strong>은 약한 학습기를 순차적으로 보완해 강한 학습기를 만듭니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "7강 핵심 예상",
@@ -246,7 +248,8 @@
     ],
     "answer": 0,
     "okMsg": "ID3/C4.5 = 엔트로피·정보이득 / CART = 지니 불순도!",
-    "explanationHtml": "분할 후 불순도가 가장 크게 감소(정보이득 최대)하는 특징과 임계값을 선택합니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "분할 후 불순도가 가장 크게 감소(정보이득 최대)하는 특징과 임계값을 선택합니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "7강 핵심 예상",
@@ -259,7 +262,8 @@
     ],
     "answer": 0,
     "okMsg": "완벽히 순수한 노드 = 불순도(엔트로피·지니) 모두 0!",
-    "explanationHtml": "혼합이 전혀 없을 때 불순도는 최솟값 <code>0</code>이며, 50:50으로 반반 섞였을 때 이진 분류 불순도가 최대(엔트로피 1, 지니 0.5)입니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "혼합이 전혀 없을 때 불순도는 최솟값 <code>0</code>이며, 50:50으로 반반 섞였을 때 이진 분류 불순도가 최대(엔트로피 1, 지니 0.5)입니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "7강 핵심 예상",
@@ -272,7 +276,8 @@
     ],
     "answer": 0,
     "okMsg": "사전 가지치기(깊이·최소샘플 제한) & 사후 가지치기(Pruning)로 과적합 방지!",
-    "explanationHtml": "결정 트리는 제한을 두지 않으면 리프당 샘플 1개까지 쪼개져 심각한 과적합을 일으킵니다.", "explainDiagram": "ml_overfit"
+    "explanationHtml": "결정 트리는 제한을 두지 않으면 리프당 샘플 1개까지 쪼개져 심각한 과적합을 일으킵니다.",
+    "explainDiagram": "ml_overfit"
   },
   {
     "source": "7강 핵심 예상",
@@ -285,7 +290,8 @@
     ],
     "answer": 0,
     "okMsg": "랜덤 포레스트 = 배깅(데이터 무작위) + 분할 시 특징(Feature) 무작위 부분집합 선택!",
-    "explanationHtml": "강력한 특정 특징 하나가 모든 트리의 루트를 독점하는 현상을 깨뜨려 트리 다양성을 극대화합니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "강력한 특정 특징 하나가 모든 트리의 루트를 독점하는 현상을 깨뜨려 트리 다양성을 극대화합니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "6강 핵심 예상",
@@ -298,7 +304,8 @@
     ],
     "answer": 0,
     "okMsg": "틀린 문제에 가중치 UP → 다음 약한 학습기가 오답에 집중!",
-    "explanationHtml": "AdaBoost는 오분류 샘플 가중치를 키워 어려운 경계 영역을 집중 공략합니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "AdaBoost는 오분류 샘플 가중치를 키워 어려운 경계 영역을 집중 공략합니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "6강 핵심 예상",
@@ -311,7 +318,8 @@
     ],
     "answer": 0,
     "okMsg": "이전 모델이 못 맞춘 오차(잔차·음의 그래디언트)를 다음 트리가 계속 메워 나감!",
-    "explanationHtml": "함수 공간에서의 경사하강법으로 잔차를 단계적으로 줄여 나가며 XGBoost, LightGBM의 기반이 됩니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "함수 공간에서의 경사하강법으로 잔차를 단계적으로 줄여 나가며 XGBoost, LightGBM의 기반이 됩니다.",
+    "explainDiagram": "ml_ensemble_tree"
   },
   {
     "source": "7강 핵심 예상",
@@ -324,7 +332,140 @@
     ],
     "answer": 0,
     "okMsg": "화이트박스 해석력 + 스케일링 불필요 + 비선형 경계 가능!",
-    "explanationHtml": "결정 트리는 스케일에 무관하며 규칙 해석이 투명해 의료·금융 심사 등 설명 가능성이 중요한 곳에 강합니다.", "explainDiagram": "ml_ensemble_tree"
+    "explanationHtml": "결정 트리는 스케일에 무관하며 규칙 해석이 투명해 의료·금융 심사 등 설명 가능성이 중요한 곳에 강합니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "대표적인 결정 트리 알고리즘인 <strong>ID3</strong>, <strong>C4.5</strong>, <strong>CART(분류)</strong>가 노드 분할 기준으로 사용하는 지표가 순서대로 올바르게 짝지어진 것은?",
+    "choices": [
+      "ID3: 엔트로피 / C4.5: 실루엣 계수 / CART: 정보 이득률",
+      "ID3: 정보 이득률 / C4.5: 정보 이득 / CART: 유클리드 거리",
+      "ID3: 정보 이득(Information Gain) / C4.5: 정보 이득률(Gain Ratio) / CART: 지니 불순도(Gini)",
+      "ID3: 지니 불순도 / C4.5: MSE / CART: 정보 이득"
+    ],
+    "answer": 2,
+    "okMsg": "ID3 = 정보 이득, C4.5 = 정보 이득률, CART = 지니 불순도(이진 분할) / 회귀는 MSE!",
+    "explanationHtml": "<strong>ID3</strong>는 엔트로피 기반 정보 이득, <strong>C4.5</strong>는 다치 속성 편향을 보정한 정보 이득률, <strong>CART</strong>는 분류에 지니 불순도(회귀에는 MSE)를 사용해 항상 이진 분할 트리를 생성합니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "결정 트리의 과적합을 막는 <strong>사전 가지치기(Pre-pruning)</strong>와 <strong>사후 가지치기(Post-pruning)</strong>의 차이를 바르게 설명한 것은?",
+    "choices": [
+      "사후 가지치기는 과적합을 유발하므로 실무에서는 절대 사용하지 않는다.",
+      "두 가지치기 모두 훈련 정확도를 항상 100%로 높이는 기법이다.",
+      "사전 가지치기는 최대 깊이(max_depth) 등으로 트리 성장을 조기 중단하고, 사후 가지치기는 트리를 끝까지 키운 뒤 불필요한 가지를 검증 성능·비용복잡도 기준으로 잘라낸다.",
+      "사전 가지치기는 트리를 완전히 키운 뒤 가지를 제거하고, 사후 가지치기는 학습 전에 데이터를 삭제한다."
+    ],
+    "answer": 2,
+    "okMsg": "사전 가지치기 = 조기 중단(빠르지만 수평선 효과 위험), 사후 가지치기 = 완전 성장 후 가지 제거!",
+    "explanationHtml": "<strong>사전 가지치기</strong>는 계산이 빠르지만 당장 이득이 작아 보이는 분할 뒤에 숨은 좋은 조합을 놓칠 수 있고, <strong>사후 가지치기</strong>는 비용이 더 들지만 전체 구조를 본 뒤 일반화에 불리한 가지를 정리합니다.",
+    "explainDiagram": "ml_ensemble_tree"
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "배깅(Bagging)이나 랜덤 포레스트에서 복원 추출(Bootstrap)을 수행할 때, 개별 트리 학습에 한 번도 선택되지 않은 약 <strong>36.8%</strong>의 샘플을 활용해 별도 검증셋 없이 일반화 성능을 추정하는 기법은?",
+    "choices": [
+      "드롭아웃(Dropout) 평가",
+      "엘보우(Elbow) 평가",
+      "OOB (Out-of-Bag) 평가",
+      "LOOCV 평가"
+    ],
+    "answer": 2,
+    "okMsg": "(1 - 1/N)^N → e^-1 ≈ 36.8%가 미추출! 이 Out-of-Bag(OOB) 샘플로 공짜 검증!",
+    "explanationHtml": "크기 N인 데이터에서 N번 복원 추출하면 특정 샘플이 한 번도 뽑히지 않을 확률이 <code>(1 - 1/N)^N ≈ 1/e ≈ 36.8%</code>입니다. 이 미추출 샘플을 <strong>OOB(Out-of-Bag)</strong> 데이터라 하며 내장 교차검증처럼 활용할 수 있습니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "서로 다른 종류의 기반 모델(예: KNN, SVM, 랜덤 포레스트)의 예측 결과를 새로운 입력 특징으로 삼아, 별도의 <strong>메타 모델(Meta Learner)</strong>이 최종 예측을 학습하는 앙상블 기법은?",
+    "choices": [
+      "에이다부스트 (AdaBoost)",
+      "스태킹 (Stacking)",
+      "가지치기 (Pruning)",
+      "배깅 (Bagging)"
+    ],
+    "answer": 1,
+    "okMsg": "단순 투표 대신 기반 모델들의 예측을 입력으로 받아 메타 모델이 최종 학습 = 스태킹(Stacking)!",
+    "explanationHtml": "<strong>스태킹(Stacking / Stacked Generalization)</strong>은 이질적인 여러 기반 학습기의 출력을 모아 메타 모델이 최적의 결합 가중치나 비선형 조합을 학습하는 계층적 앙상블입니다."
+  },
+  {
+    "source": "[하·이론] EP.06 보강",
+    "stemHtml": "<strong>XGBoost</strong>가 전통적인 그래디언트 부스팅(GBM) 대비 예측 성능과 과적합 억제, 연산 속도 면에서 크게 개선된 핵심 요인으로 옳은 것은?",
+    "choices": [
+      "손실함수의 2차 테일러 근사(1차 기울기 + 2차 헤시안)와 트리 리프 가중치 정규화 항을 목적함수에 직접 포함한다.",
+      "모든 트리를 순차적이 아니라 완전히 독립적으로 병렬 학습해 배깅과 동일하게 작동한다.",
+      "결정 트리 대신 단층 퍼셉트론만 사용한다.",
+      "정규화 항을 모두 제거해 훈련 오차가 항상 0이 되도록 한다."
+    ],
+    "answer": 0,
+    "okMsg": "XGBoost = 2차 도함수(헤시안) 활용 + L1/L2 리프 정규화 + 결측치 자동 분기 처리!",
+    "explanationHtml": "<strong>XGBoost</strong>는 1차 기울기뿐 아니라 2차 도함수(헤시안) 정보를 함께 사용해 분할 이득을 정밀하게 계산하고, 리프 수와 리프 가중치에 대한 정규화 페널티를 목적함수에 명시적으로 추가해 과적합을 효과적으로 억제합니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "양성 5개, 음성 5개(총 10개)가 있는 부모 노드를 어떤 조건으로 분할했더니 왼쪽 자식 노드 <code>(양성 4, 음성 1)</code>, 오른쪽 자식 노드 <code>(양성 1, 음성 4)</code>로 나뉘었다. 이 분할에 의한 <strong>지니 불순도 감소량(Gini Gain)</strong>은?",
+    "choices": [
+      "0.12",
+      "0.18",
+      "0.50",
+      "0.32"
+    ],
+    "answer": 1,
+    "okMsg": "부모 Gini=0.50, 양쪽 자식 Gini=1-0.64-0.04=0.32 → 감소량 = 0.50 - 0.32 = 0.18!",
+    "explanationHtml": "부모 지니 불순도는 <code>1 - 0.5² - 0.5² = 0.50</code>입니다. 왼쪽·오른쪽 자식 모두 비율이 (0.8, 0.2)이므로 지니 불순도는 <code>1 - 0.8² - 0.2² = 0.32</code>이며, 가중 평균도 <code>0.32</code>입니다. 따라서 감소량은 <code>0.50 - 0.32 = 0.18</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "양성 4개, 음성 4개(총 8개)가 있는 부모 노드를 어느 범주형 속성으로 분할했더니 3개 자식 노드 <code>(양성 2, 음성 0)</code>, <code>(양성 0, 음성 2)</code>, <code>(양성 2, 음성 2)</code>가 생성되었다. 이 분할의 <strong>정보 이득(Information Gain)</strong>은?",
+    "choices": [
+      "0.50",
+      "0.75",
+      "1.00",
+      "0.25"
+    ],
+    "answer": 0,
+    "okMsg": "부모 H=1.0, 자식 가중 엔트로피 = (2/8)·0 + (2/8)·0 + (4/8)·1.0 = 0.50 → IG = 1.0 - 0.5 = 0.50!",
+    "explanationHtml": "부모 엔트로피는 <code>H(0.5, 0.5) = 1.0</code>입니다. 첫 두 자식은 순수 노드라 엔트로피가 <code>0</code>이고, 셋째 자식(4개)은 <code>1.0</code>이므로 분할 후 가중 엔트로피는 <code>(4/8)×1.0 = 0.50</code>, 정보 이득은 <code>1.0 - 0.50 = 0.50</code>입니다."
+  },
+  {
+    "source": "[중·응용] EP.06 응용",
+    "stemHtml": "AdaBoost 알고리즘에서 t번째 약한 분류기의 가중 오차율이 <code>ε_t = 0.2</code>일 때, 최종 투표에서 이 분류기에 부여되는 모델 가중치 <code>α_t = (1/2) ln((1 - ε_t) / ε_t)</code>의 값은?",
+    "choices": [
+      "0",
+      "(1/2) ln 2",
+      "ln 4 (≈ 1.386)",
+      "ln 2 (≈ 0.693)"
+    ],
+    "answer": 3,
+    "okMsg": "α_t = (1/2) ln(0.8 / 0.2) = (1/2) ln 4 = ln 2 ≈ 0.693!",
+    "explanationHtml": "<code>(1 - 0.2) / 0.2 = 4</code>이므로 <code>α_t = (1/2) ln 4 = (1/2)(2 ln 2) = ln 2 ≈ 0.693</code>입니다. 오차율 <code>ε_t</code>가 작을수록 더 큰 발언권 <code>α_t</code>를 얻습니다."
+  },
+  {
+    "source": "[상·심화] EP.06 심화",
+    "stemHtml": "ID3의 <strong>정보 이득(Information Gain)</strong>이 가진 구조적 편향과 이를 C4.5의 <strong>정보 이득률(Gain Ratio)</strong>이 보정하는 원리로 올바른 것은?",
+    "choices": [
+      "정보 이득은 연속형 변수만 처리할 수 있어 C4.5에서 범주형 처리를 추가했다.",
+      "정보 이득은 이진 속성만 지나치게 선호하므로, C4.5는 분할 정보량을 곱해 다치 속성을 우대한다.",
+      "정보 이득은 음수 값이 자주 나오므로, C4.5는 절댓값을 취한다.",
+      "정보 이득은 고유값이 매우 많은 속성(예: 고객 ID)으로 분할 시 자식 노드가 극도로 순수해져 부당하게 높은 점수를 주므로, C4.5는 분할 정보량(SplitInfo)으로 나누어 페널티를 부여한다."
+    ],
+    "answer": 3,
+    "okMsg": "ID3는 고유값이 많은 ID형 속성에 편향 → C4.5는 Gain / SplitInfo로 다분할 페널티 적용!",
+    "explanationHtml": "고객 ID처럼 샘플마다 고유값이 다른 속성으로 분할하면 모든 자식이 샘플 1개짜리 순수 노드가 되어 정보 이득이 최대가 되지만 일반화가 완전히 망가집니다. <strong>C4.5</strong>는 분모에 <code>SplitInfo</code>를 두어 과도한 분기를 억제합니다."
+  },
+  {
+    "source": "[상·심화] EP.06 심화",
+    "stemHtml": "동일한 분산 <code>σ²</code>을 갖고 쌍별 상관계수가 <code>ρ</code>인 <code>B</code>개 결정 트리 평균의 분산은 <code>ρσ² + ((1 - ρ) / B) σ²</code>로 표현된다. 이 식이 <strong>랜덤 포레스트</strong> 설계에 주는 핵심 통찰은?",
+    "choices": [
+      "트리 개수 B만 늘리면 첫째 항 ρσ²도 0으로 사라지므로 특징 무작위 선택은 불필요하다.",
+      "B를 아무리 늘려도 첫째 항 ρσ²는 남으므로, 노드 분할 시 특징 부분집합을 무작위로 선택해 트리 간 상관계수 ρ 자체를 낮추는 것이 분산 감소의 핵심이다.",
+      "랜덤 포레스트는 편향을 0으로 만들기 위해 ρ를 최대화한다.",
+      "트리 간 상관계수 ρ를 1에 가깝게 높일수록 앙상블 분산이 0에 수렴한다."
+    ],
+    "answer": 1,
+    "okMsg": "B→∞여도 남는 분산 하한 = ρσ²! 열(특징) 무작위화로 트리 간 상관 ρ를 낮추는 것이 랜덤 포레스트의 핵심!",
+    "explanationHtml": "단순 배깅에서는 강한 특징 몇 개가 모든 트리의 상단 분할을 독점해 트리들이 서로 비슷해집니다(<code>ρ</code> 증가). 랜덤 포레스트는 분할 후보 특징을 무작위 제한해 <code>ρ</code>를 크게 낮춤으로써 앙상블 분산을 획기적으로 줄입니다.",
+    "explainDiagram": "ml_ensemble_tree"
   }
 ];
   </script>

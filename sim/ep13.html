@@ -176,7 +176,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -208,7 +208,8 @@
     ],
     "answer": 0,
     "okMsg": "디버깅과 동일 조건 비교를 위해 같은 시드로 '반복발생이 가능'해야 합니다!",
-    "explanationHtml": "의사난수의 4대 필수 조건은 ① <strong>반복발생 가능</strong> ② <strong>독립성(무상관)</strong> ③ <strong>고속 발생</strong> ④ <strong>[0,1) 일양분포</strong>입니다.", "explainDiagram": "sim_lcg_chi2"
+    "explanationHtml": "의사난수의 4대 필수 조건은 ① <strong>반복발생 가능</strong> ② <strong>독립성(무상관)</strong> ③ <strong>고속 발생</strong> ④ <strong>[0,1) 일양분포</strong>입니다.",
+    "explainDiagram": "sim_lcg_chi2"
   },
   {
     "source": "2019-2 기말 기출 (63번)",
@@ -221,7 +222,8 @@
     ],
     "answer": 2,
     "okMsg": "난수들 상호간에 종속이 아니라 '독립적'이어야 합니다!",
-    "explanationHtml": "난수는 앞선 숫자가 다음 숫자에 영향을 주지 않는 <strong>상호 독립성</strong>을 만족해야 합니다.", "explainDiagram": "sim_lcg_chi2"
+    "explanationHtml": "난수는 앞선 숫자가 다음 숫자에 영향을 주지 않는 <strong>상호 독립성</strong>을 만족해야 합니다.",
+    "explainDiagram": "sim_lcg_chi2"
   },
   {
     "source": "2018-2 / 2019-2 기말 기출 (64번)",
@@ -326,6 +328,142 @@
     "answer": 0,
     "okMsg": "mod m의 나머지는 0 ~ m-1까지 최대 m개이므로 이론상 최대 주기는 m!",
     "explanationHtml": "가능한 상태가 <code>m</code>개뿐이므로 최대 주기는 <code>m</code>을 넘을 수 없으며, 실전에서는 매우 큰 <code>m</code>을 선택합니다."
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "컴퓨터가 선형합동법 등 수학적 알고리즘으로 생성하는 난수를 진난수(True Random)가 아니라 <strong>의사난수(Pseudo-random Number)</strong>라고 부르는 이유는?",
+    "choices": [
+      "출력값이 항상 정수이기 때문이다.",
+      "생성 속도가 너무 느려 실시간 시뮬레이션에 쓸 수 없기 때문이다.",
+      "컴퓨터 CPU에서는 소수점 계산이 불가능하기 때문이다.",
+      "결정적 수식에 의해 생성되어 초기값(시드)이 같으면 동일한 수열이 재현되지만, 통계적 검정에서는 난수처럼 행동하기 때문이다."
+    ],
+    "answer": 3,
+    "okMsg": "결정적 알고리즘이라 시드가 같으면 재현되지만 통계적으로 무작위성을 띠므로 의사난수라 합니다!",
+    "explanationHtml": "의사난수 생성기(PRNG)는 결정적 점화식으로 수열을 만들므로 진정한 우연은 아니지만, 일양성과 독립성 등 통계적 난수 성질을 만족합니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "시뮬레이션 실험에서 의사난수 생성기의 <strong>시드(Seed) 고정에 의한 재현성(Reproducibility)</strong>이 단점이 아니라 필수적인 장점으로 평가되는 이유는?",
+    "choices": [
+      "시드를 고정하면 난수 생성기의 주기가 무한대가 되기 때문이다.",
+      "프로그램 디버깅이 쉬워지고, 두 대안 시스템을 동일한 난수 조건에서 공정하게 비교 실험할 수 있기 때문이다.",
+      "시드를 고정하면 일양성 검정을 생략할 수 있기 때문이다.",
+      "시드를 고정하면 CPU 메모리 사용량이 0이 되기 때문이다."
+    ],
+    "answer": 1,
+    "okMsg": "동일 시드로 버그를 재현해 디버깅하고, 대안 모델 간 공정 비교(공통난수 등)를 수행할 수 있습니다!",
+    "explanationHtml": "재현성이 있어야 오류 발생 상황을 똑같이 재연해 디버깅할 수 있으며, 서로 다른 시스템 대안을 같은 입력 난수열로 비교하여 실험 오차를 줄일 수 있습니다."
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "선형합동법(LCG) 점화식 <code>X_i = (a X_{i-1} + c) mod m</code>에서 각 기호의 명칭이 바르게 연결된 것은?",
+    "choices": [
+      "<code>a</code>: 법(Modulus), <code>c</code>: 승수(Multiplier), <code>m</code>: 증분(Increment)",
+      "<code>a</code>: 증분(Increment), <code>c</code>: 초기값(Seed), <code>m</code>: 주기(Period)",
+      "<code>a</code>: 승수(Multiplier), <code>c</code>: 증분(Increment), <code>m</code>: 법(Modulus)",
+      "<code>a</code>: 초기값(Seed), <code>c</code>: 법(Modulus), <code>m</code>: 승수(Multiplier)"
+    ],
+    "answer": 2,
+    "okMsg": "a = 승수(multiplier), c = 증분(increment), m = 법(modulus), X_0 = 초기값(seed)!",
+    "explanationHtml": "선형합동법 <code>X_i = (a X_{i-1} + c) mod m</code>에서 <code>a</code>는 승수, <code>c</code>는 증분, <code>m</code>은 법(나누는 수)입니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "증분 <code>c = 0</code>인 <strong>승산식 합동법</strong> <code>X_i = (a X_{i-1}) mod m</code>에서 초기값 <code>X_0 = 0</code>을 절대 사용하면 안 되는 이유는?",
+    "choices": [
+      "<code>X_1 = X_2 = … = 0</code>이 되어 0만 영구히 반복 출력된다.",
+      "나눗셈 0 오류가 발생해 프로그램이 즉시 강제 종료된다.",
+      "주기가 <code>m + 1</code>로 초과되어 오버플로가 난다.",
+      "음수 난수가 교대로 출력된다."
+    ],
+    "answer": 0,
+    "okMsg": "c = 0일 때 X_0 = 0이면 곱해도 계속 0이므로 난수열이 0에 고착(퇴화)됩니다!",
+    "explanationHtml": "승산식 합동법에서는 <code>X_0 = 0</code>이면 <code>(a × 0) mod m = 0</code>이 반복되므로 반드시 0이 아닌 시드(보통 <code>m</code>과 서로소인 값)를 선택해야 합니다."
+  },
+  {
+    "source": "[하·이론] EP.13 보강",
+    "stemHtml": "실무 시뮬레이션용 선형합동법 생성기에서 법(Modulus) <code>m</code>을 <code>2^31 - 1</code>처럼 매우 큰 값으로 설정하는 주된 이유는?",
+    "choices": [
+      "<code>m</code>이 클수록 시드 <code>X_0</code>를 입력하지 않아도 되기 때문이다.",
+      "<code>m</code>이 클수록 <code>U_i = X_i / m</code>의 값이 1보다 커지기 때문이다.",
+      "<code>m</code>이 작으면 중앙이승법으로 자동 전환되기 때문이다.",
+      "최대 주기가 <code>m</code> 이하로 제한되므로, 시뮬레이션 도중 난수열이 반복되지 않도록 충분히 긴 주기와 높은 해상도를 확보하기 위해서이다."
+    ],
+    "answer": 3,
+    "okMsg": "LCG의 주기는 최대 m이므로, 긴 주기와 촘촘한 [0,1) 구간 분할을 위해 m을 매우 크게 잡습니다!",
+    "explanationHtml": "선형합동법의 주기는 최대 <code>m</code>(승산식은 최대 <code>m - 1</code>)을 넘을 수 없으므로, 대규모 시뮬레이션에서는 <code>2^31 - 1</code> 같은 거대한 <code>m</code>을 사용해 주기 반복을 방지합니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "4자리 초기값 <code>X_0 = 1234</code>에 폰 노이만의 <strong>중앙이승법(Mid-square Method)</strong>을 1회 적용할 때(8자리 표기 후 중앙 4자리 추출), 생성되는 <code>X_1</code>과 일양난수 <code>U_1</code>은?",
+    "choices": [
+      "<code>X_1 = 1522, U_1 = 0.1522</code>",
+      "<code>X_1 = 5227, U_1 = 0.5227</code>",
+      "<code>X_1 = 2275, U_1 = 0.2275</code>",
+      "<code>X_1 = 2756, U_1 = 0.2756</code>"
+    ],
+    "answer": 1,
+    "okMsg": "1234² = 1,522,756 → 8자리 '01522756'의 중앙 4자리는 5227 → U_1 = 0.5227!",
+    "explanationHtml": "<code>1234² = 1522756</code>을 8자리로 맞추면 <code>01<strong>5227</strong>56</code>입니다. 앞뒤 2자리씩을 버리고 중앙 4자리를 취하면 <code>X_1 = 5227</code>, <code>U_1 = 0.5227</code>이 됩니다."
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "혼합합동법 <code>X_i = (5 X_{i-1} + 1) mod 8</code>에서 초기값 <code>X_0 = 3</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기(Period)는?",
+    "choices": [
+      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 8",
+      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 4",
+      "<code>X_1 = 2, X_2 = 3, X_3 = 0</code>, 주기 = 2",
+      "<code>X_1 = 7, X_2 = 4, X_3 = 5</code>, 주기 = 8"
+    ],
+    "answer": 0,
+    "okMsg": "3 → 0 → 1 → 6 → 7 → 4 → 5 → 2 → 3! 0~7이 모두 한 번씩 나타나므로 최대 주기 8입니다!",
+    "explanationHtml": "<code>X_1 = (15+1) mod 8 = 0</code>, <code>X_2 = (0+1) mod 8 = 1</code>, <code>X_3 = (5+1) mod 8 = 6</code>이며, 이어서 <code>7 → 4 → 5 → 2 → 3</code>으로 돌아오므로 주기는 <strong>8</strong>(최대 주기)입니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[중·응용] EP.13 응용",
+    "stemHtml": "승산합동법 <code>X_i = (3 X_{i-1}) mod 7</code>에서 초기값 <code>X_0 = 2</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기는?",
+    "choices": [
+      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 7",
+      "<code>X_1 = 5, X_2 = 1, X_3 = 3</code>, 주기 = 6",
+      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 6",
+      "<code>X_1 = 6, X_2 = 2, X_3 = 6</code>, 주기 = 2"
+    ],
+    "answer": 2,
+    "okMsg": "2 → 6 → 4 → 5 → 1 → 3 → 2! 0을 제외한 6개 정수를 모두 순환하므로 주기 = 6(m-1)!",
+    "explanationHtml": "<code>X_1 = 6 mod 7 = 6</code>, <code>X_2 = 18 mod 7 = 4</code>, <code>X_3 = 12 mod 7 = 5</code>, <code>X_4 = 1</code>, <code>X_5 = 3</code>, <code>X_6 = 2</code>로 주기는 <strong>6</strong>입니다. 승산합동법은 0을 거치지 않으므로 최대 주기가 <code>m - 1</code>입니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[상·심화] EP.13 심화",
+    "stemHtml": "<strong>Hull-Dobell 정리</strong>에 따르면 혼합합동법 <code>X_i = (a X_{i-1} + c) mod m</code>이 최대 주기 <code>m</code>을 갖기 위해서는 ① <code>gcd(c, m) = 1</code>, ② <code>m</code>의 모든 소인수 <code>p</code>가 <code>a - 1</code>을 나눔, ③ <code>4 | m</code>이면 <code>4 | (a - 1)</code>을 모두 만족해야 한다. 다음 중 <strong>최대 주기 <code>m</code>을 달성하는</strong> 생성기는?",
+    "choices": [
+      "<code>X_i = (5 X_{i-1} + 2) mod 16</code>",
+      "<code>X_i = (3 X_{i-1} + 5) mod 16</code>",
+      "<code>X_i = (6 X_{i-1} + 7) mod 15</code>",
+      "<code>X_i = (9 X_{i-1} + 5) mod 16</code>"
+    ],
+    "answer": 3,
+    "okMsg": "9X + 5 (mod 16): gcd(5,16)=1, 2|(9-1), 4|(9-1) 세 조건을 모두 만족해 주기 16 달성!",
+    "explanationHtml": "• <code>5X+2 (mod 16)</code>: <code>gcd(2,16)=2≠1</code> 탈락<br>• <code>3X+5 (mod 16)</code>: <code>4|16</code>인데 <code>a-1=2</code>가 4의 배수 아님 탈락<br>• <code>6X+7 (mod 15)</code>: <code>m=3×5</code>의 소인수 3이 <code>a-1=5</code>를 못 나눔 탈락<br>• <strong><code>9X+5 (mod 16)</code></strong>만 세 조건을 모두 만족해 최대 주기 16을 갖습니다.",
+    "explainDiagram": "sim_lcg_chi2"
+  },
+  {
+    "source": "[상·심화] EP.13 심화",
+    "stemHtml": "선형합동법(LCG)으로 생성한 연속 난수를 <code>k</code>차원 점 <code>(U_i, U_{i+1}, …, U_{i+k-1})</code>으로 표현할 때 나타나는 구조적 한계(<strong>Marsaglia 효과</strong>)로 올바른 것은?",
+    "choices": [
+      "생성된 점들이 초입방체 공간에 균등하게 흩어지지 않고 소수의 평행한 초평면(격자 구조) 위에만 정렬된다.",
+      "난수값이 항상 0.5 이상으로만 치우쳐 평균이 0.75가 된다.",
+      "생성 속도가 지수적으로 느려져 1,000개 이상 생성할 수 없다.",
+      "시드를 바꾸어도 항상 완전히 똑같은 난수열이 출력된다."
+    ],
+    "answer": 0,
+    "okMsg": "LCG의 치명적 구조 결함인 Marsaglia 효과: 고차원 좌표가 소수의 평행 초평면 위에 격자 배열됩니다!",
+    "explanationHtml": "Marsaglia(1968)는 선형합동법의 연속 <code>k</code>-튜플이 <code>k</code>차원 공간에서 소수의 평행 초평면(Hyperplanes) 위에 규칙적으로 배열됨을 증명했습니다. 이 때문에 현대 시뮬레이션에서는 Mersenne Twister나 PCG 같은 고차 생성기를 사용합니다."
   }
 ];
   </script>

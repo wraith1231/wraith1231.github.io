@@ -201,7 +201,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="5">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             퀴즈를 풀려면 JavaScript가 활성화되어 있어야 합니다.
@@ -233,7 +233,8 @@
     ],
     "answer": 0,
     "okMsg": "①은 이산형/연속형 구분을 완전히 뒤바꿔 놓은 오답입니다!",
-    "explanationHtml": "이산형 모델은 <strong>사건발생 시간이라는 특정 순간에만</strong> 종속변수가 이산적으로 변하고, 그 사이에는 변하지 않습니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "이산형 모델은 <strong>사건발생 시간이라는 특정 순간에만</strong> 종속변수가 이산적으로 변하고, 그 사이에는 변하지 않습니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "2017-2 기말 기출 (56번)",
@@ -246,7 +247,8 @@
     ],
     "answer": 1,
     "okMsg": "미분방정식·상태함수의 도함수 표현 = 연속형! (③④는 혼합형, ①은 이산형!)",
-    "explanationHtml": "연속형 모델은 상태변수가 시간에 따라 연속적으로 변하며 <strong>미분방정식(도함수)</strong>으로 표현됩니다. ③④는 혼합형 예시입니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "연속형 모델은 상태변수가 시간에 따라 연속적으로 변하며 <strong>미분방정식(도함수)</strong>으로 표현됩니다. ③④는 혼합형 예시입니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "2018-2 기말 기출 (56번)",
@@ -272,7 +274,8 @@
     ],
     "answer": 3,
     "okMsg": "사건중심·액티비티 관찰중심·프로세스중심은 '혼합형'이 아니라 '이산형' 시뮬레이션의 3대 진행방법!",
-    "explanationHtml": "사건중심·액티비티 관찰중심·프로세스중심 3가지 방법은 <strong>이산형 시뮬레이션</strong> 모델링의 진행방법입니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "사건중심·액티비티 관찰중심·프로세스중심 3가지 방법은 <strong>이산형 시뮬레이션</strong> 모델링의 진행방법입니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "2017-2 기말 기출 (57번)",
@@ -285,7 +288,8 @@
     ],
     "answer": 3,
     "okMsg": "가변시간(사건중심)법은 고객 수 등 사건 기준 종료가 많아 최종 시뮬레이션 시간이 미리 고정되지 않습니다!",
-    "explanationHtml": "가변시간 진행법은 다음 사건 시각으로 바로 건너뛰므로 증가시간이 불규칙하며, 보통 처리 고객 수 기준으로 종료해 최종 시각이 고정되지 않습니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "가변시간 진행법은 다음 사건 시각으로 바로 건너뛰므로 증가시간이 불규칙하며, 보통 처리 고객 수 기준으로 종료해 최종 시각이 고정되지 않습니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "2018-2 기말 기출 (57번)",
@@ -298,7 +302,8 @@
     ],
     "answer": 3,
     "okMsg": "고정시간법 = tstep(1분 등) 고정 단위로 진행, 종료 시간 고정!",
-    "explanationHtml": "고정시간법은 일정한 시간 간격(<code>tstep</code>)마다 시계를 전진시키며 종료 시간(<code>tlimit</code>)이 미리 정해져 있습니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "고정시간법은 일정한 시간 간격(<code>tstep</code>)마다 시계를 전진시키며 종료 시간(<code>tlimit</code>)이 미리 정해져 있습니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "2019-2 기말 기출 (57번)",
@@ -311,7 +316,8 @@
     ],
     "answer": 2,
     "okMsg": "고정시간법 종료조건 = 처리 시간(tlimit)! 가변시간법 = 봉사 고객 수!",
-    "explanationHtml": "고정시간법은 <code>while (time < tlimit)</code>처럼 <strong>처리 시간</strong>을 종료조건으로 합니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "고정시간법은 <code>while (time < tlimit)</code>처럼 <strong>처리 시간</strong>을 종료조건으로 합니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "8강 핵심 예상",
@@ -324,7 +330,8 @@
     ],
     "answer": 0,
     "okMsg": "연속 변화 + 특정 순간 불연속 점프/방정식 전환 = 혼합형!",
-    "explanationHtml": "연속적 상태 변화 도중 특정 사건으로 상태값이 순간 변화하거나 미분방정식이 바뀌는 모델이 <strong>혼합형</strong>입니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "연속적 상태 변화 도중 특정 사건으로 상태값이 순간 변화하거나 미분방정식이 바뀌는 모델이 <strong>혼합형</strong>입니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "8강 핵심 예상",
@@ -337,7 +344,8 @@
     ],
     "answer": 0,
     "okMsg": "사건 없는 빈 스텝을 계속 헛돌기 때문 → 이럴 때 사건중심 가변시간법이 압도적 유리!",
-    "explanationHtml": "고정시간법은 사건이 없는 구간에서도 매 <code>tstep</code>마다 반복 계산하는 낭비가 생깁니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "고정시간법은 사건이 없는 구간에서도 매 <code>tstep</code>마다 반복 계산하는 낭비가 생깁니다.",
+    "explainDiagram": "sim_time_advance"
   },
   {
     "source": "8강 핵심 예상",
@@ -350,7 +358,141 @@
     ],
     "answer": 3,
     "okMsg": "이산형 3대 방법 = 사건중심 · 액티비티 관찰중심 · 프로세스중심!",
-    "explanationHtml": "미분방정식 적분은 연속형 시뮬레이션 기법입니다.", "explainDiagram": "sim_time_advance"
+    "explanationHtml": "미분방정식 적분은 연속형 시뮬레이션 기법입니다.",
+    "explainDiagram": "sim_time_advance"
+  },
+  {
+    "source": "[하·이론] EP.09 보강",
+    "stemHtml": "<strong>다음사건 시간진행법(Next-Event Time Advance)</strong>에서 시뮬레이션 시계(<code>sim_time</code>)가 진행하는 방식으로 올바른 것은?",
+    "choices": [
+      "항상 고정된 미세 간격 Δt만큼 한 칸씩 전진한다.",
+      "사건이 없는 구간은 건너뛰고, 미래사건목록에서 가장 이른 예정 시각으로 시계를 직접 점프시킨다.",
+      "난수를 하나 뽑아 그 값만큼 시계를 무작위로 되감거나 전진시킨다.",
+      "고객이 떠날 때만 시계가 움직이고 도착할 때는 시계가 멈춰 있다."
+    ],
+    "answer": 1,
+    "okMsg": "사건이 없는 빈 시간은 단번에 건너뛰고 가장 빠른 다음 사건 시각으로 점프하는 것이 다음사건 진행법입니다!",
+    "explanationHtml": "다음사건 시간진행법(가변시간 진행법)은 상태 변화가 없는 구간을 불필요하게 훑지 않고, 예정된 사건 중 <strong>가장 이른 시각</strong>으로 시계를 즉시 이동시켜 정확도와 효율을 동시에 높입니다.",
+    "explainDiagram": "sim_time_advance"
+  },
+  {
+    "source": "[하·이론] EP.09 보강",
+    "stemHtml": "이산사건 시뮬레이션의 핵심 자료구조인 <strong>미래사건목록(FEL / <code>tne[]</code> 배열)</strong>이 저장하고 관리하는 정보는?",
+    "choices": [
+      "이미 과거에 처리 완료된 모든 고객의 이름과 주소",
+      "컴퓨터 CPU의 클록 주파수 기록",
+      "시뮬레이션 종료 후 출력할 그래프의 색상 정보",
+      "앞으로 발생할 예정인 각 사건의 유형과 예정 발생 시각"
+    ],
+    "answer": 3,
+    "okMsg": "미래사건목록(FEL/tne[])은 앞으로 일어날 사건들의 예약 시각표 역할을 합니다!",
+    "explanationHtml": "미래사건목록(Future Event List, 코드에서는 <code>time_next_event[]</code> 또는 <code>tne[]</code>)은 도착, 출발, 종료 등 각 사건 유형별로 <strong>다음 발생 예정 시각</strong>을 기록해 두는 핵심 구조입니다.",
+    "explainDiagram": "sim_discrete_event"
+  },
+  {
+    "source": "[하·이론] EP.09 보강",
+    "stemHtml": "이산사건 시뮬레이션 엔진의 <strong><code>timing()</code> 루틴</strong>이 수행하는 핵심 역할로 가장 알맞은 것은?",
+    "choices": [
+      "최종 통계 보고서를 파일로 인쇄하고 메모리를 해제한다.",
+      "정규분포 난수를 생성해 봉사시간을 계산한다.",
+      "사건 목록 tne[]에서 가장 이른 예정 시각을 찾아 다음 사건 유형(next_event_type)을 결정하고 시계(sim_time)를 그 시각으로 갱신한다.",
+      "시뮬레이션 시작 시 모든 상태변수를 0으로 초기화한다."
+    ],
+    "answer": 2,
+    "okMsg": "timing()은 tne[]의 최솟값을 찾아 다음 사건을 고르고 sim_time을 전진시키는 심장부 루틴입니다!",
+    "explanationHtml": "<code>timing()</code> 루틴은 <code>tne[1..num_events]</code>를 탐색해 최솟값을 갖는 사건을 <code>next_event_type</code>으로 선정하고, <code>sim_time</code>을 해당 예정 시각으로 갱신하여 메인 루프가 해당 사건 핸들러를 호출하도록 넘겨줍니다."
+  },
+  {
+    "source": "[하·이론] EP.09 보강",
+    "stemHtml": "이산형 시뮬레이션의 3대 모델링 월드뷰(World View) 중, 고객·제품 같은 <strong>엔티티(개체)가 시스템에 진입해 대기·서비스·퇴장까지 겪는 전체 생애주기 흐름</strong>을 중심으로 모델링하는 접근법은?",
+    "choices": [
+      "프로세스중심 접근법(Process Interaction)",
+      "활동중심 접근법(Activity Scanning)",
+      "사건중심 접근법(Event Scheduling)",
+      "고정시간 접근법(Fixed-Time Increment)"
+    ],
+    "answer": 0,
+    "okMsg": "엔티티의 생애주기 흐름(도착→대기→봉사→퇴장)을 기술하는 방식이 프로세스중심(Process Interaction)입니다!",
+    "explanationHtml": "이산형 시뮬레이션의 3대 월드뷰는 <strong>사건중심</strong>(사건 발생 시 상태변화 규칙 기술), <strong>활동중심</strong>(조건 만족 시 활동 실행), <strong>프로세스중심</strong>(엔티티의 전체 흐름 기술 — Arena, SimPy 등 현대 도구의 주류)으로 나뉩니다."
+  },
+  {
+    "source": "[하·이론] EP.09 보강",
+    "stemHtml": "다음사건 진행법에서 현재 창구가 비어 있어 <strong>예정된 출발 사건이 없을 때</strong>, <code>tne[DEPARTURE]</code>에 매우 큰 값(예: <code>1.0e+30</code>, 무한대)을 넣어두는 이유는?",
+    "choices": [
+      "창구 유휴시간을 1.0e+30초로 강제 기록하기 위해",
+      "timing() 루틴이 최솟값을 비교할 때 예정되지 않은 출발 사건이 선택되지 않도록 배제하기 위해",
+      "도착 사건이 더 이상 발생하지 않도록 막기 위해",
+      "부동소수점 오버플로를 의도적으로 일으켜 시뮬레이션을 종료하기 위해"
+    ],
+    "answer": 1,
+    "okMsg": "무한대(1.0e+30)를 넣어두면 timing()의 최솟값 비교에서 자연스럽게 탈락합니다!",
+    "explanationHtml": "<code>timing()</code>은 모든 사건 예정 시각 중 최솟값을 고르므로, 현재 예약되지 않은 사건에 <code>0</code>을 넣으면 잘못 선택됩니다. 따라서 <strong>무한대(<code>1.0e+30</code>)</strong>로 설정해 후보에서 깔끔하게 배제합니다."
+  },
+  {
+    "source": "[중·응용] EP.09 응용",
+    "stemHtml": "현재 시각 <code>sim_time = 10.0</code>이고, 사건 목록이 <code>tne = {도착: 14.5, 출발: 12.2, 종료: 50.0}</code>이다. <code>timing()</code> 루틴을 1회 실행한 직후의 <strong>갱신된 <code>sim_time</code></strong>, <strong>선택된 사건</strong>, <strong>직전 사건 이후 경과시간</strong>은?",
+    "choices": [
+      "sim_time = 12.2, 출발 사건, 경과시간 2.2",
+      "sim_time = 14.5, 도착 사건, 경과시간 4.5",
+      "sim_time = 11.0, 도착 사건, 경과시간 1.0",
+      "sim_time = 50.0, 종료 사건, 경과시간 40.0"
+    ],
+    "answer": 0,
+    "okMsg": "min(14.5, 12.2, 50.0) = 12.2(출발 사건)이며, 경과시간은 12.2 - 10.0 = 2.2입니다!",
+    "explanationHtml": "사건 목록 중 최솟값은 <code>12.2</code>(출발 사건)입니다. 따라서 <code>timing()</code> 실행 후 <code>sim_time = 12.2</code>가 되고, 직전 시각 <code>10.0</code>과의 차이인 경과시간 <code>time_since_last_event = 2.2</code>가 계산됩니다."
+  },
+  {
+    "source": "[중·응용] EP.09 응용",
+    "stemHtml": "다음사건 시뮬레이션에서 직전 사건 시각 <code>time_last_event = 5.0</code>, 방금 점프한 현재 시각 <code>sim_time = 8.5</code>이며, 이 구간 동안 대기열 길이 <code>num_in_q = 3</code>명이 유지되었다. 직전까지 누적된 대기열 면적 <code>area_num_in_q = 12.0</code>일 때, 갱신된 <code>area_num_in_q</code>는?",
+    "choices": [
+      "15.0",
+      "20.5",
+      "37.5",
+      "22.5"
+    ],
+    "answer": 3,
+    "okMsg": "12.0 + 3 × (8.5 - 5.0) = 12.0 + 10.5 = 22.5입니다!",
+    "explanationHtml": "시간-가중 통계 갱신식 <code>area_num_in_q += num_in_q × (sim_time - time_last_event)</code>에 대입하면 <code>12.0 + 3 × 3.5 = 12.0 + 10.5 = 22.5</code>가 됩니다."
+  },
+  {
+    "source": "[중·응용] EP.09 응용",
+    "stemHtml": "총 <code>10,000초</code> 동안 단일 창구를 시뮬레이션할 때, 고정시간 진행법은 <code>Δt = 0.1초</code> 간격으로 실행하고, 다음사건 진행법은 도착·출발 사건이 총 <code>1,000회</code> 발생해 각 사건마다 1회씩 루프를 돈다. 고정시간법 대비 다음사건법의 메인 루프 반복 횟수 비율은?",
+    "choices": [
+      "1/10 (10,000회 vs 1,000회)",
+      "1/1,000 (1,000,000회 vs 1,000회)",
+      "1/100 (100,000회 vs 1,000회)",
+      "동일함 (1,000회 vs 1,000회)"
+    ],
+    "answer": 2,
+    "okMsg": "고정시간법은 10,000 / 0.1 = 100,000회, 다음사건법은 1,000회로 연산량이 1/100로 줄어듭니다!",
+    "explanationHtml": "고정시간법은 사건 유무와 관계없이 <code>10,000 / 0.1 = 100,000</code>번 반복하지만, 다음사건법은 실제 사건 <code>1,000</code>번만 처리하므로 루프 횟수가 <strong>1/100</strong>로 획기적으로 감소합니다.",
+    "explainDiagram": "sim_time_advance"
+  },
+  {
+    "source": "[상·심화] EP.09 심화",
+    "stemHtml": "다음사건 시뮬레이션의 메인 루프에서 <strong>시간-가중 통계 갱신 함수(<code>update_time_avg_stats()</code>)</strong>를 실수로 사건 처리 함수(예: <code>arrive()</code>가 <code>num_in_q</code>를 +1 증가) <strong>실행 직후</strong>에 호출하도록 배치했다. 이때 발생하는 통계 오류는?",
+    "choices": [
+      "시뮬레이션 시계가 음수로 변한다.",
+      "호출 순서는 덧셈의 교환법칙 때문에 최종 평균에 전혀 영향을 주지 않는다.",
+      "면적이 항상 0으로만 누적된다.",
+      "직전 구간 동안의 인원이 아니라 방금 변경된 새 인원으로 과거 구간 면적을 계산하게 되어 평균 대기열 길이가 체계적으로 왜곡된다."
+    ],
+    "answer": 3,
+    "okMsg": "직전 구간의 상태가 유지된 채로 먼저 면적을 적분한 뒤, 사건 루틴에서 상태를 바꿔야 정확합니다!",
+    "explanationHtml": "구간 <code>[time_last_event, sim_time]</code> 동안 유지된 상태는 <strong>이번 사건이 일어나기 직전의 값</strong>입니다. 따라서 반드시 <code>timing()</code> 직후, 사건 핸들러가 <code>num_in_q</code>나 <code>server_status</code>를 수정하기 <strong>전에</strong> <code>update_time_avg_stats()</code>를 호출해야 합니다."
+  },
+  {
+    "source": "[상·심화] EP.09 심화",
+    "stemHtml": "단일 창구 다음사건 시뮬레이션의 출발 사건 처리 루틴(<code>depart()</code>)에서 대기열이 비어 있어 창구를 유휴(IDLE) 상태로 전환했는데, 개발자가 실수로 <strong><code>tne[DEPARTURE] = 1.0e+30</code>(무한대 재설정)</strong> 문장을 누락했다. 다음 반복에서 발생하는 치명적 버그는?",
+    "choices": [
+      "다음 도착 사건이 정상적으로 선택되어 아무 문제 없이 계속 진행된다.",
+      "tne[DEPARTURE]가 방금 지나간 시각 그대로 남아 timing()이 매번 출발 사건을 최솟값으로 선택하므로, 시계가 멈춘 채 무한루프에 빠진다.",
+      "창구가 자동으로 2개로 늘어난다.",
+      "종료 사건이 즉시 호출되어 시뮬레이션이 1스텝 만에 정상 종료된다."
+    ],
+    "answer": 1,
+    "okMsg": "예정 시각을 무한대로 지우지 않으면 과거 시각이 영원히 최솟값으로 남아 시계가 동결된 무한루프에 빠집니다!",
+    "explanationHtml": "<code>depart()</code> 종료 후에도 <code>tne[DEPARTURE]</code>에 방금 처리한 시각 <code>t</code>가 그대로 남아 있으면, 미래 시각(<code>> t</code>)을 가진 도착 사건보다 항상 작거나 같아 <code>timing()</code>이 영원히 출발 사건만 반복 호출하는 <strong>무한루프 버그</strong>가 발생합니다."
   }
 ];
   </script>
