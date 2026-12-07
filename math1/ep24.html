@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제24화 함수를 겹치고 거꾸로 돌리다 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="24">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제24화 · 4막. 순간의 기울기, 미분의 칼날</span>
+      <h1>제24화. 함수를 겹치고 거꾸로 돌리다</h1>
+      <p class="ep-subtitle">양함수·음함수 · 합성함수 · 역함수 · 역삼각함수(arcsin/arccos/arctan)</p>
+    </header>
+
+    <article class="story-card">
+<p>의회 공청회 전날 밤, 루베크 여관 다락방에는 두꺼운 안개와 함께 팽팽한 긴장감이 내려앉았다. 강도혁은 뜨거운 홍차를 두 잔 타 와서 책상 위에 놓았고, 하민은 의회 도서관에서 베껴 온 베르나르 크로스의 ‘세레나데 호 동역학 미분 보고서’ 첫 장을 펼쳤다.</p>
+
+<p>“하민아, 크로스가 내일 미분으로 우리를 짓밟겠다고 큰소리쳤잖아. 그럼 당장 미분 공식부터 외워야 하는 거 아니야? 왜 첫 장에 또 함수 얘기가 나와?”</p>
+
+<p>“아저씨, 미분은 함수를 깎고 쪼개는 칼이에요. 그런데 어떤 모양의 함수들이 들어오는지 모르면 칼을 휘두르다가 손을 베거든요!” 하민이 《백지 노트》의 새 면을 펼치며 연필을 들었다. “딱 네 가지 함수 구조—양함수와 음함수, 합성함수, 역함수, 그리고 역삼각함수만 오늘 밤에 정리해 두면 내일 미분 단원이 고속도로처럼 뚫립니다.”</p>
+
+<p>“좋아, 첫 번째 ‘양함수’랑 ‘음함수’는 뭐야? 양수, 음수 할 때 그 양·음인가?”</p>
+
+<p>“비슷해요! 겉으로 드러난 함수냐, 숨어 있는 함수냐의 차이예요.” 하민이 식 두 개를 나란히 적었다.</p>
+
+<p>양함수: y = 3x + 2, 또는 y = x² - 1</p>
+<p>음함수: x² + y² - 4 = 0, 또는 x³ + y³ - 9 = 0</p>
+
+<p>“보세요! y = f(x)처럼 결과 변수 y가 왼쪽에 혼자 깔끔하게 드러나 있는 식이 ‘양함수’예요. 반대로 원의 방정식 x² + y² - 4 = 0처럼 x와 y가 분리되지 않고 한쪽 식 f(x, y) = 0 안에 뒤섞여 숨어 있는 게 ‘음함수’죠. 이 둘을 구분할 줄 알아야 나중에 크로스가 음함수로 숨겨 둔 곡선 기울기까지 바로 미분해 낼 수 있어요.”</p>
+
+<p>도혁이 고개를 끄덕이며 보고서 두 번째 줄의 작은 동그라미 기호 g ∘ f를 가리켰다. “그럼 이 작은 동그라미는 뭐야? 곱하기인가?”</p>
+
+<p>“아니요! 그건 ‘합성함수’ 기호예요. (g ∘ f)(x) = g(f(x))라고 읽습니다.” 하민이 공장의 컨베이어 벨트에 기계 두 대가 이어진 그림을 그렸다. “아저씨, 비행선 부품을 만들 때 첫 번째 기계 f에서 철판을 자르고, 그 결과물을 그대로 두 번째 기계 g에 넣어서 구부린다고 생각해 봐요. 입력 x가 먼저 안쪽 기계 f를 통과해 f(x)가 되고, 그걸 다시 바깥쪽 기계 g에 통과시켜 g(f(x))를 뽑아내는 게 바로 합성함수예요!”</p>
+
+<p>“오, 기계 두 대를 직렬로 이어 붙인 거구나! 그럼 f 먼저 거치나 g 먼저 거치나 순서는 상관없겠네?”</p>
+
+<p>“큰일 날 소리예요, 아저씨!! 합성함수는 순서가 바뀌면 결과가 완전히 달라져요! 즉 일반적으로 g ∘ f ≠ f ∘ g입니다.” 하민이 웃으며 비유를 들었다. “아침에 양말을 먼저 신고 신발을 신는 거랑, 신발을 먼저 신고 그 위에 양말을 신는 건 완전히 다르잖아요! 숫자로 확인해 볼까요? f(x) = x + 1이고 g(x) = x²일 때……”</p>
+
+<p>(g ∘ f)(x) = g(f(x)) = g(x + 1) = (x + 1)² = x² + 2x + 1</p>
+<p>(f ∘ g)(x) = f(g(x)) = f(x²) = x² + 1</p>
+
+<p>“와! 진짜로 2x만큼 완전히 다른 식이 나오네! 다만 기계 세 대를 순서대로 이어 붙일 때 (h ∘ g) ∘ f = h ∘ (g ∘ f)처럼 결합하는 괄호 위치만 바꿀 수 있겠구나. 이 합성함수가 나중에 미분에서 제일 중요하다던 연쇄법칙이랑 연결되는 거지?”</p>
+
+<p>“빙고예요, 아저씨! 이제 세 번째, ‘역함수’ f⁻¹를 볼게요.” 하민이 화살표 방향을 거꾸로 그린 그림을 보여 주었다. “원래 함수 f가 x를 넣어서 y를 뽑아내는 기계라면, 역함수 f⁻¹는 출력 y를 거꾸로 밀어 넣어서 원래 입력 x를 되찾아 내는 ‘되감기 기계’예요! 단, 출력 하나당 원래 입력이 딱 하나씩만 짝지어져야 되감을 수 있으니까, 일대일대응일 때만 역함수가 존재합니다.”</p>
+
+<p>“역함수는 어떻게 구해? 식을 뒤집어야 하나?”</p>
+
+<p>“딱 두 단계예요! ① 식에서 x와 y의 자리를 서로 바꾼다. ② 바꾼 식을 y = 어쩌고로 다시 정리한다!” 하민이 예제 y = 2x - 6을 바로 되감아 보였다.</p>
+
+<p>1단계 · x와 y 자리 교환: x = 2y - 6</p>
+<p>2단계 · y에 대해 정리: 2y = x + 6 → y = (1/2)x + 3!</p>
+
+<p>“아저씨도 하나만 직접 해 보세요! y = 3x + 5의 역함수는 뭘까요?” 도혁이 연필을 받아 들고 천천히 적었다. “x랑 y 자리 바꾸면 x = 3y + 5! +5를 넘기면 3y = x - 5, 양변을 3으로 나누면 y = (x - 5)/3! 이야, 3곱하고 5더하는 기계를 되감으면 5빼고 3으로 나누는 기계가 되네!!”</p>
+
+<p>“정확해요!! 검산해 볼까요? 원래 함수에 x = 5를 넣으면 y = 2×5 - 6 = 4가 나오죠? 이 4를 역함수에 넣으면 (1/2)×4 + 3 = 2 + 3 = 5! 정확히 원래 입력 5로 되돌아옵니다! 그래서 원래 함수와 역함수를 합성하면 언제나 입력 x 그대로 튀어나오고, 역함수를 두 번 뒤집으면 (f⁻¹)⁻¹ = f로 원상 복귀돼요. 또 x와 y 자리를 바꿨으니, 역함수 그래프는 며칠 전 배운 대칭이동에 따라 직선 y = x에 완벽하게 대칭이에요. 지수함수 y = eˣ와 자연로그 y = ln x가 바로 서로의 역함수 짝꿍이죠!”</p>
+
+<p>도혁이 감탄하며 보고서 맨 아래쪽의 기호 sin⁻¹x와 tan⁻¹x를 가리켰다. “어라? 하민아, 여기 sin 위에 -1이 붙어 있는데, 이건 어제 배운 역수 1 / sin x랑 같은 거야?”</p>
+
+<p>“아저씨, 그게 공학 수학에서 제일 치명적인 함정 1순위예요!!” 하민이 붉은 펜으로 크게 X표를 그렸다. “sin 위에 붙은 -1은 역수가 아니라 바로 방금 배운 ‘역함수’, 즉 ‘역삼각함수’를 뜻해요! 헷갈리지 않게 아크사인 arcsin x, 아크코사인 arccos x, 아크탄젠트 arctan x라고도 부릅니다.”</p>
+
+<p>“역삼각함수면…… 사인 값을 넣었을 때 거꾸로 각도를 알려 주는 기계야?”</p>
+
+<p>“정확해요!! 예를 들어 sin(π/6) = 1/2이죠? 그럼 거꾸로 ‘사인 값이 1/2이 되는 각도가 몇 라디안이니?’ 하고 묻는 게 바로 arcsin(1/2) = sin⁻¹(1/2) = π/6이에요! 같은 원리로 tan(π/4) = 1이니까 arctan(1) = tan⁻¹(1) = π/4가 됩니다.”</p>
+
+<p>도혁이 고개를 갸웃거렸다. “잠깐, 사인 그래프는 물결처럼 끝없이 출렁이니까 1/2이 되는 각도가 π/6 말고도 5π/6, 13π/6 엄청 많잖아! 아까 일대일대응일 때만 역함수가 있다며?”</p>
+
+<p>“아저씨, 진짜 날카로우세요!! 그래서 수학자들이 삼각함수의 정의역을 딱 한 번만 증가하거나 감소하는 좁은 구간으로 잘라 놓고 역삼각함수를 약속했어요!”</p>
+
+<p>y = sin⁻¹x (arcsin x): 정의역 [-1, 1], 치역 [-π/2, π/2]</p>
+<p>y = cos⁻¹x (arccos x): 정의역 [-1, 1], 치역 [0, π]</p>
+<p>y = tan⁻¹x (arctan x): 정의역 (-∞, ∞), 치역 (-π/2, π/2)</p>
+
+<p>“이 구간 안에서만 각도를 뽑아내기로 약속했기 때문에, arcsin(1/2)은 5π/6이 아니라 무조건 π/6 딱 하나로 결정됩니다! 음수 값도 마찬가지예요. arcsin(-1/2)은 [-π/2, π/2] 안에서 찾아야 하니까 -π/6이고, arccos(-1/2)은 [0, π] 안에서 찾아야 하니까 2사분면 각도인 2π/3, 즉 120도가 됩니다! 나중에 적분할 때 √(1 - x²)이나 1/(1 + x²)을 적분하면 바로 이 arcsin x와 arctan x가 튀어나오니까 오늘 꼭 얼굴을 익혀 둬야 해요.”</p>
+
+<p>“오, 괄호 구간만 머리에 넣어 두면 음수 각도까지 하나도 안 헷갈리겠네! 하민아, 이제 진짜 내일 공청회에서 쓸 미분만 남았구나.”</p>
+
+<p>하민이 마지막 정리 줄을 긋고 펜을 내려놓자, 시계탑에서 밤 11시를 알리는 종소리가 울렸다. 도혁이 찻잔을 비우며 씩 웃었다.</p>
+
+<p>“좋아! 양함수, 음함수, 합성함수, 역함수, 역삼각함수까지 준비운동 끝났네. 내일 오전 10시 공청회에서 크로스 그 영감이 미분 보고서를 꺼내 들 때, 한 치도 물러서지 말고 정면으로 받아쳐 보자고.”</p>
+
+<p>하민은 《백지 노트》를 덮고 창밖의 거대한 루베크 의회당 실루엣을 바라보았다. 내일이면 드디어 베르나르 크로스와의 첫 번째 정면 대결이 시작된다. 기억이 지워진 백지에서 한 줄씩 쌓아 올린 숫자들이 과연 거대한 권력의 벽을 뚫어 낼 수 있을지, 차가운 밤공기 속에서 하민의 심장이 잔잔하지만 단단하게 뛰고 있었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 24화 핵심 정리 (양함수·음함수 · 합성함수 · 역함수 · 역삼각함수(arcsin/arccos/arctan))</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>양함수 vs 음함수</strong>: <code>y = f(x)</code>처럼 종속변수 <code>y</code>가 분리된 식이 <strong>양함수</strong>, <code>f(x, y) = 0</code>처럼 <code>x, y</code>가 한 관계식에 묶인 식이 <strong>음함수</strong>다.</li>
+  <li><strong>합성함수</strong>: <code>(g ∘ f)(x) = g(f(x))</code>. 안쪽 <code>f</code>를 먼저 적용한 뒤 바깥쪽 <code>g</code>를 적용한다. 일반적으로 <strong><code>g ∘ f ≠ f ∘ g</code></strong>(순서 중요!).</li>
+  <li><strong>역함수 (<code>f⁻¹</code>)</strong>: <code>y = f(x) ⇔ x = f⁻¹(y)</code>. 일대일대응일 때 존재하며, <code>x</code>와 <code>y</code>를 바꾼 뒤 <code>y</code>에 대해 정리해 구한다. 그래프는 직선 <code>y = x</code>에 대칭.</li>
+  <li><strong>역삼각함수</strong> (<code>1/sin x</code>가 아님에 주의!):
+    <ul>
+      <li><code>y = sin⁻¹x = arcsin x</code>: 정의역 <code>[-1, 1]</code>, 치역 <code>[-π/2, π/2]</code></li>
+      <li><code>y = cos⁻¹x = arccos x</code>: 정의역 <code>[-1, 1]</code>, 치역 <code>[0, π]</code></li>
+      <li><code>y = tan⁻¹x = arctan x</code>: 정의역 <code>(-∞, ∞)</code>, 치역 <code>(-π/2, π/2)</code></li>
+    </ul>
+  </li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제24화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep23.html">← 이전 화 (23화)</a>
+      <a class="btn btn-primary" href="ep25.html">다음 화 (25화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제24화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "다음 중 <strong>음함수(Implicit function)</strong> 표기 형태는?",
+    "choices": [
+      "y = 3x + 2",
+      "y = x² - 1",
+      "x² + y² - 9 = 0",
+      "f(x) = sin x"
+    ],
+    "answer": 2,
+    "okMsg": "y가 혼자 분리되지 않고 F(x, y) = 0 꼴로 섞여 있는 식이 음함수!",
+    "explanationHtml": "<code>y = f(x)</code> 꼴이 양함수, <code>F(x, y) = 0</code> 꼴이 음함수입니다."
+  },
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x²</code>일 때 합성함수 <code>(f ∘ g)(3)</code>의 값은?",
+    "choices": [
+      "19",
+      "49",
+      "13",
+      "37"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 g(3) = 9 먼저 → 바깥쪽 f(9) = 2(9) + 1 = 19!",
+    "explanationHtml": "<code>(f ∘ g)(3) = f(g(3)) = f(9) = 19</code>입니다."
+  },
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x²</code>일 때 <code>(g ∘ f)(3)</code>의 값은?",
+    "choices": [
+      "19",
+      "49",
+      "13",
+      "37"
+    ],
+    "answer": 1,
+    "okMsg": "f(3) = 7 먼저 → g(7) = 7² = 49! 합성 순서는 교환법칙 불성립!",
+    "explanationHtml": "<code>g(f(3)) = g(7) = 49</code>로, <code>(f ∘ g)(3) = 19</code>와 다릅니다."
+  },
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "함수 <code>f(x) = 3x - 6</code>의 역함수 <code>f<sup>-1</sup>(x)</code>는?",
+    "choices": [
+      "(x + 6)/3",
+      "(x - 6)/3",
+      "3x + 6",
+      "x/3 - 2"
+    ],
+    "answer": 0,
+    "okMsg": "x와 y 자리 바꾸기: x = 3y - 6 → y = (x + 6)/3!",
+    "explanationHtml": "<code>y = 3x - 6</code>에서 <code>x = 3y - 6</code>으로 바꾼 뒤 <code>y</code>에 대해 풀면 <code>y = (x + 6)/3</code>입니다."
+  },
+  {
+    "source": "EP.24 핵심",
+    "stemHtml": "역함수가 존재하기 위한 필요충분조건은?",
+    "choices": [
+      "연속함수일 것",
+      "일대일 대응(전단사)일 것",
+      "우함수일 것",
+      "다항함수일 것"
+    ],
+    "answer": 1,
+    "okMsg": "입력 하나에 출력 하나가 겹치지 않고 1:1로 맞물리는 일대일 대응!",
+    "explanationHtml": "출력이 중복되면 거꾸로 되돌릴 때 갈림길이 생기므로 일대일 대응이어야 역함수가 존재합니다."
+  },
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "원래 함수 <code>y = f(x)</code>와 역함수 <code>y = f<sup>-1</sup>(x)</code>의 그래프는 어느 직선에 대해 대칭인가?",
+    "choices": [
+      "x축",
+      "y축",
+      "직선 y = x",
+      "직선 y = -x"
+    ],
+    "answer": 2,
+    "okMsg": "x와 y의 좌표를 맞바꾸므로 직선 y = x 대칭!",
+    "explanationHtml": "<code>(a, b)</code>가 <code>(b, a)</code>로 옮겨지므로 직선 <code>y = x</code>에 대칭입니다."
+  },
+  {
+    "source": "EP.24 핵심",
+    "stemHtml": "<code>arcsin(1/2)</code>의 값(라디안)은?",
+    "choices": [
+      "π/6",
+      "π/4",
+      "π/3",
+      "π/2"
+    ],
+    "answer": 0,
+    "okMsg": "sin(θ) = 1/2이 되는 주치 [-π/2, π/2] 안의 각은 π/6 (30°)!",
+    "explanationHtml": "<code>sin(π/6) = 1/2</code>이므로 <code>arcsin(1/2) = π/6</code>입니다."
+  },
+  {
+    "source": "EP.24 핵심",
+    "stemHtml": "<code>arccos(0)</code>의 값(라디안)은?",
+    "choices": [
+      "0",
+      "π/6",
+      "π/3",
+      "π/2"
+    ],
+    "answer": 3,
+    "okMsg": "cos(θ) = 0이 되는 주치 [0, π] 안의 각은 π/2 (90°)!",
+    "explanationHtml": "<code>cos(π/2) = 0</code>이므로 <code>arccos(0) = π/2</code>입니다."
+  },
+  {
+    "source": "EP.24 핵심",
+    "stemHtml": "<code>arctan(1)</code>의 값(라디안)은?",
+    "choices": [
+      "π/6",
+      "π/4",
+      "π/3",
+      "π/2"
+    ],
+    "answer": 1,
+    "okMsg": "tan(π/4) = 1이므로 arctan(1) = π/4 (45°)!",
+    "explanationHtml": "<code>tan(θ) = 1</code>인 주치 <code>(-π/2, π/2)</code> 안의 각은 <code>π/4</code>입니다."
+  },
+  {
+    "source": "EP.24 기초",
+    "stemHtml": "역삼각함수 <code>sin<sup>-1</sup>(x)</code>와 역수 <code>1 / sin(x)</code>의 관계로 옳은 것은?",
+    "choices": [
+      "서로 완전히 같다",
+      "서로 다른 개념이다 (sin⁻¹x는 각도를 구하는 역함수)",
+      "x = 0에서만 같다",
+      "sin⁻¹x는 항상 1보다 크다"
+    ],
+    "answer": 1,
+    "okMsg": "sin⁻¹(x)는 arcsin(x)(역함수), 1/sin(x)는 csc(x)(역수)로 완전히 다릅니다!",
+    "explanationHtml": "삼각함수 위의 <code>-1</code>은 역수가 아니라 역함수를 뜻합니다. 역수는 <code>(sin x)<sup>-1</sup> = csc x</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Local commit helper scripts/notes
+commit*.bat
+commit*.txt
+*.bat
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제32화 복잡한 덩어리를 t 하나로 묶어라 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="32">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제32화 · 5막. 넓이의 복원과 다변수의 문</span>
+      <h1>제32화. 복잡한 덩어리를 t 하나로 묶어라</h1>
+      <p class="ep-subtitle">치환적분법 · 정적분 구간 치환 · 로그 꼴 분수 적분</p>
+    </header>
+
+    <article class="story-card">
+<p>2차 기압 방벽을 감싼 검은 회오리바람이 알바트로스 호의 선체를 사정없이 흔들었다. 조타실 계기판에 번쩍이는 붉은 암호들은 방금 전 1차 방벽의 단순 다항식과는 차원이 달랐다. 1 / (x(ln x)²), x √(x² + 1), (2x + 1) / (x² + x)처럼 복잡한 함수들이 얽혀 있었다.</p>
+
+<p>“으악, 하민아! 저건 아까 배운 기본 적분 공식에 하나도 안 보이는데 어떡하냐?!” 도혁이 번개 빛 속에서 조타륜을 붙잡고 외쳤다.</p>
+
+<p>“아저씨, 방금 말씀드렸죠? ‘치환적분법’은 어제 배운 합성함수 연쇄법칙을 거꾸로 되감는 거예요!” 하민이 흔들리는 테이블에 《백지 노트》를 고정하며 말했다. “복잡하게 뭉쳐 있는 덩어리 g(x)를 아주 깔끔한 문자 t 하나로 통째로 바꿔치기하는 겁니다!”</p>
+
+<p>∫ f'(g(x)) · g'(x) dx  (t = g(x), dt = g'(x) dx)  →  ∫ f'(t) dt</p>
+
+<p>“잠깐, 도대체 식 안에서 누굴 t로 놔야 할지 어떻게 알아?” 도혁이 물었다.</p>
+
+<p>“황금 법칙 딱 하나만 기억하세요!” 하민이 눈을 반짝이며 짚었다. “식 안을 쓱 훑어봤을 때, ‘어떤 덩어리와 그 덩어리를 미분한 친구가 나란히 곱해져 보이면’ 무조건 그 덩어리를 t로 놓는 겁니다! 그리고 정적분에서 x를 t로 바꿨으면, 적분 구간 [a → b]도 반드시 t의 값으로 함께 갈아 끼워 줘야 마지막에 x로 되돌릴 필요 없이 바로 답이 나와요!”</p>
+
+<p>셀린이 계기판의 첫 번째 암호 두 개를 불러 주었다. “먼저 가장 빠른 1차식 치환입니다. ∫ cos(2x) dx와 ∫ e^(3x + 2) dx!”</p>
+
+<p>“1차식 (ax + b)를 t로 놓으면 dt = a dx, 즉 dx = (1/a) dt가 되니까, 그냥 평소처럼 적분하고 맨 앞에 x 계수의 역수 1/a만 곱하면 1초 컷이에요!” 하민이 곧장 적었다.</p>
+<p>∫ cos(2x) dx = (1/2) sin(2x) + C</p>
+<p>∫ e^(3x + 2) dx = (1/3) e^(3x + 2) + C</p>
+
+<p>“좋습니다! 이제 진짜 2차 방벽 해제 암호 네 개입니다!” 셀린이 차례로 화면을 띄웠다.</p>
+
+<p>암호 1: ∫ 1 / (x(ln x)²) dx 와 ∫ [e² → e⁴] 1 / (x ln x) dx</p>
+<p>“아저씨, 여기 ln x와 그 미분값인 1/x이 나란히 보이죠? 무조건 t = ln x로 놓아요! 양변 미분하면 dt = (1/x) dx니까 (1/x) dx가 통째로 dt로 변신합니다!”</p>
+<p>부정적분: ∫ (1 / t²) dt = ∫ t⁻² dt = -t⁻¹ + C = -1 / t + C = -1 / ln x + C!</p>
+<p>정적분: x = e² → t = ln(e²) = 2, x = e⁴ → t = ln(e⁴) = 4!</p>
+<p>∫ [2 → 4] (1/t) dt = [ ln|t| ] [2 → 4] = ln 4 - ln 2 = ln(4/2) = ln 2!</p>
+
+<p>“와!! 끔찍하던 분수가 t = ln x 하나로 ∫ (1/t) dt가 돼서 3초 만에 ln 2가 튀어나왔어!!” 도혁이 환호했다.</p>
+
+<p>암호 2: ∫ [0 → √3] x √(x² + 1) dx</p>
+<p>“루트 안의 x² + 1을 미분하면 2x인데, 바깥에 딱 x가 기다리고 있네요! t = x² + 1로 놓으면 dt = 2x dx → x dx = (1/2) dt! 구간도 바꿀게요. x = 0이면 t = 1, x = √3이면 t = 3 + 1 = 4!”</p>
+<p>= (1/2) ∫ [1 → 4] t^(1/2) dt = (1/2) [ (2/3) t^(3/2) ] [1 → 4]</p>
+<p>= (1/3) (4^(3/2) - 1^(3/2)) = (1/3)(8 - 1) = 7/3!</p>
+
+<p>암호 3: ∫ [0 → 1] x e^(1 - x²) dx 와 ∫ [0 → π/4] tan⁶x sec²x dx</p>
+<p>“지수 위의 1 - x²을 t로 놓아요! dt = -2x dx → x dx = -(1/2) dt! 구간은 x = 0일 때 t = 1, x = 1일 때 t = 0! 아래끝이 1이고 위끝이 0이면, 앞의 마이너스를 써서 위아래 구간을 [0 → 1]로 뒤집어 주면 깔끔하게 플러스가 됩니다!”</p>
+<p>= -(1/2) ∫ [1 → 0] eᵗ dt = +(1/2) ∫ [0 → 1] eᵗ dt = (1/2)(e¹ - e⁰) = (1/2)(e - 1)!</p>
+
+<p>“옆에 붙은 삼각 치환 ∫ [0 → π/4] tan⁶x sec²x dx도 아저씨가 바로 눈치채실 거예요! tan x를 미분하면 딱 옆에 있는 sec²x가 나오잖아요? 그래서 t = tan x, dt = sec²x dx! 구간은 x = 0일 때 t = 0, x = π/4일 때 t = tan(π/4) = 1! 식이 순식간에 ∫ [0 → 1] t⁶ dt로 바뀝니다!”</p>
+<p>= [ (1/7) t⁷ ] [0 → 1] = 1/7!</p>
+
+<p>“오!! 6제곱 삼각함수가 t = tan x 하나로 1/7이 돼 버리네!!” 도혁이 감탄하며 조타륜을 바짝 당겼다. “그럼 cos x √(1 + sin x)도 똑같겠구나! 루트 안 1 + sin x를 t로 놓으면 미분한 cos x가 옆에 딱 있으니까, ∫ t^(1/2) dt로 바뀌어서 끝!”</p>
+
+<p>“완벽해요, 아저씨! 구간이 0에서 π/2면 t가 1에서 2로 바뀌니까 [(2/3)t^(3/2)] [1 → 2] = (2/3)(2√2 - 1)이죠! 이제 마지막 네 번째 암호 두 개만 풀면 2차 방벽이 열립니다!”</p>
+
+<p>암호 4: ∫ [1 → 2] (2x + 1) / (x² + x) dx 와 ∫ [0 → π/4] tan x dx</p>
+<p>“아저씨, 이건 미적분에서 가장 많이 쓰는 초특급 공식이에요! 분모를 미분했더니 분자가 그대로 나오면, 즉 ∫ (f'(x) / f(x)) dx 꼴이면 무조건 ln|f(x)| + C가 됩니다! 왜냐하면 ln|f(x)|를 미분하면 f'(x)/f(x)니까요!”</p>
+<p>첫 번째: 분모 x² + x를 미분하면 딱 분자 2x + 1! → [ ln|x² + x| ] [1 → 2] = ln 6 - ln 2 = ln 3!</p>
+<p>두 번째: tan x = sin x / cos x! 분모 cos x를 미분하면 -sin x니까 마이너스만 맞추면 -ln|cos x|!</p>
+<p>[ -ln|cos x| ] [0 → π/4] = -ln(1/√2) - (-ln 1) = ln(√2) = (1/2) ln 2!</p>
+
+<p>셀린이 4개 수치 ln 2, 7/3, (e - 1)/2, ln 3을 차례로 입력하자, 2차 기압 방벽의 거대한 놋쇠 잠금장치가 굉음을 내며 풀려났다. 방벽 안쪽에서 폭풍에 시달리던 마담 델라의 상단 화물선 두 척이 더 기적적으로 탈출에 성공했다!</p>
+
+<p>“네 척 구출 완료!! 이제 마지막 한 척—우리 상단 기함인 골든 로즈 호만 남았어!” 마담 델라가 망원경으로 폭풍 한가운데를 가리키며 외쳤다. “강 기관장, 유 서기, 골든 로즈 호까지 무사히 꺼내 주면 내가 평생 알바트로스 호 석탄이랑 부품을 공짜로 대 줄게! 그런데 크로스의 중앙 길드 기함이 골든 로즈 호 위를 가로막고 3차 방벽을 걸어 버렸어!”</p>
+
+<p>“공짜 석탄?! 그 약속 증인 셀린 감사관까지 다 들었다!!” 도혁이 껄껄 웃으며 보일러 압력 레버를 힘껏 밀어 넣었다.</p>
+
+<p>그때 알바트로스 호의 무전기에서 베르나르 크로스의 차가운 목소리가 치지직거리는 잡음과 함께 흘러나왔다.</p>
+
+<p>“셀린, 유하민. 치환적분 따위로 2차 방벽까지 열었더군요. 허나 3차 방벽에 걸린 x·cos x와 x·ln x, 그리고 e⁻²ˣ cos 2x는 어떤 치환을 써도 절대 안 풀립니다! 폭풍 속에서 꼼짝 못 하고 추락하는 꼴을 지켜보지요!”</p>
+
+<p>도혁이 무전기를 노려보며 이를 갈았다. “젠장, 저 x·cos x는 진짜 미분 짝꿍이 안 보이네! 치환이 안 통하면 어떡해?”</p>
+
+<p>“치환적분이 연쇄법칙의 되감기라면, 곱해진 두 함수는 ‘곱의 미분법’을 거꾸로 되감는 ‘부분적분법’으로 깨면 돼요!” 하민이 단호한 눈빛으로 펜을 고쳐 잡았다. “크로스 수석님의 3차 방벽, 지금 바로 부숴 드리죠!”</p>
+
+<p>셀린이 붉은 만년필로 계기판 옆 메모지에 곱의 미분법 식을 먼저 적어 주며 고개를 끄덕였다. “좋습니다, 유하민 서기. 부분적분은 누가 미분하기 쉽고 누가 적분하기 쉬운지 고르는 순서 싸움입니다. 곧장 시작하죠.”</p>
+
+<p>알바트로스 호는 폭풍의 눈을 향해, 그리고 크로스의 거대한 은빛 길드 기함을 향해 정면으로 기수를 돌렸다. 빗줄기 사이로 3차 기압 방벽의 붉은 경보등이 강렬하고 불길하게 번쩍이고 있었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 32화 핵심 정리 (치환적분법 · 정적분 구간 치환 · 로그 꼴 분수 적분)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>치환적분법 (연쇄법칙의 역산)</strong>: <code>∫ f'(g(x))·g'(x) dx</code>에서 <strong><code>t = g(x)</code>, <code>dt = g'(x) dx</code></strong>로 치환해 <code>∫ f'(t) dt</code>로 바꾼다.</li>
+  <li><strong>치환 대상 찾는 눈</strong>: 식 안에 어떤 덩어리와 <strong>그 덩어리의 도함수</strong>가 함께 곱해져 있으면 그 덩어리를 <code>t</code>로 둔다.</li>
+  <li><strong>정적분 치환 주의</strong>: 변수를 <code>x → t</code>로 바꿀 때 <strong>적분 구간 <code>[a, b]</code>도 반드시 <code>t</code>의 구간으로 함께 변환</strong>하면 다시 <code>x</code>로 되돌릴 필요가 없다.</li>
+  <li><strong>황금 공식</strong>: 분모의 미분이 분자이면 <strong><code>∫ (f'(x)/f(x)) dx = ln|f(x)| + C</code></strong>. (예: <code>∫ tan x dx = -ln|cos x| + C</code>)</li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제32화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep31.html">← 이전 화 (31화)</a>
+      <a class="btn btn-primary" href="ep33.html">다음 화 (33화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제32화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.32 핵심",
+    "stemHtml": "치환적분법은 어떤 미분 법칙을 거꾸로 되돌리는 기법인가?",
+    "choices": [
+      "곱의 미분법",
+      "몫의 미분법",
+      "합성함수 미분법(연쇄법칙)",
+      "로그미분법"
+    ],
+    "answer": 2,
+    "okMsg": "치환적분 = 연쇄법칙의 역연산! (부분적분 = 곱의 미분법 역연산)",
+    "explanationHtml": "<code>∫ f(g(x))g'(x) dx = ∫ f(u) du</code>로 합성함수 미분을 거꾸로 되감습니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "<code>∫ 2x(x² + 1)<sup>3</sup> dx</code>에서 <code>u = x² + 1</code>로 치환한 결과는?",
+    "choices": [
+      "(x² + 1)⁴ / 4 + C",
+      "(x² + 1)⁴ + C",
+      "2(x² + 1)⁴ + C",
+      "(x² + 1)³ / 3 + C"
+    ],
+    "answer": 0,
+    "okMsg": "du = 2x dx → ∫ u³ du = u⁴/4 + C!",
+    "explanationHtml": "<code>2x dx = du</code>로 통째로 흡수되어 <code>u<sup>4</sup>/4 + C = (x² + 1)<sup>4</sup>/4 + C</code>입니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "<code>∫ e<sup>3x</sup> dx</code>의 결과는?",
+    "choices": [
+      "e^(3x) + C",
+      "3e^(3x) + C",
+      "(1/3)e^(3x) + C",
+      "(1/3)e^(3x+1) + C"
+    ],
+    "answer": 2,
+    "okMsg": "속미분 3의 역수 1/3이 앞으로! (1/3)e^(3x) + C!",
+    "explanationHtml": "<code>u = 3x</code>, <code>dx = du/3</code>이므로 <code>(1/3)e<sup>3x</sup> + C</code>입니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "<code>∫ cos(4x) dx</code>의 결과는?",
+    "choices": [
+      "4 sin(4x) + C",
+      "(1/4) sin(4x) + C",
+      "-(1/4) sin(4x) + C",
+      "sin(4x) + C"
+    ],
+    "answer": 1,
+    "okMsg": "u = 4x 치환 → (1/4) sin(4x) + C!",
+    "explanationHtml": "미분해 보면 <code>(1/4)·cos(4x)·4 = cos(4x)</code>로 정확히 맞습니다."
+  },
+  {
+    "source": "EP.32 핵심",
+    "stemHtml": "분모의 미분이 분자에 있는 <code>∫ (2x) / (x² + 5) dx</code>의 결과는?",
+    "choices": [
+      "ln(x² + 5) + C",
+      "2 ln(x² + 5) + C",
+      "1 / (x² + 5)² + C",
+      "x² + 5 + C"
+    ],
+    "answer": 0,
+    "okMsg": "∫ [f'(x)/f(x)] dx = ln |f(x)| + C!",
+    "explanationHtml": "<code>u = x² + 5</code>이면 <code>du = 2x dx</code>이므로 <code>∫ (1/u) du = ln(x² + 5) + C</code>입니다."
+  },
+  {
+    "source": "EP.32 핵심",
+    "stemHtml": "<code>∫ tan x dx = ∫ (sin x / cos x) dx</code>를 치환적분한 결과는?",
+    "choices": [
+      "ln |cos x| + C",
+      "-ln |cos x| + C",
+      "sec² x + C",
+      "ln |sin x| + C"
+    ],
+    "answer": 1,
+    "okMsg": "u = cos x → du = -sin x dx → -∫ (1/u) du = -ln |cos x| + C!",
+    "explanationHtml": "<code>cos x</code>의 미분에 마이너스가 붙으므로 <code>-ln |cos x| + C</code> (= <code>ln |sec x| + C</code>)입니다."
+  },
+  {
+    "source": "EP.32 핵심",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 2x·e<sup>x²</sup> dx</code>를 <code>u = x²</code>로 치환해 계산한 값은?",
+    "choices": [
+      "e",
+      "e - 1",
+      "2e - 2",
+      "e² - 1"
+    ],
+    "answer": 1,
+    "okMsg": "x=0→u=0, x=1→u=1! ∫₀¹ e^u du = e¹ - e⁰ = e - 1!",
+    "explanationHtml": "구간이 <code>0 → 1</code>로 바뀌며 <code>[e<sup>u</sup>]<sub>0</sub><sup>1</sup> = e - 1</code>입니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "정적분에서 치환적분을 할 때 가장 흔한 실수를 막는 철칙은?",
+    "choices": [
+      "적분 구간 [a, b]도 새 변수 u의 구간 [g(a), g(b)]로 함께 바꾼다",
+      "적분 구간은 절대 바꾸지 않는다",
+      "du 대신 dx를 그대로 둔다",
+      "적분상수 C를 더한다"
+    ],
+    "answer": 0,
+    "okMsg": "변수 x가 u로 바뀌면 위끝·아래끝 구간도 반드시 u의 값으로 바꿔야 합니다!",
+    "explanationHtml": "구간을 <code>u</code>로 변환하면 마지막에 다시 <code>x</code>로 되돌릴 필요 없이 바로 대입할 수 있습니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "<code>∫ (ln x) / x dx</code>를 <code>u = ln x</code>로 치환한 결과는?",
+    "choices": [
+      "(ln x)² / 2 + C",
+      "(ln x)² + C",
+      "1 / x² + C",
+      "ln(ln x) + C"
+    ],
+    "answer": 0,
+    "okMsg": "du = (1/x) dx → ∫ u du = u²/2 + C = (ln x)²/2 + C!",
+    "explanationHtml": "<code>u = ln x</code>의 미분 <code>1/x</code>가 옆에 있으므로 <code>(ln x)²/2 + C</code>입니다."
+  },
+  {
+    "source": "EP.32 기초",
+    "stemHtml": "<code>∫ sin x · cos x dx</code>를 <code>u = sin x</code>로 치환한 결과는?",
+    "choices": [
+      "sin² x + C",
+      "(1/2) sin² x + C",
+      "-(1/2) sin² x + C",
+      "sin x cos x + C"
+    ],
+    "answer": 1,
+    "okMsg": "du = cos x dx → ∫ u du = (1/2)sin² x + C!",
+    "explanationHtml": "<code>u = sin x, du = cos x dx</code>이므로 <code>(1/2) sin² x + C</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

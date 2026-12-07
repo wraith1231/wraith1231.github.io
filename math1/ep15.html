@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제15화 90도의 톱니바퀴와 각도의 덧셈 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="15">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제15화 · 2막. 방정식과 함수의 항로</span>
+      <h1>제15화. 90도의 톱니바퀴와 각도의 덧셈</h1>
+      <p class="ep-subtitle">둔각 변환 · 덧셈정리 · 2배각/반각 공식 · 삼각방정식</p>
+    </header>
+
+    <article class="story-card">
+<p>차가운 밤바다의 물보라가 방파제 돌벽 너머로 들이쳤다. 하민과 도혁은 젖은 바위 뒤에 납작 엎드린 채, 12번 부두에 정박해 있는 알바트로스 호를 향해 시선을 고정했다. 부두 입구에는 경비대원 두 명이 랜턴을 들고 서 있었고, 머리 위 방파제 등대의 하얀 탐조등이 150도, 210도, 300도 각도로 바다를 쓸며 돌아가고 있었다.</p>
+
+<p>“하민아, 방금 배에 묶인 밧줄을 끊고 빠져나가려면 등대 빛이 150도에서 300도 구간을 지날 때의 사인·코사인 각도값을 정확히 맞춰야 해.” 도혁이 젖은 머리카락을 쓸어 넘기며 속삭였다. “그런데 아까 배운 특수각 표는 0도에서 90도까지밖에 없잖아! 150도나 210도, 300도 같은 둔각은 대체 어떻게 계산해?”</p>
+
+<p>“아저씨, 딱 두 가지만 기억하면 90도를 넘는 어떤 각도든 5초 만에 예각으로 바꿀 수 있어요!” 하민이 손가락으로 젖은 돌바닥에 십자 사분면을 그렸다. “첫째는 사분면 부호 ‘올-싸-탄-코’예요! 어제 배운 대로 sin은 y좌표, cos은 x좌표, tan는 기울기 y/x잖아요? 그래서 제1사분면은 전부 플러스, 제2사분면은 y만 양수니까 sin만 플러스, 제3사분면은 음수 나누기 음수라 tan만 플러스, 제4사분면은 x만 양수니까 cos만 플러스예요!”</p>
+
+<p>“올, 싸, 탄, 코! 제1사분면부터 반시계 방향으로 돌면서 누구만 플러스인지 알려 주는 거구나! 그럼 두 번째 규칙은?”</p>
+
+<p>“90도의 톱니바퀴 규칙, 즉 90° × n ± θ로 쪼개는 거예요!” 하민이 돌바닥에 굵게 적었다. “90도를 곱하는 숫자 n이 짝수면 함수 모양이 그대로 유지돼요. sin은 sin, cos은 cos, tan는 tan! 반대로 n이 홀수면 함수가 변신해요. sin은 cos으로, cos은 sin으로, tan는 cot로 바뀌죠. 그리고 맨 앞의 플러스·마이너스 부호는 반드시 ‘변신하기 전 원래 각도가 몇 사분면인지’ 보고 올-싸-탄-코로 결정합니다!”</p>
+
+<p>하민이 등대 회전 각도 네 개를 즉석에서 계산해 보였다.</p>
+
+<p>sin 150° = sin(90° × 2 - 30°) → n = 2 짝수라 sin 그대로, 150°는 2사분면이라 sin 양수 → +sin 30° = 1/2!</p>
+<p>cos 210° = cos(90° × 2 + 30°) → n = 2 짝수라 cos 그대로, 210°는 3사분면이라 cos 음수 → -cos 30° = -√3/2!</p>
+<p>sin 300° = sin(90° × 3 + 30°) → n = 3 홀수라 cos으로 변신, 300°는 4사분면이라 원래 sin이 음수 → -cos 30° = -√3/2!</p>
+<p>tan 135° = tan(90° × 2 - 45°) → n = 2 짝수라 tan 그대로, 135°는 2사분면이라 tan 음수 → -tan 45° = -1!</p>
+
+<p>“이야! 150도든 300도든 90도 톱니로 쪼개고 사분면 부호만 붙이니까 순식간에 특수각이 돼 버리네!” 도혁이 탐조등 빛이 210도를 넘어 바다 바깥쪽으로 꺾이는 찰나를 노렸다. “지금이다! 사각지대 열렸어! 뛰어!!”</p>
+
+<p>두 사람은 어둠을 틈타 12번 부두 끝까지 단숨에 내달려 알바트로스 호의 갑판 사다리를 기어올랐다. 도혁이 곧바로 보일러 밸브를 열고 닻줄을 도끼로 끊어 내려 했지만, 부두 말뚝에 걸린 길드 봉인 쇠사슬이 배의 기수를 단단히 묶어 두고 있었다. 쇠사슬 자물쇠 판에는 놋쇠 다이얼 세 개와 삼각함수 각도 암호가 새겨져 있었다.</p>
+
+<p>“젠장! 검역관 놈이 경비대 부르는 사이에 항구 직원이 봉인 쇠사슬까지 채워 놨어!” 도혁이 렌치로 쇠사슬을 쳐 보았지만 꿈쩍도 하지 않았다. “하민아, 이 다이얼 판에 적힌 덧셈정리랑 배각 공식 암호를 풀어야 쇠사슬이 풀린다! 멀리서 경비대 랜턴 불빛이 이쪽으로 뛰어오고 있어!”</p>
+
+<p>“알았어요, 아저씨! 2분이면 풀어요!” 하민이 갑판 램프를 끌어당겨 자물쇠 판을 비추었다. 첫 번째 다이얼 위에는 tan α = 1/2, tan β = 1/5일 때 tan(α + β)의 값을 맞추라고 적혀 있었다.</p>
+
+<p>“아저씨, 두 각도를 더한 삼각함수를 구할 때 절대 sin(α + β) = sin α + sin β처럼 그냥 더하면 안 돼요! 대신 리듬만 기억하면 되는 ‘삼각함수의 덧셈정리’가 있어요.”</p>
+
+<p>sin(α ± β) = sin α cos β ± cos α sin β — 싸코코싸, 부호 그대로!</p>
+<p>cos(α ± β) = cos α cos β ∓ sin α sin β — 코코싸싸, 부호 반대로!</p>
+<p>tan(α ± β) = (tan α ± tan β) / (1 ∓ tan α tan β)</p>
+
+<p>“자, tan α = 1/2, tan β = 1/5를 세 번째 공식에 바로 넣어요!”</p>
+
+<p>분자: 1/2 + 1/5 = 5/10 + 2/10 = 7/10</p>
+<p>분모: 1 - (1/2)×(1/5) = 1 - 1/10 = 9/10</p>
+<p>tan(α + β) = (7/10) ÷ (9/10) = 7/9!</p>
+
+<p>하민이 첫 번째 놋쇠 다이얼을 7과 9에 맞추자 철컥, 첫 번째 빗장이 풀렸다. 부두 입구 쪽에서 경비대원들의 고함 소리가 점점 가까워졌다. “알바트로스 호에 불이 켜졌다! 닻을 못 올리게 막아라!”</p>
+
+<p>“두 번째 다이얼은 2배각 공식이에요!” 하민이 서둘러 읽었다. “예각 x에서 sin x = 3/5일 때, sin 2x와 cos 2x를 구하라! 아저씨, 2배각 공식은 새로 외울 필요도 없어요. 방금 본 덧셈정리에서 β 자리에 똑같이 α를 넣으면 바로 나오거든요!”</p>
+
+<p>sin 2α = sin(α + α) = sin α cos α + cos α sin α = 2 sin α cos α</p>
+<p>cos 2α = cos(α + α) = cos²α - sin²α</p>
+
+<p>“그리고 여기서 sin²α = 1 - cos²α를 대입해 거꾸로 정리하면 나중에 적분할 때 엄청 요긴한 ‘반각 공식’ 두 개, sin²(α/2) = (1 - cos α)/2와 cos²(α/2) = (1 + cos α)/2도 바로 따라 나와요! 자, sin x = 3/5이면 피타고라스 3-4-5 삼각형이라 cos x = 4/5죠?”</p>
+
+<p>sin 2x = 2 × (3/5) × (4/5) = 24/25</p>
+<p>cos 2x = (4/5)² - (3/5)² = 16/25 - 9/25 = 7/25</p>
+
+<p>하민이 두 번째 다이얼을 24와 7에 돌리자 철컥, 두 번째 빗장이 열렸다. 이제 남은 것은 마지막 세 번째 자물쇠—삼각방정식이었다.</p>
+
+<p>0 ≤ x &lt; 2π에서 2cos²x + 3sin x - 3 = 0의 해를 모두 맞춰라.</p>
+
+<p>도혁이 프로펠러 예열 레버를 당기며 소리쳤다. “경비대가 부두 다리까지 50미터 앞이야! 하민아, 빨리!”</p>
+
+<p>“식 안에 cos²x랑 sin x가 섞여 있으니까, sin²x + cos²x = 1을 써서 cos²x를 (1 - sin²x)로 바꿔 하나로 통일해요!” 하민이 눈 깜짝할 새에 암산과 필산을 겹쳐 적었다.</p>
+
+<p>2(1 - sin²x) + 3sin x - 3 = 0</p>
+<p>2 - 2sin²x + 3sin x - 3 = 0 → 양변에 -1을 곱하면 2sin²x - 3sin x + 1 = 0</p>
+<p>인수분해: (2sin x - 1)(sin x - 1) = 0</p>
+<p>따라서 sin x = 1/2 또는 sin x = 1!</p>
+
+<p>“sin x = 1/2이 되는 각도는 1사분면 π/6과 2사분면 5π/6! 그리고 sin x = 1이 되는 각도는 π/2! 세 눈금 π/6, π/2, 5π/6을 맞춥니다!”</p>
+
+<p>찰칵!! 육중한 쇠사슬이 풀리며 차가운 부두 바닥으로 떨어졌다. 도혁이 환호하며 증기 추진 레버를 끝까지 밀어 넣었다.</p>
+
+<p>“이륙한다!! 꽉 잡아라, 하민아!!”</p>
+
+<p>거대한 프로펠러가 굉음을 내며 솟구쳐 올랐다. 부두 끝에 도착한 경비대원들과 감찰관들이 허공을 향해 주먹을 흔들며 소리치는 사이, 알바트로스 호는 밤하늘의 별빛 속으로 단숨에 치솟았다. 하지만 무전기 너머로는 이미 중앙 길드의 대륙 봉쇄령이 발동되고 있었다.</p>
+
+<p>“하민아, 검역관 놈이 네 옛 서기 번호까지 본부에 넘긴 모양이야. 이제 브레멘도 끝이야.” 도혁이 땀을 닦으며 항해일지 사본의 다음 장을 가리켰다. “여기, 자연상수 e와 자연로그 ln이 적힌 마지막 장만 풀면, 세레나데 호가 추락 직전 향하던 진짜 목적지가 나올 거야.”</p>
+
+<p>“아저씨, 방금 자물쇠 풀면서 느꼈는데요…… 중앙 길드 봉인 암호가 제 손에 익어 있는 기분이었어요.” 하민이 떨리는 손끝을 내려다보며 조용히 말했다. “기억은 아직 안 돌아왔지만, 분명 제가 예전에 직접 설계했거나 매일 검산하던 수식들이에요.”</p>
+
+<p>“그래, 네 머리는 까먹었어도 손이 기억하는 거지. 일단 구름 위로 높이 올라가서 숨부터 돌리고, 그 e랑 ln이라는 놈을 뜯어보자고.”</p>
+
+<p>하민은 밤하늘 아래 흔들리는 램프 불빛을 바라보며 조용히 노트를 펼쳤다. 이제 지수함수와 로그함수의 비밀을 풀 차례였다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 15화 핵심 정리 (둔각 변환 · 덧셈정리 · 2배각/반각 공식 · 삼각방정식)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>사분면 부호 (올-싸-탄-코)</strong>: 1사분면(모두 +), 2사분면(<code>sin</code>만 +), 3사분면(<code>tan</code>만 +), 4사분면(<code>cos</code>만 +).</li>
+  <li><strong>둔각 변환 (<code>90° × n ± θ</code>)</strong>: <code>n</code>이 짝수면 함수 유지, 홀수면 변신(<code>sin↔cos</code>, <code>tan→cot</code>). 부호는 <strong>원래 각도의 사분면</strong> 기준으로 결정한다.</li>
+  <li><strong>삼각함수의 덧셈정리</strong>:
+    <ul>
+      <li><code>sin(α ± β) = sin α cos β ± cos α sin β</code></li>
+      <li><code>cos(α ± β) = cos α cos β ∓ sin α sin β</code></li>
+      <li><code>tan(α ± β) = (tan α ± tan β) / (1 ∓ tan α tan β)</code></li>
+    </ul>
+  </li>
+  <li><strong>2배각 · 반각 공식</strong>: <code>sin 2α = 2sin α cos α</code>, <code>cos 2α = cos²α - sin²α</code> / <code>sin²(α/2) = (1 - cos α)/2</code>, <code>cos²(α/2) = (1 + cos α)/2</code>.</li>
+  <li><strong>삼각방정식</strong>: <code>sin²x + cos²x = 1</code>을 이용해 하나의 삼각함수로 통일한 뒤 인수분해로 푼다.</li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제15화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep14.html">← 이전 화 (14화)</a>
+      <a class="btn btn-primary" href="ep16.html">다음 화 (16화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제15화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "교재 p.46 예제 5(1)",
+    "stemHtml": "둔각 <code>sin 150°</code>의 값은?",
+    "choices": [
+      "1/2",
+      "-1/2",
+      "√3/2",
+      "-√3/2"
+    ],
+    "answer": 0,
+    "okMsg": "2사분면 sin 양수, sin(180°-30°) = +sin 30° = 1/2!",
+    "explanationHtml": "<code>90°×2 - 30°</code>(짝수 유지, 2사분면 sin +) → <code>1/2</code>."
+  },
+  {
+    "source": "교재 p.46 예제 5(2)",
+    "stemHtml": "둔각 <code>cos 210°</code>의 값은?",
+    "choices": [
+      "1/2",
+      "-1/2",
+      "√3/2",
+      "-√3/2"
+    ],
+    "answer": 3,
+    "okMsg": "3사분면 cos 음수, cos(180°+30°) = -cos 30° = -√3/2!",
+    "explanationHtml": "<code>90°×2 + 30°</code>(짝수 유지, 3사분면 cos -) → <code>-√3/2</code>."
+  },
+  {
+    "source": "교재 p.46 예제 5(5)",
+    "stemHtml": "둔각 <code>tan 135°</code>의 값은?",
+    "choices": [
+      "1",
+      "-1",
+      "√3",
+      "-√3"
+    ],
+    "answer": 1,
+    "okMsg": "2사분면 tan 음수, -tan 45° = -1!",
+    "explanationHtml": "<code>tan(180° - 45°) = -tan 45° = -1</code>."
+  },
+  {
+    "source": "교재 p.47 예제 7",
+    "stemHtml": "<code>tan α = 1/2</code>, <code>tan β = 1/5</code>일 때 <code>tan(α + β)</code>는?",
+    "choices": [
+      "7/9",
+      "7/10",
+      "9/7",
+      "3/7"
+    ],
+    "answer": 0,
+    "okMsg": "(1/2 + 1/5) / (1 - 1/10) = (7/10)/(9/10) = 7/9!",
+    "explanationHtml": "덧셈정리 <code>(tan α + tan β)/(1 - tan α tan β) = 7/9</code>."
+  },
+  {
+    "source": "교재 p.47 예제 8",
+    "stemHtml": "예각 <code>x</code>에 대해 <code>sin x = 3/5</code>일 때 <code>sin 2x</code>는?",
+    "choices": [
+      "12/25",
+      "24/25",
+      "7/25",
+      "18/25"
+    ],
+    "answer": 1,
+    "okMsg": "cos x = 4/5 → sin 2x = 2(3/5)(4/5) = 24/25!",
+    "explanationHtml": "2배각 공식 <code>sin 2x = 2 sin x cos x = 24/25</code>."
+  },
+  {
+    "source": "교재 p.47 예제 8",
+    "stemHtml": "예각 <code>x</code>에 대해 <code>sin x = 3/5</code>일 때 <code>cos 2x</code>는?",
+    "choices": [
+      "7/25",
+      "-7/25",
+      "24/25",
+      "16/25"
+    ],
+    "answer": 0,
+    "okMsg": "cos²x - sin²x = 16/25 - 9/25 = 7/25!",
+    "explanationHtml": "2배각 공식 <code>cos 2x = cos²x - sin²x = 7/25</code>."
+  },
+  {
+    "source": "교재 p.53 연습 15",
+    "stemHtml": "<code>tan A = 1</code>, <code>tan B = 2</code>일 때 <code>tan(A + B)</code>는?",
+    "choices": [
+      "-3",
+      "3",
+      "-1",
+      "1/3"
+    ],
+    "answer": 0,
+    "okMsg": "(1 + 2)/(1 - 1×2) = 3 / (-1) = -3!",
+    "explanationHtml": "덧셈정리 적용: <code>(1 + 2)/(1 - 2) = -3</code>."
+  },
+  {
+    "source": "교재 p.53 연습 16(1)",
+    "stemHtml": "<code>cos x = 1/3</code>일 때 <code>cos 2x</code>는?",
+    "choices": [
+      "-7/9",
+      "7/9",
+      "-1/9",
+      "2/9"
+    ],
+    "answer": 0,
+    "okMsg": "2cos²x - 1 = 2(1/9) - 1 = -7/9!",
+    "explanationHtml": "<code>cos 2x = 2cos²x - 1 = 2/9 - 1 = -7/9</code>."
+  },
+  {
+    "source": "교재 p.46 예제 4(1)",
+    "stemHtml": "<code>0 ≤ x &lt; 2π</code>에서 <code>2cos²x + 3sin x - 3 = 0</code>의 해가 <strong>아닌</strong> 것은?",
+    "choices": [
+      "π/6",
+      "π/2",
+      "5π/6",
+      "3π/2"
+    ],
+    "answer": 3,
+    "okMsg": "(2sin x - 1)(sin x - 1) = 0 → sin x = 1/2, 1 → π/6, π/2, 5π/6!",
+    "explanationHtml": "<code>3π/2</code>는 <code>sin x = -1</code>이므로 해가 아닙니다."
+  },
+  {
+    "source": "교재 p.47 개념",
+    "stemHtml": "반각 공식 <code>sin²(α/2)</code>을 바르게 나타낸 것은?",
+    "choices": [
+      "(1 - cos α)/2",
+      "(1 + cos α)/2",
+      "(1 - sin α)/2",
+      "(1 + sin α)/2"
+    ],
+    "answer": 0,
+    "okMsg": "sin²(α/2) = (1 - cos α)/2, cos²(α/2) = (1 + cos α)/2!",
+    "explanationHtml": "<code>cos α = 1 - 2sin²(α/2)</code>에서 이항하면 <code>(1 - cos α)/2</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

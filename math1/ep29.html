@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제29화 겉미분 × 속미분, 연쇄법칙의 사슬 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="29">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제29화 · 4막. 순간의 기울기, 미분의 칼날</span>
+      <h1>제29화. 겉미분 × 속미분, 연쇄법칙의 사슬</h1>
+      <p class="ep-subtitle">합성함수의 미분법 (연쇄법칙 Chain Rule · 머신러닝 역전파 핵심)</p>
+    </header>
+
+    <article class="story-card">
+<p>빗줄기가 석조 다리 난간을 타고 쉴 새 없이 떨어져 내렸다. 어둠 속 아치 아래에서 셀린 바르도가 작은 휴대용 랜턴의 덮개를 살짝 열자, 노란 불빛 아래 중앙 길드 1급 기밀 원장의 붉은 인장이 선명하게 드러났다.</p>
+
+<p>“감사관님…… 정말 이걸 저한테 주셔도 괜찮은 겁니까?” 하민이 놀란 눈으로 원장을 내려다보았다.</p>
+
+<p>“나는 베르나르 크로스 수석님의 제자이기 이전에, 천문항해 길드의 원칙을 지키는 감사관입니다.” 셀린의 목소리는 낮았지만 흔들림이 없었다. “지난주부터 본부 서고에 남아 있던 세레나데 호의 원본 설계 기록을 혼자 재검산했습니다. 그리고 며칠 전 밤, 이 한 줄을 발견하고 나서야 모든 걸 깨달았죠. 크로스 수석님은 단순한 실수를 덮은 게 아니라, ‘합성함수의 미분법’에서 속미분을 의도적으로 삭제해 폭발 위험을 3분의 1로 축소 조작했습니다.”</p>
+
+<p>셀린이 원장의 한 페이지를 펼쳐 하민 앞에 내밀었다. 거기에는 세레나데 호의 연쇄 터빈 압력식 y = sin(3x + 2)와, 그 옆에 크로스의 필체로 적힌 거짓 미분값 ‘y' = cos(3x + 2)’가 선명하게 찍혀 있었다.</p>
+
+<p>하민의 눈이 번쩍 뜨였다. “아니, sin(3x + 2)를 미분했는데 뒤에 곱해야 할 속미분 3을 통째로 날려 버렸군요!!”</p>
+
+<p>“맞습니다. 그 ‘3’ 하나를 지워 버린 탓에, 실제 기낭에 가해지는 순간 진동 변화율이 안전 기준의 세 배를 넘었다는 사실이 은폐된 겁니다.” 셀린이 원장을 하민에게 건네며 말했다. “내일 2차 공청회에서 크로스 수석님은 온갖 겹겹이 쌓인 합성함수를 쏟아내며 당신을 흔들려 할 겁니다. 여기서 한 번이라도 막히면 이 원본 로그의 증거 능력까지 의심받게 됩니다. 지금 이 자리에서 연쇄법칙의 모든 유형을 완벽히 점검해 두십시오.”</p>
+
+<p>하민은 우비 아래서 《백지 노트》를 꺼내 돌벽에 기대어 펼쳤다. “연쇄법칙—영어로 체인 룰은 톱니바퀴 세 개가 맞물려 돌아가는 것과 똑같죠! 입력 기어 x가 1바퀴 돌 때 중간 기어 u가 du/dx배 돌고, 중간 기어 u가 1바퀴 돌 때 최종 출력 기어 y가 dy/du배 돈다면, 결국 x가 1바퀴 돌 때 y는 두 배율을 곱한 만큼 돌아갑니다.”</p>
+
+<p>dy / dx = (dy / du) × (du / dx)</p>
+<p>y = f(g(x)) → y' = f'(g(x)) · g'(x)</p>
+
+<p>“한마디로 ‘겉미분 × 속미분’이죠!” 하민이 원장 속의 조작된 식 y = sin(3x + 2)를 다시 짚었다. “바깥 껍질은 sin(u), 안쪽 알맹이는 u = 3x + 2예요. 먼저 겉껍질 sin을 미분하면 cos(3x + 2), 그리고 반드시 안쪽 알맹이 (3x + 2)를 미분한 값 3을 뒤에 곱해 줘야 합니다! 그래서 진짜 도함수는 3 cos(3x + 2)예요. 나중에 머신러닝에서 깊은 신경망의 오차를 출력층에서 입력층까지 거꾸로 되돌려 학습시키는 ‘오류 역전파’도 바로 이 연쇄법칙을 줄줄이 곱하는 원리 그대로죠.”</p>
+
+<p>셀린이 고개를 끄덕이며 원장 다음 장의 복합식 다섯 개를 차례로 가리켰다. “그렇다면 원장에 기록된 나머지 다섯 가지 합성 구조도 지금 즉시 검산해 보십시오.”</p>
+
+<p>검산 ① 거듭제곱 합성: y = (x³ + 2x)^(5/2)</p>
+<p>“겉껍질은 u^(5/2), 속알맹이는 u = x³ + 2x! 겉미분으로 지수 5/2를 내리고 1을 빼면 (5/2)(x³ + 2x)^(3/2), 여기에 속미분 (3x² + 2)를 곱하면 끝!”</p>
+<p>y' = (5/2)(x³ + 2x)^(3/2) · (3x² + 2)</p>
+
+<p>검산 ② 삼각함수 거듭제곱: y = cos⁵x</p>
+<p>“cos⁵x는 사실 (cos x)⁵이에요! 겉껍질이 5제곱, 속알맹이가 cos x죠. 겉미분은 5(cos x)⁴, 속미분은 (cos x)' = -sin x! 둘을 곱하면……”</p>
+<p>y' = -5 cos⁴x sin x!</p>
+
+<p>검산 ③ 자연로그 합성: y = ln(x² + 5)</p>
+<p>“ln(u)의 겉미분은 1/u, 거기에 속미분 (x² + 5)' = 2x를 곱해요! 즉 (ln f(x))' = f'(x) / f(x)라는 초특급 공식이 나옵니다. 분모에 원래 식, 분자에 그 미분식!”</p>
+<p>y' = 2x / (x² + 5)!</p>
+
+<p>검산 ④ 자연지수 합성: y = e^(tan x) 와 y = e^(-x²)</p>
+<p>“e^u는 겉미분해도 e^u 그대로! 거기에 지수 자리에 있던 속알맹이 tan x의 미분 sec²x를 곱하면 e^(tan x) · sec²x! 똑같이 머신러닝 가우시안 종 모양 곡선에 나오는 e^(-x²)도 겉미분 e^(-x²)에 속미분 (-2x)를 곱해서 -2x · e^(-x²)가 됩니다!”</p>
+
+<p>“루트 합성 √(4 - x²)는 어떻습니까?” 셀린이 연달아 물었다.</p>
+
+<p>“어제 배운 (√u)' = 1/(2√u)를 겉미분으로 쓰고, 속알맹이 (4 - x²)의 미분 (-2x)를 곱해요! 그러면 (-2x) / (2√(4 - x²))에서 2가 약분되어 -x / √(4 - x²)가 됩니다!”</p>
+
+<p>검산 ⑤ 3중 합성 양파 껍질: y = sin(cos(tan x))</p>
+<p>“겹이 세 개여도 겁먹을 필요 없어요! 양파 껍질을 바깥에서 안쪽으로 한 겹씩 벗기며 줄줄이 곱하면 됩니다!”</p>
+<p>1겹 겉미분(sin): cos(cos(tan x))</p>
+<p>2겹 중간미분(cos): × (-sin(tan x))</p>
+<p>3겹 속미분(tan): × sec²x</p>
+<p>최종: y' = -cos(cos(tan x)) · sin(tan x) · sec²x!</p>
+
+<p>셀린이 랜턴 불빛 아래 하민의 노트를 확인하더니, 처음으로 아주 희미하게 안도의 숨을 내쉬었다. “단 하나의 부호 실수도 없군요. 유하민 서기, 당신이라면 내일 공청회에서 크로스 수석님의 거짓 계산을 무너뜨릴 수 있을 겁니다.”</p>
+
+<p>“감사관님도 내일 공청회에 나오시는 겁니까?”</p>
+
+<p>“나는 감사관석에 앉아 있을 겁니다. 내가 직접 증언대에 서면 크로스 수석님이 절차 위반으로 공청회 자체를 무효화하려 들 테니까요.” 셀린이 우산을 고쳐 잡으며 어둠 속으로 한 발 물러섰다. “대신 하나만 더 경고하죠. 크로스 수석님의 최후 방패는 이 원장 마지막 장에 적힌 ‘로그 미분법’과 ‘음함수 미분법’입니다. xˣ처럼 밑과 지수에 모두 x가 들어간 괴물 함수와, x³ + y³ = 9처럼 y가 숨어 있는 음함수 곡선이죠. 내일 아침 10시 전까지 그 두 가지만 마저 뚫어 오십시오.”</p>
+
+<p>셀린은 검은 우산 아래로 모습을 감춘 채 빗속으로 조용히 사라졌다. 하민은 품에 안은 1급 기밀 원본 로그의 묵직한 무게를 느끼며 다리 위로 올라왔다. 어둠 속에서 대기하던 마담 델라의 경호원들이 고개를 끄덕이며 하민의 뒤를 호위했다.</p>
+
+<p>창고로 돌아온 하민이 젖은 우비를 벗으며 1급 기밀 원본 로그를 작업대 위에 올려놓자, 기다리던 도혁과 델라가 동시에 자리에서 벌떡 일어났다.</p>
+
+<p>“하민아! 무사히 돌아왔구나! 세상에, 저 붉은 길드 봉인이 찍힌 검은 책이 진짜 세레나데 호 원본 로그야?!” 도혁이 눈을 휘둥그레 떴다.</p>
+
+<p>“네, 아저씨! 셀린 감사관이 직접 넘겨줬어요. 크로스가 연쇄법칙에서 속미분 3을 고의로 삭제해 폭발 속도를 3분의 1로 축소 조작한 결정적 증거가 여기 그대로 찍혀 있습니다!”</p>
+
+<p>델라가 황동 돋보기 안경을 코끝으로 내리며 원장을 훑어보더니 낮게 휘파람을 불었다. “어머나, 저 깐깐한 셀린 바르도가 결국 스승 등에 칼을 꽂았네? 하긴, 수학 하는 사람이 수식 위조를 눈뜨고 못 넘기지.”</p>
+
+<p>“아저씨, 아직 쉴 틈이 없어요!” 하민이 원장 맨 마지막 장을 펼치며 새벽 시계를 올려다보았다. “셀린 감사관이 경고했어요. 내일 2차 공청회에서 크로스가 최후의 방패로 꺼낼 두 가지—‘로그 미분법’과 ‘음함수 미분법’만 오늘 새벽 안에 뚫어 내면, 내일 오전 10시 공청회는 우리 완승입니다!”</p>
+
+<p>“좋아! 커피 한 주전자 더 끓여 와, 마담 델라! 오늘 밤엔 두 눈 부릅뜨고 그 마지막 두 개까지 씹어 먹어 버리자고! 그전에 나도 방금 배운 연쇄법칙 하나만 직접 해 볼게. f(x) = (x² + 1)⁵의 x = 1에서의 미분값 f'(1)!”</p>
+
+<p>도혁이 펜을 들고 힘차게 적었다. “겉미분은 5(x² + 1)⁴, 속미분은 2x! 둘이 곱하면 10x(x² + 1)⁴! 여기에 x = 1을 넣으면 10 × 1 × 2⁴ = 10 × 16 = 160!! 어때, 하민아? 이제 나도 겉미분 곱하기 속미분은 눈 감고도 한다!”</p>
+
+<p>하민이 환하게 웃으며 고개를 끄덕였다. 빗소리가 잦아드는 새벽 창고 안에서, 세 사람의 마지막 밤샘 준비가 뜨겁게 타올랐다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 29화 핵심 정리 (합성함수의 미분법 (연쇄법칙 Chain Rule · 머신러닝 역전파 핵심))</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>합성함수의 미분법 (연쇄법칙 · Chain Rule)</strong>:
+    <br><strong><code>dy/dx = (dy/du) · (du/dx)</code></strong>, 즉 <strong><code>(f(g(x)))' = f'(g(x)) · g'(x)</code></strong> (겉미분 × 속미분!).
+  </li>
+  <li><strong>자주 쓰는 합성 미분 패턴</strong>:
+    <ul>
+      <li><code>(f(x)<sup>n</sup>)' = n·(f(x))<sup>n-1</sup> · f'(x)</code></li>
+      <li><code>(e<sup>f(x)</sup>)' = e<sup>f(x)</sup> · f'(x)</code></li>
+      <li><code>(ln f(x))' = f'(x) / f(x)</code></li>
+    </ul>
+  </li>
+  <li><strong>전공 연결</strong>: 딥러닝(머신러닝)에서 출력층의 오차를 은닉층·입력층 가중치로 거꾸로 전파하는 <strong>오류 역전파(Backpropagation)</strong>의 수학적 본질이 바로 연쇄법칙이다.</li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제29화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep28.html">← 이전 화 (28화)</a>
+      <a class="btn btn-primary" href="ep30.html">다음 화 (30화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제29화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.29 핵심",
+    "stemHtml": "합성함수 <code>y = f(g(x))</code>의 미분 공식(연쇄법칙)은?",
+    "choices": [
+      "f'(g'(x))",
+      "f'(g(x)) · g'(x)",
+      "f'(x) · g'(x)",
+      "f'(g(x)) + g'(x)"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 × 속미분! 바깥 껍질 먼저 미분하고 안쪽 알맹이 미분을 곱한다!",
+    "explanationHtml": "<code>[f(g(x))]' = f'(g(x)) · g'(x)</code>입니다. 딥러닝 역전파의 핵심 원리이기도 합니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "<code>y = (3x + 2)<sup>4</sup></code>를 미분하면?",
+    "choices": [
+      "4(3x + 2)³",
+      "12(3x + 2)³",
+      "3(3x + 2)³",
+      "4(3x)³"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 4(3x+2)³ × 속미분 3 = 12(3x + 2)³!",
+    "explanationHtml": "괄호 안 <code>3x + 2</code>의 속미분 <code>3</code>을 반드시 곱해야 합니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "<code>y = sin(5x)</code>를 미분하면?",
+    "choices": [
+      "cos(5x)",
+      "5 cos(5x)",
+      "-5 cos(5x)",
+      "5 sin(5x)"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 cos(5x) × 속미분 5 = 5 cos(5x)!",
+    "explanationHtml": "<code>(sin u)'·u' = cos(5x)·5 = 5 cos(5x)</code>입니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "<code>y = e<sup>2x+1</sup></code>를 미분하면?",
+    "choices": [
+      "e^(2x+1)",
+      "2e^(2x+1)",
+      "(2x+1)e^(2x)",
+      "2e^(2x)"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 e^(2x+1) × 속미분 2 = 2e^(2x+1)!",
+    "explanationHtml": "지수 자리 <code>2x + 1</code>의 속미분 <code>2</code>가 앞으로 나옵니다."
+  },
+  {
+    "source": "EP.29 핵심",
+    "stemHtml": "<code>y = ln(x² + 1)</code>를 미분하면?",
+    "choices": [
+      "1 / (x² + 1)",
+      "2x / (x² + 1)",
+      "2 / (x² + 1)",
+      "x / (x² + 1)"
+    ],
+    "answer": 1,
+    "okMsg": "[ln f(x)]' = f'(x) / f(x) = 2x / (x² + 1)!",
+    "explanationHtml": "겉미분 <code>1/(x² + 1)</code>에 속미분 <code>2x</code>를 곱해 <code>2x/(x² + 1)</code>입니다."
+  },
+  {
+    "source": "EP.29 핵심",
+    "stemHtml": "<code>y = √(x² + 3)</code>를 미분하면?",
+    "choices": [
+      "1 / [2√(x² + 3)]",
+      "x / √(x² + 3)",
+      "2x / √(x² + 3)",
+      "x / [2√(x² + 3)]"
+    ],
+    "answer": 1,
+    "okMsg": "1/[2√(x²+3)] × 2x → 2가 약분되어 x / √(x² + 3)!",
+    "explanationHtml": "겉미분 <code>1/[2√(x²+3)]</code> × 속미분 <code>2x</code> = <code>x/√(x² + 3)</code>입니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "<code>y = cos²(x)</code>를 미분하면?",
+    "choices": [
+      "2 cos x",
+      "-2 sin x cos x",
+      "2 sin x cos x",
+      "-sin² x"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 2 cos x × 속미분 (-sin x) = -2 sin x cos x!",
+    "explanationHtml": "<code>(u²)'·u' = 2 cos x · (-sin x) = -2 sin x cos x = -sin(2x)</code>입니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "<code>y = e<sup>-x²</sup></code>를 미분하면?",
+    "choices": [
+      "-2x·e^(-x²)",
+      "2x·e^(-x²)",
+      "-e^(-x²)",
+      "-x²·e^(-x²-1)"
+    ],
+    "answer": 0,
+    "okMsg": "겉미분 e^(-x²) × 속미분 (-2x) = -2x·e^(-x²)!",
+    "explanationHtml": "정규분포 종 모양 곡선의 도함수 형태입니다. 속미분 <code>(-x²)' = -2x</code>를 곱합니다."
+  },
+  {
+    "source": "EP.29 핵심",
+    "stemHtml": "라이프니츠 표기법에서 <code>dy/du = 3</code>, <code>du/dx = 5</code>일 때 <code>dy/dx</code>의 값은?",
+    "choices": [
+      "8",
+      "15",
+      "3/5",
+      "5/3"
+    ],
+    "answer": 1,
+    "okMsg": "연쇄법칙: (dy/du)·(du/dx) = 3 × 5 = 15!",
+    "explanationHtml": "톱니바퀴 기어비처럼 변화율을 곱하면 <code>dy/dx = 3 × 5 = 15</code>입니다."
+  },
+  {
+    "source": "EP.29 기초",
+    "stemHtml": "시그모이드 함수 <code>σ(x) = 1 / (1 + e<sup>-x</sup>)</code>의 도함수 <code>σ'(x)</code>를 간단히 나타내면?",
+    "choices": [
+      "σ(x)[1 - σ(x)]",
+      "1 - σ(x)",
+      "σ(x)²",
+      "-σ(x)[1 - σ(x)]"
+    ],
+    "answer": 0,
+    "okMsg": "머신러닝 필수 공식: σ'(x) = σ(x)(1 - σ(x))!",
+    "explanationHtml": "<code>(1 + e<sup>-x</sup>)<sup>-1</sup></code>을 연쇄법칙으로 미분하면 <code>e<sup>-x</sup>/(1 + e<sup>-x</sup>)² = σ(x)(1 - σ(x))</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

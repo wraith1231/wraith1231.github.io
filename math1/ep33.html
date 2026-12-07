@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제33화 미분 쉬운 놈과 적분 쉬운 놈 나누기 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="33">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제33화 · 5막. 넓이의 복원과 다변수의 문</span>
+      <h1>제33화. 미분 쉬운 놈과 적분 쉬운 놈 나누기</h1>
+      <p class="ep-subtitle">부분적분법(로다삼지) · ln x 적분 · 순환 부분적분</p>
+    </header>
+
+    <article class="story-card">
+<p>번개가 3차 기압 방벽의 쇠사슬 아치를 내리치며 눈부신 섬광을 터뜨렸다. 방벽 안쪽에서 마담 델라의 상단 기함 골든 로즈 호가 거센 돌풍에 돛대가 부러진 채 위태롭게 기우뚱거리고 있었다. 도혁이 조타륜을 꽉 잡은 채 외쳤다.</p>
+
+<p>“하민아! 저기 골든 로즈 호가 5분도 못 버텨! 어서 3차 방벽 암호—부분적분인지 뭔지 시작해!”</p>
+
+<p>“네, 아저씨! 부분적분법은 곱의 미분법 한 줄에서 바로 태어나요!” 하민이 셀린이 메모해 준 곱의 미분법 아래에 이항 한 줄을 보탰다.</p>
+
+<p>(f(x) · g(x))' = f'(x)g(x) + f(x)g'(x)</p>
+<p>양변을 적분: f(x)g(x) = ∫ f'(x)g(x) dx + ∫ f(x)g'(x) dx</p>
+<p>이항 정리: ∫ f'(x)g(x) dx = f(x)g(x) - ∫ f(x)g'(x) dx</p>
+
+<p>“아저씨, 모양만 보면 헷갈리니까 아주 쉬운 리듬으로 외워요! ‘그대로 적분 빼기 인테그랄 미분 적분’—줄여서 ‘그적 마이너스 미적’! 두 함수 중 하나는 그대로 두고 미분할 놈 g(x), 다른 하나는 적분할 놈 f'(x)로 역할을 딱 나누는 겁니다!”</p>
+
+<p>도혁이 고개를 갸웃거렸다. “잠깐, 둘 중에 누구를 미분할 놈으로 잡고 누구를 적분할 놈으로 잡아야 해? 잘못 고르면 식이 더 끔찍해질 거 아냐?”</p>
+
+<p>“그래서 존재하는 전설의 네 글자 암호가 바로 ‘로-다-삼-지’예요!” 셀린이 붉은 만년필로 네 글자를 굵게 적으며 설명했다. “로그함수, 다항함수, 삼각함수, 지수함수 순서입니다. 왼쪽인 로그·다항에 가까울수록 ‘미분할 놈’으로 잡고, 오른쪽인 삼각·지수에 가까울수록 ‘적분할 놈’으로 잡으면 99퍼센트 깔끔하게 풀립니다! 왜냐하면 로그는 미분하면 1/x로 변하고, 다항식은 미분하면 차수가 줄어 사라지기 때문이죠.”</p>
+
+<p>“로, 다, 삼, 지!! 왼쪽이 미분, 오른쪽이 적분!!” 도혁이 단숨에 외우고는 계기판의 첫 번째 암호를 가리켰다. “그럼 1번 암호 ∫ [0 → π/2] x cos x dx는 다항 x가 왼쪽, 삼각 cos x가 오른쪽이니까 x를 미분하고 cos x를 적분하면 되겠네?!”</p>
+
+<p>“100점이에요, 아저씨!! 바로 ‘그적 - 미적’ 굴려 볼게요!” 하민이 거침없이 적었다.</p>
+<p>미분할 놈 g(x) = x → g'(x) = 1</p>
+<p>적분할 놈 f'(x) = cos x → f(x) = sin x</p>
+<p>∫ [0 → π/2] x cos x dx = [ x sin x ] [0 → π/2] - ∫ [0 → π/2] (1 · sin x) dx</p>
+<p>= (π/2 × 1 - 0) - [ -cos x ] [0 → π/2]</p>
+<p>= π/2 - (0 - (-1)) = π/2 - 1!</p>
+
+<p>“두 번째 암호는 조금 특이해요! ∫ [1 → e] ln x dx—어? 함수가 ln x 혼자밖에 없는데요?” 하민이 씩 웃었다. “이럴 땐 앞에 투명하게 숨어 있는 숫자 1을 꺼내서 ‘1 × ln x’로 보는 거예요! 로-다-삼-지에서 로그 ln x가 미분할 놈, 상수 1이 적분할 놈!”</p>
+
+<p>g(x) = ln x → g'(x) = 1/x, f'(x) = 1 → f(x) = x</p>
+<p>∫ [1 → e] 1 · ln x dx = [ x ln x ] [1 → e] - ∫ [1 → e] (x · (1/x)) dx</p>
+<p>= (e · 1 - 1 · 0) - ∫ [1 → e] 1 dx = e - [ x ] [1 → e] = e - (e - 1) = 1!</p>
+
+<p>“와!! 부정적분 공식 ∫ ln x dx = x ln x - x + C가 투명한 숫자 1을 곱해서 부분적분 한 번 한 결과였네!!” 도혁이 감탄하며 세 번째 암호 ∫ [1 → e] x ln x dx를 가리켰다. “이것도 로그 ln x가 다항 x보다 왼쪽이니까, ln x를 미분하고 x를 적분해서 (1/2)x²으로 만들면 되겠지?”</p>
+
+<p>“정확해요, 아저씨!!”</p>
+<p>∫ [1 → e] x ln x dx = [ (1/2)x² ln x ] [1 → e] - ∫ [1 → e] (1/2)x² · (1/x) dx</p>
+<p>= (1/2)e² - (1/2) ∫ [1 → e] x dx = (1/2)e² - [ (1/4)x² ] [1 → e]</p>
+<p>= (1/2)e² - ((1/4)e² - 1/4) = (1/4)(e² + 1)!</p>
+
+<p>“잠깐, 하민아! 만약 다항식이 x가 아니라 x²처럼 제곱이면 어떡해? 예를 들어 ∫ [0 → 1] x² e^(2x) dx 같은 거!” 도혁이 보조 암호를 가리키며 물었다.</p>
+
+<p>“x²은 한 번 미분하면 2x, 두 번 미분하면 2, 세 번 미분하면 0으로 사라지니까 부분적분을 그냥 두 번 연속으로 쓰면 돼요! 첫 번째에서 (1/2)x² e^(2x) - ∫ x e^(2x) dx가 나오고, 뒤의 ∫ x e^(2x) dx를 한 번 더 부분적분하면 (1/2)x e^(2x) - (1/4)e^(2x)! 정리하면 [(1/2)x² e^(2x) - (1/2)x e^(2x) + (1/4)e^(2x)] [0 → 1] = ((1/2)e² - (1/2)e² + (1/4)e²) - (1/4) = (1/4)(e² - 1)입니다!”</p>
+
+<p>“이야, 1 대입했을 때 앞의 두 항이 (1/2)e² - (1/2)e²로 싹 지워지네! 차수가 2차면 부분적분 두 번, 3차면 세 번 돌리면 무조건 끝나는구나!”</p>
+
+<p>셀린이 네 개의 해제 값을 입력하자 3차 방벽의 철문이 절반 넘게 열렸다. 하지만 마지막 다섯 번째 자물쇠—크로스가 자부하던 최종 순환 함정 I = ∫ eˣ sin 2x dx가 붉게 경고등을 울렸다.</p>
+
+<p>“조심하십시오, 유하민 서기!” 셀린이 외쳤다. “지수 eˣ와 삼각 sin 2x는 몇 번을 미분하고 적분해도 절대 차수가 줄어 사라지지 않고 영원히 돌고 돕니다!”</p>
+
+<p>“알아요! 영원히 돌고 돈다는 건, 딱 두 번만 부분적분을 하면 원래 식 I가 똑같이 다시 튀어나온다는 뜻이잖아요! 그럼 방정식 이항으로 I를 구해 버리면 끝입니다!!” 하민이 맹렬한 속도로 두 번의 부분적분을 연달아 전개했다.</p>
+
+<p>I = ∫ eˣ sin 2x dx — g = sin 2x 미분, f' = eˣ 적분</p>
+<p>1차 부분적분: I = eˣ sin 2x - ∫ eˣ (2 cos 2x) dx = eˣ sin 2x - 2 ∫ eˣ cos 2x dx</p>
+<p>2차 부분적분 — 뒤 적분에서 g = cos 2x 미분 → -2 sin 2x, f' = eˣ 적분:</p>
+<p>∫ eˣ cos 2x dx = eˣ cos 2x - ∫ eˣ (-2 sin 2x) dx = eˣ cos 2x + 2I</p>
+<p>1차 식에 대입: I = eˣ sin 2x - 2(eˣ cos 2x + 2I) = eˣ sin 2x - 2eˣ cos 2x - 4I!</p>
+
+<p>“보세요!! 오른쪽에 -4I가 나타났어요! 이걸 왼쪽으로 이항하면 I + 4I = 5I가 됩니다!! 양변을 5로 나누면 끝!!”</p>
+
+<p>5I = eˣ(sin 2x - 2 cos 2x)</p>
+<p>I = (1/5) eˣ(sin 2x - 2 cos 2x) + C!</p>
+
+<p>“이항으로 무한 루프를 끊어 버렸어!!” 도혁이 주먹을 불끈 쥐며 환호했다. 셀린이 마지막 해제 코드를 입력하자 3차 기압 방벽이 완전히 활짝 열렸다! 마담 델라의 상단 기함 골든 로즈 호가 안도의 기적을 길게 울리며 폭풍 바깥 안전 해역으로 무사히 빠져나갔다.</p>
+
+<p>“전원 구출 완료!! 다섯 척 전부 살렸어!!” 마담 델라가 두 눈을 반짝이며 하민과 도혁의 등을 힘껏 두드렸다. “이 은혜는 자유상단 연합 전체가 평생 기억할 거야! 지금 당장 무선으로 대륙 자유상단 전체에 중앙 길드의 폭거와 너희들의 활약을 쏴 버렸어! 루베크와 베르겐의 자유상단 선박들이 전부 이쪽으로 지원 출항하고 있대!”</p>
+
+<p>하지만 안도할 틈도 없이, 폭풍 한가운데 떠 있던 크로스의 거대한 은빛 기함이 관문 중앙 코어 위로 이동하며 붉은 비상 점화 빛을 내뿜기 시작했다. 무전기 너머로 크로스의 광기 어린 목소리가 울렸다.</p>
+
+<p>“어차피 내 독점이 끝났다면, 이 관문 코어와 함께 모든 항로를 영원히 닫아 버리겠다! 삼각치환과 유리함수 부분분수 방벽까지 뚫고 들어와 보아라!!”</p>
+
+<p>하민은 창밖의 붉은 코어 제어탑을 노려보며 노트 다음 장을 펼쳤다. 이제 적분의 마지막 두 관문—삼각치환법과 유리함수 적분—을 돌파해 크로스의 폭주를 막을 차례였다. 도혁이 보일러 증기 밸브를 끝까지 열어젖히며 외쳤다. “알바트로스 호, 관문 코어 제어탑으로 전속력 돌진한다!!” 거친 폭풍을 가르는 고물 비행선의 프로펠러 소리가 그 어느 때보다 우렁차게 울려 퍼졌다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 33화 핵심 정리 (부분적분법(로다삼지) · ln x 적분 · 순환 부분적분)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>부분적분법 (곱의 미분법 역산)</strong>: <strong><code>∫ f'(x)g(x) dx = f(x)g(x) - ∫ f(x)g'(x) dx</code></strong> (그적 - 미적).</li>
+  <li><strong>함수 선택 우선순위 (로-다-삼-지)</strong>: <code>로그 → 다항 → 삼각 → 지수</code> 순으로 왼쪽을 미분할 함수 <code>g</code>, 오른쪽을 적분할 함수 <code>f'</code>으로 선택한다.</li>
+  <li><strong>필수 암기 결과</strong>: <code>∫ ln x dx = x ln x - x + C</code> (<code>1 × ln x</code>로 보고 부분적분).</li>
+  <li><strong>순환 부분적분</strong>: <code>∫ e<sup>ax</sup> sin bx dx</code> 꼴은 부분적분을 2회 적용해 원래 식 <code>I</code>가 다시 나타나면 좌변으로 이항해 푼다.</li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제33화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep32.html">← 이전 화 (32화)</a>
+      <a class="btn btn-primary" href="ep34.html">다음 화 (34화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제33화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.33 핵심",
+    "stemHtml": "부분적분법 공식 <code>∫ u dv</code>로 올바른 것은?",
+    "choices": [
+      "u·v + ∫ v du",
+      "u·v - ∫ v du",
+      "u'·v - ∫ u·v' dx",
+      "u·v / ∫ v du"
+    ],
+    "answer": 1,
+    "okMsg": "그적 - ∫ 미적! u·v - ∫ v du!",
+    "explanationHtml": "곱의 미분법 <code>(uv)' = u'v + uv'</code>의 양변을 적분해 이항하면 <code>∫ u dv = uv - ∫ v du</code>입니다."
+  },
+  {
+    "source": "EP.33 핵심",
+    "stemHtml": "부분적분에서 미분할 함수 <code>u</code>를 고르는 우선순위 기억법은?",
+    "choices": [
+      "지삼다로",
+      "로다삼지 (로그·다항·삼각·지수)",
+      "다로삼지",
+      "삼지다로"
+    ],
+    "answer": 1,
+    "okMsg": "로(로그) > 다(다항) > 삼(삼각) > 지(지수) 순으로 u(미분 쪽)에 배치!",
+    "explanationHtml": "로그·다항함수는 미분할수록 단순해지고, 삼각·지수함수는 적분해도 형태가 유지되므로 <strong>로다삼지</strong> 순서를 씁니다."
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "<code>∫ x·e<sup>x</sup> dx</code>를 부분적분할 때 <code>u</code>와 <code>dv</code>로 가장 알맞은 선택은?",
+    "choices": [
+      "u = e^x, dv = x dx",
+      "u = x, dv = e^x dx",
+      "u = x·e^x, dv = dx",
+      "u = 1, dv = x·e^x dx"
+    ],
+    "answer": 1,
+    "okMsg": "다항(x)이 지수(e^x)보다 앞! u = x(미분하면 1), dv = e^x dx!",
+    "explanationHtml": "<code>u = x</code>로 잡으면 <code>du = dx</code>로 차수가 사라집니다."
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "부분적분으로 <code>∫ x·e<sup>x</sup> dx</code>를 계산한 결과는?",
+    "choices": [
+      "x·e^x + e^x + C",
+      "x·e^x - e^x + C",
+      "e^x + C",
+      "(x²/2)·e^x + C"
+    ],
+    "answer": 1,
+    "okMsg": "x·e^x - ∫ e^x dx = (x - 1)e^x + C!",
+    "explanationHtml": "<code>uv - ∫ v du = xe<sup>x</sup> - ∫ e<sup>x</sup> dx = xe<sup>x</sup> - e<sup>x</sup> + C</code>입니다."
+  },
+  {
+    "source": "EP.33 핵심",
+    "stemHtml": "부분적분으로 <code>∫ ln x dx</code>를 계산한 결과는?",
+    "choices": [
+      "1/x + C",
+      "x ln x + x + C",
+      "x ln x - x + C",
+      "x ln x + C"
+    ],
+    "answer": 2,
+    "okMsg": "1·ln x로 보고 u = ln x, dv = 1 dx → x ln x - ∫ 1 dx = x ln x - x + C!",
+    "explanationHtml": "숨어 있는 <code>1</code>을 <code>dv</code>로 두면 <code>x ln x - ∫ x·(1/x) dx = x ln x - x + C</code>입니다."
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "<code>∫ x·cos x dx</code>를 부분적분으로 계산하면?",
+    "choices": [
+      "x sin x + cos x + C",
+      "x sin x - cos x + C",
+      "-x sin x + cos x + C",
+      "x cos x + sin x + C"
+    ],
+    "answer": 0,
+    "okMsg": "u = x, dv = cos x dx → x sin x - ∫ sin x dx = x sin x + cos x + C!",
+    "explanationHtml": "<code>-∫ sin x dx = -(-cos x) = +cos x</code> 부호에 주의하세요!"
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "<code>∫ x·sin x dx</code>를 부분적분으로 계산하면?",
+    "choices": [
+      "x cos x + sin x + C",
+      "-x cos x + sin x + C",
+      "-x cos x - sin x + C",
+      "x cos x - sin x + C"
+    ],
+    "answer": 1,
+    "okMsg": "u = x, dv = sin x dx → -x cos x - ∫(-cos x) dx = -x cos x + sin x + C!",
+    "explanationHtml": "<code>v = -cos x</code>이므로 <code>-x cos x + ∫ cos x dx = -x cos x + sin x + C</code>입니다."
+  },
+  {
+    "source": "EP.33 핵심",
+    "stemHtml": "<code>∫ e<sup>x</sup> sin x dx</code>처럼 부분적분을 두 번 하면 원래 적분 <code>I</code>가 다시 나타나는 유형의 해법은?",
+    "choices": [
+      "무한히 계속 적분한다",
+      "우변의 -I를 좌변으로 이항해 2I = ... 로 푼다",
+      "치환적분으로 바꾼다",
+      "적분이 불가능하다"
+    ],
+    "answer": 1,
+    "okMsg": "순환 부분적분(부메랑 기법): -I를 좌변으로 넘겨 2I를 만든 뒤 2로 나누기!",
+    "explanationHtml": "두 번 부분적분하면 <code>I = e<sup>x</sup>(sin x - cos x) - I</code>가 되어 <code>I = (1/2)e<sup>x</sup>(sin x - cos x) + C</code>로 풀립니다."
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> x·e<sup>x</sup> dx</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "e",
+      "e - 1"
+    ],
+    "answer": 1,
+    "okMsg": "[(x - 1)e^x]₀¹ = 0 - (-1)·1 = 1!",
+    "explanationHtml": "<code>(1 - 1)e<sup>1</sup> - (0 - 1)e<sup>0</sup> = 0 - (-1) = 1</code>입니다."
+  },
+  {
+    "source": "EP.33 기초",
+    "stemHtml": "정적분 <code>∫<sub>1</sub><sup>e</sup> ln x dx</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "e",
+      "e - 1"
+    ],
+    "answer": 1,
+    "okMsg": "[x ln x - x]₁ᵉ = (e·1 - e) - (1·0 - 1) = 0 - (-1) = 1!",
+    "explanationHtml": "<code>(e - e) - (0 - 1) = 1</code>로 놀랍게도 딱 <code>1</code>이 나옵니다!"
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

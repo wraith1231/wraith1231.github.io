@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제30화 지수를 바닥으로 끌어내리는 로그 미분 — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="30">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제30화 · 4막. 순간의 기울기, 미분의 칼날</span>
+      <h1>제30화. 지수를 바닥으로 끌어내리는 로그 미분</h1>
+      <p class="ep-subtitle">로그 미분법(f(x)^g(x)) · 음함수 미분법 · 2차 공청회 결전</p>
+    </header>
+
+    <article class="story-card">
+<p>2차 공청회 당일 오전 10시, 루베크 자유도시 의회 대회의장은 1차 때보다 두 배는 더 많은 방청객과 기자들로 발 디딜 틈이 없었다. 감사관석에 앉은 셀린 바르도는 손에 쥔 붉은 만년필을 내려놓고 묵묵히 정면을 응시했고, 맞은편 증인석의 베르나르 크로스는 여전히 여유로운 표정으로 놋쇠 지팡이를 두드리고 있었다.</p>
+
+<p>의장이 개회를 선언하자마자 크로스가 자리에서 일어났다. “유하민 참고인. 오늘도 그 낡은 수첩을 들고 나오셨군요. 좋습니다. 당신이 세레나데 호의 동역학 보고서를 반박하려면, 먼저 내가 제시하는 두 가지 실전 방정식의 접선 기울기부터 풀어내야 할 겁니다. 하나는 밑과 지수에 모두 x가 들어간 y = xˣ와 복잡한 분수 y = (x + 2)³ / (x⁴(x - 1)²), 다른 하나는 y가 숨어 있는 음함수 곡선 x³ + y³ = 9와 x³ - sin y - x²y - 1 = 0입니다!”</p>
+
+<p>의원들 사이에서 “저건 x가 지수에도 있고, y가 3제곱에 사인 안에도 들어가 있는데 어떻게 미분해?” 하는 탄식이 터져 나왔다. 하지만 하민은 망설임 없이 중앙 칠판으로 걸어 나가 분필을 집어 들었다.</p>
+
+<p>“수석님, 밑에도 x가 있고 지수에도 x가 있는 y = xˣ 꼴은 다항함수 미분도, 일반 지수함수 미분도 그대로는 못 씁니다. 그럴 때 지수를 바닥으로 끌어내리는 가장 우아한 칼날—바로 ‘로그 미분법’을 쓰면 3줄 만에 끝납니다!”</p>
+
+<p>하민이 칠판 왼쪽에 y = xˣ를 적고 양변에 자연로그 ln을 씌웠다.</p>
+
+<p>1단계 · 양변에 ln 취하기: ln y = ln(xˣ) = x · ln x</p>
+<p>2단계 · 양변을 x로 미분! 왼쪽 ln y는 연쇄법칙에 따라 (1/y) · y', 오른쪽은 곱의 미분법!</p>
+<p>(1/y) · y' = 1 · ln x + x · (1/x) = ln x + 1</p>
+<p>3단계 · 양변에 y (= xˣ)를 곱해 정리: y' = xˣ(ln x + 1)!</p>
+
+<p>“같은 원리로 y = x^(ln x)의 점 (e, e)에서의 미분계수도 바로 나옵니다! ln y = (ln x)²을 미분하면 (1/y) · y' = 2 ln x · (1/x). 여기에 x = e, y = e를 넣으면 ln e = 1이므로 (1/e) · y' = 2/e → y' = 2입니다!”</p>
+
+<p>도혁이 참고인석에서 환호했다. “오!! 양변에 ln 하나 씌우니까 지수가 바닥으로 툭 떨어지면서 곱의 미분법으로 바뀌어 버리네!!”</p>
+
+<p>“게다가 크로스 수석님이 내신 저 끔찍한 분수 y = (x + 2)³ / (x⁴(x - 1)²)의 점 (2, 4)에서의 기울기도, 몫의 미분법을 쓰면 칠판 두 개가 모자라지만 양변에 자연로그 ln을 씌우면 곱셈은 덧셈으로, 나눗셈은 뺄셈으로 싹 찢어집니다!”</p>
+
+<p>ln y = 3 ln(x + 2) - 4 ln x - 2 ln(x - 1)</p>
+<p>양변 미분: y'/y = 3/(x + 2) - 4/x - 2/(x - 1)</p>
+<p>x = 2, y = 4 대입: y'/4 = 3/4 - 4/2 - 2/1 = 3/4 - 2 - 2 = 3/4 - 4 = -13/4</p>
+<p>양변에 4 곱하기 → y' = -13!</p>
+
+<p>대회의장 여기저기서 감탄사가 터져 나왔다. 크로스의 미간이 처음으로 굳어졌다. “……흥, 로그 미분법은 제법이군요. 그렇다면 음함수 곡선 두 개는 어떻습니까?”</p>
+
+<p>“음함수 미분법은 더 간단합니다!” 하민이 칠판 오른쪽에 x³ + y³ = 9를 적었다. “음함수 f(x, y) = 0을 굳이 y = 어쩌고로 어렵게 풀지 말고, y를 x에 따라 변하는 함수라고 생각한 채 양변을 그대로 x로 미분하면 됩니다. 단, y가 들어간 항을 미분할 때마다 연쇄법칙에 따라 뒤에 ‘dy/dx’ 딱 하나만 붙여 주면 끝이에요!”</p>
+
+<p>곡선 1: x³ + y³ = 9, 점 (1, 2)에서의 접선 기울기</p>
+<p>양변을 x로 미분: 3x² + 3y² · (dy/dx) = 0</p>
+<p>정리: dy/dx = -x² / y² → 점 (1, 2) 대입 → -1 / 4!</p>
+
+<p>“같은 방식으로 타원 3x² + 4y² = 60도 양변을 x로 미분하면 6x + 8y · (dy/dx) = 0이 되어 단 두 줄 만에 dy/dx = -3x / (4y)가 나옵니다! 타원 식을 루트로 복잡하게 풀 필요가 전혀 없죠.”</p>
+
+<p>곡선 2: x³ - sin y - x²y - 1 = 0, 점 (1, 0)에서의 접선 기울기</p>
+<p>“여기서 -x²y는 x²과 y의 곱이니까 곱의 미분법을 쓰고, sin y 미분할 때 cos y 뒤에 dy/dx를 붙입니다!”</p>
+<p>양변 미분: 3x² - cos y · (dy/dx) - (2xy + x² · (dy/dx)) = 0</p>
+<p>“이제 점 (1, 0)을 바로 대입해요! cos 0 = 1, 2xy = 0이니까……”</p>
+<p>3(1)² - 1·(dy/dx) - (0 + 1·(dy/dx)) = 0</p>
+<p>3 - 2(dy/dx) = 0 → dy/dx = 3/2!</p>
+
+<p>“네 문제 전부 검산 완료했습니다!” 하민이 분필을 내려놓고, 품속에서 중앙 길드 1급 기밀 봉인이 뜯긴 검은색 원본 로그를 꺼내 의장석 위로 높이 들어 올렸다. “그리고 의장님! 지금 제 손에 들린 이것이 바로 베르나르 크로스 수석님이 숨긴 세레나데 호 1급 기밀 원본 로그입니다! 크로스 수석님은 이 원장의 연쇄 압력식 sin(3x + 2)에서 속미분 3을 고의로 삭제해 폭발 위험을 축소 조작했고, 시그마 총량 보고서에서도 곱셈 분리 금기를 어겨 수치를 위조했습니다!”</p>
+
+<p>회의장이 벌집을 쑤신 듯 들끓었다. 크로스의 얼굴이 하얗게 질리며 2층 감사관석을 노려보았다. “셀린!! 네가…… 감히 내 서고에서 기밀 원장을 빼돌려 이 녀석에게 넘긴 거냐!!”</p>
+
+<p>감사관석에서 천천히 일어선 셀린 바르도가 또렷한 목소리로 의장을 향해 경례했다. “의장님, 본부 수석 감사관 셀린 바르도입니다. 방금 유하민 참고인이 제출한 1급 기밀 원장은 중앙 길드 본부 서고의 진본이 맞으며, 연쇄법칙 속미분 누락과 시그마 조작 모두 사실임을 감사관 직인을 걸고 증언합니다.”</p>
+
+<p>의장이 격노한 표정으로 의사봉을 세 번 내리쳤다. “충격적인 조작입니다! 루베크 자유도시 의회는 즉시 중앙 천문항해 길드의 대륙 항로 독점권을 잠정 정지하고, 베르나르 크로스 수석 계측관에 대한 구속 조사를 결의합니다! 경비대는 크로스를 체포하라!”</p>
+
+<p>하지만 경비대가 증인석으로 달려드는 바로 그 찰나, 크로스가 놋쇠 지팡이 손잡이를 비틀자 짙은 백색 연막탄이 바닥에서 터져 올랐다. 매캐한 연기가 순식간에 회의장을 뒤덮었다.</p>
+
+<p>“어리석은 것들!!” 연기 너머에서 크로스의 싸늘한 외침이 울려 퍼졌다. “대륙 관문의 기압 폭풍 방벽 제어 코드는 오직 나만 쥐고 있다! 독점을 깨뜨리겠다고? 그렇다면 대륙 하늘 전체를 폭풍 속에 영원히 가둬 버리겠다!!”</p>
+
+<p>연기가 걷혔을 때, 크로스는 이미 수행원들과 함께 의회당 발코니에 대기시켜 둔 중앙 길드 기함으로 뛰어올라 검은 폭풍 구름이 몰려드는 대륙 관문 방향으로 급상승하고 있었다. 도혁이 창밖을 보며 소리쳤다.</p>
+
+<p>“저 미친 영감이 대륙 관문 폭풍 방벽을 강제 봉쇄하러 갔어! 저게 닫히면 지금 관문을 통과 중인 자유상단 화물선 수십 척이 전부 폭풍에 휘말려 추락한다!!”</p>
+
+<p>셀린이 단상 아래로 뛰어 내려와 하민 앞에 섰다. “유하민 서기, 강도혁 기관장! 길드 기함을 막고 관문 압력을 되돌리려면 미분의 역연산—‘적분’으로 누적 에너지와 넓이를 복원하고, 마지막 ‘편미분과 중적분’으로 폭풍 기압 중심을 뚫어야 합니다! 나도 알바트로스 호에 동승하겠습니다!”</p>
+
+<p>그때 의회당 출입문이 벌컥 열리며 마담 델라가 숨을 헐떡이며 뛰어 들어왔다. “강 기관장, 유 서기! 큰일 났어! 지금 대륙 관문 폭풍 속에 내 자유상단 소속 화물선 다섯 척이 갇혀 버렸어! 크로스가 관문 밸브를 잠그면 그 배들이 전부 추락해! 내가 연료랑 비상 부품 전부 실어 놓았으니 지금 당장 알바트로스 호를 띄워 줘!”</p>
+
+<p>“알았어요, 마담 델라! 셀린 감사관님도 함께 갑시다!” 하민이 고개를 힘차게 끄덕이며 《백지 노트》를 품에 안았다. 네 사람은 의회당 돌계단을 단숨에 뛰어 내려와 19번 부두를 향해 내달렸다. 적과 아군, 그리고 중립 상인의 경계를 넘어, 이제 대륙 하늘을 구하기 위한 최후의 비행이 시작되고 있었다. 멀리 대륙 관문 상공에서 짙은 먹구름과 함께 푸른 번개가 번쩍였다. 알바트로스 호의 보일러 굴뚝에서 뿜어져 나온 흰 증기가 폭풍을 향해 곧게 솟구쳤다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 30화 핵심 정리 (로그 미분법(f(x)^g(x)) · 음함수 미분법 · 2차 공청회 결전)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>로그 미분법</strong>: <code>y = f(x)<sup>g(x)</sup></code> 꼴이나 복잡한 곱·분수 꼴은 <strong>양변에 <code>ln</code>을 취해</strong> 지수를 내리고 곱셈/나눗셈을 덧셈/뺄셈으로 쪼갠 뒤 양변을 미분한다. (좌변은 항상 <code>y'/y</code>!)
+    <br>예: <code>y = x<sup>x</sup></code> → <code>ln y = x ln x</code> → <code>y'/y = ln x + 1</code> → <code>y' = x<sup>x</sup>(ln x + 1)</code>.
+  </li>
+  <li><strong>음함수 미분법</strong>: <code>f(x, y) = 0</code>을 <code>y</code>에 대해 풀지 않고 양변을 <code>x</code>로 바로 미분하되, <strong><code>y</code>를 미분할 때마다 연쇄법칙에 따라 뒤에 <code>dy/dx</code>를 곱한다</strong>.
+    <br>예: <code>x³ + y³ = 9</code> → <code>3x² + 3y²(dy/dx) = 0</code> → <code>dy/dx = -x²/y²</code>.
+  </li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제30화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep29.html">← 이전 화 (29화)</a>
+      <a class="btn btn-primary" href="ep31.html">다음 화 (31화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제30화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "밑과 지수에 모두 변수 <code>x</code>가 있는 함수 <code>y = x<sup>x</sup></code> (<code>x &gt; 0</code>)를 미분할 때 쓰는 기법은?",
+    "choices": [
+      "거듭제곱 법칙만 적용",
+      "지수함수 공식만 적용",
+      "양변에 자연로그(ln)를 취하는 로그미분법",
+      "부분분수 분해"
+    ],
+    "answer": 2,
+    "okMsg": "밑과 지수 모두 변수면 양변에 ln을 씌워 지수를 앞으로 내리는 로그미분법!",
+    "explanationHtml": "<code>ln y = x ln x</code>로 바꾼 뒤 양변을 <code>x</code>로 미분하면 <code>y'/y = ln x + 1</code> → <code>y' = x<sup>x</sup>(ln x + 1)</code>입니다."
+  },
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "<code>y = x<sup>x</sup></code> (<code>x &gt; 0</code>)의 도함수 <code>y'</code>은?",
+    "choices": [
+      "x·x^(x-1)",
+      "x^x · ln x",
+      "x^x · (ln x + 1)",
+      "x^x / x"
+    ],
+    "answer": 2,
+    "okMsg": "ln y = x ln x → y'/y = ln x + 1 → y' = x^x(ln x + 1)!",
+    "explanationHtml": "곱의 미분법으로 <code>(x ln x)' = 1·ln x + x·(1/x) = ln x + 1</code>이고 양변에 <code>y = x<sup>x</sup></code>를 곱합니다."
+  },
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "음함수 미분법에서 <code>y²</code>을 <code>x</code>에 대해 미분한 결과는?",
+    "choices": [
+      "2y",
+      "2y · (dy/dx)",
+      "2x",
+      "y² · (dy/dx)"
+    ],
+    "answer": 1,
+    "okMsg": "y는 x의 함수이므로 겉미분 2y 뒤에 속미분 dy/dx를 반드시 붙입니다!",
+    "explanationHtml": "연쇄법칙에 의해 <code>d(y²)/dx = 2y·(dy/dx)</code>입니다."
+  },
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "원 <code>x² + y² = 25</code>에서 음함수 미분법으로 구한 <code>dy/dx</code>는?",
+    "choices": [
+      "x / y",
+      "-x / y",
+      "y / x",
+      "-y / x"
+    ],
+    "answer": 1,
+    "okMsg": "2x + 2y(dy/dx) = 0 → dy/dx = -x / y!",
+    "explanationHtml": "양변을 <code>x</code>로 미분하면 <code>2x + 2y·y' = 0</code>이므로 <code>y' = -x/y</code>입니다."
+  },
+  {
+    "source": "EP.30 기초",
+    "stemHtml": "원 <code>x² + y² = 25</code> 위의 점 <code>(3, 4)</code>에서의 접선의 기울기는?",
+    "choices": [
+      "3/4",
+      "-3/4",
+      "4/3",
+      "-4/3"
+    ],
+    "answer": 1,
+    "okMsg": "dy/dx = -x/y = -3/4!",
+    "explanationHtml": "음함수 미분 결과 <code>-x/y</code>에 <code>(3, 4)</code>를 대입하면 <code>-3/4</code>입니다."
+  },
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "음함수 <code>x·y = 6</code>을 <code>x</code>에 대해 미분해 <code>dy/dx</code>를 구하면?",
+    "choices": [
+      "-y / x",
+      "y / x",
+      "-x / y",
+      "6 / x"
+    ],
+    "answer": 0,
+    "okMsg": "곱의 미분법: 1·y + x·(dy/dx) = 0 → dy/dx = -y / x!",
+    "explanationHtml": "<code>y + x·y' = 0</code>에서 <code>y' = -y/x</code>입니다."
+  },
+  {
+    "source": "EP.30 기초",
+    "stemHtml": "타원 <code>x²/4 + y²/9 = 1</code>에서 음함수 미분법으로 구한 <code>dy/dx</code>는?",
+    "choices": [
+      "-9x / (4y)",
+      "-4x / (9y)",
+      "9x / (4y)",
+      "-x / y"
+    ],
+    "answer": 0,
+    "okMsg": "x/2 + (2y/9)y' = 0 → y' = -(x/2)·(9/2y) = -9x / (4y)!",
+    "explanationHtml": "<code>(2x)/4 + (2y/9)·y' = 0</code>을 정리하면 <code>y' = -9x/(4y)</code>입니다."
+  },
+  {
+    "source": "EP.30 기초",
+    "stemHtml": "<code>ln y</code>를 <code>x</code>에 대해 미분한 결과는?",
+    "choices": [
+      "1 / y",
+      "(1 / y) · (dy/dx)",
+      "1 / x",
+      "y · (dy/dx)"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 1/y × 속미분 dy/dx!",
+    "explanationHtml": "로그미분법의 출발점: <code>d(ln y)/dx = y' / y</code>입니다."
+  },
+  {
+    "source": "EP.30 핵심",
+    "stemHtml": "<code>y = (x + 1)²(x + 2)³</code>처럼 곱과 거듭제곱이 복잡한 식에 로그미분법을 쓰는 이유는?",
+    "choices": [
+      "곱셈과 거듭제곱이 로그 안에서 덧셈과 상수배로 단순해지기 때문",
+      "답이 항상 상수가 되기 때문",
+      "음수 영역에서만 미분 가능하기 때문",
+      "분모가 0이 되기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "로그는 곱셈→덧셈, 거듭제곱→앞 계수로 뜯어주므로 미분이 아주 쉬워집니다!",
+    "explanationHtml": "<code>ln y = 2 ln(x+1) + 3 ln(x+2)</code>로 바뀌어 분수 덧셈만으로 미분할 수 있습니다."
+  },
+  {
+    "source": "EP.30 기초",
+    "stemHtml": "역함수 미분법: <code>f(2) = 5</code>, <code>f'(2) = 4</code>일 때 역함수의 미분계수 <code>(f<sup>-1</sup>)'(5)</code>는?",
+    "choices": [
+      "4",
+      "1/4",
+      "1/5",
+      "5/4"
+    ],
+    "answer": 1,
+    "okMsg": "역함수의 기울기는 원래 기울기의 역수! 1 / f'(2) = 1/4!",
+    "explanationHtml": "<code>(f<sup>-1</sup>)'(5) = 1 / f'(2) = 1/4</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

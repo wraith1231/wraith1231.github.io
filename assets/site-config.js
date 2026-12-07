@@ -73,6 +73,14 @@ window.SITE_CONFIG = {
       title: "클럭이 뛰는 심장",
       episodes: 18,
       ready: true
+    },
+    {
+      id: "math1",
+      course: "기초수학 · 기초미적분 (1부)",
+      shortCourse: "기초수학(1부 36화)",
+      title: "백지 서기의 증기 항로",
+      episodes: 36,
+      ready: true
     }
   ]
 };

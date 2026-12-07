@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제28화 미분해도 변하지 않는 유일한 괴물 e^x — 백지 서기의 증기 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math1" data-page="ep" data-ep="28">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제28화 · 4막. 순간의 기울기, 미분의 칼날</span>
+      <h1>제28화. 미분해도 변하지 않는 유일한 괴물 e^x</h1>
+      <p class="ep-subtitle">삼각함수 · 지수함수(e^x, a^x) · 로그함수(ln x, log_a x)의 도함수</p>
+    </header>
+
+    <article class="story-card">
+<p>루베크 자유상단 창고의 높은 천창 위로 빗방울이 잔잔하게 두드리는 오후였다. 자정이면 옛 석조 다리 아래서 셀린 바르도와 마주해야 한다. 하민은 그 전에 크로스의 검증표 두 번째 장—삼각함수, 지수함수, 로그함수의 도함수—을 완전히 머릿속에 새겨 두기로 했다.</p>
+
+<p>작업대 앞에 앉은 도혁이 열 줄짜리 도함수 공식을 보더니 두 손을 번쩍 들었다. “아이고, 하민아! 어제 다항식이랑 곱·몫 미분까지는 살 만했는데, 여기 sin, cos, tan, sec, eˣ, ln x 미분 공식이 열 개나 한꺼번에 쏟아지네! 이걸 오늘 하루 만에 어떻게 다 외워?”</p>
+
+<p>“아저씨, 생으로 외우면 열 개지만, 숨겨진 규칙 딱 세 개만 알면 1분 만에 평생 안 까먹어요!” 하민이 《백지 노트》를 펼쳐 삼각함수 여섯 개를 왼쪽 세 개, 오른쪽 세 개로 짝지어 적었다.</p>
+
+<p>(sin x)' = cos x  /  (cos x)' = -sin x</p>
+<p>(tan x)' = sec²x  /  (cot x)' = -csc²x</p>
+<p>(sec x)' = sec x tan x  /  (csc x)' = -csc x cot x</p>
+
+<p>“아저씨, 오른쪽 줄 세 놈의 공통점이 보이세요?” 하민이 펜 끝으로 cos, cot, csc의 맨 앞 글자 c를 동그라미 쳤다. “전부 다 영어 알파벳 ‘c’로 시작하는 놈들이에요! 그리고 신기하게도, c로 시작하는 삼각함수를 미분할 때만 맨 앞에 마이너스(-)가 붙습니다! 왼쪽 s, t로 시작하는 세 놈은 전부 플러스(+)고요!”</p>
+
+<p>도혁의 눈이 번쩍 뜨였다. “어?! 진짜네!! cos, cot, csc—c로 시작하는 놈들만 미분하면 마이너스가 붙고, 게다가 모양도 왼쪽 거랑 완전히 대칭이잖아! tan가 sec²이면 cot는 -csc², sec이 sec·tan이면 csc은 -csc·cot!”</p>
+
+<p>“맞아요! 게다가 tan x = sin x / cos x니까, 어제 배운 몫의 미분법으로 직접 유도해도 (cos²x + sin²x) / cos²x = 1 / cos²x = sec²x가 딱 나와요! 까먹어도 3초 만에 다시 만들 수 있는 공식이죠.”</p>
+
+<p>하민이 곧바로 지수함수와 로그함수 네 개를 아래에 나란히 적었다.</p>
+
+<p>(eˣ)' = eˣ  /  (aˣ)' = aˣ · ln a</p>
+<p>(ln x)' = 1 / x  /  (logₐ x)' = 1 / (x · ln a)</p>
+
+<p>“아저씨, 저 맨 왼쪽의 (eˣ)' = eˣ 좀 보세요. 제가 미적분에서 제일 감탄한 부분이에요.” 하민이 미소를 지으며 설명했다. “세상의 모든 함수는 미분하면 모양이 바뀌어요. x³은 3x²으로 줄고, sin x는 cos x로 변하죠. 그런데 오직 자연지수함수 eˣ 하나만은 미분을 한 번 하든, 열 번 하든, 백 번 하든 자기 자신 eˣ가 그대로 튀어나와요! 사실 수학자들이 자연상수 e ≈ 2.718이라는 숫자를 굳이 찾아낸 진짜 이유 자체가 ‘미분해도 자기 자신이 그대로 나오는 완벽한 밑’을 만들기 위해서였거든요!”</p>
+
+<p>“우와…… eˣ는 미분 칼날을 아무리 휘둘러도 안 변하는 불사신 괴물이구나! 그럼 밑이 e가 아니라 2ˣ나 3ˣ 같은 일반 숫자 aˣ일 때는 왜 뒤에 ln a가 붙어?”</p>
+
+<p>“밑이 e가 아닐 때는 환율 수수료처럼 ‘ln a’라는 꼬리표가 하나 붙어요! 지수 aˣ를 미분하면 분자에 ln a가 곱해져서 aˣ · ln a, 로그 logₐ x를 미분하면 분모에 ln a가 붙어서 1 / (x · ln a)가 되죠. 밑이 e일 때는 꼬리표 ln e = 1이라서 깔끔하게 사라져 버린 것뿐이에요! 특히 자연로그 (ln x)' = 1 / x는 앞으로 적분과 머신러닝에서 숨 쉬듯 쓰이니 꼭 손에 익혀 두세요.”</p>
+
+<p>옆에서 듣고 있던 마담 델라가 검증표 초안에서 까다로운 실전 문제 네 개를 골라 작업대에 밀어 놓았다. “말은 청산유수인데, 크로스가 낼 문제는 방금 배운 것들이랑 어제 배운 곱·몫 미분이 다 섞여서 나와. 네 문제 전부 2분 안에 풀어 봐.”</p>
+
+<p>문제 1: f(x) = eˣ cos x, x = π/2에서의 미분계수 f'(π/2)</p>
+<p>“곱의 미분법! 앞 eˣ 미분해도 eˣ, 뒤 cos x 그대로 + 앞 eˣ 그대로, 뒤 cos x 미분하면 -sin x!”</p>
+<p>f'(x) = eˣ cos x - eˣ sin x</p>
+<p>“x = π/2를 넣으면 cos(π/2) = 0, sin(π/2) = 1이니까 0 - e^(π/2) × 1 = -e^(π/2)!”</p>
+
+<p>문제 2: f(x) = √x · ln x, x = 1에서의 미분계수 f'(1)</p>
+<p>“또 곱의 미분법! 앞 √x 미분하면 1/(2√x), 뒤 ln x 그대로 + 앞 √x 그대로, 뒤 ln x 미분하면 1/x!”</p>
+<p>f'(x) = (1/(2√x)) ln x + √x · (1/x)</p>
+<p>“x = 1을 넣으면 ln 1 = 0이라 앞 덩어리가 통째로 0으로 날아가고, 뒤 덩어리는 1 × 1 = 1! 답은 1!”</p>
+
+<p>문제 3: f(x) = x / ln x, x = e²에서의 미분계수 f'(e²)</p>
+<p>“몫의 미분법! 분모 제곱 (ln x)² 분의, 분자 x 미분 1 × ln x - 분자 x × 분모 미분 (1/x)!”</p>
+<p>f'(x) = (ln x - 1) / (ln x)²</p>
+<p>“x = e²을 넣으면 ln(e²) = 2니까, (2 - 1) / 2² = 1/4!”</p>
+
+<p>문제 4: f(x) = (x cos x) / (1 + eˣ), x = 0에서의 미분계수 f'(0)</p>
+<p>“어제 배운 숫자 먼저 대입하기 꿀팁을 써요! 분자 g(x) = x cos x → g'(x) = cos x - x sin x. x = 0을 넣으면 g(0) = 0, g'(0) = cos 0 - 0 = 1! 분모 h(x) = 1 + eˣ → h'(x) = eˣ. x = 0을 넣으면 h(0) = 1 + 1 = 2, h'(0) = 1!”</p>
+<p>f'(0) = (g'(0)h(0) - g(0)h'(0)) / (h(0))² = (1×2 - 0×1) / 2² = 2 / 4 = 1/2!</p>
+
+<p>도혁이 박수를 치며 감탄했다. “와, 저 네 문제가 진짜 1분 만에 다 뚫리네! 특히 x = 0 넣을 때 e⁰ = 1, cos 0 = 1, ln 1 = 0 되는 걸 미리 챙기니까 계산이 너무 깔끔하다! 옆에 하나 더 있는 f(x) = x / tan x, x = π/4에서의 미분계수도 내가 한 번 해 볼까?”</p>
+
+<p>“좋아요, 아저씨! 몫의 미분법으로 바로 해 보세요!” 도혁이 펜을 들고 천천히 적었다.</p>
+<p>분자 g(x) = x → g'(x) = 1</p>
+<p>분모 h(x) = tan x → h'(x) = sec²x</p>
+<p>f'(x) = (1 · tan x - x · sec²x) / tan²x</p>
+<p>“x = π/4를 넣으면 tan(π/4) = 1이고, cos(π/4) = 1/√2이니까 역수 sec(π/4) = √2, 제곱하면 sec²(π/4) = 2! 대입하면 (1 - (π/4)×2) / 1² = 1 - π/2!!”</p>
+
+<p>“아저씨, 이제 진짜 중앙 길드 감사관 시험 보셔도 합격하시겠는데요?” 마담 델라가 낄낄 웃으며 도혁의 등을 두드렸다. “하지만 방심하지 마. 진짜 끝판왕인 합성함수 연쇄법칙과 음함수 미분이 아직 남아 있으니까.”</p>
+
+<p>어느덧 창밖이 짙은 어둠으로 물들고, 중앙 시계탑에서 자정 15분 전을 알리는 낮은 종소리가 빗소리를 뚫고 울려 퍼졌다. 하민은 검은 우비를 걸치고 《백지 노트》를 품속 깊숙이 넣었다.</p>
+
+<p>“아저씨, 마담 델라. 저 다녀올게요.”</p>
+
+<p>“조심해, 하민아! 조금이라도 수상하면 바로 휘파람 불어! 다리 위 어둠 속에 델라 상단 경호원들이 대기하고 있을 테니까.” 도혁이 문 앞까지 배웅하며 신신당부했다.</p>
+
+<p>빗물이 고인 돌길을 따라 루베크 옛 석조 다리 아래 아치형 그늘로 들어서자, 가로등 불빛이 간신히 닿는 어둠 속에 우산을 쓴 검은 정복의 여인이 이미 서 있었다. 셀린 바르도였다. 빗물이 아치 돌벽을 타고 흘러내리는 소리 사이로, 그녀의 품에 안긴 중앙 길드 1급 기밀 봉인이 뜯긴 두꺼운 검은색 원장 한 권이 선명하게 보였다.</p>
+
+<p>“기다렸습니다, 유하민 서기.” 셀린이 우산 끝을 살짝 들어 올리며 하민을 똑바로 응시했다. “지금부터 보여 드릴 것은, 크로스 수석님이 숨긴 세레나데 호의 진짜 원본 로그입니다.”</p>
+
+<p>하민은 빗물 소리를 뒤로하고 천천히 아치 그늘 안쪽으로 걸어 들어갔다. 마침내 공청회의 판도를 완전히 뒤집을 결정적 진실이 눈앞에 펼쳐지려 하고 있었다. 손에 쥔 놋쇠 원판 조각이 차갑게 식은 손바닥 위에서 묵직하게 느껴졌다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 백지 노트 : 28화 핵심 정리 (삼각함수 · 지수함수(e^x, a^x) · 로그함수(ln x, log_a x)의 도함수)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>삼각함수 6종의 도함수</strong> (<strong><code>c</code>로 시작하는 함수만 마이너스!</strong>):
+    <ul>
+      <li><code>(sin x)' = cos x</code> / <code>(cos x)' = -sin x</code></li>
+      <li><code>(tan x)' = sec²x</code> / <code>(cot x)' = -csc²x</code></li>
+      <li><code>(sec x)' = sec x tan x</code> / <code>(csc x)' = -csc x cot x</code></li>
+    </ul>
+  </li>
+  <li><strong>지수·로그함수의 도함수</strong>:
+    <ul>
+      <li><strong><code>(e<sup>x</sup>)' = e<sup>x</sup></code></strong> / <code>(a<sup>x</sup>)' = a<sup>x</sup> ln a</code></li>
+      <li><strong><code>(ln x)' = 1/x</code></strong> / <code>(log<sub>a</sub> x)' = 1/(x ln a)</code></li>
+    </ul>
+  </li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제28화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep27.html">← 이전 화 (27화)</a>
+      <a class="btn btn-primary" href="ep29.html">다음 화 (29화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 증기 항로 (기초수학 · 기초미적분 (수학 3부작 · 1부)) · 제28화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "<code>(sin x)'</code>의 결과는?",
+    "choices": [
+      "cos x",
+      "-cos x",
+      "tan x",
+      "sec² x"
+    ],
+    "answer": 0,
+    "okMsg": "sin x 미분 = cos x!",
+    "explanationHtml": "사인함수의 도함수는 <code>cos x</code>입니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "<code>(cos x)'</code>의 결과는?",
+    "choices": [
+      "sin x",
+      "-sin x",
+      "-cos x",
+      "csc² x"
+    ],
+    "answer": 1,
+    "okMsg": "코(c)로 시작하는 삼각함수 미분에는 마이너스(-)! (cos x)' = -sin x!",
+    "explanationHtml": "<code>cos, cot, csc</code>처럼 <code>c</code>로 시작하는 삼각함수의 도함수는 모두 음수 부호가 붙습니다."
+  },
+  {
+    "source": "EP.28 핵심",
+    "stemHtml": "<code>(tan x)'</code>을 몫의 미분법으로 구한 결과는?",
+    "choices": [
+      "sec x",
+      "sec² x",
+      "csc² x",
+      "cot² x"
+    ],
+    "answer": 1,
+    "okMsg": "tan x = sin x / cos x → (cos²x + sin²x)/cos²x = 1/cos²x = sec²x!",
+    "explanationHtml": "<code>(tan x)' = sec² x = 1 / cos² x</code>입니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "자연지수함수 <code>(e<sup>x</sup>)'</code>의 결과는?",
+    "choices": [
+      "x·e^(x-1)",
+      "e^x",
+      "e^x · ln x",
+      "1 / e^x"
+    ],
+    "answer": 1,
+    "okMsg": "미분해도 자기 자신이 그대로 살아남는 유일한 불사조 함수 e^x!",
+    "explanationHtml": "<code>(e<sup>x</sup>)' = e<sup>x</sup></code>입니다."
+  },
+  {
+    "source": "EP.28 핵심",
+    "stemHtml": "일반 지수함수 <code>(2<sup>x</sup>)'</code>의 결과는?",
+    "choices": [
+      "x·2^(x-1)",
+      "2^x",
+      "2^x · ln 2",
+      "2^x / ln 2"
+    ],
+    "answer": 2,
+    "okMsg": "(a^x)' = a^x · ln a! 밑이 e가 아니면 ln(밑)이 곱해집니다!",
+    "explanationHtml": "<code>(a<sup>x</sup>)' = a<sup>x</sup> ln a</code>이므로 <code>2<sup>x</sup> ln 2</code>입니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "자연로그함수 <code>(ln x)'</code>의 결과는? (단, <code>x &gt; 0</code>)",
+    "choices": [
+      "1 / x",
+      "e^x",
+      "ln x / x",
+      "-1 / x²"
+    ],
+    "answer": 0,
+    "okMsg": "(ln x)' = 1/x! 적분과 미분을 잇는 핵심 공식!",
+    "explanationHtml": "<code>(ln x)' = 1/x</code>입니다."
+  },
+  {
+    "source": "EP.28 핵심",
+    "stemHtml": "일반 로그함수 <code>(log<sub>3</sub> x)'</code>의 결과는?",
+    "choices": [
+      "1 / x",
+      "1 / (x · ln 3)",
+      "ln 3 / x",
+      "3 / x"
+    ],
+    "answer": 1,
+    "okMsg": "(log_a x)' = 1 / (x · ln a)!",
+    "explanationHtml": "밑변환 <code>log<sub>3</sub> x = ln x / ln 3</code>을 미분하면 <code>1 / (x ln 3)</code>입니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "곱의 미분법을 써서 <code>y = x·e<sup>x</sup></code>를 미분하면?",
+    "choices": [
+      "e^x",
+      "(x + 1)e^x",
+      "x·e^x",
+      "2x·e^x"
+    ],
+    "answer": 1,
+    "okMsg": "1·e^x + x·e^x = (x + 1)e^x!",
+    "explanationHtml": "<code>(x)'e<sup>x</sup> + x(e<sup>x</sup>)' = e<sup>x</sup> + xe<sup>x</sup> = (x + 1)e<sup>x</sup></code>입니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "<code>y = x·ln x - x</code>를 미분하면?",
+    "choices": [
+      "ln x",
+      "ln x + 1",
+      "1/x",
+      "ln x - 1"
+    ],
+    "answer": 0,
+    "okMsg": "(1·ln x + x·1/x) - 1 = ln x + 1 - 1 = ln x!",
+    "explanationHtml": "<code>ln x + 1 - 1 = ln x</code>이므로 <code>x ln x - x</code>는 <code>ln x</code>의 부정적분이기도 합니다."
+  },
+  {
+    "source": "EP.28 기초",
+    "stemHtml": "<code>y = e<sup>x</sup>·sin x</code>에서 <code>y'(0)</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "e",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "y' = e^x(sin x + cos x) → x = 0 대입 시 1·(0 + 1) = 1!",
+    "explanationHtml": "<code>y' = e<sup>x</sup> sin x + e<sup>x</sup> cos x</code>에 <code>x = 0</code>을 대입하면 <code>1(0 + 1) = 1</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
