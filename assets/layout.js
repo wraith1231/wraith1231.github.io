@@ -193,4 +193,39 @@
       }
     } catch (e) {}
   }
+
+  // Load KaTeX + Visual Diagrams Engine on Episode Pages
+  if (pageType === "ep") {
+    var katexCss = document.createElement("link");
+    katexCss.rel = "stylesheet";
+    katexCss.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+    document.head.appendChild(katexCss);
+
+    var diagScript = document.createElement("script");
+    diagScript.src = rootPrefix + "assets/diagrams.js";
+    diagScript.defer = true;
+    document.body.appendChild(diagScript);
+
+    var katexJs = document.createElement("script");
+    katexJs.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+    katexJs.defer = true;
+    katexJs.onload = function () {
+      var autoJs = document.createElement("script");
+      autoJs.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
+      autoJs.defer = true;
+      autoJs.onload = function () {
+        if (window.renderMathInElement) {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      };
+      document.body.appendChild(autoJs);
+    };
+    document.body.appendChild(katexJs);
+  }
 })();

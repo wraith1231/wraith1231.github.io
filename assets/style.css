@@ -1835,3 +1835,59 @@ body:has(#dark-mode:checked) .bookshelf-section {
 .modal-continue-btn[hidden] {
   display: none;
 }
+
+
+/* =========================================================
+   Visual Aid Card (SVG Diagrams + KaTeX Formulas in study-box)
+   ========================================================= */
+.visual-aid {
+  margin: 0.9rem 0 1.15rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.visual-aid-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+
+.visual-aid-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.visual-aid-diagram {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+}
+
+.visual-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--text);
+}
+
+.visual-aid-formula {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.visual-aid-formula .katex-display {
+  margin: 0.2rem 0;
+}
