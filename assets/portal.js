@@ -191,7 +191,7 @@
   var catNameEl = document.getElementById("shelf-cat-name");
   var catDescEl = document.getElementById("shelf-cat-desc");
   var catCountEl = document.getElementById("shelf-cat-count");
-  var booksStageEl = document.getElementById("shelf-books");
+  var cabinetEl = document.getElementById("shelf-cabinet");
   var dotsEl = document.getElementById("shelf-dots");
   var prevBtn = document.getElementById("shelf-prev");
   var nextBtn = document.getElementById("shelf-next");
@@ -212,7 +212,12 @@
   var continueGoBtn = document.getElementById("continue-go-btn");
   var continueClearBtn = document.getElementById("continue-clear-btn");
 
-  if (!booksStageEl || !modalBackdrop) return;
+  if (!cabinetEl || !modalBackdrop) return;
+
+  function getBooksPerTier() {
+    return window.innerWidth <= 640 ? 4 : 6;
+  }
+  var lastPerTier = getBooksPerTier();
 
   function pad2(n) {
     return n < 10 ? "0" + n : String(n);
@@ -274,53 +279,80 @@
     });
   }
 
+  function createBookEl(book) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "book-spine";
+    btn.style.setProperty("--book-color", book.color);
+    btn.style.setProperty("--book-h", book.height + "px");
+    btn.style.setProperty("--book-w", book.width + "px");
+    btn.setAttribute("aria-label", book.course + " — " + book.title);
+
+    var bandTop = document.createElement("span");
+    bandTop.className = "spine-band spine-band-top";
+
+    var label = document.createElement("span");
+    label.className = "spine-course";
+    label.textContent = book.spineLabel || book.course;
+
+    var vol = document.createElement("span");
+    vol.className = "spine-vol";
+    vol.textContent = book.vol;
+
+    var bandBot = document.createElement("span");
+    bandBot.className = "spine-band spine-band-bottom";
+
+    btn.appendChild(bandTop);
+    btn.appendChild(label);
+    btn.appendChild(vol);
+    btn.appendChild(bandBot);
+
+    btn.addEventListener("click", function () {
+      openModal(book);
+    });
+
+    return btn;
+  }
+
   function renderShelf(animateDir) {
     var shelf = SHELVES[currentIndex];
+    var perTier = getBooksPerTier();
+    lastPerTier = perTier;
+
     catNameEl.textContent = shelf.name;
     catDescEl.textContent = shelf.desc;
     catCountEl.textContent = shelf.books.length + "권";
 
-    booksStageEl.innerHTML = "";
-    booksStageEl.classList.remove("slide-left", "slide-right");
-    if (animateDir) {
-      void booksStageEl.offsetWidth;
-      booksStageEl.classList.add(animateDir > 0 ? "slide-right" : "slide-left");
-    }
+    cabinetEl.innerHTML = "";
 
-    shelf.books.forEach(function (book) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "book-spine";
-      btn.style.setProperty("--book-color", book.color);
-      btn.style.setProperty("--book-h", book.height + "px");
-      btn.style.setProperty("--book-w", book.width + "px");
-      btn.setAttribute("aria-label", book.course + " — " + book.title);
+    for (var start = 0; start < shelf.books.length; start += perTier) {
+      var chunk = shelf.books.slice(start, start + perTier);
 
-      var bandTop = document.createElement("span");
-      bandTop.className = "spine-band spine-band-top";
+      var tier = document.createElement("div");
+      tier.className = "bookshelf-tier";
 
-      var label = document.createElement("span");
-      label.className = "spine-course";
-      label.textContent = book.spineLabel || book.course;
+      var interior = document.createElement("div");
+      interior.className = "bookshelf-interior";
 
-      var vol = document.createElement("span");
-      vol.className = "spine-vol";
-      vol.textContent = book.vol;
+      var row = document.createElement("div");
+      row.className = "shelf-books";
+      if (animateDir) {
+        row.classList.add(animateDir > 0 ? "slide-right" : "slide-left");
+      }
 
-      var bandBot = document.createElement("span");
-      bandBot.className = "spine-band spine-band-bottom";
-
-      btn.appendChild(bandTop);
-      btn.appendChild(label);
-      btn.appendChild(vol);
-      btn.appendChild(bandBot);
-
-      btn.addEventListener("click", function () {
-        openModal(book);
+      chunk.forEach(function (book) {
+        row.appendChild(createBookEl(book));
       });
 
-      booksStageEl.appendChild(btn);
-    });
+      var plank = document.createElement("div");
+      plank.className = "shelf-plank";
+      plank.setAttribute("aria-hidden", "true");
+
+      interior.appendChild(row);
+      tier.appendChild(interior);
+      tier.appendChild(plank);
+      cabinetEl.appendChild(tier);
+    }
 
     renderDots();
   }
@@ -390,12 +422,12 @@
     else if (e.key === "ArrowRight") goToShelf(currentIndex + 1);
   });
 
-  // Touch swipe on bookshelf
+  // Touch swipe on bookshelf cabinet
   var touchStartX = null;
-  booksStageEl.addEventListener("touchstart", function (e) {
+  cabinetEl.addEventListener("touchstart", function (e) {
     if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
   }, { passive: true });
-  booksStageEl.addEventListener("touchend", function (e) {
+  cabinetEl.addEventListener("touchend", function (e) {
     if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
     var dx = e.changedTouches[0].clientX - touchStartX;
     touchStartX = null;
@@ -403,6 +435,17 @@
       goToShelf(dx < 0 ? currentIndex + 1 : currentIndex - 1);
     }
   }, { passive: true });
+
+  // Re-chunk tiers if viewport crosses desktop/mobile threshold
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (getBooksPerTier() !== lastPerTier) {
+        renderShelf(0);
+      }
+    }, 150);
+  });
 
   renderContinueBar();
   renderShelf(0);
