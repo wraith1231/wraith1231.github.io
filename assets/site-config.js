@@ -91,8 +91,18 @@ window.SITE_CONFIG = {
       title: "백지 서기의 차원 항로",
       episodes: 30,
       ready: true,
-      relatedId: "math1",
-      relatedLabel: "1부 기초수학 보기"
+      relatedId: "math3",
+      relatedLabel: "3부 머신러닝 수학(완결) 보기"
+    },
+    {
+      id: "math3",
+      course: "머신러닝 수학 (3부 완결)",
+      shortCourse: "머신러닝 수학(3부 30화)",
+      title: "백지 서기의 확률 항로",
+      episodes: 30,
+      ready: true,
+      relatedId: "math2",
+      relatedLabel: "2부 프로그래머 수학 보기"
     }
   ]
 };
