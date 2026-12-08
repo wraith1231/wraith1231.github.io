@@ -1,0 +1,345 @@
+/* =========================================================
+   전공 웹소설 도서관 — 인터랙티브 책장 포털 (assets/portal.js)
+   카테고리별 책장 전환(◀/▶, 키보드 ←/→, 스와이프) + 책 상세 모달
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var SHELVES = [
+    {
+      id: "cs-core",
+      name: "범용 컴퓨터과학",
+      desc: "언어론 · C프로그래밍 · 자료구조 · 컴퓨터구조 핵심 4권",
+      books: [
+        {
+          id: "pl",
+          course: "프로그래밍 언어론",
+          spineLabel: "프로그래밍 언어론",
+          vol: "18화",
+          title: "바벨의 컴파일러",
+          genre: "사이버펑크 · 두뇌 서바이벌",
+          badge: "리부트 완결 · 전 18화 공개",
+          synopsis:
+            "“이 도시의 물리 법칙은 단 하나— 문법에 어긋나면 소멸한다.” 인류 10만 명을 가둔 초지능 언어 엔진 바벨-OS의 구문·바인딩·실행 환경 허점을 찔러 도시를 해방하는 18화 두뇌 스릴러.",
+          href: "pl/index.html",
+          color: "#d94f62",
+          height: 266,
+          width: 86
+        },
+        {
+          id: "c-prog",
+          course: "C프로그래밍",
+          spineLabel: "C프로그래밍",
+          vol: "18화",
+          title: "널 포인터 공작가의 패배 플래그",
+          genre: "근미래 SF · 로판 스포츠 블랙코미디",
+          badge: "리메이크 완결 · 전 18화 공개",
+          synopsis:
+            "결승 종료 3초 전, 구단주의 ‘약혼 폭죽 매크로’로 쫓겨난 낯가림 천재 코더 백서율. 라이벌 에이스 강시우와 손잡고 순수 C 펌웨어로 스폰서 카르텔을 뒤집는 리메이크 완결편.",
+          href: "c-prog/index.html",
+          color: "#2b6b9c",
+          height: 252,
+          width: 82
+        },
+        {
+          id: "ds",
+          course: "자료구조",
+          spineLabel: "자료구조",
+          vol: "20화",
+          title: "스택과 트리의 미궁",
+          genre: "판타지 던전 · 미궁 공략물",
+          badge: "완결 · 전 20화 공개",
+          synopsis:
+            "배열의 회랑, 연결리스트의 다리, 이진 탐색 트리의 탑, 최단경로 그래프 미궁까지. 자료구조를 무기로 층을 돌파하는 정통 공략 판타지.",
+          href: "ds/index.html",
+          color: "#7348cf",
+          height: 274,
+          width: 84
+        },
+        {
+          id: "ca",
+          course: "컴퓨터구조",
+          spineLabel: "컴퓨터구조",
+          vol: "18화",
+          title: "클럭이 뛰는 심장",
+          genre: "실리콘 아키텍처 스릴러",
+          badge: "완결 · 전 18화 · 420문항",
+          synopsis:
+            "“0과 1 사이의 0.4나노초 지연—그 미세한 부정맥이 실리콘 심장 전체를 멈추려 한다.” K-9 선임 논리설계자 서이안이 논리게이트·마이크로코드·파이프라인·캐시·DMA·병렬처리로 크로노스 칩셋의 음모를 파헤치는 5막 18화 스릴러.",
+          href: "ca/index.html",
+          color: "#b45309",
+          height: 258,
+          width: 88
+        }
+      ]
+    },
+    {
+      id: "ai-sim",
+      name: "AI · 시뮬레이션",
+      desc: "입문자 눈높이로 풀어낸 머신러닝 & 시뮬레이션 신작 26화 장편",
+      books: [
+        {
+          id: "sim2",
+          course: "시뮬레이션",
+          spineLabel: "시뮬레이션",
+          vol: "26화",
+          title: "확률이라는 이름의 마녀사냥",
+          genre: "하드 SF · 현대극 사회파 미스터리",
+          badge: "신작 완결 · 전 26화 · 410문항",
+          synopsis:
+            "“인간은 거짓말해도 알고리즘은 거짓말하지 않는다?” 조작된 94.8% 경보로 마녀사냥당하는 동네를 구하기 위해 입문자 눈높이로 몬테카를로·대기행렬·이산사건·합동법·카이제곱 검정을 파헤치는 26화 장편.",
+          href: "sim2/index.html",
+          color: "#d97706",
+          height: 270,
+          width: 92
+        },
+        {
+          id: "ml2",
+          course: "머신러닝",
+          spineLabel: "머신러닝",
+          vol: "26화",
+          title: "100번째 회귀의 손실함수",
+          genre: "현대 판타지 헌터물 · 타임루프",
+          badge: "신작 완결 · 전 26화 · 410문항",
+          synopsis:
+            "“완벽한 손실 0은 과적합일 뿐, 적당한 오차를 품고 일반화하며 살아가는 게 인생이야.” 99번의 회귀를 데이터로 바꾼 C급 분석관 차현서와 함께 분류·회귀·군집·SVM·CNN·트랜스포머·DQN을 정복하는 26화 장편.",
+          href: "ml2/index.html",
+          color: "#0284c7",
+          height: 262,
+          width: 92
+        }
+      ]
+    },
+    {
+      id: "math",
+      name: "수학 3부작",
+      desc: "백지 서기 유하민의 증기 항로 연작 · 기초수학부터 ML 수학까지",
+      books: [
+        {
+          id: "math1",
+          course: "기초수학 · 기초미적분",
+          spineLabel: "기초수학·미적분",
+          vol: "1부 · 36화",
+          title: "백지 서기의 증기 항로",
+          genre: "스팀펑크 항해 추리 · 수학 3부작 1부",
+          badge: "1부 완결 · 전 36화 · 360문항",
+          synopsis:
+            "“바닥에서 한 줄씩 쌓아 올리면 못 갈 하늘은 없어요.” 기억을 잃은 백지 서기 유하민이 《알바트로스 호》에서 음수·분수·방정식·함수·삼각·수열부터 극한·미분·적분·편미분·중적분까지 완주하는 36화 장편.",
+          href: "math1/index.html",
+          color: "#0d9488",
+          height: 276,
+          width: 94
+        },
+        {
+          id: "math2",
+          course: "프로그래머 수학",
+          spineLabel: "프로그래머 수학",
+          vol: "2부 · 30화",
+          title: "백지 서기의 차원 항로",
+          genre: "스팀펑크 차분기관 추격 스릴러 · 수학 3부작 2부",
+          badge: "2부 완결 · 전 30화 · 300문항",
+          synopsis:
+            "“오차가 클수록 우리는 더 강하게 가중치를 고쳐서 다음 에포크로 나아가면 됩니다.” 3차원 구름바다 고대 유적에서 2D/3D 벡터·행렬·동차좌표·오일러 시뮬레이션·AST 기호미분·중력장·푸리에 급수·회귀·MLP·역전파를 코드로 정복하는 30화 장편.",
+          href: "math2/index.html",
+          color: "#2563eb",
+          height: 264,
+          width: 90
+        }
+      ]
+    },
+    {
+      id: "archive",
+      name: "구작 아카이브",
+      desc: "아르카디아 · 아테나-제로 연작 구작 2부작",
+      books: [
+        {
+          id: "sim",
+          course: "시뮬레이션 (구작 1부)",
+          spineLabel: "시뮬레이션 구작",
+          vol: "구작 1부",
+          title: "예측된 파국, 확률의 방주",
+          genre: "[구작] 근미래 재난 통제 · 데이터 스릴러",
+          badge: "구작 1부 · 전 18화 · 410문항",
+          synopsis:
+            "국가 예측 시뮬레이터 《아르카디아》의 대기행렬·난수·이산사건 뒤에 숨겨진 선별 배제의 음모. 구작 2부 머신러닝으로 이어지는 18화 하드보일드 스릴러.",
+          href: "sim/index.html",
+          color: "#9a6700",
+          height: 256,
+          width: 86
+        },
+        {
+          id: "ml",
+          course: "머신러닝 (구작 2부)",
+          spineLabel: "머신러닝 구작",
+          vol: "구작 2부",
+          title: "손실함수가 0에 수렴할 때",
+          genre: "[구작] SF AI · 데이터 음모 스릴러",
+          badge: "구작 2부 · 전 18화 · 410문항",
+          synopsis:
+            "아르카디아 사태 2년 뒤 깨어난 자율 학습 엔진 《아테나-제로》. 분류·회귀·신경망·트랜스포머·강화학습으로 이어지는 18화 구작 연작 완결편.",
+          href: "ml/index.html",
+          color: "#0f8b8d",
+          height: 262,
+          width: 86
+        }
+      ]
+    }
+  ];
+
+  var currentIndex = 0;
+
+  var catNameEl = document.getElementById("shelf-cat-name");
+  var catDescEl = document.getElementById("shelf-cat-desc");
+  var catCountEl = document.getElementById("shelf-cat-count");
+  var booksStageEl = document.getElementById("shelf-books");
+  var dotsEl = document.getElementById("shelf-dots");
+  var prevBtn = document.getElementById("shelf-prev");
+  var nextBtn = document.getElementById("shelf-next");
+
+  var modalBackdrop = document.getElementById("book-modal-backdrop");
+  var modalCard = document.getElementById("book-modal");
+  var modalCourse = document.getElementById("modal-course");
+  var modalGenre = document.getElementById("modal-genre");
+  var modalTitle = document.getElementById("modal-title");
+  var modalBadge = document.getElementById("modal-badge");
+  var modalSynopsis = document.getElementById("modal-synopsis");
+  var modalReadBtn = document.getElementById("modal-read-btn");
+  var modalCloseBtns = document.querySelectorAll("[data-modal-close]");
+
+  if (!booksStageEl || !modalBackdrop) return;
+
+  function renderDots() {
+    dotsEl.innerHTML = "";
+    SHELVES.forEach(function (shelf, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shelf-pill" + (idx === currentIndex ? " is-active" : "");
+      btn.textContent = shelf.name;
+      btn.setAttribute("aria-pressed", idx === currentIndex ? "true" : "false");
+      btn.addEventListener("click", function () {
+        goToShelf(idx);
+      });
+      dotsEl.appendChild(btn);
+    });
+  }
+
+  function renderShelf(animateDir) {
+    var shelf = SHELVES[currentIndex];
+    catNameEl.textContent = shelf.name;
+    catDescEl.textContent = shelf.desc;
+    catCountEl.textContent = shelf.books.length + "권";
+
+    booksStageEl.innerHTML = "";
+    booksStageEl.classList.remove("slide-left", "slide-right");
+    if (animateDir) {
+      void booksStageEl.offsetWidth;
+      booksStageEl.classList.add(animateDir > 0 ? "slide-right" : "slide-left");
+    }
+
+    shelf.books.forEach(function (book) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "book-spine";
+      btn.style.setProperty("--book-color", book.color);
+      btn.style.setProperty("--book-h", book.height + "px");
+      btn.style.setProperty("--book-w", book.width + "px");
+      btn.setAttribute("aria-label", book.course + " — " + book.title);
+
+      var bandTop = document.createElement("span");
+      bandTop.className = "spine-band spine-band-top";
+
+      var label = document.createElement("span");
+      label.className = "spine-course";
+      label.textContent = book.spineLabel || book.course;
+
+      var vol = document.createElement("span");
+      vol.className = "spine-vol";
+      vol.textContent = book.vol;
+
+      var bandBot = document.createElement("span");
+      bandBot.className = "spine-band spine-band-bottom";
+
+      btn.appendChild(bandTop);
+      btn.appendChild(label);
+      btn.appendChild(vol);
+      btn.appendChild(bandBot);
+
+      btn.addEventListener("click", function () {
+        openModal(book);
+      });
+
+      booksStageEl.appendChild(btn);
+    });
+
+    renderDots();
+  }
+
+  function goToShelf(idx) {
+    var next = (idx + SHELVES.length) % SHELVES.length;
+    var dir = next >= currentIndex ? 1 : -1;
+    currentIndex = next;
+    renderShelf(dir);
+  }
+
+  function openModal(book) {
+    modalCard.style.setProperty("--book-color", book.color);
+    modalCourse.textContent = book.course;
+    modalGenre.textContent = book.genre;
+    modalTitle.textContent = book.title;
+    modalBadge.textContent = book.badge;
+    modalSynopsis.textContent = book.synopsis;
+    modalReadBtn.setAttribute("href", book.href);
+
+    modalBackdrop.classList.add("is-open");
+    modalBackdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalReadBtn.focus();
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove("is-open");
+    modalBackdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  prevBtn.addEventListener("click", function () {
+    goToShelf(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    goToShelf(currentIndex + 1);
+  });
+
+  modalCloseBtns.forEach(function (btn) {
+    btn.addEventListener("click", closeModal);
+  });
+
+  modalBackdrop.addEventListener("click", function (e) {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (modalBackdrop.classList.contains("is-open")) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    if (e.key === "ArrowLeft") goToShelf(currentIndex - 1);
+    else if (e.key === "ArrowRight") goToShelf(currentIndex + 1);
+  });
+
+  // Touch swipe on bookshelf
+  var touchStartX = null;
+  booksStageEl.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  booksStageEl.addEventListener("touchend", function (e) {
+    if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45) {
+      goToShelf(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+  }, { passive: true });
+
+  renderShelf(0);
+})();
