@@ -32,6 +32,18 @@
       <p>좌·우 버튼으로 책장을 넘기고, 읽고 싶은 과목의 책을 꺼내 보세요.</p>
     </section>
 
+    <!-- 마지막 읽은 회차 이어 읽기 바 (기록이 있을 때만 자동 표시) -->
+    <div class="continue-reading-bar" id="continue-reading-bar" hidden>
+      <div class="continue-info">
+        <span class="continue-tag">📖 이어 읽기</span>
+        <span class="continue-text" id="continue-text"></span>
+      </div>
+      <div class="continue-actions">
+        <a class="continue-go-btn" id="continue-go-btn" href="#">이어 보기 →</a>
+        <button type="button" class="continue-clear-btn" id="continue-clear-btn" title="최근 기록 지우기" aria-label="최근 기록 지우기">✕</button>
+      </div>
+    </div>
+
     <section class="bookshelf-section" id="library" aria-label="과목별 책장">
       <!-- 책장 상단 카테고리 명패 + 좌/우 전환 버튼 -->
       <div class="shelf-header">
@@ -78,6 +90,7 @@
       <p class="modal-synopsis" id="modal-synopsis">시놉시스</p>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" data-modal-close>닫기</button>
+        <a class="btn btn-secondary modal-continue-btn" id="modal-continue-btn" href="#" hidden>이어 보기</a>
         <a class="modal-read-btn" id="modal-read-btn" href="#">보기 →</a>
       </div>
     </div>

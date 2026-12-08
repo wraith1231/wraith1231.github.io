@@ -204,9 +204,60 @@
   var modalBadge = document.getElementById("modal-badge");
   var modalSynopsis = document.getElementById("modal-synopsis");
   var modalReadBtn = document.getElementById("modal-read-btn");
+  var modalContinueBtn = document.getElementById("modal-continue-btn");
   var modalCloseBtns = document.querySelectorAll("[data-modal-close]");
 
+  var continueBar = document.getElementById("continue-reading-bar");
+  var continueText = document.getElementById("continue-text");
+  var continueGoBtn = document.getElementById("continue-go-btn");
+  var continueClearBtn = document.getElementById("continue-clear-btn");
+
   if (!booksStageEl || !modalBackdrop) return;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function getProgressMap() {
+    try {
+      var raw = localStorage.getItem("cs_library_progress");
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function renderContinueBar() {
+    if (!continueBar) return;
+    try {
+      var raw = localStorage.getItem("cs_library_last_read");
+      if (!raw) {
+        continueBar.hidden = true;
+        return;
+      }
+      var rec = JSON.parse(raw);
+      if (!rec || !rec.href || !rec.title || !rec.ep) {
+        continueBar.hidden = true;
+        return;
+      }
+      var totalStr = rec.total ? " / " + rec.total + "화" : "화";
+      continueText.textContent = rec.title + " · 제" + rec.ep + totalStr;
+      continueGoBtn.setAttribute("href", rec.href);
+      continueBar.hidden = false;
+    } catch (e) {
+      continueBar.hidden = true;
+    }
+  }
+
+  if (continueClearBtn) {
+    continueClearBtn.addEventListener("click", function () {
+      try {
+        localStorage.removeItem("cs_library_last_read");
+      } catch (e) {}
+      if (continueBar) continueBar.hidden = true;
+    });
+  }
 
   function renderDots() {
     dotsEl.innerHTML = "";
@@ -290,6 +341,18 @@
     modalSynopsis.textContent = book.synopsis;
     modalReadBtn.setAttribute("href", book.href);
 
+    if (modalContinueBtn) {
+      var prog = getProgressMap();
+      var savedEp = prog[book.id];
+      if (savedEp && savedEp > 0) {
+        modalContinueBtn.textContent = "제" + savedEp + "화 이어 보기";
+        modalContinueBtn.setAttribute("href", book.id + "/ep" + pad2(savedEp) + ".html");
+        modalContinueBtn.hidden = false;
+      } else {
+        modalContinueBtn.hidden = true;
+      }
+    }
+
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -341,5 +404,6 @@
     }
   }, { passive: true });
 
+  renderContinueBar();
   renderShelf(0);
 })();

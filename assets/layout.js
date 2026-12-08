@@ -154,4 +154,43 @@
   if (footer && footerHtml) {
     footer.innerHTML = footerHtml;
   }
+
+  // Sync Dark Mode Persistence (for pages without quiz.js, e.g., portal)
+  var themeToggle = document.getElementById("dark-mode");
+  if (themeToggle && !themeToggle.dataset.themeBound) {
+    themeToggle.dataset.themeBound = "1";
+    try {
+      if (localStorage.getItem("pl_novel_theme") === "dark") {
+        themeToggle.checked = true;
+      }
+      themeToggle.addEventListener("change", function () {
+        try {
+          localStorage.setItem("pl_novel_theme", themeToggle.checked ? "dark" : "light");
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  // Save Reading Progress on Episode Pages (localStorage)
+  if (pageType === "ep" && currentSubj && epNum > 0) {
+    try {
+      var record = {
+        id: currentSubj.id,
+        course: currentSubj.course,
+        title: currentSubj.title,
+        ep: epNum,
+        total: currentSubj.episodes,
+        href: currentSubj.id + "/ep" + pad2(epNum) + ".html",
+        updatedAt: Date.now()
+      };
+      localStorage.setItem("cs_library_last_read", JSON.stringify(record));
+
+      var progRaw = localStorage.getItem("cs_library_progress");
+      var prog = progRaw ? JSON.parse(progRaw) : {};
+      if (prog && typeof prog === "object") {
+        prog[currentSubj.id] = epNum;
+        localStorage.setItem("cs_library_progress", JSON.stringify(prog));
+      }
+    } catch (e) {}
+  }
 })();
