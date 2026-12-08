@@ -115,7 +115,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.28 핵심",
+    "source": "EP.28 하",
     "stemHtml": "로지스틱 회귀에서 사용하는 <strong>이진 교차 엔트로피(로그 손실)</strong> 공식은?",
     "choices": [
       "-[y·ln(p) + (1 - y)·ln(1 - p)]",
@@ -128,33 +128,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "정답 확률이 <code>0</code>에 가까울수록 벌점이 <code>∞</code>로 폭발합니다."
   },
   {
-    "source": "EP.28 핵심",
-    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
-    "choices": [
-      "틀린 확신(y=1인데 p→0)에 무한대에 가까운 큰 벌점과 강한 기울기를 주어 학습이 훨씬 빠르기 때문",
-      "제곱 계산이 느려서",
-      "음수 손실을 얻기 위해",
-      "시그모이드를 없애기 위해"
-    ],
-    "answer": 0,
-    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
-    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
-  },
-  {
-    "source": "EP.28 기초",
-    "stemHtml": "실제 정답이 <code>y = 1</code>일 때, 모델이 <code>p = 0.99</code>로 예측한 경우와 <code>p = 0.001</code>로 예측한 경우의 교차 엔트로피 비교로 옳은 것은?",
-    "choices": [
-      "p = 0.99일 때 약 0.01(매우 작음), p = 0.001일 때 약 6.91(매우 큼)",
-      "둘 다 0이다",
-      "p = 0.99일 때가 더 크다",
-      "둘 다 1이다"
-    ],
-    "answer": 0,
-    "okMsg": "-ln(0.99) ≈ 0.01 vs -ln(0.001) ≈ 6.91!",
-    "explanationHtml": "정답을 맞히면 벌점이 거의 0이고, 뻔뻔하게 틀리면 엄청난 벌점을 받습니다."
-  },
-  {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "실제 정답이 <code>y = 0</code>일 때 교차 엔트로피 공식 <code>-[y·ln(p) + (1-y)·ln(1-p)]</code>에서 살아남는 항은?",
     "choices": [
       "-ln(p)",
@@ -167,33 +141,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>p</code>가 <code>0</code>에 가까울수록 <code>1 - p ≈ 1</code>이 되어 손실이 <code>0</code>에 가까워집니다."
   },
   {
-    "source": "EP.28 핵심",
-    "stemHtml": "시그모이드 출력 <code>p = σ(w·x + b)</code>와 이진 교차 엔트로피를 결합해 가중치 <code>w</code>로 편미분한 결과는?",
-    "choices": [
-      "(p - y) · x",
-      "ln(p) · x",
-      "p² · x",
-      "(y / p) · x"
-    ],
-    "answer": 0,
-    "okMsg": "복잡한 로그와 지수가 약분되며 깔끔하게 (예측 확률 - 실제 정답) × 입력!",
-    "explanationHtml": "선형 회귀의 MSE 미분식과 놀랍도록 동일한 우아한 형태입니다."
-  },
-  {
-    "source": "EP.28 기초",
-    "stemHtml": "코드로 교차 엔트로피 <code>-ln(p)</code>를 구현할 때 <code>p = 0</code>이 들어가 오류가 나는 것을 막기 위한 실전 안전장치는?",
-    "choices": [
-      "p에 아주 작은 수 ε(예: 1e-15)를 더하거나 [ε, 1-ε] 범위로 자른다(clip)",
-      "ln 대신 0을 쓴다",
-      "p를 제곱한다",
-      "데이터를 삭제한다"
-    ],
-    "answer": 0,
-    "okMsg": "ln(0) = -∞ (도메인 오류)를 막기 위해 클리핑(clip)을 적용합니다!",
-    "explanationHtml": "수치 안정성을 위한 필수 구현 팁입니다."
-  },
-  {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "시그모이드 함수 <code>σ(z)</code>의 도함수 <code>σ'(z)</code>를 <code>σ(z)</code>만으로 표현한 공식은?",
     "choices": [
       "σ(z) · [1 - σ(z)]",
@@ -206,7 +154,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>z = 0</code>일 때 <code>σ'(0) = 0.5 × 0.5 = 0.25</code>로 최대 기울기를 갖습니다."
   },
   {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "로지스틱 회귀 모델의 출력 확률이 <code>p = 0.94</code>일 때, 임계값 <code>0.5</code> 기준의 최종 분류 결과는?",
     "choices": [
       "클래스 1 (아군)",
@@ -219,7 +167,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "상황에 따라 보안이 중요하면 임계값을 0.7 등으로 높여 조절할 수도 있습니다."
   },
   {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "교차 엔트로피 손실값은 항상 어떤 범위의 값을 갖는가?",
     "choices": [
       "항상 0 이상 (≥ 0)",
@@ -232,17 +180,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "완벽히 맞힐 때 최솟값 <code>0</code>에 수렴합니다."
   },
   {
-    "source": "EP.28 기초",
-    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e^(-z))</code>에서 <code>σ(-z)</code>와 <code>σ(z)</code>의 대칭 관계는?",
+    "source": "EP.28 중",
+    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
     "choices": [
-      "σ(-z) = 1 - σ(z)",
-      "σ(-z) = -σ(z)",
-      "σ(-z) = σ(z)",
-      "σ(-z) = 1 / σ(z)"
+      "틀린 확신(y=1인데 p→0)에 무한대에 가까운 큰 벌점과 강한 기울기를 주어 학습이 훨씬 빠르기 때문",
+      "제곱 계산이 느려서",
+      "음수 손실을 얻기 위해",
+      "시그모이드를 없애기 위해"
     ],
     "answer": 0,
-    "okMsg": "점 (0, 0.5)에 대해 점대칭: σ(-z) = 1 - σ(z)!",
-    "explanationHtml": "예: <code>σ(2) ≈ 0.88</code>이면 <code>σ(-2) ≈ 0.12</code>입니다."
+    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
+    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "시그모이드 출력 <code>p = σ(w·x + b)</code>와 이진 교차 엔트로피를 결합해 가중치 <code>w</code>로 편미분한 결과는?",
+    "choices": [
+      "(p - y) · x",
+      "ln(p) · x",
+      "p² · x",
+      "(y / p) · x"
+    ],
+    "answer": 0,
+    "okMsg": "복잡한 로그와 지수가 약분되며 깔끔하게 (예측 확률 - 실제 정답) × 입력!",
+    "explanationHtml": "선형 회귀의 MSE 미분식과 놀랍도록 동일한 우아한 형태입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "코드로 교차 엔트로피 <code>-ln(p)</code>를 구현할 때 <code>p = 0</code>이 들어가 오류가 나는 것을 막기 위한 실전 안전장치는?",
+    "choices": [
+      "p에 아주 작은 수 ε(예: 1e-15)를 더하거나 [ε, 1-ε] 범위로 자른다(clip)",
+      "ln 대신 0을 쓴다",
+      "p를 제곱한다",
+      "데이터를 삭제한다"
+    ],
+    "answer": 0,
+    "okMsg": "ln(0) = -∞ (도메인 오류)를 막기 위해 클리핑(clip)을 적용합니다!",
+    "explanationHtml": "수치 안정성을 위한 필수 구현 팁입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "시그모이드 함수의 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>가 <strong>최댓값</strong>을 갖는 <code>z</code>와 그때의 최댓값은?",
+    "choices": [
+      "z = 0, 최댓값 0.25",
+      "z = 0, 최댓값 0.5",
+      "z = 1, 최댓값 0.25",
+      "z = 0, 최댓값 1.0"
+    ],
+    "answer": 0,
+    "okMsg": "p(1 - p)는 p = 0.5 (z = 0)일 때 최댓값 0.5 × 0.5 = 0.25!",
+    "explanationHtml": "<code>p = σ(z)</code>로 두면 이차함수 <code>p(1 - p) = -(p - 0.5)² + 0.25</code>이므로 <code>p = 0.5</code>(<code>z = 0</code>)에서 최댓값 <code>0.25</code>를 갖습니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "단일 샘플 <code>(x = 2, y = 1)</code>에서 현재 예측 확률이 <code>p = 0.2</code>일 때, 교차 엔트로피 기울기 <code>∂L/∂w = (p - y)·x</code>와 학습률 <code>η = 0.5</code>로 1스텝 경사 하강법을 적용한 가중치 변화량 <code>Δw</code>는?",
+    "choices": [
+      "-0.8",
+      "+0.4",
+      "+0.8",
+      "+1.6"
+    ],
+    "answer": 2,
+    "okMsg": "∂L/∂w = (0.2 - 1)×2 = -1.6 → Δw = -0.5×(-1.6) = +0.8!",
+    "explanationHtml": "기울기는 <code>(0.2 - 1) × 2 = -1.6</code>이고 경사 하강법 갱신량 <code>Δw = -η·(∂L/∂w) = -0.5 × (-1.6) = +0.8</code>입니다. 예측이 정답보다 작았으므로 가중치를 키웁니다."
   }
 ];
   </script>

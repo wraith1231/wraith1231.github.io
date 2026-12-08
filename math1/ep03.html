@@ -173,7 +173,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "교재 p.12 예제 7",
+    "source": "EP.03 하 · 교재 p.12 예제 7",
     "stemHtml": "명제 'x, y가 자연수이면 xy도 자연수이다'의 역·이·대우 중 <strong>항상 참인 명제</strong>는?",
     "choices": [
       "역",
@@ -186,20 +186,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "역(<code>xy</code>가 자연수이면 <code>x, y</code>도 자연수)은 반례 <code>x=1/2, y=2</code>로 거짓이며, 대우는 항상 참입니다."
   },
   {
-    "source": "교재 p.12 예제 8",
-    "stemHtml": "명제 '<code>|x - 2| &lt; a</code>이면 <code>x² - x - 20 &lt; 0</code>이다'가 참일 때 정수 <code>a</code>의 최댓값은?",
-    "choices": [
-      "2",
-      "3",
-      "4",
-      "6"
-    ],
-    "answer": 1,
-    "okMsg": "(2-a, 2+a) ⊂ (-4, 5) → a ≤ 6 이고 a ≤ 3 → 최댓값 3!",
-    "explanationHtml": "<code>x² - x - 20 = (x-5)(x+4) &lt; 0</code> → <code>-4 &lt; x &lt; 5</code>. <code>2 - a ≥ -4</code>(<code>a ≤ 6</code>)와 <code>2 + a ≤ 5</code>(<code>a ≤ 3</code>)를 동시에 만족하는 최댓값은 <code>3</code>."
-  },
-  {
-    "source": "교재 p.11 개념",
+    "source": "EP.03 하 · 교재 p.11 개념",
     "stemHtml": "참인 명제 <code>p ⇒ q</code>에서 <code>p</code>는 <code>q</code>이기 위한 무슨 조건인가?",
     "choices": [
       "필요조건",
@@ -212,7 +199,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>P ⊂ Q</code>일 때 <code>p</code>는 <code>q</code>이기 위한 <strong>충분조건</strong>, <code>q</code>는 <code>p</code>이기 위한 <strong>필요조건</strong>입니다."
   },
   {
-    "source": "교재 p.11 개념",
+    "source": "EP.03 하 · 교재 p.11 개념",
     "stemHtml": "명제 <code>p → q</code>의 <strong>대우</strong>를 바르게 나타낸 것은?",
     "choices": [
       "q → p",
@@ -225,20 +212,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "역은 <code>q → p</code>, 이는 <code>~p → ~q</code>, 대우는 <code>~q → ~p</code>입니다."
   },
   {
-    "source": "EP.03 보강",
-    "stemHtml": "조건 '<code>x = 2</code>'는 '<code>x² = 4</code>'이기 위한 무슨 조건인가?",
-    "choices": [
-      "충분조건이지만 필요조건은 아니다",
-      "필요조건이지만 충분조건은 아니다",
-      "필요충분조건이다",
-      "아무 조건도 아니다"
-    ],
-    "answer": 0,
-    "okMsg": "{2} ⊂ {-2, 2} → 작은 쪽이 큰 쪽으로 화살 쏘니 충분조건!",
-    "explanationHtml": "<code>x = 2 ⇒ x² = 4</code>는 참이지만 역(<code>x = -2</code> 반례)은 거짓이므로 충분조건입니다."
-  },
-  {
-    "source": "EP.03 보강",
+    "source": "EP.03 하",
     "stemHtml": "명제 '<code>x &gt; 0</code>이고 <code>y &gt; 0</code>이다'의 부정(<code>~</code>)은?",
     "choices": [
       "x ≤ 0이고 y ≤ 0이다",
@@ -251,7 +225,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "드모르간 법칙에 따라 <code>(A 이고 B)</code>의 부정은 <code>(~A 또는 ~B)</code>입니다."
   },
   {
-    "source": "EP.03 보강",
+    "source": "EP.03 하",
     "stemHtml": "명제 <code>p → q</code>가 거짓임을 증명하는 가장 확실한 방법은?",
     "choices": [
       "대우가 참임을 보인다",
@@ -264,7 +238,20 @@ window.QUIZ_POOL = [
     "explanationHtml": "가정 <code>p</code>는 만족하지만 결론 <code>q</code>를 만족하지 않는 반례 1개면 충분합니다."
   },
   {
-    "source": "EP.03 보강",
+    "source": "EP.03 중",
+    "stemHtml": "조건 '<code>x = 2</code>'는 '<code>x² = 4</code>'이기 위한 무슨 조건인가?",
+    "choices": [
+      "충분조건이지만 필요조건은 아니다",
+      "필요조건이지만 충분조건은 아니다",
+      "필요충분조건이다",
+      "아무 조건도 아니다"
+    ],
+    "answer": 0,
+    "okMsg": "{2} ⊂ {-2, 2} → 작은 쪽이 큰 쪽으로 화살 쏘니 충분조건!",
+    "explanationHtml": "<code>x = 2 ⇒ x² = 4</code>는 참이지만 역(<code>x = -2</code> 반례)은 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
     "stemHtml": "조건 <code>p, q</code>의 진리집합이 <code>P, Q</code>일 때 명제 <code>p → q</code>가 참일 필요충분조건은?",
     "choices": [
       "P ⊃ Q",
@@ -277,30 +264,43 @@ window.QUIZ_POOL = [
     "explanationHtml": "가정의 진리집합 <code>P</code>가 결론의 진리집합 <code>Q</code>에 포함(<code>P ⊂ Q</code>)될 때 참입니다."
   },
   {
-    "source": "EP.03 보강",
-    "stemHtml": "<code>p ⇒ q</code>이고 <code>q ⇒ p</code>일 때 <code>p</code>는 <code>q</code>이기 위한 무슨 조건인가?",
+    "source": "EP.03 중",
+    "stemHtml": "세 조건 <code>p, q, r</code>에 대해 두 명제 <code>p ⇒ q</code>와 <code>~r ⇒ ~q</code>가 모두 참일 때, 항상 참인 명제는?",
     "choices": [
-      "충분조건만 된다",
-      "필요조건만 된다",
-      "필요충분조건이다",
-      "역조건이다"
+      "r ⇒ p",
+      "~p ⇒ ~r",
+      "p ⇒ r",
+      "q ⇒ p"
     ],
     "answer": 2,
-    "okMsg": "양방향 모두 참이면 필요충분조건(p ⇔ q)!",
-    "explanationHtml": "진리집합이 <code>P = Q</code>로 완전히 같을 때 필요충분조건입니다."
+    "okMsg": "~r ⇒ ~q의 대우는 q ⇒ r이므로 삼단논법으로 p ⇒ r이 참!",
+    "explanationHtml": "<code>~r ⇒ ~q</code>의 대우 <code>q ⇒ r</code>이 참이므로 <code>p ⇒ q ⇒ r</code>, 즉 <code>p ⇒ r</code>이 항상 참입니다."
   },
   {
-    "source": "EP.03 보강",
-    "stemHtml": "다음 중 거짓인 명제는?",
+    "source": "EP.03 상 · 교재 p.12 예제 8",
+    "stemHtml": "명제 '<code>|x - 2| &lt; a</code>이면 <code>x² - x - 20 &lt; 0</code>이다'가 참일 때 정수 <code>a</code>의 최댓값은?",
     "choices": [
-      "소수 중에는 짝수가 있다",
-      "정사각형은 직사각형이다",
-      "x² = 9이면 x = 3이다",
-      "모든 자연수는 정수이다"
+      "2",
+      "3",
+      "4",
+      "6"
     ],
-    "answer": 2,
-    "okMsg": "반례 x = -3이 있으므로 거짓!",
-    "explanationHtml": "<code>x = -3</code>일 때도 <code>(-3)² = 9</code>이지만 <code>x ≠ 3</code>이므로 거짓입니다."
+    "answer": 1,
+    "okMsg": "(2-a, 2+a) ⊂ (-4, 5) → a ≤ 6 이고 a ≤ 3 → 최댓값 3!",
+    "explanationHtml": "<code>x² - x - 20 = (x-5)(x+4) &lt; 0</code> → <code>-4 &lt; x &lt; 5</code>. <code>2 - a ≥ -4</code>(<code>a ≤ 6</code>)와 <code>2 + a ≤ 5</code>(<code>a ≤ 3</code>)를 동시에 만족하는 최댓값은 <code>3</code>."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x, y</code>에 대한 두 조건 <code>p: |x| + |y| = 0</code>, <code>q: x² - 2xy + y² = 0</code>에 대해 <code>p</code>는 <code>q</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "충분조건이지만 필요조건은 아니다",
+      "필요조건이지만 충분조건은 아니다",
+      "필요충분조건이다",
+      "아무 조건도 아니다"
+    ],
+    "answer": 0,
+    "okMsg": "p는 x = y = 0, q는 x = y이므로 P ⊂ Q(진부분집합) → 충분조건!",
+    "explanationHtml": "<code>p ⇔ x = 0 그리고 y = 0</code>이고 <code>q ⇔ (x - y)² = 0 ⇔ x = y</code>입니다. <code>p ⇒ q</code>는 참이지만 역은 반례 <code>(1, 1)</code>로 거짓이므로 충분조건이지만 필요조건은 아닙니다."
   }
 ];
   </script>

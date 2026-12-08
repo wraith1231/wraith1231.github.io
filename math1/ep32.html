@@ -130,7 +130,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.32 핵심",
+    "source": "EP.32 하",
     "stemHtml": "치환적분법은 어떤 미분 법칙을 거꾸로 되돌리는 기법인가?",
     "choices": [
       "곱의 미분법",
@@ -143,7 +143,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>∫ f(g(x))g'(x) dx = ∫ f(u) du</code>로 합성함수 미분을 거꾸로 되감습니다."
   },
   {
-    "source": "EP.32 기초",
+    "source": "EP.32 하",
     "stemHtml": "<code>∫ 2x(x² + 1)<sup>3</sup> dx</code>에서 <code>u = x² + 1</code>로 치환한 결과는?",
     "choices": [
       "(x² + 1)⁴ / 4 + C",
@@ -156,7 +156,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>2x dx = du</code>로 통째로 흡수되어 <code>u<sup>4</sup>/4 + C = (x² + 1)<sup>4</sup>/4 + C</code>입니다."
   },
   {
-    "source": "EP.32 기초",
+    "source": "EP.32 하",
     "stemHtml": "<code>∫ e<sup>3x</sup> dx</code>의 결과는?",
     "choices": [
       "e^(3x) + C",
@@ -169,7 +169,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>u = 3x</code>, <code>dx = du/3</code>이므로 <code>(1/3)e<sup>3x</sup> + C</code>입니다."
   },
   {
-    "source": "EP.32 기초",
+    "source": "EP.32 하",
     "stemHtml": "<code>∫ cos(4x) dx</code>의 결과는?",
     "choices": [
       "4 sin(4x) + C",
@@ -182,46 +182,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "미분해 보면 <code>(1/4)·cos(4x)·4 = cos(4x)</code>로 정확히 맞습니다."
   },
   {
-    "source": "EP.32 핵심",
-    "stemHtml": "분모의 미분이 분자에 있는 <code>∫ (2x) / (x² + 5) dx</code>의 결과는?",
-    "choices": [
-      "ln(x² + 5) + C",
-      "2 ln(x² + 5) + C",
-      "1 / (x² + 5)² + C",
-      "x² + 5 + C"
-    ],
-    "answer": 0,
-    "okMsg": "∫ [f'(x)/f(x)] dx = ln |f(x)| + C!",
-    "explanationHtml": "<code>u = x² + 5</code>이면 <code>du = 2x dx</code>이므로 <code>∫ (1/u) du = ln(x² + 5) + C</code>입니다."
-  },
-  {
-    "source": "EP.32 핵심",
-    "stemHtml": "<code>∫ tan x dx = ∫ (sin x / cos x) dx</code>를 치환적분한 결과는?",
-    "choices": [
-      "ln |cos x| + C",
-      "-ln |cos x| + C",
-      "sec² x + C",
-      "ln |sin x| + C"
-    ],
-    "answer": 1,
-    "okMsg": "u = cos x → du = -sin x dx → -∫ (1/u) du = -ln |cos x| + C!",
-    "explanationHtml": "<code>cos x</code>의 미분에 마이너스가 붙으므로 <code>-ln |cos x| + C</code> (= <code>ln |sec x| + C</code>)입니다."
-  },
-  {
-    "source": "EP.32 핵심",
-    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 2x·e<sup>x²</sup> dx</code>를 <code>u = x²</code>로 치환해 계산한 값은?",
-    "choices": [
-      "e",
-      "e - 1",
-      "2e - 2",
-      "e² - 1"
-    ],
-    "answer": 1,
-    "okMsg": "x=0→u=0, x=1→u=1! ∫₀¹ e^u du = e¹ - e⁰ = e - 1!",
-    "explanationHtml": "구간이 <code>0 → 1</code>로 바뀌며 <code>[e<sup>u</sup>]<sub>0</sub><sup>1</sup> = e - 1</code>입니다."
-  },
-  {
-    "source": "EP.32 기초",
+    "source": "EP.32 하",
     "stemHtml": "정적분에서 치환적분을 할 때 가장 흔한 실수를 막는 철칙은?",
     "choices": [
       "적분 구간 [a, b]도 새 변수 u의 구간 [g(a), g(b)]로 함께 바꾼다",
@@ -234,30 +195,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "구간을 <code>u</code>로 변환하면 마지막에 다시 <code>x</code>로 되돌릴 필요 없이 바로 대입할 수 있습니다."
   },
   {
-    "source": "EP.32 기초",
-    "stemHtml": "<code>∫ (ln x) / x dx</code>를 <code>u = ln x</code>로 치환한 결과는?",
+    "source": "EP.32 중",
+    "stemHtml": "분모의 미분이 분자에 있는 <code>∫ (2x) / (x² + 5) dx</code>의 결과는?",
     "choices": [
-      "(ln x)² / 2 + C",
-      "(ln x)² + C",
-      "1 / x² + C",
-      "ln(ln x) + C"
+      "ln(x² + 5) + C",
+      "2 ln(x² + 5) + C",
+      "1 / (x² + 5)² + C",
+      "x² + 5 + C"
     ],
     "answer": 0,
-    "okMsg": "du = (1/x) dx → ∫ u du = u²/2 + C = (ln x)²/2 + C!",
-    "explanationHtml": "<code>u = ln x</code>의 미분 <code>1/x</code>가 옆에 있으므로 <code>(ln x)²/2 + C</code>입니다."
+    "okMsg": "∫ [f'(x)/f(x)] dx = ln |f(x)| + C!",
+    "explanationHtml": "<code>u = x² + 5</code>이면 <code>du = 2x dx</code>이므로 <code>∫ (1/u) du = ln(x² + 5) + C</code>입니다."
   },
   {
-    "source": "EP.32 기초",
-    "stemHtml": "<code>∫ sin x · cos x dx</code>를 <code>u = sin x</code>로 치환한 결과는?",
+    "source": "EP.32 중",
+    "stemHtml": "<code>∫ tan x dx = ∫ (sin x / cos x) dx</code>를 치환적분한 결과는?",
     "choices": [
-      "sin² x + C",
-      "(1/2) sin² x + C",
-      "-(1/2) sin² x + C",
-      "sin x cos x + C"
+      "ln |cos x| + C",
+      "-ln |cos x| + C",
+      "sec² x + C",
+      "ln |sin x| + C"
     ],
     "answer": 1,
-    "okMsg": "du = cos x dx → ∫ u du = (1/2)sin² x + C!",
-    "explanationHtml": "<code>u = sin x, du = cos x dx</code>이므로 <code>(1/2) sin² x + C</code>입니다."
+    "okMsg": "u = cos x → du = -sin x dx → -∫ (1/u) du = -ln |cos x| + C!",
+    "explanationHtml": "<code>cos x</code>의 미분에 마이너스가 붙으므로 <code>-ln |cos x| + C</code> (= <code>ln |sec x| + C</code>)입니다."
+  },
+  {
+    "source": "EP.32 중",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 2x·e<sup>x²</sup> dx</code>를 <code>u = x²</code>로 치환해 계산한 값은?",
+    "choices": [
+      "e",
+      "e - 1",
+      "2e - 2",
+      "e² - 1"
+    ],
+    "answer": 1,
+    "okMsg": "x=0→u=0, x=1→u=1! ∫₀¹ e^u du = e¹ - e⁰ = e - 1!",
+    "explanationHtml": "구간이 <code>0 → 1</code>로 바뀌며 <code>[e<sup>u</sup>]<sub>0</sub><sup>1</sup> = e - 1</code>입니다."
+  },
+  {
+    "source": "EP.32 상",
+    "stemHtml": "정적분 <code>∫<sub>1</sub><sup>e</sup> (ln x) / x dx</code>의 값은?",
+    "choices": [
+      "1/4",
+      "1/2",
+      "1",
+      "e/2"
+    ],
+    "answer": 1,
+    "okMsg": "u = ln x로 치환하면 ∫₀¹ u du = [u²/2]₀¹ = 1/2!",
+    "explanationHtml": "<code>u = ln x</code>로 치환하면 <code>du = (1/x) dx</code>, 구간은 <code>0 → 1</code>로 바뀝니다. 따라서 <code>∫<sub>0</sub><sup>1</sup> u du = 1/2</code>입니다."
+  },
+  {
+    "source": "EP.32 상",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>π/2</sup> sin³ x · cos x dx</code>의 값은?",
+    "choices": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "u = sin x로 치환하면 ∫₀¹ u³ du = [u⁴/4]₀¹ = 1/4!",
+    "explanationHtml": "<code>u = sin x</code>로 두면 <code>du = cos x dx</code>, 구간은 <code>0 → 1</code>입니다. 따라서 <code>∫<sub>0</sub><sup>1</sup> u³ du = [u⁴/4]<sub>0</sub><sup>1</sup> = 1/4</code>입니다."
   }
 ];
   </script>

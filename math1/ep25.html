@@ -128,7 +128,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "극한값 <code>lim<sub>x→2</sub> (3x + 1)</code>은?",
     "choices": [
       "5",
@@ -141,33 +141,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "분모가 0이 되지 않는 연속함수이므로 <code>3(2) + 1 = 7</code>입니다."
   },
   {
-    "source": "EP.25 핵심",
-    "stemHtml": "<code>0/0</code> 부정형 극한 <code>lim<sub>x→2</sub> (x² - 4) / (x - 2)</code>의 값은?",
-    "choices": [
-      "0",
-      "2",
-      "4",
-      "존재하지 않는다"
-    ],
-    "answer": 2,
-    "okMsg": "분자 인수분해 (x-2)(x+2) → (x-2) 약분 → 2 + 2 = 4!",
-    "explanationHtml": "<code>(x - 2)</code>를 약분하면 <code>lim<sub>x→2</sub> (x + 2) = 4</code>입니다."
-  },
-  {
-    "source": "EP.25 핵심",
-    "stemHtml": "무한대 극한 <code>lim<sub>x→∞</sub> (4x² + 3x) / (2x² - 1)</code>의 값은?",
-    "choices": [
-      "0",
-      "2",
-      "4",
-      "∞"
-    ],
-    "answer": 1,
-    "okMsg": "분자·분모 최고차항 차수가 같으면 계수비! 4/2 = 2!",
-    "explanationHtml": "분자·분모를 <code>x²</code>으로 나누면 <code>(4 + 3/x)/(2 - 1/x²) → 4/2 = 2</code>입니다."
-  },
-  {
-    "source": "EP.25 핵심",
+    "source": "EP.25 하",
     "stemHtml": "삼각함수 핵심 극한 <code>lim<sub>x→0</sub> (sin x) / x</code>의 값은? (단, <code>x</code>는 라디안)",
     "choices": [
       "0",
@@ -180,7 +154,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "미적분학의 기본 극한 <code>lim<sub>x→0</sub> (sin x)/x = 1</code>입니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "함수 <code>f(x) = x²</code>에서 <code>x</code>가 <code>1</code>에서 <code>3</code>까지 변할 때의 <strong>평균변화율</strong>은?",
     "choices": [
       "2",
@@ -193,7 +167,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "평균변화율은 두 점을 잇는 할선의 기울기 <code>(9 - 1)/(3 - 1) = 4</code>입니다."
   },
   {
-    "source": "EP.25 핵심",
+    "source": "EP.25 하",
     "stemHtml": "도함수 <code>f'(x)</code>의 정확한 극한 정의는?",
     "choices": [
       "lim_{h→0} [f(x + h) - f(x)] / h",
@@ -206,7 +180,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "순간변화율(접선의 기울기)인 도함수는 <code>lim<sub>h→0</sub> [f(x + h) - f(x)] / h</code>로 정의됩니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "기하학적으로 미분계수 <code>f'(a)</code>가 의미하는 것은?",
     "choices": [
       "x = a에서의 함숫값",
@@ -219,7 +193,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "평균변화율(할선 기울기)에서 두 점이 한 점으로 합쳐지면 접선의 기울기가 됩니다."
   },
   {
-    "source": "EP.25 핵심",
+    "source": "EP.25 중",
+    "stemHtml": "<code>0/0</code> 부정형 극한 <code>lim<sub>x→2</sub> (x² - 4) / (x - 2)</code>의 값은?",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "존재하지 않는다"
+    ],
+    "answer": 2,
+    "okMsg": "분자 인수분해 (x-2)(x+2) → (x-2) 약분 → 2 + 2 = 4!",
+    "explanationHtml": "<code>(x - 2)</code>를 약분하면 <code>lim<sub>x→2</sub> (x + 2) = 4</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "무한대 극한 <code>lim<sub>x→∞</sub> (4x² + 3x) / (2x² - 1)</code>의 값은?",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "∞"
+    ],
+    "answer": 1,
+    "okMsg": "분자·분모 최고차항 차수가 같으면 계수비! 4/2 = 2!",
+    "explanationHtml": "분자·분모를 <code>x²</code>으로 나누면 <code>(4 + 3/x)/(2 - 1/x²) → 4/2 = 2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
     "stemHtml": "미분가능성과 연속성의 관계로 <strong>옳은 것</strong>은?",
     "choices": [
       "연속이면 반드시 미분가능하다",
@@ -232,30 +232,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>f(x) = |x|</code>는 <code>x = 0</code>에서 연속이지만 좌미분계수(-1)와 우미분계수(+1)가 달라 미분 불가능합니다."
   },
   {
-    "source": "EP.25 기초",
-    "stemHtml": "자연상수 <code>e</code>의 극한 정의로 옳은 것은?",
-    "choices": [
-      "lim_{x→0} (1 + x)^x",
-      "lim_{n→∞} (1 + 1/n)^n",
-      "lim_{n→∞} (1 + n)^(1/n)",
-      "lim_{n→∞} n / (n + 1)"
-    ],
-    "answer": 1,
-    "okMsg": "복리를 무한히 쪼갠 극한: lim (1 + 1/n)ⁿ = e ≈ 2.71828!",
-    "explanationHtml": "<code>lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> = e</code>입니다."
-  },
-  {
-    "source": "EP.25 기초",
-    "stemHtml": "<code>f(x) = x²</code>일 때 도함수 정의로 구한 <code>f'(3)</code>의 값은?",
+    "source": "EP.25 상",
+    "stemHtml": "극한 <code>lim<sub>x→1</sub> (x² + ax + b) / (x - 1) = 5</code>가 성립할 때, 상수 <code>a, b</code>에 대해 <code>a - b</code>의 값은?",
     "choices": [
       "3",
-      "6",
-      "9",
-      "12"
+      "5",
+      "7",
+      "9"
     ],
-    "answer": 1,
-    "okMsg": "f'(x) = 2x이므로 f'(3) = 6!",
-    "explanationHtml": "<code>lim<sub>h→0</sub> [(3+h)² - 9]/h = lim (6h + h²)/h = 6</code>입니다."
+    "answer": 2,
+    "okMsg": "분자(1)=0 → b=-a-1, 약분 후 a+2=5 → a=3, b=-4 → a-b=7!",
+    "explanationHtml": "분모가 <code>0</code>으로 가므로 분자도 <code>1 + a + b = 0</code>(<code>b = -a - 1</code>)이어야 합니다. 인수분해해 약분하면 <code>lim<sub>x→1</sub>(x + a + 1) = a + 2 = 5</code>이므로 <code>a = 3, b = -4</code>, <code>a - b = 7</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "미분가능한 함수 <code>f(x)</code>에서 <code>f'(2) = 4</code>일 때, <code>lim<sub>h→0</sub> [f(2 + 3h) - f(2 - h)] / h</code>의 값은?",
+    "choices": [
+      "8",
+      "12",
+      "16",
+      "20"
+    ],
+    "answer": 2,
+    "okMsg": "3f'(2) - (-1)f'(2) = 4f'(2) = 16!",
+    "explanationHtml": "분자에 <code>f(2)</code>를 빼고 더하면 <code>3·[f(2+3h)-f(2)]/(3h) + [f(2-h)-f(2)]/(-h) → 3f'(2) + f'(2) = 4f'(2) = 16</code>입니다."
   }
 ];
   </script>

@@ -1,6 +1,6 @@
 window.QUIZ_POOL = [
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "프로그래밍에서 수학 공식을 함수(<code>def</code>)로 추상화할 때 가장 큰 장점은?",
     "choices": [
       "공식을 외울 필요가 전혀 없다",
@@ -13,7 +13,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "반복 계산을 하나의 함수 블록으로 묶어 두면 다양한 입력에 대한 패턴을 즉시 실험할 수 있습니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "함수 <code>def reach(coal, wind): return coal * 12 - wind * 3</code>에서 <code>reach(10, 4)</code>의 반환값은?",
     "choices": [
       "96",
@@ -26,20 +26,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>coal = 10, wind = 4</code>를 대입하면 <code>120 - 12 = 108</code>입니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "모든 부표 좌표 <code>(x, y)</code>가 <code>(x + 3, y - 2)</code>로 교란되었을 때, 원래 좌표를 복원하는 역함수 코드는?",
-    "choices": [
-      "return (x + 3, y - 2)",
-      "return (x - 3, y + 2)",
-      "return (x - 3, y - 2)",
-      "return (x + 3, y + 2)"
-    ],
-    "answer": 1,
-    "okMsg": "+3을 되돌리려면 -3, -2를 되돌리려면 +2!",
-    "explanationHtml": "교란의 정반대 연산인 <code>(x - 3, y + 2)</code>를 적용하면 원래 좌표가 복원됩니다."
-  },
-  {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "교란된 좌표가 <code>(17, 24)</code>일 때 복원 함수 <code>decode(x, y) = (x - 3, y + 2)</code>를 통과한 결과는?",
     "choices": [
       "(14, 26)",
@@ -52,7 +39,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>17 - 3 = 14</code>, <code>24 + 2 = 26</code>이므로 <code>(14, 26)</code>입니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "파이썬에서 함수 <code>f</code>를 좌표 리스트 <code>pts</code>의 모든 원소에 일괄 적용하는 올바른 리스트 컴프리헨션은?",
     "choices": [
       "[f(p) for p in pts]",
@@ -65,7 +52,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "리스트 컴프리헨션 <code>[f(p) for p in pts]</code>로 데이터를 한 번에 변환합니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "함수 파이프라인의 기본 흐름 3단계로 옳은 것은?",
     "choices": [
       "출력 → 규칙 → 입력",
@@ -78,7 +65,20 @@ window.QUIZ_POOL = [
     "explanationHtml": "수학 함수와 프로그래밍 함수 모두 입력을 규칙에 따라 출력으로 매핑합니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 중",
+    "stemHtml": "모든 부표 좌표 <code>(x, y)</code>가 <code>(x + 3, y - 2)</code>로 교란되었을 때, 원래 좌표를 복원하는 역함수 코드는?",
+    "choices": [
+      "return (x + 3, y - 2)",
+      "return (x - 3, y + 2)",
+      "return (x - 3, y - 2)",
+      "return (x + 3, y + 2)"
+    ],
+    "answer": 1,
+    "okMsg": "+3을 되돌리려면 -3, -2를 되돌리려면 +2!",
+    "explanationHtml": "교란의 정반대 연산인 <code>(x - 3, y + 2)</code>를 적용하면 원래 좌표가 복원됩니다."
+  },
+  {
+    "source": "EP.01 중",
     "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x - 3</code>일 때 <code>f(g(5))</code>의 값은?",
     "choices": [
       "3",
@@ -91,46 +91,46 @@ window.QUIZ_POOL = [
     "explanationHtml": "합성 함수 호출은 안쪽 <code>g(5) = 2</code>를 먼저 계산한 뒤 <code>f(2) = 5</code>를 구합니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "수학을 코드로 실험할 때 가장 효과적인 검증 습관은?",
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 2x - 1</code>, <code>g(x) = x²</code>일 때, 파이썬 리스트 컴프리헨션 <code>[f(g(x)) for x in [-2, 0, 3]]</code>의 실행 결과는?",
     "choices": [
-      "복잡한 식을 한 번에 100줄 작성한다",
-      "작은 입력값으로 손계산 결과와 코드 출력을 교차 검증한다",
-      "오차가 나면 무시한다",
-      "함수를 쓰지 않고 매번 복사한다"
-    ],
-    "answer": 1,
-    "okMsg": "쉬운 숫자 손계산과 코드 결과를 비교해 검산하는 습관이 버그를 막아 줍니다!",
-    "explanationHtml": "작은 테스트 케이스로 손계산과 코드 출력을 대조하면 수식·구현 오류를 즉시 잡을 수 있습니다."
-  },
-  {
-    "source": "EP.01 기초",
-    "stemHtml": "<code>def linear(x): return 3 * x - 4</code>에서 <code>[linear(x) for x in [0, 1, 2]]</code>의 결과는?",
-    "choices": [
-      "[-4, -1, 2]",
-      "[0, 3, 6]",
-      "[-4, 1, 2]",
-      "[4, 1, -2]"
+      "[7, -1, 17]",
+      "[-9, -1, 17]",
+      "[25, 1, 25]",
+      "[7, 1, 17]"
     ],
     "answer": 0,
-    "okMsg": "x=0→-4, x=1→-1, x=2→2!",
-    "explanationHtml": "각 <code>x</code>를 대입하면 <code>-4, -1, 2</code>입니다."
+    "okMsg": "g(-2)=4 → f(4)=7, g(0)=0 → f(0)=-1, g(3)=9 → f(9)=17!",
+    "explanationHtml": "각 원소를 <code>g(x) = x²</code>에 먼저 통과시키면 <code>[4, 0, 9]</code>이고, 이를 <code>f(x) = 2x - 1</code>에 넣으면 <code>[7, -1, 17]</code>입니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "복잡한 물리 문제를 코드로 모델링할 때, 작은 함수 여러 개로 나누어 조합하는 기법을 무엇이라 하는가?",
+    "source": "EP.01 상",
+    "stemHtml": "부표 교란 함수가 <code>encode(x, y) = (2x + 3, -y + 5)</code>일 때, 교란된 좌표 <code>(11, 2)</code>를 원래 좌표로 복원하는 역함수 <code>decode(11, 2)</code>의 결과는?",
     "choices": [
-      "추상화와 모듈화",
-      "강제 형변환",
-      "하드코딩",
-      "무한 루프"
+      "(4, 3)",
+      "(4, -3)",
+      "(7, 3)",
+      "(25, 3)"
     ],
     "answer": 0,
-    "okMsg": "기능별 작은 함수로 추상화·모듈화하면 재사용과 디버깅이 쉬워집니다!",
-    "explanationHtml": "벡터 연산, 변환, 시뮬레이션 등을 작은 함수로 추상화해 조립합니다."
+    "okMsg": "2x + 3 = 11 → x = 4, -y + 5 = 2 → y = 3이므로 (4, 3)!",
+    "explanationHtml": "역함수는 <code>decode(u, v) = ((u - 3)/2, 5 - v)</code>입니다. <code>(11, 2)</code>를 대입하면 <code>((11 - 3)/2, 5 - 2) = (4, 3)</code>입니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.01 상",
+    "stemHtml": "두 함수 <code>f(x) = 3x + 2</code>와 <code>g(x) = (x - 2) / 3</code>을 합성한 <code>f(g(x))</code>와 <code>g(f(x))</code>가 모든 실수 <code>x</code>에 대해 반환하는 값은?",
+    "choices": [
+      "둘 다 0",
+      "둘 다 1",
+      "둘 다 x (항등함수)",
+      "f(g(x)) = x, g(f(x)) = 3x"
+    ],
+    "answer": 2,
+    "okMsg": "서로 역함수 관계이므로 어느 순서로 합성해도 입력 x가 그대로 반환됩니다!",
+    "explanationHtml": "<code>f(g(x)) = 3((x - 2)/3) + 2 = x</code>이고 <code>g(f(x)) = ((3x + 2) - 2)/3 = x</code>이므로 둘 다 항등함수 <code>x</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
     "stemHtml": "2차원 벡터 <code>u = (2, 6)</code>와 <code>v = (4, -2)</code>의 합 <code>u + v</code>는?",
     "choices": [
       "(6, 4)",
@@ -143,7 +143,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "벡터 덧셈은 같은 자리 성분끼리 더합니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>v = (2, -5)</code>에 스칼라 <code>3</code>을 곱한 <code>3·v</code>는?",
     "choices": [
       "(5, -2)",
@@ -156,7 +156,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "스칼라배 <code>s·(x, y) = (sx, sy)</code>입니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>v = (3, -4)</code>에 스칼라 <code>-1</code>을 곱하면 기하학적으로 어떻게 변하는가?",
     "choices": [
       "길이가 0이 된다",
@@ -169,20 +169,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>-1·(3, -4) = (-3, 4)</code>로 원점 대칭인 반대 방향 화살표가 됩니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "출발점 <code>P = (3, 1)</code>에서 도착점 <code>M = (7, 4)</code>로 향하는 변위 벡터 <code>M - P</code>는?",
-    "choices": [
-      "(10, 5)",
-      "(4, 3)",
-      "(-4, -3)",
-      "(3, 4)"
-    ],
-    "answer": 1,
-    "okMsg": "도착점 - 출발점 = (7 - 3, 4 - 1) = (4, 3)!",
-    "explanationHtml": "변위 벡터는 항상 <code>도착점 - 출발점</code>으로 계산합니다."
-  },
-  {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>(4, 3)</code>의 길이(노름)는?",
     "choices": [
       "5",
@@ -195,20 +182,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "피타고라스 정리로 <code>√(16 + 9) = 5</code>입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "두 점 <code>P = (3, 1)</code>과 <code>Q = (-2, 13)</code> 사이의 직선 거리는?",
-    "choices": [
-      "12",
-      "13",
-      "15",
-      "17"
-    ],
-    "answer": 1,
-    "okMsg": "Q - P = (-5, 12) → √(25 + 144) = √169 = 13!",
-    "explanationHtml": "변위 벡터 <code>(-5, 12)</code>의 길이는 <code>√(25 + 144) = 13</code>입니다."
-  },
-  {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>u</code>와 <code>v</code>의 덧셈을 기하학적으로 그리는 방법은?",
     "choices": [
       "두 화살표의 시작점을 겹쳐 끝점끼리 잇는다",
@@ -221,20 +195,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "이동 화살표를 차례대로 이어 붙였을 때 처음 출발점에서 마지막 도착점까지 이은 화살표가 합벡터입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "파이썬에서 2D 벡터 길이 함수 <code>length(v)</code>로 올바른 것은?",
+    "source": "EP.02 중",
+    "stemHtml": "출발점 <code>P = (3, 1)</code>에서 도착점 <code>M = (7, 4)</code>로 향하는 변위 벡터 <code>M - P</code>는?",
     "choices": [
-      "sqrt(v[0] + v[1])",
-      "sqrt(v[0]**2 + v[1]**2)",
-      "v[0]**2 + v[1]**2",
-      "abs(v[0]) + abs(v[1])"
+      "(10, 5)",
+      "(4, 3)",
+      "(-4, -3)",
+      "(3, 4)"
     ],
     "answer": 1,
-    "okMsg": "각 성분을 제곱해 더한 뒤 제곱근을 씌웁니다!",
-    "explanationHtml": "유클리드 거리는 <code>sqrt(v[0]**2 + v[1]**2)</code>입니다."
+    "okMsg": "도착점 - 출발점 = (7 - 3, 4 - 1) = (4, 3)!",
+    "explanationHtml": "변위 벡터는 항상 <code>도착점 - 출발점</code>으로 계산합니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 중",
+    "stemHtml": "두 점 <code>P = (3, 1)</code>과 <code>Q = (-2, 13)</code> 사이의 직선 거리는?",
+    "choices": [
+      "12",
+      "13",
+      "15",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "Q - P = (-5, 12) → √(25 + 144) = √169 = 13!",
+    "explanationHtml": "변위 벡터 <code>(-5, 12)</code>의 길이는 <code>√(25 + 144) = 13</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
     "stemHtml": "길이가 <code>1</code>인 벡터를 무엇이라 하며, 벡터 <code>v = (3, 4)</code>와 같은 방향의 단위벡터는?",
     "choices": [
       "영벡터, (0, 0)",
@@ -247,20 +234,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "단위벡터는 <code>v / |v| = (0.6, 0.8)</code>입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "벡터 <code>(a, b)</code>에 <code>0</code>을 스칼라배하면 나오는 벡터는?",
+    "source": "EP.02 상",
+    "stemHtml": "비행선이 방향벡터 <code>u = (6, 8)</code> 방향으로 총 이동 거리 <code>15</code>만큼 비행했을 때, 실제 변위 벡터는?",
     "choices": [
-      "(1, 1)",
-      "(0, 0) 영벡터",
-      "(a, 0)",
-      "정의되지 않는다"
+      "(9, 12)",
+      "(10, 12)",
+      "(12, 9)",
+      "(6, 8)"
     ],
-    "answer": 1,
-    "okMsg": "0·(a, b) = (0, 0) 영벡터!",
-    "explanationHtml": "크기가 0인 영벡터 <code>(0, 0)</code>이 됩니다."
+    "answer": 0,
+    "okMsg": "|u| = 10 → 단위벡터 (0.6, 0.8)에 거리 15를 곱하면 (9, 12)!",
+    "explanationHtml": "<code>u = (6, 8)</code>의 길이는 <code>√(36 + 64) = 10</code>입니다. 단위벡터 <code>(0.6, 0.8)</code>에 스칼라 <code>15</code>를 곱하면 <code>(9, 12)</code>입니다."
   },
   {
-    "source": "EP.03 기초",
+    "source": "EP.02 상",
+    "stemHtml": "세 벡터 <code>a = (2, -1)</code>, <code>b = (-1, 3)</code>, <code>c = (4, 3)</code>에 대해 선형결합 <code>x·a + y·b = c</code>를 만족하는 <code>(x, y)</code>는?",
+    "choices": [
+      "(2, 1)",
+      "(3, 2)",
+      "(2, 3)",
+      "(4, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "2x - y = 4, -x + 3y = 3을 연립하면 x = 3, y = 2!",
+    "explanationHtml": "성분별로 세우면 <code>2x - y = 4</code>, <code>-x + 3y = 3</code>입니다. 둘째 식의 2배를 더하면 <code>5y = 10</code> → <code>y = 2, x = 3</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
     "stemHtml": "극좌표 <code>(r, θ)</code>를 직교좌표 <code>(x, y)</code>로 변환하는 공식은?",
     "choices": [
       "(r sin θ, r cos θ)",
@@ -273,7 +273,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "빗변 길이가 <code>r</code>이고 각도가 <code>θ</code>인 직각삼각형에서 밑변은 <code>r cos θ</code>, 높이는 <code>r sin θ</code>입니다."
   },
   {
-    "source": "EP.03 기초",
+    "source": "EP.03 하",
     "stemHtml": "거리 <code>r = 10</code>, 각도 <code>θ = 60° (π/3)</code>인 극좌표의 직교좌표는?",
     "choices": [
       "(5, 5√3)",
@@ -286,20 +286,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>x = 10 × 0.5 = 5</code>, <code>y = 10 × √3/2 = 5√3</code>입니다."
   },
   {
-    "source": "EP.03 핵심",
-    "stemHtml": "직교좌표 <code>(x, y)</code>에서 각도를 복원할 때 <code>atan(y/x)</code> 대신 <code>atan2(y, x)</code>를 써야 하는 이유는?",
-    "choices": [
-      "atan2가 더 빠르기 때문",
-      "나눗셈 y/x에서 부호 정보가 사라져 1사분면과 3사분면을 구별 못 하기 때문",
-      "atan은 라디안을 못 쓰기 때문",
-      "atan2는 항상 양수만 반환하기 때문"
-    ],
-    "answer": 1,
-    "okMsg": "(-4)/(-3) = (+4)/(+3)처럼 부호가 약분되는 함정을 막기 위해 atan2(y, x)를 씁니다!",
-    "explanationHtml": "<code>atan2(y, x)</code>는 <code>x</code>와 <code>y</code>의 부호를 모두 보고 <code>-π ~ +π</code> 전 방향을 정확히 판별하며 <code>x = 0</code> 오류도 방지합니다."
-  },
-  {
-    "source": "EP.03 기초",
+    "source": "EP.03 하",
     "stemHtml": "파이썬 <code>math.cos()</code>와 <code>math.sin()</code>에 각도를 넣을 때 반드시 사용해야 하는 단위는?",
     "choices": [
       "도(degree)",
@@ -312,7 +299,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>37°</code>를 그대로 넣으면 37라디안으로 계산되어 완전히 엉뚱한 값이 나옵니다."
   },
   {
-    "source": "EP.03 기초",
+    "source": "EP.03 하",
     "stemHtml": "직교좌표 <code>(-1, 0)</code>에 대해 <code>atan2(0, -1)</code>이 반환하는 각도(라디안)는?",
     "choices": [
       "0",
@@ -325,33 +312,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(-1, 0)</code>은 정서쪽(180°)이므로 <code>π</code>입니다."
   },
   {
-    "source": "EP.03 기초",
-    "stemHtml": "직교좌표 <code>(0, -5)</code>의 극좌표 <code>(r, θ)</code>는?",
-    "choices": [
-      "(5, π/2)",
-      "(5, -π/2)",
-      "(-5, π/2)",
-      "(5, π)"
-    ],
-    "answer": 1,
-    "okMsg": "길이 r = 5, 정남쪽 방향 θ = -π/2 (-90°)!",
-    "explanationHtml": "길이는 항상 양수 <code>5</code>이고 아래쪽 방향은 <code>-π/2</code>입니다."
-  },
-  {
-    "source": "EP.03 핵심",
-    "stemHtml": "극좌표를 이용해 2D 점 <code>(x, y)</code>를 원점 기준으로 각도 <code>φ</code>만큼 회전시키는 올바른 순서는?",
-    "choices": [
-      "각도만 더한다",
-      "to_polar → (r, θ + φ) → to_cartesian",
-      "to_cartesian → (x + φ, y + φ)",
-      "길이 r에 φ를 곱한다"
-    ],
-    "answer": 1,
-    "okMsg": "극좌표로 변환 → 각도에 φ 더하기 → 다시 직교좌표로 변환!",
-    "explanationHtml": "길이는 유지하고 각도만 <code>φ</code>만큼 돌린 뒤 직교좌표로 되돌립니다."
-  },
-  {
-    "source": "EP.03 기초",
+    "source": "EP.03 하",
     "stemHtml": "점 <code>(1, 0)</code>을 시계 반대 방향으로 <code>90° (π/2)</code> 회전시키면?",
     "choices": [
       "(0, 1)",
@@ -364,7 +325,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>cos(90°) = 0, sin(90°) = 1</code>이므로 <code>(0, 1)</code>입니다."
   },
   {
-    "source": "EP.03 기초",
+    "source": "EP.03 중",
+    "stemHtml": "직교좌표 <code>(x, y)</code>에서 각도를 복원할 때 <code>atan(y/x)</code> 대신 <code>atan2(y, x)</code>를 써야 하는 이유는?",
+    "choices": [
+      "atan2가 더 빠르기 때문",
+      "나눗셈 y/x에서 부호 정보가 사라져 1사분면과 3사분면을 구별 못 하기 때문",
+      "atan은 라디안을 못 쓰기 때문",
+      "atan2는 항상 양수만 반환하기 때문"
+    ],
+    "answer": 1,
+    "okMsg": "(-4)/(-3) = (+4)/(+3)처럼 부호가 약분되는 함정을 막기 위해 atan2(y, x)를 씁니다!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 <code>x</code>와 <code>y</code>의 부호를 모두 보고 <code>-π ~ +π</code> 전 방향을 정확히 판별하며 <code>x = 0</code> 오류도 방지합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "직교좌표 <code>(0, -5)</code>의 극좌표 <code>(r, θ)</code>는?",
+    "choices": [
+      "(5, π/2)",
+      "(5, -π/2)",
+      "(-5, π/2)",
+      "(5, π)"
+    ],
+    "answer": 1,
+    "okMsg": "길이 r = 5, 정남쪽 방향 θ = -π/2 (-90°)!",
+    "explanationHtml": "길이는 항상 양수 <code>5</code>이고 아래쪽 방향은 <code>-π/2</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
     "stemHtml": "점 <code>(-3, -4)</code>를 <code>atan(-4 / -3)</code>으로 잘못 계산하면 어느 사분면 각도가 나오는가?",
     "choices": [
       "제1사분면 (+53.1°)",
@@ -377,20 +364,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "실제 위치는 제3사분면(<code>-126.9°</code>)인데 <code>atan</code>은 제1사분면으로 오판합니다."
   },
   {
-    "source": "EP.03 기초",
-    "stemHtml": "다각형(벡터들의 리스트) 전체를 <code>30°</code> 회전시키려면 어떻게 구현하는가?",
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(√3, 1)</code>을 원점 기준으로 시계 반대 방향 <code>90°</code> 회전시킨 뒤 길이를 <code>2</code>배 확대한 직교좌표는?",
     "choices": [
-      "첫 번째 점만 회전시킨다",
-      "리스트의 모든 꼭짓점 벡터에 rotate 함수를 일괄 적용한다",
-      "모든 점에 (30, 30)을 더한다",
-      "좌표를 뒤집는다"
+      "(-1, √3)",
+      "(-2, 2√3)",
+      "(2, -2√3)",
+      "(-2√3, 2)"
     ],
     "answer": 1,
-    "okMsg": "[rotate(angle, v) for v in polygon]으로 모든 꼭짓점을 동일 각도 회전!",
-    "explanationHtml": "꼭짓점 전체를 같은 각도로 회전하면 도형 모양이 유지된 채 회전합니다."
+    "okMsg": "극좌표 (2, 30°) → 회전·확대 (4, 120°) → (-2, 2√3)!",
+    "explanationHtml": "<code>(√3, 1)</code>의 극좌표는 <code>(2, 30°)</code>입니다. <code>90°</code> 회전 후 길이를 2배 하면 <code>(4, 120°)</code>이므로 직교좌표는 <code>(4 cos 120°, 4 sin 120°) = (-2, 2√3)</code>입니다."
   },
   {
-    "source": "EP.04 기초",
+    "source": "EP.03 상",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>의 반환 범위는 <code>(-π, π]</code>이다. 3사분면 점 <code>(-1, -1)</code>에 대해 <code>atan2(-1, -1)</code>이 반환하는 라디안 값은?",
+    "choices": [
+      "π / 4",
+      "3π / 4",
+      "-3π / 4",
+      "5π / 4"
+    ],
+    "answer": 2,
+    "okMsg": "반환 범위가 (-π, π]이므로 3사분면 대각선 방향은 -3π/4!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 3·4사분면 각도를 음수로 반환합니다. <code>(-1, -1)</code>은 <code>-135°</code>이므로 <code>-3π/4</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
     "stemHtml": "오른손 좌표계에서 엄지가 <code>+x</code>, 검지가 <code>+y</code>를 가리킬 때 중지가 가리키는 방향은?",
     "choices": [
       "-x",
@@ -403,7 +403,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "3D 그래픽스와 물리 표준은 오른손 좌표계를 사용합니다."
   },
   {
-    "source": "EP.04 기초",
+    "source": "EP.04 하",
     "stemHtml": "3차원 벡터 <code>(2, 3, 1)</code>과 <code>(1, -1, 4)</code>의 합은?",
     "choices": [
       "(3, 2, 5)",
@@ -416,7 +416,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "3차원 벡터 덧셈도 각 성분끼리 더합니다."
   },
   {
-    "source": "EP.04 기초",
+    "source": "EP.04 하",
     "stemHtml": "3차원 벡터 <code>(2, 3, 6)</code>의 길이(노름)는?",
     "choices": [
       "5",
@@ -429,46 +429,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "3차원 피타고라스 정리 <code>√(x² + y² + z²) = 7</code>입니다."
   },
   {
-    "source": "EP.04 기초",
-    "stemHtml": "두 3차원 점 <code>P = (1, 2, 3)</code>과 <code>A = (4, 6, 3)</code> 사이의 거리는?",
-    "choices": [
-      "3",
-      "4",
-      "5",
-      "7"
-    ],
-    "answer": 2,
-    "okMsg": "A - P = (3, 4, 0) → √(9 + 16 + 0) = 5!",
-    "explanationHtml": "높이 <code>z</code>가 같고 <code>(3, 4, 0)</code>이므로 거리는 <code>5</code>입니다."
-  },
-  {
-    "source": "EP.04 기초",
-    "stemHtml": "두 3차원 점 <code>P = (1, 2, 3)</code>과 <code>B = (3, 4, 5)</code> 사이의 거리는?",
-    "choices": [
-      "2",
-      "√12 (≈ 3.46)",
-      "6",
-      "√6"
-    ],
-    "answer": 1,
-    "okMsg": "B - P = (2, 2, 2) → √(4 + 4 + 4) = √12 ≈ 3.46!",
-    "explanationHtml": "변위 벡터 <code>(2, 2, 2)</code>의 길이는 <code>√12 = 2√3 ≈ 3.46</code>입니다."
-  },
-  {
-    "source": "EP.04 핵심",
-    "stemHtml": "파이썬에서 2D, 3D, N차원 벡터를 차원에 상관없이 모두 더할 수 있는 일반화 코드는?",
-    "choices": [
-      "tuple(map(sum, zip(*vectors)))",
-      "vectors[0] + vectors[1]",
-      "sum(vectors)",
-      "zip(vectors)"
-    ],
-    "answer": 0,
-    "okMsg": "zip(*vectors)로 같은 자리 성분끼리 묶고 map(sum, ...)으로 합산!",
-    "explanationHtml": "<code>zip(*vectors)</code>는 여러 튜플의 같은 인덱스 원소들을 묶어 차원 독립 연산을 가능하게 합니다."
-  },
-  {
-    "source": "EP.04 기초",
+    "source": "EP.04 하",
     "stemHtml": "3D 벡터 <code>v = (1, -2, 3)</code>에 스칼라 <code>-2</code>를 곱한 결과는?",
     "choices": [
       "(-2, 4, -6)",
@@ -481,20 +442,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "세 성분 모두에 <code>-2</code>를 곱합니다."
   },
   {
-    "source": "EP.04 기초",
-    "stemHtml": "3D 벡터 <code>(1, 2, 2)</code>의 단위벡터는?",
-    "choices": [
-      "(1/3, 2/3, 2/3)",
-      "(1/5, 2/5, 2/5)",
-      "(1/9, 2/9, 2/9)",
-      "(1, 1, 1)"
-    ],
-    "answer": 0,
-    "okMsg": "길이가 √(1+4+4) = 3이므로 3으로 나눈 (1/3, 2/3, 2/3)!",
-    "explanationHtml": "<code>|v| = 3</code>이므로 각 성분을 <code>3</code>으로 나눕니다."
-  },
-  {
-    "source": "EP.04 기초",
+    "source": "EP.04 하",
     "stemHtml": "원점에서 3차원 점 <code>(0, 0, -8)</code>까지의 거리는?",
     "choices": [
       "-8",
@@ -507,20 +455,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "길이(노름)는 음수가 될 수 없으므로 <code>8</code>입니다."
   },
   {
-    "source": "EP.04 기초",
-    "stemHtml": "왼손 좌표계와 오른손 좌표계를 혼용할 때 3D 그래픽스에서 발생하는 문제는?",
+    "source": "EP.04 중",
+    "stemHtml": "두 3차원 점 <code>P = (1, 2, 3)</code>과 <code>A = (4, 6, 3)</code> 사이의 거리는?",
     "choices": [
-      "색상만 바뀐다",
-      "물체가 거울에 비친 것처럼 좌우(또는 깊이)가 뒤집힌다",
-      "크기가 2배가 된다",
-      "아무 문제도 없다"
+      "3",
+      "4",
+      "5",
+      "7"
     ],
-    "answer": 1,
-    "okMsg": "축 방향 약속이 다르면 공간이 거울 반전(뒤집힘)됩니다!",
-    "explanationHtml": "한 축의 부호가 반대가 되므로 회전 방향과 앞뒤 판정이 모두 뒤집힙니다."
+    "answer": 2,
+    "okMsg": "A - P = (3, 4, 0) → √(9 + 16 + 0) = 5!",
+    "explanationHtml": "높이 <code>z</code>가 같고 <code>(3, 4, 0)</code>이므로 거리는 <code>5</code>입니다."
   },
   {
-    "source": "EP.05 기초",
+    "source": "EP.04 중",
+    "stemHtml": "파이썬에서 2D, 3D, N차원 벡터를 차원에 상관없이 모두 더할 수 있는 일반화 코드는?",
+    "choices": [
+      "tuple(map(sum, zip(*vectors)))",
+      "vectors[0] + vectors[1]",
+      "sum(vectors)",
+      "zip(vectors)"
+    ],
+    "answer": 0,
+    "okMsg": "zip(*vectors)로 같은 자리 성분끼리 묶고 map(sum, ...)으로 합산!",
+    "explanationHtml": "<code>zip(*vectors)</code>는 여러 튜플의 같은 인덱스 원소들을 묶어 차원 독립 연산을 가능하게 합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>(1, 2, 2)</code>의 단위벡터는?",
+    "choices": [
+      "(1/3, 2/3, 2/3)",
+      "(1/5, 2/5, 2/5)",
+      "(1/9, 2/9, 2/9)",
+      "(1, 1, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "길이가 √(1+4+4) = 3이므로 3으로 나눈 (1/3, 2/3, 2/3)!",
+    "explanationHtml": "<code>|v| = 3</code>이므로 각 성분을 <code>3</code>으로 나눕니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 두 점 <code>A = (1, 2, -1)</code>, <code>B = (5, -2, 3)</code>의 중점 <code>M</code>에서 원점 <code>(0, 0, 0)</code>까지의 거리는?",
+    "choices": [
+      "√6",
+      "3",
+      "√10",
+      "√14"
+    ],
+    "answer": 2,
+    "okMsg": "중점 M = (3, 0, 1) → 원점 거리 √(3² + 0² + 1²) = √10!",
+    "explanationHtml": "중점은 <code>M = ((1+5)/2, (2-2)/2, (-1+3)/2) = (3, 0, 1)</code>입니다. 원점에서의 거리는 <code>√(9 + 0 + 1) = √10</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 벡터 <code>v = (2, -1, k)</code>의 길이(노름)가 <code>3</code>이 되도록 하는 모든 실수 <code>k</code>의 곱은?",
+    "choices": [
+      "-9",
+      "-4",
+      "4",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "4 + 1 + k² = 9 → k² = 4 → k = ±2 → 곱은 -4!",
+    "explanationHtml": "<code>|v|² = 2² + (-1)² + k² = 5 + k² = 9</code>에서 <code>k² = 4</code>이므로 <code>k = -2, 2</code>, 두 값의 곱은 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
     "stemHtml": "두 3D 벡터 <code>u = (1, 2, 3)</code>과 <code>v = (4, -1, 2)</code>의 내적 <code>u · v</code>는?",
     "choices": [
       "8",
@@ -533,7 +533,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "내적은 같은 자리 성분끼리 곱해 모두 더한 <strong>스칼라(숫자 하나)</strong>입니다."
   },
   {
-    "source": "EP.05 핵심",
+    "source": "EP.05 하",
     "stemHtml": "두 0이 아닌 벡터 <code>u</code>와 <code>v</code>의 내적 <code>u · v = 0</code>일 때 두 벡터의 위치 관계는?",
     "choices": [
       "같은 방향(0°)",
@@ -546,20 +546,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>u · v = |u||v|cos(θ) = 0</code>에서 <code>θ = 90°</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "두 벡터 <code>u = (1, 2, 2)</code>와 <code>v = (2, -1, 0)</code>의 내적 값과 관계는?",
-    "choices": [
-      "0, 서로 수직이다",
-      "4, 같은 방향이다",
-      "-4, 반대 방향이다",
-      "2, 예각이다"
-    ],
-    "answer": 0,
-    "okMsg": "1×2 + 2×(-1) + 2×0 = 0 → 정확히 수직!",
-    "explanationHtml": "내적이 <code>0</code>이므로 두 벡터는 90° 직교합니다."
-  },
-  {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "두 벡터의 내적 <code>u · v</code>가 음수(<code>&lt; 0</code>)일 때 사잇각 <code>θ</code>의 범위는?",
     "choices": [
       "0° ≤ θ < 90° (예각)",
@@ -572,20 +559,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "내적 부호가 양수면 예각, 0이면 직각, 음수면 둔각입니다."
   },
   {
-    "source": "EP.05 핵심",
-    "stemHtml": "<code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 0)</code>의 사잇각 <code>θ</code>는?",
-    "choices": [
-      "30°",
-      "45°",
-      "60°",
-      "90°"
-    ],
-    "answer": 1,
-    "okMsg": "cos θ = 2 / (√2 × 2) = 1/√2 → θ = 45°!",
-    "explanationHtml": "<code>u · v = 2</code>, <code>|u| = √2</code>, <code>|v| = 2</code>이므로 <code>cos θ = 1/√2</code> → <code>45°</code>입니다."
-  },
-  {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "내적의 기하학적 공식으로 올바른 것은?",
     "choices": [
       "u · v = |u| · |v| · sin(θ)",
@@ -598,7 +572,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "외적의 크기에 <code>sin(θ)</code>, 내적에 <code>cos(θ)</code>가 붙습니다."
   },
   {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "벡터 <code>v</code> 자기 자신과의 내적 <code>v · v</code>는 무엇과 같은가?",
     "choices": [
       "|v|",
@@ -611,7 +585,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "자기 자신과의 사잇각은 <code>0°</code>(<code>cos 0° = 1</code>)이므로 <code>|v|²</code>입니다."
   },
   {
-    "source": "EP.05 기초",
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (1, 2, 2)</code>와 <code>v = (2, -1, 0)</code>의 내적 값과 관계는?",
+    "choices": [
+      "0, 서로 수직이다",
+      "4, 같은 방향이다",
+      "-4, 반대 방향이다",
+      "2, 예각이다"
+    ],
+    "answer": 0,
+    "okMsg": "1×2 + 2×(-1) + 2×0 = 0 → 정확히 수직!",
+    "explanationHtml": "내적이 <code>0</code>이므로 두 벡터는 90° 직교합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "<code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 0)</code>의 사잇각 <code>θ</code>는?",
+    "choices": [
+      "30°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "answer": 1,
+    "okMsg": "cos θ = 2 / (√2 × 2) = 1/√2 → θ = 45°!",
+    "explanationHtml": "<code>u · v = 2</code>, <code>|u| = √2</code>, <code>|v| = 2</code>이므로 <code>cos θ = 1/√2</code> → <code>45°</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
     "stemHtml": "파이썬에서 차원에 무관한 내적 함수 <code>dot(u, v)</code>로 올바른 것은?",
     "choices": [
       "sum(c1 * c2 for c1, c2 in zip(u, v))",
@@ -624,33 +624,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "스칼라 합계를 반환해야 하므로 <code>sum(c1 * c2 for c1, c2 in zip(u, v))</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "<code>u = (3, 0, -4)</code>, <code>v = (-1, 2, 1)</code>의 내적 <code>u · v</code>는?",
+    "source": "EP.05 상",
+    "stemHtml": "두 3D 벡터 <code>u = (2, k, -1)</code>과 <code>v = (k, -3, 2)</code>가 서로 수직일 때, 실수 <code>k</code>의 값은?",
     "choices": [
-      "-7",
+      "-2",
       "-1",
       "1",
-      "7"
+      "2"
     ],
     "answer": 0,
-    "okMsg": "3×(-1) + 0×2 + (-4)×1 = -3 - 4 = -7!",
-    "explanationHtml": "음수 <code>-7</code>이 나오므로 두 벡터는 둔각(반대쪽)입니다."
+    "okMsg": "u·v = 2k - 3k - 2 = 0 → k = -2!",
+    "explanationHtml": "수직 조건 <code>u · v = 0</code>에 대입하면 <code>2k - 3k - 2 = -k - 2 = 0</code>이므로 <code>k = -2</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "내적의 교환법칙 <code>u · v = v · u</code>에 대한 설명으로 옳은 것은?",
+    "source": "EP.05 상",
+    "stemHtml": "2D 벡터 <code>v = (4, 3)</code>을 방향벡터 <code>d = (3, 4)</code> 위로 정사영(Projection)했을 때, 정사영 벡터의 길이는?",
     "choices": [
-      "항상 성립한다",
-      "부호가 반대가 된다",
-      "3차원에서는 성립하지 않는다",
-      "직교할 때만 성립한다"
+      "3.6",
+      "4.2",
+      "4.8",
+      "5.0"
     ],
-    "answer": 0,
-    "okMsg": "실수 곱셈의 교환법칙 덕분에 내적은 항상 u · v = v · u!",
-    "explanationHtml": "외적과 달리 내적은 순서를 바꿔도 값이 같습니다."
+    "answer": 2,
+    "okMsg": "정사영 길이 = (v · d) / |d| = (12 + 12) / 5 = 24/5 = 4.8!",
+    "explanationHtml": "벡터 <code>v</code>의 <code>d</code> 방향 성분 길이는 <code>|v · d| / |d| = |4×3 + 3×4| / √(3² + 4²) = 24 / 5 = 4.8</code>입니다."
   },
   {
-    "source": "EP.06 핵심",
+    "source": "EP.06 하",
     "stemHtml": "두 3D 벡터 <code>u</code>와 <code>v</code>의 외적 <code>u × v</code>의 결과는 무엇인가?",
     "choices": [
       "스칼라 숫자 하나",
@@ -663,7 +663,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "외적 <code>u × v</code>는 <code>u, v</code>가 만드는 평면에 수직인 법선 벡터를 생성합니다."
   },
   {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "표준 기저벡터 <code>(1, 0, 0) × (0, 1, 0)</code>의 결과는?",
     "choices": [
       "(0, 0, 1)",
@@ -676,7 +676,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "오른손 법칙에 의해 <code>(0, 0, 1)</code>입니다."
   },
   {
-    "source": "EP.06 핵심",
+    "source": "EP.06 하",
     "stemHtml": "외적에서 순서를 바꾼 <code>v × u</code>와 원래 <code>u × v</code>의 관계는?",
     "choices": [
       "서로 같다",
@@ -689,7 +689,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(0, 1, 0) × (1, 0, 0) = (0, 0, -1)</code>처럼 부호가 반전됩니다."
   },
   {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "외적 벡터의 길이 <code>|u × v| = |u|·|v|·sin(θ)</code>의 기하학적 의미는?",
     "choices": [
       "두 벡터 사이의 거리",
@@ -702,59 +702,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 두 벡터가 나란하면(<code>θ = 0°</code>) 외적은 영벡터 <code>(0, 0, 0)</code>이 됩니다."
   },
   {
-    "source": "EP.06 기초",
-    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 3, 0)</code>일 때 외적 <code>u × v</code>와 평행사변형 넓이는?",
-    "choices": [
-      "(0, 0, 6), 넓이 6",
-      "(0, 0, 5), 넓이 5",
-      "(2, 3, 0), 넓이 6",
-      "(0, 0, -6), 넓이 6"
-    ],
-    "answer": 0,
-    "okMsg": "(0, 0, 2×3 - 0) = (0, 0, 6), 넓이 = 6!",
-    "explanationHtml": "길이가 <code>6</code>이므로 평행사변형 넓이 <code>6</code>(삼각형 넓이 <code>3</code>)입니다."
-  },
-  {
-    "source": "EP.06 핵심",
-    "stemHtml": "3D 그래픽스 렌더링에서 삼각형 면의 밝기(음영·Shading)를 계산할 때 사용하는 연산은?",
-    "choices": [
-      "면의 법선 벡터와 광원 벡터의 내적",
-      "법선 벡터와 광원 벡터의 덧셈",
-      "두 벡터의 뺄셈",
-      "꼭짓점 좌표의 곱"
-    ],
-    "answer": 0,
-    "okMsg": "단위 법선 벡터와 단위 광원 벡터의 내적이 클수록 빛을 정면으로 받아 밝아집니다!",
-    "explanationHtml": "내적이 1이면 정면 최대 밝기, 0 이하면 그림자(어두움)로 처리합니다."
-  },
-  {
-    "source": "EP.06 기초",
-    "stemHtml": "3D 렌더링에서 카메라 뒤쪽을 향하는 삼각형을 그리지 않고 건너뛰는 기법(뒷면 제거)의 판별 기준은?",
-    "choices": [
-      "법선 벡터의 시선 방향 성분이 음수(또는 0 이하)인 면을 제외",
-      "면의 넓이가 10 이상인 면을 제외",
-      "x좌표가 음수인 면을 제외",
-      "모든 면을 무작위로 제외"
-    ],
-    "answer": 0,
-    "okMsg": "법선이 우리 눈 쪽(+z)을 보는 앞면만 그리고, 등을 돌린 뒷면은 제외!",
-    "explanationHtml": "백페이스 컬링(Backface Culling)은 보이지 않는 뒷면 연산을 절약하고 겹침 오류를 막습니다."
-  },
-  {
-    "source": "EP.06 기초",
-    "stemHtml": "단위 법선 벡터가 <code>n = (0, 0, 1)</code>이고 단위 광원 벡터가 <code>L = (0, 0.6, 0.8)</code>일 때 밝기(내적)는?",
-    "choices": [
-      "0.6",
-      "0.8",
-      "1.0",
-      "1.4"
-    ],
-    "answer": 1,
-    "okMsg": "0×0 + 0×0.6 + 1×0.8 = 0.8 (80% 밝기)!",
-    "explanationHtml": "내적 값 <code>0.8</code>이 해당 삼각형 면의 명암 비율이 됩니다."
-  },
-  {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "평행한 두 3D 벡터 <code>u = (1, 2, 3)</code>과 <code>v = (2, 4, 6)</code>의 외적 <code>u × v</code>는?",
     "choices": [
       "(0, 0, 0)",
@@ -767,20 +715,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "납작하게 찌그러져 넓이가 0이므로 외적 결과는 <code>(0, 0, 0)</code>입니다."
   },
   {
-    "source": "EP.06 기초",
-    "stemHtml": "3D 점 <code>(x, y, z)</code>를 <code>+z</code> 방향에서 정면 직교 투영한 2D 화면 좌표는?",
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 3, 0)</code>일 때 외적 <code>u × v</code>와 평행사변형 넓이는?",
     "choices": [
-      "(x, y)",
-      "(y, z)",
-      "(x, z)",
-      "(x+z, y+z)"
+      "(0, 0, 6), 넓이 6",
+      "(0, 0, 5), 넓이 5",
+      "(2, 3, 0), 넓이 6",
+      "(0, 0, -6), 넓이 6"
     ],
     "answer": 0,
-    "okMsg": "깊이 z를 떼고 평면 좌표 (x, y)만 화면에 투영!",
-    "explanationHtml": "정면 직교 투영은 <code>(x, y, z) → (x, y)</code>입니다."
+    "okMsg": "(0, 0, 2×3 - 0) = (0, 0, 6), 넓이 = 6!",
+    "explanationHtml": "길이가 <code>6</code>이므로 평행사변형 넓이 <code>6</code>(삼각형 넓이 <code>3</code>)입니다."
   },
   {
-    "source": "EP.07 핵심",
+    "source": "EP.06 중",
+    "stemHtml": "3D 그래픽스 렌더링에서 삼각형 면의 밝기(음영·Shading)를 계산할 때 사용하는 연산은?",
+    "choices": [
+      "면의 법선 벡터와 광원 벡터의 내적",
+      "법선 벡터와 광원 벡터의 덧셈",
+      "두 벡터의 뺄셈",
+      "꼭짓점 좌표의 곱"
+    ],
+    "answer": 0,
+    "okMsg": "단위 법선 벡터와 단위 광원 벡터의 내적이 클수록 빛을 정면으로 받아 밝아집니다!",
+    "explanationHtml": "내적이 1이면 정면 최대 밝기, 0 이하면 그림자(어두움)로 처리합니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 렌더링에서 카메라 뒤쪽을 향하는 삼각형을 그리지 않고 건너뛰는 기법(뒷면 제거)의 판별 기준은?",
+    "choices": [
+      "법선 벡터의 시선 방향 성분이 음수(또는 0 이하)인 면을 제외",
+      "면의 넓이가 10 이상인 면을 제외",
+      "x좌표가 음수인 면을 제외",
+      "모든 면을 무작위로 제외"
+    ],
+    "answer": 0,
+    "okMsg": "법선이 우리 눈 쪽(+z)을 보는 앞면만 그리고, 등을 돌린 뒷면은 제외!",
+    "explanationHtml": "백페이스 컬링(Backface Culling)은 보이지 않는 뒷면 연산을 절약하고 겹침 오류를 막습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3차원 세 꼭짓점 <code>A(0, 0, 0)</code>, <code>B(2, 0, 0)</code>, <code>C(0, 3, 4)</code>로 이루어진 삼각형 <code>ABC</code>의 넓이는?",
+    "choices": [
+      "5",
+      "6",
+      "10",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "AB × AC = (0, -8, 6), 길이 10 → 삼각형 넓이는 절반인 5!",
+    "explanationHtml": "<code>AB = (2, 0, 0)</code>, <code>AC = (0, 3, 4)</code>의 외적은 <code>(0, -8, 6)</code>이고 크기는 <code>√(64 + 36) = 10</code>입니다. 삼각형 넓이는 평행사변형의 절반인 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "두 3D 벡터 <code>u = (1, 2, 0)</code>과 <code>v = (0, 1, 2)</code> 모두에 수직인 외적 벡터 <code>u × v</code>는?",
+    "choices": [
+      "(4, -2, 1)",
+      "(-4, 2, -1)",
+      "(4, 2, 1)",
+      "(2, -4, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "(2·2 - 0·1, 0·0 - 1·2, 1·1 - 2·0) = (4, -2, 1)!",
+    "explanationHtml": "외적 공식 <code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x)</code>에 대입하면 <code>(4, -2, 1)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
     "stemHtml": "어떤 변환 <code>T</code>가 선형변환(Linear Transformation)이 되기 위한 두 가지 필수 조건은?",
     "choices": [
       "T(u+v)=T(u)+T(v) 와 T(s·v)=s·T(v)",
@@ -793,7 +793,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 두 조건을 만족하면 원점이 고정되고 직선과 평행선이 그대로 유지됩니다."
   },
   {
-    "source": "EP.07 핵심",
+    "source": "EP.07 하",
     "stemHtml": "다음 중 <strong>선형변환이 아닌 것</strong>은?",
     "choices": [
       "T(x, y) = (2x + y, x - y)",
@@ -806,20 +806,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "선형변환은 반드시 <code>T(0, 0) = (0, 0)</code>을 만족해야 합니다."
   },
   {
-    "source": "EP.07 기초",
-    "stemHtml": "선형변환 <code>T</code>에서 표준 기저벡터 <code>e₁ = (1, 0)</code>이 <code>(2, 1)</code>로, <code>e₂ = (0, 1)</code>이 <code>(-1, 3)</code>으로 이동할 때, <code>T(4, 2)</code>의 값은?",
-    "choices": [
-      "(6, 10)",
-      "(8, 6)",
-      "(4, 8)",
-      "(10, 6)"
-    ],
-    "answer": 0,
-    "okMsg": "4·(2, 1) + 2·(-1, 3) = (8-2, 4+6) = (6, 10)!",
-    "explanationHtml": "<code>(4, 2) = 4e₁ + 2e₂</code>이므로 선형성에 의해 <code>4T(e₁) + 2T(e₂) = (6, 10)</code>입니다."
-  },
-  {
-    "source": "EP.07 기초",
+    "source": "EP.07 하",
     "stemHtml": "3차원 선형변환 하나를 완전히 결정하기 위해 알아야 하는 벡터의 최소 개수는?",
     "choices": [
       "1개",
@@ -832,7 +819,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>T(x, y, z) = x·T(e₁) + y·T(e₂) + z·T(e₃)</code>입니다."
   },
   {
-    "source": "EP.07 기초",
+    "source": "EP.07 하",
     "stemHtml": "다음 변환 중 기하학적으로 선형변환에 해당하지 않는 것은?",
     "choices": [
       "원점 중심 회전",
@@ -845,59 +832,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "회전·확대·축소·반사·전단은 원점을 고정하는 선형변환이지만, 평행이동은 아닙니다."
   },
   {
-    "source": "EP.07 기초",
-    "stemHtml": "<code>T(x, y) = (x², y)</code>가 선형변환이 아닌 이유는?",
-    "choices": [
-      "원점을 (0, 0)으로 보내지 않아서",
-      "스칼라배 조건 T(2v) = 2·T(v)를 어기기 때문 (제곱은 4배가 됨)",
-      "좌표가 음수가 될 수 있어서",
-      "차원이 바뀌어서"
-    ],
-    "answer": 1,
-    "okMsg": "T(2, 0) = (4, 0) ≠ 2·T(1, 0) = (2, 0)!",
-    "explanationHtml": "제곱처럼 직선을 곡선으로 휘게 만드는 변환은 선형변환이 아닙니다."
-  },
-  {
-    "source": "EP.07 기초",
-    "stemHtml": "선형변환을 거친 뒤에도 반드시 유지되는 기하학적 성질이 <strong>아닌</strong> 것은?",
-    "choices": [
-      "직선은 직선으로 유지된다",
-      "평행선은 평행선으로 유지된다",
-      "원점은 원점에 고정된다",
-      "모든 벡터의 길이는 항상 변하지 않는다"
-    ],
-    "answer": 3,
-    "okMsg": "확대·축소 선형변환은 길이를 바꿀 수 있습니다!",
-    "explanationHtml": "회전이나 반사는 길이를 보존하지만, 일반 선형변환은 길이를 늘리거나 줄일 수 있습니다."
-  },
-  {
-    "source": "EP.07 기초",
-    "stemHtml": "선형변환 <code>T(x, y) = (2x + y, x - y)</code>에서 <code>T(1, 0)</code>과 <code>T(0, 1)</code>은?",
-    "choices": [
-      "(2, 1)과 (1, -1)",
-      "(2, -1)과 (1, 1)",
-      "(1, 2)과 (-1, 1)",
-      "(3, 0)과 (0, 0)"
-    ],
-    "answer": 0,
-    "okMsg": "(1, 0) 대입 → (2, 1), (0, 1) 대입 → (1, -1)!",
-    "explanationHtml": "이 두 결과 벡터가 행렬의 1열과 2열이 됩니다."
-  },
-  {
-    "source": "EP.07 기초",
-    "stemHtml": "두 선형변환 <code>S</code>와 <code>T</code>를 연달아 합성한 변환 <code>S(T(v))</code>는?",
-    "choices": [
-      "항상 다시 선형변환이다",
-      "비선형변환이 된다",
-      "항상 항등변환이 된다",
-      "원점이 이동한다"
-    ],
-    "answer": 0,
-    "okMsg": "선형변환의 합성은 언제나 선형변환입니다!",
-    "explanationHtml": "<code>S(T(u+v)) = S(T(u)+T(v)) = S(T(u))+S(T(v))</code>가 그대로 성립합니다."
-  },
-  {
-    "source": "EP.07 기초",
+    "source": "EP.07 하",
     "stemHtml": "<code>e₁ = (1, 0, 0), e₂ = (0, 1, 0), e₃ = (0, 0, 1)</code>을 무엇이라 부르는가?",
     "choices": [
       "표준 기저벡터",
@@ -910,7 +845,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "모든 3D 벡터는 표준 기저벡터의 선형결합으로 표현됩니다."
   },
   {
-    "source": "EP.08 핵심",
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T</code>에서 표준 기저벡터 <code>e₁ = (1, 0)</code>이 <code>(2, 1)</code>로, <code>e₂ = (0, 1)</code>이 <code>(-1, 3)</code>으로 이동할 때, <code>T(4, 2)</code>의 값은?",
+    "choices": [
+      "(6, 10)",
+      "(8, 6)",
+      "(4, 8)",
+      "(10, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "4·(2, 1) + 2·(-1, 3) = (8-2, 4+6) = (6, 10)!",
+    "explanationHtml": "<code>(4, 2) = 4e₁ + 2e₂</code>이므로 선형성에 의해 <code>4T(e₁) + 2T(e₂) = (6, 10)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>T(x, y) = (x², y)</code>가 선형변환이 아닌 이유는?",
+    "choices": [
+      "원점을 (0, 0)으로 보내지 않아서",
+      "스칼라배 조건 T(2v) = 2·T(v)를 어기기 때문 (제곱은 4배가 됨)",
+      "좌표가 음수가 될 수 있어서",
+      "차원이 바뀌어서"
+    ],
+    "answer": 1,
+    "okMsg": "T(2, 0) = (4, 0) ≠ 2·T(1, 0) = (2, 0)!",
+    "explanationHtml": "제곱처럼 직선을 곡선으로 휘게 만드는 변환은 선형변환이 아닙니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환을 거친 뒤에도 반드시 유지되는 기하학적 성질이 <strong>아닌</strong> 것은?",
+    "choices": [
+      "직선은 직선으로 유지된다",
+      "평행선은 평행선으로 유지된다",
+      "원점은 원점에 고정된다",
+      "모든 벡터의 길이는 항상 변하지 않는다"
+    ],
+    "answer": 3,
+    "okMsg": "확대·축소 선형변환은 길이를 바꿀 수 있습니다!",
+    "explanationHtml": "회전이나 반사는 길이를 보존하지만, 일반 선형변환은 길이를 늘리거나 줄일 수 있습니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1, 1) = (3, 1)</code>이고 <code>T(1, -1) = (1, 5)</code>를 만족할 때, <code>T(1, 0)</code>의 값은?",
+    "choices": [
+      "(1, 2)",
+      "(2, 3)",
+      "(4, 6)",
+      "(2, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "(1, 0) = 1/2[(1, 1) + (1, -1)]이므로 T(1, 0) = 1/2[(3, 1) + (1, 5)] = (2, 3)!",
+    "explanationHtml": "선형성에 의해 <code>T(1, 0) = (1/2)[T(1, 1) + T(1, -1)] = (1/2)(4, 6) = (2, 3)</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "2D 선형변환 <code>T</code>가 기저벡터 <code>e₁ = (1, 0)</code>을 <code>(3, 0)</code>으로, <code>e₂ = (0, 1)</code>을 <code>(1, 2)</code>로 보낼 때, 넓이가 <code>5</code>인 도형을 <code>T</code>로 변환한 뒤의 넓이는?",
+    "choices": [
+      "10",
+      "15",
+      "25",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "행렬식 |det([[3, 1], [0, 2]])| = 6배 확대되므로 5 × 6 = 30!",
+    "explanationHtml": "선형변환의 넓이 배율은 행렬식의 절댓값 <code>|3×2 - 1×0| = 6</code>입니다. 따라서 변환 후 넓이는 <code>5 × 6 = 30</code>입니다."
+  },
+  {
+    "source": "EP.08 하",
     "stemHtml": "선형변환 <code>T</code>를 행렬 <code>M</code>으로 적을 때, 행렬의 각 <strong>세로 열(Column)</strong>에 들어가는 것은?",
     "choices": [
       "표준 기저벡터들이 변환된 도착지 벡터 T(e₁), T(e₂), ...",
@@ -923,20 +923,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "기저벡터 도착지들을 세로 열로 나란히 묶어 놓은 표가 바로 행렬입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>M = [[1, 0, 2], [0, 3, 1], [2, -1, 0]]</code>와 벡터 <code>v = (2, -1, 3)</code>의 곱 <code>M·v</code>는?",
-    "choices": [
-      "(8, 0, 5)",
-      "(6, 0, 3)",
-      "(8, -3, 5)",
-      "(4, 0, 5)"
-    ],
-    "answer": 0,
-    "okMsg": "각 행과의 내적: (2+0+6, 0-3+3, 4+1+0) = (8, 0, 5)!",
-    "explanationHtml": "행 관점(내적)으로 풀어도, 열 관점(선형결합)으로 풀어도 <code>(8, 0, 5)</code>입니다."
-  },
-  {
-    "source": "EP.08 핵심",
+    "source": "EP.08 하",
     "stemHtml": "2D 평면을 시계 반대 방향으로 <code>90°</code> 회전시키는 2×2 행렬은?",
     "choices": [
       "[[0, -1], [1, 0]]",
@@ -949,20 +936,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "점 <code>(3, 2)</code>에 곱하면 <code>(-2, 3)</code>으로 정확히 반시계 90° 회전합니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 파이썬 코드 한 줄로 구현한 것으로 올바른 것은?",
-    "choices": [
-      "tuple(dot(row, v) for row in M)",
-      "tuple(row + v for row in M)",
-      "dot(M, v)",
-      "sum(M) * sum(v)"
-    ],
-    "answer": 0,
-    "okMsg": "행렬의 각 가로 행(row)과 벡터 v의 내적(dot)을 차례로 구합니다!",
-    "explanationHtml": "<code>tuple(dot(row, v) for row in M)</code>는 임의 차원 행렬-벡터 곱을 계산합니다."
-  },
-  {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[2, 0], [0, 2]]</code>를 어떤 2D 벡터 <code>(x, y)</code>에 곱하면 어떤 변환이 일어나는가?",
     "choices": [
       "90° 회전",
@@ -975,33 +949,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "대각 성분이 모두 <code>2</code>인 스칼라 행렬은 2배 확대 변환입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>[[1, 0], [0, -1]]</code>을 벡터 <code>(3, 4)</code>에 곱한 결과와 기하학적 의미는?",
-    "choices": [
-      "(3, -4), x축 대칭 반사",
-      "(-3, 4), y축 대칭 반사",
-      "(-3, -4), 원점 대칭",
-      "(4, 3), y=x 대칭"
-    ],
-    "answer": 0,
-    "okMsg": "y 부호만 반전되어 (3, -4) → x축 대칭!",
-    "explanationHtml": "<code>1×3 + 0×4 = 3</code>, <code>0×3 + (-1)×4 = -4</code>입니다."
-  },
-  {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 '열(Column) 관점'으로 해석한 올바른 설명은?",
-    "choices": [
-      "입력 벡터 v의 성분들을 각 열벡터의 가중치로 곱해 모두 더한 선형결합이다",
-      "각 행을 모두 더한 뒤 v를 곱한다",
-      "첫째 열과 마지막 열만 곱한다",
-      "열의 개수를 제곱한다"
-    ],
-    "answer": 0,
-    "okMsg": "M·(x, y, z) = x·col₁ + y·col₂ + z·col₃!",
-    "explanationHtml": "열 관점은 선형변환의 기하학을 이해할 때, 행 관점은 내적 계산과 코딩에 매우 유용합니다."
-  },
-  {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[1, 2], [3, 4]]</code>와 벡터 <code>(1, 0)</code>의 곱은?",
     "choices": [
       "(1, 3)",
@@ -1014,7 +962,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>1×1 + 2×0 = 1</code>, <code>3×1 + 4×0 = 3</code>입니다."
   },
   {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[1, 2], [3, 4]]</code>와 벡터 <code>(0, 1)</code>의 곱은?",
     "choices": [
       "(1, 3)",
@@ -1027,20 +975,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>1×0 + 2×1 = 2</code>, <code>3×0 + 4×1 = 4</code>입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>[[3, -1], [2, 5]]</code>와 벡터 <code>(2, 1)</code>의 곱은?",
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>M = [[1, 0, 2], [0, 3, 1], [2, -1, 0]]</code>와 벡터 <code>v = (2, -1, 3)</code>의 곱 <code>M·v</code>는?",
     "choices": [
-      "(5, 9)",
-      "(7, 9)",
-      "(5, 7)",
-      "(6, 5)"
+      "(8, 0, 5)",
+      "(6, 0, 3)",
+      "(8, -3, 5)",
+      "(4, 0, 5)"
     ],
     "answer": 0,
-    "okMsg": "(3×2 - 1×1, 2×2 + 5×1) = (5, 9)!",
-    "explanationHtml": "1행 내적 <code>5</code>, 2행 내적 <code>9</code>입니다."
+    "okMsg": "각 행과의 내적: (2+0+6, 0-3+3, 4+1+0) = (8, 0, 5)!",
+    "explanationHtml": "행 관점(내적)으로 풀어도, 열 관점(선형결합)으로 풀어도 <code>(8, 0, 5)</code>입니다."
   },
   {
-    "source": "EP.09 핵심",
+    "source": "EP.08 중",
+    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 파이썬 코드 한 줄로 구현한 것으로 올바른 것은?",
+    "choices": [
+      "tuple(dot(row, v) for row in M)",
+      "tuple(row + v for row in M)",
+      "dot(M, v)",
+      "sum(M) * sum(v)"
+    ],
+    "answer": 0,
+    "okMsg": "행렬의 각 가로 행(row)과 벡터 v의 내적(dot)을 차례로 구합니다!",
+    "explanationHtml": "<code>tuple(dot(row, v) for row in M)</code>는 임의 차원 행렬-벡터 곱을 계산합니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 '열(Column) 관점'으로 해석한 올바른 설명은?",
+    "choices": [
+      "입력 벡터 v의 성분들을 각 열벡터의 가중치로 곱해 모두 더한 선형결합이다",
+      "각 행을 모두 더한 뒤 v를 곱한다",
+      "첫째 열과 마지막 열만 곱한다",
+      "열의 개수를 제곱한다"
+    ],
+    "answer": 0,
+    "okMsg": "M·(x, y, z) = x·col₁ + y·col₂ + z·col₃!",
+    "explanationHtml": "열 관점은 선형변환의 기하학을 이해할 때, 행 관점은 내적 계산과 코딩에 매우 유용합니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>M</code>에 대해 <code>M · (1, 0) = (2, 3)</code>이고 <code>M · (0, 1) = (-1, 4)</code>일 때, <code>M · (3, -2)</code>의 결과는?",
+    "choices": [
+      "(4, 1)",
+      "(8, 1)",
+      "(8, 17)",
+      "(4, 17)"
+    ],
+    "answer": 1,
+    "okMsg": "열 관점 선형결합: 3(2, 3) - 2(-1, 4) = (8, 1)!",
+    "explanationHtml": "행렬-벡터 곱의 열 관점에 따라 <code>M · (3, -2) = 3·(2, 3) + (-2)·(-1, 4) = (6 + 2, 9 - 8) = (8, 1)</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "행렬 <code>A = [[1, 2], [3, 6]]</code>에 대해 <code>A · v = (0, 0)</code>을 만족하는 영벡터가 아닌 벡터 <code>v</code>는?",
+    "choices": [
+      "(1, 2)",
+      "(2, -1)",
+      "(2, 1)",
+      "(1, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "x + 2y = 0을 만족하는 v = (2, -1)!",
+    "explanationHtml": "<code>A · (x, y) = (x + 2y, 3x + 6y) = (0, 0)</code>이 되려면 <code>x = -2y</code>여야 하므로 <code>(2, -1)</code>이 해입니다."
+  },
+  {
+    "source": "EP.09 하",
     "stemHtml": "벡터 <code>v</code>에 먼저 변환 <code>B</code>를 적용하고, 그 결과에 변환 <code>A</code>를 적용하는 합성 변환의 행렬 표기는?",
     "choices": [
       "B · A",
@@ -1053,7 +1053,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>A(B(v)) = (A · B)v</code>입니다."
   },
   {
-    "source": "EP.09 핵심",
+    "source": "EP.09 하",
     "stemHtml": "행렬 곱셈 <code>C = A · B</code>에서 결과 행렬의 <code>i</code>행 <code>j</code>열 성분 계산법은?",
     "choices": [
       "A의 i행과 B의 j열의 내적",
@@ -1066,7 +1066,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>C[i][j] = dot(row_i(A), col_j(B))</code>입니다."
   },
   {
-    "source": "EP.09 핵심",
+    "source": "EP.09 하",
     "stemHtml": "행렬 곱셈의 교환법칙에 대한 올바른 설명은?",
     "choices": [
       "항상 A·B = B·A이다",
@@ -1079,20 +1079,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "행렬 곱셈은 비가환적입니다."
   },
   {
-    "source": "EP.09 기초",
-    "stemHtml": "<code>A = [[1, 2], [0, 1]]</code>, <code>B = [[0, -1], [1, 0]]</code>일 때 <code>A · B</code>는?",
-    "choices": [
-      "[[2, -1], [1, 0]]",
-      "[[0, -1], [1, 2]]",
-      "[[0, -2], [0, 0]]",
-      "[[1, -1], [1, 1]]"
-    ],
-    "answer": 0,
-    "okMsg": "1행·1열=2, 1행·2열=-1, 2행·1열=1, 2행·2열=0 → [[2, -1], [1, 0]]!",
-    "explanationHtml": "반면 <code>B · A = [[0, -1], [1, 2]]</code>로 완전히 다릅니다."
-  },
-  {
-    "source": "EP.09 기초",
+    "source": "EP.09 하",
     "stemHtml": "어떤 행렬 <code>A</code>에 곱해도 자기 자신 <code>A</code>가 그대로 나오는 3×3 항등행렬 <code>I</code>의 형태는?",
     "choices": [
       "모든 원소가 1인 행렬",
@@ -1105,59 +1092,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>A · I = I · A = A</code>가 성립합니다."
   },
   {
-    "source": "EP.09 핵심",
-    "stemHtml": "파이썬에서 행렬 <code>b</code>의 세로 열(Column) 목록을 한 줄로 추출하는 트릭은?",
-    "choices": [
-      "zip(*b)",
-      "sum(b)",
-      "reverse(b)",
-      "b[0]"
-    ],
-    "answer": 0,
-    "okMsg": "zip(*b)는 행들을 세로로 묶어 전치(열 추출)해 줍니다!",
-    "explanationHtml": "<code>tuple(tuple(dot(row, col) for col in zip(*b)) for row in a)</code>로 행렬 곱을 구현합니다."
-  },
-  {
-    "source": "EP.09 기초",
-    "stemHtml": "행렬 <code>[[2, 0], [0, 2]]</code>와 <code>[[3, 0], [0, 3]]</code>의 곱은?",
-    "choices": [
-      "[[5, 0], [0, 5]]",
-      "[[6, 0], [0, 6]]",
-      "[[6, 6], [6, 6]]",
-      "[[1, 0], [0, 1]]"
-    ],
-    "answer": 1,
-    "okMsg": "2배 확대 후 3배 확대 = 6배 확대 [[6, 0], [0, 6]]!",
-    "explanationHtml": "대각행렬끼리의 곱은 대각 성분끼리 곱하면 됩니다."
-  },
-  {
-    "source": "EP.09 기초",
-    "stemHtml": "90° 회전 행렬 <code>R = [[0, -1], [1, 0]]</code>을 두 번 곱한 <code>R · R</code>은?",
-    "choices": [
-      "[[-1, 0], [0, -1]] (180° 회전)",
-      "[[1, 0], [0, 1]] (항등행렬)",
-      "[[0, 1], [-1, 0]]",
-      "[[0, 0], [0, 0]]"
-    ],
-    "answer": 0,
-    "okMsg": "90° 회전을 두 번 하면 180° 회전 = -I = [[-1, 0], [0, -1]]!",
-    "explanationHtml": "모든 좌표의 부호를 뒤집는 180° 회전 행렬이 됩니다."
-  },
-  {
-    "source": "EP.09 기초",
-    "stemHtml": "3D 애니메이션에서 변환 행렬 100개를 점 10,000개에 연달아 적용할 때 가장 빠른 방법은?",
-    "choices": [
-      "점 10,000개마다 행렬 100개를 매번 곱한다",
-      "행렬 100개를 미리 곱해 단일 합체 행렬 1개로 만든 뒤 각 점에 1번씩만 곱한다",
-      "점들을 버린다",
-      "행렬을 모두 더한다"
-    ],
-    "answer": 1,
-    "okMsg": "행렬 곱의 결합법칙 덕분에 100개 행렬을 1개로 미리 합쳐 연산량을 획기적으로 줄입니다!",
-    "explanationHtml": "실시간 3D 그래픽 엔진의 핵심 최적화 원리입니다."
-  },
-  {
-    "source": "EP.09 기초",
+    "source": "EP.09 하",
     "stemHtml": "<code>[[1, 0], [0, 1]] · [[5, 7], [-2, 3]]</code>의 결과는?",
     "choices": [
       "[[5, 7], [-2, 3]]",
@@ -1170,7 +1105,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "항등행렬은 숫자 곱셈의 <code>1</code>과 같은 역할을 합니다."
   },
   {
-    "source": "EP.10 핵심",
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[1, 2], [0, 1]]</code>, <code>B = [[0, -1], [1, 0]]</code>일 때 <code>A · B</code>는?",
+    "choices": [
+      "[[2, -1], [1, 0]]",
+      "[[0, -1], [1, 2]]",
+      "[[0, -2], [0, 0]]",
+      "[[1, -1], [1, 1]]"
+    ],
+    "answer": 0,
+    "okMsg": "1행·1열=2, 1행·2열=-1, 2행·1열=1, 2행·2열=0 → [[2, -1], [1, 0]]!",
+    "explanationHtml": "반면 <code>B · A = [[0, -1], [1, 2]]</code>로 완전히 다릅니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "파이썬에서 행렬 <code>b</code>의 세로 열(Column) 목록을 한 줄로 추출하는 트릭은?",
+    "choices": [
+      "zip(*b)",
+      "sum(b)",
+      "reverse(b)",
+      "b[0]"
+    ],
+    "answer": 0,
+    "okMsg": "zip(*b)는 행들을 세로로 묶어 전치(열 추출)해 줍니다!",
+    "explanationHtml": "<code>tuple(tuple(dot(row, col) for col in zip(*b)) for row in a)</code>로 행렬 곱을 구현합니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "3D 애니메이션에서 변환 행렬 100개를 점 10,000개에 연달아 적용할 때 가장 빠른 방법은?",
+    "choices": [
+      "점 10,000개마다 행렬 100개를 매번 곱한다",
+      "행렬 100개를 미리 곱해 단일 합체 행렬 1개로 만든 뒤 각 점에 1번씩만 곱한다",
+      "점들을 버린다",
+      "행렬을 모두 더한다"
+    ],
+    "answer": 1,
+    "okMsg": "행렬 곱의 결합법칙 덕분에 100개 행렬을 1개로 미리 합쳐 연산량을 획기적으로 줄입니다!",
+    "explanationHtml": "실시간 3D 그래픽 엔진의 핵심 최적화 원리입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>x</code>축 대칭 행렬 <code>S = [[1, 0], [0, -1]]</code>과 반시계 <code>90°</code> 회전 행렬 <code>R = [[0, -1], [1, 0]]</code>에 대해, 벡터 <code>v = (2, 3)</code>에 <strong>먼저 <code>R</code>을 적용한 뒤 <code>S</code>를 적용</strong>한 <code>S · R · v</code>는?",
+    "choices": [
+      "(-3, -2)",
+      "(-3, 2)",
+      "(3, 2)",
+      "(3, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "R·(2, 3) = (-3, 2) → S·(-3, 2) = (-3, -2)!",
+    "explanationHtml": "먼저 회전하면 <code>R · (2, 3) = (-3, 2)</code>이고, 여기에 <code>x</code>축 대칭 <code>S</code>를 적용하면 <code>(-3, -2)</code>입니다. 순서를 바꾸면 <code>(3, 2)</code>로 달라집니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "전단(Shear) 행렬 <code>A = [[1, 1], [0, 1]]</code>을 세 번 곱한 <code>A³</code>은?",
+    "choices": [
+      "[[1, 1], [0, 1]]",
+      "[[1, 3], [0, 1]]",
+      "[[1, 3], [3, 1]]",
+      "[[3, 3], [0, 3]]"
+    ],
+    "answer": 1,
+    "okMsg": "A² = [[1, 2], [0, 1]] → A³ = [[1, 3], [0, 1]]!",
+    "explanationHtml": "<code>A² = [[1, 2], [0, 1]]</code>이고 한 번 더 곱하면 <code>A³ = [[1, 3], [0, 1]]</code>입니다. 기하학적으로 전단 이동이 3번 누적됩니다."
+  },
+  {
+    "source": "EP.10 하",
     "stemHtml": "<code>2 × 3</code> 행렬이 나타내는 선형변환은 몇 차원 입력을 받아 몇 차원 출력을 뱉는가?",
     "choices": [
       "2차원 입력 → 3차원 출력",
@@ -1183,7 +1183,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "열의 개수(3)가 입력 차원, 행의 개수(2)가 출력 차원입니다."
   },
   {
-    "source": "EP.10 핵심",
+    "source": "EP.10 하",
     "stemHtml": "두 행렬의 곱 <code>A · B</code>가 가능하기 위한 크기 조건으로 올바른 것은?",
     "choices": [
       "두 행렬의 크기가 완전히 같아야 한다",
@@ -1196,7 +1196,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "앞 행렬의 가로 길이(열 수)와 뒤 행렬의 세로 길이(행 수)가 같아야 내적이 가능합니다."
   },
   {
-    "source": "EP.10 기초",
+    "source": "EP.10 하",
     "stemHtml": "<code>2 × 3</code> 행렬과 <code>3 × 4</code> 행렬을 곱했을 때 결과 행렬의 크기는?",
     "choices": [
       "2 × 4",
@@ -1209,20 +1209,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "안쪽 <code>3</code>이 맞물리고 바깥쪽 <code>2 × 4</code>가 결과 크기가 됩니다."
   },
   {
-    "source": "EP.10 기초",
-    "stemHtml": "투영 행렬 <code>P = [[1, 0, 0], [0, 1, 0]]</code>을 3D 벡터 <code>(7, -2, 9)</code>에 곱한 결과는?",
-    "choices": [
-      "(7, -2)",
-      "(-2, 9)",
-      "(7, 9)",
-      "(7, -2, 0)"
-    ],
-    "answer": 0,
-    "okMsg": "z좌표 9를 떼고 2D 평면 좌표 (7, -2)로 투영!",
-    "explanationHtml": "<code>1×7 = 7</code>, <code>1×(-2) = -2</code>로 2차원 벡터가 나옵니다."
-  },
-  {
-    "source": "EP.10 핵심",
+    "source": "EP.10 하",
     "stemHtml": "2D 평면에서 평행이동 <code>(x + 5, y - 3)</code>을 행렬 곱셈으로 표현하기 위해 사용하는 기법은?",
     "choices": [
       "2×2 행렬에 상수를 더한다",
@@ -1235,20 +1222,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "3D에서는 <code>(x, y, z, 1)</code>로 올려 <code>4×4</code> 행렬을 사용합니다."
   },
   {
-    "source": "EP.10 기초",
-    "stemHtml": "2D 점 <code>(x, y)</code>를 동쪽으로 <code>+5</code>, 남쪽으로 <code>-3</code> 평행이동시키는 3×3 동차좌표 행렬은?",
-    "choices": [
-      "[[1, 0, 5], [0, 1, -3], [0, 0, 1]]",
-      "[[5, 0, 1], [0, -3, 1], [0, 0, 1]]",
-      "[[1, 5, 0], [0, -3, 1], [0, 0, 1]]",
-      "[[1, 0, -5], [0, 1, 3], [0, 0, 1]]"
-    ],
-    "answer": 0,
-    "okMsg": "3열에 이동량 (5, -3, 1)을 배치하면 (x+5, y-3, 1)!",
-    "explanationHtml": "곱해 보면 <code>(1·x + 0·y + 5·1, 0·x + 1·y - 3·1, 1) = (x+5, y-3, 1)</code>입니다."
-  },
-  {
-    "source": "EP.10 기초",
+    "source": "EP.10 하",
     "stemHtml": "3D 그래픽 엔진(OpenGL 등)이 3차원 물체의 회전·확대·평행이동을 한 번에 합성하기 위해 사용하는 행렬 크기는?",
     "choices": [
       "2 × 2",
@@ -1261,7 +1235,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "4×4 행렬 하나로 3D 회전, 스케일링, 평행이동, 원근 투영까지 합성할 수 있습니다."
   },
   {
-    "source": "EP.10 기초",
+    "source": "EP.10 중",
+    "stemHtml": "투영 행렬 <code>P = [[1, 0, 0], [0, 1, 0]]</code>을 3D 벡터 <code>(7, -2, 9)</code>에 곱한 결과는?",
+    "choices": [
+      "(7, -2)",
+      "(-2, 9)",
+      "(7, 9)",
+      "(7, -2, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "z좌표 9를 떼고 2D 평면 좌표 (7, -2)로 투영!",
+    "explanationHtml": "<code>1×7 = 7</code>, <code>1×(-2) = -2</code>로 2차원 벡터가 나옵니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "2D 점 <code>(x, y)</code>를 동쪽으로 <code>+5</code>, 남쪽으로 <code>-3</code> 평행이동시키는 3×3 동차좌표 행렬은?",
+    "choices": [
+      "[[1, 0, 5], [0, 1, -3], [0, 0, 1]]",
+      "[[5, 0, 1], [0, -3, 1], [0, 0, 1]]",
+      "[[1, 5, 0], [0, -3, 1], [0, 0, 1]]",
+      "[[1, 0, -5], [0, 1, 3], [0, 0, 1]]"
+    ],
+    "answer": 0,
+    "okMsg": "3열에 이동량 (5, -3, 1)을 배치하면 (x+5, y-3, 1)!",
+    "explanationHtml": "곱해 보면 <code>(1·x + 0·y + 5·1, 0·x + 1·y - 3·1, 1) = (x+5, y-3, 1)</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
     "stemHtml": "동차좌표 행렬 <code>[[0, -1, 5], [1, 0, -3], [0, 0, 1]]</code>에 점 <code>(2, 1, 1)</code>을 곱한 결과의 2D 좌표는?",
     "choices": [
       "(4, -1)",
@@ -1274,33 +1274,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "90° 회전 <code>(-1, 2)</code> 후 <code>(+5, -3)</code> 이동한 <code>(4, -1)</code>과 정확히 일치합니다."
   },
   {
-    "source": "EP.10 기초",
-    "stemHtml": "<code>3 × 2</code> 행렬과 <code>3 × 2</code> 행렬의 곱은 가능한가?",
+    "source": "EP.10 상",
+    "stemHtml": "2D 점 <code>(1, 0)</code>을 <strong>① x축으로 +2 평행이동 후 반시계 90° 회전</strong>한 좌표와, <strong>② 먼저 반시계 90° 회전 후 x축으로 +2 평행이동</strong>한 좌표는 각각?",
     "choices": [
-      "가능하며 결과는 3×2이다",
-      "불가능하다 (앞 행렬 열 수 2 ≠ 뒤 행렬 행 수 3)",
-      "가능하며 결과는 2×2이다",
-      "항등행렬일 때만 가능하다"
-    ],
-    "answer": 1,
-    "okMsg": "안쪽 숫자가 2와 3으로 다르므로 곱셈 불가능!",
-    "explanationHtml": "정방행렬이 아닐 때는 반드시 <code>(m×k)·(k×n)</code> 조건을 확인해야 합니다."
-  },
-  {
-    "source": "EP.10 기초",
-    "stemHtml": "3D→2D 투영 행렬 <code>P</code>가 선형변환인 이유로 옳은 것은?",
-    "choices": [
-      "차원이 줄어들어도 원점이 원점으로 가고 덧셈과 스칼라배가 보존되기 때문",
-      "행렬이 정사각형이기 때문",
-      "역행렬이 존재하기 때문",
-      "길이가 항상 보존되기 때문"
+      "① (0, 3), ② (2, 1)",
+      "① (2, 1), ② (0, 3)",
+      "둘 다 (2, 1)",
+      "둘 다 (0, 3)"
     ],
     "answer": 0,
-    "okMsg": "P(u + v) = P(u) + P(v)와 P(s·v) = s·P(v)를 완벽히 만족합니다!",
-    "explanationHtml": "차원이 달라져도 선형성 두 조건만 만족하면 선형변환입니다."
+    "okMsg": "① (1,0)→(3,0)→(0,3), ② (1,0)→(0,1)→(2,1)!",
+    "explanationHtml": "① 이동 후 회전: <code>(1, 0) → (3, 0) → (0, 3)</code>. ② 회전 후 이동: <code>(1, 0) → (0, 1) → (2, 1)</code>. 동차좌표 행렬 곱셈도 비가환입니다."
   },
   {
-    "source": "EP.11 핵심",
+    "source": "EP.10 상",
+    "stemHtml": "2D 점을 먼저 <code>x</code>축 방향으로 <code>2</code>배 확대(<code>S</code>)한 뒤 <code>(3, -1)</code>만큼 평행이동(<code>T</code>)하는 3×3 동차좌표 합성 행렬 <code>T · S</code>는?",
+    "choices": [
+      "[[2, 0, 3], [0, 1, -1], [0, 0, 1]]",
+      "[[2, 0, 6], [0, 1, -1], [0, 0, 1]]",
+      "[[1, 0, 3], [0, 2, -1], [0, 0, 1]]",
+      "[[2, 3, 0], [0, 1, -1], [0, 0, 1]]"
+    ],
+    "answer": 0,
+    "okMsg": "T·S는 확대(2배) 후 평행이동(+3, -1)이므로 [[2, 0, 3], [0, 1, -1], [0, 0, 1]]!",
+    "explanationHtml": "<code>T = [[1, 0, 3], [0, 1, -1], [0, 0, 1]]</code>과 <code>S = [[2, 0, 0], [0, 1, 0], [0, 0, 1]]</code>을 곱하면 <code>[[2, 0, 3], [0, 1, -1], [0, 0, 1]]</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
     "stemHtml": "수학에서 어떤 집합이 '벡터공간(Vector Space)'이 되기 위한 가장 핵심적인 두 연산은?",
     "choices": [
       "덧셈과 스칼라배",
@@ -1313,7 +1313,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "화살표 모양이 아니더라도 이 규칙을 지키면 벡터로 다룰 수 있습니다."
   },
   {
-    "source": "EP.11 핵심",
+    "source": "EP.11 하",
     "stemHtml": "다음 중 벡터공간의 원소(벡터)로 취급할 수 있는 대상으로 <strong>모두</strong> 올바르게 묶인 것은?",
     "choices": [
       "2D 화살표만 가능",
@@ -1326,7 +1326,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "100×100 흑백 이미지는 10,000차원 벡터, 함수도 무한차원 벡터공간의 원소입니다."
   },
   {
-    "source": "EP.11 핵심",
+    "source": "EP.11 하",
     "stemHtml": "2차 이하의 모든 다항식 <code>a·x² + b·x + c</code>가 이루는 벡터공간의 차원은?",
     "choices": [
       "1차원",
@@ -1339,46 +1339,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(c, b, a)</code> 세 숫자로 모든 2차 이하 다항식을 유일하게 표현할 수 있습니다."
   },
   {
-    "source": "EP.11 핵심",
-    "stemHtml": "2차원 평면에서 다음 중 <strong>부분공간(Subspace)이 아닌</strong> 집합은?",
-    "choices": [
-      "원점을 지나는 직선 y = 2x",
-      "원점 (0, 0) 하나만 있는 집합",
-      "원점을 지나지 않는 직선 y = x + 1",
-      "2차원 평면 전체"
-    ],
-    "answer": 2,
-    "okMsg": "y = x + 1은 원점(영벡터) (0, 0)을 포함하지 않으므로 부분공간이 아닙니다!",
-    "explanationHtml": "부분공간은 반드시 영벡터를 포함하고 덧셈·스칼라배에 닫혀 있어야 합니다."
-  },
-  {
-    "source": "EP.11 기초",
-    "stemHtml": "벡터 집합 <code>{(1, 0), (0, 1), (1, 1)}</code>이 2차원 평면의 기저(Basis)가 될 수 <strong>없는</strong> 이유는?",
-    "choices": [
-      "차원이 부족해서",
-      "(1, 1) = (1, 0) + (0, 1)로 중복(선형종속)되기 때문",
-      "영벡터가 없어서",
-      "음수가 없어서"
-    ],
-    "answer": 1,
-    "okMsg": "기저는 중복 없이 최소한으로 독립(선형독립)이어야 합니다!",
-    "explanationHtml": "2차원 공간의 기저는 선형독립인 벡터 정확히 2개로 이루어집니다."
-  },
-  {
-    "source": "EP.11 기초",
-    "stemHtml": "가로 100픽셀, 세로 100픽셀 흑백 이미지 두 장 <code>A, B</code>에 대해 <code>0.5·A + 0.5·B</code>를 계산하면?",
-    "choices": [
-      "두 이미지가 반투명하게 겹쳐진 평균 이미지가 나온다",
-      "이미지가 완전히 검게 변한다",
-      "이미지가 2배 커진다",
-      "계산할 수 없다"
-    ],
-    "answer": 0,
-    "okMsg": "이미지 벡터의 선형결합 = 두 사진의 블렌딩(합성)!",
-    "explanationHtml": "픽셀 밝기 배열을 벡터로 취급하면 선형대수 연산을 이미지 처리에 그대로 적용할 수 있습니다."
-  },
-  {
-    "source": "EP.11 기초",
+    "source": "EP.11 하",
     "stemHtml": "함수 벡터공간에서 '영벡터(zero vector)' 역할을 하는 함수는?",
     "choices": [
       "f(x) = 1",
@@ -1391,33 +1352,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>g(x) + 0 = g(x)</code>를 만족하므로 영함수 <code>0</code>이 영벡터입니다."
   },
   {
-    "source": "EP.11 기초",
-    "stemHtml": "3차원 공간에서 원점을 지나는 평면은 몇 차원 부분공간인가?",
-    "choices": [
-      "0차원",
-      "1차원",
-      "2차원",
-      "3차원"
-    ],
-    "answer": 2,
-    "okMsg": "원점을 지나는 직선은 1차원, 평면은 2차원 부분공간!",
-    "explanationHtml": "독립인 두 방향 벡터로 평면 위 모든 점을 표현할 수 있으므로 2차원입니다."
-  },
-  {
-    "source": "EP.11 기초",
-    "stemHtml": "파이썬에서 추상 클래스 <code>class Vector</code>를 설계해 단위 테스트를 돌릴 때 검증하는 내용은?",
-    "choices": [
-      "무작위 벡터와 스칼라로 결합·분배법칙 등 벡터공간 공리가 성립하는지 자동 검증",
-      "화살표 색깔이 예쁜지 검사",
-      "항상 2차원인지 검사",
-      "숫자가 정수인지 검사"
-    ],
-    "answer": 0,
-    "okMsg": "수학 공리(예: a(u+v) = au + av)를 코드 단위 테스트로 자동 검증할 수 있습니다!",
-    "explanationHtml": "추상 기반 클래스와 단위 테스트로 새 벡터 타입의 정확성을 보장합니다."
-  },
-  {
-    "source": "EP.11 기초",
+    "source": "EP.11 하",
     "stemHtml": "2×2 행렬 전체가 이루는 벡터공간의 차원은?",
     "choices": [
       "2차원",
@@ -1430,7 +1365,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "행렬도 성분별 덧셈과 스칼라배가 가능하므로 4차원 벡터공간입니다."
   },
   {
-    "source": "EP.12 기초",
+    "source": "EP.11 중",
+    "stemHtml": "2차원 평면에서 다음 중 <strong>부분공간(Subspace)이 아닌</strong> 집합은?",
+    "choices": [
+      "원점을 지나는 직선 y = 2x",
+      "원점 (0, 0) 하나만 있는 집합",
+      "원점을 지나지 않는 직선 y = x + 1",
+      "2차원 평면 전체"
+    ],
+    "answer": 2,
+    "okMsg": "y = x + 1은 원점(영벡터) (0, 0)을 포함하지 않으므로 부분공간이 아닙니다!",
+    "explanationHtml": "부분공간은 반드시 영벡터를 포함하고 덧셈·스칼라배에 닫혀 있어야 합니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "벡터 집합 <code>{(1, 0), (0, 1), (1, 1)}</code>이 2차원 평면의 기저(Basis)가 될 수 <strong>없는</strong> 이유는?",
+    "choices": [
+      "차원이 부족해서",
+      "(1, 1) = (1, 0) + (0, 1)로 중복(선형종속)되기 때문",
+      "영벡터가 없어서",
+      "음수가 없어서"
+    ],
+    "answer": 1,
+    "okMsg": "기저는 중복 없이 최소한으로 독립(선형독립)이어야 합니다!",
+    "explanationHtml": "2차원 공간의 기저는 선형독립인 벡터 정확히 2개로 이루어집니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "3차원 공간에서 원점을 지나는 평면은 몇 차원 부분공간인가?",
+    "choices": [
+      "0차원",
+      "1차원",
+      "2차원",
+      "3차원"
+    ],
+    "answer": 2,
+    "okMsg": "원점을 지나는 직선은 1차원, 평면은 2차원 부분공간!",
+    "explanationHtml": "독립인 두 방향 벡터로 평면 위 모든 점을 표현할 수 있으므로 2차원입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "2차 이하 다항식 벡터공간 <code>P₂</code>에서 기저 <code>{1, x, x²}</code> 기준 두 다항식 <code>p(x) = 3x² - 2x + 5</code>, <code>q(x) = x² + 4x - 1</code>에 대해 <code>2p(x) - q(x)</code>의 좌표 벡터 <code>(상수항, x계수, x²계수)</code>는?",
+    "choices": [
+      "(9, -8, 5)",
+      "(11, -8, 5)",
+      "(11, 0, 5)",
+      "(9, -8, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "2(5, -2, 3) - (-1, 4, 1) = (11, -8, 5)!",
+    "explanationHtml": "기저 <code>(1, x, x²)</code> 순서로 좌표화하면 <code>p = (5, -2, 3)</code>, <code>q = (-1, 4, 1)</code>입니다. 따라서 <code>2p - q = (10 + 1, -4 - 4, 6 - 1) = (11, -8, 5)</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "3차원 벡터 집합 <code>S = {(1, 2, 0), (2, 4, 0), (0, 1, 1)}</code>이 생성(Span)하는 부분공간의 차원은?",
+    "choices": [
+      "1차원",
+      "2차원",
+      "3차원",
+      "0차원"
+    ],
+    "answer": 1,
+    "okMsg": "(2, 4, 0) = 2×(1, 2, 0)으로 선형 종속! 독립인 벡터가 2개뿐이므로 2차원!",
+    "explanationHtml": "두 번째 벡터가 첫 번째 벡터의 2배이므로 중복됩니다. 남은 두 벡터 <code>(1, 2, 0)</code>과 <code>(0, 1, 1)</code>은 서로 평행하지 않아 선형 독립이므로 생성 공간의 차원은 <code>2차원</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
     "stemHtml": "연립일차방정식 <code>2x + y = 7</code>, <code>x - y = 2</code>의 해 <code>(x, y)</code>는?",
     "choices": [
       "(3, 1)",
@@ -1443,7 +1443,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "행렬 방정식 <code>[[2, 1], [1, -1]] · (x, y) = (7, 2)</code>의 유일해 <code>(3, 1)</code>입니다."
   },
   {
-    "source": "EP.12 핵심",
+    "source": "EP.12 하",
     "stemHtml": "2×2 행렬 <code>A = [[a, b], [c, d]]</code>에 대한 방정식 <code>A·x = b</code>가 유일한 해를 갖기 위한 조건은?",
     "choices": [
       "a + d = 0",
@@ -1456,7 +1456,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>det(A) = 0</code>이면 특이행렬(역행렬 없음)로 해가 없거나 무수히 많습니다."
   },
   {
-    "source": "EP.12 기초",
+    "source": "EP.12 하",
     "stemHtml": "행렬 <code>A = [[2, 1], [1, -1]]</code>의 행렬식 <code>det(A)</code>는?",
     "choices": [
       "-3",
@@ -1469,46 +1469,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "0이 아니므로 유일한 교점이 존재합니다."
   },
   {
-    "source": "EP.12 기초",
-    "stemHtml": "연립방정식 <code>x + 2y = 3</code>과 <code>2x + 4y = 8</code>의 해에 대한 설명으로 옳은 것은?",
-    "choices": [
-      "유일한 해 (1, 1)을 갖는다",
-      "두 직선이 평행하여 해가 없다 (det = 0)",
-      "해가 무수히 많다",
-      "교점이 2개이다"
-    ],
-    "answer": 1,
-    "okMsg": "det = 1×4 - 2×2 = 0이고 상수비가 달라(3×2 ≠ 8) 평행 → 해 없음!",
-    "explanationHtml": "기울기가 같고 절편이 다른 평행한 두 직선입니다."
-  },
-  {
-    "source": "EP.12 핵심",
-    "stemHtml": "표준 좌표 <code>w = (5, 5)</code>를 새로운 기저벡터 <code>u = (2, 1)</code>, <code>v = (1, 3)</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 기저 변환 방정식과 해는?",
-    "choices": [
-      "c₁u + c₂v = w, 해 (2, 1)",
-      "c₁u + c₂v = w, 해 (1, 2)",
-      "u + v = w, 해 (3, 4)",
-      "u · v = w, 해 (5, 5)"
-    ],
-    "answer": 0,
-    "okMsg": "2·(2, 1) + 1·(1, 3) = (5, 5) → 새 기저 좌표 (2, 1)!",
-    "explanationHtml": "기저 변환은 새 기저벡터를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것입니다."
-  },
-  {
-    "source": "EP.12 기초",
-    "stemHtml": "3차원 공간에서 일차방정식 <code>ax + by + cz = d</code> 하나가 나타내는 기하학적 도형은?",
-    "choices": [
-      "직선",
-      "평면",
-      "구",
-      "원"
-    ],
-    "answer": 1,
-    "okMsg": "2D에서 ax+by=c는 직선, 3D에서 ax+by+cz=d는 평면!",
-    "explanationHtml": "따라서 3개의 평면이 한 점에서 만나는 교점은 3×3 연립방정식 <code>Ax = b</code>로 구합니다."
-  },
-  {
-    "source": "EP.12 기초",
+    "source": "EP.12 하",
     "stemHtml": "행렬 <code>A</code>의 역행렬 <code>A⁻¹</code>이 존재할 때 <code>A·x = b</code>의 해는?",
     "choices": [
       "x = A · b",
@@ -1521,7 +1482,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "행렬 곱은 비가환이므로 반드시 왼쪽에 곱해야 합니다."
   },
   {
-    "source": "EP.12 기초",
+    "source": "EP.12 하",
     "stemHtml": "파이썬 NumPy에서 연립일차방정식 <code>A·x = b</code>를 푸는 표준 함수는?",
     "choices": [
       "np.linalg.solve(A, b)",
@@ -1534,33 +1495,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "가우스 소거법(LU 분해)을 사용해 빠르고 안정적으로 해를 구합니다."
   },
   {
-    "source": "EP.12 기초",
-    "stemHtml": "<code>det(A) = 0</code>인 행렬을 무엇이라 부르는가?",
+    "source": "EP.12 중",
+    "stemHtml": "연립방정식 <code>x + 2y = 3</code>과 <code>2x + 4y = 8</code>의 해에 대한 설명으로 옳은 것은?",
     "choices": [
-      "항등행렬",
-      "특이행렬 (역행렬이 없는 행렬)",
-      "직교행렬",
-      "단위행렬"
+      "유일한 해 (1, 1)을 갖는다",
+      "두 직선이 평행하여 해가 없다 (det = 0)",
+      "해가 무수히 많다",
+      "교점이 2개이다"
     ],
     "answer": 1,
-    "okMsg": "행렬식이 0이면 공간이 납작하게 찌그러져 되돌릴 수 없는 특이행렬!",
-    "explanationHtml": "특이행렬(Singular Matrix)은 역행렬이 존재하지 않습니다."
+    "okMsg": "det = 1×4 - 2×2 = 0이고 상수비가 달라(3×2 ≠ 8) 평행 → 해 없음!",
+    "explanationHtml": "기울기가 같고 절편이 다른 평행한 두 직선입니다."
   },
   {
-    "source": "EP.12 기초",
-    "stemHtml": "<code>x + y = 5</code>, <code>x - y = 1</code>의 교점은?",
+    "source": "EP.12 중",
+    "stemHtml": "표준 좌표 <code>w = (5, 5)</code>를 새로운 기저벡터 <code>u = (2, 1)</code>, <code>v = (1, 3)</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 기저 변환 방정식과 해는?",
     "choices": [
-      "(2, 3)",
-      "(3, 2)",
-      "(4, 1)",
-      "(1, 4)"
+      "c₁u + c₂v = w, 해 (2, 1)",
+      "c₁u + c₂v = w, 해 (1, 2)",
+      "u + v = w, 해 (3, 4)",
+      "u · v = w, 해 (5, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "2·(2, 1) + 1·(1, 3) = (5, 5) → 새 기저 좌표 (2, 1)!",
+    "explanationHtml": "기저 변환은 새 기저벡터를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "3차원 공간에서 일차방정식 <code>ax + by + cz = d</code> 하나가 나타내는 기하학적 도형은?",
+    "choices": [
+      "직선",
+      "평면",
+      "구",
+      "원"
     ],
     "answer": 1,
-    "okMsg": "2x = 6 → x = 3, y = 2!",
-    "explanationHtml": "두 직선의 교점은 <code>(3, 2)</code>입니다."
+    "okMsg": "2D에서 ax+by=c는 직선, 3D에서 ax+by+cz=d는 평면!",
+    "explanationHtml": "따라서 3개의 평면이 한 점에서 만나는 교점은 3×3 연립방정식 <code>Ax = b</code>로 구합니다."
   },
   {
-    "source": "EP.13 기초",
+    "source": "EP.12 상",
+    "stemHtml": "2×2 행렬 <code>A = [[k, 2], [3, k - 1]]</code>가 역행렬을 갖지 않도록(특이행렬) 하는 모든 실수 <code>k</code>의 합은?",
+    "choices": [
+      "-1",
+      "0",
+      "1",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "det(A) = k(k - 1) - 6 = k² - k - 6 = 0 → k = 3, -2 → 합은 1!",
+    "explanationHtml": "특이행렬 조건 <code>det(A) = k(k - 1) - 6 = k² - k - 6 = (k - 3)(k + 2) = 0</code>에서 <code>k = 3, -2</code>이므로 합은 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬 <code>A = [[2, 1], [1, 1]]</code>의 역행렬 <code>A⁻¹</code>을 이용해 연립방정식 <code>A · x = (5, 3)</code>을 푼 해 <code>x</code>는?",
+    "choices": [
+      "(1, 2)",
+      "(2, 1)",
+      "(3, -1)",
+      "(1, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = 1, A⁻¹ = [[1, -1], [-1, 2]] → x = (5 - 3, -5 + 6) = (2, 1)!",
+    "explanationHtml": "<code>det(A) = 2·1 - 1·1 = 1</code>이므로 <code>A⁻¹ = [[1, -1], [-1, 2]]</code>입니다. 따라서 <code>x = A⁻¹ · (5, 3) = (2, 1)</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
     "stemHtml": "탱크 부피가 <code>t = 2</code>에서 <code>88</code>L, <code>t = 4</code>에서 <code>68</code>L일 때 평균 유량(평균변화율)은?",
     "choices": [
       "-20 L/h",
@@ -1573,7 +1573,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "음수 부호는 부피가 줄어들고(빠져나가고) 있음을 뜻합니다."
   },
   {
-    "source": "EP.13 핵심",
+    "source": "EP.13 하",
     "stemHtml": "함수 <code>f(t)</code>의 순간변화율을 근사하는 두 수치 미분 중 일반적으로 오차가 훨씬 작은 방식은?",
     "choices": [
       "전진 차분 [f(t+dt) - f(t)] / dt",
@@ -1586,33 +1586,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "특히 이차함수에서는 <code>dt</code>가 커도 중심 차분의 오차가 정확히 0이 됩니다."
   },
   {
-    "source": "EP.13 기초",
-    "stemHtml": "<code>V(t) = 100 - 4t - t²</code>에서 <code>t = 4</code>, <code>dt = 1</code>일 때 중심 차분 <code>[V(5) - V(3)] / 2</code>의 값은?",
-    "choices": [
-      "-13",
-      "-12",
-      "-11",
-      "-10"
-    ],
-    "answer": 1,
-    "okMsg": "(55 - 79) / 2 = -24 / 2 = -12! (실제 도함수 V'(4) = -12와 정확히 일치)",
-    "explanationHtml": "<code>V(5) = 55</code>, <code>V(3) = 79</code>이므로 <code>(55 - 79)/2 = -12</code>입니다."
-  },
-  {
-    "source": "EP.13 핵심",
-    "stemHtml": "컴퓨터 수치 미분에서 <code>dt = 10⁻¹⁶</code>처럼 간격을 지나치게 작게 잡으면 생기는 문제는?",
-    "choices": [
-      "정확도가 무한대로 좋아진다",
-      "부동소수점 반올림 오차로 f(t+dt)-f(t)의 유효숫자가 소실되어 결과가 망가진다",
-      "메모리가 부족해진다",
-      "항상 음수가 나온다"
-    ],
-    "answer": 1,
-    "okMsg": "유한 자릿수 부동소수점 한계로 뺄셈이 0으로 뭉개지거나 잡음이 폭발합니다!",
-    "explanationHtml": "실전 수치 미분에서는 <code>dt = 10⁻⁴ ~ 10⁻⁶</code> 정도의 적당한 간격을 씁니다."
-  },
-  {
-    "source": "EP.13 기초",
+    "source": "EP.13 하",
     "stemHtml": "기하학적으로 평균변화율 <code>[f(t₂) - f(t₁)] / (t₂ - t₁)</code>이 의미하는 것은?",
     "choices": [
       "두 점을 잇는 할선의 기울기",
@@ -1625,33 +1599,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "수치 미분은 아주 짧은 할선으로 접선의 기울기를 근사하는 기법입니다."
   },
   {
-    "source": "EP.13 기초",
-    "stemHtml": "<code>f(t) = t²</code>에서 <code>t = 3</code>, <code>dt = 0.1</code>일 때 전진 차분 <code>[f(3.1) - f(3)] / 0.1</code>의 값은?",
-    "choices": [
-      "6.0",
-      "6.1",
-      "5.9",
-      "6.01"
-    ],
-    "answer": 1,
-    "okMsg": "(9.61 - 9.0) / 0.1 = 0.61 / 0.1 = 6.1!",
-    "explanationHtml": "진짜 도함수 <code>6.0</code>과 <code>0.1</code>의 오차가 발생합니다."
-  },
-  {
-    "source": "EP.13 기초",
-    "stemHtml": "같은 <code>f(t) = t²</code>에서 <code>t = 3</code>, <code>dt = 0.1</code>일 때 중심 차분 <code>[f(3.1) - f(2.9)] / 0.2</code>의 값은?",
-    "choices": [
-      "6.0",
-      "6.1",
-      "5.9",
-      "6.2"
-    ],
-    "answer": 0,
-    "okMsg": "(9.61 - 8.41) / 0.2 = 1.2 / 0.2 = 6.0! 오차 0!",
-    "explanationHtml": "중심 차분의 대칭 상쇄 효과를 확인할 수 있습니다."
-  },
-  {
-    "source": "EP.13 기초",
+    "source": "EP.13 하",
     "stemHtml": "부피 함수 <code>V(t)</code>를 수치 미분해 얻은 도함수 <code>V'(t)</code>의 물리적 의미는?",
     "choices": [
       "총 누적 부피",
@@ -1664,20 +1612,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "위치→속도, 속도→가속도, 부피→유량 모두 미분 관계입니다."
   },
   {
-    "source": "EP.13 기초",
-    "stemHtml": "구간 평균 유량을 막대 계단 그래프로 그린 뒤 구간 간격 <code>dt</code>를 점점 줄이면 그래프는 어떻게 변하는가?",
-    "choices": [
-      "매끄러운 진짜 도함수 곡선에 가까워진다",
-      "0으로 사라진다",
-      "수직선이 된다",
-      "변하지 않는다"
-    ],
-    "answer": 0,
-    "okMsg": "계단이 촘촘해지며 연속적인 순간 유량 곡선으로 수렴합니다!",
-    "explanationHtml": "이산화 간격이 작아질수록 연속 미적분에 가까워집니다."
-  },
-  {
-    "source": "EP.13 기초",
+    "source": "EP.13 하",
     "stemHtml": "미분 공식을 모르는 실측 센서 데이터에서 순간 변화율을 구할 때 가장 적합한 방법은?",
     "choices": [
       "수치 미분",
@@ -1690,7 +1625,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "센서·금융·기상 실측 데이터 분석의 기본 도구입니다."
   },
   {
-    "source": "EP.14 핵심",
+    "source": "EP.13 중",
+    "stemHtml": "<code>V(t) = 100 - 4t - t²</code>에서 <code>t = 4</code>, <code>dt = 1</code>일 때 중심 차분 <code>[V(5) - V(3)] / 2</code>의 값은?",
+    "choices": [
+      "-13",
+      "-12",
+      "-11",
+      "-10"
+    ],
+    "answer": 1,
+    "okMsg": "(55 - 79) / 2 = -24 / 2 = -12! (실제 도함수 V'(4) = -12와 정확히 일치)",
+    "explanationHtml": "<code>V(5) = 55</code>, <code>V(3) = 79</code>이므로 <code>(55 - 79)/2 = -12</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "컴퓨터 수치 미분에서 <code>dt = 10⁻¹⁶</code>처럼 간격을 지나치게 작게 잡으면 생기는 문제는?",
+    "choices": [
+      "정확도가 무한대로 좋아진다",
+      "부동소수점 반올림 오차로 f(t+dt)-f(t)의 유효숫자가 소실되어 결과가 망가진다",
+      "메모리가 부족해진다",
+      "항상 음수가 나온다"
+    ],
+    "answer": 1,
+    "okMsg": "유한 자릿수 부동소수점 한계로 뺄셈이 0으로 뭉개지거나 잡음이 폭발합니다!",
+    "explanationHtml": "실전 수치 미분에서는 <code>dt = 10⁻⁴ ~ 10⁻⁶</code> 정도의 적당한 간격을 씁니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "같은 <code>f(t) = t²</code>에서 <code>t = 3</code>, <code>dt = 0.1</code>일 때 중심 차분 <code>[f(3.1) - f(2.9)] / 0.2</code>의 값은?",
+    "choices": [
+      "6.0",
+      "6.1",
+      "5.9",
+      "6.2"
+    ],
+    "answer": 0,
+    "okMsg": "(9.61 - 8.41) / 0.2 = 1.2 / 0.2 = 6.0! 오차 0!",
+    "explanationHtml": "중심 차분의 대칭 상쇄 효과를 확인할 수 있습니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(t) = t³</code>에서 <code>t = 2, dt = 1</code>일 때, 실제 도함수 <code>f'(2) = 12</code>와 중심 차분 <code>[f(3) - f(1)] / 2</code>의 절대 오차는?",
+    "choices": [
+      "0",
+      "1",
+      "4",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "중심 차분 (27 - 1)/2 = 13 → 실제값 12와의 오차는 |13 - 12| = 1!",
+    "explanationHtml": "중심 차분값은 <code>(3³ - 1³) / 2 = 26 / 2 = 13</code>이므로 실제값 <code>12</code>와의 절대 오차는 <code>1</code>입니다. (전진 차분은 <code>19</code>로 오차가 <code>7</code>에 달합니다.)"
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "임의의 이차함수 <code>f(t) = at² + bt + c</code>에 중심 차분 <code>[f(t + h) - f(t - h)] / (2h)</code>를 적용할 때의 오차 특성으로 옳은 것은?",
+    "choices": [
+      "h가 1보다 크면 오차가 발생한다",
+      "h의 크기에 관계없이 항상 오차 0으로 정확한 도함수 f'(t)와 일치한다",
+      "항상 실제값보다 a·h만큼 크게 나온다",
+      "a = 0일 때만 정확하다"
+    ],
+    "answer": 1,
+    "okMsg": "이차항 전개 시 h² 항이 완벽히 소거되어 h와 무관하게 2at + b = f'(t)가 됩니다!",
+    "explanationHtml": "<code>[a(t+h)² + b(t+h) - a(t-h)² - b(t-h)] / (2h) = (4ath + 2bh) / (2h) = 2at + b = f'(t)</code>이므로 이차함수에 대해서는 중심 차분의 절단 오차가 정확히 <code>0</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
     "stemHtml": "유속 함수 <code>r(t)</code>를 아주 작은 시간 간격 <code>dt</code>로 쪼개 <code>∑ r(t)·dt</code>로 총 부피 변화량을 구하는 기법은?",
     "choices": [
       "수치 미분",
@@ -1703,7 +1703,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "적분 공식을 몰라도 코드로 정적분 값을 근사할 수 있습니다."
   },
   {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "<code>r(t) = 2t + 1</code>을 구간 <code>[0, 4]</code>에서 <code>dt = 1</code>로 쪼갤 때, 왼쪽 리만 합(<code>t = 0, 1, 2, 3</code>)은?",
     "choices": [
       "16",
@@ -1716,33 +1716,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "증가함수이므로 왼쪽 끝값을 쓰면 실제 정적분 <code>20</code>보다 작게(16) 나옵니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "같은 <code>r(t) = 2t + 1</code>의 구간 <code>[0, 4]</code>, <code>dt = 1</code>에서 오른쪽 리만 합(<code>t = 1, 2, 3, 4</code>)은?",
-    "choices": [
-      "16",
-      "20",
-      "24",
-      "28"
-    ],
-    "answer": 2,
-    "okMsg": "(3 + 5 + 7 + 9) × 1 = 24!",
-    "explanationHtml": "증가함수에서는 오른쪽 합이 실제값 <code>20</code>보다 크게 나옵니다."
-  },
-  {
-    "source": "EP.14 핵심",
-    "stemHtml": "같은 구간에서 왼쪽 합(<code>16</code>)과 오른쪽 합(<code>24</code>)의 평균을 취하는 <strong>사다리꼴 공식</strong>의 결과는?",
-    "choices": [
-      "18",
-      "20 (실제 정적분과 정확히 일치)",
-      "22",
-      "16"
-    ],
-    "answer": 1,
-    "okMsg": "(16 + 24) / 2 = 20! 일차함수에서는 사다리꼴 공식의 오차가 0!",
-    "explanationHtml": "각 구간을 <code>[r(t) + r(t+dt)]/2 · dt</code> 사다리꼴로 근사합니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "초기 부피가 <code>V(0) = 20</code>이고 <code>0</code>분~<code>4</code>분 사이 수치 적분으로 구한 증가량이 <code>35</code>일 때, <code>V(4)</code>는?",
     "choices": [
       "15",
@@ -1755,20 +1729,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "누적량은 항상 초기값에 정적분 변화량을 더해 구합니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "곡선 <code>r(t) = t²</code>을 <code>[0, 3]</code>에서 <code>dt = 1</code>로 쪼갠 사다리꼴 근사값은? (실제값 <code>9</code>)",
-    "choices": [
-      "5.0",
-      "9.5",
-      "14.0",
-      "8.0"
-    ],
-    "answer": 1,
-    "okMsg": "왼쪽 합 (0+1+4)=5, 오른쪽 합 (1+4+9)=14 → 평균 9.5!",
-    "explanationHtml": "불과 3조각만으로 실제 정적분 <code>9</code>에 매우 가까운 <code>9.5</code>를 얻습니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "수치 적분으로 누적 부피 곡선 <code>V(t)</code>를 만든 뒤 다시 수치 미분을 적용하면 어떤 결과가 나오는가?",
     "choices": [
       "0이 된다",
@@ -1781,20 +1742,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "수치 연산에서도 서로의 검산 도구로 활용할 수 있습니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "사다리꼴 공식에서 시간 간격 <code>dt</code>를 <code>1/10</code>로 줄이면 일반적으로 오차는 대략 어떻게 변하는가?",
-    "choices": [
-      "변하지 않는다",
-      "약 1/10로 줄어든다",
-      "약 1/100로 크게 줄어든다",
-      "10배 커진다"
-    ],
-    "answer": 2,
-    "okMsg": "사다리꼴 공식은 2차 정확도 O(dt²)이므로 간격을 1/10로 줄이면 오차가 1/100로 줄어듭니다!",
-    "explanationHtml": "직사각형 리만 합(<code>O(dt)</code>)보다 훨씬 빠르게 수렴합니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "유속이 일정하게 <code>r(t) = 5</code>일 때, <code>t = 2</code>에서 <code>t = 6</code>까지의 누적 부피 변화량은?",
     "choices": [
       "10",
@@ -1807,20 +1755,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "상수 함수의 적분은 직사각형 넓이 <code>높이 × 폭</code>입니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "수치 적분에서 <code>dt</code>를 줄일수록 발생하는 트레이드오프는?",
+    "source": "EP.14 중",
+    "stemHtml": "같은 구간에서 왼쪽 합(<code>16</code>)과 오른쪽 합(<code>24</code>)의 평균을 취하는 <strong>사다리꼴 공식</strong>의 결과는?",
     "choices": [
-      "정확도는 높아지지만 계산 횟수(시간)가 늘어난다",
-      "정확도가 낮아진다",
-      "부호가 바뀐다",
-      "아무 변화 없다"
+      "18",
+      "20 (실제 정적분과 정확히 일치)",
+      "22",
+      "16"
     ],
-    "answer": 0,
-    "okMsg": "정밀도와 연산 비용 사이의 균형을 맞춰야 합니다!",
-    "explanationHtml": "실시간 시뮬레이션에서는 허용 오차 내에서 적절한 <code>dt</code>를 선택합니다."
+    "answer": 1,
+    "okMsg": "(16 + 24) / 2 = 20! 일차함수에서는 사다리꼴 공식의 오차가 0!",
+    "explanationHtml": "각 구간을 <code>[r(t) + r(t+dt)]/2 · dt</code> 사다리꼴로 근사합니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.14 중",
+    "stemHtml": "곡선 <code>r(t) = t²</code>을 <code>[0, 3]</code>에서 <code>dt = 1</code>로 쪼갠 사다리꼴 근사값은? (실제값 <code>9</code>)",
+    "choices": [
+      "5.0",
+      "9.5",
+      "14.0",
+      "8.0"
+    ],
+    "answer": 1,
+    "okMsg": "왼쪽 합 (0+1+4)=5, 오른쪽 합 (1+4+9)=14 → 평균 9.5!",
+    "explanationHtml": "불과 3조각만으로 실제 정적분 <code>9</code>에 매우 가까운 <code>9.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "사다리꼴 공식에서 시간 간격 <code>dt</code>를 <code>1/10</code>로 줄이면 일반적으로 오차는 대략 어떻게 변하는가?",
+    "choices": [
+      "변하지 않는다",
+      "약 1/10로 줄어든다",
+      "약 1/100로 크게 줄어든다",
+      "10배 커진다"
+    ],
+    "answer": 2,
+    "okMsg": "사다리꼴 공식은 2차 정확도 O(dt²)이므로 간격을 1/10로 줄이면 오차가 1/100로 줄어듭니다!",
+    "explanationHtml": "직사각형 리만 합(<code>O(dt)</code>)보다 훨씬 빠르게 수렴합니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "곡선 <code>r(t) = t²</code>의 구간 <code>[0, 2]</code>를 <code>dt = 1</code>로 쪼갤 때, 각 소구간의 중점(<code>t = 0.5, 1.5</code>) 높이를 쓰는 중점 공식(Midpoint Rule) 근사값은?",
+    "choices": [
+      "2.0",
+      "2.5",
+      "3.0",
+      "3.5"
+    ],
+    "answer": 1,
+    "okMsg": "(0.5² + 1.5²) × 1 = 0.25 + 2.25 = 2.5!",
+    "explanationHtml": "소구간 <code>[0, 1]</code>의 중점 <code>0.5</code>와 <code>[1, 2]</code>의 중점 <code>1.5</code>에서의 함숫값 합은 <code>0.25 + 2.25 = 2.5</code>입니다. (실제 적분값 <code>8/3 ≈ 2.67</code>)"
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "구간 전체에서 아래로 볼록(<code>r''(t) &gt; 0</code>)한 함수 <code>r(t)</code>에 사다리꼴 공식을 적용하면 근사값은 실제 정적분 값과 비교해 항상 어떻게 되는가?",
+    "choices": [
+      "항상 실제값보다 크게(과대평가) 나온다",
+      "항상 실제값보다 작게(과소평가) 나온다",
+      "항상 실제값과 정확히 같다",
+      "부호가 번갈아 바뀐다"
+    ],
+    "answer": 0,
+    "okMsg": "아래로 볼록한 곡선에서는 두 끝점을 이은 직선(할선)이 항상 곡선 위에 놓이므로 과대평가됩니다!",
+    "explanationHtml": "<code>r''(t) &gt; 0</code>이면 사다리꼴의 윗변(할선)이 원래 곡선보다 위쪽을 지나므로 사다리꼴 넓이 합이 실제 넓이보다 항상 큽니다."
+  },
+  {
+    "source": "EP.15 하",
     "stemHtml": "초기 위치 <code>s₀ = (0, 100)</code>, 일정한 속도 <code>v = (10, 0)</code>인 등속 운동에서 <code>t = 3</code>초 뒤 위치는?",
     "choices": [
       "(10, 100)",
@@ -1833,7 +1833,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "등속 직선 운동 공식 <code>s(t) = s₀ + v·t</code>입니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "초기 속도 <code>v₀ = (10, 0)</code>, 일정한 가속도 <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 속도 <code>v(3)</code>는?",
     "choices": [
       "(16, -12)",
@@ -1846,33 +1846,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "등가속도 속도 공식 <code>v(t) = v₀ + a·t</code>입니다."
   },
   {
-    "source": "EP.15 핵심",
-    "stemHtml": "<code>s₀ = (0, 100)</code>, <code>v₀ = (10, 0)</code>, <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 위치 <code>s(3)</code>는?",
-    "choices": [
-      "(39, 82)",
-      "(30, 82)",
-      "(39, 100)",
-      "(48, 64)"
-    ],
-    "answer": 0,
-    "okMsg": "(0, 100) + 3·(10, 0) + 0.5×9·(2, -4) = (39, 82)!",
-    "explanationHtml": "<code>s(t) = s₀ + v₀·t + (1/2)·a·t²</code>에 대입하면 <code>(30+9, 100-18) = (39, 82)</code>입니다."
-  },
-  {
-    "source": "EP.15 핵심",
-    "stemHtml": "등가속도 위치 공식 <code>s₀ + v₀·t + (1/2)·a·t²</code>에서 <code>1/2</code>이 붙는 기하학적 이유는?",
-    "choices": [
-      "관례로 붙인다",
-      "속도-시간 그래프에서 가속으로 늘어난 부분의 넓이가 밑변 t, 높이 at인 직각삼각형이기 때문",
-      "시간을 절반으로 줄이기 때문",
-      "가속도가 음수이기 때문"
-    ],
-    "answer": 1,
-    "okMsg": "직사각형(v₀t) + 직각삼각형((1/2)·t·at) = 이동 거리!",
-    "explanationHtml": "속도 함수를 <code>0</code>부터 <code>t</code>까지 적분하면 <code>∫(v₀ + at)dt = v₀t + (1/2)at²</code>가 됩니다."
-  },
-  {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "물리 시뮬레이터 게임 루프에서 프레임 간격 <code>dt</code>마다 위치와 속도를 갱신하는 기본 코드는?",
     "choices": [
       "v += a * dt; s += v * dt",
@@ -1885,7 +1859,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "매 프레임 <code>dt</code>만큼 상태 벡터를 전진시킵니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "위치 <code>s(t)</code>, 속도 <code>v(t)</code>, 가속도 <code>a(t)</code>의 미분·적분 관계로 옳은 것은?",
     "choices": [
       "위치를 미분하면 속도, 속도를 미분하면 가속도",
@@ -1898,20 +1872,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "동역학의 기본 고리입니다."
   },
   {
-    "source": "EP.15 기초",
-    "stemHtml": "초기 속도 <code>0</code>에서 중력가속도 <code>g = 10</code>으로 자유낙하할 때 <code>4</code>초 동안 떨어진 거리는?",
-    "choices": [
-      "20 m",
-      "40 m",
-      "80 m",
-      "160 m"
-    ],
-    "answer": 2,
-    "okMsg": "(1/2) × 10 × 4² = 5 × 16 = 80 m!",
-    "explanationHtml": "<code>s = (1/2)gt² = 80</code>미터입니다."
-  },
-  {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "가속도가 <code>0</code>인 물체의 운동은?",
     "choices": [
       "정지하거나 등속 직선 운동을 한다",
@@ -1924,7 +1885,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>v(t) = v₀ + 0·t = v₀</code>로 속도가 일정합니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 중",
+    "stemHtml": "<code>s₀ = (0, 100)</code>, <code>v₀ = (10, 0)</code>, <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 위치 <code>s(3)</code>는?",
+    "choices": [
+      "(39, 82)",
+      "(30, 82)",
+      "(39, 100)",
+      "(48, 64)"
+    ],
+    "answer": 0,
+    "okMsg": "(0, 100) + 3·(10, 0) + 0.5×9·(2, -4) = (39, 82)!",
+    "explanationHtml": "<code>s(t) = s₀ + v₀·t + (1/2)·a·t²</code>에 대입하면 <code>(30+9, 100-18) = (39, 82)</code>입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "등가속도 위치 공식 <code>s₀ + v₀·t + (1/2)·a·t²</code>에서 <code>1/2</code>이 붙는 기하학적 이유는?",
+    "choices": [
+      "관례로 붙인다",
+      "속도-시간 그래프에서 가속으로 늘어난 부분의 넓이가 밑변 t, 높이 at인 직각삼각형이기 때문",
+      "시간을 절반으로 줄이기 때문",
+      "가속도가 음수이기 때문"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형(v₀t) + 직각삼각형((1/2)·t·at) = 이동 거리!",
+    "explanationHtml": "속도 함수를 <code>0</code>부터 <code>t</code>까지 적분하면 <code>∫(v₀ + at)dt = v₀t + (1/2)at²</code>가 됩니다."
+  },
+  {
+    "source": "EP.15 중",
     "stemHtml": "등가속도 공식 <code>s₀ + v₀t + (1/2)at²</code>를 그대로 쓸 수 <strong>없는</strong> 상황은?",
     "choices": [
       "진공 중 자유낙하",
@@ -1937,20 +1924,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "현실의 유체 저항·중력장 변화는 수치 적분 루프로 시뮬레이션합니다."
   },
   {
-    "source": "EP.15 기초",
-    "stemHtml": "물체가 <code>(2, 3)</code>에 있고 속도가 <code>(-1, 4)</code>일 때, <code>dt = 0.5</code>초 후 등속 이동한 위치는?",
+    "source": "EP.15 상",
+    "stemHtml": "지면(<code>y = 0</code>)에서 수직 위로 초기 속도 <code>v₀ = 30 m/s</code>, 중력가속도 <code>a = -10 m/s²</code>로 쏘아 올린 신호탄의 <strong>최고 높이</strong>는?",
     "choices": [
-      "(1.5, 5.0)",
-      "(1, 7)",
-      "(2.5, 1.0)",
-      "(0, 5)"
+      "30 m",
+      "45 m",
+      "60 m",
+      "90 m"
     ],
-    "answer": 0,
-    "okMsg": "(2, 3) + 0.5·(-1, 4) = (2 - 0.5, 3 + 2) = (1.5, 5.0)!",
-    "explanationHtml": "<code>s + dt·v = (1.5, 5.0)</code>입니다."
+    "answer": 1,
+    "okMsg": "v(t) = 30 - 10t = 0 → t = 3초 → y(3) = 90 - 45 = 45 m!",
+    "explanationHtml": "최고점에서 속도 <code>v(t) = 30 - 10t = 0</code>이므로 <code>t = 3</code>초입니다. 위치 공식에 대입하면 <code>y(3) = 30(3) + (1/2)(-10)(3²) = 45 m</code>입니다."
   },
   {
-    "source": "EP.16 핵심",
+    "source": "EP.15 상",
+    "stemHtml": "초기 위치 <code>(0, 0)</code>, 초기 속도 <code>(4, 6)</code>, 일정 가속도 <code>(0, -2)</code>로 움직이는 물체가 다시 <code>y = 0</code> 높이에 도달하는 순간의 <code>x</code>좌표는?",
+    "choices": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 2,
+    "okMsg": "y(t) = 6t - t² = 0 → t = 6초 → x(6) = 4 × 6 = 24!",
+    "explanationHtml": "<code>y(t) = 6t + (1/2)(-2)t² = t(6 - t) = 0</code>에서 체공 시간은 <code>t = 6</code>초입니다. 수평 등속 운동으로 <code>x(6) = 4 × 6 = 24</code>입니다."
+  },
+  {
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법(Euler's Method)의 한 걸음(<code>dt</code>) 갱신 절차로 올바른 것은?",
     "choices": [
       "현재 속도로 dt만큼 위치 이동 후, 현재 가속도로 dt만큼 속도 갱신",
@@ -1963,33 +1963,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "매 스텝 동안 속도와 가속도가 일정하다고 근사하며 한 걸음씩 전진합니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "<code>s₀ = (0, 0), v₀ = (1, 0), a = (0, -2)</code>에서 <code>dt = 1</code>초로 오일러 방법을 2걸음(<code>t = 2</code>) 진행한 위치는?",
-    "choices": [
-      "(2, -4)",
-      "(2, -2)",
-      "(1, -2)",
-      "(2, 0)"
-    ],
-    "answer": 1,
-    "okMsg": "1걸음: s=(1,0), v=(1,-2) → 2걸음: s=(2,-2)! (실제 답 (2,-4)와 2m 오차)",
-    "explanationHtml": "큰 <code>dt = 1</code>에서는 첫 1초 동안 가속으로 빨라진 속도가 위치에 반영되지 않아 오차가 커집니다."
-  },
-  {
-    "source": "EP.16 핵심",
-    "stemHtml": "오일러 방법에서 시간 간격 <code>dt</code>를 절반(<code>1/2</code>)으로 줄이면 누적 오차는 대략 어떻게 변하는가?",
-    "choices": [
-      "오차도 약 절반(1/2)으로 줄어든다",
-      "오차가 2배 커진다",
-      "오차가 0이 된다",
-      "오차가 변하지 않는다"
-    ],
-    "answer": 0,
-    "okMsg": "오일러 방법은 1차 정확도(O(dt))이므로 dt를 절반으로 줄이면 오차도 약 절반으로 줄어듭니다!",
-    "explanationHtml": "앞서 <code>dt = 1</code>일 때 오차 <code>2</code>, <code>dt = 0.5</code>일 때 오차 <code>1</code>로 딱 절반이 되었습니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법에서 <code>dt = 0.01</code>처럼 간격을 100배 작게 줄일 때 발생하는 트레이드오프는?",
     "choices": [
       "오차가 100배 줄어들지만 계산 횟수(시간)가 100배 늘어난다",
@@ -2002,20 +1976,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "목적에 맞는 적절한 <code>dt</code>를 고르는 것이 수치 시뮬레이션의 핵심입니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "초기 위치 <code>0</code>, 초기 속도 <code>0</code>, 가속도 <code>-2</code>일 때 <code>dt = 0.5</code>로 오일러 방법 4걸음(<code>t = 2</code>) 후 <code>y</code> 위치는?",
-    "choices": [
-      "-2.0",
-      "-3.0",
-      "-4.0",
-      "-1.5"
-    ],
-    "answer": 1,
-    "okMsg": "y: 0 → 0 → -0.5 → -1.5 → -3.0! (오차 1.0)",
-    "explanationHtml": "각 스텝 속도가 <code>0, -1, -2, -3</code>으로 바뀌며 <code>0.5</code>씩 곱해 누적됩니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법이 공식을 알 때보다 진가를 발휘하는 상황은?",
     "choices": [
       "단순한 등속 운동",
@@ -2028,20 +1989,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "게임 물리 엔진과 우주 궤도 시뮬레이션의 기초입니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 <code>dt = 0.5</code>로 오일러 방법 1걸음 후 <code>y(0.5)</code> 근사값은?",
-    "choices": [
-      "1.0",
-      "1.5",
-      "2.0",
-      "2.5"
-    ],
-    "answer": 1,
-    "okMsg": "y(0.5) = y(0) + y'(0)·dt = 1 + 1×0.5 = 1.5!",
-    "explanationHtml": "현재 기울기 <code>1</code>에 <code>0.5</code>를 곱해 더하면 <code>1.5</code>입니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법으로 그린 곡선 궤적이 실제 곡선보다 각져 보이는 이유는?",
     "choices": [
       "각 시간 조각 dt 동안 직선(접선)으로 근사해 이어 붙이기 때문",
@@ -2054,20 +2002,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>dt</code>가 작아질수록 꺾인 선이 매끄러운 곡선에 수렴합니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "10초 동안의 운동을 <code>dt = 0.01</code>초 간격으로 시뮬레이션하려면 오일러 루프는 총 몇 번 돌아야 하는가?",
-    "choices": [
-      "10번",
-      "100번",
-      "1,000번",
-      "10,000번"
-    ],
-    "answer": 2,
-    "okMsg": "10 / 0.01 = 1,000번!",
-    "explanationHtml": "총 시간 <code>T</code>를 간격 <code>dt</code>로 나눈 <code>T / dt = 1,000</code>회 반복합니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법의 정확도를 더 높이기 위해 한 걸음 안에서 중간 기울기까지 평균 내어 쓰는 발전된 수치 기법으로 유명한 것은?",
     "choices": [
       "룬게-쿠타(Runge-Kutta, RK4) 방법",
@@ -2080,7 +2015,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "오일러 방법이 가장 단순한 1차 수치 적분기이며, RK4는 이를 정밀하게 발전시킨 기법입니다."
   },
   {
-    "source": "EP.17 핵심",
+    "source": "EP.16 중",
+    "stemHtml": "<code>s₀ = (0, 0), v₀ = (1, 0), a = (0, -2)</code>에서 <code>dt = 1</code>초로 오일러 방법을 2걸음(<code>t = 2</code>) 진행한 위치는?",
+    "choices": [
+      "(2, -4)",
+      "(2, -2)",
+      "(1, -2)",
+      "(2, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "1걸음: s=(1,0), v=(1,-2) → 2걸음: s=(2,-2)! (실제 답 (2,-4)와 2m 오차)",
+    "explanationHtml": "큰 <code>dt = 1</code>에서는 첫 1초 동안 가속으로 빨라진 속도가 위치에 반영되지 않아 오차가 커집니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "오일러 방법에서 시간 간격 <code>dt</code>를 절반(<code>1/2</code>)으로 줄이면 누적 오차는 대략 어떻게 변하는가?",
+    "choices": [
+      "오차도 약 절반(1/2)으로 줄어든다",
+      "오차가 2배 커진다",
+      "오차가 0이 된다",
+      "오차가 변하지 않는다"
+    ],
+    "answer": 0,
+    "okMsg": "오일러 방법은 1차 정확도(O(dt))이므로 dt를 절반으로 줄이면 오차도 약 절반으로 줄어듭니다!",
+    "explanationHtml": "앞서 <code>dt = 1</code>일 때 오차 <code>2</code>, <code>dt = 0.5</code>일 때 오차 <code>1</code>로 딱 절반이 되었습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 <code>dt = 0.5</code>로 오일러 방법 1걸음 후 <code>y(0.5)</code> 근사값은?",
+    "choices": [
+      "1.0",
+      "1.5",
+      "2.0",
+      "2.5"
+    ],
+    "answer": 1,
+    "okMsg": "y(0.5) = y(0) + y'(0)·dt = 1 + 1×0.5 = 1.5!",
+    "explanationHtml": "현재 기울기 <code>1</code>에 <code>0.5</code>를 곱해 더하면 <code>1.5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 대해 <code>dt = 0.5</code>로 오일러 방법을 <strong>2걸음</strong>(<code>t = 1.0</code>) 진행한 근사값은?",
+    "choices": [
+      "2.00",
+      "2.25",
+      "2.50",
+      "2.72"
+    ],
+    "answer": 1,
+    "okMsg": "y(0.5) = 1 + 0.5(1) = 1.5 → y(1.0) = 1.5 + 0.5(1.5) = 2.25!",
+    "explanationHtml": "1걸음 후 <code>y(0.5) = 1.5</code>, 2걸음 후 <code>y(1.0) = 1.5 + 0.5 × 1.5 = 2.25</code>입니다. (실제값 <code>e ≈ 2.718</code>보다 과소평가됩니다.)"
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "감쇠 방정식 <code>dy/dt = -2y</code>, <code>y(0) = 1</code>에 오일러 방법을 적용하면 <code>y<sub>n+1</sub> = (1 - 2·dt)·y<sub>n</sub></code>이 된다. 수치 해가 발산하지 않고 안정적으로 <code>0</code>에 수렴하기 위한 양수 <code>dt</code>의 범위는?",
+    "choices": [
+      "0 < dt < 0.5",
+      "0 < dt < 1",
+      "0 < dt < 2",
+      "dt의 크기와 무관하다"
+    ],
+    "answer": 1,
+    "okMsg": "|1 - 2·dt| < 1을 풀면 0 < dt < 1! dt ≥ 1이면 진동·발산합니다.",
+    "explanationHtml": "매 스텝 곱해지는 계수의 절댓값 <code>|1 - 2·dt| &lt; 1</code>이어야 수렴하므로 <code>-1 &lt; 1 - 2·dt &lt; 1</code> → <code>0 &lt; dt &lt; 1</code>입니다."
+  },
+  {
+    "source": "EP.17 하",
     "stemHtml": "컴퓨터가 수학 식을 단순 문자열 대신 <strong>수식 트리(AST)</strong> 자료구조로 표현하는 가장 큰 이유는?",
     "choices": [
       "파일 용량을 줄이기 위해",
@@ -2093,7 +2093,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "컴파일러와 기호 수학 엔진(SymPy 등)의 핵심 자료구조입니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "수식 트리(AST)에서 더 이상 자식 노드가 없는 '잎사귀(Leaf)' 노드에 해당하는 것은?",
     "choices": [
       "Sum과 Product",
@@ -2106,7 +2106,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "잎사귀 노드가 재귀 호출의 기저 조건(종료점) 역할을 합니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "수식 <code>3x² + x</code>를 AST로 표현할 때 나무의 맨 꼭대기(루트 노드)에 와야 하는 연산은?",
     "choices": [
       "Power (거듭제곱)",
@@ -2119,20 +2119,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "아래쪽 <code>Power → Product</code>가 먼저 계산되어 위로 올라온 뒤 루트 <code>Sum</code>에서 더해집니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "<code>Sum(Product(Number(3), Power(Variable('x'), Number(2))), Variable('x'))</code>에 <code>evaluate(x=2)</code>를 호출한 결과는?",
-    "choices": [
-      "10",
-      "14",
-      "18",
-      "38"
-    ],
-    "answer": 1,
-    "okMsg": "3×(2²) + 2 = 12 + 2 = 14!",
-    "explanationHtml": "재귀 평가가 바닥부터 올라오며 <code>4 → 12 → 12 + 2 = 14</code>를 반환합니다."
-  },
-  {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "파이썬에서 <code>3 * x**2 + x</code>처럼 자연스럽게 수식을 써도 자동으로 AST 객체가 조립되도록 만드는 문법 기능은?",
     "choices": [
       "연산자 오버로딩 (__add__, __mul__, __pow__)",
@@ -2145,20 +2132,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "사용자 친화적인 기호 수학 인터페이스의 핵심 기법입니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "AST에서 <code>Product(a, Sum(b, c))</code>를 <code>Sum(Product(a, b), Product(a, c))</code>로 바꾸는 연산은?",
-    "choices": [
-      "인수분해",
-      "분배법칙 전개(expand)",
-      "미분",
-      "적분"
-    ],
-    "answer": 1,
-    "okMsg": "a(b + c) → ab + ac! 나무 구조를 재귀적으로 재조립해 전개합니다!",
-    "explanationHtml": "기호 대수 시스템이 식을 전개·단순화하는 기본 원리입니다."
-  },
-  {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "<code>Number(7).evaluate(x=100)</code>의 반환값은?",
     "choices": [
       "100",
@@ -2171,20 +2145,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "재귀 호출의 가장 단순한 종료 조건입니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "수식 <code>(x + 1) · (x - 2)</code>를 AST로 표현할 때 루트 노드는?",
+    "source": "EP.17 중",
+    "stemHtml": "<code>Sum(Product(Number(3), Power(Variable('x'), Number(2))), Variable('x'))</code>에 <code>evaluate(x=2)</code>를 호출한 결과는?",
     "choices": [
-      "Sum",
-      "Difference",
-      "Product",
-      "Variable"
+      "10",
+      "14",
+      "18",
+      "38"
     ],
-    "answer": 2,
-    "okMsg": "괄호 안의 덧셈·뺄셈이 먼저 계산되고 가장 마지막에 곱해지므로 루트는 Product!",
-    "explanationHtml": "연산 우선순위가 가장 낮은 바깥쪽 연산이 루트가 됩니다."
+    "answer": 1,
+    "okMsg": "3×(2²) + 2 = 12 + 2 = 14!",
+    "explanationHtml": "재귀 평가가 바닥부터 올라오며 <code>4 → 12 → 12 + 2 = 14</code>를 반환합니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 중",
+    "stemHtml": "AST에서 <code>Product(a, Sum(b, c))</code>를 <code>Sum(Product(a, b), Product(a, c))</code>로 바꾸는 연산은?",
+    "choices": [
+      "인수분해",
+      "분배법칙 전개(expand)",
+      "미분",
+      "적분"
+    ],
+    "answer": 1,
+    "okMsg": "a(b + c) → ab + ac! 나무 구조를 재귀적으로 재조립해 전개합니다!",
+    "explanationHtml": "기호 대수 시스템이 식을 전개·단순화하는 기본 원리입니다."
+  },
+  {
+    "source": "EP.17 중",
     "stemHtml": "AST 노드에서 <code>substitute('x', Sum(Variable('y'), Number(1)))</code> 메서드의 역할은?",
     "choices": [
       "x를 숫자로 평가한다",
@@ -2197,20 +2184,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "잎사귀 <code>Variable('x')</code>를 새 서브트리로 교체하면 합성 수식이 만들어집니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "<code>Apply(sin, Variable('x'))</code> 노드의 <code>evaluate(x=0)</code> 결과는?",
+    "source": "EP.17 상",
+    "stemHtml": "AST <code>Power(Sum(Variable('x'), Number(1)), Number(3))</code>에 <code>substitute('x', Product(Number(2), Variable('y')))</code>를 적용한 뒤 <code>evaluate(y=1)</code>을 호출한 결과는?",
     "choices": [
-      "0",
-      "1",
-      "-1",
-      "π"
+      "8",
+      "9",
+      "27",
+      "64"
     ],
-    "answer": 0,
-    "okMsg": "sin(0) = 0!",
-    "explanationHtml": "내부 인자 <code>arg.evaluate(0) = 0</code>을 구한 뒤 <code>sin</code> 함수를 적용합니다."
+    "answer": 2,
+    "okMsg": "(x + 1)³에 x = 2y를 치환하면 (2y + 1)³ → y = 1 대입 시 3³ = 27!",
+    "explanationHtml": "원래 식 <code>(x + 1)³</code>의 <code>x</code>를 <code>2y</code>로 치환하면 <code>(2y + 1)³</code>이 되며, <code>y = 1</code>을 대입하면 <code>(2 + 1)³ = 27</code>입니다."
   },
   {
-    "source": "EP.18 핵심",
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>2 * x + 3 * (x - 1)</code>을 이진 연산 AST(<code>Sum, Product, Difference, Number, Variable</code>)로 구성할 때, 트리의 총 노드 개수는?",
+    "choices": [
+      "7개",
+      "8개",
+      "9개",
+      "10개"
+    ],
+    "answer": 2,
+    "okMsg": "연산자 4개(+, *, *, -) + 잎사귀 5개(2, x, 3, x, 1) = 총 9개!",
+    "explanationHtml": "<code>Sum(Product(2, x), Product(3, Difference(x, 1)))</code>로 조립되므로 내부 연산자 노드 <code>4개</code> + 잎사귀 노드 <code>5개</code> = 총 <code>9개</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Product(a, b).derivative('x')</code>가 반환해야 하는 새 트리는?",
     "choices": [
       "Product(a', b')",
@@ -2223,7 +2223,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "각 노드가 자신의 미분 공식만 재귀적으로 반환하면 임의의 복잡한 식이 자동 미분됩니다."
   },
   {
-    "source": "EP.18 핵심",
+    "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Apply(sin, u).derivative('x')</code>가 반환해야 하는 트리는?",
     "choices": [
       "Apply(cos, u)",
@@ -2236,7 +2236,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "합성함수 미분 규칙이 재귀 구조로 완벽히 구현됩니다."
   },
   {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "<code>Variable('y').derivative('x')</code>의 반환값은?",
     "choices": [
       "Number(1)",
@@ -2249,46 +2249,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>v == var</code>이면 <code>1</code>, 다르면 <code>0</code>을 반환합니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "기호 미분 엔진에 <code>x² · sin(3x)</code>를 넣어 얻은 정확한 도함수는?",
-    "choices": [
-      "2x·cos(3x)",
-      "2x·sin(3x) + 3x²·cos(3x)",
-      "2x·sin(3x) + x²·cos(3x)",
-      "6x·cos(3x)"
-    ],
-    "answer": 1,
-    "okMsg": "곱의 미분법 + 연쇄법칙: 2x·sin(3x) + x²·(3 cos(3x))!",
-    "explanationHtml": "속미분 <code>(3x)' = 3</code>이 곱해져 <code>2x·sin(3x) + 3x²·cos(3x)</code>입니다."
-  },
-  {
-    "source": "EP.18 핵심",
-    "stemHtml": "수치 미분, 기호 미분, 자동 미분(AutoDiff)의 특징 비교로 올바른 것은?",
-    "choices": [
-      "수치 미분은 dt 근사 오차가 있고, 기호 미분은 깊은 식에서 수식 팽창이 생기며, 자동 미분은 둘의 단점을 해결한다",
-      "수치 미분은 오차가 0이다",
-      "기호 미분은 항상 자동 미분보다 빠르다",
-      "세 기법은 완전히 같다"
-    ],
-    "answer": 0,
-    "okMsg": "자동 미분은 계산 그래프 위에서 정확한 수치 미분값을 효율적으로 계산합니다!",
-    "explanationHtml": "딥러닝 프레임워크(PyTorch 등)의 핵심 엔진이 바로 자동 미분입니다."
-  },
-  {
-    "source": "EP.18 핵심",
-    "stemHtml": "기호 적분이 기호 미분보다 컴퓨터로 구현하기 훨씬 어려운 이유는?",
-    "choices": [
-      "적분은 미분처럼 단순한 재귀 규칙만으로 안 풀리며, e^(-x²)처럼 초등함수 적분 공식이 아예 없는 경우도 있기 때문",
-      "적분은 정수로만 계산되기 때문",
-      "컴퓨터가 덧셈을 못 해서",
-      "적분은 항상 0이기 때문"
-    ],
-    "answer": 0,
-    "okMsg": "e^(-x²) 같은 함수는 초등함수 원시함수가 없어 결국 수치 적분으로 구해야 합니다!",
-    "explanationHtml": "따라서 기호 연산(SymPy)과 수치 적분을 상호 보완적으로 사용합니다."
-  },
-  {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "파이썬에서 대표적인 기호 수학(Symbolic Math) 라이브러리는?",
     "choices": [
       "SymPy",
@@ -2301,7 +2262,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>sympy.diff()</code>, <code>sympy.integrate()</code>로 기호 미적분을 수행합니다."
   },
   {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "<code>Number(42).derivative('x')</code>의 결과는?",
     "choices": [
       "Number(42)",
@@ -2314,33 +2275,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>Number(0)</code> 노드를 반환합니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "<code>Sum(a, b).derivative('x')</code>의 결과는?",
+    "source": "EP.18 중",
+    "stemHtml": "기호 미분 엔진에 <code>x² · sin(3x)</code>를 넣어 얻은 정확한 도함수는?",
     "choices": [
-      "Sum(a.derivative('x'), b.derivative('x'))",
-      "Product(a', b')",
-      "a' - b'",
-      "Number(0)"
+      "2x·cos(3x)",
+      "2x·sin(3x) + 3x²·cos(3x)",
+      "2x·sin(3x) + x²·cos(3x)",
+      "6x·cos(3x)"
     ],
-    "answer": 0,
-    "okMsg": "덧셈의 미분 = 각각 미분해서 더하기!",
-    "explanationHtml": "미분의 선형성이 그대로 AST 재귀 규칙이 됩니다."
+    "answer": 1,
+    "okMsg": "곱의 미분법 + 연쇄법칙: 2x·sin(3x) + x²·(3 cos(3x))!",
+    "explanationHtml": "속미분 <code>(3x)' = 3</code>이 곱해져 <code>2x·sin(3x) + 3x²·cos(3x)</code>입니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "기호 미분 결과를 <code>0 + 1 * x</code> 대신 <code>x</code>로 깔끔하게 정리하는 후처리 과정을 무엇이라 하는가?",
+    "source": "EP.18 중",
+    "stemHtml": "수치 미분, 기호 미분, 자동 미분(AutoDiff)의 특징 비교로 올바른 것은?",
     "choices": [
-      "수식 단순화(Simplification)",
-      "샘플링",
-      "투영",
-      "정규화"
+      "수치 미분은 dt 근사 오차가 있고, 기호 미분은 깊은 식에서 수식 팽창이 생기며, 자동 미분은 둘의 단점을 해결한다",
+      "수치 미분은 오차가 0이다",
+      "기호 미분은 항상 자동 미분보다 빠르다",
+      "세 기법은 완전히 같다"
     ],
     "answer": 0,
-    "okMsg": "불필요한 0 더하기, 1 곱하기 노드를 제거하는 단순화 과정!",
-    "explanationHtml": "기호 미분 직후에는 <code>0</code>과 <code>1</code> 노드가 많이 생기므로 단순화가 필수입니다."
+    "okMsg": "자동 미분은 계산 그래프 위에서 정확한 수치 미분값을 효율적으로 계산합니다!",
+    "explanationHtml": "딥러닝 프레임워크(PyTorch 등)의 핵심 엔진이 바로 자동 미분입니다."
   },
   {
-    "source": "EP.19 핵심",
+    "source": "EP.18 중",
+    "stemHtml": "기호 적분이 기호 미분보다 컴퓨터로 구현하기 훨씬 어려운 이유는?",
+    "choices": [
+      "적분은 미분처럼 단순한 재귀 규칙만으로 안 풀리며, e^(-x²)처럼 초등함수 적분 공식이 아예 없는 경우도 있기 때문",
+      "적분은 정수로만 계산되기 때문",
+      "컴퓨터가 덧셈을 못 해서",
+      "적분은 항상 0이기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "e^(-x²) 같은 함수는 초등함수 원시함수가 없어 결국 수치 적분으로 구해야 합니다!",
+    "explanationHtml": "따라서 기호 연산(SymPy)과 수치 적분을 상호 보완적으로 사용합니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "이원수(Dual Number, <code>ε² = 0</code>)를 이용한 정방향 자동 미분에서 <code>f(x) = x² + 3x</code>에 <code>x = 2 + 1ε</code>을 대입한 결과 <code>f(2 + ε)</code>는?",
+    "choices": [
+      "10 + 4ε",
+      "10 + 7ε",
+      "7 + 10ε",
+      "10 + 6ε"
+    ],
+    "answer": 1,
+    "okMsg": "(2 + ε)² + 3(2 + ε) = (4 + 4ε) + (6 + 3ε) = 10 + 7ε → f(2)=10, f'(2)=7!",
+    "explanationHtml": "<code>ε² = 0</code>을 적용해 전개하면 <code>(4 + 4ε + 0) + (6 + 3ε) = 10 + 7ε</code>이 되어 함숫값 <code>10</code>과 미분계수 <code>7</code>이 한 번에 얻어집니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "AST 기호 미분에서 합성 거듭제곱 노드 <code>Power(u, Number(n)).derivative('x')</code>가 연쇄법칙까지 반영해 반환해야 하는 트리는?",
+    "choices": [
+      "Product(Number(n), Power(u, Number(n - 1)))",
+      "Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))",
+      "Power(u.derivative('x'), Number(n - 1))",
+      "Sum(Number(n), u.derivative('x'))"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 n·u^(n-1)에 속미분 u.derivative('x')까지 곱해야 연쇄법칙이 완성됩니다!",
+    "explanationHtml": "<code>(u<sup>n</sup>)' = n · u<sup>n-1</sup> · u'</code>이므로 <code>Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))</code>를 반환해야 합니다."
+  },
+  {
+    "source": "EP.19 하",
     "stemHtml": "벡터장(Vector Field)의 정확한 정의는?",
     "choices": [
       "공간의 모든 점 (x, y)마다 하나의 벡터 화살표 F(x, y)를 대응시키는 함수",
@@ -2353,7 +2353,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "바람 지도, 유체 흐름, 중력장, 전기장이 모두 벡터장입니다."
   },
   {
-    "source": "EP.19 핵심",
+    "source": "EP.19 하",
     "stemHtml": "원점에 놓인 중력 코어가 점 <code>(x, y)</code>에 작용하는 뉴턴 중력장 벡터 공식은? (단, <code>r = √(x² + y²)</code>)",
     "choices": [
       "F(x, y) = -k·(x, y) / r³",
@@ -2366,7 +2366,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "분모가 <code>r²</code>이 아니라 <strong><code>r³</code></strong>인 이유는 방향 벡터를 단위화할 때 <code>r</code>이 한 번 더 나뉘기 때문입니다."
   },
   {
-    "source": "EP.19 기초",
+    "source": "EP.19 하",
     "stemHtml": "뉴턴 역제곱 법칙에 따라 중심으로부터의 거리가 <code>2</code>배 멀어지면 중력의 크기는 어떻게 변하는가?",
     "choices": [
       "1/2배로 줄어든다",
@@ -2379,33 +2379,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "거리가 3배 멀어지면 <code>1/9</code>배로 줄어듭니다."
   },
   {
-    "source": "EP.19 기초",
-    "stemHtml": "중력 상수 <code>k = 100</code>일 때 점 <code>(2, 0)</code>에서 작용하는 중력 벡터 <code>-100·(x, y)/r³</code>는?",
-    "choices": [
-      "(-25, 0)",
-      "(-50, 0)",
-      "(25, 0)",
-      "(-12.5, 0)"
-    ],
-    "answer": 0,
-    "okMsg": "r = 2, r³ = 8 → -100·(2, 0)/8 = (-25, 0)!",
-    "explanationHtml": "중심 원점을 향해 크기 <code>25</code>로 끌어당깁니다."
-  },
-  {
-    "source": "EP.19 기초",
-    "stemHtml": "단순 인력장 <code>F(x, y) = (-x, -y)</code>가 실제 중력과 다른 결정적 차이점은?",
-    "choices": [
-      "방향이 바깥쪽이다",
-      "중심에서 멀어질수록 오히려 힘이 더 세진다(용수철 법칙)",
-      "원점에서 힘이 무한대이다",
-      "방향이 항상 위쪽이다"
-    ],
-    "answer": 1,
-    "okMsg": "(-x, -y)는 거리가 멀수록 화살표 길이가 커지지만, 실제 중력은 멀수록 약해집니다!",
-    "explanationHtml": "<code>(-x, -y)</code>는 훅의 법칙(용수철 복원력)에 해당합니다."
-  },
-  {
-    "source": "EP.19 기초",
+    "source": "EP.19 하",
     "stemHtml": "공간에 중력 코어가 두 개 있을 때 합쳐진 중력장 <code>F_total(x, y)</code>을 구하는 방법은?",
     "choices": [
       "두 중력장 벡터를 성분별로 더한다: add(F₁(x, y), F₂(x, y))",
@@ -2418,7 +2392,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "벡터 덧셈으로 다체 중력 시뮬레이션을 쉽게 구현할 수 있습니다."
   },
   {
-    "source": "EP.19 기초",
+    "source": "EP.19 하",
     "stemHtml": "중력장 시뮬레이션 코드에서 점 <code>(x, y)</code>가 중심 <code>(0, 0)</code>에 도달할 때 반드시 처리해야 하는 예외는?",
     "choices": [
       "r = 0이 되어 0으로 나누기(무한대 발산) 오류가 터지므로 충돌 처리나 최소 반지름 제한을 둔다",
@@ -2431,20 +2405,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "물리 엔진에서는 물체 반지름 안쪽을 충돌로 처리합니다."
   },
   {
-    "source": "EP.19 기초",
-    "stemHtml": "중력장 속에서 행성이나 비행선이 중심에 빨려 들어가지 않고 궤도를 돌거나 슬링샷 탈출을 하려면 필요한 속도는?",
+    "source": "EP.19 중",
+    "stemHtml": "중력 상수 <code>k = 100</code>일 때 점 <code>(2, 0)</code>에서 작용하는 중력 벡터 <code>-100·(x, y)/r³</code>는?",
     "choices": [
-      "중심을 향한 속도",
-      "중력 방향에 수직인 충분한 접선 속도",
-      "속도 0",
-      "무작위 속도"
+      "(-25, 0)",
+      "(-50, 0)",
+      "(25, 0)",
+      "(-12.5, 0)"
     ],
-    "answer": 1,
-    "okMsg": "중력에 수직인 접선 속도가 있어야 떨어지면서도 계속 비켜 지나가며 궤도를 돕니다!",
-    "explanationHtml": "우주 탐사선의 공전 및 중력 슬링샷 항법의 기본 원리입니다."
+    "answer": 0,
+    "okMsg": "r = 2, r³ = 8 → -100·(2, 0)/8 = (-25, 0)!",
+    "explanationHtml": "중심 원점을 향해 크기 <code>25</code>로 끌어당깁니다."
   },
   {
-    "source": "EP.19 기초",
+    "source": "EP.19 중",
+    "stemHtml": "단순 인력장 <code>F(x, y) = (-x, -y)</code>가 실제 중력과 다른 결정적 차이점은?",
+    "choices": [
+      "방향이 바깥쪽이다",
+      "중심에서 멀어질수록 오히려 힘이 더 세진다(용수철 법칙)",
+      "원점에서 힘이 무한대이다",
+      "방향이 항상 위쪽이다"
+    ],
+    "answer": 1,
+    "okMsg": "(-x, -y)는 거리가 멀수록 화살표 길이가 커지지만, 실제 중력은 멀수록 약해집니다!",
+    "explanationHtml": "<code>(-x, -y)</code>는 훅의 법칙(용수철 복원력)에 해당합니다."
+  },
+  {
+    "source": "EP.19 중",
     "stemHtml": "중력장 <code>F(x, y)</code>와 오일러 방법을 결합해 물체를 움직일 때, 매 스텝 <code>dt</code>마다 새로 계산해야 하는 값은?",
     "choices": [
       "현재 위치 (x, y)에서의 중력 가속도 F(x, y)",
@@ -2457,20 +2444,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "매 프레임 <code>a = field(x, y)</code> → <code>v += a*dt</code> → <code>s += v*dt</code>로 갱신합니다."
   },
   {
-    "source": "EP.19 기초",
-    "stemHtml": "<code>k = 100</code>일 때 점 <code>(4, 0)</code>에서의 중력 크기는 점 <code>(2, 0)</code>에서의 크기(<code>25</code>)의 몇 배인가?",
+    "source": "EP.19 상",
+    "stemHtml": "중력 상수 <code>k = 125</code>인 중력 코어가 원점에 있을 때, 점 <code>(3, 4)</code>에 작용하는 뉴턴 중력 벡터 <code>F(x, y) = -k·(x, y)/r³</code>는?",
     "choices": [
-      "1/2배 (12.5)",
-      "1/4배 (6.25)",
-      "1/8배 (3.125)",
-      "2배 (50)"
+      "(-3, -4)",
+      "(-15, -20)",
+      "(-3/5, -4/5)",
+      "(3, 4)"
     ],
-    "answer": 1,
-    "okMsg": "거리 2배 → 중력 1/4배 = 6.25!",
-    "explanationHtml": "<code>100 × 4 / 4³ = 400 / 64 = 6.25</code>입니다."
+    "answer": 0,
+    "okMsg": "r = √(3² + 4²) = 5 → r³ = 125 → -125·(3, 4)/125 = (-3, -4)!",
+    "explanationHtml": "거리 <code>r = 5</code>이므로 <code>r³ = 125</code>입니다. 따라서 <code>F(3, 4) = -125·(3, 4) / 125 = (-3, -4)</code>입니다."
   },
   {
-    "source": "EP.20 핵심",
+    "source": "EP.19 상",
+    "stemHtml": "원점 <code>(0, 0)</code>에 세기 <code>k = 1</code>인 코어가, 점 <code>(3, 0)</code>에 세기 <code>k = 4</code>인 코어가 놓여 있다. 두 코어 사이의 <code>x</code>축 위에서 합력 중력장 <code>F<sub>total</sub> = (0, 0)</code>이 되는 균형점의 <code>x</code>좌표는?",
+    "choices": [
+      "0.6",
+      "1.0",
+      "1.5",
+      "2.0"
+    ],
+    "answer": 1,
+    "okMsg": "1/x² = 4/(3 - x)² → 3 - x = 2x → x = 1.0!",
+    "explanationHtml": "두 코어 사이(<code>0 &lt; x &lt; 3</code>)에서 양쪽 중력 크기가 같으려면 <code>1 / x² = 4 / (3 - x)²</code> → <code>3 - x = 2x</code> → <code>x = 1.0</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
     "stemHtml": "위치에너지 함수 <code>U(x, y)</code>의 그래디언트 <code>∇U = (∂U/∂x, ∂U/∂y)</code>가 가리키는 방향은?",
     "choices": [
       "에너지가 가장 가파르게 증가하는 오르막 방향",
@@ -2483,7 +2483,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 에너지를 줄이는 내리막 방향은 마이너스를 붙인 <code>-∇U</code>입니다."
   },
   {
-    "source": "EP.20 핵심",
+    "source": "EP.20 하",
     "stemHtml": "위치에너지 <code>U(x, y)</code>와 물리적 힘 벡터장 <code>F(x, y)</code> 사이의 정확한 관계식은?",
     "choices": [
       "F = +∇U",
@@ -2496,46 +2496,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "마이너스 부호가 내리막 방향을 뜻합니다."
   },
   {
-    "source": "EP.20 기초",
-    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
-    "choices": [
-      "(6, 4)",
-      "(-6, -4)",
-      "(3, 2)",
-      "(9, 2)"
-    ],
-    "answer": 0,
-    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
-    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
-  },
-  {
-    "source": "EP.20 기초",
-    "stemHtml": "위 문제의 <code>U(x, y) = x² + 2y²</code>에서 점 <code>(3, 1)</code>에 작용하는 힘 벡터 <code>F(3, 1)</code>은?",
-    "choices": [
-      "(6, 4)",
-      "(-6, -4)",
-      "(4, 6)",
-      "(0, 0)"
-    ],
-    "answer": 1,
-    "okMsg": "F = -∇U = (-6, -4) → 원점 바닥 쪽으로 끌어당김!",
-    "explanationHtml": "음수 부호를 붙여 에너지가 낮아지는 바닥으로 향합니다."
-  },
-  {
-    "source": "EP.20 핵심",
-    "stemHtml": "중력 위치에너지 <code>U(x, y) = -k / √(x² + y²)</code>에 <code>-∇U</code>를 계산하면 나오는 벡터장은?",
-    "choices": [
-      "뉴턴 역제곱 중력장 -k·(x, y) / r³",
-      "용수철 힘 (-x, -y)",
-      "일정한 중력 (0, -g)",
-      "영벡터 (0, 0)"
-    ],
-    "answer": 0,
-    "okMsg": "단 하나의 스칼라 에너지 함수 U = -k/r에서 역제곱 중력장 전체가 유도됩니다!",
-    "explanationHtml": "연쇄법칙으로 <code>∂U/∂x = +k·x / r³</code>이므로 <code>-∇U = -k(x, y)/r³</code>입니다."
-  },
-  {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "등고선 지도에서 그래디언트 화살표 <code>∇U</code>와 등고선 사이의 각도는 항상 몇 도인가?",
     "choices": [
       "0° (평행)",
@@ -2548,7 +2509,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "빗물이 등고선에 수직으로 흘러내리는 것과 같은 원리입니다."
   },
   {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "에너지 보존 법칙에 따라 물체가 중력 우물 깊숙이 떨어져 위치에너지 <code>U</code>가 감소하면 어떤 변화가 일어나는가?",
     "choices": [
       "운동에너지 (1/2)mv²가 증가하여 속력이 빨라진다",
@@ -2561,7 +2522,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "슬링샷 기동 시 행성에 가까워질수록 비행선이 빨라지는 이유입니다."
   },
   {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "스칼라장(Scalar Field)과 벡터장(Vector Field)의 차이로 옳은 것은?",
     "choices": [
       "스칼라장은 각 점에 숫자 하나(온도·에너지), 벡터장은 각 점에 화살표(힘·바람)를 대응시킨다",
@@ -2574,33 +2535,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "온도 분포·위치에너지는 스칼라장, 풍속·중력장은 벡터장입니다."
   },
   {
-    "source": "EP.20 기초",
-    "stemHtml": "위치에너지 <code>U(x, y) = 3x - 5y</code>의 힘 벡터 <code>F = -∇U</code>는?",
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
     "choices": [
-      "(3, -5)",
-      "(-3, 5)",
-      "(5, -3)",
-      "(-3, -5)"
-    ],
-    "answer": 1,
-    "okMsg": "∇U = (3, -5) → F = -∇U = (-3, 5)!",
-    "explanationHtml": "모든 지점에서 일정한 크기의 힘이 작용하는 균일한 힘장입니다."
-  },
-  {
-    "source": "EP.20 기초",
-    "stemHtml": "등고선 간격이 유난히 빽빽하게 몰려 있는 구역은 무엇을 뜻하는가?",
-    "choices": [
-      "경사가 매우 가파르고 그래디언트(힘)의 크기가 매우 크다",
-      "완전히 평평하다",
-      "힘이 0이다",
-      "에너지가 무한대이다"
+      "(6, 4)",
+      "(-6, -4)",
+      "(3, 2)",
+      "(9, 2)"
     ],
     "answer": 0,
-    "okMsg": "등고선이 촘촘할수록 가파른 절벽 = 큰 그래디언트 = 강한 힘!",
-    "explanationHtml": "중력 코어에 가까워질수록 등고선이 촘촘해집니다."
+    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
+    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
   },
   {
-    "source": "EP.21 핵심",
+    "source": "EP.20 중",
+    "stemHtml": "위 문제의 <code>U(x, y) = x² + 2y²</code>에서 점 <code>(3, 1)</code>에 작용하는 힘 벡터 <code>F(3, 1)</code>은?",
+    "choices": [
+      "(6, 4)",
+      "(-6, -4)",
+      "(4, 6)",
+      "(0, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "F = -∇U = (-6, -4) → 원점 바닥 쪽으로 끌어당김!",
+    "explanationHtml": "음수 부호를 붙여 에너지가 낮아지는 바닥으로 향합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "중력 위치에너지 <code>U(x, y) = -k / √(x² + y²)</code>에 <code>-∇U</code>를 계산하면 나오는 벡터장은?",
+    "choices": [
+      "뉴턴 역제곱 중력장 -k·(x, y) / r³",
+      "용수철 힘 (-x, -y)",
+      "일정한 중력 (0, -g)",
+      "영벡터 (0, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "단 하나의 스칼라 에너지 함수 U = -k/r에서 역제곱 중력장 전체가 유도됩니다!",
+    "explanationHtml": "연쇄법칙으로 <code>∂U/∂x = +k·x / r³</code>이므로 <code>-∇U = -k(x, y)/r³</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² - 3xy</code>에서 점 <code>(1, 0)</code>을 지날 때, <code>U</code>가 <strong>가장 빠르게 증가하는 방향의 단위벡터</strong>는?",
+    "choices": [
+      "(4/5, -3/5)",
+      "(-4/5, 3/5)",
+      "(3/5, -4/5)",
+      "(4, -3)"
+    ],
+    "answer": 0,
+    "okMsg": "∇U = (4x - 3y, -3x) → ∇U(1, 0) = (4, -3) → 길이 5로 나누면 (4/5, -3/5)!",
+    "explanationHtml": "편미분하면 <code>∇U(x, y) = (4x - 3y, -3x)</code>이고 <code>∇U(1, 0) = (4, -3)</code>입니다. 길이 <code>5</code>로 정규화하면 단위벡터 <code>(4/5, -3/5)</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "위치에너지 <code>U(x, y) = (x - 1)² + 4(y + 2)²</code>에서 힘 벡터 <code>F = -∇U</code>가 영벡터 <code>(0, 0)</code>이 되는 안정 평형점 <code>(x, y)</code>는?",
+    "choices": [
+      "(-1, 2)",
+      "(1, -2)",
+      "(1, 2)",
+      "(2, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 2(x - 1) = 0, ∂U/∂y = 8(y + 2) = 0 → (1, -2)!",
+    "explanationHtml": "힘이 <code>0</code>이 되려면 <code>∇U = (2(x - 1), 8(y + 2)) = (0, 0)</code>이어야 하므로 안정 평형점은 <code>(1, -2)</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
     "stemHtml": "평지·진공에서 초기 속력 <code>v</code>, 발사각 <code>θ</code>로 쏜 포탄의 사거리 공식은?",
     "choices": [
       "R(θ) = (v² / g) · sin(2θ)",
@@ -2613,7 +2613,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "배각 공식 <code>2 sin θ cos θ = sin(2θ)</code>로 깔끔하게 정리됩니다."
   },
   {
-    "source": "EP.21 기초",
+    "source": "EP.21 하",
     "stemHtml": "평지·진공 상태에서 포탄이 가장 멀리 날아가는 최적 발사각 <code>θ</code>는?",
     "choices": [
       "30°",
@@ -2626,20 +2626,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "도함수 <code>R'(θ) = (2v²/g)cos(2θ) = 0</code>을 풀어도 <code>45°</code>입니다."
   },
   {
-    "source": "EP.21 기초",
-    "stemHtml": "초기 속력 <code>v = 20 m/s</code>, 중력 <code>g = 10 m/s²</code>일 때 평지·진공에서의 최대 사거리는?",
-    "choices": [
-      "20 m",
-      "40 m",
-      "80 m",
-      "400 m"
-    ],
-    "answer": 1,
-    "okMsg": "R(45°) = 20² / 10 × sin(90°) = 400 / 10 = 40 m!",
-    "explanationHtml": "<code>v² / g = 400 / 10 = 40</code>미터입니다."
-  },
-  {
-    "source": "EP.21 기초",
+    "source": "EP.21 하",
     "stemHtml": "평지·진공에서 발사각 <code>30°</code>와 <code>60°</code>의 사거리 비교로 옳은 것은?",
     "choices": [
       "30°가 더 멀리 간다",
@@ -2652,33 +2639,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>60°</code>는 더 높이 오래 뜨고, <code>30°</code>는 낮고 빠르게 날아가 같은 지점에 떨어집니다."
   },
   {
-    "source": "EP.21 핵심",
-    "stemHtml": "발사 지점과 목표 지점의 높이가 다르거나 맞바람·공기 저항이 있을 때, <code>45°</code> 공식 대신 쓰는 실전 해법은?",
-    "choices": [
-      "무조건 45°로 쏜다",
-      "오일러 물리 시뮬레이터 자체를 사거리 함수 landing_position(θ)로 만들어 최적각을 탐색한다",
-      "중력을 무시한다",
-      "속력을 0으로 둔다"
-    ],
-    "answer": 1,
-    "okMsg": "닫힌 공식이 깨지는 현실 조건에서는 물리 시뮬레이션 함수로 최적각을 찾습니다!",
-    "explanationHtml": "맞바람·고도 차에 따라 최적각은 45°보다 크거나 작아집니다."
-  },
-  {
-    "source": "EP.21 기초",
-    "stemHtml": "시뮬레이션 코드에서 속도에 비례하는 공기 저항력 <code>F_drag</code>의 올바른 표현은?",
-    "choices": [
-      "+c · v",
-      "-c · v (속도와 정반대 방향)",
-      "c / v",
-      "c · v² 방향 무관"
-    ],
-    "answer": 1,
-    "okMsg": "공기 저항은 항상 움직이는 속도 v의 반대 방향(-v)으로 작용합니다!",
-    "explanationHtml": "오일러 루프의 가속도에 <code>-c · v</code>를 더해 주면 공기 저항이 반영됩니다."
-  },
-  {
-    "source": "EP.21 기초",
+    "source": "EP.21 하",
     "stemHtml": "초기 속력 <code>v</code>, 발사각 <code>θ</code>인 포탄의 초기 속도 벡터 <code>(vx, vy)</code>는?",
     "choices": [
       "(v cos θ, v sin θ)",
@@ -2691,33 +2652,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "가로 속도는 일정(진공 시), 세로 속도는 중력으로 감소합니다."
   },
   {
-    "source": "EP.21 기초",
-    "stemHtml": "평지·진공에서 포탄이 다시 땅(<code>y = 0</code>)에 떨어질 때까지의 체공 시간 <code>T</code>는?",
-    "choices": [
-      "v sin θ / g",
-      "2v sin θ / g",
-      "v cos θ / g",
-      "v² / g"
-    ],
-    "answer": 1,
-    "okMsg": "올라가는 시간 (v sin θ / g) + 내려오는 시간 (v sin θ / g) = 2v sin θ / g!",
-    "explanationHtml": "<code>y(t) = v sin θ · t - (1/2)gt² = 0</code>의 양수 근입니다."
-  },
-  {
-    "source": "EP.21 기초",
-    "stemHtml": "포탄 발사 변수가 <code>(θ, φ)</code> 2개 이상으로 늘어날 때 모든 각도를 1도씩 전수 조사하기 어려운 이유는?",
-    "choices": [
-      "변수 개수에 따라 탐색할 조합 수가 지수적으로 폭증하기 때문",
-      "각도가 음수라서",
-      "시뮬레이션이 1변수만 지원해서",
-      "사거리가 항상 같아서"
-    ],
-    "answer": 0,
-    "okMsg": "변수가 많아지면 격자 전수 조사가 불가능해지므로 경사 상승법이 필요합니다!",
-    "explanationHtml": "차원의 저주를 피하기 위해 그래디언트 기반 최적화를 사용합니다."
-  },
-  {
-    "source": "EP.21 기초",
+    "source": "EP.21 하",
     "stemHtml": "평지에서 <code>90°</code>로 수직 발사한 포탄의 수평 사거리 <code>R(90°)</code>는?",
     "choices": [
       "최대가 된다",
@@ -2730,7 +2665,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "수평 속도 <code>v cos 90° = 0</code>이므로 앞으로 나아가지 못합니다."
   },
   {
-    "source": "EP.22 핵심",
+    "source": "EP.21 중",
+    "stemHtml": "초기 속력 <code>v = 20 m/s</code>, 중력 <code>g = 10 m/s²</code>일 때 평지·진공에서의 최대 사거리는?",
+    "choices": [
+      "20 m",
+      "40 m",
+      "80 m",
+      "400 m"
+    ],
+    "answer": 1,
+    "okMsg": "R(45°) = 20² / 10 × sin(90°) = 400 / 10 = 40 m!",
+    "explanationHtml": "<code>v² / g = 400 / 10 = 40</code>미터입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "발사 지점과 목표 지점의 높이가 다르거나 맞바람·공기 저항이 있을 때, <code>45°</code> 공식 대신 쓰는 실전 해법은?",
+    "choices": [
+      "무조건 45°로 쏜다",
+      "오일러 물리 시뮬레이터 자체를 사거리 함수 landing_position(θ)로 만들어 최적각을 탐색한다",
+      "중력을 무시한다",
+      "속력을 0으로 둔다"
+    ],
+    "answer": 1,
+    "okMsg": "닫힌 공식이 깨지는 현실 조건에서는 물리 시뮬레이션 함수로 최적각을 찾습니다!",
+    "explanationHtml": "맞바람·고도 차에 따라 최적각은 45°보다 크거나 작아집니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "평지·진공에서 포탄이 다시 땅(<code>y = 0</code>)에 떨어질 때까지의 체공 시간 <code>T</code>는?",
+    "choices": [
+      "v sin θ / g",
+      "2v sin θ / g",
+      "v cos θ / g",
+      "v² / g"
+    ],
+    "answer": 1,
+    "okMsg": "올라가는 시간 (v sin θ / g) + 내려오는 시간 (v sin θ / g) = 2v sin θ / g!",
+    "explanationHtml": "<code>y(t) = v sin θ · t - (1/2)gt² = 0</code>의 양수 근입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "평지·진공에서 초기 속력 <code>v = 20 m/s</code>, 중력 <code>g = 10 m/s²</code>, 발사각 <code>30°</code>로 쏜 포탄의 수평 사거리 <code>R</code>과 최고 높이 <code>H</code>는 각각?",
+    "choices": [
+      "R = 20√3 m, H = 5 m",
+      "R = 20 m, H = 10 m",
+      "R = 40 m, H = 5 m",
+      "R = 20√3 m, H = 15 m"
+    ],
+    "answer": 0,
+    "okMsg": "R = (400/10)·sin 60° = 20√3 m, v_y = 10이므로 H = 10²/(20) = 5 m!",
+    "explanationHtml": "사거리는 <code>R = (v²/g) sin(2θ) = 40 × (√3/2) = 20√3 m</code>이고, 수직 초기속도 <code>v<sub>y</sub> = 20 sin 30° = 10 m/s</code>이므로 최고 높이는 <code>H = v<sub>y</sub>² / (2g) = 5 m</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "높이 <code>h = 20 m</code>인 절벽 위에서 수평 방향(<code>θ = 0°</code>)으로 초기 속력 <code>v = 15 m/s</code>로 포탄을 쏘았을 때(<code>g = 10 m/s²</code>), 지면에 닿는 수평 거리는?",
+    "choices": [
+      "15 m",
+      "20 m",
+      "30 m",
+      "45 m"
+    ],
+    "answer": 2,
+    "okMsg": "낙하 시간 (1/2)(10)t² = 20 → t = 2초 → 수평 거리 15 × 2 = 30 m!",
+    "explanationHtml": "수직 자유낙하 <code>(1/2)gt² = 5t² = 20</code>에서 <code>t = 2</code>초가 걸립니다. 그동안 수평으로 등속 이동하므로 <code>15 × 2 = 30 m</code>입니다."
+  },
+  {
+    "source": "EP.22 하",
     "stemHtml": "함수 <code>R(θ, φ)</code>의 최댓값을 찾는 <strong>경사 상승법(Gradient Ascent)</strong>의 갱신 공식은?",
     "choices": [
       "p_new = p + η · ∇R(p)",
@@ -2743,59 +2743,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "반대로 최솟값을 찾는 경사 하강법은 마이너스(<code>-</code>)를 씁니다."
   },
   {
-    "source": "EP.22 기초",
-    "stemHtml": "함수 <code>f(x, y) = -(x - 3)² - (y - 2)² + 10</code>에서 출발점 <code>(1, 0)</code>의 그래디언트 <code>∇f(1, 0)</code>은?",
-    "choices": [
-      "(4, 4)",
-      "(-4, -4)",
-      "(2, 2)",
-      "(3, 2)"
-    ],
-    "answer": 0,
-    "okMsg": "∂f/∂x = -2(1-3) = 4, ∂f/∂y = -2(0-2) = 4 → (4, 4)!",
-    "explanationHtml": "정상 <code>(3, 2)</code>를 향해 곧장 가리키는 오르막 화살표입니다."
-  },
-  {
-    "source": "EP.22 기초",
-    "stemHtml": "위 문제에서 <code>(1, 0)</code>에서 보폭 <code>η = 0.25</code>로 경사 상승법 1걸음을 이동한 새 위치는?",
-    "choices": [
-      "(2, 1)",
-      "(3, 2)",
-      "(5, 4)",
-      "(0, -1)"
-    ],
-    "answer": 0,
-    "okMsg": "(1, 0) + 0.25 × (4, 4) = (2, 1)!",
-    "explanationHtml": "단 한 걸음 만에 정상 <code>(3, 2)</code>까지의 거리가 절반으로 줄어듭니다."
-  },
-  {
-    "source": "EP.22 핵심",
-    "stemHtml": "경사 상승법에서 보폭(학습률 <code>η</code>)을 지나치게 크게 잡으면 발생하는 현상은?",
-    "choices": [
-      "항상 가장 빠르게 정상에 도착한다",
-      "정상을 훌쩍 뛰어넘어 진동하거나 무한대로 발산한다",
-      "제자리에 멈춘다",
-      "지역 최댓값이 사라진다"
-    ],
-    "answer": 1,
-    "okMsg": "보폭이 너무 크면 꼭대기를 넘어가 반대편으로 튕기며 발산(폭발)합니다!",
-    "explanationHtml": "반대로 너무 작으면 수렴이 지나치게 느려집니다."
-  },
-  {
-    "source": "EP.22 핵심",
-    "stemHtml": "봉우리가 여러 개인 지형에서 경사 상승법이 낮은 봉우리에 갇히는 현상과 해결책은?",
-    "choices": [
-      "지역 최댓값(Local Maximum) 함정 — 여러 서로 다른 출발점에서 실행해 가장 높은 결과를 고른다",
-      "전역 최댓값 함정 — 보폭을 0으로 둔다",
-      "과적합 — 데이터를 삭제한다",
-      "부동소수점 오차 — 정수로 바꾼다"
-    ],
-    "answer": 0,
-    "okMsg": "다중 출발점(Multi-start)으로 여러 봉우리를 탐색해 전역 최댓값을 찾습니다!",
-    "explanationHtml": "경사 기반 탐색은 국소 정보만 보므로 초기값 선택이 중요합니다."
-  },
-  {
-    "source": "EP.22 기초",
+    "source": "EP.22 하",
     "stemHtml": "경사 상승법 반복문(<code>while</code>)의 표준 종료 조건은?",
     "choices": [
       "그래디언트의 길이 |∇f|가 아주 작은 허용치(tolerance)보다 작아질 때",
@@ -2808,20 +2756,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>while length(grad) &gt; tolerance:</code> 패턴을 사용합니다."
   },
   {
-    "source": "EP.22 기초",
-    "stemHtml": "수식이 없는 블랙박스 시뮬레이터 함수 <code>R(θ, φ)</code>에 경사 상승법을 적용할 때 그래디언트를 구하는 방법은?",
-    "choices": [
-      "각 변수에 대해 중심 차분 등 수치 미분으로 편미분 (∂R/∂θ, ∂R/∂φ)을 근사한다",
-      "그래디언트를 1로 고정한다",
-      "무작위 방향을 쓴다",
-      "적용할 수 없다"
-    ],
-    "answer": 0,
-    "okMsg": "수치 편미분으로 수치 그래디언트를 만들면 어떤 시뮬레이터에도 적용 가능합니다!",
-    "explanationHtml": "<code>(R(θ+h, φ) - R(θ-h, φ)) / (2h)</code>로 편미분을 구합니다."
-  },
-  {
-    "source": "EP.22 기초",
+    "source": "EP.22 하",
     "stemHtml": "경사 상승법과 경사 하강법의 유일한 수식 차이는?",
     "choices": [
       "업데이트 시 그래디언트 앞의 부호 (+ vs -)",
@@ -2834,7 +2769,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "실제로 <code>f</code>의 최대화는 <code>-f</code>의 최소화와 완전히 동치입니다."
   },
   {
-    "source": "EP.22 기초",
+    "source": "EP.22 하",
     "stemHtml": "<code>f(x, y) = -(x - 3)² - (y - 2)² + 10</code>의 정상 <code>(3, 2)</code>에서 그래디언트 <code>∇f(3, 2)</code>는?",
     "choices": [
       "(0, 0)",
@@ -2847,7 +2782,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 업데이트가 멈추고 최적점에 안착합니다."
   },
   {
-    "source": "EP.22 기초",
+    "source": "EP.22 하",
     "stemHtml": "경사 상승법의 이동 경로는 등고선과 어떤 각도로 교차하며 올라가는가?",
     "choices": [
       "평행(0°)",
@@ -2860,7 +2795,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "등고선을 가로질러 가장 빠르게 정상으로 향합니다."
   },
   {
-    "source": "EP.23 기초",
+    "source": "EP.22 중",
+    "stemHtml": "함수 <code>f(x, y) = -(x - 3)² - (y - 2)² + 10</code>에서 출발점 <code>(1, 0)</code>의 그래디언트 <code>∇f(1, 0)</code>은?",
+    "choices": [
+      "(4, 4)",
+      "(-4, -4)",
+      "(2, 2)",
+      "(3, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "∂f/∂x = -2(1-3) = 4, ∂f/∂y = -2(0-2) = 4 → (4, 4)!",
+    "explanationHtml": "정상 <code>(3, 2)</code>를 향해 곧장 가리키는 오르막 화살표입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "경사 상승법에서 보폭(학습률 <code>η</code>)을 지나치게 크게 잡으면 발생하는 현상은?",
+    "choices": [
+      "항상 가장 빠르게 정상에 도착한다",
+      "정상을 훌쩍 뛰어넘어 진동하거나 무한대로 발산한다",
+      "제자리에 멈춘다",
+      "지역 최댓값이 사라진다"
+    ],
+    "answer": 1,
+    "okMsg": "보폭이 너무 크면 꼭대기를 넘어가 반대편으로 튕기며 발산(폭발)합니다!",
+    "explanationHtml": "반대로 너무 작으면 수렴이 지나치게 느려집니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "봉우리가 여러 개인 지형에서 경사 상승법이 낮은 봉우리에 갇히는 현상과 해결책은?",
+    "choices": [
+      "지역 최댓값(Local Maximum) 함정 — 여러 서로 다른 출발점에서 실행해 가장 높은 결과를 고른다",
+      "전역 최댓값 함정 — 보폭을 0으로 둔다",
+      "과적합 — 데이터를 삭제한다",
+      "부동소수점 오차 — 정수로 바꾼다"
+    ],
+    "answer": 0,
+    "okMsg": "다중 출발점(Multi-start)으로 여러 봉우리를 탐색해 전역 최댓값을 찾습니다!",
+    "explanationHtml": "경사 기반 탐색은 국소 정보만 보므로 초기값 선택이 중요합니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>f(x) = -2(x - 5)² + 10</code>에 경사 상승법 <code>x<sub>n+1</sub> = x<sub>n</sub> + η·f'(x<sub>n</sub>)</code>을 적용하면 <code>x<sub>n+1</sub> - 5 = (1 - 4η)(x<sub>n</sub> - 5)</code>가 된다. 발산하지 않고 정상 <code>x = 5</code>로 수렴하기 위한 양수 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 0.25",
+      "0 < η < 0.5",
+      "0 < η < 1.0",
+      "0 < η < 2.0"
+    ],
+    "answer": 1,
+    "okMsg": "|1 - 4η| < 1을 풀면 0 < η < 0.5! (η = 0.25이면 단 1걸음에 도착)",
+    "explanationHtml": "오차가 매 스텝 줄어들려면 <code>|1 - 4η| &lt; 1</code>이어야 하므로 <code>0 &lt; η &lt; 0.5</code>입니다. <code>η ≥ 0.5</code>이면 정상을 뛰어넘어 진동·발산합니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>f(x, y) = -(x - 3)² - 2(y - 1)²</code>에서 출발점 <code>(1, 0)</code>, 학습률 <code>η = 0.25</code>로 경사 상승법을 <strong>2걸음</strong> 진행한 위치는?",
+    "choices": [
+      "(2.0, 1.0)",
+      "(2.5, 1.0)",
+      "(2.5, 0.5)",
+      "(3.0, 1.0)"
+    ],
+    "answer": 1,
+    "okMsg": "1걸음: (1,0)+0.25(4,4)=(2,1) → 2걸음: (2,1)+0.25(2,0)=(2.5, 1.0)!",
+    "explanationHtml": "<code>∇f = (-2(x - 3), -4(y - 1))</code>입니다. 1걸음: <code>(1, 0) + 0.25(4, 4) = (2, 1)</code>. 2걸음: <code>(2, 1) + 0.25(2, 0) = (2.5, 1.0)</code>입니다."
+  },
+  {
+    "source": "EP.23 하",
     "stemHtml": "CD 음질 기준 <code>44,100 Hz</code> 샘플링으로 녹음한 <code>1</code>초짜리 소리 파일은 몇 차원 벡터로 볼 수 있는가?",
     "choices": [
       "440차원",
@@ -2873,7 +2873,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "디지털 오디오는 결국 긴 실수 배열(벡터)입니다."
   },
   {
-    "source": "EP.23 핵심",
+    "source": "EP.23 하",
     "stemHtml": "정현파 <code>f(t) = A · sin(2π · f · t)</code>에서 <code>A</code>와 <code>f</code>가 소리에서 각각 결정하는 요소는?",
     "choices": [
       "A = 음량(크기), f = 음높이(주파수)",
@@ -2886,20 +2886,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "예: <code>440 Hz</code>는 라(A4), <code>880 Hz</code>는 한 옥타브 높은 라(A5)입니다."
   },
   {
-    "source": "EP.23 기초",
-    "stemHtml": "주파수가 <code>440 Hz</code>인 음파의 주기 <code>T</code>(한 번 진동하는 데 걸리는 시간)는?",
-    "choices": [
-      "440초",
-      "1/440초",
-      "2π/440초",
-      "880초"
-    ],
-    "answer": 1,
-    "okMsg": "주기 T = 1 / f = 1/440초!",
-    "explanationHtml": "1초에 440번 떨리므로 1회 진동 시간은 <code>1/440</code>초입니다."
-  },
-  {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "정현파 공식 <code>sin(2π · f · t)</code>에 <code>2π</code>가 곱해지는 이유는?",
     "choices": [
       "사인 함수는 입력이 2π 변할 때 1바퀴 진동하므로, t = 1초일 때 정확히 f바퀴 진동하게 만들기 위해",
@@ -2912,7 +2899,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "각속도 <code>ω = 2πf</code>입니다."
   },
   {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "두 사인파를 같은 시각끼리 그대로 더하는 연산 <code>f₁(t) + f₂(t)</code>의 음향적 결과는?",
     "choices": [
       "두 음이 동시에 울리는 화음(또는 새 음색)이 만들어진다",
@@ -2925,33 +2912,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "서로 다른 주파수 파동을 더해 피아노·바이올린 같은 음색을 합성합니다."
   },
   {
-    "source": "EP.23 핵심",
-    "stemHtml": "홀수 배음 사인파 <code>sin(2πft) + (1/3)sin(6πft) + (1/5)sin(10πft) + ...</code>를 무한히 더하면 어떤 파형에 수렴하는가?",
-    "choices": [
-      "직선 0",
-      "각진 사각파(Square Wave)",
-      "단일 사인파",
-      "원"
-    ],
-    "answer": 1,
-    "okMsg": "부드러운 사인파들을 홀수 배음으로 쌓으면 칼같이 각진 사각파가 탄생합니다!",
-    "explanationHtml": "푸리에 급수의 가장 유명한 시각적 사례입니다."
-  },
-  {
-    "source": "EP.23 기초",
-    "stemHtml": "똑같은 주파수와 진폭을 가진 두 사인파가 정확히 반 주기(위상 <code>π</code>) 어긋나 더해질 때 일어나는 현상은?",
-    "choices": [
-      "소리가 2배 커진다",
-      "완벽히 상쇄되어 침묵(0)이 된다 (상쇄 간섭)",
-      "한 옥타브 올라간다",
-      "사각파가 된다"
-    ],
-    "answer": 1,
-    "okMsg": "sin(x) + sin(x + π) = sin(x) - sin(x) = 0! 노이즈 캔슬링의 원리!",
-    "explanationHtml": "소리를 반대 위상 소리로 지우는 상쇄 간섭입니다."
-  },
-  {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "주파수가 <code>220 Hz</code>인 음에서 정확히 한 옥타브 높은 음의 주파수는?",
     "choices": [
       "330 Hz",
@@ -2964,33 +2925,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "음악에서 옥타브는 주파수 <code>2</code>배 관계입니다."
   },
   {
-    "source": "EP.23 기초",
-    "stemHtml": "푸리에(Fourier)의 핵심 아이디어로 올바른 것은?",
+    "source": "EP.23 중",
+    "stemHtml": "주파수가 <code>440 Hz</code>인 음파의 주기 <code>T</code>(한 번 진동하는 데 걸리는 시간)는?",
     "choices": [
-      "모든 복잡한 주기 파동은 단순한 사인파와 코사인파들의 가중합으로 표현할 수 있다",
-      "소리는 직선으로만 이루어져 있다",
-      "사인파는 더할 수 없다",
-      "주파수는 항상 정수이다"
-    ],
-    "answer": 0,
-    "okMsg": "어떤 복잡한 주기 함수든 사인·코사인 기저 파동의 합으로 조립·분해 가능합니다!",
-    "explanationHtml": "음향·통신·이미지 압축(JPEG)·신호처리의 근간입니다."
-  },
-  {
-    "source": "EP.23 기초",
-    "stemHtml": "정현파 <code>0.5 · sin(2π · 100 · t)</code>의 진폭과 주파수는?",
-    "choices": [
-      "진폭 100, 주파수 0.5",
-      "진폭 0.5, 주파수 100 Hz",
-      "진폭 2π, 주파수 100",
-      "진폭 0.5, 주파수 200π"
+      "440초",
+      "1/440초",
+      "2π/440초",
+      "880초"
     ],
     "answer": 1,
-    "okMsg": "앞 계수 0.5가 진폭, 2πt 앞의 100이 주파수(Hz)!",
-    "explanationHtml": "<code>A = 0.5, f = 100 Hz</code>입니다."
+    "okMsg": "주기 T = 1 / f = 1/440초!",
+    "explanationHtml": "1초에 440번 떨리므로 1회 진동 시간은 <code>1/440</code>초입니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.23 중",
+    "stemHtml": "홀수 배음 사인파 <code>sin(2πft) + (1/3)sin(6πft) + (1/5)sin(10πft) + ...</code>를 무한히 더하면 어떤 파형에 수렴하는가?",
+    "choices": [
+      "직선 0",
+      "각진 사각파(Square Wave)",
+      "단일 사인파",
+      "원"
+    ],
+    "answer": 1,
+    "okMsg": "부드러운 사인파들을 홀수 배음으로 쌓으면 칼같이 각진 사각파가 탄생합니다!",
+    "explanationHtml": "푸리에 급수의 가장 유명한 시각적 사례입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "똑같은 주파수와 진폭을 가진 두 사인파가 정확히 반 주기(위상 <code>π</code>) 어긋나 더해질 때 일어나는 현상은?",
+    "choices": [
+      "소리가 2배 커진다",
+      "완벽히 상쇄되어 침묵(0)이 된다 (상쇄 간섭)",
+      "한 옥타브 올라간다",
+      "사각파가 된다"
+    ],
+    "answer": 1,
+    "okMsg": "sin(x) + sin(x + π) = sin(x) - sin(x) = 0! 노이즈 캔슬링의 원리!",
+    "explanationHtml": "소리를 반대 위상 소리로 지우는 상쇄 간섭입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "나이퀴스트(Nyquist) 샘플링 정리에 따라 주파수 <code>f</code>인 파동을 왜곡(에일리어싱) 없이 복원하려면 최소 <code>2f</code> 초과의 샘플링이 필요하다. <code>8,000 Hz</code>로 녹음할 때 이론상 복원 가능한 최대 주파수는?",
+    "choices": [
+      "2,000 Hz",
+      "4,000 Hz",
+      "8,000 Hz",
+      "16,000 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "최대 가용 주파수(나이퀴스트 주파수) = 샘플링 주파수의 절반 = 4,000 Hz!",
+    "explanationHtml": "샘플링 주파수 <code>f<sub>s</sub> = 8,000 Hz</code>의 절반인 <code>4,000 Hz</code>를 초과하는 고주파 성분은 저주파로 접혀 왜곡(에일리어싱)됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "두 정현파 <code>sin(2π·100·t)</code>와 <code>sin(2π·104·t)</code>를 동시에 합성해 재생할 때, 소리의 크기가 주기적으로 커졌다 작아지는 맥놀이(Beat)는 1초에 몇 번 발생하는가?",
+    "choices": [
+      "2회",
+      "4회",
+      "102회",
+      "204회"
+    ],
+    "answer": 1,
+    "okMsg": "맥놀이 주파수는 두 주파수의 차 |104 - 100| = 4 Hz(초당 4회)!",
+    "explanationHtml": "삼각함수 합-곱 공식에 의해 포락선 진동수는 두 주파수의 차이 <code>|f₂ - f₁| = |104 - 100| = 4 Hz</code>입니다."
+  },
+  {
+    "source": "EP.24 하",
     "stemHtml": "1초 주기 함수 공간에서 두 함수 <code>f(t)</code>와 <code>g(t)</code>의 <strong>함수 내적</strong> 정의는?",
     "choices": [
       "∫₀¹ f(t) · g(t) dt",
@@ -3003,7 +3003,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "코드에서는 수치 적분(리만 합) <code>sum(f(t)*g(t)*dt)</code>로 계산합니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "서로 다른 정수 주파수 <code>m ≠ n</code>에 대해 <code>∫₀¹ sin(2πmt)·sin(2πnt) dt</code>의 값은?",
     "choices": [
       "0 (서로 직교)",
@@ -3016,7 +3016,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "위쪽 양수 넓이와 아래쪽 음수 넓이가 한 주기 동안 대칭으로 완벽히 상쇄됩니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "같은 주파수 <code>n ≥ 1</code>에 대해 <code>∫₀¹ sin²(2πnt) dt</code>의 값은?",
     "choices": [
       "0",
@@ -3029,33 +3029,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 푸리에 계수 공식에 <code>2</code>를 곱해 보정합니다."
   },
   {
-    "source": "EP.24 핵심",
-    "stemHtml": "복합 파동 <code>f(t)</code>에서 <code>n</code>배음 사인 성분 진폭 <code>bₙ</code>을 꺼내는 푸리에 계수 공식은?",
-    "choices": [
-      "bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = ∫₀¹ f(t) dt",
-      "bₙ = (1/2) ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = f(n)"
-    ],
-    "answer": 0,
-    "okMsg": "내적 적분 ∫₀¹ f(t)sin(2πnt)dt에 2를 곱하면 정확히 bₙ만 살아남습니다!",
-    "explanationHtml": "코사인 계수도 동일하게 <code>aₙ = 2 ∫₀¹ f(t)·cos(2πnt) dt</code>입니다."
-  },
-  {
-    "source": "EP.24 기초",
-    "stemHtml": "<code>f(t) = 0.8·sin(2π·1t) + 0.6·cos(2π·2t) + 0.4·sin(2π·3t)</code>에서 푸리에 계수 <code>b₃</code>와 <code>a₂</code>는?",
-    "choices": [
-      "b₃ = 0.4, a₂ = 0.6",
-      "b₃ = 0.8, a₂ = 0.4",
-      "b₃ = 0, a₂ = 0",
-      "b₃ = 0.2, a₂ = 0.3"
-    ],
-    "answer": 0,
-    "okMsg": "3배음 사인 앞 계수 0.4, 2배음 코사인 앞 계수 0.6!",
-    "explanationHtml": "다른 항들은 내적 적분 시 직교성으로 모두 <code>0</code>이 되어 소거됩니다."
-  },
-  {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "푸리에 급수에서 상수항 <code>a₀ = ∫₀¹ f(t) dt</code>가 의미하는 것은?",
     "choices": [
       "파동의 1주기 평균값(직류 오프셋)",
@@ -3068,7 +3042,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "위아래가 대칭인 순수 사인파는 <code>a₀ = 0</code>입니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "임의의 정수 <code>m, n</code>에 대해 사인파와 코사인파의 내적 <code>∫₀¹ sin(2πmt)·cos(2πnt) dt</code>의 값은?",
     "choices": [
       "항상 0",
@@ -3081,7 +3055,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "그래서 <code>aₙ</code>을 구할 때 사인 항이 전부 사라지고, <code>bₙ</code>을 구할 때 코사인 항이 전부 사라집니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 중",
+    "stemHtml": "복합 파동 <code>f(t)</code>에서 <code>n</code>배음 사인 성분 진폭 <code>bₙ</code>을 꺼내는 푸리에 계수 공식은?",
+    "choices": [
+      "bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt",
+      "bₙ = ∫₀¹ f(t) dt",
+      "bₙ = (1/2) ∫₀¹ f(t)·sin(2πnt) dt",
+      "bₙ = f(n)"
+    ],
+    "answer": 0,
+    "okMsg": "내적 적분 ∫₀¹ f(t)sin(2πnt)dt에 2를 곱하면 정확히 bₙ만 살아남습니다!",
+    "explanationHtml": "코사인 계수도 동일하게 <code>aₙ = 2 ∫₀¹ f(t)·cos(2πnt) dt</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "<code>f(t) = 0.8·sin(2π·1t) + 0.6·cos(2π·2t) + 0.4·sin(2π·3t)</code>에서 푸리에 계수 <code>b₃</code>와 <code>a₂</code>는?",
+    "choices": [
+      "b₃ = 0.4, a₂ = 0.6",
+      "b₃ = 0.8, a₂ = 0.4",
+      "b₃ = 0, a₂ = 0",
+      "b₃ = 0.2, a₂ = 0.3"
+    ],
+    "answer": 0,
+    "okMsg": "3배음 사인 앞 계수 0.4, 2배음 코사인 앞 계수 0.6!",
+    "explanationHtml": "다른 항들은 내적 적분 시 직교성으로 모두 <code>0</code>이 되어 소거됩니다."
+  },
+  {
+    "source": "EP.24 중",
     "stemHtml": "시간 영역의 복합 파동 <code>f(t)</code>를 푸리에 분해해 각 주파수별 세기(계수 크기)를 막대그래프로 나타낸 것을 무엇이라 하는가?",
     "choices": [
       "주파수 스펙트럼",
@@ -3094,33 +3094,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "이퀄라이저와 음성 인식, 신호 해독의 기본 도구입니다."
   },
   {
-    "source": "EP.24 기초",
-    "stemHtml": "푸리에 급수에서 항의 개수 <code>N</code>을 늘려 더 높은 배음까지 포함할수록 복원된 파형은 어떻게 변하는가?",
+    "source": "EP.24 상",
+    "stemHtml": "주기 1초 함수 <code>f(t) = 3 + 4·sin(2πt) + 2·cos(4πt)</code>에 대해 함수 내적 <code>∫<sub>0</sub><sup>1</sup> f(t)·sin(2πt) dt</code>의 값은?",
     "choices": [
-      "원래 파동 f(t)에 점점 더 정밀하게 가까워진다",
-      "원래 파동에서 멀어진다",
-      "0으로 사라진다",
-      "변하지 않는다"
+      "1",
+      "2",
+      "4",
+      "8"
     ],
-    "answer": 0,
-    "okMsg": "고주파 배음을 더 많이 포함할수록 뾰족한 모서리까지 정교하게 복원됩니다!",
-    "explanationHtml": "음향·영상 압축은 작은 계수를 버리고 큰 계수 몇 개만 저장하는 원리를 씁니다."
+    "answer": 1,
+    "okMsg": "직교성으로 4·sin(2πt) 항만 남고 ∫₀¹ sin²(2πt) dt = 1/2이므로 4 × 1/2 = 2!",
+    "explanationHtml": "상수항과 <code>cos(4πt)</code>는 <code>sin(2πt)</code>와 직교해 적분이 <code>0</code>이 됩니다. 남은 항은 <code>4 ∫<sub>0</sub><sup>1</sup> sin²(2πt) dt = 4 × (1/2) = 2</code>입니다."
   },
   {
-    "source": "EP.24 기초",
-    "stemHtml": "함수 내적 <code>∫₀¹ f(t)·g(t) dt</code>를 컴퓨터 코드로 계산할 때 활용하는 앞선 장의 기법은?",
+    "source": "EP.24 상",
+    "stemHtml": "파세발(Parseval) 정리(함수공간 피타고라스 정리)를 이용해 <code>f(t) = 3·sin(2πt) + 4·cos(4πt)</code>의 구간 <code>[0, 1]</code> 에너지 <code>∫<sub>0</sub><sup>1</sup> [f(t)]² dt</code>를 구하면?",
     "choices": [
-      "수치 적분 (리만 합 / 사다리꼴 공식)",
-      "외적",
-      "동차좌표",
-      "행렬식"
+      "5",
+      "12.5",
+      "25",
+      "50"
     ],
-    "answer": 0,
-    "okMsg": "dt로 잘게 쪼개 f(t)·g(t)·dt를 모두 더하는 수치 적분으로 계산합니다!",
-    "explanationHtml": "고속 연산에서는 이를 더 최적화한 FFT(고속 푸리에 변환)를 사용합니다."
+    "answer": 1,
+    "okMsg": "교차항은 직교해 0, 제곱항 적분은 각각 1/2이므로 (3² + 4²) × 1/2 = 12.5!",
+    "explanationHtml": "<code>sin(2πt)</code>와 <code>cos(4πt)</code>는 직교하므로 교차항 적분은 <code>0</code>입니다. 따라서 <code>9(1/2) + 16(1/2) = 25/2 = 12.5</code>입니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "흩어진 데이터 <code>(x_i, y_i)</code>에 가장 잘 맞는 직선 <code>f(x) = a·x + b</code>를 찾는 기법은?",
     "choices": [
       "선형 회귀 (Linear Regression)",
@@ -3133,33 +3133,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "연속적인 수치 값을 예측하는 대표적인 지도학습 회귀 모델입니다."
   },
   {
-    "source": "EP.25 핵심",
-    "stemHtml": "선형 회귀에서 비용함수(제곱 오차 합) <code>∑ (f(x_i) - y_i)²</code>에 오차를 <strong>제곱</strong>하는 이유로 가장 적절한 것은?",
-    "choices": [
-      "양수·음수 오차가 상쇄되지 않고, 모든 곳에서 부드럽게 미분 가능하며 큰 오차에 더 큰 벌점을 주기 때문",
-      "숫자를 줄이기 위해",
-      "음수 비용을 만들기 위해",
-      "미분이 안 되게 하려고"
-    ],
-    "answer": 0,
-    "okMsg": "절댓값은 0에서 뾰족해 미분 불가하지만, 제곱 오차는 매끄럽고 큰 오차를 강하게 벌합니다!",
-    "explanationHtml": "경사 하강법을 안정적으로 적용할 수 있는 볼록(Convex) 그릇 형태가 됩니다."
-  },
-  {
-    "source": "EP.25 기초",
-    "stemHtml": "데이터 점 <code>(1, 2), (2, 3), (3, 5)</code>에 대해 직선 <code>y = x + 1</code>의 제곱 오차 합은?",
-    "choices": [
-      "0",
-      "1",
-      "2",
-      "4"
-    ],
-    "answer": 1,
-    "okMsg": "예측 (2, 3, 4) vs 실제 (2, 3, 5) → 0² + 0² + (-1)² = 1!",
-    "explanationHtml": "비용이 <code>1</code>로, <code>y = 2x</code>(비용 2)보다 더 잘 맞는 직선입니다."
-  },
-  {
-    "source": "EP.25 핵심",
+    "source": "EP.25 하",
     "stemHtml": "비용함수 <code>C(a, b)</code>를 최소화하기 위한 경사 하강법(Gradient Descent)의 갱신 공식은?",
     "choices": [
       "a ← a - η·(∂C/∂a), b ← b - η·(∂C/∂b)",
@@ -3172,20 +3146,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "기울기가 양수면 왼쪽으로, 음수면 오른쪽으로 이동해 바닥점을 찾습니다."
   },
   {
-    "source": "EP.25 핵심",
-    "stemHtml": "고도 <code>x</code>가 <code>0~3000</code>처럼 매우 큰 숫자일 때 경사 하강법이 <code>NaN</code>으로 폭발(발산)하는 현상을 막는 필수 전처리는?",
-    "choices": [
-      "데이터를 0~1 범위 등으로 정규화(스케일링)한 뒤 학습한다",
-      "데이터를 1000배 키운다",
-      "보폭을 100으로 키운다",
-      "오차를 무시한다"
-    ],
-    "answer": 0,
-    "okMsg": "입력 스케일이 너무 크면 그래디언트가 폭발하므로 0~1 정규화가 실전 철칙입니다!",
-    "explanationHtml": "학습 후 매개변수만 원래 단위로 되돌리면 안정적으로 최적 직선을 얻습니다."
-  },
-  {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "선형 회귀에서 2차원 매개변수 공간 <code>(a, b)</code> 위의 점 하나가 의미하는 것은?",
     "choices": [
       "데이터 공간의 직선 f(x) = a·x + b 하나 전체",
@@ -3198,7 +3159,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "함수 공간을 매개변수 벡터공간으로 바꿔 탐색하는 관점입니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "평균제곱오차(MSE)의 정의로 올바른 것은?",
     "choices": [
       "제곱 오차 합을 데이터 개수 N으로 나눈 값: (1/N) ∑ (f(x_i) - y_i)²",
@@ -3211,7 +3172,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "데이터 개수가 달라져도 비용 크기를 공정하게 비교할 수 있습니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "경사 하강법이 비용함수 바닥점(최솟값)에 도달했을 때 <code>(∂C/∂a, ∂C/∂b)</code>의 값은?",
     "choices": [
       "(0, 0)",
@@ -3224,33 +3185,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "선형 회귀의 MSE 비용함수는 볼록하므로 바닥점이 전역 최솟값입니다."
   },
   {
-    "source": "EP.25 기초",
-    "stemHtml": "비용함수 값이 <code>0</code>이 되었다는 것의 기하학적 의미는?",
+    "source": "EP.25 중",
+    "stemHtml": "선형 회귀에서 비용함수(제곱 오차 합) <code>∑ (f(x_i) - y_i)²</code>에 오차를 <strong>제곱</strong>하는 이유로 가장 적절한 것은?",
     "choices": [
-      "직선이 모든 데이터 점을 오차 없이 완벽하게 통과한다",
-      "직선이 데이터와 전혀 맞지 않는다",
-      "기울기가 0이다",
-      "데이터가 없다"
+      "양수·음수 오차가 상쇄되지 않고, 모든 곳에서 부드럽게 미분 가능하며 큰 오차에 더 큰 벌점을 주기 때문",
+      "숫자를 줄이기 위해",
+      "음수 비용을 만들기 위해",
+      "미분이 안 되게 하려고"
     ],
     "answer": 0,
-    "okMsg": "모든 항 (f(x_i) - y_i)² = 0이므로 모든 점을 정확히 지납니다!",
-    "explanationHtml": "실제 잡음이 있는 데이터에서는 비용이 0보다 큰 최소값에 수렴합니다."
+    "okMsg": "절댓값은 0에서 뾰족해 미분 불가하지만, 제곱 오차는 매끄럽고 큰 오차를 강하게 벌합니다!",
+    "explanationHtml": "경사 하강법을 안정적으로 적용할 수 있는 볼록(Convex) 그릇 형태가 됩니다."
   },
   {
-    "source": "EP.25 기초",
-    "stemHtml": "직선 <code>f(x) = -2x + 10</code>에서 <code>x = 3</code>일 때 실제값이 <code>7</code>이라면 제곱 오차는?",
+    "source": "EP.25 중",
+    "stemHtml": "데이터 점 <code>(1, 2), (2, 3), (3, 5)</code>에 대해 직선 <code>y = x + 1</code>의 제곱 오차 합은?",
     "choices": [
-      "3",
-      "9",
-      "-3",
-      "16"
+      "0",
+      "1",
+      "2",
+      "4"
     ],
     "answer": 1,
-    "okMsg": "예측 f(3) = 4, 실제 7 → 오차 (4 - 7)² = (-3)² = 9!",
-    "explanationHtml": "오차 <code>-3</code>을 제곱하면 <code>9</code>입니다."
+    "okMsg": "예측 (2, 3, 4) vs 실제 (2, 3, 5) → 0² + 0² + (-1)² = 1!",
+    "explanationHtml": "비용이 <code>1</code>로, <code>y = 2x</code>(비용 2)보다 더 잘 맞는 직선입니다."
   },
   {
-    "source": "EP.26 기초",
+    "source": "EP.25 중",
+    "stemHtml": "고도 <code>x</code>가 <code>0~3000</code>처럼 매우 큰 숫자일 때 경사 하강법이 <code>NaN</code>으로 폭발(발산)하는 현상을 막는 필수 전처리는?",
+    "choices": [
+      "데이터를 0~1 범위 등으로 정규화(스케일링)한 뒤 학습한다",
+      "데이터를 1000배 키운다",
+      "보폭을 100으로 키운다",
+      "오차를 무시한다"
+    ],
+    "answer": 0,
+    "okMsg": "입력 스케일이 너무 크면 그래디언트가 폭발하므로 0~1 정규화가 실전 철칙입니다!",
+    "explanationHtml": "학습 후 매개변수만 원래 단위로 되돌리면 안정적으로 최적 직선을 얻습니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "세 데이터 점 <code>(0, 1), (1, 3), (2, 5)</code>에 대해 모델 <code>f(x) = a·x + 1</code>의 제곱 오차 합 <code>L(a) = ∑(f(x<sub>i</sub>) - y<sub>i</sub>)²</code>를 미분했을 때, <code>a = 1</code>에서의 기울기 <code>dL/da</code>는?",
+    "choices": [
+      "-10",
+      "-5",
+      "5",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "L(a) = (a - 2)² + (2a - 4)² = 5(a - 2)² → dL/da = 10(a - 2) → a=1에서 -10!",
+    "explanationHtml": "<code>L(a) = 0² + (a - 2)² + (2a - 4)² = 5(a - 2)²</code>이므로 <code>dL/da = 10(a - 2)</code>입니다. <code>a = 1</code>일 때 <code>-10</code>(음수)이므로 경사 하강법은 <code>a</code>를 <code>2</code> 쪽으로 증가시킵니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "단일 변수 선형 회귀에서 <code>N</code>개 데이터의 평균 좌표를 <code>(x̄, ȳ)</code>라 할 때, 제곱 오차 합을 최소화하는 최적 직선 <code>y = a·x + b</code>가 <strong>반드시 통과하는 점</strong>은?",
+    "choices": [
+      "원점 (0, 0)",
+      "데이터의 무게중심 (x̄, ȳ)",
+      "첫 번째 데이터 점 (x₁, y₁)",
+      "y절편 (0, ȳ)"
+    ],
+    "answer": 1,
+    "okMsg": "∂C/∂b = 0 조건에서 a·x̄ + b = ȳ가 성립하므로 항상 평균점 (x̄, ȳ)를 지납니다!",
+    "explanationHtml": "비용함수를 절편 <code>b</code>로 편미분해 <code>0</code>으로 놓으면 <code>∑(a·x<sub>i</sub> + b - y<sub>i</sub>) = 0</code> → <code>a·x̄ + b = ȳ</code>이므로 최적 직선은 반드시 <code>(x̄, ȳ)</code>를 지납니다."
+  },
+  {
+    "source": "EP.26 하",
     "stemHtml": "중고 비행선 가격이나 고공 풍속처럼 값이 점점 줄어 0에 가까워지지만 음수는 되지 않는 데이터에 가장 적합한 모델은?",
     "choices": [
       "직선 y = ax + b",
@@ -3263,33 +3263,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "직선 모델은 큰 <code>x</code>에서 음수 예측이라는 물리적 모순을 일으킵니다."
   },
   {
-    "source": "EP.26 핵심",
-    "stemHtml": "직선 회귀에서 비선형 곡선 회귀 <code>f(x) = q · r^x</code>로 모델을 바꿀 때, 비용함수(MSE)와 경사 하강법 알고리즘의 변화는?",
-    "choices": [
-      "처음부터 완전히 다른 알고리즘을 써야 한다",
-      "모델 식만 바꿀 뿐, 동일한 MSE 비용함수와 경사 하강법을 그대로 재사용한다",
-      "경사 하강법을 쓸 수 없다",
-      "데이터를 지워야 한다"
-    ],
-    "answer": 1,
-    "okMsg": "비용함수와 경사 하강법 프레임워크는 선형·비선형 모델 모두에 동일하게 작동합니다!",
-    "explanationHtml": "<code>(q, r)</code> 공간에서 <code>C(q, r)</code>의 그래디언트 반대 방향으로 내려갑니다."
-  },
-  {
-    "source": "EP.26 핵심",
-    "stemHtml": "훈련 데이터의 사소한 잡음까지 100% 통과하도록 차수를 지나치게 높여(예: 20차 다항식) 새 데이터 예측이 망가지는 현상은?",
-    "choices": [
-      "과소적합 (Underfitting)",
-      "과적합 (Overfitting)",
-      "정규화",
-      "투영"
-    ],
-    "answer": 1,
-    "okMsg": "잡음까지 외워 일반화 능력을 잃는 현상 = 과적합(Overfitting)!",
-    "explanationHtml": "반대로 곡선 데이터를 단순 직선으로 억지 근사해 추세조차 못 잡는 것이 과소적합입니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "곡선 데이터를 단순 직선 모델로 피팅해 오차가 크게 남고 추세를 놓치는 현상은?",
     "choices": [
       "과소적합 (Underfitting)",
@@ -3302,7 +3276,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "적절한 복잡도의 비선형 모델로 해결합니다."
   },
   {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "지수 감쇠 모델 <code>f(x) = 40 · (0.5)^x</code>에서 <code>x = 3</code>일 때의 예측값은?",
     "choices": [
       "20",
@@ -3315,20 +3289,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>x</code>가 1씩 늘 때마다 값이 정확히 절반(<code>40 → 20 → 10 → 5</code>)이 됩니다."
   },
   {
-    "source": "EP.26 핵심",
-    "stemHtml": "지수 곡선 <code>y = q · r^x</code>의 양변에 자연로그 <code>ln</code>을 취해 직선 형태로 바꾸는 기법의 결과는?",
-    "choices": [
-      "ln(y) = ln(q) + x · ln(r)",
-      "ln(y) = q + r·x",
-      "y = ln(q) + ln(r)",
-      "ln(y) = q · x"
-    ],
-    "answer": 0,
-    "okMsg": "로그의 성질로 곱셈→덧셈, 지수→앞 계수로 내려와 완벽한 직선 식이 됩니다!",
-    "explanationHtml": "로그 선형화로 비선형 경사 하강법의 훌륭한 초기값을 구할 수 있습니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "<code>f(x) = a·e^(-b·x)</code> (단, <code>a &gt; 0, b &gt; 0</code>)에서 <code>x → ∞</code>일 때 <code>f(x)</code>의 극한값은?",
     "choices": [
       "-∞",
@@ -3341,33 +3302,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "물리적 감쇠·방사성 붕괴·감가상각 모델의 표준 형태입니다."
   },
   {
-    "source": "EP.26 기초",
-    "stemHtml": "비선형 회귀에서 직선 회귀와 달리 경사 하강법 실행 시 주의해야 할 점은?",
-    "choices": [
-      "비용함수 지형이 볼록하지 않을 수 있어 초기값에 따라 지역 최솟값에 빠질 수 있다",
-      "항상 1걸음 만에 끝난다",
-      "비용이 음수가 된다",
-      "미분이 불가능하다"
-    ],
-    "answer": 0,
-    "okMsg": "비선형 비용함수는 골짜기가 여러 개일 수 있으므로 좋은 초기값(로그 선형화 등)이 중요합니다!",
-    "explanationHtml": "적절한 초기값과 학습률 선택이 수렴을 좌우합니다."
-  },
-  {
-    "source": "EP.26 기초",
-    "stemHtml": "2차 곡선 회귀 모델 <code>f(x) = a·x² + b·x + c</code>가 학습해야 할 매개변수의 개수는?",
-    "choices": [
-      "1개",
-      "2개",
-      "3개 (a, b, c)",
-      "4개"
-    ],
-    "answer": 2,
-    "okMsg": "a, b, c 총 3개의 매개변수!",
-    "explanationHtml": "3차원 매개변수 공간에서 비용함수 <code>C(a, b, c)</code>를 최소화합니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "모델의 일반화 성능(과적합 여부)을 확인하기 위해 데이터를 나누는 기본 방식은?",
     "choices": [
       "모든 데이터로 학습하고 같은 데이터로만 채점한다",
@@ -3380,7 +3315,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "과적합 판별의 가장 기본적인 원칙입니다."
   },
   {
-    "source": "EP.27 기초",
+    "source": "EP.26 중",
+    "stemHtml": "직선 회귀에서 비선형 곡선 회귀 <code>f(x) = q · r^x</code>로 모델을 바꿀 때, 비용함수(MSE)와 경사 하강법 알고리즘의 변화는?",
+    "choices": [
+      "처음부터 완전히 다른 알고리즘을 써야 한다",
+      "모델 식만 바꿀 뿐, 동일한 MSE 비용함수와 경사 하강법을 그대로 재사용한다",
+      "경사 하강법을 쓸 수 없다",
+      "데이터를 지워야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "비용함수와 경사 하강법 프레임워크는 선형·비선형 모델 모두에 동일하게 작동합니다!",
+    "explanationHtml": "<code>(q, r)</code> 공간에서 <code>C(q, r)</code>의 그래디언트 반대 방향으로 내려갑니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "훈련 데이터의 사소한 잡음까지 100% 통과하도록 차수를 지나치게 높여(예: 20차 다항식) 새 데이터 예측이 망가지는 현상은?",
+    "choices": [
+      "과소적합 (Underfitting)",
+      "과적합 (Overfitting)",
+      "정규화",
+      "투영"
+    ],
+    "answer": 1,
+    "okMsg": "잡음까지 외워 일반화 능력을 잃는 현상 = 과적합(Overfitting)!",
+    "explanationHtml": "반대로 곡선 데이터를 단순 직선으로 억지 근사해 추세조차 못 잡는 것이 과소적합입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 곡선 <code>y = q · r^x</code>의 양변에 자연로그 <code>ln</code>을 취해 직선 형태로 바꾸는 기법의 결과는?",
+    "choices": [
+      "ln(y) = ln(q) + x · ln(r)",
+      "ln(y) = q + r·x",
+      "y = ln(q) + ln(r)",
+      "ln(y) = q · x"
+    ],
+    "answer": 0,
+    "okMsg": "로그의 성질로 곱셈→덧셈, 지수→앞 계수로 내려와 완벽한 직선 식이 됩니다!",
+    "explanationHtml": "로그 선형화로 비선형 경사 하강법의 훌륭한 초기값을 구할 수 있습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "두 데이터 점 <code>(0, 10)</code>과 <code>(2, 2.5)</code>를 정확히 통과하는 지수 감쇠 모델 <code>y = q · r<sup>x</sup></code> (<code>r &gt; 0</code>)의 매개변수 <code>(q, r)</code>은?",
+    "choices": [
+      "q = 10, r = 0.25",
+      "q = 10, r = 0.5",
+      "q = 5, r = 0.5",
+      "q = 10, r = 0.75"
+    ],
+    "answer": 1,
+    "okMsg": "x=0에서 q=10, x=2에서 10·r² = 2.5 → r² = 0.25 → r = 0.5!",
+    "explanationHtml": "<code>x = 0</code>을 대입하면 <code>q = 10</code>이고, <code>x = 2</code>를 대입하면 <code>10·r² = 2.5</code> → <code>r = 0.5</code>입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "서로 다른 <code>x</code>좌표를 가진 훈련 데이터 <code>5</code>개를 오차 <code>0</code>으로 완벽히 통과시킬 수 있는 최소 다항식 차수와, 이로 인해 발생하는 대표적 위험은?",
+    "choices": [
+      "3차 다항식 / 과소적합",
+      "4차 다항식 / 과적합(일반화 성능 저하)",
+      "5차 다항식 / 기울기 소실",
+      "2차 다항식 / 발산"
+    ],
+    "answer": 1,
+    "okMsg": "계수 5개인 4차 다항식은 5개 점을 완벽 통과하지만, 잡음까지 외워 과적합 위험이 큽니다!",
+    "explanationHtml": "<code>n</code>개의 점을 완벽히 보간하는 최소 다항식은 <code>n - 1</code>차(여기서는 <code>4차</code>)입니다. 하지만 훈련 오차가 <code>0</code>이 되더라도 새 데이터 예측이 크게 흔들리는 과적합 위험이 커집니다."
+  },
+  {
+    "source": "EP.27 하",
     "stemHtml": "입력 데이터를 '아군(<code>1</code>)' 또는 '적군(<code>0</code>)'처럼 두 범주 중 하나로 판정하는 문제는?",
     "choices": [
       "이진 분류 (Binary Classification)",
@@ -3393,7 +3393,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "스팸 필터, 질병 진단, 피아 식별 등이 대표적인 이진 분류입니다."
   },
   {
-    "source": "EP.27 핵심",
+    "source": "EP.27 하",
     "stemHtml": "2차원 특성 평면에서 두 집단을 가르는 직선 <code>a·x + b·y + c = 0</code>을 무엇이라 부르는가?",
     "choices": [
       "결정 경계 (Decision Boundary)",
@@ -3406,46 +3406,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "3차원에서는 결정 평면, 고차원에서는 결정 초평면이 됩니다."
   },
   {
-    "source": "EP.27 기초",
-    "stemHtml": "결정 경계가 <code>L(x, y) = -2x + y + 4</code>이고 <code>L &gt; 0</code>이면 아군(<code>1</code>), <code>L &lt; 0</code>이면 적군(<code>0</code>)일 때, 점 <code>(4, 2)</code>의 판정은?",
-    "choices": [
-      "L = -2 < 0 → 적군(0)",
-      "L = +2 > 0 → 아군(1)",
-      "L = 0 → 경계 위",
-      "L = -6 → 적군(0)"
-    ],
-    "answer": 0,
-    "okMsg": "-2(4) + 2 + 4 = -8 + 6 = -2 < 0 → 적군(0)!",
-    "explanationHtml": "직선 식에 좌표를 대입한 부호만으로 어느 구역인지 즉시 판정합니다."
-  },
-  {
-    "source": "EP.27 핵심",
-    "stemHtml": "0 또는 1만 출력하는 계단 함수(정확도)에 경사 하강법을 직접 적용할 수 <strong>없는</strong> 이유는?",
-    "choices": [
-      "계단 모양이라 평평한 구간은 기울기가 0이고 경계에서는 끊어져 미분 불가능하기 때문",
-      "정확도가 항상 100%라서",
-      "곱셈이 없어서",
-      "음수라서"
-    ],
-    "answer": 0,
-    "okMsg": "기울기(그래디언트) 정보가 0이거나 없어서 어느 방향으로 움직일지 알 수 없습니다!",
-    "explanationHtml": "그래서 부드러운 S자 시그모이드 함수로 확률을 출력하는 로지스틱 회귀를 사용합니다."
-  },
-  {
-    "source": "EP.27 기초",
-    "stemHtml": "선형 분류기 <code>a·x + b·y + c = 0</code>을 벡터 내적 꼴로 표현하면 <code>w · v + c = 0</code>이다. 여기서 벡터 <code>w = (a, b)</code>의 기하학적 방향은?",
-    "choices": [
-      "결정 경계 직선에 수직이며 양수(+1) 구역을 가리킨다",
-      "결정 경계와 평행하다",
-      "항상 원점을 가리킨다",
-      "방향이 없다"
-    ],
-    "answer": 0,
-    "okMsg": "가중치 벡터 w = (a, b)는 결정 경계의 법선 벡터입니다!",
-    "explanationHtml": "내적 <code>w · v + c &gt; 0</code> 판정은 임의의 N차원 공간으로 그대로 확장됩니다."
-  },
-  {
-    "source": "EP.27 기초",
+    "source": "EP.27 하",
     "stemHtml": "전체 100개의 테스트 샘플 중 분류기가 96개를 올바르게 맞혔을 때의 정확도(Accuracy)는?",
     "choices": [
       "4%",
@@ -3458,7 +3419,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "정확도는 전체 샘플 대비 정답 비율입니다."
   },
   {
-    "source": "EP.27 기초",
+    "source": "EP.27 하",
     "stemHtml": "로지스틱 회귀에서 시그모이드 함수 <code>σ(z) = 1 / (1 + e^(-z))</code>에 <code>z = 0</code>을 넣은 값은?",
     "choices": [
       "0",
@@ -3471,7 +3432,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "결정 경계 딱 위(<code>z = 0</code>)에서는 아군·적군 확률이 정확히 반반(<code>0.5</code>)입니다."
   },
   {
-    "source": "EP.27 기초",
+    "source": "EP.27 하",
     "stemHtml": "<code>z</code>가 매우 큰 양수(<code>z → +∞</code>)일 때 시그모이드 <code>σ(z)</code>는 어느 값에 수렴하는가?",
     "choices": [
       "0",
@@ -3484,33 +3445,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "반대로 <code>z → -∞</code>일 때는 <code>0</code>에 수렴하여 항상 <code>(0, 1)</code> 구간 확률을 출력합니다."
   },
   {
-    "source": "EP.27 기초",
-    "stemHtml": "로지스틱 회귀의 핵심 발상을 한 문장으로 요약하면?",
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계가 <code>L(x, y) = -2x + y + 4</code>이고 <code>L &gt; 0</code>이면 아군(<code>1</code>), <code>L &lt; 0</code>이면 적군(<code>0</code>)일 때, 점 <code>(4, 2)</code>의 판정은?",
     "choices": [
-      "이진 분류 문제를 0~1 사이 연속 확률을 예측하는 회귀 문제로 바꾼다",
-      "회귀 문제를 정수로 반올림한다",
-      "데이터를 직선 위에 올린다",
-      "모든 가중치를 0으로 만든다"
+      "L = -2 < 0 → 적군(0)",
+      "L = +2 > 0 → 아군(1)",
+      "L = 0 → 경계 위",
+      "L = -6 → 적군(0)"
     ],
     "answer": 0,
-    "okMsg": "미분 가능한 확률 예측(회귀)으로 바꾸어 경사 하강법을 가능하게 합니다!",
-    "explanationHtml": "예측 확률이 <code>0.5</code> 이상이면 <code>1</code>, 미만이면 <code>0</code>으로 최종 분류합니다."
+    "okMsg": "-2(4) + 2 + 4 = -8 + 6 = -2 < 0 → 적군(0)!",
+    "explanationHtml": "직선 식에 좌표를 대입한 부호만으로 어느 구역인지 즉시 판정합니다."
   },
   {
-    "source": "EP.27 기초",
-    "stemHtml": "직선 결정 경계 하나만 사용하는 선형 분류기로 완벽히 분리할 수 <strong>없는</strong> 데이터 패턴은?",
+    "source": "EP.27 중",
+    "stemHtml": "0 또는 1만 출력하는 계단 함수(정확도)에 경사 하강법을 직접 적용할 수 <strong>없는</strong> 이유는?",
     "choices": [
-      "왼쪽과 오른쪽으로 깔끔히 나뉜 두 점 집단",
-      "XOR 패턴처럼 대각선끼리 같은 클래스로 교차 배치된 비선형 패턴",
-      "위쪽과 아래쪽으로 나뉜 두 집단",
-      "1차원 수직선 위 기준점 좌우"
+      "계단 모양이라 평평한 구간은 기울기가 0이고 경계에서는 끊어져 미분 불가능하기 때문",
+      "정확도가 항상 100%라서",
+      "곱셈이 없어서",
+      "음수라서"
+    ],
+    "answer": 0,
+    "okMsg": "기울기(그래디언트) 정보가 0이거나 없어서 어느 방향으로 움직일지 알 수 없습니다!",
+    "explanationHtml": "그래서 부드러운 S자 시그모이드 함수로 확률을 출력하는 로지스틱 회귀를 사용합니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "선형 분류기 <code>a·x + b·y + c = 0</code>을 벡터 내적 꼴로 표현하면 <code>w · v + c = 0</code>이다. 여기서 벡터 <code>w = (a, b)</code>의 기하학적 방향은?",
+    "choices": [
+      "결정 경계 직선에 수직이며 양수(+1) 구역을 가리킨다",
+      "결정 경계와 평행하다",
+      "항상 원점을 가리킨다",
+      "방향이 없다"
+    ],
+    "answer": 0,
+    "okMsg": "가중치 벡터 w = (a, b)는 결정 경계의 법선 벡터입니다!",
+    "explanationHtml": "내적 <code>w · v + c &gt; 0</code> 판정은 임의의 N차원 공간으로 그대로 확장됩니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "2차원 평면의 4개 점 <code>(0, 0): 0</code>, <code>(1, 1): 0</code>, <code>(0, 1): 1</code>, <code>(1, 0): 1</code>(XOR 패턴)을 단일 직선 결정 경계로 완벽히 분리할 수 없는 수학적 이유는?",
+    "choices": [
+      "데이터 개수가 4개로 너무 적기 때문이다",
+      "같은 클래스끼리 이은 두 대각선이 서로 교차하는 선형 분리 불가능(Linearly Inseparable) 구조이기 때문이다",
+      "시그모이드 함수가 음수를 출력하기 때문이다",
+      "기울기가 무한대이기 때문이다"
     ],
     "answer": 1,
-    "okMsg": "직선 하나로는 XOR이나 동심원 같은 비선형 패턴을 가를 수 없어 다층 신경망이 필요합니다!",
-    "explanationHtml": "이것이 EP.29 다층 신경망(MLP)으로 넘어가는 결정적 이유입니다."
+    "okMsg": "두 클래스의 볼록 껍질(대각선)이 서로 교차하므로 어떤 직선 하나도 둘을 가를 수 없습니다!",
+    "explanationHtml": "XOR 패턴은 클래스 0의 선분 <code>(0,0)-(1,1)</code>과 클래스 1의 선분 <code>(0,1)-(1,0)</code>이 교차하므로 단일 직선으로 분리할 수 없으며, 은닉층이 있는 다층 신경망이 필요합니다."
   },
   {
-    "source": "EP.28 핵심",
+    "source": "EP.27 상",
+    "stemHtml": "로지스틱 분류기 <code>p = σ(2x - y - 2)</code>에서 분류 임계값이 <code>p = 0.5</code>일 때, 결정 경계 직선의 방정식과 점 <code>(3, 2)</code>의 판정 결과는?",
+    "choices": [
+      "경계 2x - y - 2 = 0 / 클래스 1",
+      "경계 2x - y - 2 = 0 / 클래스 0",
+      "경계 2x - y - 2 = 0.5 / 클래스 1",
+      "경계 2x - y = 0 / 클래스 0"
+    ],
+    "answer": 0,
+    "okMsg": "σ(z) = 0.5 ⇔ z = 0이므로 경계는 2x - y - 2 = 0! (3, 2)에서 z = 2 > 0이므로 클래스 1!",
+    "explanationHtml": "<code>σ(z) = 0.5</code>는 <code>z = 0</code>일 때이므로 결정 경계는 <code>2x - y - 2 = 0</code>입니다. 점 <code>(3, 2)</code>를 대입하면 <code>2(3) - 2 - 2 = 2 &gt; 0</code>이므로 <code>p &gt; 0.5</code>, 즉 클래스 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
     "stemHtml": "로지스틱 회귀에서 사용하는 <strong>이진 교차 엔트로피(로그 손실)</strong> 공식은?",
     "choices": [
       "-[y·ln(p) + (1 - y)·ln(1 - p)]",
@@ -3523,33 +3523,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "정답 확률이 <code>0</code>에 가까울수록 벌점이 <code>∞</code>로 폭발합니다."
   },
   {
-    "source": "EP.28 핵심",
-    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
-    "choices": [
-      "틀린 확신(y=1인데 p→0)에 무한대에 가까운 큰 벌점과 강한 기울기를 주어 학습이 훨씬 빠르기 때문",
-      "제곱 계산이 느려서",
-      "음수 손실을 얻기 위해",
-      "시그모이드를 없애기 위해"
-    ],
-    "answer": 0,
-    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
-    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
-  },
-  {
-    "source": "EP.28 기초",
-    "stemHtml": "실제 정답이 <code>y = 1</code>일 때, 모델이 <code>p = 0.99</code>로 예측한 경우와 <code>p = 0.001</code>로 예측한 경우의 교차 엔트로피 비교로 옳은 것은?",
-    "choices": [
-      "p = 0.99일 때 약 0.01(매우 작음), p = 0.001일 때 약 6.91(매우 큼)",
-      "둘 다 0이다",
-      "p = 0.99일 때가 더 크다",
-      "둘 다 1이다"
-    ],
-    "answer": 0,
-    "okMsg": "-ln(0.99) ≈ 0.01 vs -ln(0.001) ≈ 6.91!",
-    "explanationHtml": "정답을 맞히면 벌점이 거의 0이고, 뻔뻔하게 틀리면 엄청난 벌점을 받습니다."
-  },
-  {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "실제 정답이 <code>y = 0</code>일 때 교차 엔트로피 공식 <code>-[y·ln(p) + (1-y)·ln(1-p)]</code>에서 살아남는 항은?",
     "choices": [
       "-ln(p)",
@@ -3562,33 +3536,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>p</code>가 <code>0</code>에 가까울수록 <code>1 - p ≈ 1</code>이 되어 손실이 <code>0</code>에 가까워집니다."
   },
   {
-    "source": "EP.28 핵심",
-    "stemHtml": "시그모이드 출력 <code>p = σ(w·x + b)</code>와 이진 교차 엔트로피를 결합해 가중치 <code>w</code>로 편미분한 결과는?",
-    "choices": [
-      "(p - y) · x",
-      "ln(p) · x",
-      "p² · x",
-      "(y / p) · x"
-    ],
-    "answer": 0,
-    "okMsg": "복잡한 로그와 지수가 약분되며 깔끔하게 (예측 확률 - 실제 정답) × 입력!",
-    "explanationHtml": "선형 회귀의 MSE 미분식과 놀랍도록 동일한 우아한 형태입니다."
-  },
-  {
-    "source": "EP.28 기초",
-    "stemHtml": "코드로 교차 엔트로피 <code>-ln(p)</code>를 구현할 때 <code>p = 0</code>이 들어가 오류가 나는 것을 막기 위한 실전 안전장치는?",
-    "choices": [
-      "p에 아주 작은 수 ε(예: 1e-15)를 더하거나 [ε, 1-ε] 범위로 자른다(clip)",
-      "ln 대신 0을 쓴다",
-      "p를 제곱한다",
-      "데이터를 삭제한다"
-    ],
-    "answer": 0,
-    "okMsg": "ln(0) = -∞ (도메인 오류)를 막기 위해 클리핑(clip)을 적용합니다!",
-    "explanationHtml": "수치 안정성을 위한 필수 구현 팁입니다."
-  },
-  {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "시그모이드 함수 <code>σ(z)</code>의 도함수 <code>σ'(z)</code>를 <code>σ(z)</code>만으로 표현한 공식은?",
     "choices": [
       "σ(z) · [1 - σ(z)]",
@@ -3601,7 +3549,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>z = 0</code>일 때 <code>σ'(0) = 0.5 × 0.5 = 0.25</code>로 최대 기울기를 갖습니다."
   },
   {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "로지스틱 회귀 모델의 출력 확률이 <code>p = 0.94</code>일 때, 임계값 <code>0.5</code> 기준의 최종 분류 결과는?",
     "choices": [
       "클래스 1 (아군)",
@@ -3614,7 +3562,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "상황에 따라 보안이 중요하면 임계값을 0.7 등으로 높여 조절할 수도 있습니다."
   },
   {
-    "source": "EP.28 기초",
+    "source": "EP.28 하",
     "stemHtml": "교차 엔트로피 손실값은 항상 어떤 범위의 값을 갖는가?",
     "choices": [
       "항상 0 이상 (≥ 0)",
@@ -3627,20 +3575,72 @@ window.QUIZ_POOL = [
     "explanationHtml": "완벽히 맞힐 때 최솟값 <code>0</code>에 수렴합니다."
   },
   {
-    "source": "EP.28 기초",
-    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e^(-z))</code>에서 <code>σ(-z)</code>와 <code>σ(z)</code>의 대칭 관계는?",
+    "source": "EP.28 중",
+    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
     "choices": [
-      "σ(-z) = 1 - σ(z)",
-      "σ(-z) = -σ(z)",
-      "σ(-z) = σ(z)",
-      "σ(-z) = 1 / σ(z)"
+      "틀린 확신(y=1인데 p→0)에 무한대에 가까운 큰 벌점과 강한 기울기를 주어 학습이 훨씬 빠르기 때문",
+      "제곱 계산이 느려서",
+      "음수 손실을 얻기 위해",
+      "시그모이드를 없애기 위해"
     ],
     "answer": 0,
-    "okMsg": "점 (0, 0.5)에 대해 점대칭: σ(-z) = 1 - σ(z)!",
-    "explanationHtml": "예: <code>σ(2) ≈ 0.88</code>이면 <code>σ(-2) ≈ 0.12</code>입니다."
+    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
+    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
   },
   {
-    "source": "EP.29 핵심",
+    "source": "EP.28 중",
+    "stemHtml": "시그모이드 출력 <code>p = σ(w·x + b)</code>와 이진 교차 엔트로피를 결합해 가중치 <code>w</code>로 편미분한 결과는?",
+    "choices": [
+      "(p - y) · x",
+      "ln(p) · x",
+      "p² · x",
+      "(y / p) · x"
+    ],
+    "answer": 0,
+    "okMsg": "복잡한 로그와 지수가 약분되며 깔끔하게 (예측 확률 - 실제 정답) × 입력!",
+    "explanationHtml": "선형 회귀의 MSE 미분식과 놀랍도록 동일한 우아한 형태입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "코드로 교차 엔트로피 <code>-ln(p)</code>를 구현할 때 <code>p = 0</code>이 들어가 오류가 나는 것을 막기 위한 실전 안전장치는?",
+    "choices": [
+      "p에 아주 작은 수 ε(예: 1e-15)를 더하거나 [ε, 1-ε] 범위로 자른다(clip)",
+      "ln 대신 0을 쓴다",
+      "p를 제곱한다",
+      "데이터를 삭제한다"
+    ],
+    "answer": 0,
+    "okMsg": "ln(0) = -∞ (도메인 오류)를 막기 위해 클리핑(clip)을 적용합니다!",
+    "explanationHtml": "수치 안정성을 위한 필수 구현 팁입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "시그모이드 함수의 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>가 <strong>최댓값</strong>을 갖는 <code>z</code>와 그때의 최댓값은?",
+    "choices": [
+      "z = 0, 최댓값 0.25",
+      "z = 0, 최댓값 0.5",
+      "z = 1, 최댓값 0.25",
+      "z = 0, 최댓값 1.0"
+    ],
+    "answer": 0,
+    "okMsg": "p(1 - p)는 p = 0.5 (z = 0)일 때 최댓값 0.5 × 0.5 = 0.25!",
+    "explanationHtml": "<code>p = σ(z)</code>로 두면 이차함수 <code>p(1 - p) = -(p - 0.5)² + 0.25</code>이므로 <code>p = 0.5</code>(<code>z = 0</code>)에서 최댓값 <code>0.25</code>를 갖습니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "단일 샘플 <code>(x = 2, y = 1)</code>에서 현재 예측 확률이 <code>p = 0.2</code>일 때, 교차 엔트로피 기울기 <code>∂L/∂w = (p - y)·x</code>와 학습률 <code>η = 0.5</code>로 1스텝 경사 하강법을 적용한 가중치 변화량 <code>Δw</code>는?",
+    "choices": [
+      "-0.8",
+      "+0.4",
+      "+0.8",
+      "+1.6"
+    ],
+    "answer": 2,
+    "okMsg": "∂L/∂w = (0.2 - 1)×2 = -1.6 → Δw = -0.5×(-1.6) = +0.8!",
+    "explanationHtml": "기울기는 <code>(0.2 - 1) × 2 = -1.6</code>이고 경사 하강법 갱신량 <code>Δw = -η·(∂L/∂w) = -0.5 × (-1.6) = +0.8</code>입니다. 예측이 정답보다 작았으므로 가중치를 키웁니다."
+  },
+  {
+    "source": "EP.29 하",
     "stemHtml": "다층 신경망(MLP)의 한 층에서 입력 벡터 <code>a^(l-1)</code>로부터 다음 층 출력 <code>a^(l)</code>을 계산하는 순전파 행렬 공식은?",
     "choices": [
       "a^(l) = σ(W^(l) · a^(l-1) + b^(l))",
@@ -3653,7 +3653,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "비정방행렬 곱셈과 시그모이드가 하나로 결합된 핵심 공식입니다."
   },
   {
-    "source": "EP.29 핵심",
+    "source": "EP.29 하",
     "stemHtml": "다층 신경망에서 층과 층 사이에 <strong>비선형 활성화 함수(<code>σ</code>, ReLU 등)를 반드시 넣어야 하는 이유</strong>는?",
     "choices": [
       "활성화 함수 없이 행렬 곱만 쌓으면 W²(W¹x) = (W²W¹)x로 단층 선형변환 하나로 붕괴하기 때문",
@@ -3666,7 +3666,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "선형변환의 합성은 아무리 많이 쌓아도 결국 하나의 선형변환일 뿐입니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "8×8 흑백 손글씨 이미지를 입력받아 0~9 숫자를 분류하는 <code>64 → 16 → 10</code> 신경망에서 첫째 층 가중치 행렬 <code>W¹</code>의 크기는?",
     "choices": [
       "16 × 64",
@@ -3679,33 +3679,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(16 × 64) · (64 × 1) = (16 × 1)</code>로 은닉층 16차원 벡터가 나옵니다."
   },
   {
-    "source": "EP.29 기초",
-    "stemHtml": "위 <code>64 → 16 → 10</code> 신경망의 총 학습 매개변수(가중치 + 편향) 개수는?",
-    "choices": [
-      "1,024개",
-      "1,184개",
-      "1,210개",
-      "90개"
-    ],
-    "answer": 2,
-    "okMsg": "(16×64 + 16) + (10×16 + 10) = 1,040 + 170 = 1,210개!",
-    "explanationHtml": "가중치 <code>1,024 + 160 = 1,184</code>개 + 편향 <code>16 + 10 = 26</code>개 = 총 <code>1,210</code>개입니다."
-  },
-  {
-    "source": "EP.29 기초",
-    "stemHtml": "단일 뉴런에 입력 <code>x = (1, 1)</code>, 가중치 <code>w = (2, -1)</code>, 편향 <code>b = -1</code>이 주어졌을 때 시그모이드 출력 <code>σ(w·x + b)</code>는?",
-    "choices": [
-      "0",
-      "0.5",
-      "1",
-      "-1"
-    ],
-    "answer": 1,
-    "okMsg": "z = 2(1) + (-1)(1) - 1 = 0 → σ(0) = 0.5!",
-    "explanationHtml": "내적에 편향을 더한 <code>z = 0</code>을 시그모이드에 통과시키면 <code>0.5</code>입니다."
-  },
-  {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "0~9 숫자 분류 신경망의 출력층 뉴런이 10개일 때, 최종 예측 숫자를 결정하는 방법은?",
     "choices": [
       "10개 출력 확률 중 가장 큰 값을 가진 인덱스를 선택한다 (argmax)",
@@ -3718,20 +3692,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "다중 클래스 분류의 표준 판정 방식입니다."
   },
   {
-    "source": "EP.29 기초",
-    "stemHtml": "파이썬에서 여러 층의 가중치 리스트 <code>weights</code>와 편향 리스트 <code>biases</code>로 순전파를 구현한 올바른 루프는?",
-    "choices": [
-      "for W, b in zip(weights, biases): a = sigmoid(W @ a + b)",
-      "for W in weights: a = a + W",
-      "a = sum(weights)",
-      "for b in biases: a = b"
-    ],
-    "answer": 0,
-    "okMsg": "단 두 줄의 반복문으로 몇 층짜리 신경망이든 순전파를 실행할 수 있습니다!",
-    "explanationHtml": "이전 층 출력 <code>a</code>가 다음 층 입력이 되어 차례로 전파됩니다."
-  },
-  {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "은닉층(Hidden Layer) 뉴런들이 학습을 통해 수행하는 역할로 가장 알맞은 설명은?",
     "choices": [
       "이미지의 가로 획, 곡선, 대각선 같은 중간 특징(Feature)을 자동으로 추출해 조합한다",
@@ -3744,20 +3705,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "깊은 신경망(딥러닝)일수록 더 추상적이고 복잡한 특징을 표현합니다."
   },
   {
-    "source": "EP.29 기초",
-    "stemHtml": "<code>64 → 16 → 10</code> 신경망에서 둘째 층 가중치 행렬 <code>W²</code>의 크기는?",
+    "source": "EP.29 중",
+    "stemHtml": "위 <code>64 → 16 → 10</code> 신경망의 총 학습 매개변수(가중치 + 편향) 개수는?",
     "choices": [
-      "10 × 16",
-      "16 × 10",
-      "10 × 64",
-      "16 × 16"
+      "1,024개",
+      "1,184개",
+      "1,210개",
+      "90개"
     ],
-    "answer": 0,
-    "okMsg": "16차원 은닉층 → 10차원 출력층이므로 10 × 16 행렬!",
-    "explanationHtml": "항상 <code>(다음 층 뉴런 수 × 이전 층 뉴런 수)</code>입니다."
+    "answer": 2,
+    "okMsg": "(16×64 + 16) + (10×16 + 10) = 1,040 + 170 = 1,210개!",
+    "explanationHtml": "가중치 <code>1,024 + 160 = 1,184</code>개 + 편향 <code>16 + 10 = 26</code>개 = 총 <code>1,210</code>개입니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 중",
+    "stemHtml": "단일 뉴런에 입력 <code>x = (1, 1)</code>, 가중치 <code>w = (2, -1)</code>, 편향 <code>b = -1</code>이 주어졌을 때 시그모이드 출력 <code>σ(w·x + b)</code>는?",
+    "choices": [
+      "0",
+      "0.5",
+      "1",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "z = 2(1) + (-1)(1) - 1 = 0 → σ(0) = 0.5!",
+    "explanationHtml": "내적에 편향을 더한 <code>z = 0</code>을 시그모이드에 통과시키면 <code>0.5</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
     "stemHtml": "매개변수가 1,210개 이상인 신경망에서 수치 미분으로 경사 하강법을 돌리기 어려운 이유는?",
     "choices": [
       "가중치 하나마다 순전파를 다시 돌려야 해 계산량이 매개변수 수에 비례해 폭증하기 때문",
@@ -3770,7 +3744,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "100만 개 파라미터 모델에서는 수치 미분이 사실상 불가능합니다."
   },
   {
-    "source": "EP.30 핵심",
+    "source": "EP.29 상",
+    "stemHtml": "입력층 <code>4</code>개 → 은닉층1 <code>8</code>개 → 은닉층2 <code>6</code>개 → 출력층 <code>3</code>개인 완전연결 신경망(MLP)의 총 학습 매개변수(가중치 + 편향) 개수는?",
+    "choices": [
+      "98개",
+      "115개",
+      "121개",
+      "132개"
+    ],
+    "answer": 1,
+    "okMsg": "(4×8+8) + (8×6+6) + (6×3+3) = 40 + 54 + 21 = 115개!",
+    "explanationHtml": "가중치 수는 <code>4×8 + 8×6 + 6×3 = 32 + 48 + 18 = 98</code>개, 편향 수는 <code>8 + 6 + 3 = 17</code>개이므로 총 <code>115개</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "비선형 활성화 함수를 빼고 두 선형 계층 <code>W¹ = [[1, 2], [0, 1]]</code>과 <code>W² = [[2, -1]]</code>을 연달아 곱한 2층 신경망 <code>W²·(W¹·x)</code>은 결국 어떤 단일 1층 행렬 <code>W<sub>eff</sub>·x</code>와 완전히 동일한가?",
+    "choices": [
+      "[[2, 3]]",
+      "[[2, 5]]",
+      "[[1, 3]]",
+      "[[2, -1]]"
+    ],
+    "answer": 0,
+    "okMsg": "W² · W¹ = [[2·1 + (-1)·0, 2·2 + (-1)·1]] = [[2, 3]]!",
+    "explanationHtml": "행렬 곱의 결합법칙에 의해 <code>W² · W¹ = [[2, 3]]</code> 하나로 합쳐지므로, 비선형 활성화 함수 없이는 층을 여러 개 쌓아도 표현력이 1층 선형 모델과 같습니다."
+  },
+  {
+    "source": "EP.30 하",
     "stemHtml": "역전파(Backpropagation) 알고리즘이 기반으로 하는 가장 핵심적인 미적분 법칙은?",
     "choices": [
       "합성함수 미분법 (연쇄법칙 · Chain Rule)",
@@ -3783,20 +3783,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "출력층 오차를 연쇄법칙으로 되감으며 모든 가중치의 편미분을 한 번에 계산합니다."
   },
   {
-    "source": "EP.30 핵심",
-    "stemHtml": "출력층 뉴런 <code>z = w·a_prev + b</code>, <code>a = σ(z)</code>, 비용 <code>C = (a - y)²</code>에서 가중치 <code>w</code>의 편미분 <code>∂C/∂w</code>를 연쇄법칙으로 전개한 식은?",
-    "choices": [
-      "(∂C/∂a) · (∂a/∂z) · (∂z/∂w) = 2(a - y) · σ'(z) · a_prev",
-      "(a - y) + w",
-      "σ(z) · y",
-      "2(a - y) / a_prev"
-    ],
-    "answer": 0,
-    "okMsg": "세 톱니의 곱: 오차 미분 2(a-y) × 시그모이드 미분 σ'(z) × 이전 층 입력 a_prev!",
-    "explanationHtml": "앞의 두 항을 묶어 오차 책임 신호 <code>δ = 2(a - y)·σ'(z)</code>로 재활용합니다."
-  },
-  {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "오차 책임 신호 <code>δ = (∂C/∂a)·σ'(z)</code>를 이미 구해 두었을 때, 편향 <code>b</code>에 대한 편미분 <code>∂C/∂b</code>는?",
     "choices": [
       "δ 그대로 (∂z/∂b = 1이므로)",
@@ -3809,20 +3796,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "가중치 기울기는 <code>δ · a_prev</code>, 편향 기울기는 <code>δ</code>입니다."
   },
   {
-    "source": "EP.30 핵심",
-    "stemHtml": "출력층의 오차 신호 <code>δ_out</code>을 앞쪽 은닉층으로 거꾸로 전달할 때 곱하는 행렬은?",
-    "choices": [
-      "연결 가중치 행렬의 전치 행렬 Wᵀ",
-      "항등행렬 I",
-      "영행렬 0",
-      "입력 벡터 x"
-    ],
-    "answer": 0,
-    "okMsg": "순전파가 W를 곱해 앞으로 갔다면, 역전파는 Wᵀ를 곱해 뒤로 오차를 배분합니다!",
-    "explanationHtml": "<code>δ_hidden = (Wᵀ · δ_out) ⊙ σ'(z_hidden)</code>로 각 은닉 뉴런의 책임을 계산합니다."
-  },
-  {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "역전파로 모든 가중치의 기울기 <code>∂C/∂W</code>를 구한 뒤, 경사 하강법으로 가중치를 업데이트하는 식은?",
     "choices": [
       "W ← W - η · (∂C/∂W)",
@@ -3835,7 +3809,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "순전파 → 오차 계산 → 역전파 → 가중치 갱신의 4단계가 1회 학습 스텝입니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "신경망 학습에서 전체 훈련 데이터셋을 한 바퀴 모두 학습하는 단위를 무엇이라 하는가?",
     "choices": [
       "에포크 (Epoch)",
@@ -3848,7 +3822,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "보통 수십~수백 에포크를 반복하며 손실을 낮추고 정확도를 높입니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "역전파가 수치 미분보다 압도적으로 빠른 이유는?",
     "choices": [
       "순전파 1회 + 역전파 1회만으로 매개변수가 몇 개이든 모든 편미분을 동시에 계산하기 때문",
@@ -3861,20 +3835,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 효율성 덕분에 수억 개 파라미터의 현대 딥러닝 학습이 가능해졌습니다."
   },
   {
-    "source": "EP.30 기초",
-    "stemHtml": "순전파에서 계산해 둔 활성화 값 <code>a = σ(z)</code>를 메모리에 잠시 저장해 두는 이유는?",
+    "source": "EP.30 중",
+    "stemHtml": "출력층 뉴런 <code>z = w·a_prev + b</code>, <code>a = σ(z)</code>, 비용 <code>C = (a - y)²</code>에서 가중치 <code>w</code>의 편미분 <code>∂C/∂w</code>를 연쇄법칙으로 전개한 식은?",
     "choices": [
-      "역전파 시 σ'(z) = a(1 - a)와 가중치 기울기 δ·a_prev 계산에 바로 재사용하기 위해",
-      "화면에 출력하기 위해",
-      "데이터를 지우기 위해",
-      "무작위 초기화를 위해"
+      "(∂C/∂a) · (∂a/∂z) · (∂z/∂w) = 2(a - y) · σ'(z) · a_prev",
+      "(a - y) + w",
+      "σ(z) · y",
+      "2(a - y) / a_prev"
     ],
     "answer": 0,
-    "okMsg": "순전파의 중간값 a를 캐시해 두어야 역전파에서 즉시 기울기를 곱할 수 있습니다!",
-    "explanationHtml": "딥러닝 학습 시 GPU 메모리를 많이 쓰는 주된 이유 중 하나입니다."
+    "okMsg": "세 톱니의 곱: 오차 미분 2(a-y) × 시그모이드 미분 σ'(z) × 이전 층 입력 a_prev!",
+    "explanationHtml": "앞의 두 항을 묶어 오차 책임 신호 <code>δ = 2(a - y)·σ'(z)</code>로 재활용합니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 중",
+    "stemHtml": "출력층의 오차 신호 <code>δ_out</code>을 앞쪽 은닉층으로 거꾸로 전달할 때 곱하는 행렬은?",
+    "choices": [
+      "연결 가중치 행렬의 전치 행렬 Wᵀ",
+      "항등행렬 I",
+      "영행렬 0",
+      "입력 벡터 x"
+    ],
+    "answer": 0,
+    "okMsg": "순전파가 W를 곱해 앞으로 갔다면, 역전파는 Wᵀ를 곱해 뒤로 오차를 배분합니다!",
+    "explanationHtml": "<code>δ_hidden = (Wᵀ · δ_out) ⊙ σ'(z_hidden)</code>로 각 은닉 뉴런의 책임을 계산합니다."
+  },
+  {
+    "source": "EP.30 중",
     "stemHtml": "시그모이드 신경망을 아주 깊게 쌓아 역전파를 할 때, <code>σ'(z) ≤ 0.25</code>가 여러 번 곱해지며 앞쪽 층 기울기가 0에 가까워지는 현상은?",
     "choices": [
       "기울기 소실 (Vanishing Gradient)",
@@ -3887,16 +3874,29 @@ window.QUIZ_POOL = [
     "explanationHtml": "현대 딥러닝에서는 이를 완화하기 위해 ReLU 활성화 함수 등을 사용합니다."
   },
   {
-    "source": "EP.30 기초",
-    "stemHtml": "프로그래머를 위한 수학(2부)에서 다룬 핵심 축 3가지가 하나로 통합된 최종 모델은?",
+    "source": "EP.30 상",
+    "stemHtml": "단일 뉴런 <code>z = w·x + b</code>, <code>a = σ(z)</code>, 손실 <code>L = (1/2)(a - y)²</code>에서 <code>x = 2</code>, <code>z = 0</code>(<code>a = 0.5, σ'(0) = 0.25</code>), 정답 <code>y = 1</code>일 때, 역전파로 구한 <code>∂L/∂w</code>는?",
     "choices": [
-      "벡터·행렬(선형대수) + 미분·경사하강법(미적분) + 최적화·확률이 결합된 다층 신경망과 역전파",
-      "단순 사칙연산",
-      "2D 평행이동",
-      "상수 함수"
+      "-0.5",
+      "-0.25",
+      "-0.125",
+      "+0.25"
     ],
-    "answer": 0,
-    "okMsg": "2부의 모든 여정(벡터→행렬→미분→그래디언트→시그모이드→역전파)이 신경망에서 대통합됩니다!",
-    "explanationHtml": "이제 3부(《Mathematics for Machine Learning》)에서 행렬 분해(SVD·고윳값)·벡터미적분·확률·PCA/GMM/SVM으로 확장됩니다."
+    "answer": 1,
+    "okMsg": "δ = (a - y)·σ'(z) = (-0.5)(0.25) = -0.125 → ∂L/∂w = δ·x = -0.25!",
+    "explanationHtml": "연쇄법칙으로 <code>∂L/∂a = a - y = -0.5</code>, <code>δ = (-0.5) × 0.25 = -0.125</code>, 따라서 <code>∂L/∂w = δ · x = (-0.125) × 2 = -0.25</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "은닉층(<code>3</code>개 뉴런)에서 출력층(<code>2</code>개 뉴런)으로 가는 가중치 행렬 <code>W</code>의 크기가 <code>2 × 3</code>이고 출력층 오차 벡터 <code>δ<sub>out</sub></code>의 크기가 <code>2 × 1</code>일 때, 역전파 신호 <code>W<sup>T</sup> · δ<sub>out</sub></code>의 크기와 의미는?",
+    "choices": [
+      "2 × 1 벡터 / 출력층의 수정된 예측값",
+      "3 × 1 벡터 / 은닉층 3개 뉴런 각각에 분배된 오차 책임 합",
+      "2 × 3 행렬 / 가중치 기울기 행렬",
+      "3 × 2 행렬 / 다음 층 입력 벡터"
+    ],
+    "answer": 1,
+    "okMsg": "(3×2) · (2×1) = (3×1) 벡터! 은닉층 뉴런 3개 각각이 출력 오차에 기여한 가중 책임 합입니다.",
+    "explanationHtml": "전치행렬 <code>W<sup>T</sup></code>(<code>3 × 2</code>)에 <code>δ<sub>out</sub></code>(<code>2 × 1</code>)을 곱하면 <code>3 × 1</code> 벡터가 되며, 은닉층 각 뉴런으로 되돌려 보내는 오차 기여도의 가중합을 뜻합니다."
   }
 ];

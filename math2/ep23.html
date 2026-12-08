@@ -114,7 +114,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "CD 음질 기준 <code>44,100 Hz</code> 샘플링으로 녹음한 <code>1</code>초짜리 소리 파일은 몇 차원 벡터로 볼 수 있는가?",
     "choices": [
       "440차원",
@@ -127,7 +127,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "디지털 오디오는 결국 긴 실수 배열(벡터)입니다."
   },
   {
-    "source": "EP.23 핵심",
+    "source": "EP.23 하",
     "stemHtml": "정현파 <code>f(t) = A · sin(2π · f · t)</code>에서 <code>A</code>와 <code>f</code>가 소리에서 각각 결정하는 요소는?",
     "choices": [
       "A = 음량(크기), f = 음높이(주파수)",
@@ -140,20 +140,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "예: <code>440 Hz</code>는 라(A4), <code>880 Hz</code>는 한 옥타브 높은 라(A5)입니다."
   },
   {
-    "source": "EP.23 기초",
-    "stemHtml": "주파수가 <code>440 Hz</code>인 음파의 주기 <code>T</code>(한 번 진동하는 데 걸리는 시간)는?",
-    "choices": [
-      "440초",
-      "1/440초",
-      "2π/440초",
-      "880초"
-    ],
-    "answer": 1,
-    "okMsg": "주기 T = 1 / f = 1/440초!",
-    "explanationHtml": "1초에 440번 떨리므로 1회 진동 시간은 <code>1/440</code>초입니다."
-  },
-  {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "정현파 공식 <code>sin(2π · f · t)</code>에 <code>2π</code>가 곱해지는 이유는?",
     "choices": [
       "사인 함수는 입력이 2π 변할 때 1바퀴 진동하므로, t = 1초일 때 정확히 f바퀴 진동하게 만들기 위해",
@@ -166,7 +153,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "각속도 <code>ω = 2πf</code>입니다."
   },
   {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "두 사인파를 같은 시각끼리 그대로 더하는 연산 <code>f₁(t) + f₂(t)</code>의 음향적 결과는?",
     "choices": [
       "두 음이 동시에 울리는 화음(또는 새 음색)이 만들어진다",
@@ -179,33 +166,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "서로 다른 주파수 파동을 더해 피아노·바이올린 같은 음색을 합성합니다."
   },
   {
-    "source": "EP.23 핵심",
-    "stemHtml": "홀수 배음 사인파 <code>sin(2πft) + (1/3)sin(6πft) + (1/5)sin(10πft) + ...</code>를 무한히 더하면 어떤 파형에 수렴하는가?",
-    "choices": [
-      "직선 0",
-      "각진 사각파(Square Wave)",
-      "단일 사인파",
-      "원"
-    ],
-    "answer": 1,
-    "okMsg": "부드러운 사인파들을 홀수 배음으로 쌓으면 칼같이 각진 사각파가 탄생합니다!",
-    "explanationHtml": "푸리에 급수의 가장 유명한 시각적 사례입니다."
-  },
-  {
-    "source": "EP.23 기초",
-    "stemHtml": "똑같은 주파수와 진폭을 가진 두 사인파가 정확히 반 주기(위상 <code>π</code>) 어긋나 더해질 때 일어나는 현상은?",
-    "choices": [
-      "소리가 2배 커진다",
-      "완벽히 상쇄되어 침묵(0)이 된다 (상쇄 간섭)",
-      "한 옥타브 올라간다",
-      "사각파가 된다"
-    ],
-    "answer": 1,
-    "okMsg": "sin(x) + sin(x + π) = sin(x) - sin(x) = 0! 노이즈 캔슬링의 원리!",
-    "explanationHtml": "소리를 반대 위상 소리로 지우는 상쇄 간섭입니다."
-  },
-  {
-    "source": "EP.23 기초",
+    "source": "EP.23 하",
     "stemHtml": "주파수가 <code>220 Hz</code>인 음에서 정확히 한 옥타브 높은 음의 주파수는?",
     "choices": [
       "330 Hz",
@@ -218,30 +179,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "음악에서 옥타브는 주파수 <code>2</code>배 관계입니다."
   },
   {
-    "source": "EP.23 기초",
-    "stemHtml": "푸리에(Fourier)의 핵심 아이디어로 올바른 것은?",
+    "source": "EP.23 중",
+    "stemHtml": "주파수가 <code>440 Hz</code>인 음파의 주기 <code>T</code>(한 번 진동하는 데 걸리는 시간)는?",
     "choices": [
-      "모든 복잡한 주기 파동은 단순한 사인파와 코사인파들의 가중합으로 표현할 수 있다",
-      "소리는 직선으로만 이루어져 있다",
-      "사인파는 더할 수 없다",
-      "주파수는 항상 정수이다"
-    ],
-    "answer": 0,
-    "okMsg": "어떤 복잡한 주기 함수든 사인·코사인 기저 파동의 합으로 조립·분해 가능합니다!",
-    "explanationHtml": "음향·통신·이미지 압축(JPEG)·신호처리의 근간입니다."
-  },
-  {
-    "source": "EP.23 기초",
-    "stemHtml": "정현파 <code>0.5 · sin(2π · 100 · t)</code>의 진폭과 주파수는?",
-    "choices": [
-      "진폭 100, 주파수 0.5",
-      "진폭 0.5, 주파수 100 Hz",
-      "진폭 2π, 주파수 100",
-      "진폭 0.5, 주파수 200π"
+      "440초",
+      "1/440초",
+      "2π/440초",
+      "880초"
     ],
     "answer": 1,
-    "okMsg": "앞 계수 0.5가 진폭, 2πt 앞의 100이 주파수(Hz)!",
-    "explanationHtml": "<code>A = 0.5, f = 100 Hz</code>입니다."
+    "okMsg": "주기 T = 1 / f = 1/440초!",
+    "explanationHtml": "1초에 440번 떨리므로 1회 진동 시간은 <code>1/440</code>초입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "홀수 배음 사인파 <code>sin(2πft) + (1/3)sin(6πft) + (1/5)sin(10πft) + ...</code>를 무한히 더하면 어떤 파형에 수렴하는가?",
+    "choices": [
+      "직선 0",
+      "각진 사각파(Square Wave)",
+      "단일 사인파",
+      "원"
+    ],
+    "answer": 1,
+    "okMsg": "부드러운 사인파들을 홀수 배음으로 쌓으면 칼같이 각진 사각파가 탄생합니다!",
+    "explanationHtml": "푸리에 급수의 가장 유명한 시각적 사례입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "똑같은 주파수와 진폭을 가진 두 사인파가 정확히 반 주기(위상 <code>π</code>) 어긋나 더해질 때 일어나는 현상은?",
+    "choices": [
+      "소리가 2배 커진다",
+      "완벽히 상쇄되어 침묵(0)이 된다 (상쇄 간섭)",
+      "한 옥타브 올라간다",
+      "사각파가 된다"
+    ],
+    "answer": 1,
+    "okMsg": "sin(x) + sin(x + π) = sin(x) - sin(x) = 0! 노이즈 캔슬링의 원리!",
+    "explanationHtml": "소리를 반대 위상 소리로 지우는 상쇄 간섭입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "나이퀴스트(Nyquist) 샘플링 정리에 따라 주파수 <code>f</code>인 파동을 왜곡(에일리어싱) 없이 복원하려면 최소 <code>2f</code> 초과의 샘플링이 필요하다. <code>8,000 Hz</code>로 녹음할 때 이론상 복원 가능한 최대 주파수는?",
+    "choices": [
+      "2,000 Hz",
+      "4,000 Hz",
+      "8,000 Hz",
+      "16,000 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "최대 가용 주파수(나이퀴스트 주파수) = 샘플링 주파수의 절반 = 4,000 Hz!",
+    "explanationHtml": "샘플링 주파수 <code>f<sub>s</sub> = 8,000 Hz</code>의 절반인 <code>4,000 Hz</code>를 초과하는 고주파 성분은 저주파로 접혀 왜곡(에일리어싱)됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "두 정현파 <code>sin(2π·100·t)</code>와 <code>sin(2π·104·t)</code>를 동시에 합성해 재생할 때, 소리의 크기가 주기적으로 커졌다 작아지는 맥놀이(Beat)는 1초에 몇 번 발생하는가?",
+    "choices": [
+      "2회",
+      "4회",
+      "102회",
+      "204회"
+    ],
+    "answer": 1,
+    "okMsg": "맥놀이 주파수는 두 주파수의 차 |104 - 100| = 4 Hz(초당 4회)!",
+    "explanationHtml": "삼각함수 합-곱 공식에 의해 포락선 진동수는 두 주파수의 차이 <code>|f₂ - f₁| = |104 - 100| = 4 Hz</code>입니다."
   }
 ];
   </script>

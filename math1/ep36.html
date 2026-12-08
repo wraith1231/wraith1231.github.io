@@ -131,7 +131,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.36 기초",
+    "source": "EP.36 하",
     "stemHtml": "이중적분 <code>∬<sub>R</sub> f(x, y) dA</code> (단, <code>f(x, y) ≥ 0</code>)의 기하학적 의미는?",
     "choices": [
       "곡선 아래의 평면 넓이",
@@ -144,7 +144,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "바닥 직사각형 영역 <code>R</code> 위에 <code>f(x, y)</code> 높이의 기둥들을 쌓아 합친 부피입니다."
   },
   {
-    "source": "EP.36 기초",
+    "source": "EP.36 하",
     "stemHtml": "반복적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>3</sup> 1 dy dx</code>의 값은?",
     "choices": [
       "5",
@@ -157,20 +157,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "안쪽 <code>∫<sub>0</sub><sup>3</sup> 1 dy = 3</code>, 바깥쪽 <code>∫<sub>0</sub><sup>2</sup> 3 dx = 6</code>입니다."
   },
   {
-    "source": "EP.36 기초",
-    "stemHtml": "반복적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>2</sup> (x + y) dy dx</code>의 값은?",
-    "choices": [
-      "2",
-      "3",
-      "4",
-      "6"
-    ],
-    "answer": 1,
-    "okMsg": "안쪽 [xy + y²/2]₀² = 2x + 2 → 바깥쪽 [x² + 2x]₀¹ = 1 + 2 = 3!",
-    "explanationHtml": "안쪽을 <code>y</code>로 적분(<code>x</code>는 상수 취급)하면 <code>2x + 2</code>, 이를 <code>0~1</code>로 <code>x</code> 적분하면 <code>3</code>입니다."
-  },
-  {
-    "source": "EP.36 핵심",
+    "source": "EP.36 하",
     "stemHtml": "직사각형 영역에서 연속함수 <code>f(x, y)</code>의 이중적분 순서를 <code>dy dx</code>에서 <code>dx dy</code>로 바꿔도 결과가 같다는 정리는?",
     "choices": [
       "피타고라스 정리",
@@ -183,33 +170,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "직사각형 영역에서 연속함수는 적분 순서를 자유롭게 바꿀 수 있습니다."
   },
   {
-    "source": "EP.36 핵심",
-    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>3</sup> x·y dy dx</code>처럼 피적분함수가 <code>g(x)·h(y)</code>로 분리될 때의 값은?",
-    "choices": [
-      "6",
-      "9",
-      "12",
-      "18"
-    ],
-    "answer": 1,
-    "okMsg": "(∫₀² x dx) × (∫₀³ y dy) = 2 × (9/2) = 9!",
-    "explanationHtml": "직사각형 영역에서 변수가 곱으로 분리되면 두 일중적분의 곱 <code>[x²/2]₀² · [y²/2]₀³ = 2 × 4.5 = 9</code>로 즉시 계산됩니다."
-  },
-  {
-    "source": "EP.36 기초",
-    "stemHtml": "삼각형 영역 <code>0 ≤ x ≤ 1, 0 ≤ y ≤ x</code> 위의 이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>x</sup> 2 dy dx</code>의 값은?",
-    "choices": [
-      "1/2",
-      "1",
-      "2",
-      "4"
-    ],
-    "answer": 1,
-    "okMsg": "안쪽 ∫₀^x 2 dy = 2x → 바깥쪽 ∫₀¹ 2x dx = [x²]₀¹ = 1!",
-    "explanationHtml": "밑변 삼각형 넓이 <code>1/2</code>에 높이 <code>2</code>를 곱한 <code>1</code>과도 일치합니다."
-  },
-  {
-    "source": "EP.36 핵심",
+    "source": "EP.36 하",
     "stemHtml": "이중적분을 극좌표 <code>(r, θ)</code>로 변환할 때 면적소 <code>dx dy</code>를 바르게 바꾼 식은?",
     "choices": [
       "dr dθ",
@@ -222,20 +183,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "극좌표 미소 부채꼴 조각의 넓이는 <code>r dr dθ</code>입니다. <code>r</code>을 빼먹는 것이 최다 실수입니다!"
   },
   {
-    "source": "EP.36 기초",
-    "stemHtml": "극좌표 이중적분으로 반지름 <code>R = 3</code>인 원의 넓이 <code>∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>3</sup> r dr dθ</code>를 구하면?",
-    "choices": [
-      "3π",
-      "6π",
-      "9π",
-      "18π"
-    ],
-    "answer": 2,
-    "okMsg": "안쪽 [r²/2]₀³ = 9/2 → 바깥쪽 (9/2)·2π = 9π!",
-    "explanationHtml": "원의 넓이 공식 <code>πR² = 9π</code>가 이중적분에서 그대로 증명됩니다."
-  },
-  {
-    "source": "EP.36 기초",
+    "source": "EP.36 하",
     "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>4</sup> 1 dz dy dx</code>의 값은?",
     "choices": [
       "9",
@@ -248,147 +196,199 @@ window.QUIZ_POOL = [
     "explanationHtml": "안쪽부터 차례대로 <code>4 → 12 → 24</code>로 계산됩니다."
   },
   {
-    "source": "EP.36 기초",
-    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> (x + y + z) dz dy dx</code>의 값은?",
+    "source": "EP.36 중",
+    "stemHtml": "반복적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>2</sup> (x + y) dy dx</code>의 값은?",
     "choices": [
-      "1",
-      "3/2",
       "2",
-      "3"
-    ],
-    "answer": 1,
-    "okMsg": "대칭성에 의해 ∫x + ∫y + ∫z = 1/2 + 1/2 + 1/2 = 3/2!",
-    "explanationHtml": "각 항의 적분이 모두 <code>1/2</code>이므로 합은 <code>3/2</code>입니다."
-  },
-  {
-    "source": "총정리 · EP.01 기초",
-    "stemHtml": "방정식 <code>-3(x - 4) + 2x = 5</code>의 해는?",
-    "choices": [
-      "x = -7",
-      "x = 3",
-      "x = 7",
-      "x = 17"
-    ],
-    "answer": 2,
-    "okMsg": "-3x + 12 + 2x = 5 → -x = -7 → x = 7!",
-    "explanationHtml": "전개하면 <code>-3x + 12 + 2x = 5</code> → <code>-x + 12 = 5</code> → <code>-x = -7</code> → <code>x = 7</code>."
-  },
-  {
-    "source": "총정리 · 교재 p.16 예제 7(1)",
-    "stemHtml": "<code>⁵√(a²) × ³√a</code>를 분수 지수로 간단히 하면? (<code>a &gt; 0</code>)",
-    "choices": [
-      "a^(3/8)",
-      "a^(11/15)",
-      "a^(2/15)",
-      "a^(7/15)"
-    ],
-    "answer": 1,
-    "okMsg": "a^(2/5) × a^(1/3) = a^(6/15 + 5/15) = a^(11/15)!",
-    "explanationHtml": "<code>2/5 + 1/3 = 11/15</code>이므로 <code>a<sup>11/15</sup></code>입니다."
-  },
-  {
-    "source": "총정리 · 교재 p.33 예제 1(2)",
-    "stemHtml": "이차방정식 <code>2x² - x - 1 = 0</code>의 두 근은?",
-    "choices": [
-      "-1, 1/2",
-      "-1/2, 1",
-      "1/2, 1",
-      "-1/2, -1"
-    ],
-    "answer": 1,
-    "okMsg": "(2x + 1)(x - 1) = 0 → x = -1/2 또는 1!",
-    "explanationHtml": "크로스 인수분해하면 <code>(2x + 1)(x - 1) = 0</code>입니다."
-  },
-  {
-    "source": "총정리 · 교재 p.45 예제 1",
-    "stemHtml": "예각 <code>A</code>에 대해 <code>sin A = 3/4</code>일 때 <code>cos A</code>는?",
-    "choices": [
-      "1/4",
-      "√7/4",
-      "√5/4",
-      "3/√7"
-    ],
-    "answer": 1,
-    "okMsg": "cos A = √(1 - 9/16) = √7/4!",
-    "explanationHtml": "<code>sin²A + cos²A = 1</code>에서 <code>cos A = √(7/16) = √7/4</code>."
-  },
-  {
-    "source": "총정리 · 교재 p.54 연습 18(2)",
-    "stemHtml": "<code>log₃ √3 - log₃(3√3)</code>의 값은?",
-    "choices": [
-      "-1",
-      "0",
-      "1",
-      "-2"
-    ],
-    "answer": 0,
-    "okMsg": "log₃(√3 / (3√3)) = log₃(1/3) = -1!",
-    "explanationHtml": "로그의 뺄셈은 진수의 나눗셈이므로 <code>log₃(3⁻¹) = -1</code>."
-  },
-  {
-    "source": "총정리 · EP.20 기초",
-    "stemHtml": "<code>1</code>부터 <code>100</code>까지의 자연수의 합 <code>1 + 2 + ... + 100</code>은?",
-    "choices": [
-      "4950",
-      "5000",
-      "5050",
-      "5100"
-    ],
-    "answer": 2,
-    "okMsg": "가우스의 합: 100 × (1 + 100) / 2 = 5050!",
-    "explanationHtml": "등차수열의 합 공식 <code>S<sub>100</sub> = 100(1 + 100)/2 = 5050</code>입니다."
-  },
-  {
-    "source": "총정리 · EP.25 핵심",
-    "stemHtml": "삼각함수 핵심 극한 <code>lim<sub>x→0</sub> (sin x) / x</code>의 값은? (단, <code>x</code>는 라디안)",
-    "choices": [
-      "0",
-      "1",
-      "π",
-      "∞"
-    ],
-    "answer": 1,
-    "okMsg": "라디안에서 아주 작은 각은 sin x ≈ x이므로 극한값은 1!",
-    "explanationHtml": "미적분학의 기본 극한 <code>lim<sub>x→0</sub> (sin x)/x = 1</code>입니다."
-  },
-  {
-    "source": "총정리 · EP.29 핵심",
-    "stemHtml": "합성함수 <code>y = f(g(x))</code>의 미분 공식(연쇄법칙)은?",
-    "choices": [
-      "f'(g'(x))",
-      "f'(g(x)) · g'(x)",
-      "f'(x) · g'(x)",
-      "f'(g(x)) + g'(x)"
-    ],
-    "answer": 1,
-    "okMsg": "겉미분 × 속미분! 바깥 껍질 먼저 미분하고 안쪽 알맹이 미분을 곱한다!",
-    "explanationHtml": "<code>[f(g(x))]' = f'(g(x)) · g'(x)</code>입니다. 딥러닝 역전파의 핵심 원리이기도 합니다."
-  },
-  {
-    "source": "총정리 · EP.31 기초",
-    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>2</sup> 3x² dx</code>의 값은?",
-    "choices": [
+      "3",
       "4",
-      "6",
-      "8",
-      "12"
+      "6"
     ],
-    "answer": 2,
-    "okMsg": "[x³]₀² = 2³ - 0³ = 8!",
-    "explanationHtml": "미적분학 기본정리: <code>F(2) - F(0) = 8 - 0 = 8</code>입니다."
+    "answer": 1,
+    "okMsg": "안쪽 [xy + y²/2]₀² = 2x + 2 → 바깥쪽 [x² + 2x]₀¹ = 1 + 2 = 3!",
+    "explanationHtml": "안쪽을 <code>y</code>로 적분(<code>x</code>는 상수 취급)하면 <code>2x + 2</code>, 이를 <code>0~1</code>로 <code>x</code> 적분하면 <code>3</code>입니다."
   },
   {
-    "source": "총정리 · EP.35 핵심",
-    "stemHtml": "함수 <code>f(x, y)</code>의 기울기 벡터(Gradient) <code>∇f</code>의 정의와 기하학적 의미는?",
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>3</sup> x·y dy dx</code>처럼 피적분함수가 <code>g(x)·h(y)</code>로 분리될 때의 값은?",
     "choices": [
-      "(∂f/∂x, ∂f/∂y), 함숫값이 가장 가파르게 증가하는 방향",
-      "(∂f/∂x, ∂f/∂y), 함숫값이 가장 가파르게 감소하는 방향",
-      "∂f/∂x + ∂f/∂y, 스칼라 값",
-      "(∂²f/∂x², ∂²f/∂y²), 곡률"
+      "6",
+      "9",
+      "12",
+      "18"
+    ],
+    "answer": 1,
+    "okMsg": "(∫₀² x dx) × (∫₀³ y dy) = 2 × (9/2) = 9!",
+    "explanationHtml": "직사각형 영역에서 변수가 곱으로 분리되면 두 일중적분의 곱 <code>[x²/2]₀² · [y²/2]₀³ = 2 × 4.5 = 9</code>로 즉시 계산됩니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "극좌표 이중적분으로 반지름 <code>R = 3</code>인 원의 넓이 <code>∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>3</sup> r dr dθ</code>를 구하면?",
+    "choices": [
+      "3π",
+      "6π",
+      "9π",
+      "18π"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 [r²/2]₀³ = 9/2 → 바깥쪽 (9/2)·2π = 9π!",
+    "explanationHtml": "원의 넓이 공식 <code>πR² = 9π</code>가 이중적분에서 그대로 증명됩니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼각형 영역 <code>D: 0 ≤ x ≤ 1, 0 ≤ y ≤ x</code> 위에서의 이중적분 <code>∬<sub>D</sub> x·y dA</code>의 값은?",
+    "choices": [
+      "1/12",
+      "1/8",
+      "1/6",
+      "1/4"
+    ],
+    "answer": 1,
+    "okMsg": "∫₀¹ (x³/2) dx = [x⁴/8]₀¹ = 1/8!",
+    "explanationHtml": "안쪽 <code>y</code>적분은 <code>∫<sub>0</sub><sup>x</sup> xy dy = x³/2</code>이고, 바깥쪽 <code>x</code>적분은 <code>∫<sub>0</sub><sup>1</sup> (x³/2) dx = [x⁴/8]<sub>0</sub><sup>1</sup> = 1/8</code>입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "반지름이 <code>2</code>인 원판 <code>D: x² + y² ≤ 4</code> 위에서 극좌표로 계산한 이중적분 <code>∬<sub>D</sub> (x² + y²) dA</code>의 값은?",
+    "choices": [
+      "4π",
+      "8π",
+      "12π",
+      "16π"
+    ],
+    "answer": 1,
+    "okMsg": "∫₀²π ∫₀² r² · r dr dθ = 2π · [r⁴/4]₀² = 8π!",
+    "explanationHtml": "극좌표에서 <code>x² + y² = r²</code>, <code>dA = r dr dθ</code>이므로 <code>∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>2</sup> r³ dr dθ = 2π · (16/4) = 8π</code>입니다."
+  },
+  {
+    "source": "EP.02 하 · 교재 p.9 예제 1",
+    "stemHtml": "다음 중 수학에서 <strong>집합</strong>이 되는 것은?",
+    "choices": [
+      "나쁜 사람들의 모임",
+      "머리 좋은 사람들의 모임",
+      "IQ 150 이상인 사람들의 모임",
+      "운동 잘 하는 사람들의 모임"
+    ],
+    "answer": 2,
+    "okMsg": "기준이 객관적이고 분명한 모임만 집합!",
+    "explanationHtml": "'IQ 150 이상'은 수치 기준이 분명하므로 집합이지만, 나머지는 주관적이어서 집합이 아닙니다."
+  },
+  {
+    "source": "EP.09 하 · 교재 p.33 예제 1(1)",
+    "stemHtml": "이차방정식 <code>x² + 2x - 15 = 0</code>의 두 근은?",
+    "choices": [
+      "-5, 3",
+      "-3, 5",
+      "-5, -3",
+      "3, 5"
     ],
     "answer": 0,
-    "okMsg": "그래디언트 ∇f = (f_x, f_y)는 언덕이 가장 가파르게 올라가는 방향!",
-    "explanationHtml": "따라서 손실을 줄이려면 그래디언트의 <strong>반대 방향(-∇f)</strong>으로 내려가야 합니다."
+    "okMsg": "(x + 5)(x - 3) = 0 → x = -5 또는 3!",
+    "explanationHtml": "인수분해하면 <code>(x + 5)(x - 3) = 0</code>입니다."
+  },
+  {
+    "source": "EP.14 하 · 교재 p.43 개념",
+    "stemHtml": "<code>sin(π/3)</code>과 <code>cos(π/6)</code>의 값은 각각?",
+    "choices": [
+      "1/2, 1/2",
+      "√3/2, √3/2",
+      "√2/2, √2/2",
+      "√3/2, 1/2"
+    ],
+    "answer": 1,
+    "okMsg": "sin 60° = √3/2, cos 30° = √3/2!",
+    "explanationHtml": "특수각 표에서 <code>sin(π/3) = √3/2</code>, <code>cos(π/6) = √3/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "도함수 <code>f'(x)</code>의 정확한 극한 정의는?",
+    "choices": [
+      "lim_{h→0} [f(x + h) - f(x)] / h",
+      "lim_{h→∞} [f(x + h) - f(x)] / h",
+      "[f(x + 1) - f(x)] / 1",
+      "lim_{h→0} [f(x + h) + f(x)] / h"
+    ],
+    "answer": 0,
+    "okMsg": "간격 h를 0으로 줄일 때 평균변화율의 극한!",
+    "explanationHtml": "순간변화율(접선의 기울기)인 도함수는 <code>lim<sub>h→0</sub> [f(x + h) - f(x)] / h</code>로 정의됩니다."
+  },
+  {
+    "source": "EP.31 하",
+    "stemHtml": "부정적분 <code>∫ 3x² dx</code>의 결과는? (단, <code>C</code>는 적분상수)",
+    "choices": [
+      "x³ + C",
+      "6x + C",
+      "3x³ + C",
+      "x² + C"
+    ],
+    "answer": 0,
+    "okMsg": "미분해서 3x²이 되는 원시함수: x³ + C!",
+    "explanationHtml": "지수에 1을 더하고 그 수로 나누면 <code>3·(x³/3) + C = x³ + C</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "이차함수 <code>y = -x² + 6x + m</code>의 최댓값이 <code>5</code>일 때 상수 <code>m</code>은?",
+    "choices": [
+      "-4",
+      "4",
+      "14",
+      "-14"
+    ],
+    "answer": 0,
+    "okMsg": "-(x - 3)² + 9 + m → 9 + m = 5 → m = -4!",
+    "explanationHtml": "<code>x = 3</code>일 때 최댓값 <code>-9 + 18 + m = 9 + m = 5</code>이므로 <code>m = -4</code>."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "등비수열에서 <code>a<sub>2</sub> = 6</code>, <code>a<sub>5</sub> = 48</code>일 때 공비 <code>r</code>은?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "a_5 / a_2 = r³ = 8 → r = 2!",
+    "explanationHtml": "<code>a<sub>5</sub> / a<sub>2</sub> = r<sup>3</sup> = 48 / 6 = 8</code>이므로 실수 공비 <code>r = 2</code>입니다."
+  },
+  {
+    "source": "EP.32 중",
+    "stemHtml": "분모의 미분이 분자에 있는 <code>∫ (2x) / (x² + 5) dx</code>의 결과는?",
+    "choices": [
+      "ln(x² + 5) + C",
+      "2 ln(x² + 5) + C",
+      "1 / (x² + 5)² + C",
+      "x² + 5 + C"
+    ],
+    "answer": 0,
+    "okMsg": "∫ [f'(x)/f(x)] dx = ln |f(x)| + C!",
+    "explanationHtml": "<code>u = x² + 5</code>이면 <code>du = 2x dx</code>이므로 <code>∫ (1/u) du = ln(x² + 5) + C</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "시그모이드 함수 <code>σ(x) = 1 / (1 + e<sup>-x</sup>)</code>의 도함수 <code>σ'(x)</code>를 간단히 나타내면?",
+    "choices": [
+      "σ(x)[1 - σ(x)]",
+      "1 - σ(x)",
+      "σ(x)²",
+      "-σ(x)[1 - σ(x)]"
+    ],
+    "answer": 0,
+    "okMsg": "머신러닝 필수 공식: σ'(x) = σ(x)(1 - σ(x))!",
+    "explanationHtml": "<code>(1 + e<sup>-x</sup>)<sup>-1</sup></code>을 연쇄법칙으로 미분하면 <code>e<sup>-x</sup>/(1 + e<sup>-x</sup>)² = σ(x)(1 - σ(x))</code>입니다."
+  },
+  {
+    "source": "EP.35 상",
+    "stemHtml": "이변수함수 <code>f(x, y) = x²y + e<sup>xy</sup></code>에서 혼합 이계 편미분계수 <code>f<sub>xy</sub>(1, 0)</code>의 값은?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "f_x = 2xy + y·e^(xy) → f_xy = 2x + (1 + xy)e^(xy) → f_xy(1, 0) = 2 + 1 = 3!",
+    "explanationHtml": "<code>f<sub>x</sub> = 2xy + y e<sup>xy</sup></code>를 다시 <code>y</code>로 편미분하면 <code>f<sub>xy</sub> = 2x + e<sup>xy</sup> + xy e<sup>xy</sup></code>입니다. <code>(1, 0)</code>을 대입하면 <code>2 + 1 + 0 = 3</code>입니다."
   }
 ];
   </script>

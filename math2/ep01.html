@@ -156,7 +156,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "프로그래밍에서 수학 공식을 함수(<code>def</code>)로 추상화할 때 가장 큰 장점은?",
     "choices": [
       "공식을 외울 필요가 전혀 없다",
@@ -169,7 +169,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "반복 계산을 하나의 함수 블록으로 묶어 두면 다양한 입력에 대한 패턴을 즉시 실험할 수 있습니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "함수 <code>def reach(coal, wind): return coal * 12 - wind * 3</code>에서 <code>reach(10, 4)</code>의 반환값은?",
     "choices": [
       "96",
@@ -182,20 +182,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>coal = 10, wind = 4</code>를 대입하면 <code>120 - 12 = 108</code>입니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "모든 부표 좌표 <code>(x, y)</code>가 <code>(x + 3, y - 2)</code>로 교란되었을 때, 원래 좌표를 복원하는 역함수 코드는?",
-    "choices": [
-      "return (x + 3, y - 2)",
-      "return (x - 3, y + 2)",
-      "return (x - 3, y - 2)",
-      "return (x + 3, y + 2)"
-    ],
-    "answer": 1,
-    "okMsg": "+3을 되돌리려면 -3, -2를 되돌리려면 +2!",
-    "explanationHtml": "교란의 정반대 연산인 <code>(x - 3, y + 2)</code>를 적용하면 원래 좌표가 복원됩니다."
-  },
-  {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "교란된 좌표가 <code>(17, 24)</code>일 때 복원 함수 <code>decode(x, y) = (x - 3, y + 2)</code>를 통과한 결과는?",
     "choices": [
       "(14, 26)",
@@ -208,7 +195,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>17 - 3 = 14</code>, <code>24 + 2 = 26</code>이므로 <code>(14, 26)</code>입니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "파이썬에서 함수 <code>f</code>를 좌표 리스트 <code>pts</code>의 모든 원소에 일괄 적용하는 올바른 리스트 컴프리헨션은?",
     "choices": [
       "[f(p) for p in pts]",
@@ -221,7 +208,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "리스트 컴프리헨션 <code>[f(p) for p in pts]</code>로 데이터를 한 번에 변환합니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 하",
     "stemHtml": "함수 파이프라인의 기본 흐름 3단계로 옳은 것은?",
     "choices": [
       "출력 → 규칙 → 입력",
@@ -234,7 +221,20 @@ window.QUIZ_POOL = [
     "explanationHtml": "수학 함수와 프로그래밍 함수 모두 입력을 규칙에 따라 출력으로 매핑합니다."
   },
   {
-    "source": "EP.01 기초",
+    "source": "EP.01 중",
+    "stemHtml": "모든 부표 좌표 <code>(x, y)</code>가 <code>(x + 3, y - 2)</code>로 교란되었을 때, 원래 좌표를 복원하는 역함수 코드는?",
+    "choices": [
+      "return (x + 3, y - 2)",
+      "return (x - 3, y + 2)",
+      "return (x - 3, y - 2)",
+      "return (x + 3, y + 2)"
+    ],
+    "answer": 1,
+    "okMsg": "+3을 되돌리려면 -3, -2를 되돌리려면 +2!",
+    "explanationHtml": "교란의 정반대 연산인 <code>(x - 3, y + 2)</code>를 적용하면 원래 좌표가 복원됩니다."
+  },
+  {
+    "source": "EP.01 중",
     "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x - 3</code>일 때 <code>f(g(5))</code>의 값은?",
     "choices": [
       "3",
@@ -247,43 +247,43 @@ window.QUIZ_POOL = [
     "explanationHtml": "합성 함수 호출은 안쪽 <code>g(5) = 2</code>를 먼저 계산한 뒤 <code>f(2) = 5</code>를 구합니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "수학을 코드로 실험할 때 가장 효과적인 검증 습관은?",
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 2x - 1</code>, <code>g(x) = x²</code>일 때, 파이썬 리스트 컴프리헨션 <code>[f(g(x)) for x in [-2, 0, 3]]</code>의 실행 결과는?",
     "choices": [
-      "복잡한 식을 한 번에 100줄 작성한다",
-      "작은 입력값으로 손계산 결과와 코드 출력을 교차 검증한다",
-      "오차가 나면 무시한다",
-      "함수를 쓰지 않고 매번 복사한다"
-    ],
-    "answer": 1,
-    "okMsg": "쉬운 숫자 손계산과 코드 결과를 비교해 검산하는 습관이 버그를 막아 줍니다!",
-    "explanationHtml": "작은 테스트 케이스로 손계산과 코드 출력을 대조하면 수식·구현 오류를 즉시 잡을 수 있습니다."
-  },
-  {
-    "source": "EP.01 기초",
-    "stemHtml": "<code>def linear(x): return 3 * x - 4</code>에서 <code>[linear(x) for x in [0, 1, 2]]</code>의 결과는?",
-    "choices": [
-      "[-4, -1, 2]",
-      "[0, 3, 6]",
-      "[-4, 1, 2]",
-      "[4, 1, -2]"
+      "[7, -1, 17]",
+      "[-9, -1, 17]",
+      "[25, 1, 25]",
+      "[7, 1, 17]"
     ],
     "answer": 0,
-    "okMsg": "x=0→-4, x=1→-1, x=2→2!",
-    "explanationHtml": "각 <code>x</code>를 대입하면 <code>-4, -1, 2</code>입니다."
+    "okMsg": "g(-2)=4 → f(4)=7, g(0)=0 → f(0)=-1, g(3)=9 → f(9)=17!",
+    "explanationHtml": "각 원소를 <code>g(x) = x²</code>에 먼저 통과시키면 <code>[4, 0, 9]</code>이고, 이를 <code>f(x) = 2x - 1</code>에 넣으면 <code>[7, -1, 17]</code>입니다."
   },
   {
-    "source": "EP.01 기초",
-    "stemHtml": "복잡한 물리 문제를 코드로 모델링할 때, 작은 함수 여러 개로 나누어 조합하는 기법을 무엇이라 하는가?",
+    "source": "EP.01 상",
+    "stemHtml": "부표 교란 함수가 <code>encode(x, y) = (2x + 3, -y + 5)</code>일 때, 교란된 좌표 <code>(11, 2)</code>를 원래 좌표로 복원하는 역함수 <code>decode(11, 2)</code>의 결과는?",
     "choices": [
-      "추상화와 모듈화",
-      "강제 형변환",
-      "하드코딩",
-      "무한 루프"
+      "(4, 3)",
+      "(4, -3)",
+      "(7, 3)",
+      "(25, 3)"
     ],
     "answer": 0,
-    "okMsg": "기능별 작은 함수로 추상화·모듈화하면 재사용과 디버깅이 쉬워집니다!",
-    "explanationHtml": "벡터 연산, 변환, 시뮬레이션 등을 작은 함수로 추상화해 조립합니다."
+    "okMsg": "2x + 3 = 11 → x = 4, -y + 5 = 2 → y = 3이므로 (4, 3)!",
+    "explanationHtml": "역함수는 <code>decode(u, v) = ((u - 3)/2, 5 - v)</code>입니다. <code>(11, 2)</code>를 대입하면 <code>((11 - 3)/2, 5 - 2) = (4, 3)</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "두 함수 <code>f(x) = 3x + 2</code>와 <code>g(x) = (x - 2) / 3</code>을 합성한 <code>f(g(x))</code>와 <code>g(f(x))</code>가 모든 실수 <code>x</code>에 대해 반환하는 값은?",
+    "choices": [
+      "둘 다 0",
+      "둘 다 1",
+      "둘 다 x (항등함수)",
+      "f(g(x)) = x, g(f(x)) = 3x"
+    ],
+    "answer": 2,
+    "okMsg": "서로 역함수 관계이므로 어느 순서로 합성해도 입력 x가 그대로 반환됩니다!",
+    "explanationHtml": "<code>f(g(x)) = 3((x - 2)/3) + 2 = x</code>이고 <code>g(f(x)) = ((3x + 2) - 2)/3 = x</code>이므로 둘 다 항등함수 <code>x</code>입니다."
   }
 ];
   </script>

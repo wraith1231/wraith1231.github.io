@@ -133,7 +133,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.33 핵심",
+    "source": "EP.33 하",
     "stemHtml": "부분적분법 공식 <code>∫ u dv</code>로 올바른 것은?",
     "choices": [
       "u·v + ∫ v du",
@@ -146,7 +146,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "곱의 미분법 <code>(uv)' = u'v + uv'</code>의 양변을 적분해 이항하면 <code>∫ u dv = uv - ∫ v du</code>입니다."
   },
   {
-    "source": "EP.33 핵심",
+    "source": "EP.33 하",
     "stemHtml": "부분적분에서 미분할 함수 <code>u</code>를 고르는 우선순위 기억법은?",
     "choices": [
       "지삼다로",
@@ -159,7 +159,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "로그·다항함수는 미분할수록 단순해지고, 삼각·지수함수는 적분해도 형태가 유지되므로 <strong>로다삼지</strong> 순서를 씁니다."
   },
   {
-    "source": "EP.33 기초",
+    "source": "EP.33 하",
     "stemHtml": "<code>∫ x·e<sup>x</sup> dx</code>를 부분적분할 때 <code>u</code>와 <code>dv</code>로 가장 알맞은 선택은?",
     "choices": [
       "u = e^x, dv = x dx",
@@ -172,7 +172,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>u = x</code>로 잡으면 <code>du = dx</code>로 차수가 사라집니다."
   },
   {
-    "source": "EP.33 기초",
+    "source": "EP.33 하",
     "stemHtml": "부분적분으로 <code>∫ x·e<sup>x</sup> dx</code>를 계산한 결과는?",
     "choices": [
       "x·e^x + e^x + C",
@@ -185,7 +185,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>uv - ∫ v du = xe<sup>x</sup> - ∫ e<sup>x</sup> dx = xe<sup>x</sup> - e<sup>x</sup> + C</code>입니다."
   },
   {
-    "source": "EP.33 핵심",
+    "source": "EP.33 하",
     "stemHtml": "부분적분으로 <code>∫ ln x dx</code>를 계산한 결과는?",
     "choices": [
       "1/x + C",
@@ -198,7 +198,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "숨어 있는 <code>1</code>을 <code>dv</code>로 두면 <code>x ln x - ∫ x·(1/x) dx = x ln x - x + C</code>입니다."
   },
   {
-    "source": "EP.33 기초",
+    "source": "EP.33 중",
     "stemHtml": "<code>∫ x·cos x dx</code>를 부분적분으로 계산하면?",
     "choices": [
       "x sin x + cos x + C",
@@ -211,33 +211,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>-∫ sin x dx = -(-cos x) = +cos x</code> 부호에 주의하세요!"
   },
   {
-    "source": "EP.33 기초",
-    "stemHtml": "<code>∫ x·sin x dx</code>를 부분적분으로 계산하면?",
-    "choices": [
-      "x cos x + sin x + C",
-      "-x cos x + sin x + C",
-      "-x cos x - sin x + C",
-      "x cos x - sin x + C"
-    ],
-    "answer": 1,
-    "okMsg": "u = x, dv = sin x dx → -x cos x - ∫(-cos x) dx = -x cos x + sin x + C!",
-    "explanationHtml": "<code>v = -cos x</code>이므로 <code>-x cos x + ∫ cos x dx = -x cos x + sin x + C</code>입니다."
-  },
-  {
-    "source": "EP.33 핵심",
-    "stemHtml": "<code>∫ e<sup>x</sup> sin x dx</code>처럼 부분적분을 두 번 하면 원래 적분 <code>I</code>가 다시 나타나는 유형의 해법은?",
-    "choices": [
-      "무한히 계속 적분한다",
-      "우변의 -I를 좌변으로 이항해 2I = ... 로 푼다",
-      "치환적분으로 바꾼다",
-      "적분이 불가능하다"
-    ],
-    "answer": 1,
-    "okMsg": "순환 부분적분(부메랑 기법): -I를 좌변으로 넘겨 2I를 만든 뒤 2로 나누기!",
-    "explanationHtml": "두 번 부분적분하면 <code>I = e<sup>x</sup>(sin x - cos x) - I</code>가 되어 <code>I = (1/2)e<sup>x</sup>(sin x - cos x) + C</code>로 풀립니다."
-  },
-  {
-    "source": "EP.33 기초",
+    "source": "EP.33 중",
     "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> x·e<sup>x</sup> dx</code>의 값은?",
     "choices": [
       "0",
@@ -250,7 +224,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(1 - 1)e<sup>1</sup> - (0 - 1)e<sup>0</sup> = 0 - (-1) = 1</code>입니다."
   },
   {
-    "source": "EP.33 기초",
+    "source": "EP.33 중",
     "stemHtml": "정적분 <code>∫<sub>1</sub><sup>e</sup> ln x dx</code>의 값은?",
     "choices": [
       "0",
@@ -261,6 +235,32 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "[x ln x - x]₁ᵉ = (e·1 - e) - (1·0 - 1) = 0 - (-1) = 1!",
     "explanationHtml": "<code>(e - e) - (0 - 1) = 1</code>로 놀랍게도 딱 <code>1</code>이 나옵니다!"
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "부분적분을 두 번 적용해 구한 부정적분 <code>∫ e<sup>x</sup> sin x dx</code>의 결과는? (단, <code>C</code>는 적분상수)",
+    "choices": [
+      "(1/2)e^x(sin x - cos x) + C",
+      "(1/2)e^x(sin x + cos x) + C",
+      "e^x(sin x - cos x) + C",
+      "(1/2)e^x(cos x - sin x) + C"
+    ],
+    "answer": 0,
+    "okMsg": "2I = e^x(sin x - cos x)이므로 I = (1/2)e^x(sin x - cos x) + C!",
+    "explanationHtml": "부분적분을 두 번 수행하면 <code>I = e<sup>x</sup> sin x - e<sup>x</sup> cos x - I</code>가 되어 <code>2I = e<sup>x</sup>(sin x - cos x)</code>, 즉 <code>I = (1/2)e<sup>x</sup>(sin x - cos x) + C</code>입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "정적분 <code>∫<sub>1</sub><sup>e</sup> x · ln x dx</code>의 값은?",
+    "choices": [
+      "(e² - 1) / 4",
+      "(e² + 1) / 4",
+      "e² / 2",
+      "(e² + 1) / 2"
+    ],
+    "answer": 1,
+    "okMsg": "[(x²/2) ln x]₁ᵉ - ∫₁ᵉ (x/2) dx = e²/2 - (e²/4 - 1/4) = (e² + 1)/4!",
+    "explanationHtml": "<code>u = ln x, dv = x dx</code>로 부분적분하면 <code>[(x²/2) ln x]<sub>1</sub><sup>e</sup> - [x²/4]<sub>1</sub><sup>e</sup> = e²/2 - (e²/4 - 1/4) = (e² + 1)/4</code>입니다."
   }
 ];
   </script>

@@ -137,7 +137,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "2차원 벡터 <code>u = (2, 6)</code>와 <code>v = (4, -2)</code>의 합 <code>u + v</code>는?",
     "choices": [
       "(6, 4)",
@@ -150,7 +150,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "벡터 덧셈은 같은 자리 성분끼리 더합니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>v = (2, -5)</code>에 스칼라 <code>3</code>을 곱한 <code>3·v</code>는?",
     "choices": [
       "(5, -2)",
@@ -163,7 +163,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "스칼라배 <code>s·(x, y) = (sx, sy)</code>입니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>v = (3, -4)</code>에 스칼라 <code>-1</code>을 곱하면 기하학적으로 어떻게 변하는가?",
     "choices": [
       "길이가 0이 된다",
@@ -176,20 +176,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>-1·(3, -4) = (-3, 4)</code>로 원점 대칭인 반대 방향 화살표가 됩니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "출발점 <code>P = (3, 1)</code>에서 도착점 <code>M = (7, 4)</code>로 향하는 변위 벡터 <code>M - P</code>는?",
-    "choices": [
-      "(10, 5)",
-      "(4, 3)",
-      "(-4, -3)",
-      "(3, 4)"
-    ],
-    "answer": 1,
-    "okMsg": "도착점 - 출발점 = (7 - 3, 4 - 1) = (4, 3)!",
-    "explanationHtml": "변위 벡터는 항상 <code>도착점 - 출발점</code>으로 계산합니다."
-  },
-  {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>(4, 3)</code>의 길이(노름)는?",
     "choices": [
       "5",
@@ -202,20 +189,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "피타고라스 정리로 <code>√(16 + 9) = 5</code>입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "두 점 <code>P = (3, 1)</code>과 <code>Q = (-2, 13)</code> 사이의 직선 거리는?",
-    "choices": [
-      "12",
-      "13",
-      "15",
-      "17"
-    ],
-    "answer": 1,
-    "okMsg": "Q - P = (-5, 12) → √(25 + 144) = √169 = 13!",
-    "explanationHtml": "변위 벡터 <code>(-5, 12)</code>의 길이는 <code>√(25 + 144) = 13</code>입니다."
-  },
-  {
-    "source": "EP.02 기초",
+    "source": "EP.02 하",
     "stemHtml": "벡터 <code>u</code>와 <code>v</code>의 덧셈을 기하학적으로 그리는 방법은?",
     "choices": [
       "두 화살표의 시작점을 겹쳐 끝점끼리 잇는다",
@@ -228,20 +202,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "이동 화살표를 차례대로 이어 붙였을 때 처음 출발점에서 마지막 도착점까지 이은 화살표가 합벡터입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "파이썬에서 2D 벡터 길이 함수 <code>length(v)</code>로 올바른 것은?",
+    "source": "EP.02 중",
+    "stemHtml": "출발점 <code>P = (3, 1)</code>에서 도착점 <code>M = (7, 4)</code>로 향하는 변위 벡터 <code>M - P</code>는?",
     "choices": [
-      "sqrt(v[0] + v[1])",
-      "sqrt(v[0]**2 + v[1]**2)",
-      "v[0]**2 + v[1]**2",
-      "abs(v[0]) + abs(v[1])"
+      "(10, 5)",
+      "(4, 3)",
+      "(-4, -3)",
+      "(3, 4)"
     ],
     "answer": 1,
-    "okMsg": "각 성분을 제곱해 더한 뒤 제곱근을 씌웁니다!",
-    "explanationHtml": "유클리드 거리는 <code>sqrt(v[0]**2 + v[1]**2)</code>입니다."
+    "okMsg": "도착점 - 출발점 = (7 - 3, 4 - 1) = (4, 3)!",
+    "explanationHtml": "변위 벡터는 항상 <code>도착점 - 출발점</code>으로 계산합니다."
   },
   {
-    "source": "EP.02 기초",
+    "source": "EP.02 중",
+    "stemHtml": "두 점 <code>P = (3, 1)</code>과 <code>Q = (-2, 13)</code> 사이의 직선 거리는?",
+    "choices": [
+      "12",
+      "13",
+      "15",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "Q - P = (-5, 12) → √(25 + 144) = √169 = 13!",
+    "explanationHtml": "변위 벡터 <code>(-5, 12)</code>의 길이는 <code>√(25 + 144) = 13</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
     "stemHtml": "길이가 <code>1</code>인 벡터를 무엇이라 하며, 벡터 <code>v = (3, 4)</code>와 같은 방향의 단위벡터는?",
     "choices": [
       "영벡터, (0, 0)",
@@ -254,17 +241,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "단위벡터는 <code>v / |v| = (0.6, 0.8)</code>입니다."
   },
   {
-    "source": "EP.02 기초",
-    "stemHtml": "벡터 <code>(a, b)</code>에 <code>0</code>을 스칼라배하면 나오는 벡터는?",
+    "source": "EP.02 상",
+    "stemHtml": "비행선이 방향벡터 <code>u = (6, 8)</code> 방향으로 총 이동 거리 <code>15</code>만큼 비행했을 때, 실제 변위 벡터는?",
     "choices": [
-      "(1, 1)",
-      "(0, 0) 영벡터",
-      "(a, 0)",
-      "정의되지 않는다"
+      "(9, 12)",
+      "(10, 12)",
+      "(12, 9)",
+      "(6, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "|u| = 10 → 단위벡터 (0.6, 0.8)에 거리 15를 곱하면 (9, 12)!",
+    "explanationHtml": "<code>u = (6, 8)</code>의 길이는 <code>√(36 + 64) = 10</code>입니다. 단위벡터 <code>(0.6, 0.8)</code>에 스칼라 <code>15</code>를 곱하면 <code>(9, 12)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "세 벡터 <code>a = (2, -1)</code>, <code>b = (-1, 3)</code>, <code>c = (4, 3)</code>에 대해 선형결합 <code>x·a + y·b = c</code>를 만족하는 <code>(x, y)</code>는?",
+    "choices": [
+      "(2, 1)",
+      "(3, 2)",
+      "(2, 3)",
+      "(4, 2)"
     ],
     "answer": 1,
-    "okMsg": "0·(a, b) = (0, 0) 영벡터!",
-    "explanationHtml": "크기가 0인 영벡터 <code>(0, 0)</code>이 됩니다."
+    "okMsg": "2x - y = 4, -x + 3y = 3을 연립하면 x = 3, y = 2!",
+    "explanationHtml": "성분별로 세우면 <code>2x - y = 4</code>, <code>-x + 3y = 3</code>입니다. 둘째 식의 2배를 더하면 <code>5y = 10</code> → <code>y = 2, x = 3</code>입니다."
   }
 ];
   </script>

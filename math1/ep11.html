@@ -143,59 +143,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "교재 p.36 예제 1",
-    "stemHtml": "두 점 <code>A(4, -3)</code>, <code>B(a, 3)</code> 사이의 거리가 <code>6√2</code>일 때 양수 <code>a</code>는?",
-    "choices": [
-      "8",
-      "10",
-      "12",
-      "14"
-    ],
-    "answer": 1,
-    "okMsg": "(a-4)² + 6² = 72 → (a-4)² = 36 → 양수 a = 10!",
-    "explanationHtml": "<code>(a - 4)² + 36 = 72</code> → <code>a - 4 = ±6</code>, 양수이므로 <code>a = 10</code>."
-  },
-  {
-    "source": "교재 p.36 예제 2",
-    "stemHtml": "두 점 <code>A(-1, 0)</code>, <code>B(2, 1)</code>을 2 : 1로 내분하는 점 <code>P</code>는?",
-    "choices": [
-      "(1, 2/3)",
-      "(0, 1/3)",
-      "(1/2, 1/2)",
-      "(5, 2)"
-    ],
-    "answer": 0,
-    "okMsg": "((2×2 + 1×(-1))/3, (2×1 + 1×0)/3) = (1, 2/3)!",
-    "explanationHtml": "크로스 공식 적용: <code>x = (4 - 1)/3 = 1</code>, <code>y = 2/3</code>."
-  },
-  {
-    "source": "교재 p.36 예제 2",
-    "stemHtml": "두 점 <code>A(-1, 0)</code>, <code>B(2, 1)</code>을 2 : 1로 외분하는 점 <code>Q</code>는?",
-    "choices": [
-      "(3, 2)",
-      "(5, 2)",
-      "(4, 1)",
-      "(-4, -1)"
-    ],
-    "answer": 1,
-    "okMsg": "((2×2 - 1×(-1))/1, (2×1 - 1×0)/1) = (5, 2)!",
-    "explanationHtml": "외분점은 부호가 빼기이므로 <code>x = (4 - (-1))/(2 - 1) = 5</code>, <code>y = 2</code>."
-  },
-  {
-    "source": "EP.11 보강",
-    "stemHtml": "세 점 <code>A(1, -2)</code>, <code>B(3, 6)</code>, <code>C(5, 2)</code>를 꼭짓점으로 하는 삼각형의 무게중심 <code>G</code>는?",
-    "choices": [
-      "(3, 2)",
-      "(3, 3)",
-      "(9/2, 3)",
-      "(2, 3)"
-    ],
-    "answer": 0,
-    "okMsg": "((1+3+5)/3, (-2+6+2)/3) = (3, 2)!",
-    "explanationHtml": "세 꼭짓점 좌표의 평균이 무게중심입니다."
-  },
-  {
-    "source": "교재 p.35 개념",
+    "source": "EP.11 하 · 교재 p.35 개념",
     "stemHtml": "곡선 <code>y = f(x)</code>를 <code>x</code>축 방향으로 <code>m</code>, <code>y</code>축 방향으로 <code>n</code>만큼 평행이동한 식은?",
     "choices": [
       "y + n = f(x + m)",
@@ -208,7 +156,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "점은 <code>(x+m, y+n)</code>이지만, 도형의 방정식은 <code>y - n = f(x - m)</code>입니다."
   },
   {
-    "source": "교재 p.35 개념",
+    "source": "EP.11 하 · 교재 p.35 개념",
     "stemHtml": "점 <code>(3, -5)</code>를 직선 <code>y = x</code>에 대하여 대칭이동한 점은?",
     "choices": [
       "(-3, 5)",
@@ -221,7 +169,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>y = x</code> 대칭이동은 <code>(x, y) → (y, x)</code>입니다."
   },
   {
-    "source": "교재 p.35 개념",
+    "source": "EP.11 하 · 교재 p.35 개념",
     "stemHtml": "점 <code>(2, -4)</code>를 원점에 대하여 대칭이동한 점은?",
     "choices": [
       "(-2, 4)",
@@ -234,7 +182,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "원점 대칭은 <code>(x, y) → (-x, -y)</code>입니다."
   },
   {
-    "source": "EP.11 보강",
+    "source": "EP.11 하",
     "stemHtml": "두 점 <code>(-3, 2)</code>와 <code>(5, -6)</code>의 중점 좌표는?",
     "choices": [
       "(1, -2)",
@@ -247,7 +195,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "중점은 두 좌표의 평균 <code>(1, -2)</code>입니다."
   },
   {
-    "source": "EP.11 보강",
+    "source": "EP.11 하",
     "stemHtml": "두 점 <code>(1, 2)</code>와 <code>(4, 6)</code> 사이의 거리는?",
     "choices": [
       "3",
@@ -260,17 +208,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "피타고라스 3-4-5 삼각형에 따라 거리는 <code>5</code>입니다."
   },
   {
-    "source": "교재 p.35 개념",
-    "stemHtml": "점 <code>(-1, 3)</code>은 좌표평면의 몇 사분면에 있는가?",
+    "source": "EP.11 중 · 교재 p.36 예제 1",
+    "stemHtml": "두 점 <code>A(4, -3)</code>, <code>B(a, 3)</code> 사이의 거리가 <code>6√2</code>일 때 양수 <code>a</code>는?",
     "choices": [
-      "제1사분면",
-      "제2사분면",
-      "제3사분면",
-      "제4사분면"
+      "8",
+      "10",
+      "12",
+      "14"
     ],
     "answer": 1,
-    "okMsg": "(-, +)는 제2사분면!",
-    "explanationHtml": "<code>x &lt; 0, y &gt; 0</code>이므로 제2사분면입니다."
+    "okMsg": "(a-4)² + 6² = 72 → (a-4)² = 36 → 양수 a = 10!",
+    "explanationHtml": "<code>(a - 4)² + 36 = 72</code> → <code>a - 4 = ±6</code>, 양수이므로 <code>a = 10</code>."
+  },
+  {
+    "source": "EP.11 중 · 교재 p.36 예제 2",
+    "stemHtml": "두 점 <code>A(-1, 0)</code>, <code>B(2, 1)</code>을 2 : 1로 내분하는 점 <code>P</code>는?",
+    "choices": [
+      "(1, 2/3)",
+      "(0, 1/3)",
+      "(1/2, 1/2)",
+      "(5, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "((2×2 + 1×(-1))/3, (2×1 + 1×0)/3) = (1, 2/3)!",
+    "explanationHtml": "크로스 공식 적용: <code>x = (4 - 1)/3 = 1</code>, <code>y = 2/3</code>."
+  },
+  {
+    "source": "EP.11 중 · 교재 p.36 예제 2",
+    "stemHtml": "두 점 <code>A(-1, 0)</code>, <code>B(2, 1)</code>을 2 : 1로 외분하는 점 <code>Q</code>는?",
+    "choices": [
+      "(3, 2)",
+      "(5, 2)",
+      "(4, 1)",
+      "(-4, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "((2×2 - 1×(-1))/1, (2×1 - 1×0)/1) = (5, 2)!",
+    "explanationHtml": "외분점은 부호가 빼기이므로 <code>x = (4 - (-1))/(2 - 1) = 5</code>, <code>y = 2</code>."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "두 점 <code>A(1, 3)</code>, <code>B(5, 1)</code>과 <code>x</code>축 위의 점 <code>P</code>에 대해 <code>AP + PB</code>의 최솟값은?",
+    "choices": [
+      "2√5",
+      "4√2",
+      "6",
+      "5√2"
+    ],
+    "answer": 1,
+    "okMsg": "B를 x축 대칭한 B'(5, -1)과 A(1, 3) 사이의 거리 = √(16 + 16) = 4√2!",
+    "explanationHtml": "<code>B(5, 1)</code>을 <code>x</code>축에 대칭이동한 <code>B'(5, -1)</code>에 대해 <code>PB = PB'</code>이므로 최솟값은 선분 <code>AB'</code>의 길이 <code>√((5-1)² + (-1-3)²) = √32 = 4√2</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "네 점 <code>A(1, 2)</code>, <code>B(4, 1)</code>, <code>C(5, 5)</code>, <code>D(a, b)</code>가 평행사변형 <code>ABCD</code>를 이룰 때, <code>a + b</code>의 값은?",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "대각선 AC와 BD의 중점 일치: (1+5, 2+5) = (4+a, 1+b) → a=2, b=6 → 8!",
+    "explanationHtml": "평행사변형의 두 대각선 <code>AC</code>, <code>BD</code>는 서로를 이등분하므로 <code>1 + 5 = 4 + a</code>, <code>2 + 5 = 1 + b</code>에서 <code>a = 2, b = 6</code>, <code>a + b = 8</code>입니다."
   }
 ];
   </script>

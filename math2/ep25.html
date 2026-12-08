@@ -114,7 +114,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "흩어진 데이터 <code>(x_i, y_i)</code>에 가장 잘 맞는 직선 <code>f(x) = a·x + b</code>를 찾는 기법은?",
     "choices": [
       "선형 회귀 (Linear Regression)",
@@ -127,33 +127,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "연속적인 수치 값을 예측하는 대표적인 지도학습 회귀 모델입니다."
   },
   {
-    "source": "EP.25 핵심",
-    "stemHtml": "선형 회귀에서 비용함수(제곱 오차 합) <code>∑ (f(x_i) - y_i)²</code>에 오차를 <strong>제곱</strong>하는 이유로 가장 적절한 것은?",
-    "choices": [
-      "양수·음수 오차가 상쇄되지 않고, 모든 곳에서 부드럽게 미분 가능하며 큰 오차에 더 큰 벌점을 주기 때문",
-      "숫자를 줄이기 위해",
-      "음수 비용을 만들기 위해",
-      "미분이 안 되게 하려고"
-    ],
-    "answer": 0,
-    "okMsg": "절댓값은 0에서 뾰족해 미분 불가하지만, 제곱 오차는 매끄럽고 큰 오차를 강하게 벌합니다!",
-    "explanationHtml": "경사 하강법을 안정적으로 적용할 수 있는 볼록(Convex) 그릇 형태가 됩니다."
-  },
-  {
-    "source": "EP.25 기초",
-    "stemHtml": "데이터 점 <code>(1, 2), (2, 3), (3, 5)</code>에 대해 직선 <code>y = x + 1</code>의 제곱 오차 합은?",
-    "choices": [
-      "0",
-      "1",
-      "2",
-      "4"
-    ],
-    "answer": 1,
-    "okMsg": "예측 (2, 3, 4) vs 실제 (2, 3, 5) → 0² + 0² + (-1)² = 1!",
-    "explanationHtml": "비용이 <code>1</code>로, <code>y = 2x</code>(비용 2)보다 더 잘 맞는 직선입니다."
-  },
-  {
-    "source": "EP.25 핵심",
+    "source": "EP.25 하",
     "stemHtml": "비용함수 <code>C(a, b)</code>를 최소화하기 위한 경사 하강법(Gradient Descent)의 갱신 공식은?",
     "choices": [
       "a ← a - η·(∂C/∂a), b ← b - η·(∂C/∂b)",
@@ -166,20 +140,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "기울기가 양수면 왼쪽으로, 음수면 오른쪽으로 이동해 바닥점을 찾습니다."
   },
   {
-    "source": "EP.25 핵심",
-    "stemHtml": "고도 <code>x</code>가 <code>0~3000</code>처럼 매우 큰 숫자일 때 경사 하강법이 <code>NaN</code>으로 폭발(발산)하는 현상을 막는 필수 전처리는?",
-    "choices": [
-      "데이터를 0~1 범위 등으로 정규화(스케일링)한 뒤 학습한다",
-      "데이터를 1000배 키운다",
-      "보폭을 100으로 키운다",
-      "오차를 무시한다"
-    ],
-    "answer": 0,
-    "okMsg": "입력 스케일이 너무 크면 그래디언트가 폭발하므로 0~1 정규화가 실전 철칙입니다!",
-    "explanationHtml": "학습 후 매개변수만 원래 단위로 되돌리면 안정적으로 최적 직선을 얻습니다."
-  },
-  {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "선형 회귀에서 2차원 매개변수 공간 <code>(a, b)</code> 위의 점 하나가 의미하는 것은?",
     "choices": [
       "데이터 공간의 직선 f(x) = a·x + b 하나 전체",
@@ -192,7 +153,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "함수 공간을 매개변수 벡터공간으로 바꿔 탐색하는 관점입니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "평균제곱오차(MSE)의 정의로 올바른 것은?",
     "choices": [
       "제곱 오차 합을 데이터 개수 N으로 나눈 값: (1/N) ∑ (f(x_i) - y_i)²",
@@ -205,7 +166,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "데이터 개수가 달라져도 비용 크기를 공정하게 비교할 수 있습니다."
   },
   {
-    "source": "EP.25 기초",
+    "source": "EP.25 하",
     "stemHtml": "경사 하강법이 비용함수 바닥점(최솟값)에 도달했을 때 <code>(∂C/∂a, ∂C/∂b)</code>의 값은?",
     "choices": [
       "(0, 0)",
@@ -218,30 +179,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "선형 회귀의 MSE 비용함수는 볼록하므로 바닥점이 전역 최솟값입니다."
   },
   {
-    "source": "EP.25 기초",
-    "stemHtml": "비용함수 값이 <code>0</code>이 되었다는 것의 기하학적 의미는?",
+    "source": "EP.25 중",
+    "stemHtml": "선형 회귀에서 비용함수(제곱 오차 합) <code>∑ (f(x_i) - y_i)²</code>에 오차를 <strong>제곱</strong>하는 이유로 가장 적절한 것은?",
     "choices": [
-      "직선이 모든 데이터 점을 오차 없이 완벽하게 통과한다",
-      "직선이 데이터와 전혀 맞지 않는다",
-      "기울기가 0이다",
-      "데이터가 없다"
+      "양수·음수 오차가 상쇄되지 않고, 모든 곳에서 부드럽게 미분 가능하며 큰 오차에 더 큰 벌점을 주기 때문",
+      "숫자를 줄이기 위해",
+      "음수 비용을 만들기 위해",
+      "미분이 안 되게 하려고"
     ],
     "answer": 0,
-    "okMsg": "모든 항 (f(x_i) - y_i)² = 0이므로 모든 점을 정확히 지납니다!",
-    "explanationHtml": "실제 잡음이 있는 데이터에서는 비용이 0보다 큰 최소값에 수렴합니다."
+    "okMsg": "절댓값은 0에서 뾰족해 미분 불가하지만, 제곱 오차는 매끄럽고 큰 오차를 강하게 벌합니다!",
+    "explanationHtml": "경사 하강법을 안정적으로 적용할 수 있는 볼록(Convex) 그릇 형태가 됩니다."
   },
   {
-    "source": "EP.25 기초",
-    "stemHtml": "직선 <code>f(x) = -2x + 10</code>에서 <code>x = 3</code>일 때 실제값이 <code>7</code>이라면 제곱 오차는?",
+    "source": "EP.25 중",
+    "stemHtml": "데이터 점 <code>(1, 2), (2, 3), (3, 5)</code>에 대해 직선 <code>y = x + 1</code>의 제곱 오차 합은?",
     "choices": [
-      "3",
-      "9",
-      "-3",
-      "16"
+      "0",
+      "1",
+      "2",
+      "4"
     ],
     "answer": 1,
-    "okMsg": "예측 f(3) = 4, 실제 7 → 오차 (4 - 7)² = (-3)² = 9!",
-    "explanationHtml": "오차 <code>-3</code>을 제곱하면 <code>9</code>입니다."
+    "okMsg": "예측 (2, 3, 4) vs 실제 (2, 3, 5) → 0² + 0² + (-1)² = 1!",
+    "explanationHtml": "비용이 <code>1</code>로, <code>y = 2x</code>(비용 2)보다 더 잘 맞는 직선입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "고도 <code>x</code>가 <code>0~3000</code>처럼 매우 큰 숫자일 때 경사 하강법이 <code>NaN</code>으로 폭발(발산)하는 현상을 막는 필수 전처리는?",
+    "choices": [
+      "데이터를 0~1 범위 등으로 정규화(스케일링)한 뒤 학습한다",
+      "데이터를 1000배 키운다",
+      "보폭을 100으로 키운다",
+      "오차를 무시한다"
+    ],
+    "answer": 0,
+    "okMsg": "입력 스케일이 너무 크면 그래디언트가 폭발하므로 0~1 정규화가 실전 철칙입니다!",
+    "explanationHtml": "학습 후 매개변수만 원래 단위로 되돌리면 안정적으로 최적 직선을 얻습니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "세 데이터 점 <code>(0, 1), (1, 3), (2, 5)</code>에 대해 모델 <code>f(x) = a·x + 1</code>의 제곱 오차 합 <code>L(a) = ∑(f(x<sub>i</sub>) - y<sub>i</sub>)²</code>를 미분했을 때, <code>a = 1</code>에서의 기울기 <code>dL/da</code>는?",
+    "choices": [
+      "-10",
+      "-5",
+      "5",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "L(a) = (a - 2)² + (2a - 4)² = 5(a - 2)² → dL/da = 10(a - 2) → a=1에서 -10!",
+    "explanationHtml": "<code>L(a) = 0² + (a - 2)² + (2a - 4)² = 5(a - 2)²</code>이므로 <code>dL/da = 10(a - 2)</code>입니다. <code>a = 1</code>일 때 <code>-10</code>(음수)이므로 경사 하강법은 <code>a</code>를 <code>2</code> 쪽으로 증가시킵니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "단일 변수 선형 회귀에서 <code>N</code>개 데이터의 평균 좌표를 <code>(x̄, ȳ)</code>라 할 때, 제곱 오차 합을 최소화하는 최적 직선 <code>y = a·x + b</code>가 <strong>반드시 통과하는 점</strong>은?",
+    "choices": [
+      "원점 (0, 0)",
+      "데이터의 무게중심 (x̄, ȳ)",
+      "첫 번째 데이터 점 (x₁, y₁)",
+      "y절편 (0, ȳ)"
+    ],
+    "answer": 1,
+    "okMsg": "∂C/∂b = 0 조건에서 a·x̄ + b = ȳ가 성립하므로 항상 평균점 (x̄, ȳ)를 지납니다!",
+    "explanationHtml": "비용함수를 절편 <code>b</code>로 편미분해 <code>0</code>으로 놓으면 <code>∑(a·x<sub>i</sub> + b - y<sub>i</sub>) = 0</code> → <code>a·x̄ + b = ȳ</code>이므로 최적 직선은 반드시 <code>(x̄, ȳ)</code>를 지납니다."
   }
 ];
   </script>

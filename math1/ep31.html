@@ -139,7 +139,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.31 기초",
+    "source": "EP.31 하",
     "stemHtml": "부정적분 <code>∫ 3x² dx</code>의 결과는? (단, <code>C</code>는 적분상수)",
     "choices": [
       "x³ + C",
@@ -152,7 +152,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "지수에 1을 더하고 그 수로 나누면 <code>3·(x³/3) + C = x³ + C</code>입니다."
   },
   {
-    "source": "EP.31 기초",
+    "source": "EP.31 하",
     "stemHtml": "부정적분 <code>∫ (4x³ - 2x + 5) dx</code>의 결과는?",
     "choices": [
       "x⁴ - x² + 5x + C",
@@ -165,7 +165,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "미분해서 검산하면 <code>4x³ - 2x + 5</code>가 정확히 복원됩니다."
   },
   {
-    "source": "EP.31 핵심",
+    "source": "EP.31 하",
     "stemHtml": "부정적분 <code>∫ (1/x) dx</code>의 결과는?",
     "choices": [
       "x⁰ / 0 + C",
@@ -178,7 +178,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>n = -1</code>일 때는 분모가 0이 되므로 별도로 <code>ln |x| + C</code>를 사용합니다."
   },
   {
-    "source": "EP.31 기초",
+    "source": "EP.31 하",
     "stemHtml": "부정적분 <code>∫ e<sup>x</sup> dx</code>와 <code>∫ cos x dx</code>의 결과로 바르게 짝지은 것은?",
     "choices": [
       "e^x + C, sin x + C",
@@ -191,20 +191,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(sin x)' = cos x</code>이므로 <code>∫ cos x dx = sin x + C</code>입니다."
   },
   {
-    "source": "EP.31 기초",
-    "stemHtml": "부정적분 <code>∫ sin x dx</code>의 결과는?",
-    "choices": [
-      "cos x + C",
-      "-cos x + C",
-      "sin x + C",
-      "-sin x + C"
-    ],
-    "answer": 1,
-    "okMsg": "cos x를 미분하면 -sin x이므로, sin x를 적분하면 -cos x + C!",
-    "explanationHtml": "부호 함정 주의! <code>(-cos x)' = -(-sin x) = +sin x</code>입니다."
-  },
-  {
-    "source": "EP.31 기초",
+    "source": "EP.31 하",
     "stemHtml": "정적분 <code>∫<sub>0</sub><sup>2</sup> 3x² dx</code>의 값은?",
     "choices": [
       "4",
@@ -217,7 +204,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "미적분학 기본정리: <code>F(2) - F(0) = 8 - 0 = 8</code>입니다."
   },
   {
-    "source": "EP.31 기초",
+    "source": "EP.31 중",
     "stemHtml": "정적분 <code>∫<sub>1</sub><sup>3</sup> (2x + 1) dx</code>의 값은?",
     "choices": [
       "8",
@@ -230,20 +217,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>F(3) - F(1) = 12 - 2 = 10</code>입니다."
   },
   {
-    "source": "EP.31 핵심",
-    "stemHtml": "정적분 <code>∫<sub>a</sub><sup>a</sup> f(x) dx</code>의 값은?",
-    "choices": [
-      "f(a)",
-      "2f(a)",
-      "0",
-      "1"
-    ],
-    "answer": 2,
-    "okMsg": "위끝과 아래끝이 같으면 폭이 0이므로 정적분 = 0!",
-    "explanationHtml": "<code>F(a) - F(a) = 0</code>입니다."
-  },
-  {
-    "source": "EP.31 핵심",
+    "source": "EP.31 중",
     "stemHtml": "정적분 <code>∫<sub>0</sub><sup>2π</sup> sin x dx</code>의 값은?",
     "choices": [
       "0",
@@ -256,7 +230,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>[-cos x]<sub>0</sub><sup>2π</sup> = (-1) - (-1) = 0</code>입니다. 정적분은 x축 아래를 음수로 계산합니다."
   },
   {
-    "source": "EP.31 핵심",
+    "source": "EP.31 중",
     "stemHtml": "정적분으로 정의된 함수 <code>d/dx ∫<sub>1</sub><sup>x</sup> (t² + 3t) dt</code>의 결과는?",
     "choices": [
       "x² + 3x",
@@ -267,6 +241,32 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "미적분학 기본정리: 적분 후 미분하면 피적분함수의 t가 x로 바뀌어 그대로 복원!",
     "explanationHtml": "아래끝이 상수이고 위끝이 <code>x</code>이면 미분과 적분이 상쇄되어 <code>x² + 3x</code>가 됩니다."
+  },
+  {
+    "source": "EP.31 상",
+    "stemHtml": "연속함수 <code>f(x)</code>가 모든 실수 <code>x</code>에 대해 <code>∫<sub>1</sub><sup>x</sup> f(t) dt = x³ - 2x² + ax</code>를 만족할 때, <code>a + f(2)</code>의 값은?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "x=1 대입 → a=1, 미분 → f(x)=3x²-4x+1 → f(2)=5 → a+f(2)=6!",
+    "explanationHtml": "위끝·아래끝을 같게 <code>x = 1</code>을 대입하면 <code>0 = 1 - 2 + a</code>에서 <code>a = 1</code>입니다. 양변을 미분하면 <code>f(x) = 3x² - 4x + 1</code>이므로 <code>f(2) = 5</code>, 합은 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.31 상",
+    "stemHtml": "포물선 <code>y = x² - 2x</code>와 <code>x</code>축으로 둘러싸인 도형의 넓이는?",
+    "choices": [
+      "2/3",
+      "4/3",
+      "2",
+      "8/3"
+    ],
+    "answer": 1,
+    "okMsg": "구간 [0, 2]에서 y ≤ 0이므로 ∫₀² (2x - x²) dx = 4 - 8/3 = 4/3!",
+    "explanationHtml": "<code>x</code>축과의 교점은 <code>x = 0, 2</code>이고 구간 내에서 <code>y ≤ 0</code>이므로 넓이는 <code>∫<sub>0</sub><sup>2</sup> (2x - x²) dx = [x² - x³/3]<sub>0</sub><sup>2</sup> = 4/3</code>입니다."
   }
 ];
   </script>

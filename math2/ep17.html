@@ -111,7 +111,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.17 핵심",
+    "source": "EP.17 하",
     "stemHtml": "컴퓨터가 수학 식을 단순 문자열 대신 <strong>수식 트리(AST)</strong> 자료구조로 표현하는 가장 큰 이유는?",
     "choices": [
       "파일 용량을 줄이기 위해",
@@ -124,7 +124,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "컴파일러와 기호 수학 엔진(SymPy 등)의 핵심 자료구조입니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "수식 트리(AST)에서 더 이상 자식 노드가 없는 '잎사귀(Leaf)' 노드에 해당하는 것은?",
     "choices": [
       "Sum과 Product",
@@ -137,7 +137,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "잎사귀 노드가 재귀 호출의 기저 조건(종료점) 역할을 합니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "수식 <code>3x² + x</code>를 AST로 표현할 때 나무의 맨 꼭대기(루트 노드)에 와야 하는 연산은?",
     "choices": [
       "Power (거듭제곱)",
@@ -150,20 +150,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "아래쪽 <code>Power → Product</code>가 먼저 계산되어 위로 올라온 뒤 루트 <code>Sum</code>에서 더해집니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "<code>Sum(Product(Number(3), Power(Variable('x'), Number(2))), Variable('x'))</code>에 <code>evaluate(x=2)</code>를 호출한 결과는?",
-    "choices": [
-      "10",
-      "14",
-      "18",
-      "38"
-    ],
-    "answer": 1,
-    "okMsg": "3×(2²) + 2 = 12 + 2 = 14!",
-    "explanationHtml": "재귀 평가가 바닥부터 올라오며 <code>4 → 12 → 12 + 2 = 14</code>를 반환합니다."
-  },
-  {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "파이썬에서 <code>3 * x**2 + x</code>처럼 자연스럽게 수식을 써도 자동으로 AST 객체가 조립되도록 만드는 문법 기능은?",
     "choices": [
       "연산자 오버로딩 (__add__, __mul__, __pow__)",
@@ -176,20 +163,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "사용자 친화적인 기호 수학 인터페이스의 핵심 기법입니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "AST에서 <code>Product(a, Sum(b, c))</code>를 <code>Sum(Product(a, b), Product(a, c))</code>로 바꾸는 연산은?",
-    "choices": [
-      "인수분해",
-      "분배법칙 전개(expand)",
-      "미분",
-      "적분"
-    ],
-    "answer": 1,
-    "okMsg": "a(b + c) → ab + ac! 나무 구조를 재귀적으로 재조립해 전개합니다!",
-    "explanationHtml": "기호 대수 시스템이 식을 전개·단순화하는 기본 원리입니다."
-  },
-  {
-    "source": "EP.17 기초",
+    "source": "EP.17 하",
     "stemHtml": "<code>Number(7).evaluate(x=100)</code>의 반환값은?",
     "choices": [
       "100",
@@ -202,20 +176,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "재귀 호출의 가장 단순한 종료 조건입니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "수식 <code>(x + 1) · (x - 2)</code>를 AST로 표현할 때 루트 노드는?",
+    "source": "EP.17 중",
+    "stemHtml": "<code>Sum(Product(Number(3), Power(Variable('x'), Number(2))), Variable('x'))</code>에 <code>evaluate(x=2)</code>를 호출한 결과는?",
     "choices": [
-      "Sum",
-      "Difference",
-      "Product",
-      "Variable"
+      "10",
+      "14",
+      "18",
+      "38"
     ],
-    "answer": 2,
-    "okMsg": "괄호 안의 덧셈·뺄셈이 먼저 계산되고 가장 마지막에 곱해지므로 루트는 Product!",
-    "explanationHtml": "연산 우선순위가 가장 낮은 바깥쪽 연산이 루트가 됩니다."
+    "answer": 1,
+    "okMsg": "3×(2²) + 2 = 12 + 2 = 14!",
+    "explanationHtml": "재귀 평가가 바닥부터 올라오며 <code>4 → 12 → 12 + 2 = 14</code>를 반환합니다."
   },
   {
-    "source": "EP.17 기초",
+    "source": "EP.17 중",
+    "stemHtml": "AST에서 <code>Product(a, Sum(b, c))</code>를 <code>Sum(Product(a, b), Product(a, c))</code>로 바꾸는 연산은?",
+    "choices": [
+      "인수분해",
+      "분배법칙 전개(expand)",
+      "미분",
+      "적분"
+    ],
+    "answer": 1,
+    "okMsg": "a(b + c) → ab + ac! 나무 구조를 재귀적으로 재조립해 전개합니다!",
+    "explanationHtml": "기호 대수 시스템이 식을 전개·단순화하는 기본 원리입니다."
+  },
+  {
+    "source": "EP.17 중",
     "stemHtml": "AST 노드에서 <code>substitute('x', Sum(Variable('y'), Number(1)))</code> 메서드의 역할은?",
     "choices": [
       "x를 숫자로 평가한다",
@@ -228,17 +215,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "잎사귀 <code>Variable('x')</code>를 새 서브트리로 교체하면 합성 수식이 만들어집니다."
   },
   {
-    "source": "EP.17 기초",
-    "stemHtml": "<code>Apply(sin, Variable('x'))</code> 노드의 <code>evaluate(x=0)</code> 결과는?",
+    "source": "EP.17 상",
+    "stemHtml": "AST <code>Power(Sum(Variable('x'), Number(1)), Number(3))</code>에 <code>substitute('x', Product(Number(2), Variable('y')))</code>를 적용한 뒤 <code>evaluate(y=1)</code>을 호출한 결과는?",
     "choices": [
-      "0",
-      "1",
-      "-1",
-      "π"
+      "8",
+      "9",
+      "27",
+      "64"
     ],
-    "answer": 0,
-    "okMsg": "sin(0) = 0!",
-    "explanationHtml": "내부 인자 <code>arg.evaluate(0) = 0</code>을 구한 뒤 <code>sin</code> 함수를 적용합니다."
+    "answer": 2,
+    "okMsg": "(x + 1)³에 x = 2y를 치환하면 (2y + 1)³ → y = 1 대입 시 3³ = 27!",
+    "explanationHtml": "원래 식 <code>(x + 1)³</code>의 <code>x</code>를 <code>2y</code>로 치환하면 <code>(2y + 1)³</code>이 되며, <code>y = 1</code>을 대입하면 <code>(2 + 1)³ = 27</code>입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>2 * x + 3 * (x - 1)</code>을 이진 연산 AST(<code>Sum, Product, Difference, Number, Variable</code>)로 구성할 때, 트리의 총 노드 개수는?",
+    "choices": [
+      "7개",
+      "8개",
+      "9개",
+      "10개"
+    ],
+    "answer": 2,
+    "okMsg": "연산자 4개(+, *, *, -) + 잎사귀 5개(2, x, 3, x, 1) = 총 9개!",
+    "explanationHtml": "<code>Sum(Product(2, x), Product(3, Difference(x, 1)))</code>로 조립되므로 내부 연산자 노드 <code>4개</code> + 잎사귀 노드 <code>5개</code> = 총 <code>9개</code>입니다."
   }
 ];
   </script>

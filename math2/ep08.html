@@ -115,7 +115,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.08 핵심",
+    "source": "EP.08 하",
     "stemHtml": "선형변환 <code>T</code>를 행렬 <code>M</code>으로 적을 때, 행렬의 각 <strong>세로 열(Column)</strong>에 들어가는 것은?",
     "choices": [
       "표준 기저벡터들이 변환된 도착지 벡터 T(e₁), T(e₂), ...",
@@ -128,20 +128,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "기저벡터 도착지들을 세로 열로 나란히 묶어 놓은 표가 바로 행렬입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>M = [[1, 0, 2], [0, 3, 1], [2, -1, 0]]</code>와 벡터 <code>v = (2, -1, 3)</code>의 곱 <code>M·v</code>는?",
-    "choices": [
-      "(8, 0, 5)",
-      "(6, 0, 3)",
-      "(8, -3, 5)",
-      "(4, 0, 5)"
-    ],
-    "answer": 0,
-    "okMsg": "각 행과의 내적: (2+0+6, 0-3+3, 4+1+0) = (8, 0, 5)!",
-    "explanationHtml": "행 관점(내적)으로 풀어도, 열 관점(선형결합)으로 풀어도 <code>(8, 0, 5)</code>입니다."
-  },
-  {
-    "source": "EP.08 핵심",
+    "source": "EP.08 하",
     "stemHtml": "2D 평면을 시계 반대 방향으로 <code>90°</code> 회전시키는 2×2 행렬은?",
     "choices": [
       "[[0, -1], [1, 0]]",
@@ -154,20 +141,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "점 <code>(3, 2)</code>에 곱하면 <code>(-2, 3)</code>으로 정확히 반시계 90° 회전합니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 파이썬 코드 한 줄로 구현한 것으로 올바른 것은?",
-    "choices": [
-      "tuple(dot(row, v) for row in M)",
-      "tuple(row + v for row in M)",
-      "dot(M, v)",
-      "sum(M) * sum(v)"
-    ],
-    "answer": 0,
-    "okMsg": "행렬의 각 가로 행(row)과 벡터 v의 내적(dot)을 차례로 구합니다!",
-    "explanationHtml": "<code>tuple(dot(row, v) for row in M)</code>는 임의 차원 행렬-벡터 곱을 계산합니다."
-  },
-  {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[2, 0], [0, 2]]</code>를 어떤 2D 벡터 <code>(x, y)</code>에 곱하면 어떤 변환이 일어나는가?",
     "choices": [
       "90° 회전",
@@ -180,33 +154,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "대각 성분이 모두 <code>2</code>인 스칼라 행렬은 2배 확대 변환입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>[[1, 0], [0, -1]]</code>을 벡터 <code>(3, 4)</code>에 곱한 결과와 기하학적 의미는?",
-    "choices": [
-      "(3, -4), x축 대칭 반사",
-      "(-3, 4), y축 대칭 반사",
-      "(-3, -4), 원점 대칭",
-      "(4, 3), y=x 대칭"
-    ],
-    "answer": 0,
-    "okMsg": "y 부호만 반전되어 (3, -4) → x축 대칭!",
-    "explanationHtml": "<code>1×3 + 0×4 = 3</code>, <code>0×3 + (-1)×4 = -4</code>입니다."
-  },
-  {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 '열(Column) 관점'으로 해석한 올바른 설명은?",
-    "choices": [
-      "입력 벡터 v의 성분들을 각 열벡터의 가중치로 곱해 모두 더한 선형결합이다",
-      "각 행을 모두 더한 뒤 v를 곱한다",
-      "첫째 열과 마지막 열만 곱한다",
-      "열의 개수를 제곱한다"
-    ],
-    "answer": 0,
-    "okMsg": "M·(x, y, z) = x·col₁ + y·col₂ + z·col₃!",
-    "explanationHtml": "열 관점은 선형변환의 기하학을 이해할 때, 행 관점은 내적 계산과 코딩에 매우 유용합니다."
-  },
-  {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[1, 2], [3, 4]]</code>와 벡터 <code>(1, 0)</code>의 곱은?",
     "choices": [
       "(1, 3)",
@@ -219,7 +167,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>1×1 + 2×0 = 1</code>, <code>3×1 + 4×0 = 3</code>입니다."
   },
   {
-    "source": "EP.08 기초",
+    "source": "EP.08 하",
     "stemHtml": "행렬 <code>[[1, 2], [3, 4]]</code>와 벡터 <code>(0, 1)</code>의 곱은?",
     "choices": [
       "(1, 3)",
@@ -232,17 +180,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>1×0 + 2×1 = 2</code>, <code>3×0 + 4×1 = 4</code>입니다."
   },
   {
-    "source": "EP.08 기초",
-    "stemHtml": "행렬 <code>[[3, -1], [2, 5]]</code>와 벡터 <code>(2, 1)</code>의 곱은?",
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>M = [[1, 0, 2], [0, 3, 1], [2, -1, 0]]</code>와 벡터 <code>v = (2, -1, 3)</code>의 곱 <code>M·v</code>는?",
     "choices": [
-      "(5, 9)",
-      "(7, 9)",
-      "(5, 7)",
-      "(6, 5)"
+      "(8, 0, 5)",
+      "(6, 0, 3)",
+      "(8, -3, 5)",
+      "(4, 0, 5)"
     ],
     "answer": 0,
-    "okMsg": "(3×2 - 1×1, 2×2 + 5×1) = (5, 9)!",
-    "explanationHtml": "1행 내적 <code>5</code>, 2행 내적 <code>9</code>입니다."
+    "okMsg": "각 행과의 내적: (2+0+6, 0-3+3, 4+1+0) = (8, 0, 5)!",
+    "explanationHtml": "행 관점(내적)으로 풀어도, 열 관점(선형결합)으로 풀어도 <code>(8, 0, 5)</code>입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 파이썬 코드 한 줄로 구현한 것으로 올바른 것은?",
+    "choices": [
+      "tuple(dot(row, v) for row in M)",
+      "tuple(row + v for row in M)",
+      "dot(M, v)",
+      "sum(M) * sum(v)"
+    ],
+    "answer": 0,
+    "okMsg": "행렬의 각 가로 행(row)과 벡터 v의 내적(dot)을 차례로 구합니다!",
+    "explanationHtml": "<code>tuple(dot(row, v) for row in M)</code>는 임의 차원 행렬-벡터 곱을 계산합니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 '열(Column) 관점'으로 해석한 올바른 설명은?",
+    "choices": [
+      "입력 벡터 v의 성분들을 각 열벡터의 가중치로 곱해 모두 더한 선형결합이다",
+      "각 행을 모두 더한 뒤 v를 곱한다",
+      "첫째 열과 마지막 열만 곱한다",
+      "열의 개수를 제곱한다"
+    ],
+    "answer": 0,
+    "okMsg": "M·(x, y, z) = x·col₁ + y·col₂ + z·col₃!",
+    "explanationHtml": "열 관점은 선형변환의 기하학을 이해할 때, 행 관점은 내적 계산과 코딩에 매우 유용합니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>M</code>에 대해 <code>M · (1, 0) = (2, 3)</code>이고 <code>M · (0, 1) = (-1, 4)</code>일 때, <code>M · (3, -2)</code>의 결과는?",
+    "choices": [
+      "(4, 1)",
+      "(8, 1)",
+      "(8, 17)",
+      "(4, 17)"
+    ],
+    "answer": 1,
+    "okMsg": "열 관점 선형결합: 3(2, 3) - 2(-1, 4) = (8, 1)!",
+    "explanationHtml": "행렬-벡터 곱의 열 관점에 따라 <code>M · (3, -2) = 3·(2, 3) + (-2)·(-1, 4) = (6 + 2, 9 - 8) = (8, 1)</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "행렬 <code>A = [[1, 2], [3, 6]]</code>에 대해 <code>A · v = (0, 0)</code>을 만족하는 영벡터가 아닌 벡터 <code>v</code>는?",
+    "choices": [
+      "(1, 2)",
+      "(2, -1)",
+      "(2, 1)",
+      "(1, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "x + 2y = 0을 만족하는 v = (2, -1)!",
+    "explanationHtml": "<code>A · (x, y) = (x + 2y, 3x + 6y) = (0, 0)</code>이 되려면 <code>x = -2y</code>여야 하므로 <code>(2, -1)</code>이 해입니다."
   }
 ];
   </script>

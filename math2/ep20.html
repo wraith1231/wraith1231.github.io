@@ -121,7 +121,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.20 핵심",
+    "source": "EP.20 하",
     "stemHtml": "위치에너지 함수 <code>U(x, y)</code>의 그래디언트 <code>∇U = (∂U/∂x, ∂U/∂y)</code>가 가리키는 방향은?",
     "choices": [
       "에너지가 가장 가파르게 증가하는 오르막 방향",
@@ -134,7 +134,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 에너지를 줄이는 내리막 방향은 마이너스를 붙인 <code>-∇U</code>입니다."
   },
   {
-    "source": "EP.20 핵심",
+    "source": "EP.20 하",
     "stemHtml": "위치에너지 <code>U(x, y)</code>와 물리적 힘 벡터장 <code>F(x, y)</code> 사이의 정확한 관계식은?",
     "choices": [
       "F = +∇U",
@@ -147,46 +147,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "마이너스 부호가 내리막 방향을 뜻합니다."
   },
   {
-    "source": "EP.20 기초",
-    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
-    "choices": [
-      "(6, 4)",
-      "(-6, -4)",
-      "(3, 2)",
-      "(9, 2)"
-    ],
-    "answer": 0,
-    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
-    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
-  },
-  {
-    "source": "EP.20 기초",
-    "stemHtml": "위 문제의 <code>U(x, y) = x² + 2y²</code>에서 점 <code>(3, 1)</code>에 작용하는 힘 벡터 <code>F(3, 1)</code>은?",
-    "choices": [
-      "(6, 4)",
-      "(-6, -4)",
-      "(4, 6)",
-      "(0, 0)"
-    ],
-    "answer": 1,
-    "okMsg": "F = -∇U = (-6, -4) → 원점 바닥 쪽으로 끌어당김!",
-    "explanationHtml": "음수 부호를 붙여 에너지가 낮아지는 바닥으로 향합니다."
-  },
-  {
-    "source": "EP.20 핵심",
-    "stemHtml": "중력 위치에너지 <code>U(x, y) = -k / √(x² + y²)</code>에 <code>-∇U</code>를 계산하면 나오는 벡터장은?",
-    "choices": [
-      "뉴턴 역제곱 중력장 -k·(x, y) / r³",
-      "용수철 힘 (-x, -y)",
-      "일정한 중력 (0, -g)",
-      "영벡터 (0, 0)"
-    ],
-    "answer": 0,
-    "okMsg": "단 하나의 스칼라 에너지 함수 U = -k/r에서 역제곱 중력장 전체가 유도됩니다!",
-    "explanationHtml": "연쇄법칙으로 <code>∂U/∂x = +k·x / r³</code>이므로 <code>-∇U = -k(x, y)/r³</code>입니다."
-  },
-  {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "등고선 지도에서 그래디언트 화살표 <code>∇U</code>와 등고선 사이의 각도는 항상 몇 도인가?",
     "choices": [
       "0° (평행)",
@@ -199,7 +160,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "빗물이 등고선에 수직으로 흘러내리는 것과 같은 원리입니다."
   },
   {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "에너지 보존 법칙에 따라 물체가 중력 우물 깊숙이 떨어져 위치에너지 <code>U</code>가 감소하면 어떤 변화가 일어나는가?",
     "choices": [
       "운동에너지 (1/2)mv²가 증가하여 속력이 빨라진다",
@@ -212,7 +173,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "슬링샷 기동 시 행성에 가까워질수록 비행선이 빨라지는 이유입니다."
   },
   {
-    "source": "EP.20 기초",
+    "source": "EP.20 하",
     "stemHtml": "스칼라장(Scalar Field)과 벡터장(Vector Field)의 차이로 옳은 것은?",
     "choices": [
       "스칼라장은 각 점에 숫자 하나(온도·에너지), 벡터장은 각 점에 화살표(힘·바람)를 대응시킨다",
@@ -225,30 +186,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "온도 분포·위치에너지는 스칼라장, 풍속·중력장은 벡터장입니다."
   },
   {
-    "source": "EP.20 기초",
-    "stemHtml": "위치에너지 <code>U(x, y) = 3x - 5y</code>의 힘 벡터 <code>F = -∇U</code>는?",
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
     "choices": [
-      "(3, -5)",
-      "(-3, 5)",
-      "(5, -3)",
-      "(-3, -5)"
-    ],
-    "answer": 1,
-    "okMsg": "∇U = (3, -5) → F = -∇U = (-3, 5)!",
-    "explanationHtml": "모든 지점에서 일정한 크기의 힘이 작용하는 균일한 힘장입니다."
-  },
-  {
-    "source": "EP.20 기초",
-    "stemHtml": "등고선 간격이 유난히 빽빽하게 몰려 있는 구역은 무엇을 뜻하는가?",
-    "choices": [
-      "경사가 매우 가파르고 그래디언트(힘)의 크기가 매우 크다",
-      "완전히 평평하다",
-      "힘이 0이다",
-      "에너지가 무한대이다"
+      "(6, 4)",
+      "(-6, -4)",
+      "(3, 2)",
+      "(9, 2)"
     ],
     "answer": 0,
-    "okMsg": "등고선이 촘촘할수록 가파른 절벽 = 큰 그래디언트 = 강한 힘!",
-    "explanationHtml": "중력 코어에 가까워질수록 등고선이 촘촘해집니다."
+    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
+    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위 문제의 <code>U(x, y) = x² + 2y²</code>에서 점 <code>(3, 1)</code>에 작용하는 힘 벡터 <code>F(3, 1)</code>은?",
+    "choices": [
+      "(6, 4)",
+      "(-6, -4)",
+      "(4, 6)",
+      "(0, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "F = -∇U = (-6, -4) → 원점 바닥 쪽으로 끌어당김!",
+    "explanationHtml": "음수 부호를 붙여 에너지가 낮아지는 바닥으로 향합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "중력 위치에너지 <code>U(x, y) = -k / √(x² + y²)</code>에 <code>-∇U</code>를 계산하면 나오는 벡터장은?",
+    "choices": [
+      "뉴턴 역제곱 중력장 -k·(x, y) / r³",
+      "용수철 힘 (-x, -y)",
+      "일정한 중력 (0, -g)",
+      "영벡터 (0, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "단 하나의 스칼라 에너지 함수 U = -k/r에서 역제곱 중력장 전체가 유도됩니다!",
+    "explanationHtml": "연쇄법칙으로 <code>∂U/∂x = +k·x / r³</code>이므로 <code>-∇U = -k(x, y)/r³</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² - 3xy</code>에서 점 <code>(1, 0)</code>을 지날 때, <code>U</code>가 <strong>가장 빠르게 증가하는 방향의 단위벡터</strong>는?",
+    "choices": [
+      "(4/5, -3/5)",
+      "(-4/5, 3/5)",
+      "(3/5, -4/5)",
+      "(4, -3)"
+    ],
+    "answer": 0,
+    "okMsg": "∇U = (4x - 3y, -3x) → ∇U(1, 0) = (4, -3) → 길이 5로 나누면 (4/5, -3/5)!",
+    "explanationHtml": "편미분하면 <code>∇U(x, y) = (4x - 3y, -3x)</code>이고 <code>∇U(1, 0) = (4, -3)</code>입니다. 길이 <code>5</code>로 정규화하면 단위벡터 <code>(4/5, -3/5)</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "위치에너지 <code>U(x, y) = (x - 1)² + 4(y + 2)²</code>에서 힘 벡터 <code>F = -∇U</code>가 영벡터 <code>(0, 0)</code>이 되는 안정 평형점 <code>(x, y)</code>는?",
+    "choices": [
+      "(-1, 2)",
+      "(1, -2)",
+      "(1, 2)",
+      "(2, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 2(x - 1) = 0, ∂U/∂y = 8(y + 2) = 0 → (1, -2)!",
+    "explanationHtml": "힘이 <code>0</code>이 되려면 <code>∇U = (2(x - 1), 8(y + 2)) = (0, 0)</code>이어야 하므로 안정 평형점은 <code>(1, -2)</code>입니다."
   }
 ];
   </script>

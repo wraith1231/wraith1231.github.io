@@ -135,7 +135,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "다음 중 <strong>음함수(Implicit function)</strong> 표기 형태는?",
     "choices": [
       "y = 3x + 2",
@@ -148,7 +148,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>y = f(x)</code> 꼴이 양함수, <code>F(x, y) = 0</code> 꼴이 음함수입니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x²</code>일 때 합성함수 <code>(f ∘ g)(3)</code>의 값은?",
     "choices": [
       "19",
@@ -161,20 +161,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(f ∘ g)(3) = f(g(3)) = f(9) = 19</code>입니다."
   },
   {
-    "source": "EP.24 기초",
-    "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x²</code>일 때 <code>(g ∘ f)(3)</code>의 값은?",
-    "choices": [
-      "19",
-      "49",
-      "13",
-      "37"
-    ],
-    "answer": 1,
-    "okMsg": "f(3) = 7 먼저 → g(7) = 7² = 49! 합성 순서는 교환법칙 불성립!",
-    "explanationHtml": "<code>g(f(3)) = g(7) = 49</code>로, <code>(f ∘ g)(3) = 19</code>와 다릅니다."
-  },
-  {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "함수 <code>f(x) = 3x - 6</code>의 역함수 <code>f<sup>-1</sup>(x)</code>는?",
     "choices": [
       "(x + 6)/3",
@@ -187,7 +174,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>y = 3x - 6</code>에서 <code>x = 3y - 6</code>으로 바꾼 뒤 <code>y</code>에 대해 풀면 <code>y = (x + 6)/3</code>입니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "역함수가 존재하기 위한 필요충분조건은?",
     "choices": [
       "연속함수일 것",
@@ -200,7 +187,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "출력이 중복되면 거꾸로 되돌릴 때 갈림길이 생기므로 일대일 대응이어야 역함수가 존재합니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "원래 함수 <code>y = f(x)</code>와 역함수 <code>y = f<sup>-1</sup>(x)</code>의 그래프는 어느 직선에 대해 대칭인가?",
     "choices": [
       "x축",
@@ -213,7 +200,20 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(a, b)</code>가 <code>(b, a)</code>로 옮겨지므로 직선 <code>y = x</code>에 대칭입니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 중",
+    "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x²</code>일 때 <code>(g ∘ f)(3)</code>의 값은?",
+    "choices": [
+      "19",
+      "49",
+      "13",
+      "37"
+    ],
+    "answer": 1,
+    "okMsg": "f(3) = 7 먼저 → g(7) = 7² = 49! 합성 순서는 교환법칙 불성립!",
+    "explanationHtml": "<code>g(f(3)) = g(7) = 49</code>로, <code>(f ∘ g)(3) = 19</code>와 다릅니다."
+  },
+  {
+    "source": "EP.24 중",
     "stemHtml": "<code>arcsin(1/2)</code>의 값(라디안)은?",
     "choices": [
       "π/6",
@@ -226,33 +226,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>sin(π/6) = 1/2</code>이므로 <code>arcsin(1/2) = π/6</code>입니다."
   },
   {
-    "source": "EP.24 핵심",
-    "stemHtml": "<code>arccos(0)</code>의 값(라디안)은?",
-    "choices": [
-      "0",
-      "π/6",
-      "π/3",
-      "π/2"
-    ],
-    "answer": 3,
-    "okMsg": "cos(θ) = 0이 되는 주치 [0, π] 안의 각은 π/2 (90°)!",
-    "explanationHtml": "<code>cos(π/2) = 0</code>이므로 <code>arccos(0) = π/2</code>입니다."
-  },
-  {
-    "source": "EP.24 핵심",
-    "stemHtml": "<code>arctan(1)</code>의 값(라디안)은?",
-    "choices": [
-      "π/6",
-      "π/4",
-      "π/3",
-      "π/2"
-    ],
-    "answer": 1,
-    "okMsg": "tan(π/4) = 1이므로 arctan(1) = π/4 (45°)!",
-    "explanationHtml": "<code>tan(θ) = 1</code>인 주치 <code>(-π/2, π/2)</code> 안의 각은 <code>π/4</code>입니다."
-  },
-  {
-    "source": "EP.24 기초",
+    "source": "EP.24 중",
     "stemHtml": "역삼각함수 <code>sin<sup>-1</sup>(x)</code>와 역수 <code>1 / sin(x)</code>의 관계로 옳은 것은?",
     "choices": [
       "서로 완전히 같다",
@@ -263,6 +237,32 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "sin⁻¹(x)는 arcsin(x)(역함수), 1/sin(x)는 csc(x)(역수)로 완전히 다릅니다!",
     "explanationHtml": "삼각함수 위의 <code>-1</code>은 역수가 아니라 역함수를 뜻합니다. 역수는 <code>(sin x)<sup>-1</sup> = csc x</code>입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "두 일차함수 <code>f(x) = 2x - 1</code>, <code>g(x) = ax + b</code>가 모든 실수 <code>x</code>에 대해 <code>(f ∘ g)(x) = (g ∘ f)(x)</code>를 만족하고 <code>g(2) = 5</code>일 때, <code>g(4)</code>의 값은?",
+    "choices": [
+      "9",
+      "11",
+      "13",
+      "15"
+    ],
+    "answer": 2,
+    "okMsg": "교환조건 2b-1 = -a+b → a+b=1과 2a+b=5 연립 → a=4, b=-3 → g(4)=13!",
+    "explanationHtml": "<code>f(g(x)) = 2ax + 2b - 1</code>과 <code>g(f(x)) = 2ax - a + b</code>가 항등식이므로 <code>a + b = 1</code>입니다. <code>g(2) = 2a + b = 5</code>와 연립하면 <code>a = 4, b = -3</code>이므로 <code>g(4) = 13</code>입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "역삼각함수 합성값 <code>sin(arccos(3/5))</code>의 값은?",
+    "choices": [
+      "3/5",
+      "4/5",
+      "3/4",
+      "√3/2"
+    ],
+    "answer": 1,
+    "okMsg": "θ = arccos(3/5)는 1사분면 각(cos θ = 3/5)이므로 sin θ = 4/5!",
+    "explanationHtml": "<code>θ = arccos(3/5)</code>로 두면 <code>cos θ = 3/5</code>(<code>0 ≤ θ ≤ π/2</code>)이므로 피타고라스 정리로 <code>sin θ = √(1 - 9/25) = 4/5</code>입니다."
   }
 ];
   </script>

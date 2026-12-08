@@ -113,7 +113,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "중고 비행선 가격이나 고공 풍속처럼 값이 점점 줄어 0에 가까워지지만 음수는 되지 않는 데이터에 가장 적합한 모델은?",
     "choices": [
       "직선 y = ax + b",
@@ -126,33 +126,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "직선 모델은 큰 <code>x</code>에서 음수 예측이라는 물리적 모순을 일으킵니다."
   },
   {
-    "source": "EP.26 핵심",
-    "stemHtml": "직선 회귀에서 비선형 곡선 회귀 <code>f(x) = q · r^x</code>로 모델을 바꿀 때, 비용함수(MSE)와 경사 하강법 알고리즘의 변화는?",
-    "choices": [
-      "처음부터 완전히 다른 알고리즘을 써야 한다",
-      "모델 식만 바꿀 뿐, 동일한 MSE 비용함수와 경사 하강법을 그대로 재사용한다",
-      "경사 하강법을 쓸 수 없다",
-      "데이터를 지워야 한다"
-    ],
-    "answer": 1,
-    "okMsg": "비용함수와 경사 하강법 프레임워크는 선형·비선형 모델 모두에 동일하게 작동합니다!",
-    "explanationHtml": "<code>(q, r)</code> 공간에서 <code>C(q, r)</code>의 그래디언트 반대 방향으로 내려갑니다."
-  },
-  {
-    "source": "EP.26 핵심",
-    "stemHtml": "훈련 데이터의 사소한 잡음까지 100% 통과하도록 차수를 지나치게 높여(예: 20차 다항식) 새 데이터 예측이 망가지는 현상은?",
-    "choices": [
-      "과소적합 (Underfitting)",
-      "과적합 (Overfitting)",
-      "정규화",
-      "투영"
-    ],
-    "answer": 1,
-    "okMsg": "잡음까지 외워 일반화 능력을 잃는 현상 = 과적합(Overfitting)!",
-    "explanationHtml": "반대로 곡선 데이터를 단순 직선으로 억지 근사해 추세조차 못 잡는 것이 과소적합입니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "곡선 데이터를 단순 직선 모델로 피팅해 오차가 크게 남고 추세를 놓치는 현상은?",
     "choices": [
       "과소적합 (Underfitting)",
@@ -165,7 +139,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "적절한 복잡도의 비선형 모델로 해결합니다."
   },
   {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "지수 감쇠 모델 <code>f(x) = 40 · (0.5)^x</code>에서 <code>x = 3</code>일 때의 예측값은?",
     "choices": [
       "20",
@@ -178,20 +152,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>x</code>가 1씩 늘 때마다 값이 정확히 절반(<code>40 → 20 → 10 → 5</code>)이 됩니다."
   },
   {
-    "source": "EP.26 핵심",
-    "stemHtml": "지수 곡선 <code>y = q · r^x</code>의 양변에 자연로그 <code>ln</code>을 취해 직선 형태로 바꾸는 기법의 결과는?",
-    "choices": [
-      "ln(y) = ln(q) + x · ln(r)",
-      "ln(y) = q + r·x",
-      "y = ln(q) + ln(r)",
-      "ln(y) = q · x"
-    ],
-    "answer": 0,
-    "okMsg": "로그의 성질로 곱셈→덧셈, 지수→앞 계수로 내려와 완벽한 직선 식이 됩니다!",
-    "explanationHtml": "로그 선형화로 비선형 경사 하강법의 훌륭한 초기값을 구할 수 있습니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "<code>f(x) = a·e^(-b·x)</code> (단, <code>a &gt; 0, b &gt; 0</code>)에서 <code>x → ∞</code>일 때 <code>f(x)</code>의 극한값은?",
     "choices": [
       "-∞",
@@ -204,33 +165,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "물리적 감쇠·방사성 붕괴·감가상각 모델의 표준 형태입니다."
   },
   {
-    "source": "EP.26 기초",
-    "stemHtml": "비선형 회귀에서 직선 회귀와 달리 경사 하강법 실행 시 주의해야 할 점은?",
-    "choices": [
-      "비용함수 지형이 볼록하지 않을 수 있어 초기값에 따라 지역 최솟값에 빠질 수 있다",
-      "항상 1걸음 만에 끝난다",
-      "비용이 음수가 된다",
-      "미분이 불가능하다"
-    ],
-    "answer": 0,
-    "okMsg": "비선형 비용함수는 골짜기가 여러 개일 수 있으므로 좋은 초기값(로그 선형화 등)이 중요합니다!",
-    "explanationHtml": "적절한 초기값과 학습률 선택이 수렴을 좌우합니다."
-  },
-  {
-    "source": "EP.26 기초",
-    "stemHtml": "2차 곡선 회귀 모델 <code>f(x) = a·x² + b·x + c</code>가 학습해야 할 매개변수의 개수는?",
-    "choices": [
-      "1개",
-      "2개",
-      "3개 (a, b, c)",
-      "4개"
-    ],
-    "answer": 2,
-    "okMsg": "a, b, c 총 3개의 매개변수!",
-    "explanationHtml": "3차원 매개변수 공간에서 비용함수 <code>C(a, b, c)</code>를 최소화합니다."
-  },
-  {
-    "source": "EP.26 기초",
+    "source": "EP.26 하",
     "stemHtml": "모델의 일반화 성능(과적합 여부)을 확인하기 위해 데이터를 나누는 기본 방식은?",
     "choices": [
       "모든 데이터로 학습하고 같은 데이터로만 채점한다",
@@ -241,6 +176,71 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "보지 않은 테스트 데이터에서의 오차가 낮아야 진짜 일반화 성능이 좋은 모델입니다!",
     "explanationHtml": "과적합 판별의 가장 기본적인 원칙입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "직선 회귀에서 비선형 곡선 회귀 <code>f(x) = q · r^x</code>로 모델을 바꿀 때, 비용함수(MSE)와 경사 하강법 알고리즘의 변화는?",
+    "choices": [
+      "처음부터 완전히 다른 알고리즘을 써야 한다",
+      "모델 식만 바꿀 뿐, 동일한 MSE 비용함수와 경사 하강법을 그대로 재사용한다",
+      "경사 하강법을 쓸 수 없다",
+      "데이터를 지워야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "비용함수와 경사 하강법 프레임워크는 선형·비선형 모델 모두에 동일하게 작동합니다!",
+    "explanationHtml": "<code>(q, r)</code> 공간에서 <code>C(q, r)</code>의 그래디언트 반대 방향으로 내려갑니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "훈련 데이터의 사소한 잡음까지 100% 통과하도록 차수를 지나치게 높여(예: 20차 다항식) 새 데이터 예측이 망가지는 현상은?",
+    "choices": [
+      "과소적합 (Underfitting)",
+      "과적합 (Overfitting)",
+      "정규화",
+      "투영"
+    ],
+    "answer": 1,
+    "okMsg": "잡음까지 외워 일반화 능력을 잃는 현상 = 과적합(Overfitting)!",
+    "explanationHtml": "반대로 곡선 데이터를 단순 직선으로 억지 근사해 추세조차 못 잡는 것이 과소적합입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 곡선 <code>y = q · r^x</code>의 양변에 자연로그 <code>ln</code>을 취해 직선 형태로 바꾸는 기법의 결과는?",
+    "choices": [
+      "ln(y) = ln(q) + x · ln(r)",
+      "ln(y) = q + r·x",
+      "y = ln(q) + ln(r)",
+      "ln(y) = q · x"
+    ],
+    "answer": 0,
+    "okMsg": "로그의 성질로 곱셈→덧셈, 지수→앞 계수로 내려와 완벽한 직선 식이 됩니다!",
+    "explanationHtml": "로그 선형화로 비선형 경사 하강법의 훌륭한 초기값을 구할 수 있습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "두 데이터 점 <code>(0, 10)</code>과 <code>(2, 2.5)</code>를 정확히 통과하는 지수 감쇠 모델 <code>y = q · r<sup>x</sup></code> (<code>r &gt; 0</code>)의 매개변수 <code>(q, r)</code>은?",
+    "choices": [
+      "q = 10, r = 0.25",
+      "q = 10, r = 0.5",
+      "q = 5, r = 0.5",
+      "q = 10, r = 0.75"
+    ],
+    "answer": 1,
+    "okMsg": "x=0에서 q=10, x=2에서 10·r² = 2.5 → r² = 0.25 → r = 0.5!",
+    "explanationHtml": "<code>x = 0</code>을 대입하면 <code>q = 10</code>이고, <code>x = 2</code>를 대입하면 <code>10·r² = 2.5</code> → <code>r = 0.5</code>입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "서로 다른 <code>x</code>좌표를 가진 훈련 데이터 <code>5</code>개를 오차 <code>0</code>으로 완벽히 통과시킬 수 있는 최소 다항식 차수와, 이로 인해 발생하는 대표적 위험은?",
+    "choices": [
+      "3차 다항식 / 과소적합",
+      "4차 다항식 / 과적합(일반화 성능 저하)",
+      "5차 다항식 / 기울기 소실",
+      "2차 다항식 / 발산"
+    ],
+    "answer": 1,
+    "okMsg": "계수 5개인 4차 다항식은 5개 점을 완벽 통과하지만, 잡음까지 외워 과적합 위험이 큽니다!",
+    "explanationHtml": "<code>n</code>개의 점을 완벽히 보간하는 최소 다항식은 <code>n - 1</code>차(여기서는 <code>4차</code>)입니다. 하지만 훈련 오차가 <code>0</code>이 되더라도 새 데이터 예측이 크게 흔들리는 과적합 위험이 커집니다."
   }
 ];
   </script>

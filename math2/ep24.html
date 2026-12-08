@@ -115,7 +115,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "1초 주기 함수 공간에서 두 함수 <code>f(t)</code>와 <code>g(t)</code>의 <strong>함수 내적</strong> 정의는?",
     "choices": [
       "∫₀¹ f(t) · g(t) dt",
@@ -128,7 +128,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "코드에서는 수치 적분(리만 합) <code>sum(f(t)*g(t)*dt)</code>로 계산합니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "서로 다른 정수 주파수 <code>m ≠ n</code>에 대해 <code>∫₀¹ sin(2πmt)·sin(2πnt) dt</code>의 값은?",
     "choices": [
       "0 (서로 직교)",
@@ -141,7 +141,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "위쪽 양수 넓이와 아래쪽 음수 넓이가 한 주기 동안 대칭으로 완벽히 상쇄됩니다."
   },
   {
-    "source": "EP.24 핵심",
+    "source": "EP.24 하",
     "stemHtml": "같은 주파수 <code>n ≥ 1</code>에 대해 <code>∫₀¹ sin²(2πnt) dt</code>의 값은?",
     "choices": [
       "0",
@@ -154,33 +154,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 푸리에 계수 공식에 <code>2</code>를 곱해 보정합니다."
   },
   {
-    "source": "EP.24 핵심",
-    "stemHtml": "복합 파동 <code>f(t)</code>에서 <code>n</code>배음 사인 성분 진폭 <code>bₙ</code>을 꺼내는 푸리에 계수 공식은?",
-    "choices": [
-      "bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = ∫₀¹ f(t) dt",
-      "bₙ = (1/2) ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = f(n)"
-    ],
-    "answer": 0,
-    "okMsg": "내적 적분 ∫₀¹ f(t)sin(2πnt)dt에 2를 곱하면 정확히 bₙ만 살아남습니다!",
-    "explanationHtml": "코사인 계수도 동일하게 <code>aₙ = 2 ∫₀¹ f(t)·cos(2πnt) dt</code>입니다."
-  },
-  {
-    "source": "EP.24 기초",
-    "stemHtml": "<code>f(t) = 0.8·sin(2π·1t) + 0.6·cos(2π·2t) + 0.4·sin(2π·3t)</code>에서 푸리에 계수 <code>b₃</code>와 <code>a₂</code>는?",
-    "choices": [
-      "b₃ = 0.4, a₂ = 0.6",
-      "b₃ = 0.8, a₂ = 0.4",
-      "b₃ = 0, a₂ = 0",
-      "b₃ = 0.2, a₂ = 0.3"
-    ],
-    "answer": 0,
-    "okMsg": "3배음 사인 앞 계수 0.4, 2배음 코사인 앞 계수 0.6!",
-    "explanationHtml": "다른 항들은 내적 적분 시 직교성으로 모두 <code>0</code>이 되어 소거됩니다."
-  },
-  {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "푸리에 급수에서 상수항 <code>a₀ = ∫₀¹ f(t) dt</code>가 의미하는 것은?",
     "choices": [
       "파동의 1주기 평균값(직류 오프셋)",
@@ -193,7 +167,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "위아래가 대칭인 순수 사인파는 <code>a₀ = 0</code>입니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 하",
     "stemHtml": "임의의 정수 <code>m, n</code>에 대해 사인파와 코사인파의 내적 <code>∫₀¹ sin(2πmt)·cos(2πnt) dt</code>의 값은?",
     "choices": [
       "항상 0",
@@ -206,7 +180,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "그래서 <code>aₙ</code>을 구할 때 사인 항이 전부 사라지고, <code>bₙ</code>을 구할 때 코사인 항이 전부 사라집니다."
   },
   {
-    "source": "EP.24 기초",
+    "source": "EP.24 중",
+    "stemHtml": "복합 파동 <code>f(t)</code>에서 <code>n</code>배음 사인 성분 진폭 <code>bₙ</code>을 꺼내는 푸리에 계수 공식은?",
+    "choices": [
+      "bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt",
+      "bₙ = ∫₀¹ f(t) dt",
+      "bₙ = (1/2) ∫₀¹ f(t)·sin(2πnt) dt",
+      "bₙ = f(n)"
+    ],
+    "answer": 0,
+    "okMsg": "내적 적분 ∫₀¹ f(t)sin(2πnt)dt에 2를 곱하면 정확히 bₙ만 살아남습니다!",
+    "explanationHtml": "코사인 계수도 동일하게 <code>aₙ = 2 ∫₀¹ f(t)·cos(2πnt) dt</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "<code>f(t) = 0.8·sin(2π·1t) + 0.6·cos(2π·2t) + 0.4·sin(2π·3t)</code>에서 푸리에 계수 <code>b₃</code>와 <code>a₂</code>는?",
+    "choices": [
+      "b₃ = 0.4, a₂ = 0.6",
+      "b₃ = 0.8, a₂ = 0.4",
+      "b₃ = 0, a₂ = 0",
+      "b₃ = 0.2, a₂ = 0.3"
+    ],
+    "answer": 0,
+    "okMsg": "3배음 사인 앞 계수 0.4, 2배음 코사인 앞 계수 0.6!",
+    "explanationHtml": "다른 항들은 내적 적분 시 직교성으로 모두 <code>0</code>이 되어 소거됩니다."
+  },
+  {
+    "source": "EP.24 중",
     "stemHtml": "시간 영역의 복합 파동 <code>f(t)</code>를 푸리에 분해해 각 주파수별 세기(계수 크기)를 막대그래프로 나타낸 것을 무엇이라 하는가?",
     "choices": [
       "주파수 스펙트럼",
@@ -219,30 +219,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "이퀄라이저와 음성 인식, 신호 해독의 기본 도구입니다."
   },
   {
-    "source": "EP.24 기초",
-    "stemHtml": "푸리에 급수에서 항의 개수 <code>N</code>을 늘려 더 높은 배음까지 포함할수록 복원된 파형은 어떻게 변하는가?",
+    "source": "EP.24 상",
+    "stemHtml": "주기 1초 함수 <code>f(t) = 3 + 4·sin(2πt) + 2·cos(4πt)</code>에 대해 함수 내적 <code>∫<sub>0</sub><sup>1</sup> f(t)·sin(2πt) dt</code>의 값은?",
     "choices": [
-      "원래 파동 f(t)에 점점 더 정밀하게 가까워진다",
-      "원래 파동에서 멀어진다",
-      "0으로 사라진다",
-      "변하지 않는다"
+      "1",
+      "2",
+      "4",
+      "8"
     ],
-    "answer": 0,
-    "okMsg": "고주파 배음을 더 많이 포함할수록 뾰족한 모서리까지 정교하게 복원됩니다!",
-    "explanationHtml": "음향·영상 압축은 작은 계수를 버리고 큰 계수 몇 개만 저장하는 원리를 씁니다."
+    "answer": 1,
+    "okMsg": "직교성으로 4·sin(2πt) 항만 남고 ∫₀¹ sin²(2πt) dt = 1/2이므로 4 × 1/2 = 2!",
+    "explanationHtml": "상수항과 <code>cos(4πt)</code>는 <code>sin(2πt)</code>와 직교해 적분이 <code>0</code>이 됩니다. 남은 항은 <code>4 ∫<sub>0</sub><sup>1</sup> sin²(2πt) dt = 4 × (1/2) = 2</code>입니다."
   },
   {
-    "source": "EP.24 기초",
-    "stemHtml": "함수 내적 <code>∫₀¹ f(t)·g(t) dt</code>를 컴퓨터 코드로 계산할 때 활용하는 앞선 장의 기법은?",
+    "source": "EP.24 상",
+    "stemHtml": "파세발(Parseval) 정리(함수공간 피타고라스 정리)를 이용해 <code>f(t) = 3·sin(2πt) + 4·cos(4πt)</code>의 구간 <code>[0, 1]</code> 에너지 <code>∫<sub>0</sub><sup>1</sup> [f(t)]² dt</code>를 구하면?",
     "choices": [
-      "수치 적분 (리만 합 / 사다리꼴 공식)",
-      "외적",
-      "동차좌표",
-      "행렬식"
+      "5",
+      "12.5",
+      "25",
+      "50"
     ],
-    "answer": 0,
-    "okMsg": "dt로 잘게 쪼개 f(t)·g(t)·dt를 모두 더하는 수치 적분으로 계산합니다!",
-    "explanationHtml": "고속 연산에서는 이를 더 최적화한 FFT(고속 푸리에 변환)를 사용합니다."
+    "answer": 1,
+    "okMsg": "교차항은 직교해 0, 제곱항 적분은 각각 1/2이므로 (3² + 4²) × 1/2 = 12.5!",
+    "explanationHtml": "<code>sin(2πt)</code>와 <code>cos(4πt)</code>는 직교하므로 교차항 적분은 <code>0</code>입니다. 따라서 <code>9(1/2) + 16(1/2) = 25/2 = 12.5</code>입니다."
   }
 ];
   </script>

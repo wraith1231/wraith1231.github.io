@@ -115,7 +115,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.16 핵심",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법(Euler's Method)의 한 걸음(<code>dt</code>) 갱신 절차로 올바른 것은?",
     "choices": [
       "현재 속도로 dt만큼 위치 이동 후, 현재 가속도로 dt만큼 속도 갱신",
@@ -128,33 +128,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "매 스텝 동안 속도와 가속도가 일정하다고 근사하며 한 걸음씩 전진합니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "<code>s₀ = (0, 0), v₀ = (1, 0), a = (0, -2)</code>에서 <code>dt = 1</code>초로 오일러 방법을 2걸음(<code>t = 2</code>) 진행한 위치는?",
-    "choices": [
-      "(2, -4)",
-      "(2, -2)",
-      "(1, -2)",
-      "(2, 0)"
-    ],
-    "answer": 1,
-    "okMsg": "1걸음: s=(1,0), v=(1,-2) → 2걸음: s=(2,-2)! (실제 답 (2,-4)와 2m 오차)",
-    "explanationHtml": "큰 <code>dt = 1</code>에서는 첫 1초 동안 가속으로 빨라진 속도가 위치에 반영되지 않아 오차가 커집니다."
-  },
-  {
-    "source": "EP.16 핵심",
-    "stemHtml": "오일러 방법에서 시간 간격 <code>dt</code>를 절반(<code>1/2</code>)으로 줄이면 누적 오차는 대략 어떻게 변하는가?",
-    "choices": [
-      "오차도 약 절반(1/2)으로 줄어든다",
-      "오차가 2배 커진다",
-      "오차가 0이 된다",
-      "오차가 변하지 않는다"
-    ],
-    "answer": 0,
-    "okMsg": "오일러 방법은 1차 정확도(O(dt))이므로 dt를 절반으로 줄이면 오차도 약 절반으로 줄어듭니다!",
-    "explanationHtml": "앞서 <code>dt = 1</code>일 때 오차 <code>2</code>, <code>dt = 0.5</code>일 때 오차 <code>1</code>로 딱 절반이 되었습니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법에서 <code>dt = 0.01</code>처럼 간격을 100배 작게 줄일 때 발생하는 트레이드오프는?",
     "choices": [
       "오차가 100배 줄어들지만 계산 횟수(시간)가 100배 늘어난다",
@@ -167,20 +141,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "목적에 맞는 적절한 <code>dt</code>를 고르는 것이 수치 시뮬레이션의 핵심입니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "초기 위치 <code>0</code>, 초기 속도 <code>0</code>, 가속도 <code>-2</code>일 때 <code>dt = 0.5</code>로 오일러 방법 4걸음(<code>t = 2</code>) 후 <code>y</code> 위치는?",
-    "choices": [
-      "-2.0",
-      "-3.0",
-      "-4.0",
-      "-1.5"
-    ],
-    "answer": 1,
-    "okMsg": "y: 0 → 0 → -0.5 → -1.5 → -3.0! (오차 1.0)",
-    "explanationHtml": "각 스텝 속도가 <code>0, -1, -2, -3</code>으로 바뀌며 <code>0.5</code>씩 곱해 누적됩니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법이 공식을 알 때보다 진가를 발휘하는 상황은?",
     "choices": [
       "단순한 등속 운동",
@@ -193,20 +154,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "게임 물리 엔진과 우주 궤도 시뮬레이션의 기초입니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 <code>dt = 0.5</code>로 오일러 방법 1걸음 후 <code>y(0.5)</code> 근사값은?",
-    "choices": [
-      "1.0",
-      "1.5",
-      "2.0",
-      "2.5"
-    ],
-    "answer": 1,
-    "okMsg": "y(0.5) = y(0) + y'(0)·dt = 1 + 1×0.5 = 1.5!",
-    "explanationHtml": "현재 기울기 <code>1</code>에 <code>0.5</code>를 곱해 더하면 <code>1.5</code>입니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법으로 그린 곡선 궤적이 실제 곡선보다 각져 보이는 이유는?",
     "choices": [
       "각 시간 조각 dt 동안 직선(접선)으로 근사해 이어 붙이기 때문",
@@ -219,20 +167,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>dt</code>가 작아질수록 꺾인 선이 매끄러운 곡선에 수렴합니다."
   },
   {
-    "source": "EP.16 기초",
-    "stemHtml": "10초 동안의 운동을 <code>dt = 0.01</code>초 간격으로 시뮬레이션하려면 오일러 루프는 총 몇 번 돌아야 하는가?",
-    "choices": [
-      "10번",
-      "100번",
-      "1,000번",
-      "10,000번"
-    ],
-    "answer": 2,
-    "okMsg": "10 / 0.01 = 1,000번!",
-    "explanationHtml": "총 시간 <code>T</code>를 간격 <code>dt</code>로 나눈 <code>T / dt = 1,000</code>회 반복합니다."
-  },
-  {
-    "source": "EP.16 기초",
+    "source": "EP.16 하",
     "stemHtml": "오일러 방법의 정확도를 더 높이기 위해 한 걸음 안에서 중간 기울기까지 평균 내어 쓰는 발전된 수치 기법으로 유명한 것은?",
     "choices": [
       "룬게-쿠타(Runge-Kutta, RK4) 방법",
@@ -243,6 +178,71 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "RK4(4차 룬게-쿠타)는 오일러 방법의 아이디어를 고차로 확장한 표준 기법입니다!",
     "explanationHtml": "오일러 방법이 가장 단순한 1차 수치 적분기이며, RK4는 이를 정밀하게 발전시킨 기법입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>s₀ = (0, 0), v₀ = (1, 0), a = (0, -2)</code>에서 <code>dt = 1</code>초로 오일러 방법을 2걸음(<code>t = 2</code>) 진행한 위치는?",
+    "choices": [
+      "(2, -4)",
+      "(2, -2)",
+      "(1, -2)",
+      "(2, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "1걸음: s=(1,0), v=(1,-2) → 2걸음: s=(2,-2)! (실제 답 (2,-4)와 2m 오차)",
+    "explanationHtml": "큰 <code>dt = 1</code>에서는 첫 1초 동안 가속으로 빨라진 속도가 위치에 반영되지 않아 오차가 커집니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "오일러 방법에서 시간 간격 <code>dt</code>를 절반(<code>1/2</code>)으로 줄이면 누적 오차는 대략 어떻게 변하는가?",
+    "choices": [
+      "오차도 약 절반(1/2)으로 줄어든다",
+      "오차가 2배 커진다",
+      "오차가 0이 된다",
+      "오차가 변하지 않는다"
+    ],
+    "answer": 0,
+    "okMsg": "오일러 방법은 1차 정확도(O(dt))이므로 dt를 절반으로 줄이면 오차도 약 절반으로 줄어듭니다!",
+    "explanationHtml": "앞서 <code>dt = 1</code>일 때 오차 <code>2</code>, <code>dt = 0.5</code>일 때 오차 <code>1</code>로 딱 절반이 되었습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 <code>dt = 0.5</code>로 오일러 방법 1걸음 후 <code>y(0.5)</code> 근사값은?",
+    "choices": [
+      "1.0",
+      "1.5",
+      "2.0",
+      "2.5"
+    ],
+    "answer": 1,
+    "okMsg": "y(0.5) = y(0) + y'(0)·dt = 1 + 1×0.5 = 1.5!",
+    "explanationHtml": "현재 기울기 <code>1</code>에 <code>0.5</code>를 곱해 더하면 <code>1.5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "미분방정식 <code>dy/dt = y</code>, <code>y(0) = 1</code>에 대해 <code>dt = 0.5</code>로 오일러 방법을 <strong>2걸음</strong>(<code>t = 1.0</code>) 진행한 근사값은?",
+    "choices": [
+      "2.00",
+      "2.25",
+      "2.50",
+      "2.72"
+    ],
+    "answer": 1,
+    "okMsg": "y(0.5) = 1 + 0.5(1) = 1.5 → y(1.0) = 1.5 + 0.5(1.5) = 2.25!",
+    "explanationHtml": "1걸음 후 <code>y(0.5) = 1.5</code>, 2걸음 후 <code>y(1.0) = 1.5 + 0.5 × 1.5 = 2.25</code>입니다. (실제값 <code>e ≈ 2.718</code>보다 과소평가됩니다.)"
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "감쇠 방정식 <code>dy/dt = -2y</code>, <code>y(0) = 1</code>에 오일러 방법을 적용하면 <code>y<sub>n+1</sub> = (1 - 2·dt)·y<sub>n</sub></code>이 된다. 수치 해가 발산하지 않고 안정적으로 <code>0</code>에 수렴하기 위한 양수 <code>dt</code>의 범위는?",
+    "choices": [
+      "0 < dt < 0.5",
+      "0 < dt < 1",
+      "0 < dt < 2",
+      "dt의 크기와 무관하다"
+    ],
+    "answer": 1,
+    "okMsg": "|1 - 2·dt| < 1을 풀면 0 < dt < 1! dt ≥ 1이면 진동·발산합니다.",
+    "explanationHtml": "매 스텝 곱해지는 계수의 절댓값 <code>|1 - 2·dt| &lt; 1</code>이어야 수렴하므로 <code>-1 &lt; 1 - 2·dt &lt; 1</code> → <code>0 &lt; dt &lt; 1</code>입니다."
   }
 ];
   </script>

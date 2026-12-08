@@ -140,7 +140,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.29 핵심",
+    "source": "EP.29 하",
     "stemHtml": "합성함수 <code>y = f(g(x))</code>의 미분 공식(연쇄법칙)은?",
     "choices": [
       "f'(g'(x))",
@@ -153,7 +153,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>[f(g(x))]' = f'(g(x)) · g'(x)</code>입니다. 딥러닝 역전파의 핵심 원리이기도 합니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "<code>y = (3x + 2)<sup>4</sup></code>를 미분하면?",
     "choices": [
       "4(3x + 2)³",
@@ -166,7 +166,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "괄호 안 <code>3x + 2</code>의 속미분 <code>3</code>을 반드시 곱해야 합니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "<code>y = sin(5x)</code>를 미분하면?",
     "choices": [
       "cos(5x)",
@@ -179,7 +179,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(sin u)'·u' = cos(5x)·5 = 5 cos(5x)</code>입니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 하",
     "stemHtml": "<code>y = e<sup>2x+1</sup></code>를 미분하면?",
     "choices": [
       "e^(2x+1)",
@@ -192,59 +192,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "지수 자리 <code>2x + 1</code>의 속미분 <code>2</code>가 앞으로 나옵니다."
   },
   {
-    "source": "EP.29 핵심",
-    "stemHtml": "<code>y = ln(x² + 1)</code>를 미분하면?",
-    "choices": [
-      "1 / (x² + 1)",
-      "2x / (x² + 1)",
-      "2 / (x² + 1)",
-      "x / (x² + 1)"
-    ],
-    "answer": 1,
-    "okMsg": "[ln f(x)]' = f'(x) / f(x) = 2x / (x² + 1)!",
-    "explanationHtml": "겉미분 <code>1/(x² + 1)</code>에 속미분 <code>2x</code>를 곱해 <code>2x/(x² + 1)</code>입니다."
-  },
-  {
-    "source": "EP.29 핵심",
-    "stemHtml": "<code>y = √(x² + 3)</code>를 미분하면?",
-    "choices": [
-      "1 / [2√(x² + 3)]",
-      "x / √(x² + 3)",
-      "2x / √(x² + 3)",
-      "x / [2√(x² + 3)]"
-    ],
-    "answer": 1,
-    "okMsg": "1/[2√(x²+3)] × 2x → 2가 약분되어 x / √(x² + 3)!",
-    "explanationHtml": "겉미분 <code>1/[2√(x²+3)]</code> × 속미분 <code>2x</code> = <code>x/√(x² + 3)</code>입니다."
-  },
-  {
-    "source": "EP.29 기초",
-    "stemHtml": "<code>y = cos²(x)</code>를 미분하면?",
-    "choices": [
-      "2 cos x",
-      "-2 sin x cos x",
-      "2 sin x cos x",
-      "-sin² x"
-    ],
-    "answer": 1,
-    "okMsg": "겉미분 2 cos x × 속미분 (-sin x) = -2 sin x cos x!",
-    "explanationHtml": "<code>(u²)'·u' = 2 cos x · (-sin x) = -2 sin x cos x = -sin(2x)</code>입니다."
-  },
-  {
-    "source": "EP.29 기초",
-    "stemHtml": "<code>y = e<sup>-x²</sup></code>를 미분하면?",
-    "choices": [
-      "-2x·e^(-x²)",
-      "2x·e^(-x²)",
-      "-e^(-x²)",
-      "-x²·e^(-x²-1)"
-    ],
-    "answer": 0,
-    "okMsg": "겉미분 e^(-x²) × 속미분 (-2x) = -2x·e^(-x²)!",
-    "explanationHtml": "정규분포 종 모양 곡선의 도함수 형태입니다. 속미분 <code>(-x²)' = -2x</code>를 곱합니다."
-  },
-  {
-    "source": "EP.29 핵심",
+    "source": "EP.29 하",
     "stemHtml": "라이프니츠 표기법에서 <code>dy/du = 3</code>, <code>du/dx = 5</code>일 때 <code>dy/dx</code>의 값은?",
     "choices": [
       "8",
@@ -257,7 +205,46 @@ window.QUIZ_POOL = [
     "explanationHtml": "톱니바퀴 기어비처럼 변화율을 곱하면 <code>dy/dx = 3 × 5 = 15</code>입니다."
   },
   {
-    "source": "EP.29 기초",
+    "source": "EP.29 중",
+    "stemHtml": "<code>y = ln(x² + 1)</code>를 미분하면?",
+    "choices": [
+      "1 / (x² + 1)",
+      "2x / (x² + 1)",
+      "2 / (x² + 1)",
+      "x / (x² + 1)"
+    ],
+    "answer": 1,
+    "okMsg": "[ln f(x)]' = f'(x) / f(x) = 2x / (x² + 1)!",
+    "explanationHtml": "겉미분 <code>1/(x² + 1)</code>에 속미분 <code>2x</code>를 곱해 <code>2x/(x² + 1)</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "<code>y = √(x² + 3)</code>를 미분하면?",
+    "choices": [
+      "1 / [2√(x² + 3)]",
+      "x / √(x² + 3)",
+      "2x / √(x² + 3)",
+      "x / [2√(x² + 3)]"
+    ],
+    "answer": 1,
+    "okMsg": "1/[2√(x²+3)] × 2x → 2가 약분되어 x / √(x² + 3)!",
+    "explanationHtml": "겉미분 <code>1/[2√(x²+3)]</code> × 속미분 <code>2x</code> = <code>x/√(x² + 3)</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "<code>y = e<sup>-x²</sup></code>를 미분하면?",
+    "choices": [
+      "-2x·e^(-x²)",
+      "2x·e^(-x²)",
+      "-e^(-x²)",
+      "-x²·e^(-x²-1)"
+    ],
+    "answer": 0,
+    "okMsg": "겉미분 e^(-x²) × 속미분 (-2x) = -2x·e^(-x²)!",
+    "explanationHtml": "정규분포 종 모양 곡선의 도함수 형태입니다. 속미분 <code>(-x²)' = -2x</code>를 곱합니다."
+  },
+  {
+    "source": "EP.29 상",
     "stemHtml": "시그모이드 함수 <code>σ(x) = 1 / (1 + e<sup>-x</sup>)</code>의 도함수 <code>σ'(x)</code>를 간단히 나타내면?",
     "choices": [
       "σ(x)[1 - σ(x)]",
@@ -268,6 +255,19 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "머신러닝 필수 공식: σ'(x) = σ(x)(1 - σ(x))!",
     "explanationHtml": "<code>(1 + e<sup>-x</sup>)<sup>-1</sup></code>을 연쇄법칙으로 미분하면 <code>e<sup>-x</sup>/(1 + e<sup>-x</sup>)² = σ(x)(1 - σ(x))</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "<code>f(2) = 3, f'(2) = 5, g(3) = 4, g'(3) = -2</code>일 때, 합성함수 <code>h(x) = g(f(2x))</code>의 <code>h'(1)</code> 값은?",
+    "choices": [
+      "-20",
+      "-10",
+      "10",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "h'(1) = g'(f(2)) · f'(2) · 2 = (-2) × 5 × 2 = -20!",
+    "explanationHtml": "연쇄법칙을 두 번 적용하면 <code>h'(x) = g'(f(2x)) · f'(2x) · 2</code>입니다. <code>x = 1</code>을 대입하면 <code>g'(3) · f'(2) · 2 = (-2)(5)(2) = -20</code>입니다."
   }
 ];
   </script>

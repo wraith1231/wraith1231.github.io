@@ -109,7 +109,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "초기 위치 <code>s₀ = (0, 100)</code>, 일정한 속도 <code>v = (10, 0)</code>인 등속 운동에서 <code>t = 3</code>초 뒤 위치는?",
     "choices": [
       "(10, 100)",
@@ -122,7 +122,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "등속 직선 운동 공식 <code>s(t) = s₀ + v·t</code>입니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "초기 속도 <code>v₀ = (10, 0)</code>, 일정한 가속도 <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 속도 <code>v(3)</code>는?",
     "choices": [
       "(16, -12)",
@@ -135,33 +135,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "등가속도 속도 공식 <code>v(t) = v₀ + a·t</code>입니다."
   },
   {
-    "source": "EP.15 핵심",
-    "stemHtml": "<code>s₀ = (0, 100)</code>, <code>v₀ = (10, 0)</code>, <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 위치 <code>s(3)</code>는?",
-    "choices": [
-      "(39, 82)",
-      "(30, 82)",
-      "(39, 100)",
-      "(48, 64)"
-    ],
-    "answer": 0,
-    "okMsg": "(0, 100) + 3·(10, 0) + 0.5×9·(2, -4) = (39, 82)!",
-    "explanationHtml": "<code>s(t) = s₀ + v₀·t + (1/2)·a·t²</code>에 대입하면 <code>(30+9, 100-18) = (39, 82)</code>입니다."
-  },
-  {
-    "source": "EP.15 핵심",
-    "stemHtml": "등가속도 위치 공식 <code>s₀ + v₀·t + (1/2)·a·t²</code>에서 <code>1/2</code>이 붙는 기하학적 이유는?",
-    "choices": [
-      "관례로 붙인다",
-      "속도-시간 그래프에서 가속으로 늘어난 부분의 넓이가 밑변 t, 높이 at인 직각삼각형이기 때문",
-      "시간을 절반으로 줄이기 때문",
-      "가속도가 음수이기 때문"
-    ],
-    "answer": 1,
-    "okMsg": "직사각형(v₀t) + 직각삼각형((1/2)·t·at) = 이동 거리!",
-    "explanationHtml": "속도 함수를 <code>0</code>부터 <code>t</code>까지 적분하면 <code>∫(v₀ + at)dt = v₀t + (1/2)at²</code>가 됩니다."
-  },
-  {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "물리 시뮬레이터 게임 루프에서 프레임 간격 <code>dt</code>마다 위치와 속도를 갱신하는 기본 코드는?",
     "choices": [
       "v += a * dt; s += v * dt",
@@ -174,7 +148,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "매 프레임 <code>dt</code>만큼 상태 벡터를 전진시킵니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "위치 <code>s(t)</code>, 속도 <code>v(t)</code>, 가속도 <code>a(t)</code>의 미분·적분 관계로 옳은 것은?",
     "choices": [
       "위치를 미분하면 속도, 속도를 미분하면 가속도",
@@ -187,20 +161,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "동역학의 기본 고리입니다."
   },
   {
-    "source": "EP.15 기초",
-    "stemHtml": "초기 속도 <code>0</code>에서 중력가속도 <code>g = 10</code>으로 자유낙하할 때 <code>4</code>초 동안 떨어진 거리는?",
-    "choices": [
-      "20 m",
-      "40 m",
-      "80 m",
-      "160 m"
-    ],
-    "answer": 2,
-    "okMsg": "(1/2) × 10 × 4² = 5 × 16 = 80 m!",
-    "explanationHtml": "<code>s = (1/2)gt² = 80</code>미터입니다."
-  },
-  {
-    "source": "EP.15 기초",
+    "source": "EP.15 하",
     "stemHtml": "가속도가 <code>0</code>인 물체의 운동은?",
     "choices": [
       "정지하거나 등속 직선 운동을 한다",
@@ -213,7 +174,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>v(t) = v₀ + 0·t = v₀</code>로 속도가 일정합니다."
   },
   {
-    "source": "EP.15 기초",
+    "source": "EP.15 중",
+    "stemHtml": "<code>s₀ = (0, 100)</code>, <code>v₀ = (10, 0)</code>, <code>a = (2, -4)</code>일 때 <code>t = 3</code>초 뒤 위치 <code>s(3)</code>는?",
+    "choices": [
+      "(39, 82)",
+      "(30, 82)",
+      "(39, 100)",
+      "(48, 64)"
+    ],
+    "answer": 0,
+    "okMsg": "(0, 100) + 3·(10, 0) + 0.5×9·(2, -4) = (39, 82)!",
+    "explanationHtml": "<code>s(t) = s₀ + v₀·t + (1/2)·a·t²</code>에 대입하면 <code>(30+9, 100-18) = (39, 82)</code>입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "등가속도 위치 공식 <code>s₀ + v₀·t + (1/2)·a·t²</code>에서 <code>1/2</code>이 붙는 기하학적 이유는?",
+    "choices": [
+      "관례로 붙인다",
+      "속도-시간 그래프에서 가속으로 늘어난 부분의 넓이가 밑변 t, 높이 at인 직각삼각형이기 때문",
+      "시간을 절반으로 줄이기 때문",
+      "가속도가 음수이기 때문"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형(v₀t) + 직각삼각형((1/2)·t·at) = 이동 거리!",
+    "explanationHtml": "속도 함수를 <code>0</code>부터 <code>t</code>까지 적분하면 <code>∫(v₀ + at)dt = v₀t + (1/2)at²</code>가 됩니다."
+  },
+  {
+    "source": "EP.15 중",
     "stemHtml": "등가속도 공식 <code>s₀ + v₀t + (1/2)at²</code>를 그대로 쓸 수 <strong>없는</strong> 상황은?",
     "choices": [
       "진공 중 자유낙하",
@@ -226,17 +213,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "현실의 유체 저항·중력장 변화는 수치 적분 루프로 시뮬레이션합니다."
   },
   {
-    "source": "EP.15 기초",
-    "stemHtml": "물체가 <code>(2, 3)</code>에 있고 속도가 <code>(-1, 4)</code>일 때, <code>dt = 0.5</code>초 후 등속 이동한 위치는?",
+    "source": "EP.15 상",
+    "stemHtml": "지면(<code>y = 0</code>)에서 수직 위로 초기 속도 <code>v₀ = 30 m/s</code>, 중력가속도 <code>a = -10 m/s²</code>로 쏘아 올린 신호탄의 <strong>최고 높이</strong>는?",
     "choices": [
-      "(1.5, 5.0)",
-      "(1, 7)",
-      "(2.5, 1.0)",
-      "(0, 5)"
+      "30 m",
+      "45 m",
+      "60 m",
+      "90 m"
     ],
-    "answer": 0,
-    "okMsg": "(2, 3) + 0.5·(-1, 4) = (2 - 0.5, 3 + 2) = (1.5, 5.0)!",
-    "explanationHtml": "<code>s + dt·v = (1.5, 5.0)</code>입니다."
+    "answer": 1,
+    "okMsg": "v(t) = 30 - 10t = 0 → t = 3초 → y(3) = 90 - 45 = 45 m!",
+    "explanationHtml": "최고점에서 속도 <code>v(t) = 30 - 10t = 0</code>이므로 <code>t = 3</code>초입니다. 위치 공식에 대입하면 <code>y(3) = 30(3) + (1/2)(-10)(3²) = 45 m</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "초기 위치 <code>(0, 0)</code>, 초기 속도 <code>(4, 6)</code>, 일정 가속도 <code>(0, -2)</code>로 움직이는 물체가 다시 <code>y = 0</code> 높이에 도달하는 순간의 <code>x</code>좌표는?",
+    "choices": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 2,
+    "okMsg": "y(t) = 6t - t² = 0 → t = 6초 → x(6) = 4 × 6 = 24!",
+    "explanationHtml": "<code>y(t) = 6t + (1/2)(-2)t² = t(6 - t) = 0</code>에서 체공 시간은 <code>t = 6</code>초입니다. 수평 등속 운동으로 <code>x(6) = 4 × 6 = 24</code>입니다."
   }
 ];
   </script>

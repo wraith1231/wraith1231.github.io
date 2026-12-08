@@ -113,7 +113,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.14 핵심",
+    "source": "EP.14 하",
     "stemHtml": "유속 함수 <code>r(t)</code>를 아주 작은 시간 간격 <code>dt</code>로 쪼개 <code>∑ r(t)·dt</code>로 총 부피 변화량을 구하는 기법은?",
     "choices": [
       "수치 미분",
@@ -126,7 +126,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "적분 공식을 몰라도 코드로 정적분 값을 근사할 수 있습니다."
   },
   {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "<code>r(t) = 2t + 1</code>을 구간 <code>[0, 4]</code>에서 <code>dt = 1</code>로 쪼갤 때, 왼쪽 리만 합(<code>t = 0, 1, 2, 3</code>)은?",
     "choices": [
       "16",
@@ -139,33 +139,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "증가함수이므로 왼쪽 끝값을 쓰면 실제 정적분 <code>20</code>보다 작게(16) 나옵니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "같은 <code>r(t) = 2t + 1</code>의 구간 <code>[0, 4]</code>, <code>dt = 1</code>에서 오른쪽 리만 합(<code>t = 1, 2, 3, 4</code>)은?",
-    "choices": [
-      "16",
-      "20",
-      "24",
-      "28"
-    ],
-    "answer": 2,
-    "okMsg": "(3 + 5 + 7 + 9) × 1 = 24!",
-    "explanationHtml": "증가함수에서는 오른쪽 합이 실제값 <code>20</code>보다 크게 나옵니다."
-  },
-  {
-    "source": "EP.14 핵심",
-    "stemHtml": "같은 구간에서 왼쪽 합(<code>16</code>)과 오른쪽 합(<code>24</code>)의 평균을 취하는 <strong>사다리꼴 공식</strong>의 결과는?",
-    "choices": [
-      "18",
-      "20 (실제 정적분과 정확히 일치)",
-      "22",
-      "16"
-    ],
-    "answer": 1,
-    "okMsg": "(16 + 24) / 2 = 20! 일차함수에서는 사다리꼴 공식의 오차가 0!",
-    "explanationHtml": "각 구간을 <code>[r(t) + r(t+dt)]/2 · dt</code> 사다리꼴로 근사합니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "초기 부피가 <code>V(0) = 20</code>이고 <code>0</code>분~<code>4</code>분 사이 수치 적분으로 구한 증가량이 <code>35</code>일 때, <code>V(4)</code>는?",
     "choices": [
       "15",
@@ -178,20 +152,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "누적량은 항상 초기값에 정적분 변화량을 더해 구합니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "곡선 <code>r(t) = t²</code>을 <code>[0, 3]</code>에서 <code>dt = 1</code>로 쪼갠 사다리꼴 근사값은? (실제값 <code>9</code>)",
-    "choices": [
-      "5.0",
-      "9.5",
-      "14.0",
-      "8.0"
-    ],
-    "answer": 1,
-    "okMsg": "왼쪽 합 (0+1+4)=5, 오른쪽 합 (1+4+9)=14 → 평균 9.5!",
-    "explanationHtml": "불과 3조각만으로 실제 정적분 <code>9</code>에 매우 가까운 <code>9.5</code>를 얻습니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "수치 적분으로 누적 부피 곡선 <code>V(t)</code>를 만든 뒤 다시 수치 미분을 적용하면 어떤 결과가 나오는가?",
     "choices": [
       "0이 된다",
@@ -204,20 +165,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "수치 연산에서도 서로의 검산 도구로 활용할 수 있습니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "사다리꼴 공식에서 시간 간격 <code>dt</code>를 <code>1/10</code>로 줄이면 일반적으로 오차는 대략 어떻게 변하는가?",
-    "choices": [
-      "변하지 않는다",
-      "약 1/10로 줄어든다",
-      "약 1/100로 크게 줄어든다",
-      "10배 커진다"
-    ],
-    "answer": 2,
-    "okMsg": "사다리꼴 공식은 2차 정확도 O(dt²)이므로 간격을 1/10로 줄이면 오차가 1/100로 줄어듭니다!",
-    "explanationHtml": "직사각형 리만 합(<code>O(dt)</code>)보다 훨씬 빠르게 수렴합니다."
-  },
-  {
-    "source": "EP.14 기초",
+    "source": "EP.14 하",
     "stemHtml": "유속이 일정하게 <code>r(t) = 5</code>일 때, <code>t = 2</code>에서 <code>t = 6</code>까지의 누적 부피 변화량은?",
     "choices": [
       "10",
@@ -230,17 +178,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "상수 함수의 적분은 직사각형 넓이 <code>높이 × 폭</code>입니다."
   },
   {
-    "source": "EP.14 기초",
-    "stemHtml": "수치 적분에서 <code>dt</code>를 줄일수록 발생하는 트레이드오프는?",
+    "source": "EP.14 중",
+    "stemHtml": "같은 구간에서 왼쪽 합(<code>16</code>)과 오른쪽 합(<code>24</code>)의 평균을 취하는 <strong>사다리꼴 공식</strong>의 결과는?",
     "choices": [
-      "정확도는 높아지지만 계산 횟수(시간)가 늘어난다",
-      "정확도가 낮아진다",
-      "부호가 바뀐다",
-      "아무 변화 없다"
+      "18",
+      "20 (실제 정적분과 정확히 일치)",
+      "22",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "(16 + 24) / 2 = 20! 일차함수에서는 사다리꼴 공식의 오차가 0!",
+    "explanationHtml": "각 구간을 <code>[r(t) + r(t+dt)]/2 · dt</code> 사다리꼴로 근사합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "곡선 <code>r(t) = t²</code>을 <code>[0, 3]</code>에서 <code>dt = 1</code>로 쪼갠 사다리꼴 근사값은? (실제값 <code>9</code>)",
+    "choices": [
+      "5.0",
+      "9.5",
+      "14.0",
+      "8.0"
+    ],
+    "answer": 1,
+    "okMsg": "왼쪽 합 (0+1+4)=5, 오른쪽 합 (1+4+9)=14 → 평균 9.5!",
+    "explanationHtml": "불과 3조각만으로 실제 정적분 <code>9</code>에 매우 가까운 <code>9.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "사다리꼴 공식에서 시간 간격 <code>dt</code>를 <code>1/10</code>로 줄이면 일반적으로 오차는 대략 어떻게 변하는가?",
+    "choices": [
+      "변하지 않는다",
+      "약 1/10로 줄어든다",
+      "약 1/100로 크게 줄어든다",
+      "10배 커진다"
+    ],
+    "answer": 2,
+    "okMsg": "사다리꼴 공식은 2차 정확도 O(dt²)이므로 간격을 1/10로 줄이면 오차가 1/100로 줄어듭니다!",
+    "explanationHtml": "직사각형 리만 합(<code>O(dt)</code>)보다 훨씬 빠르게 수렴합니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "곡선 <code>r(t) = t²</code>의 구간 <code>[0, 2]</code>를 <code>dt = 1</code>로 쪼갤 때, 각 소구간의 중점(<code>t = 0.5, 1.5</code>) 높이를 쓰는 중점 공식(Midpoint Rule) 근사값은?",
+    "choices": [
+      "2.0",
+      "2.5",
+      "3.0",
+      "3.5"
+    ],
+    "answer": 1,
+    "okMsg": "(0.5² + 1.5²) × 1 = 0.25 + 2.25 = 2.5!",
+    "explanationHtml": "소구간 <code>[0, 1]</code>의 중점 <code>0.5</code>와 <code>[1, 2]</code>의 중점 <code>1.5</code>에서의 함숫값 합은 <code>0.25 + 2.25 = 2.5</code>입니다. (실제 적분값 <code>8/3 ≈ 2.67</code>)"
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "구간 전체에서 아래로 볼록(<code>r''(t) &gt; 0</code>)한 함수 <code>r(t)</code>에 사다리꼴 공식을 적용하면 근사값은 실제 정적분 값과 비교해 항상 어떻게 되는가?",
+    "choices": [
+      "항상 실제값보다 크게(과대평가) 나온다",
+      "항상 실제값보다 작게(과소평가) 나온다",
+      "항상 실제값과 정확히 같다",
+      "부호가 번갈아 바뀐다"
     ],
     "answer": 0,
-    "okMsg": "정밀도와 연산 비용 사이의 균형을 맞춰야 합니다!",
-    "explanationHtml": "실시간 시뮬레이션에서는 허용 오차 내에서 적절한 <code>dt</code>를 선택합니다."
+    "okMsg": "아래로 볼록한 곡선에서는 두 끝점을 이은 직선(할선)이 항상 곡선 위에 놓이므로 과대평가됩니다!",
+    "explanationHtml": "<code>r''(t) &gt; 0</code>이면 사다리꼴의 윗변(할선)이 원래 곡선보다 위쪽을 지나므로 사다리꼴 넓이 합이 실제 넓이보다 항상 큽니다."
   }
 ];
   </script>

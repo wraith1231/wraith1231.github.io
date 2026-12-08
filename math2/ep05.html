@@ -119,7 +119,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "두 3D 벡터 <code>u = (1, 2, 3)</code>과 <code>v = (4, -1, 2)</code>의 내적 <code>u · v</code>는?",
     "choices": [
       "8",
@@ -132,7 +132,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "내적은 같은 자리 성분끼리 곱해 모두 더한 <strong>스칼라(숫자 하나)</strong>입니다."
   },
   {
-    "source": "EP.05 핵심",
+    "source": "EP.05 하",
     "stemHtml": "두 0이 아닌 벡터 <code>u</code>와 <code>v</code>의 내적 <code>u · v = 0</code>일 때 두 벡터의 위치 관계는?",
     "choices": [
       "같은 방향(0°)",
@@ -145,20 +145,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>u · v = |u||v|cos(θ) = 0</code>에서 <code>θ = 90°</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "두 벡터 <code>u = (1, 2, 2)</code>와 <code>v = (2, -1, 0)</code>의 내적 값과 관계는?",
-    "choices": [
-      "0, 서로 수직이다",
-      "4, 같은 방향이다",
-      "-4, 반대 방향이다",
-      "2, 예각이다"
-    ],
-    "answer": 0,
-    "okMsg": "1×2 + 2×(-1) + 2×0 = 0 → 정확히 수직!",
-    "explanationHtml": "내적이 <code>0</code>이므로 두 벡터는 90° 직교합니다."
-  },
-  {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "두 벡터의 내적 <code>u · v</code>가 음수(<code>&lt; 0</code>)일 때 사잇각 <code>θ</code>의 범위는?",
     "choices": [
       "0° ≤ θ < 90° (예각)",
@@ -171,20 +158,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "내적 부호가 양수면 예각, 0이면 직각, 음수면 둔각입니다."
   },
   {
-    "source": "EP.05 핵심",
-    "stemHtml": "<code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 0)</code>의 사잇각 <code>θ</code>는?",
-    "choices": [
-      "30°",
-      "45°",
-      "60°",
-      "90°"
-    ],
-    "answer": 1,
-    "okMsg": "cos θ = 2 / (√2 × 2) = 1/√2 → θ = 45°!",
-    "explanationHtml": "<code>u · v = 2</code>, <code>|u| = √2</code>, <code>|v| = 2</code>이므로 <code>cos θ = 1/√2</code> → <code>45°</code>입니다."
-  },
-  {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "내적의 기하학적 공식으로 올바른 것은?",
     "choices": [
       "u · v = |u| · |v| · sin(θ)",
@@ -197,7 +171,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "외적의 크기에 <code>sin(θ)</code>, 내적에 <code>cos(θ)</code>가 붙습니다."
   },
   {
-    "source": "EP.05 기초",
+    "source": "EP.05 하",
     "stemHtml": "벡터 <code>v</code> 자기 자신과의 내적 <code>v · v</code>는 무엇과 같은가?",
     "choices": [
       "|v|",
@@ -210,7 +184,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "자기 자신과의 사잇각은 <code>0°</code>(<code>cos 0° = 1</code>)이므로 <code>|v|²</code>입니다."
   },
   {
-    "source": "EP.05 기초",
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (1, 2, 2)</code>와 <code>v = (2, -1, 0)</code>의 내적 값과 관계는?",
+    "choices": [
+      "0, 서로 수직이다",
+      "4, 같은 방향이다",
+      "-4, 반대 방향이다",
+      "2, 예각이다"
+    ],
+    "answer": 0,
+    "okMsg": "1×2 + 2×(-1) + 2×0 = 0 → 정확히 수직!",
+    "explanationHtml": "내적이 <code>0</code>이므로 두 벡터는 90° 직교합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "<code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 0)</code>의 사잇각 <code>θ</code>는?",
+    "choices": [
+      "30°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "answer": 1,
+    "okMsg": "cos θ = 2 / (√2 × 2) = 1/√2 → θ = 45°!",
+    "explanationHtml": "<code>u · v = 2</code>, <code>|u| = √2</code>, <code>|v| = 2</code>이므로 <code>cos θ = 1/√2</code> → <code>45°</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
     "stemHtml": "파이썬에서 차원에 무관한 내적 함수 <code>dot(u, v)</code>로 올바른 것은?",
     "choices": [
       "sum(c1 * c2 for c1, c2 in zip(u, v))",
@@ -223,30 +223,30 @@ window.QUIZ_POOL = [
     "explanationHtml": "스칼라 합계를 반환해야 하므로 <code>sum(c1 * c2 for c1, c2 in zip(u, v))</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "<code>u = (3, 0, -4)</code>, <code>v = (-1, 2, 1)</code>의 내적 <code>u · v</code>는?",
+    "source": "EP.05 상",
+    "stemHtml": "두 3D 벡터 <code>u = (2, k, -1)</code>과 <code>v = (k, -3, 2)</code>가 서로 수직일 때, 실수 <code>k</code>의 값은?",
     "choices": [
-      "-7",
+      "-2",
       "-1",
       "1",
-      "7"
+      "2"
     ],
     "answer": 0,
-    "okMsg": "3×(-1) + 0×2 + (-4)×1 = -3 - 4 = -7!",
-    "explanationHtml": "음수 <code>-7</code>이 나오므로 두 벡터는 둔각(반대쪽)입니다."
+    "okMsg": "u·v = 2k - 3k - 2 = 0 → k = -2!",
+    "explanationHtml": "수직 조건 <code>u · v = 0</code>에 대입하면 <code>2k - 3k - 2 = -k - 2 = 0</code>이므로 <code>k = -2</code>입니다."
   },
   {
-    "source": "EP.05 기초",
-    "stemHtml": "내적의 교환법칙 <code>u · v = v · u</code>에 대한 설명으로 옳은 것은?",
+    "source": "EP.05 상",
+    "stemHtml": "2D 벡터 <code>v = (4, 3)</code>을 방향벡터 <code>d = (3, 4)</code> 위로 정사영(Projection)했을 때, 정사영 벡터의 길이는?",
     "choices": [
-      "항상 성립한다",
-      "부호가 반대가 된다",
-      "3차원에서는 성립하지 않는다",
-      "직교할 때만 성립한다"
+      "3.6",
+      "4.2",
+      "4.8",
+      "5.0"
     ],
-    "answer": 0,
-    "okMsg": "실수 곱셈의 교환법칙 덕분에 내적은 항상 u · v = v · u!",
-    "explanationHtml": "외적과 달리 내적은 순서를 바꿔도 값이 같습니다."
+    "answer": 2,
+    "okMsg": "정사영 길이 = (v · d) / |d| = (12 + 12) / 5 = 24/5 = 4.8!",
+    "explanationHtml": "벡터 <code>v</code>의 <code>d</code> 방향 성분 길이는 <code>|v · d| / |d| = |4×3 + 3×4| / √(3² + 4²) = 24 / 5 = 4.8</code>입니다."
   }
 ];
   </script>

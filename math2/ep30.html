@@ -126,7 +126,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.30 핵심",
+    "source": "EP.30 하",
     "stemHtml": "역전파(Backpropagation) 알고리즘이 기반으로 하는 가장 핵심적인 미적분 법칙은?",
     "choices": [
       "합성함수 미분법 (연쇄법칙 · Chain Rule)",
@@ -139,20 +139,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "출력층 오차를 연쇄법칙으로 되감으며 모든 가중치의 편미분을 한 번에 계산합니다."
   },
   {
-    "source": "EP.30 핵심",
-    "stemHtml": "출력층 뉴런 <code>z = w·a_prev + b</code>, <code>a = σ(z)</code>, 비용 <code>C = (a - y)²</code>에서 가중치 <code>w</code>의 편미분 <code>∂C/∂w</code>를 연쇄법칙으로 전개한 식은?",
-    "choices": [
-      "(∂C/∂a) · (∂a/∂z) · (∂z/∂w) = 2(a - y) · σ'(z) · a_prev",
-      "(a - y) + w",
-      "σ(z) · y",
-      "2(a - y) / a_prev"
-    ],
-    "answer": 0,
-    "okMsg": "세 톱니의 곱: 오차 미분 2(a-y) × 시그모이드 미분 σ'(z) × 이전 층 입력 a_prev!",
-    "explanationHtml": "앞의 두 항을 묶어 오차 책임 신호 <code>δ = 2(a - y)·σ'(z)</code>로 재활용합니다."
-  },
-  {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "오차 책임 신호 <code>δ = (∂C/∂a)·σ'(z)</code>를 이미 구해 두었을 때, 편향 <code>b</code>에 대한 편미분 <code>∂C/∂b</code>는?",
     "choices": [
       "δ 그대로 (∂z/∂b = 1이므로)",
@@ -165,20 +152,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "가중치 기울기는 <code>δ · a_prev</code>, 편향 기울기는 <code>δ</code>입니다."
   },
   {
-    "source": "EP.30 핵심",
-    "stemHtml": "출력층의 오차 신호 <code>δ_out</code>을 앞쪽 은닉층으로 거꾸로 전달할 때 곱하는 행렬은?",
-    "choices": [
-      "연결 가중치 행렬의 전치 행렬 Wᵀ",
-      "항등행렬 I",
-      "영행렬 0",
-      "입력 벡터 x"
-    ],
-    "answer": 0,
-    "okMsg": "순전파가 W를 곱해 앞으로 갔다면, 역전파는 Wᵀ를 곱해 뒤로 오차를 배분합니다!",
-    "explanationHtml": "<code>δ_hidden = (Wᵀ · δ_out) ⊙ σ'(z_hidden)</code>로 각 은닉 뉴런의 책임을 계산합니다."
-  },
-  {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "역전파로 모든 가중치의 기울기 <code>∂C/∂W</code>를 구한 뒤, 경사 하강법으로 가중치를 업데이트하는 식은?",
     "choices": [
       "W ← W - η · (∂C/∂W)",
@@ -191,7 +165,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "순전파 → 오차 계산 → 역전파 → 가중치 갱신의 4단계가 1회 학습 스텝입니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "신경망 학습에서 전체 훈련 데이터셋을 한 바퀴 모두 학습하는 단위를 무엇이라 하는가?",
     "choices": [
       "에포크 (Epoch)",
@@ -204,7 +178,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "보통 수십~수백 에포크를 반복하며 손실을 낮추고 정확도를 높입니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 하",
     "stemHtml": "역전파가 수치 미분보다 압도적으로 빠른 이유는?",
     "choices": [
       "순전파 1회 + 역전파 1회만으로 매개변수가 몇 개이든 모든 편미분을 동시에 계산하기 때문",
@@ -217,20 +191,33 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 효율성 덕분에 수억 개 파라미터의 현대 딥러닝 학습이 가능해졌습니다."
   },
   {
-    "source": "EP.30 기초",
-    "stemHtml": "순전파에서 계산해 둔 활성화 값 <code>a = σ(z)</code>를 메모리에 잠시 저장해 두는 이유는?",
+    "source": "EP.30 중",
+    "stemHtml": "출력층 뉴런 <code>z = w·a_prev + b</code>, <code>a = σ(z)</code>, 비용 <code>C = (a - y)²</code>에서 가중치 <code>w</code>의 편미분 <code>∂C/∂w</code>를 연쇄법칙으로 전개한 식은?",
     "choices": [
-      "역전파 시 σ'(z) = a(1 - a)와 가중치 기울기 δ·a_prev 계산에 바로 재사용하기 위해",
-      "화면에 출력하기 위해",
-      "데이터를 지우기 위해",
-      "무작위 초기화를 위해"
+      "(∂C/∂a) · (∂a/∂z) · (∂z/∂w) = 2(a - y) · σ'(z) · a_prev",
+      "(a - y) + w",
+      "σ(z) · y",
+      "2(a - y) / a_prev"
     ],
     "answer": 0,
-    "okMsg": "순전파의 중간값 a를 캐시해 두어야 역전파에서 즉시 기울기를 곱할 수 있습니다!",
-    "explanationHtml": "딥러닝 학습 시 GPU 메모리를 많이 쓰는 주된 이유 중 하나입니다."
+    "okMsg": "세 톱니의 곱: 오차 미분 2(a-y) × 시그모이드 미분 σ'(z) × 이전 층 입력 a_prev!",
+    "explanationHtml": "앞의 두 항을 묶어 오차 책임 신호 <code>δ = 2(a - y)·σ'(z)</code>로 재활용합니다."
   },
   {
-    "source": "EP.30 기초",
+    "source": "EP.30 중",
+    "stemHtml": "출력층의 오차 신호 <code>δ_out</code>을 앞쪽 은닉층으로 거꾸로 전달할 때 곱하는 행렬은?",
+    "choices": [
+      "연결 가중치 행렬의 전치 행렬 Wᵀ",
+      "항등행렬 I",
+      "영행렬 0",
+      "입력 벡터 x"
+    ],
+    "answer": 0,
+    "okMsg": "순전파가 W를 곱해 앞으로 갔다면, 역전파는 Wᵀ를 곱해 뒤로 오차를 배분합니다!",
+    "explanationHtml": "<code>δ_hidden = (Wᵀ · δ_out) ⊙ σ'(z_hidden)</code>로 각 은닉 뉴런의 책임을 계산합니다."
+  },
+  {
+    "source": "EP.30 중",
     "stemHtml": "시그모이드 신경망을 아주 깊게 쌓아 역전파를 할 때, <code>σ'(z) ≤ 0.25</code>가 여러 번 곱해지며 앞쪽 층 기울기가 0에 가까워지는 현상은?",
     "choices": [
       "기울기 소실 (Vanishing Gradient)",
@@ -243,147 +230,160 @@ window.QUIZ_POOL = [
     "explanationHtml": "현대 딥러닝에서는 이를 완화하기 위해 ReLU 활성화 함수 등을 사용합니다."
   },
   {
-    "source": "EP.30 기초",
-    "stemHtml": "프로그래머를 위한 수학(2부)에서 다룬 핵심 축 3가지가 하나로 통합된 최종 모델은?",
+    "source": "EP.30 상",
+    "stemHtml": "단일 뉴런 <code>z = w·x + b</code>, <code>a = σ(z)</code>, 손실 <code>L = (1/2)(a - y)²</code>에서 <code>x = 2</code>, <code>z = 0</code>(<code>a = 0.5, σ'(0) = 0.25</code>), 정답 <code>y = 1</code>일 때, 역전파로 구한 <code>∂L/∂w</code>는?",
     "choices": [
-      "벡터·행렬(선형대수) + 미분·경사하강법(미적분) + 최적화·확률이 결합된 다층 신경망과 역전파",
-      "단순 사칙연산",
-      "2D 평행이동",
-      "상수 함수"
+      "-0.5",
+      "-0.25",
+      "-0.125",
+      "+0.25"
+    ],
+    "answer": 1,
+    "okMsg": "δ = (a - y)·σ'(z) = (-0.5)(0.25) = -0.125 → ∂L/∂w = δ·x = -0.25!",
+    "explanationHtml": "연쇄법칙으로 <code>∂L/∂a = a - y = -0.5</code>, <code>δ = (-0.5) × 0.25 = -0.125</code>, 따라서 <code>∂L/∂w = δ · x = (-0.125) × 2 = -0.25</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "은닉층(<code>3</code>개 뉴런)에서 출력층(<code>2</code>개 뉴런)으로 가는 가중치 행렬 <code>W</code>의 크기가 <code>2 × 3</code>이고 출력층 오차 벡터 <code>δ<sub>out</sub></code>의 크기가 <code>2 × 1</code>일 때, 역전파 신호 <code>W<sup>T</sup> · δ<sub>out</sub></code>의 크기와 의미는?",
+    "choices": [
+      "2 × 1 벡터 / 출력층의 수정된 예측값",
+      "3 × 1 벡터 / 은닉층 3개 뉴런 각각에 분배된 오차 책임 합",
+      "2 × 3 행렬 / 가중치 기울기 행렬",
+      "3 × 2 행렬 / 다음 층 입력 벡터"
+    ],
+    "answer": 1,
+    "okMsg": "(3×2) · (2×1) = (3×1) 벡터! 은닉층 뉴런 3개 각각이 출력 오차에 기여한 가중 책임 합입니다.",
+    "explanationHtml": "전치행렬 <code>W<sup>T</sup></code>(<code>3 × 2</code>)에 <code>δ<sub>out</sub></code>(<code>2 × 1</code>)을 곱하면 <code>3 × 1</code> 벡터가 되며, 은닉층 각 뉴런으로 되돌려 보내는 오차 기여도의 가중합을 뜻합니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2차원 벡터 <code>u = (2, 6)</code>와 <code>v = (4, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(6, 4)",
+      "(6, 8)",
+      "(-2, 8)",
+      "(8, -12)"
     ],
     "answer": 0,
-    "okMsg": "2부의 모든 여정(벡터→행렬→미분→그래디언트→시그모이드→역전파)이 신경망에서 대통합됩니다!",
-    "explanationHtml": "이제 3부(《Mathematics for Machine Learning》)에서 행렬 분해(SVD·고윳값)·벡터미적분·확률·PCA/GMM/SVM으로 확장됩니다."
+    "okMsg": "(2 + 4, 6 + (-2)) = (6, 4)!",
+    "explanationHtml": "벡터 덧셈은 같은 자리 성분끼리 더합니다."
   },
   {
-    "source": "총정리 · EP.02 기초",
-    "stemHtml": "두 점 <code>P = (3, 1)</code>과 <code>Q = (-2, 13)</code> 사이의 직선 거리는?",
+    "source": "EP.06 하",
+    "stemHtml": "두 3D 벡터 <code>u</code>와 <code>v</code>의 외적 <code>u × v</code>의 결과는 무엇인가?",
     "choices": [
-      "12",
-      "13",
-      "15",
-      "17"
+      "스칼라 숫자 하나",
+      "u와 v 모두에 수직인 새로운 3D 벡터(법선 벡터)",
+      "2D 벡터",
+      "항상 영벡터"
     ],
     "answer": 1,
-    "okMsg": "Q - P = (-5, 12) → √(25 + 144) = √169 = 13!",
-    "explanationHtml": "변위 벡터 <code>(-5, 12)</code>의 길이는 <code>√(25 + 144) = 13</code>입니다."
+    "okMsg": "내적은 스칼라, 외적은 두 벡터에 동시에 수직인 새 3D 벡터!",
+    "explanationHtml": "외적 <code>u × v</code>는 <code>u, v</code>가 만드는 평면에 수직인 법선 벡터를 생성합니다."
   },
   {
-    "source": "총정리 · EP.03 핵심",
-    "stemHtml": "직교좌표 <code>(x, y)</code>에서 각도를 복원할 때 <code>atan(y/x)</code> 대신 <code>atan2(y, x)</code>를 써야 하는 이유는?",
+    "source": "EP.10 하",
+    "stemHtml": "<code>2 × 3</code> 행렬이 나타내는 선형변환은 몇 차원 입력을 받아 몇 차원 출력을 뱉는가?",
     "choices": [
-      "atan2가 더 빠르기 때문",
-      "나눗셈 y/x에서 부호 정보가 사라져 1사분면과 3사분면을 구별 못 하기 때문",
-      "atan은 라디안을 못 쓰기 때문",
-      "atan2는 항상 양수만 반환하기 때문"
+      "2차원 입력 → 3차원 출력",
+      "3차원 입력 → 2차원 출력",
+      "2차원 입력 → 2차원 출력",
+      "3차원 입력 → 3차원 출력"
     ],
     "answer": 1,
-    "okMsg": "(-4)/(-3) = (+4)/(+3)처럼 부호가 약분되는 함정을 막기 위해 atan2(y, x)를 씁니다!",
-    "explanationHtml": "<code>atan2(y, x)</code>는 <code>x</code>와 <code>y</code>의 부호를 모두 보고 <code>-π ~ +π</code> 전 방향을 정확히 판별하며 <code>x = 0</code> 오류도 방지합니다."
+    "okMsg": "m × n 행렬은 n차원 입력 → m차원 출력!",
+    "explanationHtml": "열의 개수(3)가 입력 차원, 행의 개수(2)가 출력 차원입니다."
   },
   {
-    "source": "총정리 · EP.05 핵심",
-    "stemHtml": "<code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 0)</code>의 사잇각 <code>θ</code>는?",
+    "source": "EP.16 하",
+    "stemHtml": "오일러 방법(Euler's Method)의 한 걸음(<code>dt</code>) 갱신 절차로 올바른 것은?",
     "choices": [
-      "30°",
-      "45°",
-      "60°",
-      "90°"
-    ],
-    "answer": 1,
-    "okMsg": "cos θ = 2 / (√2 × 2) = 1/√2 → θ = 45°!",
-    "explanationHtml": "<code>u · v = 2</code>, <code>|u| = √2</code>, <code>|v| = 2</code>이므로 <code>cos θ = 1/√2</code> → <code>45°</code>입니다."
-  },
-  {
-    "source": "총정리 · EP.06 핵심",
-    "stemHtml": "3D 그래픽스 렌더링에서 삼각형 면의 밝기(음영·Shading)를 계산할 때 사용하는 연산은?",
-    "choices": [
-      "면의 법선 벡터와 광원 벡터의 내적",
-      "법선 벡터와 광원 벡터의 덧셈",
-      "두 벡터의 뺄셈",
-      "꼭짓점 좌표의 곱"
+      "현재 속도로 dt만큼 위치 이동 후, 현재 가속도로 dt만큼 속도 갱신",
+      "가속도만 계속 더한다",
+      "위치를 미분해서 속도를 구한다",
+      "시간을 10초 단위로 고정한다"
     ],
     "answer": 0,
-    "okMsg": "단위 법선 벡터와 단위 광원 벡터의 내적이 클수록 빛을 정면으로 받아 밝아집니다!",
-    "explanationHtml": "내적이 1이면 정면 최대 밝기, 0 이하면 그림자(어두움)로 처리합니다."
+    "okMsg": "s ← s + v·dt, v ← v + a·dt를 반복해 궤적을 수치 시뮬레이션합니다!",
+    "explanationHtml": "매 스텝 동안 속도와 가속도가 일정하다고 근사하며 한 걸음씩 전진합니다."
   },
   {
-    "source": "총정리 · EP.09 핵심",
-    "stemHtml": "행렬 곱셈의 교환법칙에 대한 올바른 설명은?",
+    "source": "EP.25 하",
+    "stemHtml": "흩어진 데이터 <code>(x_i, y_i)</code>에 가장 잘 맞는 직선 <code>f(x) = a·x + b</code>를 찾는 기법은?",
     "choices": [
-      "항상 A·B = B·A이다",
-      "일반적으로 A·B ≠ B·A이다 (순서가 바뀌면 결과가 달라진다)",
-      "2×2 행렬에서만 교환법칙이 성립한다",
-      "항상 A·B = -(B·A)이다"
-    ],
-    "answer": 1,
-    "okMsg": "회전 후 밀림과 밀림 후 회전은 다르므로 일반적으로 A·B ≠ B·A!",
-    "explanationHtml": "행렬 곱셈은 비가환적입니다."
-  },
-  {
-    "source": "총정리 · EP.10 핵심",
-    "stemHtml": "2D 평면에서 평행이동 <code>(x + 5, y - 3)</code>을 행렬 곱셈으로 표현하기 위해 사용하는 기법은?",
-    "choices": [
-      "2×2 행렬에 상수를 더한다",
-      "동차좌표: (x, y)를 3D (x, y, 1)로 올려 3×3 행렬을 곱한다",
-      "외적을 취한다",
-      "행렬을 전치한다"
-    ],
-    "answer": 1,
-    "okMsg": "차원을 1 올려 (x, y, 1)로 만들고 3×3 행렬을 곱하는 동차좌표 기법!",
-    "explanationHtml": "3D에서는 <code>(x, y, z, 1)</code>로 올려 <code>4×4</code> 행렬을 사용합니다."
-  },
-  {
-    "source": "총정리 · EP.12 핵심",
-    "stemHtml": "표준 좌표 <code>w = (5, 5)</code>를 새로운 기저벡터 <code>u = (2, 1)</code>, <code>v = (1, 3)</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 기저 변환 방정식과 해는?",
-    "choices": [
-      "c₁u + c₂v = w, 해 (2, 1)",
-      "c₁u + c₂v = w, 해 (1, 2)",
-      "u + v = w, 해 (3, 4)",
-      "u · v = w, 해 (5, 5)"
+      "선형 회귀 (Linear Regression)",
+      "푸리에 분해",
+      "외적",
+      "오일러 방법"
     ],
     "answer": 0,
-    "okMsg": "2·(2, 1) + 1·(1, 3) = (5, 5) → 새 기저 좌표 (2, 1)!",
-    "explanationHtml": "기저 변환은 새 기저벡터를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것입니다."
+    "okMsg": "데이터 추세를 가장 잘 설명하는 직선을 찾는 선형 회귀!",
+    "explanationHtml": "연속적인 수치 값을 예측하는 대표적인 지도학습 회귀 모델입니다."
   },
   {
-    "source": "총정리 · EP.16 핵심",
-    "stemHtml": "오일러 방법에서 시간 간격 <code>dt</code>를 절반(<code>1/2</code>)으로 줄이면 누적 오차는 대략 어떻게 변하는가?",
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[1, 2], [0, 1]]</code>, <code>B = [[0, -1], [1, 0]]</code>일 때 <code>A · B</code>는?",
     "choices": [
-      "오차도 약 절반(1/2)으로 줄어든다",
-      "오차가 2배 커진다",
-      "오차가 0이 된다",
-      "오차가 변하지 않는다"
+      "[[2, -1], [1, 0]]",
+      "[[0, -1], [1, 2]]",
+      "[[0, -2], [0, 0]]",
+      "[[1, -1], [1, 1]]"
     ],
     "answer": 0,
-    "okMsg": "오일러 방법은 1차 정확도(O(dt))이므로 dt를 절반으로 줄이면 오차도 약 절반으로 줄어듭니다!",
-    "explanationHtml": "앞서 <code>dt = 1</code>일 때 오차 <code>2</code>, <code>dt = 0.5</code>일 때 오차 <code>1</code>로 딱 절반이 되었습니다."
+    "okMsg": "1행·1열=2, 1행·2열=-1, 2행·1열=1, 2행·2열=0 → [[2, -1], [1, 0]]!",
+    "explanationHtml": "반면 <code>B · A = [[0, -1], [1, 2]]</code>로 완전히 다릅니다."
   },
   {
-    "source": "총정리 · EP.20 핵심",
-    "stemHtml": "위치에너지 <code>U(x, y)</code>와 물리적 힘 벡터장 <code>F(x, y)</code> 사이의 정확한 관계식은?",
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
     "choices": [
-      "F = +∇U",
-      "F = -∇U",
-      "F = 1 / ∇U",
-      "F = U²"
+      "(6, 4)",
+      "(-6, -4)",
+      "(3, 2)",
+      "(9, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
+    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
+    "choices": [
+      "틀린 확신(y=1인데 p→0)에 무한대에 가까운 큰 벌점과 강한 기울기를 주어 학습이 훨씬 빠르기 때문",
+      "제곱 계산이 느려서",
+      "음수 손실을 얻기 위해",
+      "시그모이드를 없애기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
+    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>f(x) = -2(x - 5)² + 10</code>에 경사 상승법 <code>x<sub>n+1</sub> = x<sub>n</sub> + η·f'(x<sub>n</sub>)</code>을 적용하면 <code>x<sub>n+1</sub> - 5 = (1 - 4η)(x<sub>n</sub> - 5)</code>가 된다. 발산하지 않고 정상 <code>x = 5</code>로 수렴하기 위한 양수 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 0.25",
+      "0 < η < 0.5",
+      "0 < η < 1.0",
+      "0 < η < 2.0"
     ],
     "answer": 1,
-    "okMsg": "자연의 힘은 공이 언덕 아래로 굴러떨어지듯 에너지가 낮아지는 방향: F = -∇U!",
-    "explanationHtml": "마이너스 부호가 내리막 방향을 뜻합니다."
+    "okMsg": "|1 - 4η| < 1을 풀면 0 < η < 0.5! (η = 0.25이면 단 1걸음에 도착)",
+    "explanationHtml": "오차가 매 스텝 줄어들려면 <code>|1 - 4η| &lt; 1</code>이어야 하므로 <code>0 &lt; η &lt; 0.5</code>입니다. <code>η ≥ 0.5</code>이면 정상을 뛰어넘어 진동·발산합니다."
   },
   {
-    "source": "총정리 · EP.24 핵심",
-    "stemHtml": "복합 파동 <code>f(t)</code>에서 <code>n</code>배음 사인 성분 진폭 <code>bₙ</code>을 꺼내는 푸리에 계수 공식은?",
+    "source": "EP.29 상",
+    "stemHtml": "입력층 <code>4</code>개 → 은닉층1 <code>8</code>개 → 은닉층2 <code>6</code>개 → 출력층 <code>3</code>개인 완전연결 신경망(MLP)의 총 학습 매개변수(가중치 + 편향) 개수는?",
     "choices": [
-      "bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = ∫₀¹ f(t) dt",
-      "bₙ = (1/2) ∫₀¹ f(t)·sin(2πnt) dt",
-      "bₙ = f(n)"
+      "98개",
+      "115개",
+      "121개",
+      "132개"
     ],
-    "answer": 0,
-    "okMsg": "내적 적분 ∫₀¹ f(t)sin(2πnt)dt에 2를 곱하면 정확히 bₙ만 살아남습니다!",
-    "explanationHtml": "코사인 계수도 동일하게 <code>aₙ = 2 ∫₀¹ f(t)·cos(2πnt) dt</code>입니다."
+    "answer": 1,
+    "okMsg": "(4×8+8) + (8×6+6) + (6×3+3) = 40 + 54 + 21 = 115개!",
+    "explanationHtml": "가중치 수는 <code>4×8 + 8×6 + 6×3 = 32 + 48 + 18 = 98</code>개, 편향 수는 <code>8 + 6 + 3 = 17</code>개이므로 총 <code>115개</code>입니다."
   }
 ];
   </script>

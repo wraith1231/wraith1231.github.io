@@ -118,7 +118,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.06 핵심",
+    "source": "EP.06 하",
     "stemHtml": "두 3D 벡터 <code>u</code>와 <code>v</code>의 외적 <code>u × v</code>의 결과는 무엇인가?",
     "choices": [
       "스칼라 숫자 하나",
@@ -131,7 +131,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "외적 <code>u × v</code>는 <code>u, v</code>가 만드는 평면에 수직인 법선 벡터를 생성합니다."
   },
   {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "표준 기저벡터 <code>(1, 0, 0) × (0, 1, 0)</code>의 결과는?",
     "choices": [
       "(0, 0, 1)",
@@ -144,7 +144,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "오른손 법칙에 의해 <code>(0, 0, 1)</code>입니다."
   },
   {
-    "source": "EP.06 핵심",
+    "source": "EP.06 하",
     "stemHtml": "외적에서 순서를 바꾼 <code>v × u</code>와 원래 <code>u × v</code>의 관계는?",
     "choices": [
       "서로 같다",
@@ -157,7 +157,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>(0, 1, 0) × (1, 0, 0) = (0, 0, -1)</code>처럼 부호가 반전됩니다."
   },
   {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "외적 벡터의 길이 <code>|u × v| = |u|·|v|·sin(θ)</code>의 기하학적 의미는?",
     "choices": [
       "두 벡터 사이의 거리",
@@ -170,59 +170,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "따라서 두 벡터가 나란하면(<code>θ = 0°</code>) 외적은 영벡터 <code>(0, 0, 0)</code>이 됩니다."
   },
   {
-    "source": "EP.06 기초",
-    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 3, 0)</code>일 때 외적 <code>u × v</code>와 평행사변형 넓이는?",
-    "choices": [
-      "(0, 0, 6), 넓이 6",
-      "(0, 0, 5), 넓이 5",
-      "(2, 3, 0), 넓이 6",
-      "(0, 0, -6), 넓이 6"
-    ],
-    "answer": 0,
-    "okMsg": "(0, 0, 2×3 - 0) = (0, 0, 6), 넓이 = 6!",
-    "explanationHtml": "길이가 <code>6</code>이므로 평행사변형 넓이 <code>6</code>(삼각형 넓이 <code>3</code>)입니다."
-  },
-  {
-    "source": "EP.06 핵심",
-    "stemHtml": "3D 그래픽스 렌더링에서 삼각형 면의 밝기(음영·Shading)를 계산할 때 사용하는 연산은?",
-    "choices": [
-      "면의 법선 벡터와 광원 벡터의 내적",
-      "법선 벡터와 광원 벡터의 덧셈",
-      "두 벡터의 뺄셈",
-      "꼭짓점 좌표의 곱"
-    ],
-    "answer": 0,
-    "okMsg": "단위 법선 벡터와 단위 광원 벡터의 내적이 클수록 빛을 정면으로 받아 밝아집니다!",
-    "explanationHtml": "내적이 1이면 정면 최대 밝기, 0 이하면 그림자(어두움)로 처리합니다."
-  },
-  {
-    "source": "EP.06 기초",
-    "stemHtml": "3D 렌더링에서 카메라 뒤쪽을 향하는 삼각형을 그리지 않고 건너뛰는 기법(뒷면 제거)의 판별 기준은?",
-    "choices": [
-      "법선 벡터의 시선 방향 성분이 음수(또는 0 이하)인 면을 제외",
-      "면의 넓이가 10 이상인 면을 제외",
-      "x좌표가 음수인 면을 제외",
-      "모든 면을 무작위로 제외"
-    ],
-    "answer": 0,
-    "okMsg": "법선이 우리 눈 쪽(+z)을 보는 앞면만 그리고, 등을 돌린 뒷면은 제외!",
-    "explanationHtml": "백페이스 컬링(Backface Culling)은 보이지 않는 뒷면 연산을 절약하고 겹침 오류를 막습니다."
-  },
-  {
-    "source": "EP.06 기초",
-    "stemHtml": "단위 법선 벡터가 <code>n = (0, 0, 1)</code>이고 단위 광원 벡터가 <code>L = (0, 0.6, 0.8)</code>일 때 밝기(내적)는?",
-    "choices": [
-      "0.6",
-      "0.8",
-      "1.0",
-      "1.4"
-    ],
-    "answer": 1,
-    "okMsg": "0×0 + 0×0.6 + 1×0.8 = 0.8 (80% 밝기)!",
-    "explanationHtml": "내적 값 <code>0.8</code>이 해당 삼각형 면의 명암 비율이 됩니다."
-  },
-  {
-    "source": "EP.06 기초",
+    "source": "EP.06 하",
     "stemHtml": "평행한 두 3D 벡터 <code>u = (1, 2, 3)</code>과 <code>v = (2, 4, 6)</code>의 외적 <code>u × v</code>는?",
     "choices": [
       "(0, 0, 0)",
@@ -235,17 +183,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "납작하게 찌그러져 넓이가 0이므로 외적 결과는 <code>(0, 0, 0)</code>입니다."
   },
   {
-    "source": "EP.06 기초",
-    "stemHtml": "3D 점 <code>(x, y, z)</code>를 <code>+z</code> 방향에서 정면 직교 투영한 2D 화면 좌표는?",
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 3, 0)</code>일 때 외적 <code>u × v</code>와 평행사변형 넓이는?",
     "choices": [
-      "(x, y)",
-      "(y, z)",
-      "(x, z)",
-      "(x+z, y+z)"
+      "(0, 0, 6), 넓이 6",
+      "(0, 0, 5), 넓이 5",
+      "(2, 3, 0), 넓이 6",
+      "(0, 0, -6), 넓이 6"
     ],
     "answer": 0,
-    "okMsg": "깊이 z를 떼고 평면 좌표 (x, y)만 화면에 투영!",
-    "explanationHtml": "정면 직교 투영은 <code>(x, y, z) → (x, y)</code>입니다."
+    "okMsg": "(0, 0, 2×3 - 0) = (0, 0, 6), 넓이 = 6!",
+    "explanationHtml": "길이가 <code>6</code>이므로 평행사변형 넓이 <code>6</code>(삼각형 넓이 <code>3</code>)입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 그래픽스 렌더링에서 삼각형 면의 밝기(음영·Shading)를 계산할 때 사용하는 연산은?",
+    "choices": [
+      "면의 법선 벡터와 광원 벡터의 내적",
+      "법선 벡터와 광원 벡터의 덧셈",
+      "두 벡터의 뺄셈",
+      "꼭짓점 좌표의 곱"
+    ],
+    "answer": 0,
+    "okMsg": "단위 법선 벡터와 단위 광원 벡터의 내적이 클수록 빛을 정면으로 받아 밝아집니다!",
+    "explanationHtml": "내적이 1이면 정면 최대 밝기, 0 이하면 그림자(어두움)로 처리합니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 렌더링에서 카메라 뒤쪽을 향하는 삼각형을 그리지 않고 건너뛰는 기법(뒷면 제거)의 판별 기준은?",
+    "choices": [
+      "법선 벡터의 시선 방향 성분이 음수(또는 0 이하)인 면을 제외",
+      "면의 넓이가 10 이상인 면을 제외",
+      "x좌표가 음수인 면을 제외",
+      "모든 면을 무작위로 제외"
+    ],
+    "answer": 0,
+    "okMsg": "법선이 우리 눈 쪽(+z)을 보는 앞면만 그리고, 등을 돌린 뒷면은 제외!",
+    "explanationHtml": "백페이스 컬링(Backface Culling)은 보이지 않는 뒷면 연산을 절약하고 겹침 오류를 막습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3차원 세 꼭짓점 <code>A(0, 0, 0)</code>, <code>B(2, 0, 0)</code>, <code>C(0, 3, 4)</code>로 이루어진 삼각형 <code>ABC</code>의 넓이는?",
+    "choices": [
+      "5",
+      "6",
+      "10",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "AB × AC = (0, -8, 6), 길이 10 → 삼각형 넓이는 절반인 5!",
+    "explanationHtml": "<code>AB = (2, 0, 0)</code>, <code>AC = (0, 3, 4)</code>의 외적은 <code>(0, -8, 6)</code>이고 크기는 <code>√(64 + 36) = 10</code>입니다. 삼각형 넓이는 평행사변형의 절반인 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "두 3D 벡터 <code>u = (1, 2, 0)</code>과 <code>v = (0, 1, 2)</code> 모두에 수직인 외적 벡터 <code>u × v</code>는?",
+    "choices": [
+      "(4, -2, 1)",
+      "(-4, 2, -1)",
+      "(4, 2, 1)",
+      "(2, -4, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "(2·2 - 0·1, 0·0 - 1·2, 1·1 - 2·0) = (4, -2, 1)!",
+    "explanationHtml": "외적 공식 <code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x)</code>에 대입하면 <code>(4, -2, 1)</code>입니다."
   }
 ];
   </script>

@@ -116,7 +116,7 @@
   <script>
 window.QUIZ_POOL = [
   {
-    "source": "EP.18 핵심",
+    "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Product(a, b).derivative('x')</code>가 반환해야 하는 새 트리는?",
     "choices": [
       "Product(a', b')",
@@ -129,7 +129,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "각 노드가 자신의 미분 공식만 재귀적으로 반환하면 임의의 복잡한 식이 자동 미분됩니다."
   },
   {
-    "source": "EP.18 핵심",
+    "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Apply(sin, u).derivative('x')</code>가 반환해야 하는 트리는?",
     "choices": [
       "Apply(cos, u)",
@@ -142,7 +142,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "합성함수 미분 규칙이 재귀 구조로 완벽히 구현됩니다."
   },
   {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "<code>Variable('y').derivative('x')</code>의 반환값은?",
     "choices": [
       "Number(1)",
@@ -155,46 +155,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>v == var</code>이면 <code>1</code>, 다르면 <code>0</code>을 반환합니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "기호 미분 엔진에 <code>x² · sin(3x)</code>를 넣어 얻은 정확한 도함수는?",
-    "choices": [
-      "2x·cos(3x)",
-      "2x·sin(3x) + 3x²·cos(3x)",
-      "2x·sin(3x) + x²·cos(3x)",
-      "6x·cos(3x)"
-    ],
-    "answer": 1,
-    "okMsg": "곱의 미분법 + 연쇄법칙: 2x·sin(3x) + x²·(3 cos(3x))!",
-    "explanationHtml": "속미분 <code>(3x)' = 3</code>이 곱해져 <code>2x·sin(3x) + 3x²·cos(3x)</code>입니다."
-  },
-  {
-    "source": "EP.18 핵심",
-    "stemHtml": "수치 미분, 기호 미분, 자동 미분(AutoDiff)의 특징 비교로 올바른 것은?",
-    "choices": [
-      "수치 미분은 dt 근사 오차가 있고, 기호 미분은 깊은 식에서 수식 팽창이 생기며, 자동 미분은 둘의 단점을 해결한다",
-      "수치 미분은 오차가 0이다",
-      "기호 미분은 항상 자동 미분보다 빠르다",
-      "세 기법은 완전히 같다"
-    ],
-    "answer": 0,
-    "okMsg": "자동 미분은 계산 그래프 위에서 정확한 수치 미분값을 효율적으로 계산합니다!",
-    "explanationHtml": "딥러닝 프레임워크(PyTorch 등)의 핵심 엔진이 바로 자동 미분입니다."
-  },
-  {
-    "source": "EP.18 핵심",
-    "stemHtml": "기호 적분이 기호 미분보다 컴퓨터로 구현하기 훨씬 어려운 이유는?",
-    "choices": [
-      "적분은 미분처럼 단순한 재귀 규칙만으로 안 풀리며, e^(-x²)처럼 초등함수 적분 공식이 아예 없는 경우도 있기 때문",
-      "적분은 정수로만 계산되기 때문",
-      "컴퓨터가 덧셈을 못 해서",
-      "적분은 항상 0이기 때문"
-    ],
-    "answer": 0,
-    "okMsg": "e^(-x²) 같은 함수는 초등함수 원시함수가 없어 결국 수치 적분으로 구해야 합니다!",
-    "explanationHtml": "따라서 기호 연산(SymPy)과 수치 적분을 상호 보완적으로 사용합니다."
-  },
-  {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "파이썬에서 대표적인 기호 수학(Symbolic Math) 라이브러리는?",
     "choices": [
       "SymPy",
@@ -207,7 +168,7 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>sympy.diff()</code>, <code>sympy.integrate()</code>로 기호 미적분을 수행합니다."
   },
   {
-    "source": "EP.18 기초",
+    "source": "EP.18 하",
     "stemHtml": "<code>Number(42).derivative('x')</code>의 결과는?",
     "choices": [
       "Number(42)",
@@ -220,30 +181,69 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>Number(0)</code> 노드를 반환합니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "<code>Sum(a, b).derivative('x')</code>의 결과는?",
+    "source": "EP.18 중",
+    "stemHtml": "기호 미분 엔진에 <code>x² · sin(3x)</code>를 넣어 얻은 정확한 도함수는?",
     "choices": [
-      "Sum(a.derivative('x'), b.derivative('x'))",
-      "Product(a', b')",
-      "a' - b'",
-      "Number(0)"
+      "2x·cos(3x)",
+      "2x·sin(3x) + 3x²·cos(3x)",
+      "2x·sin(3x) + x²·cos(3x)",
+      "6x·cos(3x)"
     ],
-    "answer": 0,
-    "okMsg": "덧셈의 미분 = 각각 미분해서 더하기!",
-    "explanationHtml": "미분의 선형성이 그대로 AST 재귀 규칙이 됩니다."
+    "answer": 1,
+    "okMsg": "곱의 미분법 + 연쇄법칙: 2x·sin(3x) + x²·(3 cos(3x))!",
+    "explanationHtml": "속미분 <code>(3x)' = 3</code>이 곱해져 <code>2x·sin(3x) + 3x²·cos(3x)</code>입니다."
   },
   {
-    "source": "EP.18 기초",
-    "stemHtml": "기호 미분 결과를 <code>0 + 1 * x</code> 대신 <code>x</code>로 깔끔하게 정리하는 후처리 과정을 무엇이라 하는가?",
+    "source": "EP.18 중",
+    "stemHtml": "수치 미분, 기호 미분, 자동 미분(AutoDiff)의 특징 비교로 올바른 것은?",
     "choices": [
-      "수식 단순화(Simplification)",
-      "샘플링",
-      "투영",
-      "정규화"
+      "수치 미분은 dt 근사 오차가 있고, 기호 미분은 깊은 식에서 수식 팽창이 생기며, 자동 미분은 둘의 단점을 해결한다",
+      "수치 미분은 오차가 0이다",
+      "기호 미분은 항상 자동 미분보다 빠르다",
+      "세 기법은 완전히 같다"
     ],
     "answer": 0,
-    "okMsg": "불필요한 0 더하기, 1 곱하기 노드를 제거하는 단순화 과정!",
-    "explanationHtml": "기호 미분 직후에는 <code>0</code>과 <code>1</code> 노드가 많이 생기므로 단순화가 필수입니다."
+    "okMsg": "자동 미분은 계산 그래프 위에서 정확한 수치 미분값을 효율적으로 계산합니다!",
+    "explanationHtml": "딥러닝 프레임워크(PyTorch 등)의 핵심 엔진이 바로 자동 미분입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "기호 적분이 기호 미분보다 컴퓨터로 구현하기 훨씬 어려운 이유는?",
+    "choices": [
+      "적분은 미분처럼 단순한 재귀 규칙만으로 안 풀리며, e^(-x²)처럼 초등함수 적분 공식이 아예 없는 경우도 있기 때문",
+      "적분은 정수로만 계산되기 때문",
+      "컴퓨터가 덧셈을 못 해서",
+      "적분은 항상 0이기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "e^(-x²) 같은 함수는 초등함수 원시함수가 없어 결국 수치 적분으로 구해야 합니다!",
+    "explanationHtml": "따라서 기호 연산(SymPy)과 수치 적분을 상호 보완적으로 사용합니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "이원수(Dual Number, <code>ε² = 0</code>)를 이용한 정방향 자동 미분에서 <code>f(x) = x² + 3x</code>에 <code>x = 2 + 1ε</code>을 대입한 결과 <code>f(2 + ε)</code>는?",
+    "choices": [
+      "10 + 4ε",
+      "10 + 7ε",
+      "7 + 10ε",
+      "10 + 6ε"
+    ],
+    "answer": 1,
+    "okMsg": "(2 + ε)² + 3(2 + ε) = (4 + 4ε) + (6 + 3ε) = 10 + 7ε → f(2)=10, f'(2)=7!",
+    "explanationHtml": "<code>ε² = 0</code>을 적용해 전개하면 <code>(4 + 4ε + 0) + (6 + 3ε) = 10 + 7ε</code>이 되어 함숫값 <code>10</code>과 미분계수 <code>7</code>이 한 번에 얻어집니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "AST 기호 미분에서 합성 거듭제곱 노드 <code>Power(u, Number(n)).derivative('x')</code>가 연쇄법칙까지 반영해 반환해야 하는 트리는?",
+    "choices": [
+      "Product(Number(n), Power(u, Number(n - 1)))",
+      "Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))",
+      "Power(u.derivative('x'), Number(n - 1))",
+      "Sum(Number(n), u.derivative('x'))"
+    ],
+    "answer": 1,
+    "okMsg": "겉미분 n·u^(n-1)에 속미분 u.derivative('x')까지 곱해야 연쇄법칙이 완성됩니다!",
+    "explanationHtml": "<code>(u<sup>n</sup>)' = n · u<sup>n-1</sup> · u'</code>이므로 <code>Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))</code>를 반환해야 합니다."
   }
 ];
   </script>
