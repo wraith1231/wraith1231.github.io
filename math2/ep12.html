@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화 연립일차방정식 Ax = b, 교차점을 뚫고 기저를 바꾸다 — 백지 서기의 차원 항로</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="math2" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+
+  <header class="topbar"></header>
+
+  <main class="container">
+    <header class="ep-header">
+      <span class="ep-kicker">제12화 · 2막. 선형변환과 행렬의 톱니</span>
+      <h1>제12화. 연립일차방정식 Ax = b, 교차점을 뚫고 기저를 바꾸다</h1>
+      <p class="ep-subtitle">연립일차방정식 Ax = b · 행렬식과 특이행렬 · 기저 변환 (Ch.7)</p>
+    </header>
+
+    <article class="story-card">
+<p>안개 장막을 뚫고 나오자 차가운 고공 바람이 알바트로스 호의 뱃머리를 거칠게 때렸다. 멀리 동쪽 하늘에서는 《아르키메데스 호》의 검은 실루엣이 구름을 가르며 전속력으로 쫓아오고 있었다. 셀린은 조타실 지도 탁자 위에 두 줄의 붉은 직선을 재빨리 그었다.</p>
+
+<p>“아르카 수호자님이 수신한 공명단 본대의 이동 항로가 직선 <code>2x + y = 7</code>입니다. 그리고 발터 함대가 차단선을 치고 있는 직선이 <code>x - y = 2</code>입니다.” 셀린이 컴퍼스 끝으로 두 선이 만나는 곳을 가리켰다. “두 직선이 정확히 교차하는 지점에서 발터가 매복을 펼칠 겁니다. 그 교점을 알아야 미리 우회 각도를 잡을 수 있습니다.”</p>
+
+<p>“어, 그건 중학교 때 배운 연립일차방정식이잖아요!” 하민이 반갑게 만년필을 들었다. “두 식을 그대로 더하면 <code>3x = 9</code>니까 <code>x = 3</code>, 대입하면 <code>y = 1</code>! 교차점은 <code>(3, 1)</code>이에요!”</p>
+
+<p>“2차원 직선 두 개는 손으로 금방 풀리지만, 지금 우리가 싸우는 곳은 3차원 구름바다에 심지어 고대 유적의 4차원, 5차원 제어 방정식까지 얽힌 곳이에요!” 리오가 에이다 엔진을 두드리며 화면에 행렬 식 하나를 띄웠다. “연립방정식을 행렬로 다시 적어 보세요. 계수들만 모은 행렬 <code>A = [[2, 1], [1, -1]]</code>, 모르는 미지수 벡터 <code>x = (x, y)</code>, 오른쪽 상수 벡터 <code>b = (7, 2)</code>! 그러면 연립방정식 전체가 단 하나의 우아한 식 <code>A · x = b</code>로 합쳐집니다!”</p>
+
+<p>하민이 감탄하며 화면을 들여다보았다. “진짜네요! 행렬 <code>A</code>의 첫째 행 <code>(2, 1)</code>과 <code>(x, y)</code>를 내적하면 <code>2x + y</code>, 둘째 행 <code>(1, -1)</code>과 내적하면 <code>x - y</code>니까, <code>A · x = b</code>가 아까 그 연립방정식이랑 글자 하나 안 틀리고 똑같아요!”</p>
+
+<p>“그리고 파이썬 수치 라이브러리에서는 이 <code>A</code>와 <code>b</code>만 넘겨주면 끝이에요!” 리오가 <code>solve(A, b)</code> 명령을 실행하자 0.01초 만에 <code>(3.0, 1.0)</code>이 튀어나왔다. “방정식이 세 개든 백 개든—3차원 평면 세 개가 만나는 교점이든, 10차원 연립방정식이든—코드 한 줄 <code>solve(A, b)</code>면 기계가 가우스 소거법으로 순식간에 해를 찾아 줍니다.”</p>
+
+<p>도혁이 고개를 갸웃거리며 조타륜을 살짝 왼쪽으로 돌렸다. “잠깐, 그럼 어떤 연립방정식이든 <code>solve</code>에 집어넣으면 무조건 교점이 하나 딱 튀어나오냐? 만약 두 항로가 나란히 평행하게 날아가서 영원히 안 만나면 기계가 어떻게 되는데?”</p>
+
+<p>“아주 예리한 질문이에요, 아저씨!” 리오가 엄지를 치켜세웠다. “두 직선이 평행해서 교점이 아예 없거나, 아예 똑같은 직선으로 완전히 겹쳐서 교점이 무한히 많을 때는 유일한 해가 존재하지 않아요. 그걸 행렬로 판별하는 숫자가 바로 행렬식 <code>det(A)</code>예요! 2×2 행렬 <code>[[a, b], [c, d]]</code>에서는 <code>ad - bc</code>로 계산하죠.”</p>
+
+<p>하민이 즉시 방금 전 행렬 <code>A = [[2, 1], [1, -1]]</code>의 행렬식을 계산해 보았다. “<code>2×(-1) - 1×1 = -2 - 1 = -3</code>! <code>0</code>이 아니니까 두 직선이 평행하지 않고 교차점 <code>(3, 1)</code>이 딱 하나 존재하네요! 반대로 두 직선이 평행하면 두 행이 서로 배수 관계가 되면서 <code>ad - bc = 0</code>—행렬식이 <code>0</code>인 특이행렬이 돼서 역행렬이 없고 <code>solve</code>가 오류를 뱉는 거군요!”</p>
+
+<p>“완벽해요! <code>det(A) ≠ 0</code>이어야만 유일한 해가 존재하고 역행렬 <code>A⁻¹</code>을 곱해 <code>x = A⁻¹ · b</code>로 풀 수 있습니다.” 리오가 만족스럽게 웃었다. “게다가 3차원 공간으로 올라가면 더 재밌어요! 2차원에서 <code>ax + by = c</code>는 직선 하나였잖아요. 3차원에서 <code>ax + by + cz = d</code>는 허공에 떠 있는 거대한 평면 하나가 됩니다!”</p>
+
+<p>“아! 그럼 3차원 평면 두 개가 만나면 교선이 생기고, 평면 세 개가 서로 비스듬히 만나면 딱 한 점—교차점이 생기겠네요!” 하민이 눈을 반짝이며 노트에 세 장의 종이가 만나는 모서리를 그렸다. “방정식 세 개, 미지수 <code>x, y, z</code> 세 개! 3×3 행렬 <code>A</code>와 3차원 벡터 <code>b</code>로 <code>solve(A, b)</code> 한 번만 돌리면 3차원 공중 교차점도 0.01초 만에 튀어나오겠어요!”</p>
+
+<p>“맞아요! 반대로 평면 두 개가 나란히 평행하게 떠 있으면 만날 수 없으니 역시 행렬식이 0이 되어 해가 없다고 알려 주죠.” 리오가 고개를 끄덕였다. “그래서 3차원 게임에서 레이저 광선이 벽면 삼각형과 어디서 부딪히는지 판정할 때도 전부 이 <code>A · x = b</code>를 풉니다!”</p>
+
+<p>도혁이 <code>(3, 1)</code> 교차점을 크게 우회하는 호를 그리며 배를 몰았다. 과연 구름 틈새 저 아래 <code>(3, 1)</code> 지점에는 발터 함대가 미리 쳐 둔 붉은 연막 부표들이 촘촘히 떠 있었다. 알바트로스 호가 그 위를 유유히 비켜 가자, 멀리서 지켜보던 발터의 정찰정이 다급히 기수를 돌렸다.</p>
+
+<p>하지만 안심하기엔 일렀다. 아르카가 손에 쥔 공명단 수신기에서 짧은 암호문이 삑삑거리며 들어왔다.</p>
+
+<p>“본대가 우리 바로 앞 부유 섬 ‘에테르 첨탑’에 도착했다. 착륙 허가 코드를 보내야 방어막을 열어 주는데…… 한 가지 문제가 있군.” 아르카가 수신기를 하민에게 내밀었다. “우리 공명단 방어망은 대륙의 표준 동서남북 축 <code>(1, 0), (0, 1)</code>을 안 써. 유적 풍향에 맞춰 비스듬히 기울어진 고유한 기저벡터 <code>u = (2, 1)</code>과 <code>v = (1, 3)</code>을 기준으로 좌표를 읽는다. 현재 우리 배의 표준 좌표가 <code>w = (5, 5)</code>인데, 이걸 공명단 기저 <code>u, v</code> 기준의 좌표 <code>(c₁, c₂)</code>로 바꿔서 전송해야 방어막이 열려!”</p>
+
+<p>“어? 잠깐만요!” 하민이 눈을 반짝이며 노트에 식을 적었다. “표준 좌표 <code>(5, 5)</code>를 공명단 기저 <code>u = (2, 1)</code> 몇 칸, <code>v = (1, 3)</code> 몇 칸으로 표현하라는 거잖아요! 그럼 <code>c₁·(2, 1) + c₂·(1, 3) = (5, 5)</code>! 어라? 이거 그냥 기저벡터 <code>u</code>와 <code>v</code>를 세로 열로 세운 행렬 <code>A = [[2, 1], [1, 3]]</code>에 대한 연립방정식 <code>A · c = w</code>를 풀라는 거랑 완전히 똑같잖아요!”</p>
+
+<p>“맞아요! 그게 바로 선형대수의 꽃, ‘기저 변환’이에요!” 리오가 박수를 쳤다. “새로운 축 <code>u, v</code>에서 본 좌표 <code>(c₁, c₂)</code>를 찾는 건, 결국 <code>c₁·u + c₂·v = w</code>라는 연립일차방정식 <code>A·x = b</code>를 푸는 문제와 100퍼센트 같습니다! 자, 바로 풀어 보죠!”</p>
+
+<p>하민이 번개처럼 암산했다. “첫째 식 <code>2c₁ + c₂ = 5</code>, 둘째 식 <code>c₁ + 3c₂ = 5</code>! 첫째 식에 3을 곱하면 <code>6c₁ + 3c₂ = 15</code>, 여기서 둘째 식을 빼면 <code>5c₁ = 10</code>이니까 <code>c₁ = 2</code>! 대입하면 <code>c₂ = 1</code>! 검산해 볼게요: <code>2·(2, 1) + 1·(1, 3) = (4, 2) + (1, 3) = (5, 5)</code>! 공명단 기저 좌표는 정확히 <code>(2, 1)</code>이에요!”</p>
+
+<p>아르카가 즉시 수신기에 <code>(2, 1)</code>을 입력해 송신하자, 눈앞의 거대한 부유 섬 ‘에테르 첨탑’을 감싸고 있던 푸른 에너지 방어막이 맑은 공명음과 함께 둥글게 열렸다. 알바트로스 호는 뒤따라오던 발터의 정찰정을 따돌리고 무사히 에테르 첨탑의 중앙 항구에 착륙했다.</p>
+
+<p>갑판에서 내려온 도혁이 거친 숨을 내쉬며 연료 탱크 계기판을 툭 쳤다. 그런데 계기판 유리 너머로 빨간 경고가 깜빡이며 연료 수위 바늘이 들쑥날쑥 흔들리고 있었다.</p>
+
+<p>“어이쿠, 아까 급회전할 때 고압 밸브에 무리가 갔나 본데…… 보일러 냉각수 탱크에서 미세하게 물이 새고 있어! 게다가 유량계 바늘이 뚝뚝 끊겨서, 지금 시간당 몇 리터씩 빠져나가는지—순간 유량도, 앞으로 한 시간 뒤에 물이 얼마나 남을지도 가늠이 안 되네!”</p>
+
+<p>셀린이 첨탑 너머 짙어지는 먹구름과 그 뒤편에 대기 중인 제국 전함의 실루엣을 응시하며 나지막이 말했다. “공명단과 합류해 한숨 돌렸지만, 진짜 승부는 지금부터입니다. 고대 유적의 정지된 벡터와 행렬 지도를 넘어, 이제는 시시각각 변하는 유량과 가속도, 그리고 움직이는 비행선과 포탄의 궤도를 코드로 시뮬레이션해야 합니다.”</p>
+
+<p>리오가 공방 창고 쪽으로 눈을 반짝이며 중얼거렸다. “시간에 따른 변화율과 누적 부피를 수식 없이 오직 데이터와 코드로 근사하는 수치 미분과 수치 적분…… 그리고 오일러 시뮬레이션! 좋아요, 냉각수 탱크 수리 부품부터 구해서 바로 시뮬레이터를 돌려 보죠!”</p>
+
+<p>그때 리오가 부품 상인 쪽으로 걸어가는 뒷모습을, 군중 틈에 섞인 낯선 모자 쓴 사내가 조용히 지켜보고 있다는 사실은 아직 아무도 눈치채지 못하고 있었다.</p>
+    </article>
+
+    <details class="study-box">
+      <summary>📋 하민의 차원 노트 : 12화 핵심 정리 (연립일차방정식 Ax = b와 기저 변환)</summary>
+      <div class="study-content">
+<ul>
+  <li><strong>연립일차방정식의 행렬 표현 <code>A·x = b</code></strong>: 계수 행렬 <code>A</code>, 미지수 벡터 <code>x</code>, 상수 벡터 <code>b</code>로 표현하면 2D 직선 교점, 3D 평면 교점, N차원 연립방정식을 모두 <code>solve(A, b)</code> 하나로 풀 수 있다.</li>
+  <li><strong>유일해 조건과 행렬식 <code>det(A)</code></strong>: 2×2 행렬 <code>[[a, b], [c, d]]</code>에서 <code>det(A) = ad - bc ≠ 0</code>이면 교점이 딱 하나 존재한다. <code>det(A) = 0</code>(특이행렬)이면 두 직선이 평행(해 없음)하거나 일치(해 무수히 많음)한다.</li>
+  <li><strong>기저 변환 (Change of Basis)</strong>: 표준 좌표 벡터 <code>w</code>를 새로운 기저벡터 <code>u, v</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 문제는 <code>c₁·u + c₂·v = w</code>, 즉 <code>u, v</code>를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것과 완전히 같다.</li>
+</ul>
+      </div>
+    </details>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-header">
+        <div>
+          <h2>📝 제12화 개념 확인 퀴즈 (10문항 중 6문항 랜덤 출제)</h2>
+          <p class="quiz-header-desc">제12화의 핵심 개념과 손계산·코드 원리를 바로 점검하는 10문항 랜덤 퀴즈입니다.</p>
+        </div>
+      </div>
+
+      <div id="quiz-app" data-draw="6">
+        <noscript>
+          <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
+            랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <nav class="ep-nav">
+      <a class="btn btn-secondary" href="ep11.html">← 이전 화 (11화)</a>
+      <a class="btn btn-primary" href="ep13.html">다음 화 (13화) →</a>
+    </nav>
+
+    <footer>
+      백지 서기의 차원 항로 (프로그래머를 위한 수학 · 수학 3부작 2부) · 제12화 · <a href="index.html">목차</a> · <a href="../index.html">전체 서재</a>
+    </footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "연립일차방정식 <code>2x + y = 7</code>, <code>x - y = 2</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(3, 1)",
+      "(2, 3)",
+      "(4, -1)",
+      "(1, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "두 식을 더하면 3x = 9 → x = 3, y = 1!",
+    "explanationHtml": "행렬 방정식 <code>[[2, 1], [1, -1]] · (x, y) = (7, 2)</code>의 유일해 <code>(3, 1)</code>입니다."
+  },
+  {
+    "source": "EP.12 핵심",
+    "stemHtml": "2×2 행렬 <code>A = [[a, b], [c, d]]</code>에 대한 방정식 <code>A·x = b</code>가 유일한 해를 갖기 위한 조건은?",
+    "choices": [
+      "a + d = 0",
+      "행렬식 det(A) = ad - bc ≠ 0",
+      "det(A) = 0",
+      "b = 0"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = ad - bc ≠ 0이어야 두 직선이 평행하지 않고 교점이 딱 하나 존재합니다!",
+    "explanationHtml": "<code>det(A) = 0</code>이면 특이행렬(역행렬 없음)로 해가 없거나 무수히 많습니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "행렬 <code>A = [[2, 1], [1, -1]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-3",
+      "-1",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "2×(-1) - 1×1 = -2 - 1 = -3!",
+    "explanationHtml": "0이 아니므로 유일한 교점이 존재합니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "연립방정식 <code>x + 2y = 3</code>과 <code>2x + 4y = 8</code>의 해에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "유일한 해 (1, 1)을 갖는다",
+      "두 직선이 평행하여 해가 없다 (det = 0)",
+      "해가 무수히 많다",
+      "교점이 2개이다"
+    ],
+    "answer": 1,
+    "okMsg": "det = 1×4 - 2×2 = 0이고 상수비가 달라(3×2 ≠ 8) 평행 → 해 없음!",
+    "explanationHtml": "기울기가 같고 절편이 다른 평행한 두 직선입니다."
+  },
+  {
+    "source": "EP.12 핵심",
+    "stemHtml": "표준 좌표 <code>w = (5, 5)</code>를 새로운 기저벡터 <code>u = (2, 1)</code>, <code>v = (1, 3)</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 기저 변환 방정식과 해는?",
+    "choices": [
+      "c₁u + c₂v = w, 해 (2, 1)",
+      "c₁u + c₂v = w, 해 (1, 2)",
+      "u + v = w, 해 (3, 4)",
+      "u · v = w, 해 (5, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "2·(2, 1) + 1·(1, 3) = (5, 5) → 새 기저 좌표 (2, 1)!",
+    "explanationHtml": "기저 변환은 새 기저벡터를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것입니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "3차원 공간에서 일차방정식 <code>ax + by + cz = d</code> 하나가 나타내는 기하학적 도형은?",
+    "choices": [
+      "직선",
+      "평면",
+      "구",
+      "원"
+    ],
+    "answer": 1,
+    "okMsg": "2D에서 ax+by=c는 직선, 3D에서 ax+by+cz=d는 평면!",
+    "explanationHtml": "따라서 3개의 평면이 한 점에서 만나는 교점은 3×3 연립방정식 <code>Ax = b</code>로 구합니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "행렬 <code>A</code>의 역행렬 <code>A⁻¹</code>이 존재할 때 <code>A·x = b</code>의 해는?",
+    "choices": [
+      "x = A · b",
+      "x = A⁻¹ · b",
+      "x = b · A⁻¹",
+      "x = A + b"
+    ],
+    "answer": 1,
+    "okMsg": "양변 왼쪽에 A⁻¹을 곱하면 x = A⁻¹ · b!",
+    "explanationHtml": "행렬 곱은 비가환이므로 반드시 왼쪽에 곱해야 합니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "파이썬 NumPy에서 연립일차방정식 <code>A·x = b</code>를 푸는 표준 함수는?",
+    "choices": [
+      "np.linalg.solve(A, b)",
+      "np.dot(A, b)",
+      "np.add(A, b)",
+      "np.mean(A, b)"
+    ],
+    "answer": 0,
+    "okMsg": "np.linalg.solve(A, b)로 N차원 연립일차방정식을 즉시 풉니다!",
+    "explanationHtml": "가우스 소거법(LU 분해)을 사용해 빠르고 안정적으로 해를 구합니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "<code>det(A) = 0</code>인 행렬을 무엇이라 부르는가?",
+    "choices": [
+      "항등행렬",
+      "특이행렬 (역행렬이 없는 행렬)",
+      "직교행렬",
+      "단위행렬"
+    ],
+    "answer": 1,
+    "okMsg": "행렬식이 0이면 공간이 납작하게 찌그러져 되돌릴 수 없는 특이행렬!",
+    "explanationHtml": "특이행렬(Singular Matrix)은 역행렬이 존재하지 않습니다."
+  },
+  {
+    "source": "EP.12 기초",
+    "stemHtml": "<code>x + y = 5</code>, <code>x - y = 1</code>의 교점은?",
+    "choices": [
+      "(2, 3)",
+      "(3, 2)",
+      "(4, 1)",
+      "(1, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "2x = 6 → x = 3, y = 2!",
+    "explanationHtml": "두 직선의 교점은 <code>(3, 2)</code>입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/diagrams.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

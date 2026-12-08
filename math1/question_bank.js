@@ -330,8 +330,8 @@ window.QUIZ_POOL = [
     "choices": [
       "x ≤ 0이고 y ≤ 0이다",
       "x ≤ 0 또는 y ≤ 0이다",
-      "x &lt; 0 또는 y &lt; 0이다",
-      "x &lt; 0이고 y &lt; 0이다"
+      "x < 0 또는 y < 0이다",
+      "x < 0이고 y < 0이다"
     ],
     "answer": 1,
     "okMsg": "'이고'의 부정은 '또는', '>'의 부정은 '≤'!",
@@ -2356,13 +2356,13 @@ window.QUIZ_POOL = [
     "source": "EP.19 기초",
     "stemHtml": "이차부등식 <code>(x - 2)(x - 5) &lt; 0</code>의 해는?",
     "choices": [
-      "2 &lt; x &lt; 5",
-      "x &lt; 2 또는 x &gt; 5",
+      "2 < x < 5",
+      "x < 2 또는 x > 5",
       "2 ≤ x ≤ 5",
-      "-5 &lt; x &lt; -2"
+      "-5 < x < -2"
     ],
     "answer": 0,
-    "okMsg": "작다(&lt; 0)는 두 근 사이! 2 &lt; x &lt; 5!",
+    "okMsg": "작다(< 0)는 두 근 사이! 2 < x < 5!",
     "explanationHtml": "최고차항 계수가 양수일 때 <code>&lt; 0</code>이면 아래로 볼록한 포물선이 x축 아래에 있는 두 근 사이 구간 <code>2 &lt; x &lt; 5</code>입니다."
   },
   {
@@ -2382,26 +2382,26 @@ window.QUIZ_POOL = [
     "source": "EP.19 기초",
     "stemHtml": "구간 표기 <code>[1, 4)</code>가 의미하는 부등식은?",
     "choices": [
-      "1 &lt; x &lt; 4",
-      "1 ≤ x &lt; 4",
-      "1 &lt; x ≤ 4",
+      "1 < x < 4",
+      "1 ≤ x < 4",
+      "1 < x ≤ 4",
       "1 ≤ x ≤ 4"
     ],
     "answer": 1,
-    "okMsg": "대괄호 [ 는 포함(≤), 소괄호 ) 는 미포함(&lt;)!",
+    "okMsg": "대괄호 [ 는 포함(≤), 소괄호 ) 는 미포함(<)!",
     "explanationHtml": "대괄호 <code>[</code>는 경계값 포함, 소괄호 <code>)</code>는 경계값 미포함을 뜻하므로 <code>1 ≤ x &lt; 4</code>입니다."
   },
   {
     "source": "EP.19 기초",
     "stemHtml": "절댓값 부등식 <code>|x - 3| &lt; 2</code>의 해는?",
     "choices": [
-      "1 &lt; x &lt; 5",
-      "x &lt; 1 또는 x &gt; 5",
-      "-5 &lt; x &lt; -1",
-      "2 &lt; x &lt; 3"
+      "1 < x < 5",
+      "x < 1 또는 x > 5",
+      "-5 < x < -1",
+      "2 < x < 3"
     ],
     "answer": 0,
-    "okMsg": "-2 &lt; x - 3 &lt; 2 → 양변에 +3 → 1 &lt; x &lt; 5!",
+    "okMsg": "-2 < x - 3 < 2 → 양변에 +3 → 1 < x < 5!",
     "explanationHtml": "<code>|x - 3| &lt; 2</code>는 3으로부터의 거리가 2보다 작은 범위이므로 <code>-2 &lt; x - 3 &lt; 2</code> → <code>1 &lt; x &lt; 5</code>입니다."
   },
   {
@@ -2421,13 +2421,13 @@ window.QUIZ_POOL = [
     "source": "EP.19 핵심",
     "stemHtml": "모든 실수 <code>x</code>에 대해 <code>x² - 4x + k &gt; 0</code>이 항상 성립하기 위한 <code>k</code>의 조건은?",
     "choices": [
-      "k &gt; 4",
+      "k > 4",
       "k ≥ 4",
-      "k &lt; 4",
-      "k &gt; 2"
+      "k < 4",
+      "k > 2"
     ],
     "answer": 0,
-    "okMsg": "x축 위에 붕 뜨려면 판별식 D &lt; 0 → 16 - 4k &lt; 0 → k &gt; 4!",
+    "okMsg": "x축 위에 붕 뜨려면 판별식 D < 0 → 16 - 4k < 0 → k > 4!",
     "explanationHtml": "아래로 볼록한 포물선이 항상 양수이려면 x축과 만나지 않아야 하므로 판별식 <code>D = (-4)² - 4k = 16 - 4k &lt; 0</code> → <code>k &gt; 4</code>입니다."
   },
   {
@@ -2453,7 +2453,7 @@ window.QUIZ_POOL = [
       "원점 (0, 0)을 포함하지 않는 영역"
     ],
     "answer": 0,
-    "okMsg": "y &gt; f(x)는 그래프의 위쪽! 등호 없으므로 경계는 점선(미포함)!",
+    "okMsg": "y > f(x)는 그래프의 위쪽! 등호 없으므로 경계는 점선(미포함)!",
     "explanationHtml": "<code>y &gt; 2x - 1</code>은 직선의 위쪽 영역이며, 원점 <code>(0, 0)</code>을 대입하면 <code>0 &gt; -1</code>이 참이므로 원점 쪽(위쪽)이 맞습니다."
   },
   {
@@ -2570,7 +2570,7 @@ window.QUIZ_POOL = [
       "제9항"
     ],
     "answer": 2,
-    "okMsg": "20 - 3(n-1) = 23 - 3n &lt; 0 → n &gt; 7.66 → 제8항!",
+    "okMsg": "20 - 3(n-1) = 23 - 3n < 0 → n > 7.66 → 제8항!",
     "explanationHtml": "일반항 <code>a<sub>n</sub> = 23 - 3n &lt; 0</code>에서 <code>n &gt; 23/3 ≈ 7.67</code>이므로 제8항(<code>-1</code>)에서 처음 음수가 됩니다."
   },
   {
@@ -2656,12 +2656,12 @@ window.QUIZ_POOL = [
     "stemHtml": "무한등비급수 <code>a + ar + ar² + ...</code>가 수렴하기 위한 공비 <code>r</code>의 조건은? (단, <code>a ≠ 0</code>)",
     "choices": [
       "|r| ≤ 1",
-      "|r| &lt; 1",
-      "r &gt; 0",
-      "0 &lt; r &lt; 1"
+      "|r| < 1",
+      "r > 0",
+      "0 < r < 1"
     ],
     "answer": 1,
-    "okMsg": "공비의 절댓값이 1보다 작아야(-1 &lt; r &lt; 1) 끝항이 0으로 사라져 수렴!",
+    "okMsg": "공비의 절댓값이 1보다 작아야(-1 < r < 1) 끝항이 0으로 사라져 수렴!",
     "explanationHtml": "<code>|r| &lt; 1</code>일 때 <code>r<sup>n</sup> → 0</code>이 되어 <code>a / (1 - r)</code>로 수렴합니다."
   },
   {

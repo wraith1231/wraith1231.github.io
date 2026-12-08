@@ -80,7 +80,19 @@ window.SITE_CONFIG = {
       shortCourse: "기초수학(1부 36화)",
       title: "백지 서기의 증기 항로",
       episodes: 36,
-      ready: true
+      ready: true,
+      relatedId: "math2",
+      relatedLabel: "2부 프로그래머 수학 보기"
+    },
+    {
+      id: "math2",
+      course: "프로그래머 수학 (2부)",
+      shortCourse: "프로그래머 수학(2부 30화)",
+      title: "백지 서기의 차원 항로",
+      episodes: 30,
+      ready: true,
+      relatedId: "math1",
+      relatedLabel: "1부 기초수학 보기"
     }
   ]
 };
