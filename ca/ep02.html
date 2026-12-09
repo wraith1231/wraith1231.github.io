@@ -165,12 +165,12 @@
     ],
     "answer": 3,
     "okMsg": "조합논리회로는 기억소자 없이 오직 현재 입력의 조합만으로 출력이 결정됩니다.",
-    "explanationHtml": "&lt;b&gt;조합논리회로&lt;/b&gt;는 내부 기억소자(피드백 경로)가 없어 출력이 오직 &lt;b&gt;현재 입력값의 조합&lt;/b&gt;에만 의존합니다. 반가산기, 전가산기, 디코더, 인코더, 멀티플렉서 등이 대표적입니다."
+    "explanationHtml": "<b>조합논리회로</b>는 내부 기억소자(피드백 경로)가 없어 출력이 오직 <b>현재 입력값의 조합</b>에만 의존합니다. 반가산기, 전가산기, 디코더, 인코더, 멀티플렉서 등이 대표적입니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2016-하계 #6",
-    "stemHtml": "2개의 1비트 이진수 <code>X</code>, <code>Y</code>를 더하여 합(<code>S</code>)과 자리올림(<code>C</code>)을 출력하는 &lt;b&gt;반가산기(Half Adder)&lt;/b&gt;의 논리식으로 올바른 것은?",
+    "stemHtml": "2개의 1비트 이진수 <code>X</code>, <code>Y</code>를 더하여 합(<code>S</code>)과 자리올림(<code>C</code>)을 출력하는 <b>반가산기(Half Adder)</b>의 논리식으로 올바른 것은?",
     "choices": [
       "S = X · Y, C = X ⊕ Y",
       "S = X + Y, C = X · Y",
@@ -184,7 +184,7 @@
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2017-하계 #5",
-    "stemHtml": "&lt;b&gt;전가산기(Full Adder)&lt;/b&gt;를 반가산기(Half Adder)와 기본 논리게이트를 이용해 구성할 때 필요한 부품 조합으로 올바른 것은?",
+    "stemHtml": "<b>전가산기(Full Adder)</b>를 반가산기(Half Adder)와 기본 논리게이트를 이용해 구성할 때 필요한 부품 조합으로 올바른 것은?",
     "choices": [
       "반가산기 1개 + AND 게이트 1개",
       "반가산기 3개 + XOR 게이트 1개",
@@ -193,7 +193,7 @@
     ],
     "answer": 3,
     "okMsg": "전가산기는 반가산기 2개와 두 자리올림을 합치는 OR 게이트 1개로 구성됩니다.",
-    "explanationHtml": "전가산기는 입력 <code>X, Y</code>를 첫 번째 반가산기에 넣고, 그 합과 하위 자리올림 <code>C_in</code>을 두 번째 반가산기에 넣은 뒤, 두 반가산기의 자리올림 출력을 &lt;b&gt;OR 게이트 1개&lt;/b&gt;로 결합하여 최종 <code>C_out</code>을 생성합니다."
+    "explanationHtml": "전가산기는 입력 <code>X, Y</code>를 첫 번째 반가산기에 넣고, 그 합과 하위 자리올림 <code>C_in</code>을 두 번째 반가산기에 넣은 뒤, 두 반가산기의 자리올림 출력을 <b>OR 게이트 1개</b>로 결합하여 최종 <code>C_out</code>을 생성합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -207,7 +207,7 @@
     ],
     "answer": 1,
     "okMsg": "n개 입력을 2ⁿ개 출력 중 하나로 해독해 활성화하는 회로는 디코더입니다.",
-    "explanationHtml": "&lt;b&gt;디코더(Decoder)&lt;/b&gt;는 <code>n</code>비트 이진 코드를 입력받아 최대 <code>2ⁿ</code>개의 출력선 중 해당 코드에 대응하는 1개의 출력선만 <code>1</code>(활성)로 만드는 조합회로입니다."
+    "explanationHtml": "<b>디코더(Decoder)</b>는 <code>n</code>비트 이진 코드를 입력받아 최대 <code>2ⁿ</code>개의 출력선 중 해당 코드에 대응하는 1개의 출력선만 <code>1</code>(활성)로 만드는 조합회로입니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -221,7 +221,7 @@
     ],
     "answer": 0,
     "okMsg": "2ⁿ개 입력을 n비트 2진 코드로 부호화하는 회로는 인코더입니다.",
-    "explanationHtml": "&lt;b&gt;인코더(Encoder)&lt;/b&gt;는 최대 <code>2ⁿ</code>개의 입력선 중 하나가 활성화되었을 때, 그 입력에 해당하는 <code>n</code>비트 2진 코드를 출력하는 부호화 회로입니다."
+    "explanationHtml": "<b>인코더(Encoder)</b>는 최대 <code>2ⁿ</code>개의 입력선 중 하나가 활성화되었을 때, 그 입력에 해당하는 <code>n</code>비트 2진 코드를 출력하는 부호화 회로입니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -235,7 +235,7 @@
     ],
     "answer": 3,
     "okMsg": "여러 입력 중 선택신호로 하나를 골라 단일 출력으로 보내는 회로는 멀티플렉서(MUX)입니다.",
-    "explanationHtml": "&lt;b&gt;멀티플렉서(MUX, 데이터 선택기)&lt;/b&gt;는 <code>2ⁿ</code>개의 입력 데이터 중 <code>n</code>개의 선택 입력(Selection Input)이 지정하는 하나의 입력을 단일 출력으로 전달합니다."
+    "explanationHtml": "<b>멀티플렉서(MUX, 데이터 선택기)</b>는 <code>2ⁿ</code>개의 입력 데이터 중 <code>n</code>개의 선택 입력(Selection Input)이 지정하는 하나의 입력을 단일 출력으로 전달합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -249,7 +249,7 @@
     ],
     "answer": 2,
     "okMsg": "2⁴ = 16이므로 16개 입력 중 하나를 선택하려면 4개의 선택선이 필요합니다.",
-    "explanationHtml": "<code>2ⁿ × 1</code> 멀티플렉서에는 <code>n</code>개의 선택선이 필요합니다. <code>16 = 2⁴</code>이므로 선택선은 &lt;b&gt;4개&lt;/b&gt;입니다."
+    "explanationHtml": "<code>2ⁿ × 1</code> 멀티플렉서에는 <code>n</code>개의 선택선이 필요합니다. <code>16 = 2⁴</code>이므로 선택선은 <b>4개</b>입니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -263,12 +263,12 @@
     ],
     "answer": 1,
     "okMsg": "카르노맵에서는 반드시 2의 거듭제곱(1, 2, 4, 8, ...) 크기의 직사각형으로만 묶을 수 있습니다.",
-    "explanationHtml": "카르노맵에서 인접 셀은 1개 변수만 다른 그레이 코드 순서로 배치되므로, 변수를 소거하려면 반드시 &lt;b&gt;<code>2^k</code>개(1, 2, 4, 8, ...)&lt;/b&gt; 단위로 묶어야 합니다. 6개처럼 2의 거듭제곱이 아닌 묶음은 불가능합니다."
+    "explanationHtml": "카르노맵에서 인접 셀은 1개 변수만 다른 그레이 코드 순서로 배치되므로, 변수를 소거하려면 반드시 <b><code>2^k</code>개(1, 2, 4, 8, ...)</b> 단위로 묶어야 합니다. 6개처럼 2의 거듭제곱이 아닌 묶음은 불가능합니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2017-하계 #6",
-    "stemHtml": "3변수 카르노맵(<code>A, B, C</code>)에서 인접한 <code>1</code>이 &lt;b&gt;4개&lt;/b&gt; 묶였을 때, 이 묶음이 나타내는 곱항(Product Term)에 남는 변수의 개수는?",
+    "stemHtml": "3변수 카르노맵(<code>A, B, C</code>)에서 인접한 <code>1</code>이 <b>4개</b> 묶였을 때, 이 묶음이 나타내는 곱항(Product Term)에 남는 변수의 개수는?",
     "choices": [
       "0개",
       "1개",
@@ -282,7 +282,7 @@
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2019-하계 #5",
-    "stemHtml": "카르노맵에서 입력 조건이 실제로 발생하지 않거나 출력값이 0이든 1이든 상관없는 &lt;b&gt;무관조건(Don't Care Condition, X)&lt;/b&gt;의 활용 방법으로 올바른 것은?",
+    "stemHtml": "카르노맵에서 입력 조건이 실제로 발생하지 않거나 출력값이 0이든 1이든 상관없는 <b>무관조건(Don't Care Condition, X)</b>의 활용 방법으로 올바른 것은?",
     "choices": [
       "반드시 0으로만 취급하여 묶음에서 제외한다.",
       "반드시 1로만 취급하여 모든 X를 묶어야 한다.",
@@ -291,7 +291,7 @@
     ],
     "answer": 3,
     "okMsg": "무관조건(X)은 1의 묶음을 더 크게 만드는 데 도움이 될 때만 1로 포함시킵니다.",
-    "explanationHtml": "&lt;b&gt;무관조건(Don't Care, <code>d</code> 또는 <code>X</code>)&lt;/b&gt;은 기존 <code>1</code>들과 함께 더 큰 <code>2^k</code> 묶음을 만들 수 있을 때만 선택적으로 <code>1</code>로 취급하고, 굳이 단독으로 묶을 필요는 없습니다."
+    "explanationHtml": "<b>무관조건(Don't Care, <code>d</code> 또는 <code>X</code>)</b>은 기존 <code>1</code>들과 함께 더 큰 <code>2^k</code> 묶음을 만들 수 있을 때만 선택적으로 <code>1</code>로 취급하고, 굳이 단독으로 묶을 필요는 없습니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -319,7 +319,7 @@
     ],
     "answer": 2,
     "okMsg": "2진수 (101)₂ = 5이므로 출력선 D₅가 활성화됩니다.",
-    "explanationHtml": "입력 <code>(101)₂ = 4 + 0 + 1 = 5</code>이므로 <code>3 × 8</code> 디코더의 8개 출력선(<code>D₀~D₇</code>) 중 &lt;b&gt;<code>D₅</code>&lt;/b&gt;만 <code>1</code>이 되고 나머지는 <code>0</code>이 됩니다."
+    "explanationHtml": "입력 <code>(101)₂ = 4 + 0 + 1 = 5</code>이므로 <code>3 × 8</code> 디코더의 8개 출력선(<code>D₀~D₇</code>) 중 <b><code>D₅</code></b>만 <code>1</code>이 되고 나머지는 <code>0</code>이 됩니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -333,7 +333,7 @@
     ],
     "answer": 1,
     "okMsg": "단일 입력을 선택신호에 따라 여러 출력선 중 하나로 보내는 회로는 디멀티플렉서입니다.",
-    "explanationHtml": "&lt;b&gt;디멀티플렉서(DEMUX, 데이터 분배기)&lt;/b&gt;는 멀티플렉서와 반대로 1개의 입력 데이터를 <code>n</code>개의 선택신호에 따라 <code>2ⁿ</code>개의 출력선 중 하나로 전달합니다."
+    "explanationHtml": "<b>디멀티플렉서(DEMUX, 데이터 분배기)</b>는 멀티플렉서와 반대로 1개의 입력 데이터를 <code>n</code>개의 선택신호에 따라 <code>2ⁿ</code>개의 출력선 중 하나로 전달합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -361,7 +361,7 @@
     ],
     "answer": 1,
     "okMsg": "인접 셀 간 1비트만 차이나는 그레이 코드 배열 덕분에 묶을 때 해당 변수가 소거됩니다.",
-    "explanationHtml": "<code>00 → 01 → 11 → 10</code>은 인접 코드 간 해밍 거리가 1인 &lt;b&gt;그레이 코드(Gray Code)&lt;/b&gt;입니다. 덕분에 인접한 두 셀을 묶으면 변화하는 1개 변수가 <code>X + X' = 1</code>로 깔끔하게 소거됩니다."
+    "explanationHtml": "<code>00 → 01 → 11 → 10</code>은 인접 코드 간 해밍 거리가 1인 <b>그레이 코드(Gray Code)</b>입니다. 덕분에 인접한 두 셀을 묶으면 변화하는 1개 변수가 <code>X + X' = 1</code>로 깔끔하게 소거됩니다."
   },
   {
     "topic": "1. 개요·논리회로",

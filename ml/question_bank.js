@@ -2136,7 +2136,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·계산] 1강 계산",
-    "stemHtml": "이진 분류 모델의 테스트 결과 100개 샘플에 대한 혼동행렬(Confusion Matrix)이 다음과 같을 때, <strong>정확도(Accuracy)</strong>와 <strong>정밀도(Precision)</strong>를 순서대로 바르게 계산한 것은?<br>&lt;table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'&gt;&lt;tr&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;구분&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 양성(P)&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 음성(N)&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 양성(P)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TP = 40&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FN = 20&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 음성(N)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FP = 10&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TN = 30&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;",
+    "stemHtml": "이진 분류 모델의 테스트 결과 100개 샘플에 대한 혼동행렬(Confusion Matrix)이 다음과 같을 때, <strong>정확도(Accuracy)</strong>와 <strong>정밀도(Precision)</strong>를 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 40</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 20</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 10</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 30</td></tr></table>",
     "choices": [
       "정확도 = 0.70, 정밀도 = 0.67",
       "정확도 = 0.70, 정밀도 = 0.80",
@@ -2149,7 +2149,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·계산] 1강 계산",
-    "stemHtml": "다음 혼동행렬에서 <strong>F1-Score</strong>, <strong>특이도(Specificity)</strong>, <strong>위양성률(FPR)</strong>을 순서대로 바르게 계산한 것은?<br>&lt;table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'&gt;&lt;tr&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;구분&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 양성(P)&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 음성(N)&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 양성(P)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TP = 18&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FN = 42&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 음성(N)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FP = 12&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TN = 28&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;",
+    "stemHtml": "다음 혼동행렬에서 <strong>F1-Score</strong>, <strong>특이도(Specificity)</strong>, <strong>위양성률(FPR)</strong>을 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 18</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 42</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 12</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 28</td></tr></table>",
     "choices": [
       "F1-Score = 0.45, 특이도 = 0.70, FPR = 0.30",
       "F1-Score = 0.40, 특이도 = 0.30, FPR = 0.70",
@@ -5524,7 +5524,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·계산] 11강 계산",
-    "stemHtml": "다음 <code>3 × 3</code> 입력 패치에 <code>3 × 3</code> 필터를 적용해 합성곱(원소별 곱의 합)을 수행하고 편향 <code>b = 2</code>를 더한 최종 출력값은?<br>&lt;table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'&gt;&lt;tr&gt;&lt;td style='padding-right:16px;'&gt;<strong>입력 패치</strong><br><code>[1, 2, 0]</code><br><code>[0, 1, 3]</code><br><code>[2, 1, 1]</code>&lt;/td&gt;&lt;td&gt;<strong>3×3 필터</strong><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code>&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;",
+    "stemHtml": "다음 <code>3 × 3</code> 입력 패치에 <code>3 × 3</code> 필터를 적용해 합성곱(원소별 곱의 합)을 수행하고 편향 <code>b = 2</code>를 더한 최종 출력값은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><td style='padding-right:16px;'><strong>입력 패치</strong><br><code>[1, 2, 0]</code><br><code>[0, 1, 3]</code><br><code>[2, 1, 1]</code></td><td><strong>3×3 필터</strong><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code><br><code>[1, 0, -1]</code></td></tr></table>",
     "choices": [
       "1",
       "-1",

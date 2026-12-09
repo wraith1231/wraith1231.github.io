@@ -144,7 +144,7 @@
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?&lt;pre class=\"code-snippet\"&gt;long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}&lt;/pre&gt;",
+    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?<pre class=\"code-snippet\">long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}</pre>",
     "choices": [
       "25,000개",
       "50,000개",
@@ -158,7 +158,7 @@
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;&lt;/pre&gt;",
+    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?<pre class=\"code-snippet\">double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;</pre>",
     "choices": [
       "a = 0.7855,  pi = 3.1420",
       "a = 0.7855,  pi = 1.5710",

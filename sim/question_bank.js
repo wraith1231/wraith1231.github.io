@@ -267,7 +267,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2017-2 기말 기출 (36번)",
-    "stemHtml": "시뮬레이션 모델의 이용 수준 설명과 이름을 바르게 연결한 것은?<br>&lt;small&gt;가. 시스템이나 문제를 정의하고 이해를 주는 — ( )<br>나. 한계적 구성요소를 결정하는 — ( )<br>다. 제안된 해결방안을 종합하고 평가하는 — ( )<br>라. 미래의 개발계획을 예측하고 도와주는 — ( )&lt;/small&gt;<br>&lt;small&gt;[A: 예측 도구, B: 분석 도구, C: 설계평가 도구, D: 설명적 장치]&lt;/small&gt;",
+    "stemHtml": "시뮬레이션 모델의 이용 수준 설명과 이름을 바르게 연결한 것은?<br><small>가. 시스템이나 문제를 정의하고 이해를 주는 — ( )<br>나. 한계적 구성요소를 결정하는 — ( )<br>다. 제안된 해결방안을 종합하고 평가하는 — ( )<br>라. 미래의 개발계획을 예측하고 도와주는 — ( )</small><br><small>[A: 예측 도구, B: 분석 도구, C: 설계평가 도구, D: 설명적 장치]</small>",
     "choices": [
       "가-A, 나-B, 다-C, 라-D",
       "가-A, 나-C, 다-B, 라-D",
@@ -319,7 +319,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (38번)",
-    "stemHtml": "시스템 모델링이 어려운 경우에 대한 설명이다. 괄호 안에 들어갈 내용을 올바르게 나열한 것은?<br>&lt;small&gt;가. 인간의 ( )이 시스템의 절대적인 부분을 차지한다.<br>나. ( ) 구성요소들이 중요한 요인이 된다.<br>다. 이용 가능한 ( )이 거의 없다.<br>라. ( )하기 어려운 정책적인 입력들이 요구되는 경우&lt;/small&gt;",
+    "stemHtml": "시스템 모델링이 어려운 경우에 대한 설명이다. 괄호 안에 들어갈 내용을 올바르게 나열한 것은?<br><small>가. 인간의 ( )이 시스템의 절대적인 부분을 차지한다.<br>나. ( ) 구성요소들이 중요한 요인이 된다.<br>다. 이용 가능한 ( )이 거의 없다.<br>라. ( )하기 어려운 정책적인 입력들이 요구되는 경우</small>",
     "choices": [
       "의사결정, 랜덤한, 기본규칙, 정량화",
       "기본규칙, 정량화, 의사결정, 랜덤화",
@@ -627,7 +627,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.01 심화",
-    "stemHtml": "다음 두 시스템 모델의 3축 분류(시간성 / 확률성 / 상태변화)를 바르게 비교한 것은?<br>&lt;small&gt;· 모델 A: 난수 없이 미분방정식으로 시간에 따른 로켓의 고도와 속도를 추적하는 모델<br>· 모델 B: 난수 없이 매년 말 이자만 가산하는 저축문제 I&lt;/small&gt;",
+    "stemHtml": "다음 두 시스템 모델의 3축 분류(시간성 / 확률성 / 상태변화)를 바르게 비교한 것은?<br><small>· 모델 A: 난수 없이 미분방정식으로 시간에 따른 로켓의 고도와 속도를 추적하는 모델<br>· 모델 B: 난수 없이 매년 말 이자만 가산하는 저축문제 I</small>",
     "choices": [
       "모델 A: 동적·결정적·연속형 / 모델 B: 동적·결정적·이산형",
       "모델 A: 정적·결정적·연속형 / 모델 B: 동적·확률적·이산형",
@@ -1651,7 +1651,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.04 심화",
-    "stemHtml": "단일 창구 고정시간 알고리즘에서 루프 한 스텝의 처리 순서로 다음 두 버전이 있다.<br>&lt;small&gt;· 버전 A: [1] 기존 tpump 차감 → [2] 새 고객 도착 → [3] tpump==0이면 대기 고객 배정<br>· 버전 B: [1] 새 고객 도착 → [2] tpump==0이면 대기 고객 배정 → [3] tpump 차감&lt;/small&gt;<br>봉사시간 <code>p = 3</code>분인 고객이 빈 창구에 도착했을 때, 두 버전에서 이 고객의 <strong>방금 배정된 스텝 종료 시점 <code>tpump</code> 값</strong> 차이는?",
+    "stemHtml": "단일 창구 고정시간 알고리즘에서 루프 한 스텝의 처리 순서로 다음 두 버전이 있다.<br><small>· 버전 A: [1] 기존 tpump 차감 → [2] 새 고객 도착 → [3] tpump==0이면 대기 고객 배정<br>· 버전 B: [1] 새 고객 도착 → [2] tpump==0이면 대기 고객 배정 → [3] tpump 차감</small><br>봉사시간 <code>p = 3</code>분인 고객이 빈 창구에 도착했을 때, 두 버전에서 이 고객의 <strong>방금 배정된 스텝 종료 시점 <code>tpump</code> 값</strong> 차이는?",
     "choices": [
       "버전 A는 tpump = 0, 버전 B는 tpump = 3이 되어 초기값이 반대로 기록된다.",
       "두 버전 모두 동일 스텝에서 배정되므로 tpump = 3으로 완전히 같은 값이 된다.",
@@ -2043,7 +2043,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.07 심화",
-    "stemHtml": "총 처리 용량이 동일한 두 시스템을 비교한다.<br>&lt;small&gt;· 시스템 A: 2배 빠른 단일 창구 (M/M/1, 봉사율 2μ)<br>· 시스템 B: 일반 속도 2개 창구 (M/M/2, 각 봉사율 μ)&lt;/small&gt;<br>같은 도착률 <code>λ</code>(단, <code>ρ = λ/(2μ) &lt; 1</code>)에 대해 정상상태 <strong>평균 대기시간 <code>W<sub>q</sub></code></strong>와 <strong>평균 체류시간 <code>W</code></strong>를 비교한 결과로 옳은 것은?",
+    "stemHtml": "총 처리 용량이 동일한 두 시스템을 비교한다.<br><small>· 시스템 A: 2배 빠른 단일 창구 (M/M/1, 봉사율 2μ)<br>· 시스템 B: 일반 속도 2개 창구 (M/M/2, 각 봉사율 μ)</small><br>같은 도착률 <code>λ</code>(단, <code>ρ = λ/(2μ) &lt; 1</code>)에 대해 정상상태 <strong>평균 대기시간 <code>W<sub>q</sub></code></strong>와 <strong>평균 체류시간 <code>W</code></strong>를 비교한 결과로 옳은 것은?",
     "choices": [
       "Wq는 시스템 B(2창구)가 더 짧지만, 총 체류시간 W는 시스템 A(빠른 1창구)가 항상 더 짧다.",
       "Wq와 W 모두 시스템 B(2창구)가 항상 더 짧다.",
@@ -2108,7 +2108,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?&lt;pre class=\"code-snippet\"&gt;long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}&lt;/pre&gt;",
+    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?<pre class=\"code-snippet\">long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}</pre>",
     "choices": [
       "25,000개",
       "50,000개",
@@ -2122,7 +2122,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "몬테칼로 사분원 시뮬레이션 코드에서 원 내부 판정 조건 <code>if (x*x + y*y &lt;= 1.0) count++;</code>에 대해 다음 4개의 2차원 난수 쌍이 순서대로 생성되었을 때, 최종 <code>count</code> 값은?&lt;pre class=\"code-snippet\"&gt;(0.6, 0.8),  (0.7, 0.7),  (0.8, 0.7),  (0.9, 0.4)&lt;/pre&gt;",
+    "stemHtml": "몬테칼로 사분원 시뮬레이션 코드에서 원 내부 판정 조건 <code>if (x*x + y*y &lt;= 1.0) count++;</code>에 대해 다음 4개의 2차원 난수 쌍이 순서대로 생성되었을 때, 최종 <code>count</code> 값은?<pre class=\"code-snippet\">(0.6, 0.8),  (0.7, 0.7),  (0.8, 0.7),  (0.9, 0.4)</pre>",
     "choices": [
       "1",
       "2",
@@ -2136,7 +2136,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;&lt;/pre&gt;",
+    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?<pre class=\"code-snippet\">double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;</pre>",
     "choices": [
       "a = 0.7855,  pi = 3.1420",
       "a = 0.7855,  pi = 1.5710",
@@ -2164,7 +2164,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 1강 추적",
-    "stemHtml": "다음은 결정적 시뮬레이션인 <strong>저축문제(복리)</strong> C 코드이다. 실행 완료 후 출력되는 <code>balance</code> 값은?&lt;pre class=\"code-snippet\"&gt;double balance = 1000.0, rate = 0.10;\nfor (int year = 1; year &lt;= 3; year++) {\n    balance = balance + balance * rate;\n}\nprintf(\"%.1f\", balance);&lt;/pre&gt;",
+    "stemHtml": "다음은 결정적 시뮬레이션인 <strong>저축문제(복리)</strong> C 코드이다. 실행 완료 후 출력되는 <code>balance</code> 값은?<pre class=\"code-snippet\">double balance = 1000.0, rate = 0.10;\nfor (int year = 1; year &lt;= 3; year++) {\n    balance = balance + balance * rate;\n}\nprintf(\"%.1f\", balance);</pre>",
     "choices": [
       "1200.0",
       "1300.0",
@@ -2177,7 +2177,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 1강 추적",
-    "stemHtml": "다음은 <strong>공의 탄성문제</strong>에서 반발계수 <code>e = 0.5</code>일 때 매 충돌 후 도달 높이를 추적하는 C 코드이다. <code>bounce == 3</code> 반복이 끝난 직후 <code>h</code>의 값은?&lt;pre class=\"code-snippet\"&gt;double h = 100.0, e = 0.5;\nfor (int bounce = 1; bounce &lt;= 3; bounce++) {\n    h = e * e * h;\n}&lt;/pre&gt;",
+    "stemHtml": "다음은 <strong>공의 탄성문제</strong>에서 반발계수 <code>e = 0.5</code>일 때 매 충돌 후 도달 높이를 추적하는 C 코드이다. <code>bounce == 3</code> 반복이 끝난 직후 <code>h</code>의 값은?<pre class=\"code-snippet\">double h = 100.0, e = 0.5;\nfor (int bounce = 1; bounce &lt;= 3; bounce++) {\n    h = e * e * h;\n}</pre>",
     "choices": [
       "12.50",
       "6.25",
@@ -2274,7 +2274,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (56번)",
-    "stemHtml": "다음 설명은 무엇에 관한 것인가?<br>&lt;small&gt;“시뮬레이션 모델 개발에 있어서 분석가는 모델 대상이 되는 시스템을 설명하기 위하여 개념적인 기본구조를 갖고 있어야 한다… 어떤 경우이든 간에 모델 작성자에 의해 사용되는 기본구조는 시스템 표현을 명확히 해주는 개념적인 도구가 된다.”&lt;/small&gt;",
+    "stemHtml": "다음 설명은 무엇에 관한 것인가?<br><small>“시뮬레이션 모델 개발에 있어서 분석가는 모델 대상이 되는 시스템을 설명하기 위하여 개념적인 기본구조를 갖고 있어야 한다… 어떤 경우이든 간에 모델 작성자에 의해 사용되는 기본구조는 시스템 표현을 명확히 해주는 개념적인 도구가 된다.”</small>",
     "choices": [
       "시스템",
       "시뮬레이터",
@@ -3205,7 +3205,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 <strong>포식자-피식자(prey-predator)</strong> 모델에서 토끼 개체수 <code>r</code>을 1개월(<code>dt=1.0</code>) 갱신하는 C 코드이다. <code>r=500, rmax=1000, f=10</code>일 때 갱신 후 <code>r</code> 값은?&lt;pre class=\"code-snippet\"&gt;double dr = (2.0 * r * (1.0 - r / rmax)\n            - 15.0 * f * (r / rmax)) * dt;\nr = r + dr;&lt;/pre&gt;",
+    "stemHtml": "다음은 5강 <strong>포식자-피식자(prey-predator)</strong> 모델에서 토끼 개체수 <code>r</code>을 1개월(<code>dt=1.0</code>) 갱신하는 C 코드이다. <code>r=500, rmax=1000, f=10</code>일 때 갱신 후 <code>r</code> 값은?<pre class=\"code-snippet\">double dr = (2.0 * r * (1.0 - r / rmax)\n            - 15.0 * f * (r / rmax)) * dt;\nr = r + dr;</pre>",
     "choices": [
       "925.0",
       "850.0",
@@ -3218,7 +3218,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 4강 추적",
-    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?&lt;pre class=\"code-snippet\"&gt;for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}&lt;/pre&gt;",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
     "choices": [
       "(1, 2, 4)",
       "(2, 2, 5)",
@@ -3232,7 +3232,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 6강 추적",
-    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?&lt;pre class=\"code-snippet\"&gt;for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);&lt;/pre&gt;",
+    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?<pre class=\"code-snippet\">for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);</pre>",
     "choices": [
       "0.40 (40%)",
       "0.50 (50%)",
@@ -3246,7 +3246,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 7강 추적",
-    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double aveque = (double)totque / tlimit;&lt;/pre&gt;",
+    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?<pre class=\"code-snippet\">double aveque = (double)totque / tlimit;</pre>",
     "choices": [
       "0.67 — 주유소 창구의 평균 유휴 비율",
       "1.50 — 고객 1명이 주유하는 평균 봉사시간(분)",
@@ -3260,7 +3260,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 9강 추적",
-    "stemHtml": "다음은 9강 다음사건 이산사건 시뮬레이션의 <code>timing()</code>과 <code>depart()</code> 일부이다. 대기열이 비어 서버가 유휴(<code>status = 0</code>)로 바뀔 때 <code>tne[2] = 1.0e+30;</code>을 대입하는 이유로 가장 옳은 것은?&lt;pre class=\"code-snippet\"&gt;/* depart() 내 */\nif (queue == 0) {\n    status = 0;\n    tne[2] = 1.0e+30;\n}\n/* timing() 내 */\nif (tne[1] &lt;= tne[2]) { next_event = 1; time = tne[1]; }\nelse                  { next_event = 2; time = tne[2]; }&lt;/pre&gt;",
+    "stemHtml": "다음은 9강 다음사건 이산사건 시뮬레이션의 <code>timing()</code>과 <code>depart()</code> 일부이다. 대기열이 비어 서버가 유휴(<code>status = 0</code>)로 바뀔 때 <code>tne[2] = 1.0e+30;</code>을 대입하는 이유로 가장 옳은 것은?<pre class=\"code-snippet\">/* depart() 내 */\nif (queue == 0) {\n    status = 0;\n    tne[2] = 1.0e+30;\n}\n/* timing() 내 */\nif (tne[1] &lt;= tne[2]) { next_event = 1; time = tne[1]; }\nelse                  { next_event = 2; time = tne[2]; }</pre>",
     "choices": [
       "예정된 출발 사건이 없으므로 다음사건 비교(tne[1] <= tne[2])에서 출발 사건이 선택되지 않도록 무한대 시각으로 설정하기 위해서이다.",
       "시뮬레이션 시계 time을 즉시 1.0e+30으로 점프시켜 프로그램을 종료하기 위해서이다.",
@@ -3274,7 +3274,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 9강 추적",
-    "stemHtml": "다음사건 이산사건 시뮬레이션에서 사건 발생 직전 상태가 <code>tlast = 4.0</code>, <code>queue = 3</code>, <code>totque = 12.0</code>이었고, 새 사건이 <code>time = 9.5</code>에 발생해 아래 코드가 실행되었다. 실행 직후 <code>totque</code>와 <code>tlast</code>의 값은?&lt;pre class=\"code-snippet\"&gt;double time_since_last = time - tlast;\ntlast = time;\ntotque += queue * time_since_last;&lt;/pre&gt;",
+    "stemHtml": "다음사건 이산사건 시뮬레이션에서 사건 발생 직전 상태가 <code>tlast = 4.0</code>, <code>queue = 3</code>, <code>totque = 12.0</code>이었고, 새 사건이 <code>time = 9.5</code>에 발생해 아래 코드가 실행되었다. 실행 직후 <code>totque</code>와 <code>tlast</code>의 값은?<pre class=\"code-snippet\">double time_since_last = time - tlast;\ntlast = time;\ntotque += queue * time_since_last;</pre>",
     "choices": [
       "totque = 16.5,  tlast = 4.0",
       "totque = 28.5,  tlast = 9.5",

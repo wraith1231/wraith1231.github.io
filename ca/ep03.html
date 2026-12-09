@@ -159,7 +159,7 @@
     ],
     "answer": 2,
     "okMsg": "순서논리회로는 플립플롭 같은 기억소자를 포함해 현재 입력과 이전 상태 모두에 의존합니다.",
-    "explanationHtml": "&lt;b&gt;순서논리회로&lt;/b&gt;는 조합논리회로에 &lt;b&gt;기억소자(플립플롭)&lt;/b&gt;와 피드백 경로를 결합한 회로로, 출력이 현재 입력과 &lt;b&gt;이전 상태&lt;/b&gt;에 의해 결정됩니다. 레지스터와 카운터가 대표적입니다."
+    "explanationHtml": "<b>순서논리회로</b>는 조합논리회로에 <b>기억소자(플립플롭)</b>와 피드백 경로를 결합한 회로로, 출력이 현재 입력과 <b>이전 상태</b>에 의해 결정됩니다. 레지스터와 카운터가 대표적입니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -173,12 +173,12 @@
     ],
     "answer": 2,
     "okMsg": "1비트 이진 정보를 저장하는 기본 기억소자는 플립플롭입니다.",
-    "explanationHtml": "&lt;b&gt;플립플롭(Flip-Flop)&lt;/b&gt;은 클럭 신호에 동기화되어 <code>0</code> 또는 <code>1</code>의 1비트 상태를 유지·전환할 수 있는 가장 기본적인 기억소자입니다."
+    "explanationHtml": "<b>플립플롭(Flip-Flop)</b>은 클럭 신호에 동기화되어 <code>0</code> 또는 <code>1</code>의 1비트 상태를 유지·전환할 수 있는 가장 기본적인 기억소자입니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2017-하계 #7",
-    "stemHtml": "&lt;b&gt;SR 플립플롭&lt;/b&gt;에서 <code>S=1, R=1</code>이 동시에 인가되었을 때의 동작 상태로 올바른 것은?",
+    "stemHtml": "<b>SR 플립플롭</b>에서 <code>S=1, R=1</code>이 동시에 인가되었을 때의 동작 상태로 올바른 것은?",
     "choices": [
       "이전 상태 유지(No Change)",
       "세트(Set, Q=1)",
@@ -187,12 +187,12 @@
     ],
     "answer": 3,
     "okMsg": "SR 플립플롭에서 S=1, R=1은 Q와 Q'가 동시에 같아지는 모순(부정/금지 상태)을 일으킵니다.",
-    "explanationHtml": "SR 플립플롭의 특성표는 <code>S=0,R=0</code>(유지), <code>S=0,R=1</code>(리셋 0), <code>S=1,R=0</code>(세트 1), <code>S=1,R=1</code>(&lt;b&gt;부정/금지&lt;/b&gt;)입니다. 이 단점을 해결한 것이 JK 플립플롭입니다."
+    "explanationHtml": "SR 플립플롭의 특성표는 <code>S=0,R=0</code>(유지), <code>S=0,R=1</code>(리셋 0), <code>S=1,R=0</code>(세트 1), <code>S=1,R=1</code>(<b>부정/금지</b>)입니다. 이 단점을 해결한 것이 JK 플립플롭입니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2018-하계 #7",
-    "stemHtml": "&lt;b&gt;JK 플립플롭&lt;/b&gt;에서 <code>J=1, K=1</code>이 입력되고 클럭 펄스가 인가되면 출력 <code>Q(t+1)</code>은 어떻게 변하는가?",
+    "stemHtml": "<b>JK 플립플롭</b>에서 <code>J=1, K=1</code>이 입력되고 클럭 펄스가 인가되면 출력 <code>Q(t+1)</code>은 어떻게 변하는가?",
     "choices": [
       "항상 0으로 리셋된다.",
       "항상 1로 세트된다.",
@@ -201,7 +201,7 @@
     ],
     "answer": 3,
     "okMsg": "JK 플립플롭은 J=1, K=1일 때 이전 출력을 반전(Toggle)시켜 SR의 부정 상태를 해결합니다.",
-    "explanationHtml": "&lt;b&gt;JK 플립플롭&lt;/b&gt;은 <code>J=K=0</code>(유지), <code>J=0,K=1</code>(0), <code>J=1,K=0</code>(1), <code>J=1,K=1</code>(&lt;b&gt;반전, Toggle: Q(t+1)=Q'(t)&lt;/b&gt;)으로 동작합니다."
+    "explanationHtml": "<b>JK 플립플롭</b>은 <code>J=K=0</code>(유지), <code>J=0,K=1</code>(0), <code>J=1,K=0</code>(1), <code>J=1,K=1</code>(<b>반전, Toggle: Q(t+1)=Q'(t)</b>)으로 동작합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -215,12 +215,12 @@
     ],
     "answer": 2,
     "okMsg": "D(Data/Delay) 플립플롭은 특성방정식이 Q(t+1) = D로, 데이터 저장용 레지스터에 최적화되어 있습니다.",
-    "explanationHtml": "&lt;b&gt;D 플립플롭&lt;/b&gt;은 SR 플립플롭의 두 입력 사이에 인버터를 연결해 <code>S=D, R=D'</code>로 만든 것으로, 부정 상태가 없으며 <code>Q(t+1) = D</code>가 되어 레지스터 구성에 널리 사용됩니다."
+    "explanationHtml": "<b>D 플립플롭</b>은 SR 플립플롭의 두 입력 사이에 인버터를 연결해 <code>S=D, R=D'</code>로 만든 것으로, 부정 상태가 없으며 <code>Q(t+1) = D</code>가 되어 레지스터 구성에 널리 사용됩니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2014-하계 #8",
-    "stemHtml": "JK 플립플롭의 두 입력 <code>J</code>와 <code>K</code>를 하나로 묶어 단일 입력 <code>T</code>로 만든 &lt;b&gt;T 플립플롭&lt;/b&gt;의 특성방정식으로 올바른 것은?",
+    "stemHtml": "JK 플립플롭의 두 입력 <code>J</code>와 <code>K</code>를 하나로 묶어 단일 입력 <code>T</code>로 만든 <b>T 플립플롭</b>의 특성방정식으로 올바른 것은?",
     "choices": [
       "Q(t+1) = T'",
       "Q(t+1) = T · Q(t)",
@@ -234,7 +234,7 @@
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2012-2 기말 #25",
-    "stemHtml": "다음 중 CPU 내부의 &lt;b&gt;레지스터(Register)&lt;/b&gt;에 대한 설명으로 가장 적절한 것은?",
+    "stemHtml": "다음 중 CPU 내부의 <b>레지스터(Register)</b>에 대한 설명으로 가장 적절한 것은?",
     "choices": [
       "레지스터는 데이터의 임시 저장장소로서 컴퓨터의 기억장치 중에서 액세스 속도가 가장 빠르다.",
       "다음에 수행해야 할 명령어가 저장된 기억장치 주소를 저장하는 레지스터는 누산기(AC)이다.",
@@ -243,7 +243,7 @@
     ],
     "answer": 0,
     "okMsg": "레지스터는 플립플롭 집합으로 CPU 내부에 위치해 기억장치 계층 중 속도가 가장 빠릅니다.",
-    "explanationHtml": "&lt;b&gt;레지스터&lt;/b&gt;는 플립플롭으로 구성된 CPU 내부의 초고속 임시 저장소입니다. 다음 명령어 주소는 &lt;b&gt;PC&lt;/b&gt;, 현재 실행 중인 명령어는 &lt;b&gt;IR&lt;/b&gt;, 스택 최상위 &lt;b&gt;주소&lt;/b&gt;는 &lt;b&gt;SP&lt;/b&gt;가 저장합니다."
+    "explanationHtml": "<b>레지스터</b>는 플립플롭으로 구성된 CPU 내부의 초고속 임시 저장소입니다. 다음 명령어 주소는 <b>PC</b>, 현재 실행 중인 명령어는 <b>IR</b>, 스택 최상위 <b>주소</b>는 <b>SP</b>가 저장합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -257,12 +257,12 @@
     ],
     "answer": 2,
     "okMsg": "클럭 펄스를 계수하며 정해진 상태 순서를 순환하는 회로는 카운터입니다.",
-    "explanationHtml": "&lt;b&gt;카운터(Counter)&lt;/b&gt;는 플립플롭들을 연결하여 클럭 펄스가 인가될 때마다 정해진 상태 순서(예: 0→1→2→…→15→0)를 따라 상태를 전이하는 순서논리회로입니다."
+    "explanationHtml": "<b>카운터(Counter)</b>는 플립플롭들을 연결하여 클럭 펄스가 인가될 때마다 정해진 상태 순서(예: 0→1→2→…→15→0)를 따라 상태를 전이하는 순서논리회로입니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2018-하계 #9",
-    "stemHtml": "아래 &lt;b&gt;4×1 MUX를 이용한 1비트 논리연산장치&lt;/b&gt; 그림에서 선택 입력이 <code>S₁ = 0, S₀ = 1</code>일 때 출력 <code>Eᵢ</code>로 수행되는 논리연산은?",
+    "stemHtml": "아래 <b>4×1 MUX를 이용한 1비트 논리연산장치</b> 그림에서 선택 입력이 <code>S₁ = 0, S₀ = 1</code>일 때 출력 <code>Eᵢ</code>로 수행되는 논리연산은?",
     "choices": [
       "AND (Aᵢ · Bᵢ)",
       "XOR (Aᵢ ⊕ Bᵢ)",
@@ -271,13 +271,13 @@
     ],
     "answer": 2,
     "okMsg": "S₁S₀ = 01은 MUX의 1번 입력(OR 게이트 출력)을 선택합니다.",
-    "explanationHtml": "4×1 MUX 논리연산장치에서 선택신호 <code>(S₁, S₀)</code>에 따른 연산은 다음과 같습니다:<br>• <code>00</code> → 0번 입력: &lt;b&gt;AND&lt;/b&gt; (<code>Aᵢ · Bᵢ</code>)<br>• <code>01</code> → 1번 입력: &lt;b&gt;OR&lt;/b&gt; (<code>Aᵢ + Bᵢ</code>)<br>• <code>10</code> → 2번 입력: &lt;b&gt;XOR&lt;/b&gt; (<code>Aᵢ ⊕ Bᵢ</code>)<br>• <code>11</code> → 3번 입력: &lt;b&gt;NOT&lt;/b&gt; (<code>Aᵢ'</code>)",
+    "explanationHtml": "4×1 MUX 논리연산장치에서 선택신호 <code>(S₁, S₀)</code>에 따른 연산은 다음과 같습니다:<br>• <code>00</code> → 0번 입력: <b>AND</b> (<code>Aᵢ · Bᵢ</code>)<br>• <code>01</code> → 1번 입력: <b>OR</b> (<code>Aᵢ + Bᵢ</code>)<br>• <code>10</code> → 2번 입력: <b>XOR</b> (<code>Aᵢ ⊕ Bᵢ</code>)<br>• <code>11</code> → 3번 입력: <b>NOT</b> (<code>Aᵢ'</code>)",
     "diagram": "ca_q_mux4_logic"
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[기출] 2019-하계 #8",
-    "stemHtml": "아래 &lt;b&gt;4×1 MUX 논리연산장치&lt;/b&gt;에서 <code>S₁ = 1, S₀ = 0</code>일 때, <code>Aᵢ = 1, Bᵢ = 1</code>이면 출력 <code>Eᵢ</code>의 값은?",
+    "stemHtml": "아래 <b>4×1 MUX 논리연산장치</b>에서 <code>S₁ = 1, S₀ = 0</code>일 때, <code>Aᵢ = 1, Bᵢ = 1</code>이면 출력 <code>Eᵢ</code>의 값은?",
     "choices": [
       "0",
       "1",
@@ -286,7 +286,7 @@
     ],
     "answer": 0,
     "okMsg": "S₁S₀ = 10은 XOR 연산을 선택하며, 1 ⊕ 1 = 0입니다.",
-    "explanationHtml": "<code>S₁=1, S₀=0</code>은 2번 입력인 &lt;b&gt;XOR 게이트&lt;/b&gt;(<code>Aᵢ ⊕ Bᵢ</code>)를 선택합니다. <code>Aᵢ=1, Bᵢ=1</code>이므로 <code>1 ⊕ 1 = 0</code>이 출력됩니다.",
+    "explanationHtml": "<code>S₁=1, S₀=0</code>은 2번 입력인 <b>XOR 게이트</b>(<code>Aᵢ ⊕ Bᵢ</code>)를 선택합니다. <code>Aᵢ=1, Bᵢ=1</code>이므로 <code>1 ⊕ 1 = 0</code>이 출력됩니다.",
     "diagram": "ca_q_mux4_logic"
   },
   {
@@ -301,7 +301,7 @@
     ],
     "answer": 1,
     "okMsg": "플립플롭 1개가 1비트를 저장하므로 n비트 레지스터에는 n개의 플립플롭이 필요합니다.",
-    "explanationHtml": "플립플롭 1개당 1비트의 정보를 기억하므로, <code>n</code>비트 레지스터를 구성하려면 정확히 &lt;b&gt;<code>n</code>개&lt;/b&gt;의 플립플롭이 필요합니다."
+    "explanationHtml": "플립플롭 1개당 1비트의 정보를 기억하므로, <code>n</code>비트 레지스터를 구성하려면 정확히 <b><code>n</code>개</b>의 플립플롭이 필요합니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -315,7 +315,7 @@
     ],
     "answer": 0,
     "okMsg": "비트를 좌우로 이동시키는 레지스터는 시프트 레지스터입니다.",
-    "explanationHtml": "&lt;b&gt;시프트 레지스터(Shift Register)&lt;/b&gt;는 플립플롭들을 직렬로 연결하여 클럭마다 저장된 비트를 좌/우로 이동시키며, 직렬↔병렬 데이터 변환이나 곱셈·나눗셈 연산에 활용됩니다."
+    "explanationHtml": "<b>시프트 레지스터(Shift Register)</b>는 플립플롭들을 직렬로 연결하여 클럭마다 저장된 비트를 좌/우로 이동시키며, 직렬↔병렬 데이터 변환이나 곱셈·나눗셈 연산에 활용됩니다."
   },
   {
     "topic": "1. 개요·논리회로",
@@ -329,12 +329,12 @@
     ],
     "answer": 1,
     "okMsg": "동기식 카운터는 공통 클럭이 모든 플립플롭에 동시에 들어가 리플 지연이 누적되지 않습니다.",
-    "explanationHtml": "&lt;b&gt;동기식 카운터&lt;/b&gt;는 모든 플립플롭이 하나의 공통 클럭에 맞춰 동시에 상태가 바뀌므로 고속 동작이 가능합니다. 반면 &lt;b&gt;비동기식(리플) 카운터&lt;/b&gt;는 앞단 출력이 뒷단 클럭으로 들어가 전파 지연이 누적됩니다."
+    "explanationHtml": "<b>동기식 카운터</b>는 모든 플립플롭이 하나의 공통 클럭에 맞춰 동시에 상태가 바뀌므로 고속 동작이 가능합니다. 반면 <b>비동기식(리플) 카운터</b>는 앞단 출력이 뒷단 클럭으로 들어가 전파 지연이 누적됩니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[하·이론] EP.03 보강",
-    "stemHtml": "아래 &lt;b&gt;4×1 MUX 논리연산장치&lt;/b&gt;에서 <code>Aᵢ</code>의 1의 보수(NOT, <code>Aᵢ'</code>)를 출력하기 위한 선택신호 <code>(S₁, S₀)</code>는?",
+    "stemHtml": "아래 <b>4×1 MUX 논리연산장치</b>에서 <code>Aᵢ</code>의 1의 보수(NOT, <code>Aᵢ'</code>)를 출력하기 위한 선택신호 <code>(S₁, S₀)</code>는?",
     "choices": [
       "(0, 0)",
       "(0, 1)",
@@ -358,12 +358,12 @@
     ],
     "answer": 1,
     "okMsg": "클럭의 0→1 또는 1→0 전이 순간에만 반응하는 방식을 에지 트리거라고 합니다.",
-    "explanationHtml": "클럭이 High인 구간 내내 투명하게 동작하는 래치(레벨 트리거)와 달리, &lt;b&gt;에지 트리거(Edge-Triggered)&lt;/b&gt; 플립플롭은 클럭의 상승/하강 순간에만 상태를 갱신해 레이스(Race) 현상을 방지합니다."
+    "explanationHtml": "클럭이 High인 구간 내내 투명하게 동작하는 래치(레벨 트리거)와 달리, <b>에지 트리거(Edge-Triggered)</b> 플립플롭은 클럭의 상승/하강 순간에만 상태를 갱신해 레이스(Race) 현상을 방지합니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[중·응용] EP.03 응용",
-    "stemHtml": "4비트 2진 카운터가 현재 <code>1011</code> 상태에 있을 때, 클럭 펄스가 &lt;b&gt;3번&lt;/b&gt; 더 인가된 후의 카운터 상태는?",
+    "stemHtml": "4비트 2진 카운터가 현재 <code>1011</code> 상태에 있을 때, 클럭 펄스가 <b>3번</b> 더 인가된 후의 카운터 상태는?",
     "choices": [
       "1101",
       "1110",
@@ -377,7 +377,7 @@
   {
     "topic": "1. 개요·논리회로",
     "source": "[중·응용] EP.03 응용",
-    "stemHtml": "4비트 이진수 <code>A = 1010</code>, <code>B = 1100</code>에 대해 아래 &lt;b&gt;4×1 MUX 논리연산장치&lt;/b&gt;를 4단 병렬 연결하고 <code>S₁ = 0, S₀ = 0</code>을 인가했을 때 4비트 출력 <code>E</code>는?",
+    "stemHtml": "4비트 이진수 <code>A = 1010</code>, <code>B = 1100</code>에 대해 아래 <b>4×1 MUX 논리연산장치</b>를 4단 병렬 연결하고 <code>S₁ = 0, S₀ = 0</code>을 인가했을 때 4비트 출력 <code>E</code>는?",
     "choices": [
       "1000",
       "1110",
@@ -386,7 +386,7 @@
     ],
     "answer": 0,
     "okMsg": "S₁S₀ = 00은 비트별 AND 연산이므로 1010 AND 1100 = 1000입니다.",
-    "explanationHtml": "<code>S₁=0, S₀=0</code>은 &lt;b&gt;AND&lt;/b&gt; 연산을 선택합니다. 비트별로 계산하면 <code>1010 · 1100 = 1000</code>이 됩니다. (참고: OR=<code>1110</code>, XOR=<code>0110</code>, NOT A=<code>0101</code>)",
+    "explanationHtml": "<code>S₁=0, S₀=0</code>은 <b>AND</b> 연산을 선택합니다. 비트별로 계산하면 <code>1010 · 1100 = 1000</code>이 됩니다. (참고: OR=<code>1110</code>, XOR=<code>0110</code>, NOT A=<code>0101</code>)",
     "diagram": "ca_q_mux4_logic"
   },
   {
@@ -401,12 +401,12 @@
     ],
     "answer": 0,
     "okMsg": "0 → (1,0:세트) 1 → (1,1:반전) 0 → (0,0:유지) 0 → (0,1:리셋) 0입니다.",
-    "explanationHtml": "단계별 상태 전이:<br>1) 초기 <code>Q=0</code>, 입력 <code>(1,0)</code>(Set) → <code>Q=1</code><br>2) 입력 <code>(1,1)</code>(Toggle) → <code>Q=0</code><br>3) 입력 <code>(0,0)</code>(Hold) → <code>Q=0</code><br>4) 입력 <code>(0,1)</code>(Reset) → <code>Q=0</code><br>최종 출력은 &lt;b&gt;<code>0</code>&lt;/b&gt;입니다."
+    "explanationHtml": "단계별 상태 전이:<br>1) 초기 <code>Q=0</code>, 입력 <code>(1,0)</code>(Set) → <code>Q=1</code><br>2) 입력 <code>(1,1)</code>(Toggle) → <code>Q=0</code><br>3) 입력 <code>(0,0)</code>(Hold) → <code>Q=0</code><br>4) 입력 <code>(0,1)</code>(Reset) → <code>Q=0</code><br>최종 출력은 <b><code>0</code></b>입니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[상·심화] EP.03 심화",
-    "stemHtml": "<code>0</code>부터 <code>9</code>까지 10개의 상태를 순환하는 &lt;b&gt;MOD-10(10진) 카운터&lt;/b&gt;를 설계할 때 필요한 최소 플립플롭 개수와, 사용되지 않는 미사용 상태(Unused States)의 개수는?",
+    "stemHtml": "<code>0</code>부터 <code>9</code>까지 10개의 상태를 순환하는 <b>MOD-10(10진) 카운터</b>를 설계할 때 필요한 최소 플립플롭 개수와, 사용되지 않는 미사용 상태(Unused States)의 개수는?",
     "choices": [
       "플립플롭 3개, 미사용 상태 2개",
       "플립플롭 4개, 미사용 상태 6개",
@@ -415,12 +415,12 @@
     ],
     "answer": 1,
     "okMsg": "2³ < 10 ≤ 2⁴이므로 플립플롭 4개(총 16상태)가 필요하고, 미사용 상태는 16 - 10 = 6개입니다.",
-    "explanationHtml": "10개의 상태를 표현하려면 <code>2ⁿ ≥ 10</code>을 만족하는 최소 정수 <code>n = 4</code>개의 플립플롭이 필요합니다. 4개 플립플롭은 총 <code>2⁴ = 16</code>개의 상태를 가지므로, 10개(0~9)를 제외한 &lt;b&gt;<code>16 - 10 = 6</code>개&lt;/b&gt;(10~15)가 미사용 상태가 됩니다."
+    "explanationHtml": "10개의 상태를 표현하려면 <code>2ⁿ ≥ 10</code>을 만족하는 최소 정수 <code>n = 4</code>개의 플립플롭이 필요합니다. 4개 플립플롭은 총 <code>2⁴ = 16</code>개의 상태를 가지므로, 10개(0~9)를 제외한 <b><code>16 - 10 = 6</code>개</b>(10~15)가 미사용 상태가 됩니다."
   },
   {
     "topic": "1. 개요·논리회로",
     "source": "[상·심화] EP.03 심화",
-    "stemHtml": "&lt;b&gt;JK 플립플롭&lt;/b&gt;의 특성방정식 <code>Q(t+1) = J·Q'(t) + K'·Q(t)</code>을 이용해 현재 상태 <code>Q(t)=1</code>에서 다음 상태 <code>Q(t+1)=0</code>으로 전이시키기 위한 여기표(Excitation Table) 입력 <code>(J, K)</code>는?",
+    "stemHtml": "<b>JK 플립플롭</b>의 특성방정식 <code>Q(t+1) = J·Q'(t) + K'·Q(t)</code>을 이용해 현재 상태 <code>Q(t)=1</code>에서 다음 상태 <code>Q(t+1)=0</code>으로 전이시키기 위한 여기표(Excitation Table) 입력 <code>(J, K)</code>는?",
     "choices": [
       "(0, X)",
       "(1, X)",
@@ -429,7 +429,7 @@
     ],
     "answer": 3,
     "okMsg": "1 → 0 전이는 리셋(0,1) 또는 토글(1,1) 모두 가능하므로 J는 무관(X), K=1입니다.",
-    "explanationHtml": "현재 <code>Q(t)=1</code>일 때 특성방정식에 대입하면 <code>Q(t+1) = J·0 + K'·1 = K'</code>입니다. <code>Q(t+1)=0</code>이 되려면 <code>K'=0</code> 즉 &lt;b&gt;<code>K=1</code>&lt;/b&gt;이어야 하며, <code>J</code>는 0이든 1이든 무관(<code>X</code>)합니다. 따라서 <code>(J, K) = (X, 1)</code>입니다."
+    "explanationHtml": "현재 <code>Q(t)=1</code>일 때 특성방정식에 대입하면 <code>Q(t+1) = J·0 + K'·1 = K'</code>입니다. <code>Q(t+1)=0</code>이 되려면 <code>K'=0</code> 즉 <b><code>K=1</code></b>이어야 하며, <code>J</code>는 0이든 1이든 무관(<code>X</code>)합니다. 따라서 <code>(J, K) = (X, 1)</code>입니다."
   }
 ];
   </script>

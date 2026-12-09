@@ -133,7 +133,7 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #7",
-    "stemHtml": "아래 메모리 맵에서 <code>PC = 256</code>, <code>R1 = 400</code>이고 명령어의 주소 필드 값이 <code>500</code>일 때, &lt;b&gt;직접 주소지정방식&lt;/b&gt;과 &lt;b&gt;간접 주소지정방식&lt;/b&gt;의 &lt;b&gt;유효주소(EA)&lt;/b&gt;를 순서대로 구한 것은?",
+    "stemHtml": "아래 메모리 맵에서 <code>PC = 256</code>, <code>R1 = 400</code>이고 명령어의 주소 필드 값이 <code>500</code>일 때, <b>직접 주소지정방식</b>과 <b>간접 주소지정방식</b>의 <b>유효주소(EA)</b>를 순서대로 구한 것은?",
     "choices": [
       "500, 400",
       "818, 900",
@@ -142,13 +142,13 @@
     ],
     "answer": 3,
     "okMsg": "직접 EA = ADRS = 500, 간접 EA = M[500] = 818입니다.",
-    "explanationHtml": "• &lt;b&gt;직접 주소지정방식&lt;/b&gt;: 명령어의 주소 필드 자체가 유효주소 → <code>EA = 500</code><br>• &lt;b&gt;간접 주소지정방식&lt;/b&gt;: 주소 필드가 가리키는 메모리의 내용이 유효주소 → <code>EA = M[500] = 818</code>",
+    "explanationHtml": "• <b>직접 주소지정방식</b>: 명령어의 주소 필드 자체가 유효주소 → <code>EA = 500</code><br>• <b>간접 주소지정방식</b>: 주소 필드가 가리키는 메모리의 내용이 유효주소 → <code>EA = M[500] = 818</code>",
     "diagram": "ca_q_addr_map_256"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #8",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 연산코드가 피연산자를 <code>AC</code>에 적재하라는 명령일 때, &lt;b&gt;간접 주소지정방식&lt;/b&gt;과 &lt;b&gt;상대 주소지정방식&lt;/b&gt;으로 <code>AC</code>에 적재되는 값은?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 연산코드가 피연산자를 <code>AC</code>에 적재하라는 명령일 때, <b>간접 주소지정방식</b>과 <b>상대 주소지정방식</b>으로 <code>AC</code>에 적재되는 값은?",
     "choices": [
       "456, 502",
       "456, 700",
@@ -157,13 +157,13 @@
     ],
     "answer": 1,
     "okMsg": "간접: EA=M[500]=818 → AC=M[818]=456 / 상대: EA=258+500=758 → AC=M[758]=700입니다.",
-    "explanationHtml": "• &lt;b&gt;간접&lt;/b&gt;: <code>EA = M[500] = 818</code> → <code>AC = M[818] = 456</code><br>• &lt;b&gt;상대&lt;/b&gt;: 2워드 명령어 인출 후 다음 명령어 주소 <code>PC = 258</code>이므로 <code>EA = 258 + 500 = 758</code> → <code>AC = M[758] = 700</code> (주의: 256+500=756이 아님!)",
+    "explanationHtml": "• <b>간접</b>: <code>EA = M[500] = 818</code> → <code>AC = M[818] = 456</code><br>• <b>상대</b>: 2워드 명령어 인출 후 다음 명령어 주소 <code>PC = 258</code>이므로 <code>EA = 258 + 500 = 758</code> → <code>AC = M[758] = 700</code> (주의: 256+500=756이 아님!)",
     "diagram": "ca_q_addr_map_256"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #9",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;(인덱스 레지스터 <code>R1</code>)과 &lt;b&gt;레지스터 주소지정방식&lt;/b&gt;으로 각각 <code>AC</code>에 적재되는 값은?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 <b>인덱스된 주소지정방식</b>(인덱스 레지스터 <code>R1</code>)과 <b>레지스터 주소지정방식</b>으로 각각 <code>AC</code>에 적재되는 값은?",
     "choices": [
       "458, 400",
       "500, 818",
@@ -172,13 +172,13 @@
     ],
     "answer": 0,
     "okMsg": "인덱스: EA=R1+500=900 → AC=M[900]=458 / 레지스터: AC=R1=400입니다.",
-    "explanationHtml": "• &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;: <code>EA = R1 + ADRS = 400 + 500 = 900</code> → <code>AC = M[900] = 458</code><br>• &lt;b&gt;레지스터 주소지정방식&lt;/b&gt;: 레지스터 <code>R1</code>의 값 자체가 피연산자 → <code>AC = R1 = 400</code>",
+    "explanationHtml": "• <b>인덱스된 주소지정방식</b>: <code>EA = R1 + ADRS = 400 + 500 = 900</code> → <code>AC = M[900] = 458</code><br>• <b>레지스터 주소지정방식</b>: 레지스터 <code>R1</code>의 값 자체가 피연산자 → <code>AC = R1 = 400</code>",
     "diagram": "ca_q_addr_map_256"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2017-하계 #11",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 &lt;b&gt;직접 주소지정방식&lt;/b&gt;을 이용한다면 <code>AC</code>에 적재되는 값은?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 <b>직접 주소지정방식</b>을 이용한다면 <code>AC</code>에 적재되는 값은?",
     "choices": [
       "300",
       "456",
@@ -193,7 +193,7 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2017-하계 #12",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 &lt;b&gt;상대 주소지정방식&lt;/b&gt;을 이용한다면 <code>AC</code>에 적재되는 값은?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 <b>상대 주소지정방식</b>을 이용한다면 <code>AC</code>에 적재되는 값은?",
     "choices": [
       "456",
       "458",
@@ -208,7 +208,7 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2017-하계 #13",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;(인덱스 레지스터 <code>R1</code>)을 이용한다면 &lt;b&gt;유효주소(EA)&lt;/b&gt;는?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 <b>인덱스된 주소지정방식</b>(인덱스 레지스터 <code>R1</code>)을 이용한다면 <b>유효주소(EA)</b>는?",
     "choices": [
       "400",
       "758",
@@ -223,7 +223,7 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2012-2 출대 #5",
-    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 &lt;b&gt;직접 주소지정방식&lt;/b&gt;과 &lt;b&gt;레지스터 간접 주소지정방식&lt;/b&gt;을 이용한다면 각각 어떤 값이 <code>AC</code>에 적재되는가?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 <b>직접 주소지정방식</b>과 <b>레지스터 간접 주소지정방식</b>을 이용한다면 각각 어떤 값이 <code>AC</code>에 적재되는가?",
     "choices": [
       "400, 742",
       "616, 960",
@@ -232,13 +232,13 @@
     ],
     "answer": 3,
     "okMsg": "직접: AC = M[400] = 742 / 레지스터 간접: EA = R1 = 500 → AC = M[500] = 692입니다.",
-    "explanationHtml": "• &lt;b&gt;직접&lt;/b&gt;: <code>EA = 400</code> → <code>AC = M[400] = 742</code><br>• &lt;b&gt;레지스터 간접&lt;/b&gt;: 레지스터 <code>R1</code>의 값 <code>500</code>이 유효주소 → <code>AC = M[500] = 692</code>",
+    "explanationHtml": "• <b>직접</b>: <code>EA = 400</code> → <code>AC = M[400] = 742</code><br>• <b>레지스터 간접</b>: 레지스터 <code>R1</code>의 값 <code>500</code>이 유효주소 → <code>AC = M[500] = 692</code>",
     "diagram": "ca_q_addr_map_200"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2012-2 출대 #6",
-    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 &lt;b&gt;간접 주소지정방식&lt;/b&gt;과 &lt;b&gt;상대 주소지정방식&lt;/b&gt;을 이용한다면 각각의 &lt;b&gt;유효주소(EA)&lt;/b&gt;는?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 <b>간접 주소지정방식</b>과 <b>상대 주소지정방식</b>을 이용한다면 각각의 <b>유효주소(EA)</b>는?",
     "choices": [
       "500, 692",
       "602, 692",
@@ -247,13 +247,13 @@
     ],
     "answer": 2,
     "okMsg": "간접 EA = M[400] = 742, 상대 EA = 202 + 400 = 602입니다.",
-    "explanationHtml": "• &lt;b&gt;간접&lt;/b&gt;: <code>EA = M[ADRS] = M[400] = 742</code><br>• &lt;b&gt;상대&lt;/b&gt;: 다음 명령어 주소 <code>202</code> + 주소 필드 <code>400</code> = <code>602</code>",
+    "explanationHtml": "• <b>간접</b>: <code>EA = M[ADRS] = M[400] = 742</code><br>• <b>상대</b>: 다음 명령어 주소 <code>202</code> + 주소 필드 <code>400</code> = <code>602</code>",
     "diagram": "ca_q_addr_map_200"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2015-2 출대 #5",
-    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 &lt;b&gt;직접 주소지정방식&lt;/b&gt;과 &lt;b&gt;상대 주소지정방식&lt;/b&gt;을 이용한다면 각각 어떤 값이 <code>AC</code>에 적재되는가?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 <b>직접 주소지정방식</b>과 <b>상대 주소지정방식</b>을 이용한다면 각각 어떤 값이 <code>AC</code>에 적재되는가?",
     "choices": [
       "400, 742",
       "742, 616",
@@ -262,13 +262,13 @@
     ],
     "answer": 3,
     "okMsg": "직접: AC = M[400] = 742 / 상대: EA = 202 + 400 = 602 → AC = M[602] = 960입니다.",
-    "explanationHtml": "• &lt;b&gt;직접&lt;/b&gt;: <code>EA = 400</code> → <code>AC = M[400] = 742</code><br>• &lt;b&gt;상대&lt;/b&gt;: <code>EA = 202 + 400 = 602</code> → <code>AC = M[602] = 960</code> (주의: 200+400=600의 값 452가 아님!)",
+    "explanationHtml": "• <b>직접</b>: <code>EA = 400</code> → <code>AC = M[400] = 742</code><br>• <b>상대</b>: <code>EA = 202 + 400 = 602</code> → <code>AC = M[602] = 960</code> (주의: 200+400=600의 값 452가 아님!)",
     "diagram": "ca_q_addr_map_200"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2015-2 출대 #6",
-    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 &lt;b&gt;즉치(Immediate) 주소지정방식&lt;/b&gt;과 &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;을 이용한다면 각각의 &lt;b&gt;유효주소(EA)&lt;/b&gt;는? (단, 인덱스 레지스터는 <code>R1</code>)",
+    "stemHtml": "아래 메모리 맵(<code>PC = 200, R1 = 500, ADRS = 400</code>)에서 <b>즉치(Immediate) 주소지정방식</b>과 <b>인덱스된 주소지정방식</b>을 이용한다면 각각의 <b>유효주소(EA)</b>는? (단, 인덱스 레지스터는 <code>R1</code>)",
     "choices": [
       "400, 500",
       "400, 900",
@@ -277,7 +277,7 @@
     ],
     "answer": 2,
     "okMsg": "즉치 방식에서 피연산자(400)가 위치한 번지는 201번지이고, 인덱스 EA = 500 + 400 = 900입니다.",
-    "explanationHtml": "• &lt;b&gt;즉치 주소지정방식&lt;/b&gt;: 피연산자 값 <code>400</code> 자체가 명령어의 두 번째 워드인 &lt;b&gt;<code>201</code>번지&lt;/b&gt;에 저장되어 있으므로 <code>EA = 201</code>입니다.<br>• &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;: <code>EA = R1 + ADRS = 500 + 400 = 900</code>입니다.",
+    "explanationHtml": "• <b>즉치 주소지정방식</b>: 피연산자 값 <code>400</code> 자체가 명령어의 두 번째 워드인 <b><code>201</code>번지</b>에 저장되어 있으므로 <code>EA = 201</code>입니다.<br>• <b>인덱스된 주소지정방식</b>: <code>EA = R1 + ADRS = 500 + 400 = 900</code>입니다.",
     "diagram": "ca_q_addr_map_200"
   },
   {
@@ -292,7 +292,7 @@
     ],
     "answer": 2,
     "okMsg": "명령어 내에 오퍼랜드 상수가 직접 포함되는 방식은 즉치(Immediate) 주소지정방식입니다.",
-    "explanationHtml": "&lt;b&gt;즉치 주소지정방식&lt;/b&gt;은 명령어를 인출할 때 데이터까지 함께 가져오므로 실행 단계에서 별도의 메모리 읽기가 필요 없고 상수 초기화에 매우 빠릅니다."
+    "explanationHtml": "<b>즉치 주소지정방식</b>은 명령어를 인출할 때 데이터까지 함께 가져오므로 실행 단계에서 별도의 메모리 읽기가 필요 없고 상수 초기화에 매우 빠릅니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
@@ -306,12 +306,12 @@
     ],
     "answer": 1,
     "okMsg": "CPU 내부 레지스터에 데이터가 직접 들어 있는 방식은 레지스터 주소지정방식입니다.",
-    "explanationHtml": "&lt;b&gt;레지스터 주소지정방식&lt;/b&gt;은 메모리 접근 없이 CPU 내부 레지스터에서 곧바로 피연산자를 읽어오므로 속도가 빠르고 주소 필드 비트 수도 적게 듭니다."
+    "explanationHtml": "<b>레지스터 주소지정방식</b>은 메모리 접근 없이 CPU 내부 레지스터에서 곧바로 피연산자를 읽어오므로 속도가 빠르고 주소 필드 비트 수도 적게 듭니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.06 보강",
-    "stemHtml": "다음 중 &lt;b&gt;상대(Relative) 주소지정방식&lt;/b&gt;에서 유효주소(EA)를 계산하는 공식으로 올바른 것은?",
+    "stemHtml": "다음 중 <b>상대(Relative) 주소지정방식</b>에서 유효주소(EA)를 계산하는 공식으로 올바른 것은?",
     "choices": [
       "EA = (다음 명령어 주소 PC) + (명령어의 주소 필드 값)",
       "EA = (인덱스 레지스터) + (명령어의 주소 필드 값)",
@@ -320,12 +320,12 @@
     ],
     "answer": 0,
     "okMsg": "상대 주소지정방식은 현재 명령어 인출 후 갱신된 PC(다음 명령어 주소)에 변위(ADRS)를 더합니다.",
-    "explanationHtml": "&lt;b&gt;상대 주소지정방식&lt;/b&gt;은 <code>EA = PC(다음 명령어 주소) + 변위(ADRS)</code>로 계산하며, 프로그램 코드 내에서 가까운 분기(Branch)나 위치 독립 코드(PIC) 작성에 유리합니다."
+    "explanationHtml": "<b>상대 주소지정방식</b>은 <code>EA = PC(다음 명령어 주소) + 변위(ADRS)</code>로 계산하며, 프로그램 코드 내에서 가까운 분기(Branch)나 위치 독립 코드(PIC) 작성에 유리합니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.06 보강",
-    "stemHtml": "&lt;b&gt;간접(Indirect) 주소지정방식&lt;/b&gt;의 특징으로 가장 적절한 것은?",
+    "stemHtml": "<b>간접(Indirect) 주소지정방식</b>의 특징으로 가장 적절한 것은?",
     "choices": [
       "명령어 인출 후 피연산자를 가져오기 위해 메모리를 1번만 참조한다.",
       "주소 필드가 가리키는 메모리 위치에 실제 피연산자의 유효주소가 저장되어 있다.",
@@ -334,12 +334,12 @@
     ],
     "answer": 1,
     "okMsg": "간접 주소지정방식은 명령어 주소 필드가 유효주소의 주소(포인터)를 가리켜 메모리를 2회 참조합니다.",
-    "explanationHtml": "&lt;b&gt;간접 주소지정방식&lt;/b&gt;은 <code>EA = M[ADRS]</code>, <code>오퍼랜드 = M[EA] = M[M[ADRS]]</code>로 동작합니다. 좁은 주소 필드로도 전체 메모리 공간을 가리킬 수 있지만 메모리 참조가 2번 필요합니다."
+    "explanationHtml": "<b>간접 주소지정방식</b>은 <code>EA = M[ADRS]</code>, <code>오퍼랜드 = M[EA] = M[M[ADRS]]</code>로 동작합니다. 좁은 주소 필드로도 전체 메모리 공간을 가리킬 수 있지만 메모리 참조가 2번 필요합니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.06 보강",
-    "stemHtml": "레지스터에 피연산자의 &lt;b&gt;실제 메모리 주소&lt;/b&gt;가 들어 있어, 그 레지스터가 가리키는 메모리 번지에서 피연산자를 읽어오는 주소지정방식은?",
+    "stemHtml": "레지스터에 피연산자의 <b>실제 메모리 주소</b>가 들어 있어, 그 레지스터가 가리키는 메모리 번지에서 피연산자를 읽어오는 주소지정방식은?",
     "choices": [
       "즉치 주소지정방식",
       "레지스터 주소지정방식",
@@ -348,12 +348,12 @@
     ],
     "answer": 2,
     "okMsg": "레지스터의 내용을 메모리 주소(EA)로 사용하여 M[R]을 읽는 방식은 레지스터 간접 주소지정방식입니다.",
-    "explanationHtml": "&lt;b&gt;레지스터 간접 주소지정방식&lt;/b&gt;은 <code>EA = R</code>, <code>오퍼랜드 = M[R]</code>로 동작합니다. 일반 간접 방식보다 메모리 참조 횟수가 1회 적다는 장점이 있습니다."
+    "explanationHtml": "<b>레지스터 간접 주소지정방식</b>은 <code>EA = R</code>, <code>오퍼랜드 = M[R]</code>로 동작합니다. 일반 간접 방식보다 메모리 참조 횟수가 1회 적다는 장점이 있습니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.06 응용",
-    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 &lt;b&gt;직접 주소지정방식&lt;/b&gt;과 &lt;b&gt;간접 주소지정방식&lt;/b&gt;으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 <b>직접 주소지정방식</b>과 <b>간접 주소지정방식</b>으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
     "choices": [
       "200, 500",
       "500, 300",
@@ -362,13 +362,13 @@
     ],
     "answer": 1,
     "okMsg": "직접: AC = M[200] = 500 / 간접: EA = M[200] = 500 → AC = M[500] = 300입니다.",
-    "explanationHtml": "• &lt;b&gt;직접&lt;/b&gt;: <code>EA = 200</code> → <code>AC = M[200] = 500</code><br>• &lt;b&gt;간접&lt;/b&gt;: <code>EA = M[200] = 500</code> → <code>AC = M[500] = 300</code>",
+    "explanationHtml": "• <b>직접</b>: <code>EA = 200</code> → <code>AC = M[200] = 500</code><br>• <b>간접</b>: <code>EA = M[200] = 500</code> → <code>AC = M[500] = 300</code>",
     "diagram": "ca_q_addr_map_100"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.06 응용",
-    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 &lt;b&gt;상대 주소지정방식&lt;/b&gt;과 &lt;b&gt;레지스터 간접 주소지정방식&lt;/b&gt;으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 <b>상대 주소지정방식</b>과 <b>레지스터 간접 주소지정방식</b>으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
     "choices": [
       "502, 618",
       "618, 502",
@@ -377,13 +377,13 @@
     ],
     "answer": 0,
     "okMsg": "상대: EA = 102 + 200 = 302 → AC = M[302] = 502 / 레지스터 간접: EA = R1 = 300 → AC = M[300] = 618입니다.",
-    "explanationHtml": "• &lt;b&gt;상대&lt;/b&gt;: 다음 명령어 주소 <code>102</code> + <code>200</code> = <code>302</code> → <code>AC = M[302] = 502</code><br>• &lt;b&gt;레지스터 간접&lt;/b&gt;: <code>EA = R1 = 300</code> → <code>AC = M[300] = 618</code>",
+    "explanationHtml": "• <b>상대</b>: 다음 명령어 주소 <code>102</code> + <code>200</code> = <code>302</code> → <code>AC = M[302] = 502</code><br>• <b>레지스터 간접</b>: <code>EA = R1 = 300</code> → <code>AC = M[300] = 618</code>",
     "diagram": "ca_q_addr_map_100"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.06 응용",
-    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 &lt;b&gt;즉치 주소지정방식&lt;/b&gt;과 &lt;b&gt;인덱스된 주소지정방식&lt;/b&gt;(인덱스 레지스터 <code>R1</code>)으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 <b>즉치 주소지정방식</b>과 <b>인덱스된 주소지정방식</b>(인덱스 레지스터 <code>R1</code>)으로 <code>AC</code>에 적재되는 값을 순서대로 구하면?",
     "choices": [
       "200, 500",
       "200, 300",
@@ -392,13 +392,13 @@
     ],
     "answer": 1,
     "okMsg": "즉치: AC = 200 / 인덱스: EA = R1 + 200 = 500 → AC = M[500] = 300입니다.",
-    "explanationHtml": "• &lt;b&gt;즉치&lt;/b&gt;: 주소 필드의 값 자체가 오퍼랜드 → <code>AC = 200</code><br>• &lt;b&gt;인덱스&lt;/b&gt;: <code>EA = R1 + ADRS = 300 + 200 = 500</code> → <code>AC = M[500] = 300</code>",
+    "explanationHtml": "• <b>즉치</b>: 주소 필드의 값 자체가 오퍼랜드 → <code>AC = 200</code><br>• <b>인덱스</b>: <code>EA = R1 + ADRS = 300 + 200 = 500</code> → <code>AC = M[500] = 300</code>",
     "diagram": "ca_q_addr_map_100"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[상·심화] EP.06 심화",
-    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 &lt;b&gt;상대 주소지정방식&lt;/b&gt;의 유효주소(<code>EA</code>)가 <code>756</code>이 아니라 &lt;b&gt;<code>758</code>&lt;/b&gt;이 되는 결정적인 이유는?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 256, R1 = 400, ADRS = 500</code>)에서 <b>상대 주소지정방식</b>의 유효주소(<code>EA</code>)가 <code>756</code>이 아니라 <b><code>758</code></b>이 되는 결정적인 이유는?",
     "choices": [
       "2워드 명령어(256·257번지) 인출 직후 PC가 이미 다음 주소 258로 증가했기 때문",
       "유효주소 계산 과정에서 인덱스 레지스터 R1의 하위 2비트 오프셋 값을 추가로 가산해야 하기 때문",
@@ -407,13 +407,13 @@
     ],
     "answer": 0,
     "okMsg": "2워드 명령어를 인출하고 나면 PC는 다음 명령어 시작 번지(258)를 가리키므로 EA = 258 + 500 = 758입니다.",
-    "explanationHtml": "상대 주소지정방식의 기준은 현재 명령어 시작 번지(256)가 아니라 &lt;b&gt;인출이 끝난 뒤의 <code>PC</code>(다음 명령어 주소 258)&lt;/b&gt;입니다. 따라서 <code>EA = 258 + 500 = 758</code>이며, <code>M[756]=502</code>는 대표적인 오답 함정입니다.",
+    "explanationHtml": "상대 주소지정방식의 기준은 현재 명령어 시작 번지(256)가 아니라 <b>인출이 끝난 뒤의 <code>PC</code>(다음 명령어 주소 258)</b>입니다. 따라서 <code>EA = 258 + 500 = 758</code>이며, <code>M[756]=502</code>는 대표적인 오답 함정입니다.",
     "diagram": "ca_q_addr_map_256"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[상·심화] EP.06 심화",
-    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 서로 다른 두 주소지정방식이 &lt;b&gt;동일한 값 <code>300</code>&lt;/b&gt;을 <code>AC</code>에 적재하는 조합을 모두 고른 것은?",
+    "stemHtml": "아래 메모리 맵(<code>PC = 100, R1 = 300, ADRS = 200</code>)에서 서로 다른 두 주소지정방식이 <b>동일한 값 <code>300</code></b>을 <code>AC</code>에 적재하는 조합을 모두 고른 것은?",
     "choices": [
       "간접, 레지스터, 인덱스된 주소지정방식",
       "직접, 레지스터, 상대 주소지정방식",
@@ -422,7 +422,7 @@
     ],
     "answer": 0,
     "okMsg": "간접(M[500]=300), 레지스터(R1=300), 인덱스(M[300+200]=M[500]=300) 세 방식 모두 AC=300입니다.",
-    "explanationHtml": "각 방식의 <code>AC</code> 적재값을 계산해 보면:<br>• 즉치: <code>200</code><br>• 직접: <code>M[200] = 500</code><br>• &lt;b&gt;간접&lt;/b&gt;: <code>M[M[200]] = M[500] = 300</code><br>• &lt;b&gt;레지스터&lt;/b&gt;: <code>R1 = 300</code><br>• 레지스터 간접: <code>M[300] = 618</code><br>• 상대: <code>M[302] = 502</code><br>• &lt;b&gt;인덱스&lt;/b&gt;: <code>M[300+200] = M[500] = 300</code>",
+    "explanationHtml": "각 방식의 <code>AC</code> 적재값을 계산해 보면:<br>• 즉치: <code>200</code><br>• 직접: <code>M[200] = 500</code><br>• <b>간접</b>: <code>M[M[200]] = M[500] = 300</code><br>• <b>레지스터</b>: <code>R1 = 300</code><br>• 레지스터 간접: <code>M[300] = 618</code><br>• 상대: <code>M[302] = 502</code><br>• <b>인덱스</b>: <code>M[300+200] = M[500] = 300</code>",
     "diagram": "ca_q_addr_map_100"
   }
 ];
