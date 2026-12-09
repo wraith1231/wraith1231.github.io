@@ -1891,3 +1891,79 @@ body:has(#dark-mode:checked) .bookshelf-section {
 .visual-aid-formula .katex-display {
   margin: 0.2rem 0;
 }
+
+/* =========================================================
+   Mini Practice Task Box (inside study-box / study-card)
+   ========================================================= */
+.practice-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cs-blue);
+}
+
+.practice-box-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cs-blue);
+  margin: 0 0 0.55rem;
+}
+
+.practice-box-goal {
+  margin: 0 0 0.55rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.practice-box-list {
+  margin: 0 0 0.6rem;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.practice-box-list li {
+  margin-bottom: 0.25rem;
+}
+
+.practice-box-check {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.practice-box-check strong {
+  color: var(--text);
+}
+
+.practice-hint {
+  margin-top: 0.6rem;
+  font-size: 0.87rem;
+}
+
+.practice-hint summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  user-select: none;
+}
+
+.practice-hint pre {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}

@@ -120,6 +120,23 @@
   <li><strong>2-주소(다중 레지스터) 어셈블리 추적</strong>: <code>MOVE A, R1 (R1←M[A])</code>, <code>ADD B, R1 (R1←R1+M[B])</code>, <code>MUL C, R1 (R1←R1×M[C])</code>, <code>MOVE R1, X (M[X]←R1)</code> → <code>X = (A + B) × C</code>.</li>
   <li><strong>0-주소(스택) 어셈블리 추적</strong>: <code>PUSH A (TOS←M[A])</code>, <code>PUSH B (TOS←M[B])</code>, <code>MUL (TOS←TOS×TOS<sub>-1</sub>)</code>, <code>POP X (M[X]←TOS)</code> → <code>X = A × B</code>.</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 어셈블리 코드 리스트를 입력받아 한 줄씩 실행하며 <strong>AC·레지스터·메모리 변화표</strong>를 출력하는 미니 추적기를 만들어 보세요.</p>
+        <ul class="practice-box-list">
+          <li><code>LOAD, STORE, ADD, SUB, MUL, MOVE</code> 명령어를 지원하는 딕셔너리 기반 메모리/레지스터 시뮬레이터 구현</li>
+          <li>매 명령어 실행 직후 <code>PC, 명령어, AC, 변경된 메모리</code>를 한 줄씩 로그 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 기출 예제 <code>LOAD A; SUB B; MUL C; STORE X</code>를 돌렸을 때 <code>X == (A - B) * C</code>가 정확히 기록되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>for pc, (op, arg) in enumerate(prog):
+    if op == &#x27;LOAD&#x27;: AC = mem[arg]
+    elif op == &#x27;SUB&#x27;: AC -= mem[arg]
+    elif op == &#x27;MUL&#x27;: AC *= mem[arg]
+    elif op == &#x27;STORE&#x27;: mem[arg] = AC</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

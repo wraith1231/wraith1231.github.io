@@ -98,6 +98,23 @@
           <li><strong>대기행렬의 4박자 흐름</strong>: ① <code>도착(Arrival)</code> → ② 창구가 바쁘면 줄 서기(<code>대기열 Queue</code>, 선입선출 FIFO) → ③ 창구가 비면 처치 시작(<code>서비스 Service</code>) → ④ 처치 완료 후 퇴장(<code>출발 Departure</code>).</li>
           <li><strong>핵심 직관</strong>: 도착하는 차량(환자)의 평균 속도가 창구의 처리 능력에 가까워지거나 넘어서면, 대기 줄과 대기시간은 직선이 아니라 폭발적으로 길어진다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>단일창구 대기행렬의 4박자(도착 → 대기열 → 서비스 → 출발)</strong>를 10분 단위 시뮬레이션 루프로 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>고정 시간 간격 <code>tstep = 1</code>로 <code>t = 1..20</code>까지 돌며 도착 여부(<code>u < prarr</code>)와 서비스 잔여시간(<code>tpump</code>) 갱신</li>
+            <li>매 시각 <code>(t, 도착여부, queue, tpump)</code>를 표 형태로 출력해 상태 전이 추적</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 창구가 비어있을 때(<code>tpump <= 0</code>) 손님이 오면 대기 없이 즉시 서비스가 시작되고, 바쁠 때 오면 <code>queue</code>가 1 증가하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if tpump &gt; 0: tpump -= tstep
+if random.random() &lt; prarr * tstep:
+    queue += 1
+if tpump &lt;= 0 and queue &gt; 0:
+    queue -= 1; tpump = mean_service</pre>
+          </details>
+        </div>
       </div>
     </details>
 

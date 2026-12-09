@@ -90,6 +90,22 @@
           <li><strong>핵심 파라미터</strong>: <code>marrvt</code>(평균 도착간격 시간), <code>mservt</code>(평균 서비스 시간), <code>totarr</code>(누적 도착 손님 수), <code>simtime</code>(현재 시뮬레이션 시계).</li>
           <li><strong>초기 상태 설정</strong>: 시작 시각 <code>simtime = 0</code>, 창구 유휴(<code>status = 0</code>), 대기자 <code>queue = 0</code>, 첫 도착 시각 <code>tne[1]</code> 예약, 출발 시각 <code>tne[2] = 무한대</code>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이산사건 시뮬레이션의 <strong>주 프로그램 뼈대(<code>init → while: timing → arrive/depart → report</code>)</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>init()</code>에서 <code>clock=0, status=IDLE, queue=0, tne=[expon(marrvt), 1e30]</code> 초기화</li>
+            <li><code>clock < tlimit</code> 동안 <code>timing()</code>이 반환한 사건 번호에 따라 <code>arrive()</code> 또는 <code>depart()</code> 분기 실행</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>100</code>시간 동안 도착 사건과 출발 사건이 교대로 실행되며 <code>clock</code>이 단조 증가(역행 없음)하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>while clock &lt; tlimit:
+    ev, clock = timing(tne)
+    if ev == 1: arrive()
+    else: depart()</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -96,6 +96,23 @@
           <li><strong>도착·서비스 설정 변수</strong>: <code>prarr</code>(단위 시간당 도착 확률), <code>seed</code>(난수 초기 시드값), <code>mean</code>(평균 서비스 시간).</li>
           <li><strong>상태·누적 추적 변수</strong>: <code>queue</code>(현재 줄 서 있는 대기자 수), <code>totque</code>(매 시각 누적된 총 대기 인원 합), <code>totarr</code>(도착한 총 손님 수), <code>tpump</code>(창구에 남아 있는 잔여 서비스 시간; 0 이하이면 창구 비어 있음).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 단일창구 시뮬레이터에 <strong>핵심 변수 8종(<code>tstep, prarr, seed, mean, queue, totque, totarr, tpump</code>)</strong>을 모두 넣어 1,000분 시뮬레이션을 돌려 보세요.</p>
+          <ul class="practice-box-list">
+            <li>매 스텝마다 <code>totque += queue</code>를 누적하고, 고객 도착 시마다 <code>totarr += 1</code> 증가</li>
+            <li>도착률 <code>prarr</code>을 <code>0.1, 0.2, 0.24</code>(평균 서비스 4분)로 바꿔가며 <code>totque</code> 폭증 현상 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>prarr × mean</code>이 1에 가까워질수록(이용률 <code>ρ → 1</code>) <code>totque</code>와 <code>queue</code>가 비선형으로 급증하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for step in range(int(tlimit / tstep)):
+    if random.random() &lt; prarr * tstep: queue += 1; totarr += 1
+    if tpump &lt;= 0 and queue &gt; 0: queue -= 1; tpump = service_time()
+    if tpump &gt; 0: tpump -= tstep
+    totque += queue</pre>
+          </details>
+        </div>
       </div>
     </details>
 

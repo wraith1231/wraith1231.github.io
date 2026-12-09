@@ -149,6 +149,22 @@
   <li><strong>기본 논리게이트</strong>: <code>AND(A·B)</code>, <code>OR(A+B)</code>, <code>NOT(A')</code>, <code>NAND((A·B)')</code>, <code>NOR((A+B)')</code>, <code>XOR(A⊕B — 두 입력이 서로 다를 때 1)</code>.</li>
   <li><strong>불대수와 드모르간의 법칙</strong>: <code>(A + B)' = A' · B'</code>, <code>(A · B)' = A' + B'</code> — 논리회로의 게이트 변환과 간소화의 핵심 기반.</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> <strong>NAND 게이트 하나만</strong>으로 NOT·AND·OR·XOR 게이트를 모두 조립하고 드모르간의 법칙을 진리표로 검증해 보세요.</p>
+        <ul class="practice-box-list">
+          <li><code>nand(a, b)</code> 함수만 정의한 뒤, 오직 <code>nand</code> 호출만으로 <code>not_g, and_g, or_g, xor_g</code> 구현</li>
+          <li>모든 2비트 입력 조합 <code>(0,0)~(1,1)</code>에서 <code>not(a or b) == (not a) and (not b)</code> 드모르간 검증</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 4가지 입력 조합에서 <code>xor_g</code>가 <code>[0, 1, 1, 0]</code>을 반환하고 드모르간 검증이 전부 <code>True</code>면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>nand = lambda a, b: 0 if (a and b) else 1
+not_g = lambda a: nand(a, a)
+and_g = lambda a, b: not_g(nand(a, b))
+or_g  = lambda a, b: nand(not_g(a), not_g(b))</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

@@ -98,6 +98,22 @@
   <li><strong>16비트 표준 제어단어</strong>: <code>A(3b) + B(3b) + D(3b) + F(4b) + H(3b) = 16비트</code>. <code>A, D</code>가 3비트일 때 외부 입출력을 고려하면 레지스터 세트에는 최대 <strong>7개</strong>(<code>2^3 - 1</code>)의 레지스터를 포함할 수 있다.</li>
   <li><strong>제어단어 총 비트 수 계산 공식 (최다 빈출!)</strong>: 레지스터 <code>R</code>개(외부 입출력 포함 시 <code>R+1</code>가지), ALU 연산 <code>M</code>개, 시프터 연산 <code>K</code>개일 때 → <code>3×⌈log₂(R+1)⌉ + ⌈log₂(M)⌉ + ⌈log₂(K)⌉</code>. (예: <code>R=30, M=20, K=15</code> → <code>5+5+5+5+4 = 24비트</code>)</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 레지스터 개수 <code>R</code>, ALU 연산 수 <code>F_cnt</code>, 시프터 연산 수 <code>H_cnt</code>를 입력받아 <strong>제어단어 <code>[A|B|D|F|H]</code> 총 비트 수</strong>를 계산해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>외부 입력(0번)을 포함한 <code>R + 1</code>개 선택에 필요한 비트 수 <code>ceil(log2(R + 1))</code>을 A·B·D 각각에 적용</li>
+          <li><code>F</code> 필드와 <code>H</code> 필드 비트 수를 합산해 각 필드 폭과 총 비트 수 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 기출 조건 <code>R=31, ALU=15, 시프터=10</code> 입력 시 <code>A=5, B=5, D=5, F=4, H=4 → 총 23비트</code>가 나오면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>import math
+bits = lambda n: math.ceil(math.log2(n))
+a = b = d = bits(R + 1)
+total = a + b + d + bits(alu_cnt) + bits(shifter_cnt)</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

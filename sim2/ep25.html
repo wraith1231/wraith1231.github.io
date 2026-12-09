@@ -90,6 +90,19 @@
           <li><strong>OPNET / Riverbed Modeler의 3단계 계층 모델링</strong>: ① <code>네트워크(Network) 계층</code>(전체 통신망 토폴로지) → ② <code>노드(Node) 계층</code>(라우터·단말기 내부 구조) → ③ <code>프로세스(Process) 계층</code>(상태전이도 기반 프로토콜 동작).</li>
           <li><strong>시뮬레이션 응용 목적 분류</strong>: ① <code>예측용</code>(미래 성능·수요·재난 예측), ② <code>훈련용</code>(비행 조종사·의료·재난 대응 안전 훈련), ③ <code>설계·평가용</code>(신규 시스템·통신망 구조 최적화).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 정리 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>네트워크 시뮬레이션(OPNET 3계층: 네트워크·노드·프로세스)</strong>과 <strong>시뮬레이션 3대 목적(예측용·훈련용·설계용)</strong>을 백지에 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>OPNET의 3계층(Network → Node → Process/FSM) 각각에서 무엇을 모델링하는지 1줄씩 설명</li>
+            <li>예측용(기상·트래픽)·훈련용(비행 시뮬레이터)·설계용(신규 네트워크 토폴로지) 3가지를 현실 사례와 함께 구분</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 3계층의 포함 관계(네트워크 안에 노드, 노드 안에 상태전이 프로세스)를 도식과 함께 설명할 수 있으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Network(토폴로지/링크) &gt; Node(라우터/모듈) &gt; Process(상태전이 FSM)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

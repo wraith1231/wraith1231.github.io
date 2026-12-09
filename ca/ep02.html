@@ -139,6 +139,21 @@
   <li><strong>디코더(Decoder) vs 인코더(Encoder)</strong>: 디코더는 <code>n</code>비트 입력을 받아 최대 <code>2^n</code>개 출력선 중 하나를 활성화(<code>3×8</code> 디코더 등)하고, 인코더는 그 역연산(<code>2^n → n</code>)을 수행한다.</li>
   <li><strong>멀티플렉서 (MUX)</strong>: <code>n</code>개의 선택선으로 <code>2^n</code>개의 입력 중 하나를 선택해 단일 출력으로 내보내는 조합논리회로 (예: <code>8×1 MUX</code>는 선택선 3개 필요).</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 반가산기·전가산기를 조합해 <strong>4비트 리플 캐리 가산기(Ripple-Carry Adder)</strong>와 <strong>4×1 MUX</strong>를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li><code>half_adder(a, b) -> (s, c)</code>와 <code>full_adder(a, b, cin) -> (s, cout)</code> 작성</li>
+          <li>전가산기 4개를 직렬 연결해 두 4비트 이진수를 더하는 <code>add4(A, B)</code>와 선택선 <code>(s1, s0)</code> 기반 <code>mux4(d, s1, s0)</code> 구현</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>add4([1,0,1,1], [0,1,1,0])</code> (11+6)의 결과가 합 <code>[0,0,0,1]</code>, 최종 캐리 <code>1</code>(=17)로 나오면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>def full_adder(a, b, cin):
+    s1, c1 = a ^ b, a &amp; b
+    return s1 ^ cin, c1 | (s1 &amp; cin)</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

@@ -94,6 +94,21 @@
           <li><strong>평균 대기시간 (avgwt)</strong>: <code>avgwt = totque / totarr</code> (시간 단위가 <code>tstep</code>일 때는 <code>(totque × tstep) / totarr</code>). 누적 대기 인원 합을 총 도착 손님 수(<code>totarr</code>)로 나눈 값으로, '손님 1명이 평균 몇 분 기다리는가'를 뜻한다.</li>
           <li><strong>시험 단골 함정</strong>: 두 공식은 분자가 <code>totque</code>로 똑같지만 <strong>분모가 다르다!</strong> <code>aveque</code>는 총 스텝 수(<code>tlimit/tstep</code>), <code>avgwt</code>는 총 도착 수(<code>totarr</code>)로 나눈다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 6화 시뮬레이터 결과에서 <strong>평균 대기행렬 길이(<code>aveque</code>)</strong>와 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 정확히 계산하고 리틀의 법칙을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>aveque = totque / (tlimit / tstep)</code>와 <code>avgwt = (totque * tstep) / totarr</code> 두 공식 구분 구현</li>
+            <li>실측 도착률 <code>λ = totarr / tlimit</code>에 대해 리틀의 법칙 <code>aveque ≈ λ × avgwt</code> 성립 여부 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>tlimit=10000</code>으로 돌렸을 때 <code>aveque</code>와 <code>(totarr/tlimit) * avgwt</code>가 소수점 둘째 자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>aveque = totque / (tlimit / tstep)
+avgwt  = (totque * tstep) / totarr
+# Little&#x27;s Law check: aveque == (totarr / tlimit) * avgwt</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -922,6 +922,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 단어 임베딩 <strong>코사인 유사도</strong> 검색과 <strong>닷-프로덕트 어텐션(Dot-Product Attention)</strong> 가중치 계산을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>단어 벡터 딕셔너리에서 <code>vec('왕') - vec('남자') + vec('여자')</code>와 가장 코사인 유사도가 높은 단어 찾기</li>
+            <li>디코더 쿼리 <code>s</code>와 인코더 은닉 상태 <code>H</code>로부터 어텐션 분포 <code>softmax(H @ s)</code>와 문맥 벡터 계산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 어텐션 가중치 합이 <code>1.0</code>이고, 쿼리와 가장 비슷한 인코더 위치에 가장 큰 가중치가 배정되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>scores = H @ s
+weights = softmax(scores)
+context = weights @ H</pre>
+          </details>
+        </div>
       </div>
     </details>
 

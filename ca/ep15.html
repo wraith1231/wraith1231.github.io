@@ -102,6 +102,22 @@
   </li>
   <li><strong>비동기 데이터 전송</strong>: <strong>스트로브(Strobe)</strong>는 단일 제어 펄스만 단방향 전송, <strong>핸드셰이킹(Handshaking)</strong>은 데이터 유효 신호와 응답(ACK) 신호를 양방향으로 주고받아 신뢰성이 높다.</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> <strong>데이지 체인(Daisy-Chain)</strong>과 <strong>폴링(Polling)</strong> 버스 중재 방식에서 장치 우선순위에 따른 버스 승인 과정을 시뮬레이션해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>요청 비트 <code>req = [0, 1, 0, 1]</code>이 들어왔을 때 데이지 체인이 앞 번호 장치(인덱스 1)에 즉시 승인(BG)을 멈추는 로직 구현</li>
+          <li>높은 우선순위 장치가 계속 요청할 때 하위 장치가 기아(Starvation)에 빠지는 현상을 10틱 루프로 재현</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>req=[0,1,1,0]</code>에서 데이지 체인이 항상 장치 1만 승인하고 장치 2는 대기하는 결과가 출력되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>def daisy_chain(reqs):
+    for i, r in enumerate(reqs):
+        if r: return i  # BG stops at first requesting device
+    return None</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

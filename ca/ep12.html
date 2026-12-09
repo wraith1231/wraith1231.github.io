@@ -111,6 +111,20 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> CPU 핵심 레지스터(<code>PC, IR, MAR, MBR, AC</code>)를 딕셔너리로 두고 <strong>명령어 인출(Fetch) → 실행(Execute) 사이클 RTL</strong>을 시뮬레이션해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>인출 사이클: <code>T0: MAR←PC</code>, <code>T1: MBR←M[MAR], PC←PC+1</code>, <code>T2: IR←MBR</code>을 단계별로 출력</li>
+          <li>실행 사이클: <code>LOAD, ADD, JUMP</code> 명령어에 따른 MAR/MBR/AC/PC 변화를 RTL 로그로 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>PC=100</code>에 <code>LOAD 500</code>, <code>101</code>에 <code>ADD 501</code>이 있을 때 인출 후 <code>PC</code>가 정확히 1씩 증가하고 <code>AC = M[500]+M[501]</code>이 되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre># Fetch: MAR = PC; MBR = mem[MAR]; PC += 1; IR = MBR
+# Execute LOAD addr: MAR = addr; MBR = mem[MAR]; AC = MBR</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

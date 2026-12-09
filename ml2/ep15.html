@@ -919,6 +919,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2D 이미지 배열에 3×3 커널을 적용하는 <strong><code>conv2d(img, kernel, pad=0, stride=1)</code></strong> 함수를 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>제로 패딩(<code>np.pad</code>)과 스트라이드를 반영해 출력 크기 <code>floor((H+2P-K)/S)+1</code> 검증</li>
+            <li>수직 엣지 검출 커널 <code>[[-1,0,1],[-1,0,1],[-1,0,1]]</code>을 적용해 경계선 값이 크게 나오는지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 입력 <code>(32, 32)</code>, 커널 <code>3×3</code>, <code>pad=1, stride=2</code>일 때 출력 크기가 <code>(16, 16)</code>으로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>H_out = (H + 2*pad - K) // stride + 1
+# 이중 루프로 patch = padded[i*s:i*s+K, j*s:j*s+K]
+# out[i, j] = np.sum(patch * kernel)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

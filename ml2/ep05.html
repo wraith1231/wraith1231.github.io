@@ -88,6 +88,20 @@
           <li><strong>릿지(Ridge, L2) vs 라쏘(Lasso, L1) 규제</strong>: 과적합을 막기 위해 가중치 크기에 벌점을 부여한다. <code>릿지(L2)</code>는 가중치 제곱합을 벌점으로 주어 값을 전반적으로 작게 만들고, <code>라쏘(L1)</code>는 절댓값 합을 벌점으로 주어 불필요한 특징의 가중치를 <strong>정확히 0</strong>으로 만들어 자동 특징 선택을 수행한다.</li>
           <li><strong>로지스틱 회귀(Logistic Regression)</strong>: 이름은 회귀지만 실제 용도는 <strong>이진 분류(0 또는 1)</strong>! 선형 결과를 S자 모양의 <strong>시그모이드(Sigmoid) 함수</strong>에 통과시켜 0~1 사이 확률로 변환하고, 손실함수로 <strong>이진 교차 엔트로피(BCE)</strong>를 사용한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> NumPy로 <strong>릿지(L2) 선형회귀</strong>와 <strong>로지스틱 회귀(시그모이드 + BCE)</strong>를 경사하강법으로 각각 학습해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>선형회귀 손실에 <code>λ||w||²</code> 항을 더해 <code>λ=0, 0.1, 10</code>일 때 가중치 크기 변화 출력</li>
+            <li>로지스틱 회귀에서 <code>sigmoid(Xw)</code>와 이진 교차 엔트로피(BCE) 손실이 에포크마다 감소하는지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>λ</code>를 키울수록 가중치 노름 <code>||w||₂</code>가 작아지고, 로지스틱 회귀의 BCE 손실이 단조 감소하며 정확도 90%+ 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Ridge grad: (2/N) * X.T @ (X@w - y) + 2 * lam * w
+# Logistic: p = 1 / (1 + np.exp(-X@w)); grad = (1/N) * X.T @ (p - y)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

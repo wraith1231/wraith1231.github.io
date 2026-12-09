@@ -860,6 +860,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>힌지 손실(Hinge Loss) 기반 선형 SVM</strong>과 <strong>RBF 커널 행렬</strong> 계산 함수를 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>목적함수 <code>0.5||w||² + C·Σ max(0, 1 - y_i(w·x_i + b))</code>를 서브그라디언트 하강법으로 최적화</li>
+            <li><code>C=0.1</code>(넓은 마진) vs <code>C=100</code>(좁은 마진)일 때 서포트 벡터 개수 및 마진 폭 <code>2/||w||</code> 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>C</code>가 작을수록 마진 폭 <code>2/||w||</code>이 넓어지고 오분류를 더 허용하는 경향이 수치로 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>margin = y * (X @ w + b)
+mask = margin &lt; 1
+dw = w - C * (X[mask].T @ y[mask]); db = -C * y[mask].sum()</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -115,6 +115,21 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> <strong>4단계 파이프라인(IF·ID·OF·EX)</strong>의 총 클럭 수 계산기와 <strong>데이터 해저드 스톨(Bubble)</strong> 시뮬레이터를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>명령어 <code>N</code>개, 파이프라인 <code>k</code>단계일 때 비파이프라인(<code>N×k</code>) vs 파이프라인(<code>k + N - 1</code>) 클럭 수와 속도 향상비(Speedup) 계산</li>
+          <li>이전 명령어의 목적 레지스터와 다음 명령어의 소스 레지스터가 겹치면(RAW 해저드) 스톨 클럭을 추가해 타임라인 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>k=4, N=100</code>(해저드 없음)일 때 비파이프라인 <code>400</code>클럭, 파이프라인 <code>103</code>클럭, 속도 향상 약 <code>3.88배</code>가 나오면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>non_pipe = N * k
+pipe = k + (N - 1) + stall_cycles
+speedup = non_pipe / pipe</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

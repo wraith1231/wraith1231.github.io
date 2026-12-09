@@ -933,6 +933,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 객체 탐지의 핵심 후처리인 <strong>IoU(Intersection over Union)</strong>와 <strong>NMS(Non-Maximum Suppression)</strong>를 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>두 바운딩 박스 <code>[x1, y1, x2, y2]</code>의 교집합/합집합 면적으로 IoU 계산</li>
+            <li>신뢰도 점수 내림차순 정렬 후 <code>IoU ≥ 0.5</code>인 중복 박스를 제거하는 <code>nms(boxes, scores, thresh=0.5)</code> 작성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 겹치는 박스 3개와 멀리 떨어진 박스 1개를 넣었을 때, 최고 점수 박스 1개 + 먼 박스 1개 총 2개만 남으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+inter = max(0, ix2 - ix1) * max(0, iy2 - iy1)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

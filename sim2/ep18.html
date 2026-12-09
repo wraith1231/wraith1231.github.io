@@ -88,6 +88,20 @@
           <li><strong>좋은 의사난수의 4대 조건</strong>: ① <code>균일성</code>(0~1 사이에 고르게 분포), ② <code>독립성</code>(앞뒤 숫자 간 상관관계 없음), ③ <code>긴 주기</code>(반복되기 전까지 수열이 매우 길어야 함), ④ <code>재현성·고속성</code>(같은 시드로 재현 가능하고 계산이 빠름).</li>
           <li><strong>중앙이승법(Mid-Square Method)</strong>: n자리 수를 제곱해 2n자리로 만든 뒤 가운데 n자리만 추출하는 초기 난수 생성법. <strong>단점</strong>: 중간에 0으로 수렴(퇴화)하거나 주기가 매우 짧아 실전 시뮬레이션에는 부적합하다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 폰 노이만의 <strong>중앙이승법(Middle-Square Method)</strong>을 4자리 시드로 구현해 조기 주기 붕괴(0 또는 짧은 순환)를 직접 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>4자리 정수 <code>x</code>를 제곱해 8자리 문자열(앞 0 채움)로 만든 뒤 가운데 4자리 추출</li>
+            <li>시드 <code>1234, 2100, 6100</code> 등으로 돌렸을 때 몇 스텝 만에 중복(주기 종료)되거나 <code>0000</code>에 빠지는지 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 시드 <code>2100</code>이나 <code>0100</code>에서 몇 스텝 만에 <code>0</code>이나 짧은 루프에 갇히는 한계가 직접 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>s = f&#x27;{x * x:08d}&#x27;
+x = int(s[2:6])</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -94,6 +94,22 @@
           <li><strong>K-겹 교차 검증(K-Fold Cross-Validation)</strong>: 데이터를 K개 조각으로 나누어 매번 1조각은 검증용, K-1조각은 훈련용으로 번갈아 평가해 모델의 일반화 성능을 확인한다.</li>
           <li><strong>불균형 데이터와 혼동행렬</strong>: 정상이 99%, 폭탄(양성)이 1%일 때 무조건 정상이라 해도 <code>정확도(Accuracy)</code>는 99%가 되는 함정이 있다. 실제 양성을 놓치지 않는 <strong>재현율(Recall = TP/(TP+FN))</strong>, 양성 예측 중 진짜 비율인 <strong>정밀도(Precision = TP/(TP+FP))</strong>, 둘의 조화평균인 <strong>F1-Score</strong>를 함께 써야 한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 라이브러리 없이 혼동행렬 4개 값(TP, FP, FN, TN)으로부터 정확도·정밀도·재현율·F1-Score와 K-Fold 인덱스를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>metrics(tp, fp, fn, tn)</code> 함수가 <code>accuracy, precision, recall, f1</code>을 딕셔너리로 반환하도록 구현</li>
+            <li><code>kfold_indices(n, k=5)</code> 함수가 인덱스 <code>0..n-1</code>을 k개 폴드로 균등 분할해 <code>(train_idx, val_idx)</code> 생성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>tp=40, fp=10, fn=20, tn=30</code> 입력 시 정확도 <code>0.70</code>, 정밀도 <code>0.80</code>, 재현율 <code>0.6667</code>, F1 <code>0.7273</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>prec = tp / (tp + fp)
+rec  = tp / (tp + fn)
+f1   = 2 * prec * rec / (prec + rec)
+# K-Fold: fold_size = n // k, val = idx[i*s:(i+1)*s]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

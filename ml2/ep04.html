@@ -90,6 +90,19 @@
           <li><strong>나이브 베이즈(Naive Bayes)</strong>: 여러 증거(특징)들이 서로 <strong>조건부 독립</strong>이라고 단순하게('나이브하게') 가정해 각 증거의 확률을 곱하여 빠르게 분류하는 모델. 텍스트·스팸·문서 분류에서 특히 강력하다.</li>
           <li><strong>라플라스 스무딩(Laplace Smoothing)</strong>: 훈련 데이터에 한 번도 나타나지 않은 단서 때문에 확률이 0이 되어 전체 곱이 0으로 무너지는 현상을 막기 위해, 모든 빈도에 <code>+1</code>을 더해 주는 기법.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 단어 빈도 기반 <strong>다항 나이브 베이즈 스팸 분류기</strong>를 라플라스 스무딩(<code>α=1</code>) 포함해 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>클래스별 사전확률 <code>P(y)</code>와 단어별 조건부확률 <code>P(w|y)</code>를 로그 확률 합으로 계산(언더플로 방지)</li>
+            <li>학습 데이터에 한 번도 안 나온 단어(OOV)가 들어왔을 때 <code>α=0</code> vs <code>α=1</code> 결과 비교하기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>α=0</code>에서 0으로 붕괴하던 사후확률이 <code>α=1</code> 적용 후 정상 비교되어 스팸/정상 판별이 되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>log_p = math.log(P_y) + sum(math.log((cnt[y][w] + alpha) / (total[y] + alpha * V)) for w in words)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

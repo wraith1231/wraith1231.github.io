@@ -123,6 +123,21 @@
   </li>
   <li><strong>DMA 제어기 내부 구성요소 (기출 단골!)</strong>: <strong>주소 레지스터</strong>, <strong>단어 계수 레지스터(Word Count)</strong>, <strong>제어회로</strong>. (※ <strong>인덱스 레지스터</strong>는 DMA 구성요소가 아님!)</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> <strong>프로그램 제어 I/O(폴링) vs 인터럽트 I/O vs DMA(사이클 스틸링)</strong>의 CPU 점유 사이클을 비교하는 계산기를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>전송 블록 크기 <code>N</code>바이트, DMA 초기 설정 <code>S</code>사이클, 완료 인터럽트 <code>I</code>사이클을 받아 각 방식의 CPU 소모 사이클 비교</li>
+          <li>DMA의 주소 레지스터(<code>AR++</code>)와 단어 계수 레지스터(<code>WC--</code>)가 <code>WC==0</code>이 될 때 인터럽트를 발생시키는 루프 작성</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 블록 크기 <code>N</code>이 커질수록 DMA의 CPU 점유 비율이 프로그램 제어 I/O 대비 압도적으로 낮아짐이 수치로 확인되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>while wc &gt; 0:
+    mem[ar] = io_buf.pop(0); ar += 1; wc -= 1
+# raise DMA_DONE_IRQ</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

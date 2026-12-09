@@ -113,6 +113,21 @@
   <li><strong>마이크로연산 해석</strong>: <code>R0 ← R1 + R2' + 1</code>은 2의 보수 덧셈을 통한 뺄셈(<code>R1 - R2</code>)이며, 쉼표(<code>,</code>)로 나열된 마이크로연산은 한 클럭에 동시 수행된다.</li>
   <li><strong>상태 플래그 (Status Flags)</strong>: <strong>Carry(C)</strong>는 최상위 비트의 자리올림/자리내림, <strong>Overflow(V)</strong>는 부호 있는 연산에서 자릿수 부족으로 발생하는 에러, <strong>Zero(Z)</strong>는 결과 0, <strong>Sign(S)</strong>은 부호 비트를 나타낸다.</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 8비트 2의 보수 덧셈·뺄셈을 수행하며 <strong>4대 상태 플래그 <code>C(Carry), V(Overflow), Z(Zero), S(Sign)</code></strong>를 계산하는 ALU를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>두 8비트 정수 <code>a, b</code>의 덧셈에서 8비트 마스크(<code>& 0xFF</code>) 결과와 <code>C, V, Z, S</code> 플래그 계산</li>
+          <li>부호 있는 오버플로 <code>V = (sign(a) == sign(b)) and (sign(res) != sign(a))</code> 조건 구현</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>0x7F (+127) + 0x01 (+1) = 0x80 (-128)</code>에서 <code>C=0, V=1, Z=0, S=1</code>이 정확히 출력되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>raw = (a &amp; 0xFF) + (b &amp; 0xFF); res = raw &amp; 0xFF
+C = 1 if raw &gt; 0xFF else 0; Z = 1 if res == 0 else 0; S = (res &gt;&gt; 7) &amp; 1
+V = 1 if ((~(a ^ b) &amp; (a ^ res)) &amp; 0x80) else 0</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

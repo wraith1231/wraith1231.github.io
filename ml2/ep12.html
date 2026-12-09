@@ -845,6 +845,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> Sigmoid, Tanh, ReLU, Leaky ReLU, Softmax와 각각의 <strong>도함수</strong>를 구현하고 기울기 소실을 수치로 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>5종 활성화 함수와 도함수 작성 (Softmax는 오버플로 방지를 위해 <code>x - max(x)</code> 트릭 적용)</li>
+            <li>시그모이드 도함수 최댓값(<code>0.25</code>)을 10층 연속 곱했을 때와 ReLU(<code>1.0</code>)를 10층 곱했을 때 크기 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>0.25^10 ≈ 9.5e-7</code>로 기울기가 사실상 사라지는 현상과 Softmax 출력 합이 항상 <code>1.0</code>임이 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def softmax(z):
+    e = np.exp(z - np.max(z))
+    return e / np.sum(e)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

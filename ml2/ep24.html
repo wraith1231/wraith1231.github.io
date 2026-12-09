@@ -867,6 +867,20 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 30분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 4×4 그리드월드(절벽·목표 포함)에서 <strong>Q-Learning(오프폴리시)</strong>과 <strong>SARSA(온폴리시)</strong>를 각각 구현해 경로 차이를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>Q-Learning: <code>Q[s,a] += α(r + γ max_a' Q[s',a'] - Q[s,a])</code></li>
+            <li>SARSA: <code>Q[s,a] += α(r + γ Q[s',a'] - Q[s,a])</code> (다음 행동 <code>a'</code>도 ε-greedy로 선택)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 500 에피소드 학습 후 Q-Learning은 절벽 바로 옆 최단 경로를, SARSA는 절벽에서 떨어진 안전 경로를 택하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Q-Learning: target = r + gamma * np.max(Q[s_next])
+# SARSA:      target = r + gamma * Q[s_next, a_next]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

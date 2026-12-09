@@ -100,6 +100,21 @@
           <li><strong>창구가 비어 있을 때의 tne[2]</strong>: 서비스 중인 손님이 없으면 출발 사건이 일어날 수 없으므로 <code>tne[2]</code>를 아주 큰 수(무한대, 예: <code>1.0e+30</code>)로 설정해 두어 절대 먼저 선택되지 않게 한다.</li>
           <li><strong>timing 부프로그램의 역할</strong>: <code>tne[1]</code>과 <code>tne[2]</code> 중 <strong>더 작은 시각(가장 임박한 사건)</strong>을 골라 시뮬레이션 시계 <code>time</code>을 그 시각으로 점프시키고, 다음 사건 유형 <code>next</code>를 1(도착) 또는 2(출발)로 결정한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 미래 사건 목록 <strong><code>tne = [도착시각, 출발시각]</code></strong>에서 다음 사건을 고르고 시계를 전진시키는 <strong><code>timing()</code> 부프로그램</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>tne[0]</code>(다음 도착)과 <code>tne[1]</code>(다음 출발, 대기·서비스 없으면 <code>1e30</code>) 중 더 작은 시각과 사건 번호 반환</li>
+            <li><code>tne[1] = 1e30</code>(무한대)으로 초기화하지 않고 <code>0</code>으로 뒀을 때 발생하는 버그를 코드로 재현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>tne=[5.2, 1e30]</code>이면 사건 1(도착)과 <code>clock=5.2</code>를, <code>tne=[8.0, 6.5]</code>이면 사건 2(출발)와 <code>clock=6.5</code>를 반환하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def timing(tne):
+    if tne[0] &lt;= tne[1]: return 1, tne[0]
+    return 2, tne[1]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

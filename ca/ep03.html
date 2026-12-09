@@ -133,6 +133,21 @@
   <li><strong>레지스터와 카운터</strong>: 플립플롭 여러 개를 묶어 다비트 데이터를 저장하면 <strong>레지스터</strong>, 클럭 펄스 수를 세면 <strong>카운터</strong>가 된다.</li>
   <li><strong>4×1 MUX 논리연산장치</strong>: 입력 <code>0: AND(A·B)</code>, <code>1: OR(A+B)</code>, <code>2: XOR(A⊕B)</code>, <code>3: NOT(A')</code>일 때 선택선 <code>S0(상위), S1(하위)</code> 조합으로 원하는 논리연산을 선택한다 (예: <code>XOR</code> → <code>S0=1, S1=0</code>).</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> <strong>D·JK·T 플립플롭 상태 클래스</strong>와 <strong>4×1 MUX 기반 논리연산장치(AND/OR/XOR/NOT)</strong>를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>현재 상태 <code>Q</code>를 유지하며 <code>clock(j, k)</code> 호출 시 유지(00)·리셋(01)·세트(10)·토글(11)을 수행하는 <code>JKFlipFlop</code> 작성</li>
+          <li>선택선 <code>(S1, S0)</code>에 따라 A·B의 AND(00), OR(01), XOR(10), NOT A(11)을 출력하는 4×1 MUX 연산기 작성</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> JK 플립플롭에 <code>(1,1)</code>을 4번 클럭 인가할 때 <code>Q</code>가 <code>0→1→0→1→0</code>으로 토글되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>if (j, k) == (0, 1): Q = 0
+elif (j, k) == (1, 0): Q = 1
+elif (j, k) == (1, 1): Q = 1 - Q</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

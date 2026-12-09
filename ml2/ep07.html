@@ -660,6 +660,22 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>np.linalg.eigh</code>(또는 SVD)로 <strong>PCA 차원축소</strong>를 직접 구현해 4차원 데이터를 2차원으로 압축해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>평균 중심화(<code>X - X.mean(axis=0)</code>) → 공분산 행렬 계산 → 고유값 내림차순 정렬</li>
+            <li>상위 2개 주성분의 설명 분산 비율(Explained Variance Ratio) 출력하기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 구현한 PCA의 설명 분산 비율 합이 <code>sklearn.decomposition.PCA(n_components=2)</code> 결과와 소수점 4자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Xc = X - X.mean(axis=0)
+cov = (Xc.T @ Xc) / (len(X) - 1)
+vals, vecs = np.linalg.eigh(cov)
+idx = np.argsort(vals)[::-1]; Z = Xc @ vecs[:, idx[:2]]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

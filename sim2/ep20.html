@@ -96,6 +96,21 @@
           <li><strong>핵심 3공식</strong>: 전체 난수 <code>n</code>개를 <code>k</code>개 동일 구간으로 나눌 때, ① 각 구간의 <strong>기대빈도 <code>E = n / k</code></strong> (예: 10,000개 ÷ 100구간 = 100), ② <strong>자유도 <code>df = k - 1</code></strong> (예: 100 - 1 = 99), ③ 검정통계량 <strong><code>χ² = Σ (O_i - E_i)² / E_i</code></strong>.</li>
           <li><strong>판정 규칙</strong>: 계산된 <code>χ²</code> 값이 유의수준 α에서의 임계값(표값)보다 <strong>크면 귀무가설을 기각</strong>한다 (= 균일하지 않은 불량/조작 난수!).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 19화 LCG 난수에 대해 <strong>카이제곱(χ²) 적합도 검정</strong>을 구현해 균일성을 판정해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>[0, 1)</code> 구간을 <code>k=10</code>개 계급으로 나누어 관측빈도 <code>O_i</code> 집계 (기대빈도 <code>E = n / k</code>)</li>
+            <li>검정통계량 <code>χ² = Σ (O_i - E)² / E</code>를 계산하고 자유도 <code>df = k - 1 = 9</code>, <code>α=0.05</code> 임계값(<code>16.919</code>)과 비교해 채택/기각 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 정상 난수 <code>n=1000</code>에서는 <code>χ² < 16.919</code>(채택), 일부러 한쪽에 치우친 배열(<code>U²</code>)에서는 <code>χ² > 16.919</code>(기각)가 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>E = n / k
+chi2 = sum(((o - E) ** 2) / E for o in obs)
+result = &#x27;채택(균일)&#x27; if chi2 &lt;= 16.919 else &#x27;기각(불균일)&#x27;</pre>
+          </details>
+        </div>
       </div>
     </details>
 

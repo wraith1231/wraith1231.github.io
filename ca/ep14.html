@@ -118,6 +118,22 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 메모리 주소 시퀀스를 입력받아 <strong>직접사상(Direct-Mapped) 캐시</strong>의 히트/미스와 <strong>평균 메모리 접근 시간(AMAT)</strong>을 계산해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>캐시 라인 수 <code>L</code>, 블록 크기 <code>B</code>를 받아 주소에서 <code>(Tag, Index, Offset)</code> 분리</li>
+          <li>주소 리스트를 순회하며 히트율 <code>h</code>를 구하고 <code>AMAT = t_cache + (1 - h) * t_mem</code> 계산</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 같은 주소 배열을 2회 반복 접근할 때 2회차에서 히트율이 급상승(시간적 지역성)하고 AMAT가 줄어드는 것이 확인되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>block = addr // B
+index = block % L; tag = block // L
+hit = (cache[index] == tag)
+cache[index] = tag</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

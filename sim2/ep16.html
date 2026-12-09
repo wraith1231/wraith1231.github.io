@@ -84,6 +84,23 @@
           <li><strong>depart — 대기열에 손님이 있을 때(queue &gt; 0)</strong>: ① <code>queue = queue - 1</code> 감소, ② 맨 앞 대기자의 대기시간 <code>delay = simtime - arrtime[1]</code> 누적, ③ 대기열 배열 한 칸씩 전진, ④ <strong><code>call expon(seed, mservt, e_dep)</code></strong> 호출 후 <code>tne[2] = simtime + e_dep</code> 예약.</li>
           <li><strong>시험 단골 함정</strong>: <code>arrive</code>에서 다음 도착 예약은 <code>marrvt</code>, <code>depart</code>에서 다음 서비스 예약은 반드시 <strong><code>mservt</code></strong>를 사용한다!</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이산사건 시뮬레이터의 <strong><code>depart()</code> 부프로그램</strong>을 완성하고 <code>mservt</code> vs <code>marrvt</code> 함정을 직접 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>queue == 0</code>이면 <code>status = IDLE</code> 및 <code>tne[1] = 1e30</code>(출발 사건 비활성화)</li>
+            <li><code>queue > 0</code>이면 대기열 선두 고객의 대기시간 <code>clock - q_arr.pop(0)</code> 누적 후 <code>tne[1] = clock + expon(mservt)</code> 예약</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 14~16화를 합쳐 <code>marrvt=5, mservt=4</code>(<code>λ=0.2, μ=0.25</code>)로 50,000명 시뮬레이션 시 평균 대기시간이 M/M/1 이론값 <code>16.0</code> 근처에 수렴하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if not q_arr:
+    status = IDLE; tne[1] = 1e30
+else:
+    tot_delay += clock - q_arr.pop(0)
+    tne[1] = clock + expon(mservt)  # marrvt가 아님!</pre>
+          </details>
+        </div>
       </div>
     </details>
 

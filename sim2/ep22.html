@@ -86,6 +86,20 @@
           <li><strong>역변환법(Inverse Transform Method)</strong>: 누적분포함수 <code>F(x) = U</code>를 역으로 풀어 <code>x = F⁻¹(U)</code> 공식을 구한 뒤, 난수 <code>U</code>를 대입해 확률변수 <code>x</code>를 생성하는 가장 대표적이고 직관적인 기법.</li>
           <li><strong>지수분포 역변환 공식 (기출 최빈출!)</strong>: 평균이 <code>m</code>(= 1/λ)인 지수분포는 <strong><code>x = -m · ln(U)</code></strong> (원래 <code>-m · ln(1 - U)</code>이나 <code>1 - U</code>도 <code>U[0,1)</code>과 분포가 같아 <code>ln(U)</code>로 단순화). <code>U</code>가 0~1 사이므로 <code>ln(U)</code>는 음수이고, 앞의 <code>-m</code>과 만나 항상 양수 시간이 나온다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>역변환법(Inverse Transform Method)</strong>으로 <strong>지수분포 <code>x = -m · ln(U)</code></strong> 표본 10,000개를 생성해 평균과 분산을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>U = 1 - random.random()</code> (<code>ln(0)</code> 에러 방지)으로 평균 <code>m = 4.0</code>인 지수분포 표본 10,000개 생성</li>
+            <li>표본 평균(이론값 <code>m = 4.0</code>)과 표본 표준편차(이론값 <code>m = 4.0</code>) 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 표본 평균과 표본 표준편차가 모두 <code>4.0 ± 0.15</code> 범위 안에 들어오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>import math, random
+xs = [-m * math.log(1.0 - random.random()) for _ in range(10000)]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

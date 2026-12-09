@@ -1002,6 +1002,20 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>4-암 밴딧(Multi-Armed Bandit)</strong> 환경에서 <strong>ε-greedy</strong> 정책(<code>ε=0, 0.1, 0.5</code>)의 누적 보상을 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>각 슬롯머신의 추정 평균 보상 <code>Q(a)</code>를 점진적 평균 <code>Q(a) += (r - Q(a)) / N(a)</code>로 갱신</li>
+            <li>1,000스텝 동안 <code>ε=0</code>(탐욕), <code>ε=0.1</code>(균형), <code>ε=0.5</code>(과도한 탐험)의 누적 보상 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 대부분의 시드에서 <code>ε=0.1</code>이 순수 탐욕(<code>ε=0</code>)이나 과탐험(<code>ε=0.5</code>)보다 높은 누적 보상을 기록하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if random.random() &lt; eps: a = random.randrange(K)
+else: a = int(np.argmax(Q))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

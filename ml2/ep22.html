@@ -994,6 +994,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 에피소드 보상 리스트로부터 <strong>할인 반환값 <code>G_t = Σ γ^k R_{t+k+1}</code></strong>를 계산하고 <code>γ</code>에 따른 변화를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>보상 시퀀스 <code>rewards = [1, 0, 0, 0, 10]</code>에 대해 <code>γ = 0.0, 0.5, 0.9, 0.99</code>일 때의 <code>G_0</code> 계산</li>
+            <li>뒤에서 앞으로 누적하는 <code>O(T)</code> 역순 계산 방식(<code>G = r + gamma * G</code>)으로 구현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>γ=0.0</code>이면 <code>G_0=1.0</code>(근시안), <code>γ=0.9</code>이면 <code>G_0 = 1 + 0.9^4×10 = 7.561</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>G = 0.0
+for r in reversed(rewards):
+    G = r + gamma * G</pre>
+          </details>
+        </div>
       </div>
     </details>
 

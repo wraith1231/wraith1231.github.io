@@ -91,6 +91,21 @@
           <li><strong>공통 난수(CRN, Common Random Numbers)</strong>: 두 대안 A와 B를 비교할 때 <strong>똑같은 난수 시드(동일한 난수열)</strong>를 사용해 우연에 의한 변동(분산)을 줄이고 공정하게 비교하는 분산 감소 기법.</li>
           <li><strong>민감도 분석(Sensitivity Analysis)</strong>: 입력 변수나 파라미터를 조금씩 변화시킬 때 시뮬레이션 출력 결과가 얼마나 민감하게 변하는지 파악하는 분석.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>공통 난수(CRN: Common Random Numbers)</strong> 기법으로 1창구 vs 2창구 시뮬레이션을 비교해 분산 감소 효과를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>두 대안(A: 1창구, B: 2창구)에 서로 다른 시드를 쓸 때와 <strong>같은 난수 시드(CRN)</strong>를 쓸 때를 30회 반복 비교</li>
+            <li>성능 차이 <code>Δ = avgwt(A) - avgwt(B)</code>의 30회 표본 표준편차를 독립 난수 vs CRN으로 비교 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> CRN을 적용했을 때 <code>Δ</code>의 표준편차가 독립 난수 사용 시보다 뚜렷하게 작아지면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for rep in range(30):
+    seed = 1000 + rep
+    diff_crn.append(run_sim(k=1, seed=seed) - run_sim(k=2, seed=seed))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

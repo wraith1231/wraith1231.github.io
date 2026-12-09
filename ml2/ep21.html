@@ -1127,6 +1127,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 트랜스포머의 심장인 <strong>Scaled Dot-Product Self-Attention</strong>과 <strong>사인·코사인 위치 인코딩(PE)</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V</code> 구현 (디코더용 상삼각 Causal Mask 옵션 포함)</li>
+            <li><code>sqrt(d_k)</code>로 나눴을 때와 안 나눴을 때 <code>d_k=64</code>에서 Softmax 분포의 엔트로피(쏠림 정도) 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> Causal Mask 적용 시 미래 토큰(<code>j > i</code>)의 어텐션 가중치가 정확히 <code>0.0</code>이 되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>scores = (Q @ K.T) / np.sqrt(Q.shape[-1])
+if causal: scores = np.where(np.triu(np.ones_like(scores), 1), -1e9, scores)
+W = softmax(scores, axis=-1); out = W @ V</pre>
+          </details>
+        </div>
       </div>
     </details>
 

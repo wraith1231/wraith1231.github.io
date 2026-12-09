@@ -935,6 +935,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 30분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 자동미분 없이 NumPy만으로 <strong>2층 MLP 순전파 + 오차 역전파(Backpropagation)</strong>를 직접 짜서 XOR을 학습시켜 보세요.</p>
+          <ul class="practice-box-list">
+            <li>순전파(<code>Z1→A1→Z2→A2</code>)와 역전파(<code>dZ2→dW2→dZ1→dW1</code>)를 연쇄법칙으로 직접 구현</li>
+            <li>수치 미분(<code>(L(w+ε)-L(w-ε))/(2ε)</code>)으로 구한 기울기와 해석적 역전파 기울기를 비교(Gradient Check)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 수치 미분과 역전파 기울기의 상대 오차가 <code>1e-6</code> 이하이고, 5,000 에포크 내에 XOR 손실이 <code>0.05</code> 미만으로 떨어지면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>dZ2 = A2 - y; dW2 = A1.T @ dZ2 / N
+dZ1 = (dZ2 @ W2.T) * (A1 * (1 - A1))  # sigmoid
+dW1 = X.T @ dZ1 / N</pre>
+          </details>
+        </div>
       </div>
     </details>
 

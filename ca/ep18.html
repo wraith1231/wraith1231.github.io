@@ -106,6 +106,19 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (Python · 60분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 컴퓨터구조 전 범위 복습 겸, <strong>8개 명령어(LOAD/STORE/ADD/SUB/JMP/JZ/IN/OUT) + 직접사상 캐시</strong>가 붙은 미니 CPU 시뮬레이터를 완성해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>앞선 화들에서 만든 <code>PC/IR/MAR/MBR/AC</code> 인출·실행 사이클에 8비트 플래그(Z/S)와 직접사상 캐시 카운터를 연결</li>
+          <li>1부터 10까지 합을 구하는 미니 어셈블리 프로그램을 직접 작성해 돌려보고 총 클럭 수와 캐시 히트율 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> 프로그램 종료 시 <code>AC == 55</code>가 나오고, 루프 덕분에 캐시 히트율이 70% 이상 기록되면 컴퓨터구조 18화 완전 졸업!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>Fetch(PC-&gt;IR) -&gt; Decode -&gt; Execute(ALU+Flags) -&gt; Cache hit/miss count -&gt; Loop until HALT</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

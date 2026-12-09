@@ -108,6 +108,22 @@
           <li><strong>동시 사건(Simultaneous Event) 처리</strong>: 시각 6처럼 앞손님의 출발과 다음 손님의 도착이 정확히 같은 시각에 겹치면, <strong>출발(창구 비우기)을 먼저 처리</strong>해 새 손님이 대기 없이(대기시간 0) 바로 서비스를 시작한다.</li>
           <li><strong>유휴시간(Idle Time)</strong>: 내 도착시각이 앞손님 출발시각보다 늦으면, 그 차이만큼 창구가 비어 있던 유휴시간이 발생한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 주어진 도착간격·서비스시간 배열을 받아 <strong>단일창구 대기행렬 손계산 표(도착시각·서비스시작·출발시각·대기시간)</strong>를 자동 생성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>arr_intervals</code>와 <code>serv_times</code> 리스트로부터 고객별 <code>arr_t, start_t, dep_t, wait_t</code> 계산</li>
+            <li>도착시각과 이전 고객 출발시각이 같은 동시 사건(<code>arr_t == prev_dep_t</code>)에서 대기시간 0 처리 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>arr_t=[0, 2, 6, 7], serv=[4, 4, 3, 2]</code>일 때 3번 고객이 시각 6에 도착·즉시 시작(대기 0), 4번 고객이 시각 9 시작(대기 2)으로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>start_t = max(arr_t[i], prev_dep)
+dep_t   = start_t + serv[i]
+wait_t  = start_t - arr_t[i]
+prev_dep = dep_t</pre>
+          </details>
+        </div>
       </div>
     </details>
 

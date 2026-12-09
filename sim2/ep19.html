@@ -82,6 +82,20 @@
           <li><strong>혼합식 vs 승산식 합동법</strong>: 증분 <code>c ≠ 0</code>이면 <strong>혼합식 합동법</strong>(최대 주기 <code>m</code>까지 가능), 증분 <code>c = 0</code>이면 <strong>승산식 합동법</strong>(<code>X_i = a·X_{i-1} mod m</code>, 0을 포함할 수 없어 최대 주기 <code>m - 1</code> 이하).</li>
           <li><strong>주기(Period)</strong>: 초기 시드 <code>X_0</code>가 다시 나타날 때까지 생성되는 고유 난수의 개수. 상수 <code>a, c, m</code>을 잘못 선택하면 <code>m</code>이 커도 주기가 급격히 짧아져 난수 품질이 붕괴한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>선형합동법(LCG) <code>X_i = (a·X_{i-1} + c) mod m</code></strong>을 구현해 승산식(<code>c=0</code>)과 혼합식(<code>c>0</code>)의 주기를 측정해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>파라미터 <code>(a, c, m, seed)</code>를 받아 반복이 시작될 때까지의 실제 주기(Period)와 정규화 난수 <code>U_i = X_i / m</code> 출력</li>
+            <li><code>(a=5, c=3, m=16, X0=7)</code>(최대주기 16)과 <code>(a=4, c=0, m=16, X0=3)</code>(짧은 주기) 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(a=5, c=3, m=16, X0=7)</code>에서 <code>0..15</code>가 빠짐없이 한 번씩 등장해 정확히 주기 <code>16</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>x = (a * x + c) % m
+u = x / m</pre>
+          </details>
+        </div>
       </div>
     </details>
 

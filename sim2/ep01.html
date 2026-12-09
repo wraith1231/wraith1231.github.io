@@ -107,6 +107,22 @@
           <li><strong>대표적 결정적 모델 3종</strong>: 고정 이자율로 잔고를 계산하는 <code>저축문제 I</code>, 중력과 반발계수로 튀는 높이를 구하는 <code>공의 탄성문제</code>, 먹이와 천적 개체 수 변화를 계산하는 <code>포식자-피식자(prey-predator) 모델</code>.</li>
           <li><strong>시뮬레이션의 특징</strong>: 실제 건물이나 도시를 부수지 않고도 비용·위험 없이 다양한 조건을 반복 실험할 수 있는 모의실험 기법이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 결정적 시뮬레이션 대표 3종 중 <strong>저축 I (복리 시뮬레이션)</strong>과 <strong>포식자-피식자(Lotka-Volterra) 이산 모델</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>원금 <code>P</code>, 연이율 <code>r</code>, 기간 <code>N</code>년으로 매년 잔액을 출력하는 결정적 복리 함수 작성</li>
+            <li>토끼·여우 개체 수 갱신식을 50스텝 반복해 같은 초기값이면 몇 번을 돌려도 100% 동일한 궤적이 나옴을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 초기 원금 <code>1,000,000</code>원, 연 <code>5%</code>, <code>10</code>년 실행 시 <code>1,628,894.63</code>원이 매 실행마다 오차 없이 동일하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>bal = 1_000_000
+for yr in range(1, 11):
+    bal *= 1.05
+    print(yr, round(bal, 2))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

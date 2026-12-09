@@ -743,6 +743,20 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> DQN의 두 안정화 기법인 <strong>경험 리플레이 버퍼(ReplayBuffer)</strong>와 <strong>타깃 네트워크 주기적 동기화</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>collections.deque(maxlen=N)</code>으로 <code>push(s, a, r, s_next, done)</code> 및 <code>sample(batch_size)</code> 작성</li>
+            <li>매 <code>C</code>스텝마다 온라인 가중치를 타깃 가중치로 하드 복사(또는 <code>τ</code> 소프트 업데이트)하는 루프 구성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 버퍼에서 뽑은 미니배치가 시간 순서 상관없이 무작위로 섞여 나오고, <code>done=True</code>일 때 타깃이 <code>r</code>만 남으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>target = r + (1 - done) * gamma * np.max(q_target_next, axis=1)
+# hard sync: if step % C == 0: target_w = online_w.copy()</pre>
+          </details>
+        </div>
       </div>
     </details>
 

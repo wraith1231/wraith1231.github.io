@@ -816,6 +816,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>LSTM 단일 셀(망각·입력·출력 게이트 + 셀 상태)</strong>의 순전파를 NumPy로 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f_t, i_t, g_t, o_t</code> 4개 게이트 연산과 <code>c_t = f_t * c_{t-1} + i_t * g_t</code>, <code>h_t = o_t * tanh(c_t)</code> 구현</li>
+            <li>같은 입력·은닉 차원 <code>(D, H)</code>에서 LSTM과 GRU의 파라미터 수 비율(4:3)을 코드로 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>f_t ≈ 1, i_t ≈ 0</code>으로 설정했을 때 과거 셀 상태 <code>c_0</code>가 10스텝 뒤에도 손실 없이 그대로 유지되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>f = sigmoid(Wf @ z + bf); i = sigmoid(Wi @ z + bi)
+g = np.tanh(Wg @ z + bg); o = sigmoid(Wo @ z + bo)
+c = f * c_prev + i * g; h = o * np.tanh(c)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

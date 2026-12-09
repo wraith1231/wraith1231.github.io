@@ -801,6 +801,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>엔트로피·지니 불순도·정보 이득(IG)</strong> 계산 함수를 만들고, 최적 분할 특성/임계값을 찾는 1단계 결정 스텀프를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>entropy(y)</code>와 <code>gini(y)</code> 함수 작성</li>
+            <li>주어진 데이터에서 모든 후보 분할 중 정보 이득 <code>IG</code>가 최대인 분할 기준을 자동 선택하기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 한 클래스만 남은 순수 노드에서 엔트로피·지니 모두 <code>0.0</code>, 50:50 혼합 노드에서 엔트로피 <code>1.0</code>·지니 <code>0.5</code>가 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>p = np.bincount(y) / len(y); p = p[p &gt; 0]
+H = -np.sum(p * np.log2(p))
+G = 1.0 - np.sum(p ** 2)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -800,6 +800,20 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 부트스트랩 복원추출로 <strong>미니 배깅(Bagging) 분류기</strong>를 구현해 단일 결정트리와 분산(성능 편차)을 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>원본 데이터에서 복원추출(<code>np.random.choice(..., replace=True)</code>)로 <code>B=15</code>개 서브셋 생성</li>
+            <li>각 트리의 예측을 다수결 투표(Majority Voting)로 집계해 단일 트리 대비 테스트 정확도 편차 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 무작위 시드를 5번 바꿔 테스트했을 때 단일 트리보다 배깅 앙상블의 정확도 표준편차가 더 작으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>idx = np.random.choice(N, size=N, replace=True)
+# B개 모델 예측 preds (B, M) -&gt; 열별 최빈값 집계</pre>
+          </details>
+        </div>
       </div>
     </details>
 

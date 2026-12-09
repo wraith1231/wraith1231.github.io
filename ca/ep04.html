@@ -117,6 +117,20 @@
   <li><strong>1-주소 명령어 (단일 누산기 구조)</strong>: 오퍼랜드 주소 1개와 암묵적인 <strong>누산기(AC)</strong>를 사용한다 (<code>LOAD A</code>, <code>ADD B</code>, <code>STORE X</code>).</li>
   <li><strong>2-주소 / 3-주소 명령어 (다중 레지스터 구조)</strong>: 범용 레지스터(<code>R1, R2, R3</code> 등)를 활용해 짧은 프로그램 길이로 연산을 수행한다 (<code>ADD R1, R2</code> 또는 <code>ADD R1, R2, R3</code>).</li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 같은 수식 <code>X = (A + B) * (C - D)</code>를 <strong>0-주소(스택)</strong>와 <strong>1-주소(누산기 AC)</strong> 가상 머신으로 각각 실행해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>스택 머신: <code>PUSH, POP, ADD, SUB, MUL</code> 명령어 인터프리터 구현</li>
+          <li>누산기 머신: <code>LOAD, STORE, ADD, SUB, MUL</code> 명령어 인터프리터 구현</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>A=5, B=3, C=10, D=4</code>일 때 두 머신 모두 최종 <code>X = 48</code>을 출력하고 명령어 개수를 비교할 수 있으면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre># 0-주소: PUSH A, PUSH B, ADD, PUSH C, PUSH D, SUB, MUL, POP X
+# 1-주소: LOAD C, SUB D, STORE T, LOAD A, ADD B, MUL T, STORE X</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

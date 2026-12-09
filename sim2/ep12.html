@@ -84,6 +84,20 @@
           <li><strong>고정시간 증가법(Fixed-Increment)</strong>: 시계를 매번 일정한 간격(<code>tstep</code>)만큼 째깍째깍 밀면서 상태를 검사하는 방식. 구현은 쉽지만 빈 시간에 연산을 낭비하고 동시 사건 순서가 뭉개질 수 있다.</li>
           <li><strong>가변시간 증가법 / 사건중심법(Next-Event Time Advance)</strong>: 아무 일도 없는 빈 시간은 건너뛰고, <strong>다음 사건이 실제로 발생하는 시각으로 시계를 한 번에 점프</strong>하는 방식. 정확도가 높고 불필요한 계산이 없다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 비교 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>고정시간 증가법(Fixed-Increment) vs 가변시간/사건중심법(Next-Event)</strong>의 장단점과 적용 상황을 백지에 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>시간 진행 방식, 빈 시간대(사건 없는 구간) 처리 효율, 구현 난이도 3가지 기준으로 표 비교</li>
+            <li>이산 시스템·연속 시스템·혼합 시스템 각각의 현실 예시 1개씩 적기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ‘사건이 드문 시스템에서 고정시간 증가법이 왜 비효율적인지’와 ‘가변시간법이 시계를 다음 사건 시각으로 점프시키는 원리’를 설명하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>고정시간: t += Δt (구현 단순, Δt 작으면 낭비·크면 정밀도 저하)
+가변시간: t = min(tne) (사건 시점으로 즉시 점프, 정밀·효율적)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

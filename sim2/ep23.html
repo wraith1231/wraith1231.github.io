@@ -89,6 +89,21 @@
           <li><strong>확률변수 발생 4대 기법 총비교</strong>: ① <code>역변환법</code>(누적분포 역함수 <code>x = F⁻¹(U)</code> 직접 계산), ② <code>합성법(Composition)</code>(복잡한 분포를 여러 단순 분포의 가중 합으로 나누어 선택 후 생성), ③ <code>결합법/회선법(Convolution)</code>(독립 확률변수 여러 개의 합으로 생성 — 예: 지수분포 k개 합=얼랑분포, 베르누이 n번 합=이항분포, 일양분포 12개 합-6=표준정규 근사), ④ <code>채택-기각법(Acceptance-Rejection)</code>(조건을 만족하는 후보만 채택하고 벗어나면 기각 후 재추출).</li>
           <li><strong>핵심 구분 키워드</strong>: 역함수 직접 계산 → <code>역변환법</code> / 여러 분포 중 가중치로 하나 선택 → <code>합성법</code> / 독립 변수들의 합 → <code>결합법(회선법)</code> / 조건 만족 여부로 버리고 다시 뽑기 → <code>채택-기각법</code>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>결합(회선) 기법(얼랑분포 = 지수분포 k개 합)</strong>과 <strong>채택-기각법(Acceptance-Rejection)</strong>을 각각 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>회선 기법: <code>k=3</code>개 지수분포 표본을 더해 평균 <code>k·m</code>인 얼랑(Erlang-3) 표본 생성</li>
+            <li>채택-기각법: 밀도 <code>f(x) = 2x</code>(<code>0≤x≤1</code>)를 상자 <code>[0,1]×[0,2]</code>에서 난수 쌍 <code>(x, y)</code>로 뽑아 <code>y ≤ 2x</code>일 때만 채택</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>f(x)=2x</code> 채택-기각 표본 10,000개의 평균이 이론 기댓값 <code>E[X] = 2/3 ≈ 0.6667</code> 근처로 나오고 채택률이 약 <code>50%</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>while True:
+    x, y = random.random(), 2.0 * random.random()
+    if y &lt;= 2.0 * x: return x</pre>
+          </details>
+        </div>
       </div>
     </details>
 

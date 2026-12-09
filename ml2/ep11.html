@@ -743,6 +743,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 단층 퍼셉트론으로 AND·OR·XOR을 학습시켜 보고, <strong>은닉층 1개(2뉴런)를 추가해 XOR을 해결</strong>해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>단층 퍼셉트론 가중치 갱신 규칙으로 AND/OR은 100% 수렴하고 XOR은 수렴 실패함을 코드로 확인</li>
+            <li>XOR을 <code>AND(OR(x1, x2), NAND(x1, x2))</code> 2층 퍼셉트론으로 구성해 4개 입력 모두 정답 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 입력 <code>(0,0)→0, (0,1)→1, (1,0)→1, (1,1)→0</code>이 2층 구조에서 100% 정확히 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>h1 = step(x1 + x2 - 0.5)   # OR
+h2 = step(-x1 - x2 + 1.5)  # NAND
+y  = step(h1 + h2 - 1.5)   # AND</pre>
+          </details>
+        </div>
       </div>
     </details>
 

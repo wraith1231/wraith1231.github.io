@@ -796,6 +796,20 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>바닐라 RNN 순전파(<code>h_t = tanh(W_xh x_t + W_hh h_{t-1} + b)</code>)</strong>와 <strong>그래디언트 클리핑</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>길이 <code>T=20</code> 시퀀스를 통과시키며 매 시점 은닉 상태 <code>h_t</code> 저장</li>
+            <li><code>W_hh</code>의 최대 고윳값이 <code>0.5</code>일 때(소실) vs <code>1.5</code>일 때(폭발) <code>W_hh^20</code>의 노름 변화를 출력하고 클리핑 적용</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 노름 임계치 <code>max_norm=5.0</code>으로 클리핑 시 폭발하던 기울기 노름이 정확히 <code>5.0</code> 이하로 제어되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>norm = np.linalg.norm(grad)
+if norm &gt; max_norm: grad = grad * (max_norm / norm)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

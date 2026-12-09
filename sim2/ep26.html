@@ -99,6 +99,19 @@
           <li><strong>3부 이산사건 핵심</strong>: 고정시간법 vs 가변시간(사건중심)법 / <code>tne[1]</code>(도착), <code>tne[2]</code>(출발, 빈 창구 시 무한대) / <code>arrive</code>(<code>marrvt</code>) vs <code>depart</code>(<code>mservt</code>).</li>
           <li><strong>4~5부 난수·검정·타당성 핵심</strong>: 전용언어 vs 범용언어 / 합동법 <code>X_i = (aX_{i-1}+c) mod m</code> / 카이제곱 <code>E=n/k, df=k-1</code> / 런·K-S 검정 / 역변환 <code>x = -m·ln(U)</code> · 합성·결합·채택기각 / <code>검증(코딩)</code> vs <code>타당성(현실)</code> · 워밍업 · CRN · OPNET(Riverbed).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (Python · 60분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 시뮬레이션 전 범위 복습 겸, <strong>직접 짠 LCG 난수기 → 역변환 지수분포 → 이산사건 대기행렬(M/M/1) → 카이제곱 검정 & M/M/1 이론값 비교</strong> 파이프라인을 완성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>random</code> 모듈 대신 직접 구현한 LCG로 <code>U[0,1)</code>을 생성하고 카이제곱 검정 통과 확인</li>
+            <li>그 난수로 역변환 지수분포를 만들어 이산사건 M/M/1 시뮬레이터를 돌리고, 워밍업(초기 10%) 제거 후 M/M/1 이론값 <code>W_q</code>와 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 카이제곱 검정 채택 + 워밍업 제거 후 실측 <code>W_q</code>가 이론값 <code>ρ²/(λ(1-ρ))</code>와 5% 이내 오차면 시뮬레이션 26화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>LCG -&gt; Chi2 Check -&gt; Inverse Expon -&gt; Discrete-Event M/M/1 (drop warmup) -&gt; Compare with M/M/1 theory</pre>
+          </details>
+        </div>
       </div>
     </details>
 

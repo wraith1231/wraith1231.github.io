@@ -88,6 +88,22 @@
           <li><strong>대기행렬 이론 (M/M/1)</strong>: 도착률 <code>λ</code>(단위 시간당 도착 수), 서비스율 <code>μ</code>(단위 시간당 처리 수)일 때, <strong>이용률(트래픽 밀도) <code>ρ = λ / μ</code></strong>.</li>
           <li><strong>시스템 안정 조건</strong>: 반드시 <strong><code>ρ &lt; 1</code> (즉 <code>λ &lt; μ</code>)</strong>이어야 대기열이 무한대로 발산하지 않고 안정 상태에 도달한다. 안정 상태에서 시스템 내 평균 고객 수는 <code>L = ρ / (1 - ρ)</code>다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>M/M/1 대기행렬 해석 공식(<code>ρ, L, L_q, W, W_q</code>)</strong> 계산기를 만들고, 시뮬레이션 실측값과 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>도착률 <code>λ</code>와 서비스율 <code>μ</code>를 입력받아 <code>ρ=λ/μ</code>가 <code>1</code> 이상이면 불안정 경고 출력</li>
+            <li><code>L_q = ρ²/(1-ρ)</code>, <code>W_q = L_q / λ</code>, <code>W = 1/(μ-λ)</code> 계산 후 7화 시뮬레이션 결과와 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>λ=0.2, μ=0.25</code>(<code>ρ=0.8</code>)일 때 <code>L_q=3.2</code>명, <code>W_q=16.0</code>분, <code>W=20.0</code>분이 정확히 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>rho = lam / mu
+assert rho &lt; 1, &#x27;Unstable queue!&#x27;
+Lq = (rho ** 2) / (1 - rho)
+Wq = Lq / lam; W = 1 / (mu - lam)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

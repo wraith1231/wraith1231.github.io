@@ -115,6 +115,21 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 제어기억장치 ROM의 <strong>단어 수(주소 공간) 확장 시 필요한 CAR·MUX·ROM 전체 비트 수 변화</strong>를 계산하는 계산기를 구현해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>현재 ROM 규격(예: <code>64×26</code>)에서 단어 수를 <code>N</code>배(예: <code>256</code>단어)로 확장할 때 추가되는 주소 비트 수 <code>Δaddr</code> 계산</li>
+          <li>분기 주소 필드 확장에 따른 새 제어단어 폭 및 새 ROM 규격(예: <code>256×28</code>) 자동 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>64×26</code>을 <code>256</code>단어로 확장 시 주소 비트 <code>6→8(+2비트)</code>, 새 규격 <code>256×28</code>이 출력되면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>old_addr = int(math.log2(old_words))
+new_addr = int(math.log2(new_words))
+new_width = old_width + (new_addr - old_addr)</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

@@ -94,6 +94,22 @@
           <li><strong>단일창구 vs 복수창구 코드 차이</strong>: 단일창구는 잔여 서비스 시간 변수 <code>tpump</code> 1개만 쓰지만, 복수창구(2개)는 배열 <code>tpump(1)</code>, <code>tpump(2)</code>(또는 <code>tpump[i]</code>)로 각 창구를 관리하며 <code>while i &lt; 2</code> 반복문으로 빈 창구를 순회 검사한다.</li>
           <li><strong>창구 배정 규칙</strong>: <code>tpump(i) &lt;= 0</code>인 빈 창구를 발견하면 대기열(<code>queue &gt; 0</code>)에서 손님 1명을 꺼내 <code>queue = queue - 1</code> 하고 새 서비스 시간을 <code>tpump(i)</code>에 배정한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 단일 변수 <code>tpump</code>를 배열 <strong><code>tpump[0..k-1]</code></strong>로 확장해 <strong>복수창구(k=2, 3) 대기행렬 시뮬레이터</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>매 스텝마다 <code>i = 0..k-1</code>을 순회하며 비어있는 창구(<code>tpump[i] <= 0</code>)에 대기 손님 배정</li>
+            <li>동일 도착률에서 창구 수 <code>k=1</code> vs <code>k=2</code>일 때 <code>avgwt</code> 감소폭과 창구별 이용률 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>k=1</code>에서 대기열이 폭주하던 도착률(<code>ρ > 1</code>)이 <code>k=2</code>로 늘렸을 때 안정화되고 <code>avgwt</code>가 급감하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for i in range(k):
+    if tpump[i] &lt;= 0 and queue &gt; 0:
+        queue -= 1; tpump[i] = service_time()
+    if tpump[i] &gt; 0: tpump[i] -= tstep</pre>
+          </details>
+        </div>
       </div>
     </details>
 

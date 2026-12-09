@@ -1039,6 +1039,21 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>SGD · Momentum · Adam</strong> 옵티마이저 3종과 <strong>Inverted Dropout</strong>을 직접 구현해 수렴 속도를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>Rosenbrock 함수 또는 타원형 2차 함수 <code>f(x,y)=x²+20y²</code>에서 3종 옵티마이저의 50스텝 수렴 궤적 비교</li>
+            <li>학습 시 <code>mask = (rand > p) / (1 - p)</code>를 적용하고 추론 시 그대로 통과시키는 Inverted Dropout 작성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> Momentum/Adam이 일반 SGD보다 진동이 적고 빠르게 최솟값에 도달하며, Dropout 적용 후 기댓값이 유지되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>m = b1*m + (1-b1)*g; v = b2*v + (1-b2)*(g**2)
+m_hat = m / (1 - b1**t); v_hat = v / (1 - b2**t)
+w -= lr * m_hat / (np.sqrt(v_hat) + 1e-8)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -1383,6 +1383,19 @@
           <li>l</li>
           <li>></li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (Python · 60분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 머신러닝 전 범위 복습 겸, <strong>NumPy만으로 미니 ML 파이프라인(표준화 → PCA → 2층 MLP 역전파 → 혼동행렬/F1 평가)</strong>을 한 파일로 완성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>앞선 화들에서 만든 표준화·PCA·2층 MLP·혼동행렬 함수를 하나의 스크립트에 연결하기</li>
+            <li>학습/검증 데이터를 8:2로 나누고, 정규화(L2 또는 조기 종료) 적용 전/후 검증 F1-Score 비교하기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 외부 ML 프레임워크 없이 NumPy만으로 전처리→차원축소→학습→평가까지 오류 없이 완주하면 머신러닝 26화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>X_std -&gt; PCA(k) -&gt; train/val split -&gt; MLP(backprop + L2) -&gt; confusion_matrix &amp; F1</pre>
+          </details>
+        </div>
       </div>
     </details>
 

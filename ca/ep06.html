@@ -116,6 +116,21 @@
     </ul>
   </li>
 </ul>
+      <div class="practice-box">
+        <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+        <p class="practice-box-goal"><strong>목표:</strong> 메모리 맵 딕셔너리와 <code>PC, R1, XR</code> 값을 받아 <strong>7가지 주소지정방식의 유효주소(EA)와 적재값(AC)</strong>을 자동 계산해 보세요.</p>
+        <ul class="practice-box-list">
+          <li>즉치(Immediate)·직접(Direct)·간접(Indirect)·레지스터·레지스터간접·상대(PC+addr)·인덱스(XR+addr) 7종 구현</li>
+          <li>주어진 메모리 맵과 명령어 주소 필드 <code>addr</code>에 대해 7개 방식의 <code>(EA, AC)</code> 표를 한 번에 출력</li>
+        </ul>
+        <p class="practice-box-check"><strong>자가 검증:</strong> <code>PC=200(인출 후 201), XR=100, addr=500, M[500]=800, M[800]=300</code>일 때 직접은 <code>(500, 800)</code>, 간접은 <code>(800, 300)</code>, 상대는 <code>EA=701</code>이 나오면 통과!</p>
+        <details class="practice-hint">
+          <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+          <pre>ea_direct   = addr;       ac_direct   = mem[addr]
+ea_indirect = mem[addr];  ac_indirect = mem[ea_indirect]
+ea_relative = pc_next + addr</pre>
+        </details>
+      </div>
     </section>
 
     <section class="quiz-section" id="quiz">

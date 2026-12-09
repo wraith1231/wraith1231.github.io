@@ -97,6 +97,20 @@
           <li><strong>복수창구 출력표 역산 핵심 4규칙</strong>: ① <code>totque(t) = totque(t-1) + queue(t)</code>이므로 빈 <code>queue(t)</code>는 누적대기 차이로 역산한다. ② <code>totarr</code>가 1 증가한 시각이 새 손님 도착 시각이다. ③ <code>tpump(i)</code>가 0에서 양수(예: 5)로 뛴 시각에 창구 i에 손님이 투입되었고 그 값이 서비스 시간이다. ④ 매 스텝마다 사용 중인 <code>tpump(i)</code>는 <code>tstep</code>만큼 줄어든다.</li>
           <li><strong>평균 지표 역산</strong>: 출력표 마지막 행의 <code>totque</code>, <code>totarr</code>, <code>tlimit</code>만 알면 <code>aveque = totque / (tlimit / tstep)</code>와 <code>avgwt = totque / totarr</code>를 즉시 계산할 수 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 출력표 빈칸 역산 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 복수창구 시뮬레이션 출력표에서 <strong><code>totque, queue, totarr, tpump[0], tpump[1]</code> 관계식</strong>으로 빈칸을 역산하고 9화 코드로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>Δtotque = 현재 queue</code>, <code>Δtotarr ∈ {0, 1}</code>, <code>빈 창구 수</code> 제약으로 임의의 3행 빈칸을 손으로 복원</li>
+            <li>9화 시뮬레이터로 5스텝짜리 미니 출력표를 뽑아 중간 3칸을 가린 뒤 직접 역산 테스트</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 도착·배정·감소·누적 4단계를 정확한 순서로 역추적해 가린 3칸을 오차 없이 복원하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>핵심 불변식: totque(t) = totque(t-1) + queue(t)
+창구가 비면 즉시 queue -= 1 되고 tpump[i]에 새 서비스 시간 할당</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -100,6 +100,21 @@
           <li><strong>일양분포 난수 U[0, 1)</strong>: 0 이상 1 미만 구간에서 어느 숫자나 똑같은 확률로 균등하게 뽑히는 컴퓨터의 기본 주사위. 모든 확률적 시뮬레이션의 출발점이다.</li>
           <li><strong>이산 확률변수 vs 연속 확률변수</strong>: 0명, 1명, 2명처럼 딱딱 끊어져 셀 수 있는 값은 <code>이산 확률변수</code>, 시간(1.37분)·온도·거리처럼 소수점으로 끊김 없이 이어지는 값은 <code>연속 확률변수</code>다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 일양분포 난수 <code>U ~ [0, 1)</code>을 이용해 <strong>확률적 저축 II (변동 이자율)</strong>를 1,000회 반복 실행하고 평균·최소·최대 잔액을 구해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>매년 이자율이 <code>U[0,1)</code> 구간에 따라 <code>2% / 5% / 8%</code> 중 하나로 확률 결정되도록 구현</li>
+            <li>시드(<code>random.seed</code>)를 고정했을 때와 안 했을 때의 결과 재현성 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 시드 고정 시 완전히 같은 결과가 재현되고, 1,000회 반복 평균 잔액이 기댓값 이자율 <code>5%</code> 복리 결과 근처에 모이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>u = random.random()
+r = 0.02 if u &lt; 0.3 else (0.05 if u &lt; 0.7 else 0.08)
+bal *= (1 + r)</pre>
+          </details>
+        </div>
       </div>
     </details>
 
