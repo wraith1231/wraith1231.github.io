@@ -130,12 +130,12 @@
     window.QUIZ_POOL = [
   {
     "source": "2018-2 기말 기출 (40~41번 통합)",
-    "stemHtml": "2차원 난수 50,000개로 1/4원 면적 <code>A = π/4</code>를 구하는 몬테칼로 알고리즘에서 <code>while i <= limit</code> 후 <code>s = count / limit</code>, <code>s = s * 4</code>를 수행할 때, <strong>50,000을 담는 변수</strong>와 <strong>면적 A를 구하는 식</strong>은?",
+    "stemHtml": "2차원 난수 50,000개로 1/4원 면적 <code>A = π/4</code>를 구하는 몬테칼로 알고리즘에서 <code>while i &lt;= limit</code> 후 <code>s = count / limit</code>, <code>s = s * 4</code>를 수행할 때, <strong>50,000을 담는 변수</strong>와 <strong>면적 A를 구하는 식</strong>은?",
     "choices": [
-      "<code>U</code>, <code>s = s * 4</code>",
-      "<code>limit</code>, <code>s = count / limit</code>",
-      "<code>count</code>, <code>s = count / limit</code>",
-      "<code>s</code>, <code>x = U</code>"
+      "U, s = s * 4",
+      "limit, s = count / limit",
+      "count, s = count / limit",
+      "s, x = U"
     ],
     "answer": 1,
     "okMsg": "총 시행 횟수 = limit (50,000), 1/4원 면적 A = count / limit, π = 4 * A!",
@@ -144,7 +144,7 @@
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?<pre class=\"code-snippet\">long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}</pre>",
+    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?&lt;pre class=\"code-snippet\"&gt;long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}&lt;/pre&gt;",
     "choices": [
       "25,000개",
       "50,000개",
@@ -158,7 +158,7 @@
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?<pre class=\"code-snippet\">double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;</pre>",
+    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;&lt;/pre&gt;",
     "choices": [
       "a = 0.7855,  pi = 3.1420",
       "a = 0.7855,  pi = 1.5710",
@@ -202,10 +202,10 @@
     "source": "[워크북·빈칸] 5강 보강",
     "stemHtml": "시뮬레이션 모델의 분류 기준과 대표 예시에 관한 빈칸 채우기로 <strong>옳은</strong> 것은?<br><br>\"시간의 흐름과 무관하게 특정 시점의 시스템이나 면적을 확률적으로 추정하는 몬테칼로 원주율 모델은 ( 가 ) 모델이며, 고객의 도착·출발 시점에만 상태변수가 불연속적으로 변하는 대기행렬 모델은 ( 나 ) 모델이다.\"",
     "choices": [
-      "(가) 동적·연속 &nbsp;/&nbsp; (나) 정적·결정적",
-      "(가) 결정적·이산 &nbsp;/&nbsp; (나) 정적·연속",
-      "(가) 물리적·동적 &nbsp;/&nbsp; (나) 수리적·연속",
-      "(가) 정적·확률적 &nbsp;/&nbsp; (나) 동적·이산"
+      "(가) 동적·연속  /  (나) 정적·결정적",
+      "(가) 결정적·이산  /  (나) 정적·연속",
+      "(가) 물리적·동적  /  (나) 수리적·연속",
+      "(가) 정적·확률적  /  (나) 동적·이산"
     ],
     "answer": 3,
     "okMsg": "몬테칼로 π = 정적·확률적, 대기행렬 = 동적·이산!",
@@ -215,10 +215,10 @@
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "몬테카를로 시뮬레이션으로 원주율 <code>π</code>를 추정하기 위해 단위 정사각형 <code>[0, 1] × [0, 1]</code> 안에 독립 일양난수 쌍 <code>(U_1, U_2)</code>를 <code>1,000</code>개 생성했다. 사분원 내부 조건 <code>U_1² + U_2² ≤ 1</code>을 만족한 점이 <code>785</code>개였을 때, 추정된 원주율 <code>π̂</code>는?",
     "choices": [
-      "<code>2.85</code>",
-      "<code>3.10</code>",
-      "<code>3.24</code>",
-      "<code>3.14</code>"
+      "2.85",
+      "3.10",
+      "3.24",
+      "3.14"
     ],
     "answer": 3,
     "okMsg": "사분원 면적 π/4 ≈ 785/1000 = 0.785 → π̂ = 4 × 0.785 = 3.14!",
@@ -256,9 +256,9 @@
     "stemHtml": "몬테칼로 <code>π</code> 추정 코드에서 개발자가 실수로 <code>x</code>와 <code>y</code>를 독립 난수로 뽑지 않고, 같은 난수 <code>u = rand()</code>를 <code>x = u; y = u;</code>로 대입한 뒤 <code>x² + y² ≤ 1</code> 비율에 4를 곱했다. 표본 수 <code>N → ∞</code>일 때 이 코드의 출력은 어떤 값으로 수렴하는가?",
     "choices": [
       "4 / √2 = 2√2 ≈ 2.828에 수렴한다.",
-      "정상적으로 π ≈ 3.1416에 수렴한다.",
-      "2.0에 수렴한다.",
-      "4.0에 수렴한다."
+      "표본 수가 충분히 크므로 정상적으로 원주율 π ≈ 3.1416에 수렴한다.",
+      "대각선 위의 점만 추출되므로 단위원 면적의 절반인 2.0에 수렴한다.",
+      "모든 점 (u, u)가 단위원 내부에 포함되므로 상수 4.0에 수렴한다."
     ],
     "answer": 0,
     "okMsg": "x = y = u이면 2u² ≤ 1 ⇔ u ≤ 1/√2 이므로 비율이 1/√2가 되어 4 × (1/√2) = 2√2 ≈ 2.828로 잘못 수렴합니다!",

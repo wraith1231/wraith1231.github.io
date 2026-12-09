@@ -215,10 +215,10 @@
     "source": "2017-2 기말 기출 (46번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>평균 대기행렬의 길이(<code>aveque</code>)</strong>를 구하는 공식으로 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 3,
     "okMsg": "평균 대기행렬 길이 = 누적 대기열(totque) / 총 시간 스텝 수(tlimit / tstep)!",
@@ -229,10 +229,10 @@
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
     "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
@@ -243,10 +243,10 @@
     "source": "2017-2 기말 기출 (48번)",
     "stemHtml": "단일 창구 대기행렬 알고리즘에서 <strong>봉사창구를 2개로 늘리려고 한다.</strong> 다음 중 직접 관련되어 알고리즘에서 수정(배열화)되는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>tpump</code>",
-      "<code>totarr</code>"
+      "queue",
+      "totque",
+      "tpump",
+      "totarr"
     ],
     "answer": 2,
     "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)로 배열화!",
@@ -257,10 +257,10 @@
     "source": "2019-2 기말 기출 (49번)",
     "stemHtml": "대기행렬 시뮬레이션 코드에서 <strong>평균 대기행렬 길이</strong>를 저장하는 변수는?",
     "choices": [
-      "<code>aveque</code>",
-      "<code>queue</code>",
-      "<code>prarr</code>",
-      "<code>tpump</code>"
+      "aveque",
+      "queue",
+      "prarr",
+      "tpump"
     ],
     "answer": 0,
     "okMsg": "aveque = average queue length!",
@@ -271,10 +271,10 @@
     "source": "2019-2 기말 기출 (48번)",
     "stemHtml": "<code>call poissn(seed, mean, p)</code>와 <code>tpump(i) = p</code>에서 <strong>현재 봉사하려는 고객의 봉사시간</strong>을 구해 담는 변수는?",
     "choices": [
-      "<code>p</code>",
-      "<code>queue</code>",
-      "<code>prarr</code>",
-      "<code>totque</code>"
+      "p",
+      "queue",
+      "prarr",
+      "totque"
     ],
     "answer": 0,
     "okMsg": "포아송 함수가 생성해 돌려주는 봉사시간 변수 = p!",
@@ -285,10 +285,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
     "choices": [
-      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
-      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
-      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
-      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+      "aveque = 0.4, avgwt = 2.0",
+      "aveque = 2.0, avgwt = 0.4",
+      "aveque = 4.0, avgwt = 0.5",
+      "aveque = 0.2, avgwt = 5.0"
     ],
     "answer": 0,
     "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
@@ -297,26 +297,26 @@
   },
   {
     "source": "5강 핵심 예상",
-    "stemHtml": "도착률 λ가 봉사율 μ보다 커서 <strong>λ > μ</strong>인 단일 창구 대기행렬을 장시간 시뮬레이션하면 어떤 현상이 발생하는가?",
+    "stemHtml": "도착률 λ가 봉사율 μ보다 커서 <strong>λ &gt; μ</strong>인 단일 창구 대기행렬을 장시간 시뮬레이션하면 어떤 현상이 발생하는가?",
     "choices": [
       "대기열 길이와 대기시간이 끝없이 발산(폭증)한다.",
-      "대기열 길이가 항상 0으로 유지된다.",
-      "봉사 창구 유휴율이 100%가 된다.",
-      "평균 대기시간이 음수가 된다."
+      "도착 고객이 즉시 분산 처리되어 대기열 길이가 0 부근으로 유지된다.",
+      "창구 처리 속도가 한계에 도달해 창구 유휴율이 100%에 수렴한다.",
+      "초과 도착분이 누적 차감되면서 평균 대기시간이 음수 영역으로 이동한다."
     ],
     "answer": 0,
     "okMsg": "도착률 > 처리율이면 시스템 불안정(대기열 무한 폭증)!",
-    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ < μ</code>(교통밀도 <code>ρ = λ/μ < 1</code>)입니다.",
+    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ &lt; μ</code>(교통밀도 <code>ρ = λ/μ &lt; 1</code>)입니다.",
     "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
-    "stemHtml": "단일 창구 알고리즘의 <code>while time < tlimit</code> 루프에서 <code>arrive = 0</code>을 매 스텝 초기에 초기화하는 이유는?",
+    "stemHtml": "단일 창구 알고리즘의 <code>while time &lt; tlimit</code> 루프에서 <code>arrive = 0</code>을 매 스텝 초기에 초기화하는 이유는?",
     "choices": [
-      "직전 시간 스텝의 도착 기록이 다음 스텝으로 잘못 이어져 중복 가산되는 것을 막기 위해서다.",
-      "총 도착 고객 수 <code>totarr</code>를 0으로 리셋하기 위해서다.",
-      "대기열 <code>queue</code>를 매분 비우기 위해서다.",
-      "창구 봉사시간을 초기화하기 위해서다."
+      "직전 스텝의 도착 기록이 다음 스텝으로 이어져 중복 가산되는 것을 막기 위해서다.",
+      "매 시간 스텝마다 누적 총 도착 고객 수 변수 totarr를 0으로 다시 초기화하기 위해서다.",
+      "현재 대기열에 쌓여 있는 대기 인원 queue를 매 분마다 비워 오버플로를 방지하기 위해서다.",
+      "창구에서 진행 중인 고객의 남은 봉사시간을 매 스텝 시작 시점에 초기화하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "arrive는 '현재 스텝 도착 여부(0 또는 1)' 플래그이므로 매 스텝 0으로 초기화!",
@@ -341,10 +341,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
     "choices": [
-      "<code>L_q = λ · W_q</code>",
-      "<code>L_q = λ / W_q</code>",
-      "<code>W_q = λ · L_q</code>",
-      "<code>L_q = λ + W_q</code>"
+      "L_q = λ · W_q",
+      "L_q = λ / W_q",
+      "W_q = λ · L_q",
+      "L_q = λ + W_q"
     ],
     "answer": 0,
     "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
@@ -355,9 +355,9 @@
     "source": "[하·이론] EP.05 보강",
     "stemHtml": "대기행렬의 4대 성능지표 <code>L, L<sub>q</sub>, W, W<sub>q</sub></code>의 의미 연결이 <strong>올바른</strong> 것은?",
     "choices": [
-      "L: 대기열 평균 고객 수, L<sub>q</sub>: 시스템 내 평균 고객 수",
-      "W: 시스템 내 평균 체류시간(대기+봉사), W<sub>q</sub>: 대기열 평균 대기시간",
-      "W: 평균 봉사시간, W<sub>q</sub>: 시스템 내 평균 체류시간",
+      "L: 대기열 평균 고객 수, Lq: 시스템 내 평균 고객 수",
+      "W: 시스템 내 평균 체류시간(대기+봉사), Wq: 대기열 평균 대기시간",
+      "W: 평균 봉사시간, Wq: 시스템 내 평균 체류시간",
       "L: 창구 평균 유휴시간, W: 총 도착 고객 수"
     ],
     "answer": 1,
@@ -368,10 +368,10 @@
     "source": "[하·이론] EP.05 보강",
     "stemHtml": "평균 봉사율이 <code>μ</code>인 대기행렬 시스템에서 시스템 내 평균 체류시간 <code>W</code>와 평균 대기시간 <code>W<sub>q</sub></code> 사이의 관계식은?",
     "choices": [
-      "W = W<sub>q</sub> + 1 / μ",
-      "W = W<sub>q</sub> + μ",
-      "W = W<sub>q</sub> - 1 / μ",
-      "W = W<sub>q</sub> × μ"
+      "W = Wq + 1 / μ",
+      "W = Wq + μ",
+      "W = Wq - 1 / μ",
+      "W = Wq × μ"
     ],
     "answer": 0,
     "okMsg": "총 체류시간(W) = 대기시간(Wq) + 평균 봉사시간(1/μ) 입니다!",
@@ -433,10 +433,10 @@
     "source": "[중·응용] EP.05 응용",
     "stemHtml": "도착률 <code>λ = 3</code>명/시간, 봉사율 <code>μ = 6</code>명/시간인 M/M/1 시스템의 평균 대기열 길이 <code>L<sub>q</sub></code>와 평균 대기시간 <code>W<sub>q</sub></code>는?",
     "choices": [
-      "L<sub>q</sub> = 0.25명, W<sub>q</sub> = 5분",
-      "L<sub>q</sub> = 1.0명, W<sub>q</sub> = 20분",
-      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 20분",
-      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 10분"
+      "Lq = 0.25명, Wq = 5분",
+      "Lq = 1.0명, Wq = 20분",
+      "Lq = 0.5명, Wq = 20분",
+      "Lq = 0.5명, Wq = 10분"
     ],
     "answer": 3,
     "okMsg": "ρ = 0.5 → Lq = 0.25 / 0.5 = 0.5명, Wq = 0.5 / 3시간 = 10분입니다!",
@@ -472,10 +472,10 @@
     "source": "[상·심화] EP.05 심화",
     "stemHtml": "빈 시스템(초기 고객 0명, 유휴 상태)에서 출발하는 단일 창구 시뮬레이션을 매우 짧은 시간(<code>tlimit</code> 작음)만 실행해 정상상태 평균 대기열 <code>aveque</code>를 추정할 때 나타나는 대표적 편향과 해결책은?",
     "choices": [
-      "초기 상태는 짧은 실행에서도 평균에 전혀 영향을 주지 않는다.",
-      "초기 빈 상태의 영향으로 정상상태보다 항상 과대추정되므로, 실행 시간을 최대한 줄여야 한다.",
-      "초기 빈 상태의 영향(과도상태 편향)으로 정상상태보다 과소추정되므로, 워밍업(Warm-up) 구간을 제거하거나 실행 시간을 충분히 늘려야 한다.",
-      "시드를 0으로 바꾸면 과도상태가 즉시 사라진다."
+      "초기 빈 상태는 짧은 실행에서도 통계에 영향을 주지 않으므로 추가 조치가 필요 없다.",
+      "초기 빈 상태 영향으로 정상상태보다 과대 추정되므로 실행 시간 tlimit을 더 줄여야 한다.",
+      "초기 과도상태 편향으로 과소 추정되므로 워밍업 구간을 제거하거나 실행 시간을 늘려야 한다.",
+      "난수 시드를 0으로 초기화해 반복 실행하면 초기 과도상태 편향이 자동으로 상쇄된다."
     ],
     "answer": 2,
     "okMsg": "빈 시스템에서 시작하면 초반의 낮은 혼잡도가 평균을 끌어내리므로 워밍업 구간 제거가 필요합니다!",

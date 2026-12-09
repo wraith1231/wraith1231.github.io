@@ -126,10 +126,10 @@
     "source": "2019-2 기말 기출 (58번)",
     "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 도착시간 간격</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>marrvt</code>",
-      "<code>mservt</code>",
-      "<code>totarr</code>",
-      "<code>numcus</code>"
+      "marrvt",
+      "mservt",
+      "totarr",
+      "numcus"
     ],
     "answer": 0,
     "okMsg": "marrvt = mean inter-arrival time (평균 도착시간 간격)!",
@@ -140,10 +140,10 @@
     "source": "2019-2 기말 기출 (59번)",
     "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 봉사시간</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>marrvt</code>",
-      "<code>mservt</code>",
-      "<code>totarr</code>",
-      "<code>numcus</code>"
+      "marrvt",
+      "mservt",
+      "totarr",
+      "numcus"
     ],
     "answer": 1,
     "okMsg": "mservt = mean service time (평균 봉사시간)!",
@@ -168,10 +168,10 @@
     "source": "2018-2 기말 기출 (59번)",
     "stemHtml": "이산사건 시뮬레이션에서 <strong>현재 고객의 봉사시간을 구하려고 한다(<code>call expon(nseed, mservt, e_dep)</code>).</strong> 관계없는 변수는?",
     "choices": [
-      "<code>nseed</code>",
-      "<code>e_dep</code>",
-      "<code>marrvt</code>",
-      "<code>mservt</code>"
+      "nseed",
+      "e_dep",
+      "marrvt",
+      "mservt"
     ],
     "answer": 2,
     "okMsg": "marrvt는 도착 간격 평균이므로 봉사시간 계산과는 무관!",
@@ -182,10 +182,10 @@
     "source": "최종 모의고사 (2017-2 #59~60)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 간격 <code>e_arr</code>와 새 봉사시간 <code>e_dep</code>를 생성하는 호출문은 순서대로?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code> / <code>call expon(nseed, mservt, e_dep)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code> / <code>call expon(nseed, marrvt, e_dep)</code>",
-      "<code>call random(seed, marrvt, tne[1])</code> / <code>call random(nseed, mservt, tne[2])</code>",
-      "<code>call normal(seed, marrvt, e_arr)</code> / <code>call poissn(nseed, mservt, e_dep)</code>"
+      "call expon(seed, marrvt, e_arr) / call expon(nseed, mservt, e_dep)",
+      "call expon(seed, mservt, e_arr) / call expon(nseed, marrvt, e_dep)",
+      "call random(seed, marrvt, tne[1]) / call random(nseed, mservt, tne[2])",
+      "call normal(seed, marrvt, e_arr) / call poissn(nseed, mservt, e_dep)"
     ],
     "answer": 0,
     "okMsg": "도착간격은 marrvt → e_arr, 봉사시간은 mservt → e_dep!",
@@ -194,12 +194,12 @@
   },
   {
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (58/60번)",
-    "stemHtml": "이산사건 진행 방식 대기행렬 주 프로그램 <code>while (numcus < totarr) { call timing; if (next = 1) call arrive else call depart }</code>에서 <strong>시뮬레이션 종료조건으로 처리해야 할 총 고객 수</strong>를 나타내는 변수는?",
+    "stemHtml": "이산사건 진행 방식 대기행렬 주 프로그램 <code>while (numcus &lt; totarr) { call timing; if (next = 1) call arrive else call depart }</code>에서 <strong>시뮬레이션 종료조건으로 처리해야 할 총 고객 수</strong>를 나타내는 변수는?",
     "choices": [
-      "<code>totarr</code>",
-      "<code>timing</code>",
-      "<code>next</code>",
-      "<code>nseed</code>"
+      "totarr",
+      "timing",
+      "next",
+      "nseed"
     ],
     "answer": 0,
     "okMsg": "numcus < totarr → 총 목표 고객 수 = totarr!",
@@ -209,10 +209,10 @@
     "source": "2017-2 기말 기출 (59번)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 시각 <code>tne[1] = time + e_arr</code> 직전 빈칸에 들어갈 지수확률변수 생성 호출문은?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code>",
-      "<code>call expon(seed, marrvt, tne[1])</code>",
-      "<code>call expon(seed, mservt, tne[1])</code>"
+      "call expon(seed, marrvt, e_arr)",
+      "call expon(seed, mservt, e_arr)",
+      "call expon(seed, marrvt, tne[1])",
+      "call expon(seed, mservt, tne[1])"
     ],
     "answer": 0,
     "okMsg": "도착 간격 e_arr 생성 = 평균 도착간격 marrvt 전달 → call expon(seed, marrvt, e_arr)!",
@@ -223,10 +223,10 @@
     "source": "2017-2 기말 기출 (60번)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램의 <code>if (status = 0)</code> 블록 안에서 <code>tne[2] = time + e_dep</code> 직전 빈칸에 들어갈 봉사시간 생성 호출문은?",
     "choices": [
-      "<code>call expon(nseed, marrvt, tne[2])</code>",
-      "<code>call expon(nseed, mservt, tne[2])</code>",
-      "<code>call expon(nseed, marrvt, e_dep)</code>",
-      "<code>call expon(nseed, mservt, e_dep)</code>"
+      "call expon(nseed, marrvt, tne[2])",
+      "call expon(nseed, mservt, tne[2])",
+      "call expon(nseed, marrvt, e_dep)",
+      "call expon(nseed, mservt, e_dep)"
     ],
     "answer": 3,
     "okMsg": "봉사시간 e_dep 생성 = 평균 봉사시간 mservt 전달 → call expon(nseed, mservt, e_dep)!",
@@ -237,10 +237,10 @@
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "이산사건 시뮬레이션 주 프로그램에서 직전 사건 발생 시각을 저장하는 변수 <code>tlast</code>가 반드시 필요한 이유는?",
     "choices": [
-      "시뮬레이션 종료 후 총 고객 수를 역산하기 위해",
-      "현재 사건 시각과 직전 사건 시각의 차(<code>time - tlast</code>)를 구해 시간가중 통계 면적을 누적하기 위해",
-      "다음 도착 간격을 생성할 때 난수 시드(seed)로 대입하기 위해",
-      "대기열이 가득 찼을 때 고객을 강제 퇴장시키기 위해"
+      "시뮬레이션 종료 후 평균 대기시간으로부터 총 도착 고객 수를 역산하기 위해",
+      "경과 시간(time - tlast)을 구해 시간가중 통계 면적을 정확히 누적하기 위해",
+      "다음 고객의 지수분포 도착 간격을 생성할 때 난수 시드(seed)로 대입하기 위해",
+      "대기열이 최대 수용 인원에 도달했을 때 초과 고객을 강제 퇴장시키기 위해"
     ],
     "answer": 1,
     "okMsg": "time - tlast가 직전 상태가 유지된 시간 폭(Δt)이므로 시간가중 면적 계산에 필수입니다!",
@@ -251,10 +251,10 @@
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "이산사건 시뮬레이션 주 프로그램의 표준 실행 흐름 순서로 올바른 것은?",
     "choices": [
-      "<code>init</code> → <code>report</code> → <code>while (numcus &lt; totarr) { arrive/depart → timing }</code>",
-      "<code>timing</code> → <code>init</code> → <code>report</code> → <code>while (numcus &lt; totarr) { arrive/depart }</code>",
-      "<code>init</code> → <code>while (numcus &lt; totarr) { timing → arrive/depart }</code> → <code>report</code>",
-      "<code>while (numcus &lt; totarr) { init → timing → report }</code>"
+      "init → report → while (numcus < totarr) { arrive/depart → timing }",
+      "timing → init → report → while (numcus < totarr) { arrive/depart }",
+      "init → while (numcus < totarr) { timing → arrive/depart } → report",
+      "while (numcus < totarr) { init → timing → report }"
     ],
     "answer": 2,
     "okMsg": "초기화(init) → 반복(timing 후 사건 처리) → 최종 보고(report) 순서입니다!",

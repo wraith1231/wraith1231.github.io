@@ -68,10 +68,10 @@ window.QUIZ_POOL = [
     "source": "1강 핵심 예상",
     "stemHtml": "결정적 시뮬레이션의 대표 예인 <strong>저축문제 I</strong>과 <strong>공의 탄성문제</strong>의 공통점은?",
     "choices": [
-      "난수 발생기를 반드시 호출한다.",
-      "시간이 지남에 따라 확률적 오차가 누적된다.",
+      "시간에 따른 상태 변화를 계산할 때마다 균등 난수 발생기를 반드시 호출한다.",
+      "시뮬레이션 반복 횟수가 늘어날수록 확률적 표본 오차가 점진적으로 누적된다.",
       "확률변수 없이 수식과 초기 조건만으로 미래 상태가 유일하게 결정된다.",
-      "정적 모델에 해당한다."
+      "시간 축의 경과를 고려하지 않고 특정 시점만 계산하는 정적 모델에 해당한다."
     ],
     "answer": 2,
     "okMsg": "결정적 시뮬레이션은 난수 없이 수식과 초기값만으로 유일하게 결정!",
@@ -82,9 +82,9 @@ window.QUIZ_POOL = [
     "stemHtml": "공의 탄성문제 시뮬레이션에서 시간 간격 <code>δt</code>를 매우 작게 잡을수록 나타나는 현상은?",
     "choices": [
       "실제 연속 운동 궤적에 더 정밀하게 근사하지만 계산량이 증가한다.",
-      "계산 속도가 빨라지고 오차가 커진다.",
-      "확률적 모델로 자동 변환된다.",
-      "공의 반발계수가 0으로 수렴한다."
+      "시간 스텝 수가 줄어들어 계산 속도가 빨라지고 이산화 오차가 커진다.",
+      "미세 시간 간격의 반올림 오차가 누적되어 확률적 시뮬레이션 모델로 변환된다.",
+      "충돌 판정 주기가 짧아지면서 공의 물리적 반발계수가 0으로 점차 수렴한다."
     ],
     "answer": 0,
     "okMsg": "시간 간격 δt가 작을수록 정밀도↑, 계산량↑!",
@@ -147,10 +147,10 @@ window.QUIZ_POOL = [
     "source": "2강 핵심 예상",
     "stemHtml": "난수 <code>U ∈ [0, 1)</code>을 이용해 1부터 6까지의 공정한 주사위 눈을 생성하는 공식으로 올바른 것은?",
     "choices": [
-      "<code>int(U * 6) + 1</code>",
-      "<code>int(U * 6)</code>",
-      "<code>int(U * 5) + 1</code>",
-      "<code>int(U * 7)</code>"
+      "int(U * 6) + 1",
+      "int(U * 6)",
+      "int(U * 5) + 1",
+      "int(U * 7)"
     ],
     "answer": 0,
     "okMsg": "0 ≤ 6U < 6 이므로 int(6U)는 0~5, 여기에 +1 하면 1~6!",
@@ -161,10 +161,10 @@ window.QUIZ_POOL = [
     "source": "3강 핵심 예상",
     "stemHtml": "결정적 모델인 저축문제 I과 달리 <strong>저축문제 II</strong>가 확률적 시뮬레이션이 되는 이유는?",
     "choices": [
-      "초기 예금액이 항상 0원이기 때문이다.",
+      "초기 예금액과 목표 만기 시점이 매 실행마다 임의의 0 이상 정수로 설정되기 때문이다.",
       "이자율이나 입출금 변화가 난수 기반 확률변수로 주어지기 때문이다.",
-      "시간 간격을 사용하지 않기 때문이다.",
-      "실수 연산을 전혀 쓰지 않기 때문이다."
+      "고정 시간 간격 대신 이산사건 발생 시점마다 이자를 불규칙하게 계산하기 때문이다.",
+      "정수 단위의 이산 상태변수만 사용하고 연속 실수 연산을 배제하기 때문이다."
     ],
     "answer": 1,
     "okMsg": "확률변수(이자율·입출금 변동)가 도입되면 확률적 시뮬레이션!",
@@ -187,14 +187,14 @@ window.QUIZ_POOL = [
     "source": "2강 핵심 예상",
     "stemHtml": "동전 던지기 시뮬레이션에서 <code>U ∈ [0,1)</code>을 발생시켜 앞면 확률 0.5를 구현할 때 올바른 조건은?",
     "choices": [
-      "<code>if (U < 0.5)</code> 앞면, 아니면 뒷면",
-      "<code>if (U == 0.5)</code> 앞면, 아니면 뒷면",
-      "<code>if (U > 1.0)</code> 앞면, 아니면 뒷면",
-      "<code>if (U < 0.0)</code> 앞면, 아니면 뒷면"
+      "if (U < 0.5) 앞면, 아니면 뒷면",
+      "if (U == 0.5) 앞면, 아니면 뒷면",
+      "if (U > 1.0) 앞면, 아니면 뒷면",
+      "if (U < 0.0) 앞면, 아니면 뒷면"
     ],
     "answer": 0,
     "okMsg": "U[0,1)에서 P(U < p) = p!",
-    "explanationHtml": "일양분포 <code>U[0,1)</code>에서 <code>U < p</code>가 될 확률은 정확히 <code>p</code>입니다."
+    "explanationHtml": "일양분포 <code>U[0,1)</code>에서 <code>U &lt; p</code>가 될 확률은 정확히 <code>p</code>입니다."
   },
   {
     "source": "3강 핵심 예상",
@@ -214,10 +214,10 @@ window.QUIZ_POOL = [
     "source": "2강 핵심 예상",
     "stemHtml": "컴퓨터 난수 발생기에서 <strong>초기값(seed)</strong>을 동일하게 주었을 때의 결과로 올바른 것은?",
     "choices": [
-      "매번 완전히 다른 난수열이 나온다.",
-      "동일한 난수열이 재현되어 디버깅과 비교 실험이 가능하다.",
-      "난수가 0만 출력된다.",
-      "일양분포 조건이 깨진다."
+      "내부 시스템 시계와 결합되어 매 실행마다 완전히 다른 독립 난수열이 출력된다.",
+      "동일한 난수열이 재현되어 디버깅과 대안 비교 실험이 가능하다.",
+      "초기값이 고정되면 점화식이 갱신되지 않아 난수값으로 0만 반복 출력된다.",
+      "같은 시드를 재사용하면 구간별 빈도가 치우쳐 [0, 1) 일양분포 조건이 깨진다."
     ],
     "answer": 1,
     "okMsg": "동일 seed → 동일 의사난수열 재현 가능!",
@@ -255,19 +255,19 @@ window.QUIZ_POOL = [
     "source": "3강 핵심 예상",
     "stemHtml": "불량률이 10%인 공정에서 난수 <code>U[0,1)</code>로 불량품 발생을 모의할 때, 불량 판정 조건으로 적절한 것은?",
     "choices": [
-      "<code>U < 0.1</code>",
-      "<code>U > 0.1</code>",
-      "<code>U == 0.1</code>",
-      "<code>U < 0.9</code>"
+      "U < 0.1",
+      "U > 0.1",
+      "U == 0.1",
+      "U < 0.9"
     ],
     "answer": 0,
     "okMsg": "P(U < 0.1) = 0.1 (10%)!",
-    "explanationHtml": "<code>U[0,1)</code>에서 <code>U < 0.1</code>일 확률이 정확히 10%입니다.",
+    "explanationHtml": "<code>U[0,1)</code>에서 <code>U &lt; 0.1</code>일 확률이 정확히 10%입니다.",
     "explainDiagram": "sim_lcg_chi2"
   },
   {
     "source": "2017-2 기말 기출 (36번)",
-    "stemHtml": "시뮬레이션 모델의 이용 수준 설명과 이름을 바르게 연결한 것은?<br><small>가. 시스템이나 문제를 정의하고 이해를 주는 — ( )<br>나. 한계적 구성요소를 결정하는 — ( )<br>다. 제안된 해결방안을 종합하고 평가하는 — ( )<br>라. 미래의 개발계획을 예측하고 도와주는 — ( )</small><br><small>[A: 예측 도구, B: 분석 도구, C: 설계평가 도구, D: 설명적 장치]</small>",
+    "stemHtml": "시뮬레이션 모델의 이용 수준 설명과 이름을 바르게 연결한 것은?<br>&lt;small&gt;가. 시스템이나 문제를 정의하고 이해를 주는 — ( )<br>나. 한계적 구성요소를 결정하는 — ( )<br>다. 제안된 해결방안을 종합하고 평가하는 — ( )<br>라. 미래의 개발계획을 예측하고 도와주는 — ( )&lt;/small&gt;<br>&lt;small&gt;[A: 예측 도구, B: 분석 도구, C: 설계평가 도구, D: 설명적 장치]&lt;/small&gt;",
     "choices": [
       "가-A, 나-B, 다-C, 라-D",
       "가-A, 나-C, 다-B, 라-D",
@@ -319,7 +319,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (38번)",
-    "stemHtml": "시스템 모델링이 어려운 경우에 대한 설명이다. 괄호 안에 들어갈 내용을 올바르게 나열한 것은?<br><small>가. 인간의 ( )이 시스템의 절대적인 부분을 차지한다.<br>나. ( ) 구성요소들이 중요한 요인이 된다.<br>다. 이용 가능한 ( )이 거의 없다.<br>라. ( )하기 어려운 정책적인 입력들이 요구되는 경우</small>",
+    "stemHtml": "시스템 모델링이 어려운 경우에 대한 설명이다. 괄호 안에 들어갈 내용을 올바르게 나열한 것은?<br>&lt;small&gt;가. 인간의 ( )이 시스템의 절대적인 부분을 차지한다.<br>나. ( ) 구성요소들이 중요한 요인이 된다.<br>다. 이용 가능한 ( )이 거의 없다.<br>라. ( )하기 어려운 정책적인 입력들이 요구되는 경우&lt;/small&gt;",
     "choices": [
       "의사결정, 랜덤한, 기본규칙, 정량화",
       "기본규칙, 정량화, 의사결정, 랜덤화",
@@ -359,12 +359,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (40~41번 통합)",
-    "stemHtml": "2차원 난수 50,000개로 1/4원 면적 <code>A = π/4</code>를 구하는 몬테칼로 알고리즘에서 <code>while i <= limit</code> 후 <code>s = count / limit</code>, <code>s = s * 4</code>를 수행할 때, <strong>50,000을 담는 변수</strong>와 <strong>면적 A를 구하는 식</strong>은?",
+    "stemHtml": "2차원 난수 50,000개로 1/4원 면적 <code>A = π/4</code>를 구하는 몬테칼로 알고리즘에서 <code>while i &lt;= limit</code> 후 <code>s = count / limit</code>, <code>s = s * 4</code>를 수행할 때, <strong>50,000을 담는 변수</strong>와 <strong>면적 A를 구하는 식</strong>은?",
     "choices": [
-      "<code>U</code>, <code>s = s * 4</code>",
-      "<code>limit</code>, <code>s = count / limit</code>",
-      "<code>count</code>, <code>s = count / limit</code>",
-      "<code>s</code>, <code>x = U</code>"
+      "U, s = s * 4",
+      "limit, s = count / limit",
+      "count, s = count / limit",
+      "s, x = U"
     ],
     "answer": 1,
     "okMsg": "총 시행 횟수 = limit (50,000), 1/4원 면적 A = count / limit, π = 4 * A!",
@@ -401,10 +401,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (42번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션 코드 <code>tstep=1, prarr=0.25, seed=35213, mean=4</code>에서 <strong>난수의 초기값</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>tstep</code>",
-      "<code>prarr</code>",
-      "<code>seed</code>",
-      "<code>mean</code>"
+      "tstep",
+      "prarr",
+      "seed",
+      "mean"
     ],
     "answer": 2,
     "okMsg": "seed = 난수 초기값!",
@@ -415,10 +415,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (43번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 시간당 15명 도착 시 <code>prarr = 0.25</code>로 설정할 때, <strong>고객의 도착 비율</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>tstep</code>",
-      "<code>prarr</code>",
-      "<code>seed</code>",
-      "<code>mean</code>"
+      "tstep",
+      "prarr",
+      "seed",
+      "mean"
     ],
     "answer": 1,
     "okMsg": "prarr = 분당 고객 도착 비율 (15명/60분 = 0.25)!",
@@ -429,10 +429,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (44번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>지금까지 도착한 총 고객의 수</strong>를 표현하는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>totarr</code>",
-      "<code>tpump</code>"
+      "queue",
+      "totque",
+      "totarr",
+      "tpump"
     ],
     "answer": 2,
     "okMsg": "totarr = total arrivals (누적 도착 고객 수)!",
@@ -443,10 +443,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (45번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>고객의 봉사시간(남은 서비스 시간)</strong>을 표현하는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>totarr</code>",
-      "<code>tpump</code>"
+      "queue",
+      "totque",
+      "totarr",
+      "tpump"
     ],
     "answer": 3,
     "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
@@ -457,10 +457,10 @@ window.QUIZ_POOL = [
     "source": "4강 핵심 예상",
     "stemHtml": "고객 도착 상태가 <strong>시간당 평균 30명</strong>이고 <code>tstep = 1</code>(분)일 때, <code>prarr</code>의 초기값은?",
     "choices": [
-      "<code>0.5</code> (1/2)",
-      "<code>0.33</code> (1/3)",
-      "<code>0.25</code> (1/4)",
-      "<code>0.2</code> (1/5)"
+      "0.5 (1/2)",
+      "0.33 (1/3)",
+      "0.25 (1/4)",
+      "0.2 (1/5)"
     ],
     "answer": 0,
     "okMsg": "30명 / 60분 = 0.5!",
@@ -469,12 +469,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "4강 핵심 예상",
-    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U &lt; prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
     "choices": [
       "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
-      "봉사가 끝난 고객을 대기열에서 제거한다.",
-      "시뮬레이션 종료 시간을 1분 연장한다.",
-      "난수 초기값을 1 증가시킨다."
+      "봉사가 완료된 고객 1명을 대기열에서 꺼내고 누적 출발 인원을 1 증가시킨다.",
+      "도착 사건이 발생할 때마다 시뮬레이션 종료 예정 시간 tlimit을 1분씩 연장한다.",
+      "다음 시간 스텝의 독립성을 보장하기 위해 난수 초기값 seed를 1씩 증가시킨다."
     ],
     "answer": 0,
     "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",
@@ -484,10 +484,10 @@ window.QUIZ_POOL = [
     "source": "4강 핵심 예상",
     "stemHtml": "단일 창구 알고리즘에서 <code>if tpump == 0 and queue != 0</code> 조건이 참일 때 수행하는 동작은?",
     "choices": [
-      "창구가 비었고 대기 고객이 있으므로 대기열에서 1명을 꺼내 새 봉사시간을 배정한다.",
-      "시뮬레이션을 즉시 종료한다.",
-      "대기 고객 수를 1 증가시킨다.",
-      "현재 시각을 0으로 초기화한다."
+      "빈 창구에 대기 고객 1명을 배정하고 새 봉사시간을 생성한다.",
+      "대기열이 비어 더 처리할 고객이 없으므로 시뮬레이션을 즉시 종료한다.",
+      "창구가 가동 중이므로 새로 도착한 고객을 대기열에 추가해 queue를 1 늘린다.",
+      "봉사가 완료되었으므로 현재 시뮬레이션 시각과 누적 통계를 0으로 초기화한다."
     ],
     "answer": 0,
     "okMsg": "tpump == 0 (창구 비어 있음) & queue != 0 (대기자 있음) → queue-1, 새 봉사 시작!",
@@ -496,12 +496,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "4강 핵심 예상",
-    "stemHtml": "단일 창구 알고리즘에서 <code>tpump = tpump - tstep</code> 직후 <code>if tpump < 0 then tpump = 0</code>을 넣는 이유는?",
+    "stemHtml": "단일 창구 알고리즘에서 <code>tpump = tpump - tstep</code> 직후 <code>if tpump &lt; 0 then tpump = 0</code>을 넣는 이유는?",
     "choices": [
-      "봉사시간이 음수로 떨어져 <code>tpump == 0</code> 판정을 영원히 놓치는 것을 방지하기 위해서다.",
-      "대기열 길이를 음수로 만들기 위해서다.",
-      "도착 고객 수를 줄이기 위해서다.",
-      "난수 생성 속도를 높이기 위해서다."
+      "남은 봉사시간이 음수가 되어 tpump == 0 판정을 놓치는 것을 막기 위해서다.",
+      "봉사가 끝난 고객의 초과 처리 시간을 음수 대기열 길이로 보정하기 위해서다.",
+      "창구가 비어 있는 동안 불필요하게 유입되는 도착 고객 수를 줄이기 위해서다.",
+      "부동소수점 비교 연산을 정수 연산으로 단순화해 난수 생성 속도를 높이기 위해서다."
     ],
     "answer": 0,
     "okMsg": "실수 감산 오차나 초과 감산으로 음수가 되면 tpump == 0 조건을 못 타므로 0으로 보정!",
@@ -525,9 +525,9 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.01 보강",
     "stemHtml": "시뮬레이션 모델에서 상태변수가 시간에 따라 변화하는 양상에 따라 <strong>이산형 모델</strong>과 <strong>연속형 모델</strong>로 나눈다. 이산형 모델의 특징으로 가장 알맞은 것은?",
     "choices": [
-      "상태변수가 미분방정식에 의해 모든 실수 시각마다 매끄럽게 변한다.",
-      "난수를 반드시 배제하고 결정적 수식만으로 상태를 계산한다.",
-      "시간의 흐름을 전혀 고려하지 않고 단일 시점의 스냅샷만 표현한다.",
+      "상태변수가 미분방정식에 의해 모든 실수 시각마다 연속적이고 매끄럽게 변한다.",
+      "확률적 불확실성을 배제하고 결정적 수식과 초기 조건만으로 상태를 계산한다.",
+      "시간의 흐름을 모델에 포함하지 않고 특정 단일 시점의 정적 단면만 표현한다.",
       "상태변수가 사건이 발생하는 특정 불연속 시점에서만 순간적으로 변한다."
     ],
     "answer": 3,
@@ -566,8 +566,8 @@ window.QUIZ_POOL = [
     "choices": [
       "간단한 선형 방정식으로 정확한 닫힌 해(Closed-form Solution)를 즉시 구할 수 있을 때",
       "비선형 상호작용과 복잡한 확률 과정이 얽혀 해석적 수식 풀이가 사실상 불가능할 때",
-      "시스템의 입력 데이터가 전혀 없고 구조도 정의할 수 없을 때",
-      "오차 없이 소수점 무한 자리까지 엄밀한 수학적 증명이 필요할 때"
+      "시스템의 입력 데이터와 운영 규칙이 정의되지 않아 모델 자체를 구성하기 어려울 때",
+      "근사 오차 없이 소수점 무한 자리까지 엄밀한 수학적 정리를 증명해야 할 때"
     ],
     "answer": 1,
     "okMsg": "해석적 해를 구하기 어려운 복잡·비선형·확률적 시스템이 시뮬레이션의 주무대입니다!",
@@ -627,7 +627,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.01 심화",
-    "stemHtml": "다음 두 시스템 모델의 3축 분류(시간성 / 확률성 / 상태변화)를 바르게 비교한 것은?<br><small>· 모델 A: 난수 없이 미분방정식으로 시간에 따른 로켓의 고도와 속도를 추적하는 모델<br>· 모델 B: 난수 없이 매년 말 이자만 가산하는 저축문제 I</small>",
+    "stemHtml": "다음 두 시스템 모델의 3축 분류(시간성 / 확률성 / 상태변화)를 바르게 비교한 것은?<br>&lt;small&gt;· 모델 A: 난수 없이 미분방정식으로 시간에 따른 로켓의 고도와 속도를 추적하는 모델<br>· 모델 B: 난수 없이 매년 말 이자만 가산하는 저축문제 I&lt;/small&gt;",
     "choices": [
       "모델 A: 동적·결정적·연속형 / 모델 B: 동적·결정적·이산형",
       "모델 A: 정적·결정적·연속형 / 모델 B: 동적·확률적·이산형",
@@ -642,10 +642,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.02 보강",
     "stemHtml": "컴퓨터 시뮬레이션에서 사용하는 <strong>의사난수(Pseudo-Random Number)</strong>의 특징으로 옳은 것은?",
     "choices": [
-      "물리적 방사성 붕괴를 측정해 생성하므로 동일한 실험을 다시 재현할 수 없다.",
-      "생성되는 수열의 주기는 항상 무한대이며 통계적 검정이 불필요하다.",
-      "결정적 수학 알고리즘으로 생성되므로 같은 시드(Seed)를 주면 동일한 수열이 재현되며 유한한 주기를 가진다.",
-      "반드시 정수 1부터 100 사이의 값만 생성할 수 있다."
+      "물리적 잡음이나 방사성 붕괴를 측정해 생성하므로 동일한 실험 수열을 재현할 수 없다.",
+      "수학적 점화식으로 생성되므로 수열의 주기가 무한대이며 별도의 통계 검정이 불필요하다.",
+      "결정적 알고리즘으로 생성되어 같은 시드면 수열이 재현되며 유한한 주기를 가진다.",
+      "모듈러 연산 특성상 연속 실수가 아니라 지정된 범위의 정수 난수만 생성할 수 있다."
     ],
     "answer": 2,
     "okMsg": "의사난수는 결정적 공식으로 만들어져 재현 가능성(디버깅·비교실험)과 유한 주기를 갖습니다!",
@@ -655,10 +655,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.02 보강",
     "stemHtml": "이산형 확률변수 <code>X</code>의 확률질량함수(PMF) <code>p(x) = P(X = x)</code>가 반드시 만족해야 하는 두 가지 조건은?",
     "choices": [
-      "모든 x에 대해 p(x) ≥ 0 이고, 모든 가능한 x에 대한 합 ∑p(x) = 1",
-      "모든 x에 대해 p(x) > 1 이고, 모든 가능한 x에 대한 합 ∑p(x) = 0",
-      "모든 x에 대해 -1 ≤ p(x) ≤ 1 이고, 평균 E[X] = 0",
-      "모든 x에 대해 p(x) = 1/n 으로 항상 균등해야 한다."
+      "모든 x에서 p(x) ≥ 0 이고, 전체 합 ∑p(x) = 1",
+      "모든 x에서 p(x) > 1 이고, 전체 합 ∑p(x) = 0",
+      "모든 x에서 -1 ≤ p(x) ≤ 1 이고, 기댓값 E[X] = 0",
+      "모든 x에서 p(x) = 1/n 형태로 균등한 확률값을 가져야 한다"
     ],
     "answer": 0,
     "okMsg": "각 확률은 0 이상이고 전체 합이 1이어야 유효한 확률질량함수입니다!",
@@ -669,7 +669,7 @@ window.QUIZ_POOL = [
     "stemHtml": "누적분포함수(CDF) <code>F(x) = P(X ≤ x)</code>의 일반적 성질로 <strong>틀린</strong> 것은?",
     "choices": [
       "모든 실수 x에 대해 0 ≤ F(x) ≤ 1 이다.",
-      "x<sub>1</sub> < x<sub>2</sub> 이면 F(x<sub>1</sub>) ≤ F(x<sub>2</sub>) 인 단조 비감소 함수이다.",
+      "x1 < x2 이면 F(x1) ≤ F(x2) 인 단조 비감소 함수이다.",
       "x가 무한대로 커지면 F(x)는 1에 수렴한다.",
       "x가 커질수록 F(x)는 감소하여 0에 수렴한다."
     ],
@@ -759,10 +759,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.02 심화",
     "stemHtml": "어떤 개발자가 <code>U ~ U[0, 1)</code>로 공정한 주사위 눈(1~6)을 만들려고 <code>floor(U * 6) + 1</code> 대신 실수로 <code>round(U * 5) + 1</code>(반올림)을 작성했다. 이 코드가 만들어내는 분포의 문제점은?",
     "choices": [
-      "눈 6이 절대로 나오지 않고 1~5만 나온다.",
-      "1~6이 모두 나오지만, 양 끝값 1과 6이 나올 확률이 각각 0.1로 가운데 값(2~5, 각 0.2)의 절반이 되어 비균등해진다.",
-      "0과 7까지 총 8개의 값이 생성된다.",
-      "실제로는 floor(U * 6) + 1과 완전히 동일한 공정한 주사위가 된다."
+      "반올림 연산의 상한 경계 때문에 눈 6은 나오지 않고 1부터 5까지만 균등하게 생성된다.",
+      "1~6이 모두 나오지만 양 끝 1과 6의 확률이 0.1로 가운데 값(0.2)의 절반이 되어 비균등해진다.",
+      "경계값 처리 오류로 0과 7까지 포함된 총 8개의 정수 값이 불규칙한 확률로 생성된다.",
+      "구간 [0, 5)에 1을 더해 반올림하므로 floor(U * 6) + 1과 동일한 공정한 주사위 분포가 된다."
     ],
     "answer": 1,
     "okMsg": "반올림 구간 폭이 양 끝(0~0.5, 4.5~5)은 0.5이고 중간은 1.0이라 양 끝 확률이 절반이 되는 치명적 버그입니다!",
@@ -812,10 +812,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.03 보강",
     "stemHtml": "고차원(예: 10차원 이상) 수치적분 문제에서 사다리꼴 공식 같은 결정적 격자법보다 몬테칼로 적분이 선호되는 가장 큰 이유는?",
     "choices": [
-      "난수를 사용하지 않고 정수 연산만 수행하기 때문",
-      "표본이 10개만 있어도 항상 오차가 0이 되기 때문",
-      "피적분 함수가 반드시 연속이고 미분 가능해야만 적용할 수 있기 때문",
-      "차원이 높아져도 오차 수렴 속도(1/√N)가 차원 d에 독립적이어서 '차원의 저주'를 피할 수 있기 때문"
+      "난수 표본 대신 결정적 정수 격자점만 사용해 부동소수점 반올림 오차가 없기 때문",
+      "표본 수가 10개 이상이면 차원과 무관하게 적분 오차가 0으로 즉시 수렴하기 때문",
+      "피적분 함수가 전 구간에서 연속이고 고차 미분 가능할 때만 정밀도가 보장되기 때문",
+      "오차 수렴 속도(1/√N)가 차원에 독립적이라 차원의 저주를 피할 수 있기 때문"
     ],
     "answer": 3,
     "okMsg": "격자법은 차원 d에 따라 점 개수가 지수적으로 폭증하지만, 몬테칼로는 차원과 무관하게 1/√N 수렴을 유지합니다!",
@@ -879,9 +879,9 @@ window.QUIZ_POOL = [
     "stemHtml": "몬테칼로 <code>π</code> 추정 코드에서 개발자가 실수로 <code>x</code>와 <code>y</code>를 독립 난수로 뽑지 않고, 같은 난수 <code>u = rand()</code>를 <code>x = u; y = u;</code>로 대입한 뒤 <code>x² + y² ≤ 1</code> 비율에 4를 곱했다. 표본 수 <code>N → ∞</code>일 때 이 코드의 출력은 어떤 값으로 수렴하는가?",
     "choices": [
       "4 / √2 = 2√2 ≈ 2.828에 수렴한다.",
-      "정상적으로 π ≈ 3.1416에 수렴한다.",
-      "2.0에 수렴한다.",
-      "4.0에 수렴한다."
+      "표본 수가 충분히 크므로 정상적으로 원주율 π ≈ 3.1416에 수렴한다.",
+      "대각선 위의 점만 추출되므로 단위원 면적의 절반인 2.0에 수렴한다.",
+      "모든 점 (u, u)가 단위원 내부에 포함되므로 상수 4.0에 수렴한다."
     ],
     "answer": 0,
     "okMsg": "x = y = u이면 2u² ≤ 1 ⇔ u ≤ 1/√2 이므로 비율이 1/√2가 되어 4 × (1/√2) = 2√2 ≈ 2.828로 잘못 수렴합니다!",
@@ -904,9 +904,9 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.04 보강",
     "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
     "choices": [
-      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
-      "ρ = 1 (즉, λ = μ)",
-      "ρ > 1 (즉, λ > μ)",
+      "ρ의 크기와 무관하게 시뮬레이션 시간만 늘리면 정상상태에 도달한다.",
+      "ρ = 1 (즉, 도착률 λ와 봉사율 μ가 정확히 같을 때)",
+      "ρ > 1 (즉, 도착률 λ가 봉사율 μ보다 클 때)",
       "ρ < 1 (즉, λ < μ)"
     ],
     "answer": 3,
@@ -929,16 +929,16 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[하·이론] EP.04 보강",
-    "stemHtml": "고정시간 진행법 기반 단일 창구 시뮬레이션에서 매 스텝마다 <code>if U < prarr</code>로 최대 1명의 고객 도착을 판정한다. 이 근사가 현실의 포아송 도착을 타당하게 모사하기 위한 조건으로 옳은 것은?",
+    "stemHtml": "고정시간 진행법 기반 단일 창구 시뮬레이션에서 매 스텝마다 <code>if U &lt; prarr</code>로 최대 1명의 고객 도착을 판정한다. 이 근사가 현실의 포아송 도착을 타당하게 모사하기 위한 조건으로 옳은 것은?",
     "choices": [
-      "tstep을 매우 크게 잡아 prarr > 1 이 되도록 설정한다.",
-      "prarr을 항상 0.5로 고정한다.",
-      "tstep을 충분히 작게 잡아 한 스텝 내에 2명 이상 동시 도착할 확률을 무시할 수 있게 한다.",
-      "난수 시드(seed)를 매 스텝마다 0으로 초기화한다."
+      "tstep을 크게 잡아 한 스텝의 도착 확률 prarr가 1을 초과하도록 여유 있게 설정한다.",
+      "시간 간격과 무관하게 도착 확률 prarr을 0.5로 고정해 도착과 미도착 비율을 맞춘다.",
+      "tstep을 작게 잡아 한 스텝 내 2명 이상 동시 도착할 확률을 무시하게 한다.",
+      "포아송 과정의 독립성을 유지하기 위해 매 시간 스텝마다 난수 시드를 초기값으로 되돌린다."
     ],
     "answer": 2,
     "okMsg": "베르누이 근사는 한 스텝에 최대 1명만 처리하므로 tstep이 작아 동시 도착 확률이 무시 가능해야 합니다!",
-    "explanationHtml": "<code>if U < prarr</code>는 한 시간 간격 <code>tstep</code> 동안 0명 또는 1명만 도착한다고 가정합니다. 따라서 <code>tstep</code>이 충분히 작아 <code>prarr ≪ 1</code>일 때 포아송 과정을 잘 근사합니다."
+    "explanationHtml": "<code>if U &lt; prarr</code>는 한 시간 간격 <code>tstep</code> 동안 0명 또는 1명만 도착한다고 가정합니다. 따라서 <code>tstep</code>이 충분히 작아 <code>prarr ≪ 1</code>일 때 포아송 과정을 잘 근사합니다."
   },
   {
     "source": "[하·이론] EP.04 보강",
@@ -957,23 +957,23 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.04 보강",
     "stemHtml": "M/M/1 대기행렬에서 지수분포가 갖는 <strong>무기억성(Memoryless Property)</strong>에 대한 설명으로 가장 알맞은 것은?",
     "choices": [
-      "창구가 이전 고객의 이름을 기억하지 못한다.",
-      "시뮬레이션이 끝나면 모든 통계 변수가 자동으로 0이 된다.",
-      "시간이 지날수록 남은 봉사시간의 평균이 반드시 선형적으로 감소한다.",
-      "이미 일정 시간 t만큼 경과했더라도, 앞으로 남은 시간이 특정 기간 s를 초과할 확률은 처음 시작할 때와 동일하다."
+      "창구 서버가 이전에 봉사를 마친 고객의 대기시간이나 식별 번호를 기록하지 못한다.",
+      "한 번의 시뮬레이션 실행이 종료되면 누적된 모든 통계 변수가 자동으로 0으로 초기화된다.",
+      "이미 봉사가 진행된 시간이 길어질수록 앞으로 남은 봉사시간의 기댓값이 선형적으로 줄어든다.",
+      "이미 시간 t가 경과했더라도 남은 시간이 s를 초과할 확률이 처음 시작할 때와 동일하다."
     ],
     "answer": 3,
     "okMsg": "P(T > t + s | T > t) = P(T > s)가 바로 지수분포의 무기억성입니다!",
-    "explanationHtml": "지수분포는 <code>P(T > t + s | T > t) = P(T > s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
+    "explanationHtml": "지수분포는 <code>P(T &gt; t + s | T &gt; t) = P(T &gt; s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
   },
   {
     "source": "[중·응용] EP.04 응용",
     "stemHtml": "어떤 단일 창구(M/M/1)에 고객이 시간당 평균 <code>12명</code> 도착하고, 1명당 평균 봉사시간이 <code>4분</code>이다. 이 시스템의 가동률 <code>ρ</code>와 창구가 비어 있을 확률 <code>P<sub>0</sub></code>는?",
     "choices": [
-      "ρ = 0.80, P<sub>0</sub> = 0.20",
-      "ρ = 0.75, P<sub>0</sub> = 0.25",
-      "ρ = 0.60, P<sub>0</sub> = 0.40",
-      "ρ = 0.48, P<sub>0</sub> = 0.52"
+      "ρ = 0.80, P0 = 0.20",
+      "ρ = 0.75, P0 = 0.25",
+      "ρ = 0.60, P0 = 0.40",
+      "ρ = 0.48, P0 = 0.52"
     ],
     "answer": 0,
     "okMsg": "λ = 12명/시간, μ = 60/4 = 15명/시간이므로 ρ = 12/15 = 0.80, P₀ = 1 - 0.80 = 0.20입니다!",
@@ -1035,10 +1035,10 @@ window.QUIZ_POOL = [
     "source": "[워크북·빈칸] 1강 보강",
     "stemHtml": "다음 빈칸 (가), (나)에 들어갈 시뮬레이션 기본 용어로 옳게 짝지어진 것은?<br><br>\"실세계의 대상인 시스템을 수학적·논리적으로 추상화하여 모델을 설계하는 과정을 ( 가 )이라 하며, 설계된 모델을 컴퓨터 위에서 실제로 실행하는 도구를 ( 나 )라 한다.\"",
     "choices": [
-      "(가) 모델링 &nbsp;/&nbsp; (나) 시뮬레이터",
-      "(가) 시뮬레이터 &nbsp;/&nbsp; (나) 모델링",
-      "(가) 타당성 검토 &nbsp;/&nbsp; (나) 엔티티",
-      "(가) 애니메이션 &nbsp;/&nbsp; (나) 시스템"
+      "(가) 모델링  /  (나) 시뮬레이터",
+      "(가) 시뮬레이터  /  (나) 모델링",
+      "(가) 타당성 검토  /  (나) 엔티티",
+      "(가) 애니메이션  /  (나) 시스템"
     ],
     "answer": 0,
     "okMsg": "모델 설계 과정 = 모델링, 실행 도구 = 시뮬레이터!",
@@ -1048,10 +1048,10 @@ window.QUIZ_POOL = [
     "source": "[워크북·빈칸] 5강 보강",
     "stemHtml": "시뮬레이션 과정의 (가), (나) 빈칸에 들어갈 용어로 옳은 것은?<br><br>• ( 가 ): 시뮬레이션 모델이 표현한 내용이 정확하게 컴퓨터 프로그램으로 옮겨져 의도대로 수행되는지 확인<br>• ( 나 ): 시뮬레이션 모델의 결과와 실제 시스템 간의 관계가 일치하는지 확인",
     "choices": [
-      "(가) 타당성(Validation) &nbsp;/&nbsp; (나) 검증(Verification)",
-      "(가) 검증(Verification) &nbsp;/&nbsp; (나) 타당성(Validation)",
-      "(가) 실험계획 &nbsp;/&nbsp; (나) 문서화",
-      "(가) 자료수집 &nbsp;/&nbsp; (나) 모델변환"
+      "(가) 타당성(Validation)  /  (나) 검증(Verification)",
+      "(가) 검증(Verification)  /  (나) 타당성(Validation)",
+      "(가) 실험계획  /  (나) 문서화",
+      "(가) 자료수집  /  (나) 모델변환"
     ],
     "answer": 1,
     "okMsg": "프로그램 정확 구현 = 검증(Verification), 실시스템 일치 = 타당성(Validation)!",
@@ -1074,10 +1074,10 @@ window.QUIZ_POOL = [
     "source": "[워크북·빈칸] 5강 보강",
     "stemHtml": "시뮬레이션 모델의 분류 기준과 대표 예시에 관한 빈칸 채우기로 <strong>옳은</strong> 것은?<br><br>\"시간의 흐름과 무관하게 특정 시점의 시스템이나 면적을 확률적으로 추정하는 몬테칼로 원주율 모델은 ( 가 ) 모델이며, 고객의 도착·출발 시점에만 상태변수가 불연속적으로 변하는 대기행렬 모델은 ( 나 ) 모델이다.\"",
     "choices": [
-      "(가) 동적·연속 &nbsp;/&nbsp; (나) 정적·결정적",
-      "(가) 결정적·이산 &nbsp;/&nbsp; (나) 정적·연속",
-      "(가) 물리적·동적 &nbsp;/&nbsp; (나) 수리적·연속",
-      "(가) 정적·확률적 &nbsp;/&nbsp; (나) 동적·이산"
+      "(가) 동적·연속  /  (나) 정적·결정적",
+      "(가) 결정적·이산  /  (나) 정적·연속",
+      "(가) 물리적·동적  /  (나) 수리적·연속",
+      "(가) 정적·확률적  /  (나) 동적·이산"
     ],
     "answer": 3,
     "okMsg": "몬테칼로 π = 정적·확률적, 대기행렬 = 동적·이산!",
@@ -1088,9 +1088,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>call poissn(seed, mean, p)</code> 호출에서 <code>mean = 4</code>가 의미하는 것은?",
     "choices": [
       "평균 봉사시간이 4분인 포아송 분포에서 봉사시간 p를 생성한다.",
-      "최대 대기 인원이 4명이다.",
-      "봉사 창구가 4개이다.",
-      "총 시뮬레이션 시간이 4분이다."
+      "대기열에 동시에 수용할 수 있는 최대 대기 인원을 4명으로 제한한다.",
+      "시뮬레이션 모델에서 동시에 고객을 처리하는 봉사 창구 개수를 4개로 설정한다.",
+      "고정시간 진행법에서 한 번의 실험에 할당된 총 시뮬레이션 시간을 4분으로 지정한다."
     ],
     "answer": 0,
     "okMsg": "mean = 평균 봉사시간(4분)!",
@@ -1114,10 +1114,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (46번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>평균 대기행렬의 길이(<code>aveque</code>)</strong>를 구하는 공식으로 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 3,
     "okMsg": "평균 대기행렬 길이 = 누적 대기열(totque) / 총 시간 스텝 수(tlimit / tstep)!",
@@ -1128,10 +1128,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
     "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
@@ -1142,10 +1142,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (48번)",
     "stemHtml": "단일 창구 대기행렬 알고리즘에서 <strong>봉사창구를 2개로 늘리려고 한다.</strong> 다음 중 직접 관련되어 알고리즘에서 수정(배열화)되는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>tpump</code>",
-      "<code>totarr</code>"
+      "queue",
+      "totque",
+      "tpump",
+      "totarr"
     ],
     "answer": 2,
     "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)로 배열화!",
@@ -1156,10 +1156,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (49번)",
     "stemHtml": "대기행렬 시뮬레이션 코드에서 <strong>평균 대기행렬 길이</strong>를 저장하는 변수는?",
     "choices": [
-      "<code>aveque</code>",
-      "<code>queue</code>",
-      "<code>prarr</code>",
-      "<code>tpump</code>"
+      "aveque",
+      "queue",
+      "prarr",
+      "tpump"
     ],
     "answer": 0,
     "okMsg": "aveque = average queue length!",
@@ -1170,10 +1170,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (48번)",
     "stemHtml": "<code>call poissn(seed, mean, p)</code>와 <code>tpump(i) = p</code>에서 <strong>현재 봉사하려는 고객의 봉사시간</strong>을 구해 담는 변수는?",
     "choices": [
-      "<code>p</code>",
-      "<code>queue</code>",
-      "<code>prarr</code>",
-      "<code>totque</code>"
+      "p",
+      "queue",
+      "prarr",
+      "totque"
     ],
     "answer": 0,
     "okMsg": "포아송 함수가 생성해 돌려주는 봉사시간 변수 = p!",
@@ -1184,10 +1184,10 @@ window.QUIZ_POOL = [
     "source": "5강 핵심 예상",
     "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
     "choices": [
-      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
-      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
-      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
-      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+      "aveque = 0.4, avgwt = 2.0",
+      "aveque = 2.0, avgwt = 0.4",
+      "aveque = 4.0, avgwt = 0.5",
+      "aveque = 0.2, avgwt = 5.0"
     ],
     "answer": 0,
     "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
@@ -1196,26 +1196,26 @@ window.QUIZ_POOL = [
   },
   {
     "source": "5강 핵심 예상",
-    "stemHtml": "도착률 λ가 봉사율 μ보다 커서 <strong>λ > μ</strong>인 단일 창구 대기행렬을 장시간 시뮬레이션하면 어떤 현상이 발생하는가?",
+    "stemHtml": "도착률 λ가 봉사율 μ보다 커서 <strong>λ &gt; μ</strong>인 단일 창구 대기행렬을 장시간 시뮬레이션하면 어떤 현상이 발생하는가?",
     "choices": [
       "대기열 길이와 대기시간이 끝없이 발산(폭증)한다.",
-      "대기열 길이가 항상 0으로 유지된다.",
-      "봉사 창구 유휴율이 100%가 된다.",
-      "평균 대기시간이 음수가 된다."
+      "도착 고객이 즉시 분산 처리되어 대기열 길이가 0 부근으로 유지된다.",
+      "창구 처리 속도가 한계에 도달해 창구 유휴율이 100%에 수렴한다.",
+      "초과 도착분이 누적 차감되면서 평균 대기시간이 음수 영역으로 이동한다."
     ],
     "answer": 0,
     "okMsg": "도착률 > 처리율이면 시스템 불안정(대기열 무한 폭증)!",
-    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ < μ</code>(교통밀도 <code>ρ = λ/μ < 1</code>)입니다.",
+    "explanationHtml": "안정적 정상 상태(steady state) 조건은 <code>λ &lt; μ</code>(교통밀도 <code>ρ = λ/μ &lt; 1</code>)입니다.",
     "explainDiagram": "sim_queue_single"
   },
   {
     "source": "5강 핵심 예상",
-    "stemHtml": "단일 창구 알고리즘의 <code>while time < tlimit</code> 루프에서 <code>arrive = 0</code>을 매 스텝 초기에 초기화하는 이유는?",
+    "stemHtml": "단일 창구 알고리즘의 <code>while time &lt; tlimit</code> 루프에서 <code>arrive = 0</code>을 매 스텝 초기에 초기화하는 이유는?",
     "choices": [
-      "직전 시간 스텝의 도착 기록이 다음 스텝으로 잘못 이어져 중복 가산되는 것을 막기 위해서다.",
-      "총 도착 고객 수 <code>totarr</code>를 0으로 리셋하기 위해서다.",
-      "대기열 <code>queue</code>를 매분 비우기 위해서다.",
-      "창구 봉사시간을 초기화하기 위해서다."
+      "직전 스텝의 도착 기록이 다음 스텝으로 이어져 중복 가산되는 것을 막기 위해서다.",
+      "매 시간 스텝마다 누적 총 도착 고객 수 변수 totarr를 0으로 다시 초기화하기 위해서다.",
+      "현재 대기열에 쌓여 있는 대기 인원 queue를 매 분마다 비워 오버플로를 방지하기 위해서다.",
+      "창구에서 진행 중인 고객의 남은 봉사시간을 매 스텝 시작 시점에 초기화하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "arrive는 '현재 스텝 도착 여부(0 또는 1)' 플래그이므로 매 스텝 0으로 초기화!",
@@ -1240,10 +1240,10 @@ window.QUIZ_POOL = [
     "source": "5강 핵심 예상",
     "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
     "choices": [
-      "<code>L_q = λ · W_q</code>",
-      "<code>L_q = λ / W_q</code>",
-      "<code>W_q = λ · L_q</code>",
-      "<code>L_q = λ + W_q</code>"
+      "L_q = λ · W_q",
+      "L_q = λ / W_q",
+      "W_q = λ · L_q",
+      "L_q = λ + W_q"
     ],
     "answer": 0,
     "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
@@ -1357,7 +1357,7 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "앞 고객이 떠난 뒤 다음 고객이 늦게 오면 그 사이가 창구 유휴시간!",
-    "explanationHtml": "<code>도착시간 > 직전 출발시간</code>일 때 창구가 쉬는 유휴시간이 발생합니다.",
+    "explanationHtml": "<code>도착시간 &gt; 직전 출발시간</code>일 때 창구가 쉬는 유휴시간이 발생합니다.",
     "explainDiagram": "sim_queue_single"
   },
   {
@@ -1377,10 +1377,10 @@ window.QUIZ_POOL = [
     "source": "6강 핵심 예상",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션 표에서 <strong>봉사 시작 시각</strong>을 구하는 일반 공식은?",
     "choices": [
-      "<code>max(현재 고객 도착시간, 직전 고객 출발시간)</code>",
-      "<code>min(현재 고객 도착시간, 직전 고객 출발시간)</code>",
-      "<code>현재 고객 도착시간 + 직전 고객 봉사시간</code>",
-      "<code>직전 고객 도착시간 + 현재 고객 봉사시간</code>"
+      "max(현재 고객 도착시간, 직전 고객 출발시간)",
+      "min(현재 고객 도착시간, 직전 고객 출발시간)",
+      "현재 고객 도착시간 + 직전 고객 봉사시간",
+      "직전 고객 도착시간 + 현재 고객 봉사시간"
     ],
     "answer": 0,
     "okMsg": "창구가 비어 있으면 도착 즉시, 바쁘면 직전 고객이 떠난 직후 시작 → max!",
@@ -1391,10 +1391,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (44~46번 통합)",
     "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 30대, 봉사시간=평균 5분, 창구=2, 시뮬레이션 시간=100, 난수 초기값=12345</strong>일 때, <code>prarr</code>, <code>tlimit</code>, <code>seed</code>의 초기값은 순서대로?",
     "choices": [
-      "<code>1/2, 100, 12345</code>",
-      "<code>1/4, 100, 12345</code>",
-      "<code>1/2, 30, 5</code>",
-      "<code>1/3, 100, 30</code>"
+      "1/2, 100, 12345",
+      "1/4, 100, 12345",
+      "1/2, 30, 5",
+      "1/3, 100, 30"
     ],
     "answer": 0,
     "okMsg": "30대/60분=1/2, tlimit=100, seed=12345!",
@@ -1405,10 +1405,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (44~47번 통합)",
     "stemHtml": "복수창구 시뮬레이션 조건이 <strong>도착상태=시간당 15대, 봉사시간=평균 5분, 시뮬레이션 시간=150, 난수 초기값=35213</strong>일 때, <code>0.25</code>와 <code>5</code>를 초기값으로 갖는 변수는 순서대로?",
     "choices": [
-      "<code>tstep, tlimit</code>",
-      "<code>prarr, mean</code>",
-      "<code>seed, mean</code>",
-      "<code>prarr, tlimit</code>"
+      "tstep, tlimit",
+      "prarr, mean",
+      "seed, mean",
+      "prarr, tlimit"
     ],
     "answer": 1,
     "okMsg": "15대/60분=0.25(prarr), 평균 봉사 5분(mean)!",
@@ -1417,12 +1417,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (47번)",
-    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i < 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
+    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i &lt; 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
     "choices": [
-      "<code>totque = totarr + tpump(i)</code>",
-      "<code>totque = totque + totarr</code>",
-      "<code>totque = totque + tstep</code>",
-      "<code>totque = totque + queue</code>"
+      "totque = totarr + tpump(i)",
+      "totque = totque + totarr",
+      "totque = totque + tstep",
+      "totque = totque + queue"
     ],
     "answer": 3,
     "okMsg": "모든 창구 배정 후 남은 대기자 queue를 totque에 누적!",
@@ -1530,10 +1530,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (49번)",
     "stemHtml": "단일 창구 주유소 시뮬레이션에서 <strong>연료탱크가 평균 18ℓ, 표준편차 2인 정규분포</strong>를 따를 때, 급유량 <code>liters</code>를 생성하는 빈칸 호출문은?",
     "choices": [
-      "<code>call random(nseed, nmean, U)</code>",
-      "<code>call random(nseed, nmean, stdev, liters)</code>",
-      "<code>call normal(nseed, nmean, stdev, liters)</code>",
-      "<code>call normal(nseed, prarr, stdev, liters)</code>"
+      "call random(nseed, nmean, U)",
+      "call random(nseed, nmean, stdev, liters)",
+      "call normal(nseed, nmean, stdev, liters)",
+      "call normal(nseed, prarr, stdev, liters)"
     ],
     "answer": 2,
     "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
@@ -1544,10 +1544,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (50번)",
     "stemHtml": "주유소 대기행렬 알고리즘 <code>tpump = 1.0 + 1.0 / 8.0 * liters;</code>에서 <strong>봉사시간</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>liters</code>",
-      "<code>queue</code>",
-      "<code>tpump</code>",
-      "<code>aveque</code>"
+      "liters",
+      "queue",
+      "tpump",
+      "aveque"
     ],
     "answer": 2,
     "okMsg": "liters는 급유량, tpump가 최종 봉사시간!",
@@ -1558,10 +1558,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 / 2019-2 기말 기출 (54/55번)",
     "stemHtml": "주유소 정규분포 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 평균(연료탱크 평균)</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>liters</code>",
-      "<code>nseed</code>",
-      "<code>nmean</code>",
-      "<code>stdev</code>"
+      "liters",
+      "nseed",
+      "nmean",
+      "stdev"
     ],
     "answer": 2,
     "okMsg": "nmean = normal mean (정규분포 평균)!",
@@ -1572,10 +1572,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (55번)",
     "stemHtml": "위 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 표준편차</strong>를 나타내는 변수는?",
     "choices": [
-      "<code>liters</code>",
-      "<code>nseed</code>",
-      "<code>nmean</code>",
-      "<code>stdev</code>"
+      "liters",
+      "nseed",
+      "nmean",
+      "stdev"
     ],
     "answer": 3,
     "okMsg": "stdev = standard deviation (표준편차)!",
@@ -1638,25 +1638,25 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.04 심화",
-    "stemHtml": "단일 창구 고정시간 루프(<code>tstep = 1</code>)에서 시간당 평균 <code>90명</code>이 도착하는 혼잡한 시스템을 모델링하면서 개발자가 <code>tstep = 1</code>(분)을 그대로 두고 <code>prarr = 90 / 60 = 1.5</code>로 설정했다. <code>if U < prarr</code> 문장이 실행될 때 나타나는 치명적 왜곡은?",
+    "stemHtml": "단일 창구 고정시간 루프(<code>tstep = 1</code>)에서 시간당 평균 <code>90명</code>이 도착하는 혼잡한 시스템을 모델링하면서 개발자가 <code>tstep = 1</code>(분)을 그대로 두고 <code>prarr = 90 / 60 = 1.5</code>로 설정했다. <code>if U &lt; prarr</code> 문장이 실행될 때 나타나는 치명적 왜곡은?",
     "choices": [
-      "시뮬레이션이 자동으로 tstep을 0.5분으로 줄여 정확히 90명을 생성한다.",
-      "매 분 1.5명씩 소수점 인원이 대기열에 누적된다.",
-      "조건문이 항상 거짓이 되어 고객이 단 한 명도 도착하지 않는다.",
-      "난수 U ∈ [0, 1)가 항상 1.5보다 작으므로 매 분 정확히 1명씩만 도착해 실제 시간당 90명이 60명으로 잘려 왜곡된다."
+      "시뮬레이션 엔진이 과부하를 감지해 tstep을 0.5분으로 자동 축소해 시간당 90명을 생성한다.",
+      "prarr가 1.5이므로 매 분마다 1.5명씩 소수점 형태의 고객 인원이 대기열에 누적된다.",
+      "확률값이 1을 초과해 비교 조건문이 거짓으로 평가되므로 고객이 한 명도 도착하지 않는다.",
+      "U가 1.5보다 작아 매 분 1명씩만 도착하므로 시간당 90명이 60명으로 잘려 왜곡된다."
     ],
     "answer": 3,
     "okMsg": "prarr ≥ 1이면 매 스텝 100% 1명만 도착해 최대 도착률이 60명/시간으로 포화(잘림)됩니다!",
-    "explanationHtml": "<code>U ∈ [0, 1)</code>이므로 <code>prarr = 1.5</code>이면 조건 <code>U < 1.5</code>가 매 분 참이 되지만, <code>queue = queue + 1</code>은 최대 1명만 추가하므로 시간당 60명 이상을 표현할 수 없습니다. 이런 경우 반드시 <strong><code>tstep</code>을 충분히 작게 줄여</strong> <code>prarr ≪ 1</code>이 되게 해야 합니다."
+    "explanationHtml": "<code>U ∈ [0, 1)</code>이므로 <code>prarr = 1.5</code>이면 조건 <code>U &lt; 1.5</code>가 매 분 참이 되지만, <code>queue = queue + 1</code>은 최대 1명만 추가하므로 시간당 60명 이상을 표현할 수 없습니다. 이런 경우 반드시 <strong><code>tstep</code>을 충분히 작게 줄여</strong> <code>prarr ≪ 1</code>이 되게 해야 합니다."
   },
   {
     "source": "[상·심화] EP.04 심화",
-    "stemHtml": "단일 창구 고정시간 알고리즘에서 루프 한 스텝의 처리 순서로 다음 두 버전이 있다.<br><small>· 버전 A: [1] 기존 tpump 차감 → [2] 새 고객 도착 → [3] tpump==0이면 대기 고객 배정<br>· 버전 B: [1] 새 고객 도착 → [2] tpump==0이면 대기 고객 배정 → [3] tpump 차감</small><br>봉사시간 <code>p = 3</code>분인 고객이 빈 창구에 도착했을 때, 두 버전에서 이 고객의 <strong>방금 배정된 스텝 종료 시점 <code>tpump</code> 값</strong> 차이는?",
+    "stemHtml": "단일 창구 고정시간 알고리즘에서 루프 한 스텝의 처리 순서로 다음 두 버전이 있다.<br>&lt;small&gt;· 버전 A: [1] 기존 tpump 차감 → [2] 새 고객 도착 → [3] tpump==0이면 대기 고객 배정<br>· 버전 B: [1] 새 고객 도착 → [2] tpump==0이면 대기 고객 배정 → [3] tpump 차감&lt;/small&gt;<br>봉사시간 <code>p = 3</code>분인 고객이 빈 창구에 도착했을 때, 두 버전에서 이 고객의 <strong>방금 배정된 스텝 종료 시점 <code>tpump</code> 값</strong> 차이는?",
     "choices": [
-      "버전 A는 tpump = 0, 버전 B는 tpump = 3이 된다.",
-      "버전 A와 버전 B 모두 tpump = 3으로 완전히 같다.",
-      "버전 A는 tpump = 3, 버전 B는 tpump = 2로 1스텝(off-by-one) 차이가 발생한다.",
-      "버전 A는 음수가 되고 버전 B는 4가 된다."
+      "버전 A는 tpump = 0, 버전 B는 tpump = 3이 되어 초기값이 반대로 기록된다.",
+      "두 버전 모두 동일 스텝에서 배정되므로 tpump = 3으로 완전히 같은 값이 된다.",
+      "버전 A는 tpump = 3, 버전 B는 tpump = 2로 1스텝 차이가 발생한다.",
+      "버전 A는 음수로 내려가고 버전 B는 도착 가산으로 인해 tpump = 4가 된다."
     ],
     "answer": 2,
     "okMsg": "배정 직후 같은 스텝에서 바로 차감(버전 B)하면 첫 스텝이 이미 1분 진행된 것으로 계산됩니다!",
@@ -1666,9 +1666,9 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.05 보강",
     "stemHtml": "대기행렬의 4대 성능지표 <code>L, L<sub>q</sub>, W, W<sub>q</sub></code>의 의미 연결이 <strong>올바른</strong> 것은?",
     "choices": [
-      "L: 대기열 평균 고객 수, L<sub>q</sub>: 시스템 내 평균 고객 수",
-      "W: 시스템 내 평균 체류시간(대기+봉사), W<sub>q</sub>: 대기열 평균 대기시간",
-      "W: 평균 봉사시간, W<sub>q</sub>: 시스템 내 평균 체류시간",
+      "L: 대기열 평균 고객 수, Lq: 시스템 내 평균 고객 수",
+      "W: 시스템 내 평균 체류시간(대기+봉사), Wq: 대기열 평균 대기시간",
+      "W: 평균 봉사시간, Wq: 시스템 내 평균 체류시간",
       "L: 창구 평균 유휴시간, W: 총 도착 고객 수"
     ],
     "answer": 1,
@@ -1679,10 +1679,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.05 보강",
     "stemHtml": "평균 봉사율이 <code>μ</code>인 대기행렬 시스템에서 시스템 내 평균 체류시간 <code>W</code>와 평균 대기시간 <code>W<sub>q</sub></code> 사이의 관계식은?",
     "choices": [
-      "W = W<sub>q</sub> + 1 / μ",
-      "W = W<sub>q</sub> + μ",
-      "W = W<sub>q</sub> - 1 / μ",
-      "W = W<sub>q</sub> × μ"
+      "W = Wq + 1 / μ",
+      "W = Wq + μ",
+      "W = Wq - 1 / μ",
+      "W = Wq × μ"
     ],
     "answer": 0,
     "okMsg": "총 체류시간(W) = 대기시간(Wq) + 평균 봉사시간(1/μ) 입니다!",
@@ -1744,10 +1744,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.05 응용",
     "stemHtml": "도착률 <code>λ = 3</code>명/시간, 봉사율 <code>μ = 6</code>명/시간인 M/M/1 시스템의 평균 대기열 길이 <code>L<sub>q</sub></code>와 평균 대기시간 <code>W<sub>q</sub></code>는?",
     "choices": [
-      "L<sub>q</sub> = 0.25명, W<sub>q</sub> = 5분",
-      "L<sub>q</sub> = 1.0명, W<sub>q</sub> = 20분",
-      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 20분",
-      "L<sub>q</sub> = 0.5명, W<sub>q</sub> = 10분"
+      "Lq = 0.25명, Wq = 5분",
+      "Lq = 1.0명, Wq = 20분",
+      "Lq = 0.5명, Wq = 20분",
+      "Lq = 0.5명, Wq = 10분"
     ],
     "answer": 3,
     "okMsg": "ρ = 0.5 → Lq = 0.25 / 0.5 = 0.5명, Wq = 0.5 / 3시간 = 10분입니다!",
@@ -1783,10 +1783,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.05 심화",
     "stemHtml": "빈 시스템(초기 고객 0명, 유휴 상태)에서 출발하는 단일 창구 시뮬레이션을 매우 짧은 시간(<code>tlimit</code> 작음)만 실행해 정상상태 평균 대기열 <code>aveque</code>를 추정할 때 나타나는 대표적 편향과 해결책은?",
     "choices": [
-      "초기 상태는 짧은 실행에서도 평균에 전혀 영향을 주지 않는다.",
-      "초기 빈 상태의 영향으로 정상상태보다 항상 과대추정되므로, 실행 시간을 최대한 줄여야 한다.",
-      "초기 빈 상태의 영향(과도상태 편향)으로 정상상태보다 과소추정되므로, 워밍업(Warm-up) 구간을 제거하거나 실행 시간을 충분히 늘려야 한다.",
-      "시드를 0으로 바꾸면 과도상태가 즉시 사라진다."
+      "초기 빈 상태는 짧은 실행에서도 통계에 영향을 주지 않으므로 추가 조치가 필요 없다.",
+      "초기 빈 상태 영향으로 정상상태보다 과대 추정되므로 실행 시간 tlimit을 더 줄여야 한다.",
+      "초기 과도상태 편향으로 과소 추정되므로 워밍업 구간을 제거하거나 실행 시간을 늘려야 한다.",
+      "난수 시드를 0으로 초기화해 반복 실행하면 초기 과도상태 편향이 자동으로 상쇄된다."
     ],
     "answer": 2,
     "okMsg": "빈 시스템에서 시작하면 초반의 낮은 혼잡도가 평균을 끌어내리므로 워밍업 구간 제거가 필요합니다!",
@@ -1796,10 +1796,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.06 보강",
     "stemHtml": "단일 창구(FIFO) 대기행렬 사건표에서 <code>i</code>번째 고객(<code>i ≥ 2</code>)의 대기시간 <code>W<sub>q,i</sub></code>를 직전 고객의 출발시각 <code>D<sub>i-1</sub></code>과 자신의 도착시각 <code>A<sub>i</sub></code>로 나타낸 공식은?",
     "choices": [
-      "D<sub>i-1</sub> + A<sub>i</sub>",
-      "max(0, A<sub>i</sub> - D<sub>i-1</sub>)",
-      "max(0, D<sub>i-1</sub> - A<sub>i</sub>)",
-      "min(0, D<sub>i-1</sub> - A<sub>i</sub>)"
+      "Di-1 + Ai",
+      "max(0, Ai - Di-1)",
+      "max(0, Di-1 - Ai)",
+      "min(0, Di-1 - Ai)"
     ],
     "answer": 2,
     "okMsg": "이전 고객이 아직 안 끝났으면(D_{i-1} > A_i) 그 차이만큼 기다리고, 이미 끝났으면 0입니다!",
@@ -1809,10 +1809,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.06 보강",
     "stemHtml": "단일 창구 사건표에서 <code>i</code>번 고객 도착 직전에 발생하는 <strong>창구 유휴시간(Idle Time)</strong>과 전체 시뮬레이션 기간 <code>T</code> 동안의 <strong>창구 가동률</strong> 계산식으로 올바른 것은?",
     "choices": [
-      "유휴시간 = D<sub>i</sub> - A<sub>i</sub>, 가동률 = (총 도착 고객 수) / T",
-      "유휴시간 = max(0, D<sub>i-1</sub> - A<sub>i</sub>), 가동률 = (총 대기시간) / T",
-      "유휴시간 = A<sub>i</sub> - A<sub>i-1</sub>, 가동률 = (총 유휴시간) / T",
-      "유휴시간 = max(0, A<sub>i</sub> - D<sub>i-1</sub>), 가동률 = (총 봉사시간) / T"
+      "유휴시간 = Di - Ai, 가동률 = (총 도착 고객 수) / T",
+      "유휴시간 = max(0, Di-1 - Ai), 가동률 = (총 대기시간) / T",
+      "유휴시간 = Ai - Ai-1, 가동률 = (총 유휴시간) / T",
+      "유휴시간 = max(0, Ai - Di-1), 가동률 = (총 봉사시간) / T"
     ],
     "answer": 3,
     "okMsg": "이전 출발 후 다음 도착까지의 빈 틈이 유휴시간이고, 총 시간 중 실제 봉사한 비율이 가동률입니다!",
@@ -1822,10 +1822,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.06 보강",
     "stemHtml": "단일 창구 사건표에서 이전 고객의 <strong>출발시각</strong>과 다음 고객의 <strong>도착시각</strong>이 정확히 일치하는 동시사건(예: 시각 6)이 발생했을 때, 일반적으로 <strong>출발 사건을 먼저 처리</strong>하는 주된 이유는?",
     "choices": [
-      "창구를 먼저 비워야 새로 도착한 고객이 불필요한 대기나 정원 초과 거절 없이 즉시 서비스를 받을 수 있기 때문",
-      "도착 사건을 먼저 처리하면 시뮬레이션 시계가 거꾸로 흐르기 때문",
-      "출발 사건이 항상 도착 사건보다 코드 길이가 짧기 때문",
-      "동시사건에서는 출발 고객의 봉사시간을 0으로 만들어야 하기 때문"
+      "창구를 먼저 비워야 도착 고객이 불필요한 대기나 거절 없이 즉시 봉사받기 때문",
+      "도착 사건을 먼저 처리하면 미래 사건 목록의 시각 정렬이 깨져 시계가 역행하기 때문",
+      "출발 사건 루틴이 도착 사건보다 갱신하는 상태변수가 적어 연산 비용이 덜 들기 때문",
+      "동시사건이 발생하면 먼저 떠나는 고객의 남은 봉사시간을 0으로 재조정해야 하기 때문"
     ],
     "answer": 0,
     "okMsg": "선출발-후도착으로 처리해야 창구가 즉시 비워져 새 고객의 자연스러운 입장과 통계 일관성이 보장됩니다!",
@@ -1846,16 +1846,16 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[하·이론] EP.06 보강",
-    "stemHtml": "봉사시간이 모두 양수(<code>S<sub>i</sub> > 0</code>)인 선입선출(FIFO) 단일 창구에서 <code>i</code>번 고객의 출발시각 <code>D<sub>i</sub></code>와 <code>i+1</code>번 고객의 출발시각 <code>D<sub>i+1</sub></code> 사이의 관계로 항상 참인 것은?",
+    "stemHtml": "봉사시간이 모두 양수(<code>S<sub>i</sub> &gt; 0</code>)인 선입선출(FIFO) 단일 창구에서 <code>i</code>번 고객의 출발시각 <code>D<sub>i</sub></code>와 <code>i+1</code>번 고객의 출발시각 <code>D<sub>i+1</sub></code> 사이의 관계로 항상 참인 것은?",
     "choices": [
-      "도착간격에 따라 D<sub>i+1</sub>이 D<sub>i</sub>보다 작을 수도 있다.",
-      "D<sub>i+1</sub> < D<sub>i</sub> (앞지르기가 자주 발생한다)",
-      "D<sub>i+1</sub> = D<sub>i</sub> (항상 동시에 출발한다)",
-      "D<sub>i+1</sub> > D<sub>i</sub> (항상 엄격히 증가한다)"
+      "도착간격에 따라 Di+1이 Di보다 작을 수도 있다.",
+      "Di+1 < Di (앞지르기가 자주 발생한다)",
+      "Di+1 = Di (항상 동시에 출발한다)",
+      "Di+1 > Di (항상 엄격히 증가한다)"
     ],
     "answer": 3,
     "okMsg": "단일 창구 FIFO에서는 앞 고객이 끝난 뒤에야 다음 고객이 시작하므로 출발시각은 절대 역전되지 않습니다!",
-    "explanationHtml": "<code>D<sub>i+1</sub> = max(A<sub>i+1</sub>, D<sub>i</sub>) + S<sub>i+1</sub> ≥ D<sub>i</sub> + S<sub>i+1</sub> > D<sub>i</sub></code>이므로 단일 창구 FIFO에서는 추월이 불가능합니다."
+    "explanationHtml": "<code>D<sub>i+1</sub> = max(A<sub>i+1</sub>, D<sub>i</sub>) + S<sub>i+1</sub> ≥ D<sub>i</sub> + S<sub>i+1</sub> &gt; D<sub>i</sub></code>이므로 단일 창구 FIFO에서는 추월이 불가능합니다."
   },
   {
     "source": "[중·응용] EP.06 응용",
@@ -1900,10 +1900,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.06 심화",
     "stemHtml": "대기 공간이 전혀 없는(시스템 최대 용량 <code>K = 1</code>) 단일 창구에서, 시각 <code>6</code>에 1번 고객의 출발과 2번 고객의 도착이 <strong>동시에</strong> 발생했다. 동시사건 처리 순서에 따른 결과 차이로 올바른 것은?",
     "choices": [
-      "'출발 먼저'와 '도착 먼저' 어느 순서로 처리해도 2번 고객은 항상 서비스를 받는다.",
-      "'출발 먼저' 처리하면 2번 고객이 즉시 서비스를 받지만, '도착 먼저' 처리하면 창구가 찬 것으로 판단되어 2번 고객이 거절(손실)된다.",
-      "'도착 먼저' 처리해야 2번 고객이 서비스를 받고, '출발 먼저' 처리하면 거절된다.",
-      "두 고객 모두 시스템에서 강제 퇴장된다."
+      "출발 먼저와 도착 먼저 중 어느 순서로 처리해도 2번 고객은 동일하게 서비스를 받는다.",
+      "출발 먼저면 2번 고객이 서비스를 받지만, 도착 먼저면 창구가 찬 것으로 판단해 거절된다.",
+      "도착 먼저 처리해야 2번 고객이 서비스를 받고, 출발 먼저 처리하면 정원 초과로 거절된다.",
+      "동시 사건 충돌로 인해 1번 고객의 봉사 완료와 2번 고객의 진입이 모두 취소 처리된다."
     ],
     "answer": 1,
     "okMsg": "유한 용량 시스템에서는 동시사건 타이브레이킹(선출발 vs 선도착)이 고객 손실 여부를 갈라놓습니다!",
@@ -1933,7 +1933,7 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "전체 처리 용량 cμ가 도착률 λ보다 커야 다중 창구 시스템이 안정됩니다!",
-    "explanationHtml": "<code>c</code>개의 창구가 동시에 작동할 때 시스템의 최대 처리율은 <code>cμ</code>이므로, 전체 가동률 <code>ρ = λ / (cμ) < 1</code>이 정상상태 존재의 필요충분조건입니다.",
+    "explanationHtml": "<code>c</code>개의 창구가 동시에 작동할 때 시스템의 최대 처리율은 <code>cμ</code>이므로, 전체 가동률 <code>ρ = λ / (cμ) &lt; 1</code>이 정상상태 존재의 필요충분조건입니다.",
     "explainDiagram": "sim_queue_multi"
   },
   {
@@ -1953,23 +1953,23 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.07 보강",
     "stemHtml": "2개 창구(<code>tpump[1], tpump[2]</code>)가 모두 비어 있는 상태에서 고객 1명이 도착해 <code>queue = 1</code>이 되었을 때, 올바른 창구 배정 로직의 결과는?",
     "choices": [
-      "두 창구 모두에 고객을 배정하고 queue를 0으로 만든다.",
-      "2번 창구에만 배정하고 queue는 1로 유지한다.",
-      "두 창구가 모두 비어 있으면 배정을 보류하고 다음 스텝까지 기다린다.",
-      "먼저 검사한 1번 창구에만 고객을 배정하고 즉시 queue를 1 감소(queue = 0)시켜 2번 창구에는 중복 배정되지 않게 한다."
+      "두 창구가 모두 유휴하므로 두 창구 모두에 고객을 배정하고 대기 인원 queue를 0으로 만든다.",
+      "뒤쪽 번호인 2번 창구에만 고객을 배정하고 대기열 추적용 변수 queue는 1로 유지한다.",
+      "어느 창구에 배정할지 결정할 수 없으므로 배정을 보류하고 다음 시간 스텝까지 대기시킨다.",
+      "먼저 검사한 1번 창구에만 배정하고 즉시 queue를 1 줄여 2번 창구 중복 배정을 막는다."
     ],
     "answer": 3,
     "okMsg": "한 창구에 배정하는 순간 queue를 차감해야 남은 창구 루프에서 중복 배정이 막힙니다!",
-    "explanationHtml": "창구 루프 <code>for i = 1..2</code>에서 <code>if tpump[i] == 0 and queue > 0</code>을 만족하면 <code>queue = queue - 1</code>을 즉시 수행하므로, 1번 창구 배정 직후 <code>queue == 0</code>이 되어 2번 창구는 배정 조건을 통과하지 못합니다."
+    "explanationHtml": "창구 루프 <code>for i = 1..2</code>에서 <code>if tpump[i] == 0 and queue &gt; 0</code>을 만족하면 <code>queue = queue - 1</code>을 즉시 수행하므로, 1번 창구 배정 직후 <code>queue == 0</code>이 되어 2번 창구는 배정 조건을 통과하지 못합니다."
   },
   {
     "source": "[하·이론] EP.07 보강",
     "stemHtml": "단일 창구 고정시간 시뮬레이션 알고리즘을 <code>c</code>개 복수 창구로 확장할 때 반드시 필요한 구조적 변경으로 가장 알맞은 것은?",
     "choices": [
-      "누적 대기열 변수 totque를 삭제한다.",
-      "난수 시드 변수를 제거하고 상수 0.5로 대체한다.",
-      "남은 봉사시간 변수 tpump를 크기 c인 배열 tpump[1..c]로 확장하고 창구별 처리 루프를 도입한다.",
-      "시간 증분 tstep을 창구 수 c로 나누어 고정한다."
+      "창구가 여러 개로 늘어나면 대기가 줄어드므로 누적 대기열 변수 totque를 삭제한다.",
+      "창구별 독립성을 단순화하기 위해 난수 시드 변수를 제거하고 상수 0.5로 대체한다.",
+      "tpump를 크기 c 배열 tpump[1..c]로 확장하고 창구별 처리 루프를 도입한다.",
+      "모든 창구의 시간 축을 맞추기 위해 시간 증분 tstep을 창구 수 c로 나누어 고정한다."
     ],
     "answer": 2,
     "okMsg": "각 창구의 남은 서비스 시간을 독립적으로 추적하기 위해 tpump를 배열화하고 내부 루프를 둡니다!",
@@ -1979,14 +1979,14 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.07 보강",
     "stemHtml": "2개 창구 시뮬레이션에서 두 창구가 모두 유휴 상태일 때 항상 <strong>1번 창구를 우선 배정</strong>하는 규칙을 사용했다. 장시간 실행 후 두 창구의 개별 가동률 <code>ρ<sub>1</sub></code>과 <code>ρ<sub>2</sub></code>의 관계로 옳은 것은?",
     "choices": [
-      "ρ<sub>1</sub> > ρ<sub>2</sub> (1번 창구가 2번 창구보다 더 많이 가동된다)",
-      "ρ<sub>1</sub> < ρ<sub>2</sub> (2번 창구가 1번 창구보다 더 많이 가동된다)",
-      "항상 ρ<sub>1</sub> = ρ<sub>2</sub> = 1 이 된다.",
-      "2번 창구는 영원히 한 번도 가동되지 않는다."
+      "ρ1 > ρ2 (1번 창구가 2번 창구보다 더 많이 가동된다)",
+      "ρ1 < ρ2 (2번 창구가 1번 창구보다 더 많이 가동된다)",
+      "ρ1 = ρ2 = 1 (장시간 실행하면 두 창구 가동률이 동일하게 1이 된다)",
+      "ρ2 = 0 (1번 창구 우선 규칙 때문에 2번 창구는 한 번도 가동되지 않는다)"
     ],
     "answer": 0,
     "okMsg": "두 창구 모두 비어 있을 때마다 1번이 우선 선택되므로 1번 창구의 가동률이 더 높게 나타납니다!",
-    "explanationHtml": "1번 창구가 비어 있을 때마다 새 고객이 1번으로 우선 배정되고, 2번 창구는 1번이 사용 중일 때만 배정되므로 자연스럽게 <code>ρ<sub>1</sub> > ρ<sub>2</sub></code>가 됩니다. (전체 평균은 <code>(ρ<sub>1</sub> + ρ<sub>2</sub>)/2 = λ/(2μ)</code>)"
+    "explanationHtml": "1번 창구가 비어 있을 때마다 새 고객이 1번으로 우선 배정되고, 2번 창구는 1번이 사용 중일 때만 배정되므로 자연스럽게 <code>ρ<sub>1</sub> &gt; ρ<sub>2</sub></code>가 됩니다. (전체 평균은 <code>(ρ<sub>1</sub> + ρ<sub>2</sub>)/2 = λ/(2μ)</code>)"
   },
   {
     "source": "[중·응용] EP.07 응용",
@@ -1999,7 +1999,7 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "25 / 10 = 2.5이므로 최소 3개 창구가 필요하며, 그때 가동률은 25 / 30 = 5/6 (약 83.3%)입니다!",
-    "explanationHtml": "안정 조건 <code>λ / (cμ) < 1</code>에서 <code>c > λ / μ = 25 / 10 = 2.5</code>이므로 최소 정수 창구 수는 <code>c = 3</code>입니다. 이때 가동률은 <code>ρ = 25 / (3 × 10) = 5/6 ≈ 83.3%</code>입니다."
+    "explanationHtml": "안정 조건 <code>λ / (cμ) &lt; 1</code>에서 <code>c &gt; λ / μ = 25 / 10 = 2.5</code>이므로 최소 정수 창구 수는 <code>c = 3</code>입니다. 이때 가동률은 <code>ρ = 25 / (3 × 10) = 5/6 ≈ 83.3%</code>입니다."
   },
   {
     "source": "[중·응용] EP.07 응용",
@@ -2030,7 +2030,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.07 심화",
-    "stemHtml": "2창구 시뮬레이션 루프 <code>for i in [1, 2]: if tpump[i] == 0 and queue > 0: tpump[i] = svc()</code>에서 개발자가 실수로 <code>queue = queue - 1</code> 문장을 <strong>루프 내부가 아니라 루프 바깥(뒤)에</strong> 한 번만 작성했다. 두 창구가 모두 비어 있고 <code>queue == 1</code>일 때 발생하는 버그는?",
+    "stemHtml": "2창구 시뮬레이션 루프 <code>for i in [1, 2]: if tpump[i] == 0 and queue &gt; 0: tpump[i] = svc()</code>에서 개발자가 실수로 <code>queue = queue - 1</code> 문장을 <strong>루프 내부가 아니라 루프 바깥(뒤)에</strong> 한 번만 작성했다. 두 창구가 모두 비어 있고 <code>queue == 1</code>일 때 발생하는 버그는?",
     "choices": [
       "1번 창구에만 정상 배정되고 2번 창구는 건너뛴다.",
       "아무 창구에도 고객이 배정되지 않고 queue가 음수가 된다.",
@@ -2039,16 +2039,16 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "i=1에서 queue가 줄지 않은 채 i=2로 넘어가므로 같은 1명이 두 창구에 동시에 복제 배정됩니다!",
-    "explanationHtml": "<code>i = 1</code>에서 <code>tpump[1]</code>에 배정했지만 <code>queue</code>가 여전히 <code>1</code>이므로, 이어지는 <code>i = 2</code> 검사에서도 <code>tpump[2] == 0 and queue > 0</code>이 참이 되어 <strong>유령 고객(중복 배정)</strong>이 발생합니다."
+    "explanationHtml": "<code>i = 1</code>에서 <code>tpump[1]</code>에 배정했지만 <code>queue</code>가 여전히 <code>1</code>이므로, 이어지는 <code>i = 2</code> 검사에서도 <code>tpump[2] == 0 and queue &gt; 0</code>이 참이 되어 <strong>유령 고객(중복 배정)</strong>이 발생합니다."
   },
   {
     "source": "[상·심화] EP.07 심화",
-    "stemHtml": "총 처리 용량이 동일한 두 시스템을 비교한다.<br><small>· 시스템 A: 2배 빠른 단일 창구 (M/M/1, 봉사율 2μ)<br>· 시스템 B: 일반 속도 2개 창구 (M/M/2, 각 봉사율 μ)</small><br>같은 도착률 <code>λ</code>(단, <code>ρ = λ/(2μ) < 1</code>)에 대해 정상상태 <strong>평균 대기시간 <code>W<sub>q</sub></code></strong>와 <strong>평균 체류시간 <code>W</code></strong>를 비교한 결과로 옳은 것은?",
+    "stemHtml": "총 처리 용량이 동일한 두 시스템을 비교한다.<br>&lt;small&gt;· 시스템 A: 2배 빠른 단일 창구 (M/M/1, 봉사율 2μ)<br>· 시스템 B: 일반 속도 2개 창구 (M/M/2, 각 봉사율 μ)&lt;/small&gt;<br>같은 도착률 <code>λ</code>(단, <code>ρ = λ/(2μ) &lt; 1</code>)에 대해 정상상태 <strong>평균 대기시간 <code>W<sub>q</sub></code></strong>와 <strong>평균 체류시간 <code>W</code></strong>를 비교한 결과로 옳은 것은?",
     "choices": [
-      "W<sub>q</sub>는 시스템 B(2창구)가 더 짧지만, 총 체류시간 W는 시스템 A(빠른 1창구)가 항상 더 짧다.",
-      "W<sub>q</sub>와 W 모두 시스템 B(2창구)가 항상 더 짧다.",
-      "W<sub>q</sub>와 W 모두 시스템 A(빠른 1창구)가 항상 더 짧다.",
-      "총 처리 용량이 2μ로 같으므로 W<sub>q</sub>와 W 모두 두 시스템이 완전히 같다."
+      "Wq는 시스템 B(2창구)가 더 짧지만, 총 체류시간 W는 시스템 A(빠른 1창구)가 항상 더 짧다.",
+      "Wq와 W 모두 시스템 B(2창구)가 항상 더 짧다.",
+      "Wq와 W 모두 시스템 A(빠른 1창구)가 항상 더 짧다.",
+      "총 처리 용량이 2μ로 같으므로 Wq와 W 모두 두 시스템이 완전히 같다."
     ],
     "answer": 0,
     "okMsg": "2창구는 대기열 진입 확률이 낮아 Wq가 짧지만, 1창구는 봉사시간 자체가 절반(1/2μ)이라 총 체류시간 W가 항상 유리합니다!",
@@ -2071,10 +2071,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.08 보강",
     "stemHtml": "독립적인 12개의 표준 균등난수 <code>U<sub>1</sub>, ..., U<sub>12</sub> ~ U[0, 1)</code>을 이용해 <code>Z = (∑<sub>i=1</sub><sup>12</sup> U<sub>i</sub>) - 6</code>으로 표준정규난수를 근사 생성할 때, 이 공식의 이론적 배경은?",
     "choices": [
-      "역변환법: 정규분포의 누적분포함수가 12차 다항식이기 때문이다.",
-      "리틀의 법칙: 12개의 대기열을 합치면 정규분포가 된다.",
-      "중심극한정리(Central Limit Theorem): U<sub>i</sub> 하나의 평균이 0.5, 분산이 1/12이므로 12개의 합은 평균 6, 분산 1인 정규분포에 근사한다.",
-      "오일러 방법: 미분방정식을 12스텝 적분하면 표준정규분포가 나온다."
+      "역변환법: 표준정규분포의 누적분포함수 역함수가 12차 다항식으로 정확히 전개되기 때문이다.",
+      "리틀의 법칙: 독립된 12개의 대기행렬 평균을 합산하면 표준정규분포로 수렴하기 때문이다.",
+      "중심극한정리: U_i 평균 0.5, 분산 1/12이므로 12개 합은 평균 6, 분산 1인 정규분포에 근사한다.",
+      "오일러 수치적분법: 정규 밀도함수를 12개 등간격 스텝으로 적분하면 표준정규 변량이 얻어진다."
     ],
     "answer": 2,
     "okMsg": "U[0,1)의 분산이 1/12이라 정확히 12개를 더하면 분산이 12×(1/12)=1이 되는 절묘한 중심극한정리 응용입니다!",
@@ -2084,10 +2084,10 @@ window.QUIZ_POOL = [
     "source": "[워크북·빈칸] 10강 보강",
     "stemHtml": "시뮬레이션 전용언어에 대한 다음 설명의 빈칸 (가), (나)에 알맞은 것은?<br><br>\"( 가 )는 트랜잭션(Transaction)이 <code>GENERATE</code>·<code>SEIZE</code>·<code>ADVANCE</code>·<code>RELEASE</code> 블록을 통과하는 프로세스 지향 언어이며, ( 나 )는 SIMAN 언어를 기반으로 그래픽 순서도 모듈을 제공하는 대표적 상용 시뮬레이션 환경이다.\"",
     "choices": [
-      "(가) GPSS &nbsp;/&nbsp; (나) Arena",
-      "(가) DYNAMO &nbsp;/&nbsp; (나) FORTRAN",
-      "(가) Arena &nbsp;/&nbsp; (나) GPSS",
-      "(가) C++ &nbsp;/&nbsp; (나) OPNET"
+      "(가) GPSS  /  (나) Arena",
+      "(가) DYNAMO  /  (나) FORTRAN",
+      "(가) Arena  /  (나) GPSS",
+      "(가) C++  /  (나) OPNET"
     ],
     "answer": 0,
     "okMsg": "블록 기반 트랜잭션 = GPSS, SIMAN 기반 그래픽 환경 = Arena!",
@@ -2097,10 +2097,10 @@ window.QUIZ_POOL = [
     "source": "[워크북·빈칸] 14강 보강",
     "stemHtml": "시뮬레이션 출력의 신뢰구간 폭을 줄이기 위한 <strong>분산감소기법(VRT)</strong>의 빈칸 (가), (나)에 알맞은 기법은?<br><br>• ( 가 ): 두 대안 시스템을 비교할 때 동일한 난수열을 적용해 양(+)의 공분산을 유도하여 차이의 분산을 줄이는 기법<br>• ( 나 ): 난수 <code>U</code>와 보수 <code>1-U</code> 쌍을 함께 사용해 음(-)의 공분산을 유도하여 평균 추정량의 분산을 줄이는 기법",
     "choices": [
-      "(가) 대조변수법(AV) &nbsp;/&nbsp; (나) 공통난수법(CRN)",
-      "(가) 공통난수법(CRN) &nbsp;/&nbsp; (나) 대조변수법(Antithetic Variates)",
-      "(가) 카이제곱 검정 &nbsp;/&nbsp; (나) 런 검정",
-      "(가) 고정시간 증분법 &nbsp;/&nbsp; (나) 다음사건 진행법"
+      "(가) 대조변수법(AV)  /  (나) 공통난수법(CRN)",
+      "(가) 공통난수법(CRN)  /  (나) 대조변수법(Antithetic Variates)",
+      "(가) 카이제곱 검정  /  (나) 런 검정",
+      "(가) 고정시간 증분법  /  (나) 다음사건 진행법"
     ],
     "answer": 1,
     "okMsg": "대안 비교에 동일 난수 = 공통난수법(CRN), U와 1-U 쌍 = 대조변수법(AV)!",
@@ -2108,7 +2108,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?<pre class=\"code-snippet\">long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}</pre>",
+    "stemHtml": "다음은 5강 몬테칼로 원주율(π) 추정 C 프로그램의 일부이다. 2차원 난수 점 쌍의 개수를 저장하는 변수 <code>limit</code>가 <code>50000</code>일 때, 루프가 끝날 때까지 호출되는 <strong>1차원 난수 <code>random()</code>의 총 개수</strong>는?&lt;pre class=\"code-snippet\"&gt;long limit = 50000, count = 0;\nfor (long i = 0; i &lt; limit; i++) {\n    x = random(&amp;ix);   /* 0~1 난수 */\n    y = random(&amp;ix);   /* 0~1 난수 */\n    if (x*x + y*y &lt;= 1.0) count++;\n}&lt;/pre&gt;",
     "choices": [
       "25,000개",
       "50,000개",
@@ -2122,7 +2122,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "몬테칼로 사분원 시뮬레이션 코드에서 원 내부 판정 조건 <code>if (x*x + y*y &lt;= 1.0) count++;</code>에 대해 다음 4개의 2차원 난수 쌍이 순서대로 생성되었을 때, 최종 <code>count</code> 값은?<pre class=\"code-snippet\">(0.6, 0.8),  (0.7, 0.7),  (0.8, 0.7),  (0.9, 0.4)</pre>",
+    "stemHtml": "몬테칼로 사분원 시뮬레이션 코드에서 원 내부 판정 조건 <code>if (x*x + y*y &lt;= 1.0) count++;</code>에 대해 다음 4개의 2차원 난수 쌍이 순서대로 생성되었을 때, 최종 <code>count</code> 값은?&lt;pre class=\"code-snippet\"&gt;(0.6, 0.8),  (0.7, 0.7),  (0.8, 0.7),  (0.9, 0.4)&lt;/pre&gt;",
     "choices": [
       "1",
       "2",
@@ -2136,7 +2136,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?<pre class=\"code-snippet\">double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;</pre>",
+    "stemHtml": "다음 몬테칼로 C 코드에서 <code>limit = 50000</code>번 시행 결과 <code>count = 39275</code>가 얻어졌다. 사분원 면적 추정값 <code>a</code>와 원주율 추정값 <code>pi</code>로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double a  = (double)count / limit;\ndouble pi = 4.0 * count / limit;&lt;/pre&gt;",
     "choices": [
       "a = 0.7855,  pi = 3.1420",
       "a = 0.7855,  pi = 1.5710",
@@ -2164,7 +2164,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 1강 추적",
-    "stemHtml": "다음은 결정적 시뮬레이션인 <strong>저축문제(복리)</strong> C 코드이다. 실행 완료 후 출력되는 <code>balance</code> 값은?<pre class=\"code-snippet\">double balance = 1000.0, rate = 0.10;\nfor (int year = 1; year &lt;= 3; year++) {\n    balance = balance + balance * rate;\n}\nprintf(\"%.1f\", balance);</pre>",
+    "stemHtml": "다음은 결정적 시뮬레이션인 <strong>저축문제(복리)</strong> C 코드이다. 실행 완료 후 출력되는 <code>balance</code> 값은?&lt;pre class=\"code-snippet\"&gt;double balance = 1000.0, rate = 0.10;\nfor (int year = 1; year &lt;= 3; year++) {\n    balance = balance + balance * rate;\n}\nprintf(\"%.1f\", balance);&lt;/pre&gt;",
     "choices": [
       "1200.0",
       "1300.0",
@@ -2177,7 +2177,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 1강 추적",
-    "stemHtml": "다음은 <strong>공의 탄성문제</strong>에서 반발계수 <code>e = 0.5</code>일 때 매 충돌 후 도달 높이를 추적하는 C 코드이다. <code>bounce == 3</code> 반복이 끝난 직후 <code>h</code>의 값은?<pre class=\"code-snippet\">double h = 100.0, e = 0.5;\nfor (int bounce = 1; bounce &lt;= 3; bounce++) {\n    h = e * e * h;\n}</pre>",
+    "stemHtml": "다음은 <strong>공의 탄성문제</strong>에서 반발계수 <code>e = 0.5</code>일 때 매 충돌 후 도달 높이를 추적하는 C 코드이다. <code>bounce == 3</code> 반복이 끝난 직후 <code>h</code>의 값은?&lt;pre class=\"code-snippet\"&gt;double h = 100.0, e = 0.5;\nfor (int bounce = 1; bounce &lt;= 3; bounce++) {\n    h = e * e * h;\n}&lt;/pre&gt;",
     "choices": [
       "12.50",
       "6.25",
@@ -2192,10 +2192,10 @@ window.QUIZ_POOL = [
     "source": "7강 핵심 예상",
     "stemHtml": "주유소 시뮬레이션에서 도착용 난수 <code>seed</code>와 봉사시간용 정규난수 <code>nseed</code>를 <strong>별도의 시드 변수로 분리</strong>하는 주된 이유는?",
     "choices": [
-      "도착 과정과 봉사 과정의 난수 스트림을 독립적으로 유지하고 재현성을 높이기 위해서다.",
-      "변수 개수를 늘려 메모리 사용량을 키우기 위해서다.",
-      "도착 고객을 항상 0으로 만들기 위해서다.",
-      "정규분포를 일양분포로 바꾸기 위해서다."
+      "도착과 봉사 과정의 난수 스트림을 독립 유지하고 비교 실험 재현성을 높이기 위해서다.",
+      "메모리에 별도 시드 변수를 할당해 시뮬레이션 실행 속도와 캐시 효율을 높이기 위해서다.",
+      "도착 간격 생성 시 발생할 수 있는 지수분포 난수의 0값 오류를 사전에 차단하기 위해서다.",
+      "정규분포 난수 생성기가 일양분포 시드를 덮어써 분포 형태가 변형되는 것을 막기 위해서다."
     ],
     "answer": 0,
     "okMsg": "난수 스트림 분리 → 도착/봉사 독립성 확보 및 분산 감소 실험 유리!",
@@ -2234,9 +2234,9 @@ window.QUIZ_POOL = [
     "source": "7강 핵심 예상",
     "stemHtml": "복수창구 시뮬레이션에서 창구 수를 1개에서 2개로 늘렸을 때 일반적으로 기대되는 결과는?",
     "choices": [
-      "평균 대기행렬 길이(<code>aveque</code>)와 평균 대기시간(<code>avgwt</code>)이 감소한다.",
-      "총 도착 고객 수(<code>totarr</code>)가 2배로 강제 증가한다.",
-      "난수 초기값(<code>seed</code>)이 자동으로 바뀐다.",
+      "평균 대기행렬 길이(aveque)와 평균 대기시간(avgwt)이 감소한다.",
+      "총 도착 고객 수(totarr)가 2배로 강제 증가한다.",
+      "난수 초기값(seed)이 자동으로 바뀐다.",
       "봉사시간 분포가 결정적으로 바뀐다."
     ],
     "answer": 0,
@@ -2274,7 +2274,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (56번)",
-    "stemHtml": "다음 설명은 무엇에 관한 것인가?<br><small>“시뮬레이션 모델 개발에 있어서 분석가는 모델 대상이 되는 시스템을 설명하기 위하여 개념적인 기본구조를 갖고 있어야 한다… 어떤 경우이든 간에 모델 작성자에 의해 사용되는 기본구조는 시스템 표현을 명확히 해주는 개념적인 도구가 된다.”</small>",
+    "stemHtml": "다음 설명은 무엇에 관한 것인가?<br>&lt;small&gt;“시뮬레이션 모델 개발에 있어서 분석가는 모델 대상이 되는 시스템을 설명하기 위하여 개념적인 기본구조를 갖고 있어야 한다… 어떤 경우이든 간에 모델 작성자에 의해 사용되는 기본구조는 시스템 표현을 명확히 해주는 개념적인 도구가 된다.”&lt;/small&gt;",
     "choices": [
       "시스템",
       "시뮬레이터",
@@ -2338,17 +2338,17 @@ window.QUIZ_POOL = [
     ],
     "answer": 2,
     "okMsg": "고정시간법 종료조건 = 처리 시간(tlimit)! 가변시간법 = 봉사 고객 수!",
-    "explanationHtml": "고정시간법은 <code>while (time < tlimit)</code>처럼 <strong>처리 시간</strong>을 종료조건으로 합니다.",
+    "explanationHtml": "고정시간법은 <code>while (time &lt; tlimit)</code>처럼 <strong>처리 시간</strong>을 종료조건으로 합니다.",
     "explainDiagram": "sim_time_advance"
   },
   {
     "source": "8강 핵심 예상",
     "stemHtml": "연속형 모델과 이산형 모델의 특성이 동시에 나타나는 <strong>혼합형 시뮬레이션</strong>의 예로 가장 적절한 것은?",
     "choices": [
-      "우주선이 연속 궤도로 비행하다가 도킹 순간 상태 방정식이 불연속적으로 바뀌는 경우",
-      "단일 창구 은행 대기행렬",
-      "고정 이자율 저축 문제",
-      "동전 던지기 100회 실험"
+      "연속 궤도로 비행하던 우주선이 도킹 순간 상태 방정식이 불연속 변화하는 모델",
+      "고객 도착과 출발 사건 시점에만 인원이 변하는 단일 창구 은행 대기행렬 모델",
+      "매년 일정한 복리 이자율을 적용해 원리금을 계산하는 결정적 저축 문제 모델",
+      "앞면과 뒷면의 출현 비율을 추정하기 위해 동전을 100회 반복 던지는 정적 실험"
     ],
     "answer": 0,
     "okMsg": "연속 변화 + 특정 순간 불연속 점프/방정식 전환 = 혼합형!",
@@ -2359,10 +2359,10 @@ window.QUIZ_POOL = [
     "source": "8강 핵심 예상",
     "stemHtml": "사건이 매우 드물게 발생하는 시스템에서 <strong>고정시간 진행법</strong>이 비효율적인 이유는?",
     "choices": [
-      "아무 사건도 일어나지 않는 빈 시간 간격까지 매번 루프를 돌며 검사해야 하기 때문이다.",
-      "난수를 발생시킬 수 없기 때문이다.",
-      "종료 시간을 알 수 없기 때문이다.",
-      "연속 미분방정식만 풀 수 있기 때문이다."
+      "사건이 없는 빈 시간 간격까지 매 스텝 루프를 돌며 불필요하게 검사하기 때문이다.",
+      "고정 시간 간격 Δt가 작아지면 선형합동법 난수 발생기를 호출할 수 없기 때문이다.",
+      "사건 발생 시각을 미리 알 수 없어 시뮬레이션 종료 시점 자체를 설정할 수 없기 때문이다.",
+      "이산사건 상태변수를 처리하지 못하고 연속형 미분방정식 계산에만 적합하기 때문이다."
     ],
     "answer": 0,
     "okMsg": "사건 없는 빈 스텝을 계속 헛돌기 때문 → 이럴 때 사건중심 가변시간법이 압도적 유리!",
@@ -2385,12 +2385,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (58/60번)",
-    "stemHtml": "이산사건 진행 방식 대기행렬 주 프로그램 <code>while (numcus < totarr) { call timing; if (next = 1) call arrive else call depart }</code>에서 <strong>시뮬레이션 종료조건으로 처리해야 할 총 고객 수</strong>를 나타내는 변수는?",
+    "stemHtml": "이산사건 진행 방식 대기행렬 주 프로그램 <code>while (numcus &lt; totarr) { call timing; if (next = 1) call arrive else call depart }</code>에서 <strong>시뮬레이션 종료조건으로 처리해야 할 총 고객 수</strong>를 나타내는 변수는?",
     "choices": [
-      "<code>totarr</code>",
-      "<code>timing</code>",
-      "<code>next</code>",
-      "<code>nseed</code>"
+      "totarr",
+      "timing",
+      "next",
+      "nseed"
     ],
     "answer": 0,
     "okMsg": "numcus < totarr → 총 목표 고객 수 = totarr!",
@@ -2400,10 +2400,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (58번)",
     "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 도착시간 간격</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>marrvt</code>",
-      "<code>mservt</code>",
-      "<code>totarr</code>",
-      "<code>numcus</code>"
+      "marrvt",
+      "mservt",
+      "totarr",
+      "numcus"
     ],
     "answer": 0,
     "okMsg": "marrvt = mean inter-arrival time (평균 도착시간 간격)!",
@@ -2414,10 +2414,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (59번)",
     "stemHtml": "이산사건 주 프로그램 <code>marrvt = 5.0; mservt = 2.5; totarr = 1000;</code>에서 <strong>고객의 평균 봉사시간</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>marrvt</code>",
-      "<code>mservt</code>",
-      "<code>totarr</code>",
-      "<code>numcus</code>"
+      "marrvt",
+      "mservt",
+      "totarr",
+      "numcus"
     ],
     "answer": 1,
     "okMsg": "mservt = mean service time (평균 봉사시간)!",
@@ -2428,10 +2428,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (60번)",
     "stemHtml": "이산사건 시뮬레이션 <code>arrive</code> 부프로그램에서 <code>tne[1] = time + e_arr</code>, <code>tne[2] = time + e_dep</code>일 때, <strong>다음에 도착하는 고객의 예정 시간</strong>을 저장하는 변수는?",
     "choices": [
-      "<code>e_arr</code>",
-      "<code>e_dep</code>",
-      "<code>tne[1]</code>",
-      "<code>tne[2]</code>"
+      "e_arr",
+      "e_dep",
+      "tne[1]",
+      "tne[2]"
     ],
     "answer": 2,
     "okMsg": "tne[1] = time of next arrival event (다음 도착 시각), tne[2] = 다음 출발 시각!",
@@ -2442,10 +2442,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <code>call timing</code> 부프로그램이 수행하는 핵심 역할은?",
     "choices": [
-      "사건 목록(<code>tne[1]</code>, <code>tne[2]</code>) 중 가장 이른 다음 사건을 골라 <code>next</code>를 정하고 시뮬레이션 시계 <code>time</code>을 그 시각으로 점프시킨다.",
-      "모든 고객의 대기시간을 0으로 초기화한다.",
-      "난수 초기값 <code>seed</code>를 변경한다.",
-      "최종 보고서를 출력하고 프로그램을 종료한다."
+      "사건 목록에서 가장 이른 사건을 골라 next를 정하고 time을 점프시킨다.",
+      "시뮬레이션 시작 시 모든 고객의 대기시간과 상태변수를 0으로 일괄 초기화한다.",
+      "매 사건 발생 직후 도착과 봉사 과정에 사용할 난수 초기값 seed를 새롭게 변경한다.",
+      "종료 조건 달성 시 누적 통계를 바탕으로 최종 보고서를 출력하고 프로그램을 종료한다."
     ],
     "answer": 0,
     "okMsg": "timing = 사건 목록에서 최소 시각 사건 선택(next) + 시계(time) 전진!",
@@ -2456,10 +2456,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션의 초기 설정 루틴 <code>call init</code>에서 아직 봉사 중인 고객이 없을 때 다음 출발 예정 시각 <code>tne[2]</code>를 어떻게 초기화하는가?",
     "choices": [
-      "매우 큰 값(무한대 <code>10^30</code> 등)으로 설정해 첫 사건으로 도착이 먼저 선택되게 한다.",
-      "0으로 설정해 출발 사건부터 실행되게 한다.",
-      "음수(-1)로 설정한다.",
-      "<code>totarr</code>와 같은 값으로 설정한다."
+      "매우 큰 값(10^30 등)으로 설정해 첫 사건으로 도착이 먼저 선택되게 한다.",
+      "0으로 설정해 시뮬레이션 시작 직후 출발 사건부터 먼저 실행되도록 유도한다.",
+      "음수(-1)로 설정해 timing 루틴이 출발 사건을 오류로 간주하고 건너뛰게 한다.",
+      "목표 총 도착 고객 수 totarr와 같은 값으로 설정해 종료 시점과 일치시킨다."
     ],
     "answer": 0,
     "okMsg": "출발할 고객이 없으므로 tne[2] = 매우 큰 값(∞) → timing이 tne[1](도착) 선택!",
@@ -2470,10 +2470,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <code>if (next = 1) then call arrive else call depart</code>의 분기 의미는?",
     "choices": [
-      "다음 사건이 도착(1)이면 도착 부프로그램을, 출발(2)이면 출발 부프로그램을 호출한다.",
-      "창구 번호가 1번이면 도착, 2번이면 출발을 처리한다.",
-      "고객 수가 1명일 때만 도착을 처리한다.",
-      "시뮬레이션 시간이 1분일 때만 도착을 처리한다."
+      "다음 사건이 도착(1)이면 arrive, 출발(2)이면 depart를 호출한다.",
+      "유휴 창구 번호가 1번이면 arrive, 2번이면 depart 부프로그램을 실행한다.",
+      "현재 대기열의 고객 수가 1명일 때만 arrive를 호출하고 그 외에는 depart를 부른다.",
+      "시뮬레이션 시계가 1분 경과할 때마다 arrive를, 2분일 때마다 depart를 호출한다."
     ],
     "answer": 0,
     "okMsg": "next = 1 → arrive(도착 사건), next = 2 → depart(출발 사건)!",
@@ -2485,23 +2485,23 @@ window.QUIZ_POOL = [
     "stemHtml": "이산사건 시뮬레이션에서 <code>numcus</code> 변수가 의미하는 것은?",
     "choices": [
       "지금까지 봉사를 시작(또는 완료)한 고객의 누적 수",
-      "현재 대기열에 서 있는 고객 수",
-      "봉사 창구의 총 개수",
-      "다음 사건까지의 시간 간격"
+      "현재 창구 앞 대기열에서 차례를 기다리고 있는 고객 수",
+      "시스템 내에서 동시에 고객을 처리할 수 있는 봉사 창구의 총 개수",
+      "현재 시각으로부터 가장 이른 다음 예정 사건까지의 남은 시간 간격"
     ],
     "answer": 0,
     "okMsg": "numcus = number of customers (처리 진행 고객 수, totarr 도달 시 종료)!",
-    "explanationHtml": "<code>while (numcus < totarr)</code>에서 목표 고객 수 <code>totarr</code>에 도달할 때까지 카운트하는 변수입니다.",
+    "explanationHtml": "<code>while (numcus &lt; totarr)</code>에서 목표 고객 수 <code>totarr</code>에 도달할 때까지 카운트하는 변수입니다.",
     "explainDiagram": "sim_discrete_event"
   },
   {
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <code>call report</code>가 호출되는 시점은?",
     "choices": [
-      "<code>while (numcus < totarr)</code> 루프가 완전히 종료된 직후",
-      "매 고객이 도착할 때마다",
-      "<code>init</code> 호출 직전",
-      "대기열이 비어 있을 때마다"
+      "while (numcus < totarr) 메인 루프가 종료된 직후",
+      "새 고객이 도착해 arrive 부프로그램이 실행될 때마다",
+      "초기화 루틴 init을 호출해 상태변수를 설정하기 직전",
+      "대기열이 비어 창구가 유휴 상태(status = 0)로 바뀔 때마다"
     ],
     "answer": 0,
     "okMsg": "모든 목표 고객 처리 후 마지막에 call report로 통계 보고서 출력!",
@@ -2512,24 +2512,24 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "사건 목록 <code>tne[1] = 12.4</code>(도착), <code>tne[2] = 9.8</code>(출발)일 때, <code>call timing</code> 실행 후 <code>time</code>과 <code>next</code>의 값은?",
     "choices": [
-      "<code>time = 9.8, next = 2</code>",
-      "<code>time = 12.4, next = 1</code>",
-      "<code>time = 22.2, next = 1</code>",
-      "<code>time = 2.6, next = 2</code>"
+      "time = 9.8, next = 2",
+      "time = 12.4, next = 1",
+      "time = 22.2, next = 1",
+      "time = 2.6, next = 2"
     ],
     "answer": 0,
     "okMsg": "더 이른 시각인 tne[2] = 9.8이 선택되므로 time = 9.8, next = 2(출발)!",
-    "explanationHtml": "가장 빠른 예정 사건 시각을 고르므로 <code>9.8 < 12.4</code>에 따라 <code>next = 2</code>, <code>time = 9.8</code>이 됩니다.",
+    "explanationHtml": "가장 빠른 예정 사건 시각을 고르므로 <code>9.8 &lt; 12.4</code>에 따라 <code>next = 2</code>, <code>time = 9.8</code>이 됩니다.",
     "explainDiagram": "sim_discrete_event"
   },
   {
     "source": "2017-2 기말 기출 (59번)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 시각 <code>tne[1] = time + e_arr</code> 직전 빈칸에 들어갈 지수확률변수 생성 호출문은?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code>",
-      "<code>call expon(seed, marrvt, tne[1])</code>",
-      "<code>call expon(seed, mservt, tne[1])</code>"
+      "call expon(seed, marrvt, e_arr)",
+      "call expon(seed, mservt, e_arr)",
+      "call expon(seed, marrvt, tne[1])",
+      "call expon(seed, mservt, tne[1])"
     ],
     "answer": 0,
     "okMsg": "도착 간격 e_arr 생성 = 평균 도착간격 marrvt 전달 → call expon(seed, marrvt, e_arr)!",
@@ -2540,10 +2540,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (60번)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램의 <code>if (status = 0)</code> 블록 안에서 <code>tne[2] = time + e_dep</code> 직전 빈칸에 들어갈 봉사시간 생성 호출문은?",
     "choices": [
-      "<code>call expon(nseed, marrvt, tne[2])</code>",
-      "<code>call expon(nseed, mservt, tne[2])</code>",
-      "<code>call expon(nseed, marrvt, e_dep)</code>",
-      "<code>call expon(nseed, mservt, e_dep)</code>"
+      "call expon(nseed, marrvt, tne[2])",
+      "call expon(nseed, mservt, tne[2])",
+      "call expon(nseed, marrvt, e_dep)",
+      "call expon(nseed, mservt, e_dep)"
     ],
     "answer": 3,
     "okMsg": "봉사시간 e_dep 생성 = 평균 봉사시간 mservt 전달 → call expon(nseed, mservt, e_dep)!",
@@ -2554,10 +2554,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (59번)",
     "stemHtml": "이산사건 시뮬레이션에서 <strong>현재 고객의 봉사시간을 구하려고 한다(<code>call expon(nseed, mservt, e_dep)</code>).</strong> 관계없는 변수는?",
     "choices": [
-      "<code>nseed</code>",
-      "<code>e_dep</code>",
-      "<code>marrvt</code>",
-      "<code>mservt</code>"
+      "nseed",
+      "e_dep",
+      "marrvt",
+      "mservt"
     ],
     "answer": 2,
     "okMsg": "marrvt는 도착 간격 평균이므로 봉사시간 계산과는 무관!",
@@ -2568,10 +2568,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 <code>status = 0</code>과 <code>status = 1</code>이 각각 의미하는 창구 상태는?",
     "choices": [
-      "<code>status = 0</code>은 창구 유휴(Idle), <code>status = 1</code>은 창구 봉사 중(Busy)",
-      "<code>status = 0</code>은 시뮬레이션 종료, <code>status = 1</code>은 시작",
-      "<code>status = 0</code>은 대기열 포화, <code>status = 1</code>은 공백",
-      "<code>status = 0</code>은 출발, <code>status = 1</code>은 도착"
+      "status = 0은 창구 유휴(Idle), status = 1은 창구 봉사 중(Busy)",
+      "status = 0은 시뮬레이션 종료, status = 1은 시작",
+      "status = 0은 대기열 포화, status = 1은 공백",
+      "status = 0은 출발, status = 1은 도착"
     ],
     "answer": 0,
     "okMsg": "status == 0 (비어 있음 → 즉시 봉사, status=1 전환), status == 1 (바쁨 → 대기열 합류)!",
@@ -2582,10 +2582,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 <code>depart</code> 부프로그램에서 고객이 떠난 직후 <strong>대기열이 비어 있는 경우(<code>queue == 0</code>)</strong> 수행해야 할 조치는?",
     "choices": [
-      "<code>status = 0</code>으로 바꾸고, 다음 출발 예정 시각 <code>tne[2]</code>를 매우 큰 값(∞)으로 설정한다.",
-      "<code>status = 1</code>을 유지하고 <code>tne[2] = 0</code>으로 설정한다.",
-      "<code>queue = -1</code>로 감소시킨다.",
-      "<code>tne[1]</code>을 무한대로 설정한다."
+      "status = 0으로 바꾸고 다음 출발 시각 tne[2]를 무한대로 설정한다.",
+      "창구 상태 status = 1을 유지한 채 다음 출발 시각 tne[2]를 0으로 설정한다.",
+      "빈 대기열을 표시하기 위해 대기 인원 변수 queue를 -1로 감소시킨다.",
+      "더 이상 고객이 없으므로 다음 도착 예정 시각 tne[1]을 무한대로 설정한다."
     ],
     "answer": 0,
     "okMsg": "대기자가 없으니 창구 유휴(status=0) + 출발 사건 비활성화(tne[2]=∞)!",
@@ -2596,10 +2596,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 가변시간 간격 동안의 누적 대기 면적 <code>totque</code>를 정확히 계산하는 방식은?",
     "choices": [
-      "<code>totque = totque + queue * (time - tlast)</code>",
-      "<code>totque = totque + queue</code>",
-      "<code>totque = totque + time</code>",
-      "<code>totque = totque / tlast</code>"
+      "totque = totque + queue * (time - tlast)",
+      "totque = totque + queue",
+      "totque = totque + time",
+      "totque = totque / tlast"
     ],
     "answer": 0,
     "okMsg": "가변시간이므로 (직전 사건 이후 경과시간) × (그동안의 대기열 길이) 면적 누적!",
@@ -2608,12 +2608,12 @@ window.QUIZ_POOL = [
   },
   {
     "source": "9강 핵심 예상",
-    "stemHtml": "이산사건 <code>depart</code> 부프로그램에서 고객이 떠났을 때 <strong>대기열에 기다리는 고객이 남아 있다면(<code>queue > 0</code>)</strong> 수행하는 동작은?",
+    "stemHtml": "이산사건 <code>depart</code> 부프로그램에서 고객이 떠났을 때 <strong>대기열에 기다리는 고객이 남아 있다면(<code>queue &gt; 0</code>)</strong> 수행하는 동작은?",
     "choices": [
-      "<code>queue = queue - 1</code>, 대기시간 누적, <code>numcus = numcus + 1</code>, 새 봉사시간 <code>e_dep</code> 생성 후 <code>tne[2] = time + e_dep</code>",
-      "<code>status = 0</code>으로 설정 후 종료",
-      "<code>tne[1]</code>을 무한대로 변경",
-      "아무것도 하지 않고 반환"
+      "queue를 1 줄이고 대기시간 누적, numcus 증가, 새 tne[2] 예약",
+      "창구 상태 status를 0으로 바꾸고 다음 출발 시각 tne[2]를 무한대로 설정",
+      "다음 도착 예정 시각 tne[1]을 무한대로 변경해 신규 고객 유입을 차단",
+      "대기 고객 처리를 다음 도착 사건으로 미루고 현재 시각만 갱신한 뒤 반환"
     ],
     "answer": 0,
     "okMsg": "대기열 맨 앞 고객을 꺼내 즉시 봉사 시작하고 다음 출발 시각 tne[2] 예약!",
@@ -2624,10 +2624,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 <code>arrive</code>에서 <code>status == 1</code>(창구 바쁨)일 때 <code>else</code> 블록에서 수행하는 핵심 작업은?",
     "choices": [
-      "<code>queue = queue + 1</code> 후 현재 도착 시각 <code>time</code>을 대기열 배열에 기록한다.",
-      "<code>tne[2]</code>를 즉시 0으로 만든다.",
-      "<code>status = 0</code>으로 바꾼다.",
-      "<code>numcus</code>를 감소시킨다."
+      "queue를 1 늘리고 현재 도착 시각 time을 대기열 배열에 기록한다.",
+      "다음 출발 예정 시각 tne[2]를 0으로 바꿔 현재 고객을 즉시 내보낸다.",
+      "창구 상태 변수 status를 0으로 변경해 유휴 상태로 전환한다.",
+      "봉사 완료 고객 수 numcus를 1 감소시켜 대기 인원과 균형을 맞춘다."
     ],
     "answer": 0,
     "okMsg": "창구가 바쁘므로 대기열 길이 +1 & 나중에 대기시간 계산을 위해 도착 시각 저장!",
@@ -2638,10 +2638,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <strong>창구 이용률(Utilization)</strong>을 구하는 식으로 올바른 것은?",
     "choices": [
-      "<code>(총 창구 가동 면적) / time</code>",
-      "<code>totque / totarr</code>",
-      "<code>numcus / time</code>",
-      "<code>marrvt / mservt</code>"
+      "(총 창구 가동 면적) / time",
+      "totque / totarr",
+      "numcus / time",
+      "marrvt / mservt"
     ],
     "answer": 0,
     "okMsg": "이용률 = 전체 시뮬레이션 시간 중 창구가 status=1로 바빴던 시간의 비율!",
@@ -2652,10 +2652,10 @@ window.QUIZ_POOL = [
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <code>arrive</code> 부프로그램이 호출되자마자 가장 먼저 다음 도착 사건 <code>tne[1] = time + e_arr</code>를 예약하는 이유는?",
     "choices": [
-      "도착 사건 사슬이 끊기지 않고 시뮬레이션 종료까지 계속 이어지도록 보장하기 위해서다.",
-      "현재 도착한 고객을 바로 돌려보내기 위해서다.",
-      "출발 사건을 막기 위해서다.",
-      "창구 수를 2개로 늘리기 위해서다."
+      "도착 사건 사슬이 끊기지 않고 종료까지 계속 이어지도록 보장하기 위해서다.",
+      "창구가 바쁠 때 방금 도착한 고객을 대기열에 넣지 않고 즉시 돌려보내기 위해서다.",
+      "다음 출발 예정 시각 tne[2]보다 도착 사건이 먼저 처리되지 않도록 막기 위해서다.",
+      "혼잡도가 높아질 때 대기열 길이에 맞춰 가용 창구 수를 2개로 자동 확장하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "부트스트래핑(자기 스케줄링): 도착 사건이 다음 도착 사건을 예약해야 시뮬레이션이 멈추지 않음!",
@@ -2677,7 +2677,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2018-2 기말 기출 (61번)",
-    "stemHtml": "다음 중 <strong>시뮬레이션 전용언어가 아닌</strong> 것은?",
+    "stemHtml": "다음 보기 중 <strong>시뮬레이션 전용언어가 아닌</strong> 것은?",
     "choices": [
       "OPNET",
       "AweSim",
@@ -2731,10 +2731,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.08 보강",
     "stemHtml": "연속형 시뮬레이션에서 미분방정식 <code>dy/dt = f(t, y)</code>를 시간 간격 <code>h</code>로 근사 풀이하는 <strong>오일러 방법(Euler's Method)</strong>의 갱신식은?",
     "choices": [
-      "y<sub>n+1</sub> = y<sub>n</sub> + h · f(t<sub>n</sub>, y<sub>n</sub>)",
-      "y<sub>n+1</sub> = y<sub>n</sub> - h · f(t<sub>n</sub>, y<sub>n</sub>)",
-      "y<sub>n+1</sub> = h · y<sub>n</sub> + f(t<sub>n</sub>, y<sub>n</sub>)",
-      "y<sub>n+1</sub> = y<sub>n</sub> / (h · f(t<sub>n</sub>, y<sub>n</sub>))"
+      "yn+1 = yn + h · f(tn, yn)",
+      "yn+1 = yn - h · f(tn, yn)",
+      "yn+1 = h · yn + f(tn, yn)",
+      "yn+1 = yn / (h · f(tn, yn))"
     ],
     "answer": 0,
     "okMsg": "현재 값 y_n에 현재 기울기 f(t_n, y_n) × 시간 간격 h를 더해 다음 값을 예측합니다!",
@@ -2790,16 +2790,16 @@ window.QUIZ_POOL = [
     ],
     "answer": 1,
     "okMsg": "1일차 마감 25 → 2일차 마감 13(≤20, 47개 주문) → 3일차 (13+47)-8 = 52개!",
-    "explanationHtml": "· 1일차: <code>35 - 10 = 25</code> (> 20, 주문 없음)<br>· 2일차: <code>25 - 12 = 13</code> (≤ 20 → <code>60 - 13 = 47</code>개 발주)<br>· 3일차: 시작 시 47개 입고로 <code>60</code>개 → 수요 8개 차감 → 마감 재고 <strong>52개</strong>입니다."
+    "explanationHtml": "· 1일차: <code>35 - 10 = 25</code> (&gt; 20, 주문 없음)<br>· 2일차: <code>25 - 12 = 13</code> (≤ 20 → <code>60 - 13 = 47</code>개 발주)<br>· 3일차: 시작 시 47개 입고로 <code>60</code>개 → 수요 8개 차감 → 마감 재고 <strong>52개</strong>입니다."
   },
   {
     "source": "[상·심화] EP.08 심화",
     "stemHtml": "시뮬레이션에서 봉사시간이나 급유량을 정규분포 <code>N(μ, σ²)</code>으로 직접 생성할 때(특히 <code>μ / σ</code>가 크지 않을 때) 주의해야 할 <strong>수학적 에지 케이스</strong>와 적절한 대응책은?",
     "choices": [
-      "정규분포의 이론적 정의역이 (-∞, +∞)이므로 드물게 음수 값이 생성될 수 있어, 재추출(절단 정규분포)이나 양수 하한 제한 처리가 필요하다.",
-      "정규분포는 항상 0과 1 사이의 값만 생성하므로 반드시 100을 곱해야 한다.",
-      "정규분포는 정수만 생성하므로 소수점 봉사시간을 표현할 수 없다.",
-      "정규분포는 분산이 무한대이므로 평균 대기시간을 계산할 수 없다."
+      "정의역이 (-∞, +∞)라 음수가 나올 수 있어 재추출이나 하한 처리가 필요하다.",
+      "정규분포 난수는 0과 1 사이의 값만 생성하므로 실제 시간 단위로 스케일링해야 한다.",
+      "표준정규 근사식은 정수값만 반환하므로 소수점 단위의 연속 봉사시간을 표현하기 어렵다.",
+      "정규분포는 분산이 무한대로 발산하므로 표본 평균과 대기시간 신뢰구간을 구할 수 없다."
     ],
     "answer": 0,
     "okMsg": "정규분포의 왼쪽 꼬리는 음수 영역까지 뻗어 있어 봉사시간·급유량 모델에서는 음수 방어 처리가 필수입니다!",
@@ -2807,25 +2807,25 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[상·심화] EP.08 심화",
-    "stemHtml": "감쇠 미분방정식 <code>dy/dt = -ky</code>(<code>k > 0</code>, 이론해는 <code>y(0)e<sup>-kt</sup> → 0</code>)에 오일러 방법 <code>y<sub>n+1</sub> = (1 - kh)y<sub>n</sub></code>을 적용할 때, 시간 간격 <code>h</code>를 너무 크게 잡아 <code>kh > 2</code>가 되면 나타나는 현상은?",
+    "stemHtml": "감쇠 미분방정식 <code>dy/dt = -ky</code>(<code>k &gt; 0</code>, 이론해는 <code>y(0)e<sup>-kt</sup> → 0</code>)에 오일러 방법 <code>y<sub>n+1</sub> = (1 - kh)y<sub>n</sub></code>을 적용할 때, 시간 간격 <code>h</code>를 너무 크게 잡아 <code>kh &gt; 2</code>가 되면 나타나는 현상은?",
     "choices": [
-      "오일러 방법이 자동으로 4차 룽게-쿠타 방법으로 전환된다.",
-      "해가 이론해보다 더 빠르게 정확히 0으로 수렴한다.",
-      "해가 초기값 y(0)으로 영원히 고정된다.",
-      "|1 - kh| > 1 이 되어 해가 0으로 수렴하지 않고 부호가 교대하며 진동·발산한다."
+      "스텝 크기가 임계치를 넘으면 오일러 방법이 자동으로 4차 룽게-쿠타 공식으로 보정된다.",
+      "시간 간격이 커질수록 감쇠 항이 강해져 수치해가 이론해보다 더 빠르게 0으로 수렴한다.",
+      "반복 갱신 항이 소거되면서 수치해가 초기값 y(0)에 머물러 시간에 따라 변하지 않는다.",
+      "|1 - kh| > 1이 되어 해가 0으로 수렴하지 않고 부호가 교대하며 진동·발산한다."
     ],
     "answer": 3,
     "okMsg": "kh > 2이면 증폭인자 (1 - kh) < -1이 되어 매 스텝 부호가 뒤집히며 절대값이 폭발하는 수치 불안정이 발생합니다!",
-    "explanationHtml": "오일러 갱신식 <code>y<sub>n</sub> = (1 - kh)<sup>n</sup> y<sub>0</sub></code>이 0으로 감쇠하려면 안정성 조건 <code>|1 - kh| < 1</code>, 즉 <code>0 < kh < 2</code>를 만족해야 합니다. <code>kh > 2</code>이면 <code>1 - kh < -1</code>이 되어 해가 양·음을 오가며 무한대로 발산합니다."
+    "explanationHtml": "오일러 갱신식 <code>y<sub>n</sub> = (1 - kh)<sup>n</sup> y<sub>0</sub></code>이 0으로 감쇠하려면 안정성 조건 <code>|1 - kh| &lt; 1</code>, 즉 <code>0 &lt; kh &lt; 2</code>를 만족해야 합니다. <code>kh &gt; 2</code>이면 <code>1 - kh &lt; -1</code>이 되어 해가 양·음을 오가며 무한대로 발산합니다."
   },
   {
     "source": "[하·이론] EP.09 보강",
     "stemHtml": "<strong>다음사건 시간진행법(Next-Event Time Advance)</strong>에서 시뮬레이션 시계(<code>sim_time</code>)가 진행하는 방식으로 올바른 것은?",
     "choices": [
-      "항상 고정된 미세 간격 Δt만큼 한 칸씩 전진한다.",
-      "사건이 없는 구간은 건너뛰고, 미래사건목록에서 가장 이른 예정 시각으로 시계를 직접 점프시킨다.",
-      "난수를 하나 뽑아 그 값만큼 시계를 무작위로 되감거나 전진시킨다.",
-      "고객이 떠날 때만 시계가 움직이고 도착할 때는 시계가 멈춰 있다."
+      "사건 발생 여부와 무관하게 고정된 미세 시간 간격 Δt만큼 한 칸씩 순차 전진한다.",
+      "사건 없는 구간은 건너뛰고 미래사건목록의 가장 이른 시각으로 점프시킨다.",
+      "매 단계마다 지수분포 난수를 뽑아 그 값만큼 시뮬레이션 시계를 무작위로 전진시킨다.",
+      "고객 출발 사건이 처리될 때만 시계를 갱신하고 도착 사건에서는 시계를 고정 유지한다."
     ],
     "answer": 1,
     "okMsg": "사건이 없는 빈 시간은 단번에 건너뛰고 가장 빠른 다음 사건 시각으로 점프하는 것이 다음사건 진행법입니다!",
@@ -2850,10 +2850,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.09 보강",
     "stemHtml": "이산사건 시뮬레이션 엔진의 <strong><code>timing()</code> 루틴</strong>이 수행하는 핵심 역할로 가장 알맞은 것은?",
     "choices": [
-      "최종 통계 보고서를 파일로 인쇄하고 메모리를 해제한다.",
-      "정규분포 난수를 생성해 봉사시간을 계산한다.",
-      "사건 목록 tne[]에서 가장 이른 예정 시각을 찾아 다음 사건 유형(next_event_type)을 결정하고 시계(sim_time)를 그 시각으로 갱신한다.",
-      "시뮬레이션 시작 시 모든 상태변수를 0으로 초기화한다."
+      "시뮬레이션 종료 시 누적된 통계 보고서를 파일로 출력하고 동적 메모리를 해제한다.",
+      "지수분포나 정규분포 난수를 생성해 다음 고객의 도착 간격과 봉사시간을 계산한다.",
+      "사건 목록 tne[]에서 가장 이른 시각을 찾아 다음 사건 유형을 정하고 시계를 갱신한다.",
+      "시뮬레이션 실행 직전에 상태변수, 통계 누적기, 미래사건목록을 초기값으로 설정한다."
     ],
     "answer": 2,
     "okMsg": "timing()은 tne[]의 최솟값을 찾아 다음 사건을 고르고 sim_time을 전진시키는 심장부 루틴입니다!",
@@ -2929,10 +2929,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.09 심화",
     "stemHtml": "다음사건 시뮬레이션의 메인 루프에서 <strong>시간-가중 통계 갱신 함수(<code>update_time_avg_stats()</code>)</strong>를 실수로 사건 처리 함수(예: <code>arrive()</code>가 <code>num_in_q</code>를 +1 증가) <strong>실행 직후</strong>에 호출하도록 배치했다. 이때 발생하는 통계 오류는?",
     "choices": [
-      "시뮬레이션 시계가 음수로 변한다.",
-      "호출 순서는 덧셈의 교환법칙 때문에 최종 평균에 전혀 영향을 주지 않는다.",
-      "면적이 항상 0으로만 누적된다.",
-      "직전 구간 동안의 인원이 아니라 방금 변경된 새 인원으로 과거 구간 면적을 계산하게 되어 평균 대기열 길이가 체계적으로 왜곡된다."
+      "사건 시각이 이전 시각보다 작아져 시뮬레이션 시계가 역행하는 시간 오류가 발생한다.",
+      "덧셈의 교환법칙이 성립하므로 호출 순서가 바뀌어도 최종 시간가중 평균에는 차이가 없다.",
+      "시간 간격 계산이 0으로 처리되어 누적 대기 면적이 갱신되지 않고 초기값 그대로 남는다.",
+      "직전 구간 인원이 아니라 방금 바뀐 새 인원으로 면적을 누적해 평균 대기열이 왜곡된다."
     ],
     "answer": 3,
     "okMsg": "직전 구간의 상태가 유지된 채로 먼저 면적을 적분한 뒤, 사건 루틴에서 상태를 바꿔야 정확합니다!",
@@ -2942,23 +2942,23 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.09 심화",
     "stemHtml": "단일 창구 다음사건 시뮬레이션의 출발 사건 처리 루틴(<code>depart()</code>)에서 대기열이 비어 있어 창구를 유휴(IDLE) 상태로 전환했는데, 개발자가 실수로 <strong><code>tne[DEPARTURE] = 1.0e+30</code>(무한대 재설정)</strong> 문장을 누락했다. 다음 반복에서 발생하는 치명적 버그는?",
     "choices": [
-      "다음 도착 사건이 정상적으로 선택되어 아무 문제 없이 계속 진행된다.",
-      "tne[DEPARTURE]가 방금 지나간 시각 그대로 남아 timing()이 매번 출발 사건을 최솟값으로 선택하므로, 시계가 멈춘 채 무한루프에 빠진다.",
-      "창구가 자동으로 2개로 늘어난다.",
-      "종료 사건이 즉시 호출되어 시뮬레이션이 1스텝 만에 정상 종료된다."
+      "창구가 유휴 상태이므로 다음 도착 사건이 정상 선택되어 문제없이 진행된다.",
+      "tne[DEPARTURE]가 지난 시각 그대로 남아 매번 출발이 선택되며 시계가 멈춘 무한루프에 빠진다.",
+      "예정되지 않은 출발 사건이 중복 처리되면서 시스템 내부의 가용 창구 수가 자동으로 2개로 늘어난다.",
+      "유효하지 않은 출발 시각을 감지한 timing() 루틴이 종료 사건을 호출해 1스텝 만에 정상 종료된다."
     ],
     "answer": 1,
     "okMsg": "예정 시각을 무한대로 지우지 않으면 과거 시각이 영원히 최솟값으로 남아 시계가 동결된 무한루프에 빠집니다!",
-    "explanationHtml": "<code>depart()</code> 종료 후에도 <code>tne[DEPARTURE]</code>에 방금 처리한 시각 <code>t</code>가 그대로 남아 있으면, 미래 시각(<code>> t</code>)을 가진 도착 사건보다 항상 작거나 같아 <code>timing()</code>이 영원히 출발 사건만 반복 호출하는 <strong>무한루프 버그</strong>가 발생합니다."
+    "explanationHtml": "<code>depart()</code> 종료 후에도 <code>tne[DEPARTURE]</code>에 방금 처리한 시각 <code>t</code>가 그대로 남아 있으면, 미래 시각(<code>&gt; t</code>)을 가진 도착 사건보다 항상 작거나 같아 <code>timing()</code>이 영원히 출발 사건만 반복 호출하는 <strong>무한루프 버그</strong>가 발생합니다."
   },
   {
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "이산사건 시뮬레이션 주 프로그램에서 직전 사건 발생 시각을 저장하는 변수 <code>tlast</code>가 반드시 필요한 이유는?",
     "choices": [
-      "시뮬레이션 종료 후 총 고객 수를 역산하기 위해",
-      "현재 사건 시각과 직전 사건 시각의 차(<code>time - tlast</code>)를 구해 시간가중 통계 면적을 누적하기 위해",
-      "다음 도착 간격을 생성할 때 난수 시드(seed)로 대입하기 위해",
-      "대기열이 가득 찼을 때 고객을 강제 퇴장시키기 위해"
+      "시뮬레이션 종료 후 평균 대기시간으로부터 총 도착 고객 수를 역산하기 위해",
+      "경과 시간(time - tlast)을 구해 시간가중 통계 면적을 정확히 누적하기 위해",
+      "다음 고객의 지수분포 도착 간격을 생성할 때 난수 시드(seed)로 대입하기 위해",
+      "대기열이 최대 수용 인원에 도달했을 때 초과 고객을 강제 퇴장시키기 위해"
     ],
     "answer": 1,
     "okMsg": "time - tlast가 직전 상태가 유지된 시간 폭(Δt)이므로 시간가중 면적 계산에 필수입니다!",
@@ -2969,10 +2969,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "단일 창구 이산사건 시뮬레이션의 초기화 루틴(<code>call init</code>)에서 설정하는 초기값으로 <strong>올바르지 않은</strong> 것은?",
     "choices": [
-      "시뮬레이션 시계 <code>time = 0.0</code>",
-      "창구 상태 <code>status = 0</code> (유휴 상태)",
-      "대기열 길이 <code>queue = 0</code>, 누적 고객 수 <code>numcus = 0</code>",
-      "첫 도착 예정 시각 <code>tne[1] = 10^30</code> (무한대)"
+      "시뮬레이션 시계 time = 0.0",
+      "창구 상태 status = 0 (유휴 상태)",
+      "대기열 길이 queue = 0, 누적 고객 수 numcus = 0",
+      "첫 도착 예정 시각 tne[1] = 10^30 (무한대)"
     ],
     "answer": 3,
     "okMsg": "무한대(10^30)로 초기화하는 것은 tne[2](출발)이며, tne[1](첫 도착)은 지수분포 등으로 생성합니다!",
@@ -2983,10 +2983,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "이산사건 시뮬레이션에서 미래 사건 목록(FEL, <code>tne[]</code> 배열)이 담당하는 핵심 기능으로 가장 알맞은 것은?",
     "choices": [
-      "향후 발생할 각 사건 유형의 예정 시각을 보관하여 <code>timing</code> 루틴이 가장 이른 다음 사건을 찾게 한다.",
-      "이미 완료된 모든 과거 사건의 로그를 영구 저장한다.",
-      "고객이 대기열에 도착한 순서를 FIFO 큐로 저장한다.",
-      "난수 생성기의 주기를 자동으로 검사한다."
+      "예정된 사건 시각을 보관해 timing 루틴이 가장 이른 다음 사건을 찾게 한다.",
+      "시뮬레이션 도중 이미 완료된 모든 과거 사건의 처리 로그를 순서대로 영구 저장한다.",
+      "창구가 바쁠 때 도착한 고객의 도착 시각을 선입선출(FIFO) 대기열 형태로 보관한다.",
+      "난수 생성기가 출력하는 수열의 주기 반복 여부와 일양성 통계를 자동으로 검사한다."
     ],
     "answer": 0,
     "okMsg": "사건 목록(tne[])은 앞으로 발생할 사건들의 예정 시각을 담아 두는 스케줄 표입니다!",
@@ -2997,10 +2997,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "이산사건 시뮬레이션 주 프로그램의 표준 실행 흐름 순서로 올바른 것은?",
     "choices": [
-      "<code>init</code> → <code>report</code> → <code>while (numcus &lt; totarr) { arrive/depart → timing }</code>",
-      "<code>timing</code> → <code>init</code> → <code>report</code> → <code>while (numcus &lt; totarr) { arrive/depart }</code>",
-      "<code>init</code> → <code>while (numcus &lt; totarr) { timing → arrive/depart }</code> → <code>report</code>",
-      "<code>while (numcus &lt; totarr) { init → timing → report }</code>"
+      "init → report → while (numcus < totarr) { arrive/depart → timing }",
+      "timing → init → report → while (numcus < totarr) { arrive/depart }",
+      "init → while (numcus < totarr) { timing → arrive/depart } → report",
+      "while (numcus < totarr) { init → timing → report }"
     ],
     "answer": 2,
     "okMsg": "초기화(init) → 반복(timing 후 사건 처리) → 최종 보고(report) 순서입니다!",
@@ -3011,10 +3011,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.10 보강",
     "stemHtml": "단일 창구 이산사건 모델(사건 1: 도착, 사건 2: 출발)에 <strong>시뮬레이션 강제 종료 사건(시각 <code>T_end</code>)</strong>을 3번 사건으로 추가하려 한다. <code>init</code>과 <code>timing</code>의 변경 사항으로 올바른 것은?",
     "choices": [
-      "<code>tne[3] = 0</code>으로 초기화하고 <code>timing</code>은 여전히 <code>tne[1]</code>과 <code>tne[2]</code>만 비교한다.",
-      "<code>tne[3] = T_end</code>로 초기화하고 <code>timing</code>이 <code>tne[1], tne[2], tne[3]</code> 중 최솟값을 선택해 <code>next = 3</code>이면 종료한다.",
-      "<code>tne[1]</code>을 <code>T_end</code>로 덮어써 도착 사건을 제거한다.",
-      "<code>status</code> 변수를 3으로 초기화하면 사건 목록을 늘릴 필요가 없다."
+      "tne[3] = 0으로 초기화하고 timing 루틴은 기존처럼 tne[1]과 tne[2]만 비교해 진행한다.",
+      "tne[3] = T_end로 두고 timing이 셋 중 최솟값을 골라 next = 3이면 종료한다.",
+      "도착 예정 시각 tne[1]에 T_end를 덮어써 지정된 시각 이후 도착 사건을 차단한다.",
+      "창구 상태 변수 status를 3으로 초기화하면 사건 목록 배열 크기를 늘릴 필요가 없다."
     ],
     "answer": 1,
     "okMsg": "종료 사건을 tne[3] = T_end로 등록하고 timing이 3개 중 최솟값을 고르게 확장하면 됩니다!",
@@ -3025,10 +3025,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.10 응용",
     "stemHtml": "초기 상태가 <code>time = 0.0</code>, <code>tne[1] = 3.2</code>, <code>tne[2] = 10^30</code>, <code>status = 0</code>, <code>queue = 0</code>, <code>numcus = 0</code>이다. 첫 번째 <code>timing</code> 후 <code>arrive</code>가 실행되어 새 도착 간격 <code>e_arr = 4.5</code>, 봉사시간 <code>e_dep = 2.1</code>이 생성되었다. 직후의 변수 값으로 올바른 것은?",
     "choices": [
-      "<code>time = 3.2, tne[1] = 7.7, tne[2] = 5.3, status = 1, numcus = 1</code>",
-      "<code>time = 3.2, tne[1] = 4.5, tne[2] = 2.1, status = 1, numcus = 1</code>",
-      "<code>time = 4.5, tne[1] = 7.7, tne[2] = 6.6, status = 0, numcus = 1</code>",
-      "<code>time = 3.2, tne[1] = 7.7, tne[2] = 10^30, status = 1, numcus = 0</code>"
+      "time = 3.2, tne[1] = 7.7, tne[2] = 5.3, status = 1, numcus = 1",
+      "time = 3.2, tne[1] = 4.5, tne[2] = 2.1, status = 1, numcus = 1",
+      "time = 4.5, tne[1] = 7.7, tne[2] = 6.6, status = 0, numcus = 1",
+      "time = 3.2, tne[1] = 7.7, tne[2] = 10^30, status = 1, numcus = 0"
     ],
     "answer": 0,
     "okMsg": "tne[1] = 3.2 + 4.5 = 7.7, tne[2] = 3.2 + 2.1 = 5.3, status = 1, numcus = 1!",
@@ -3039,10 +3039,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.10 응용",
     "stemHtml": "현재 <code>time = 10.0</code>, <code>tne[1] = 14.2</code>, <code>tne[2] = 12.5</code>, <code>status = 1</code>, <code>queue = 2</code>이다. 다음 출발 사건에서 대기열 선두 고객이 배정받는 봉사시간이 <code>e_dep = 3.0</code>이라면, 이어지는 <strong>두 번의 사건 순서와 시각</strong>은?",
     "choices": [
-      "<code>t = 12.5</code> 도착 → <code>t = 14.2</code> 출발",
-      "<code>t = 12.5</code> 출발 → <code>t = 15.5</code> 출발",
-      "<code>t = 12.5</code> 출발 → <code>t = 14.2</code> 도착",
-      "<code>t = 14.2</code> 도착 → <code>t = 15.5</code> 출발"
+      "t = 12.5 도착 → t = 14.2 출발",
+      "t = 12.5 출발 → t = 15.5 출발",
+      "t = 12.5 출발 → t = 14.2 도착",
+      "t = 14.2 도착 → t = 15.5 출발"
     ],
     "answer": 2,
     "okMsg": "1차: min(14.2, 12.5)=12.5(출발) → tne[2]=12.5+3.0=15.5 → 2차: min(14.2, 15.5)=14.2(도착)!",
@@ -3067,10 +3067,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.10 심화",
     "stemHtml": "초기화 루틴 <code>init</code>에서 실수로 <code>tne[2] = 10^30</code> 대신 <code>tne[2] = 0.0</code>으로 설정한 채 시뮬레이션을 실행했다. 첫 <code>timing</code> 호출 직후 발생하는 문제로 가장 정확한 것은?",
     "choices": [
-      "아무 문제 없이 첫 도착 사건 <code>tne[1]</code>이 먼저 실행된다.",
-      "<code>tne[2] = 0.0</code>이 <code>tne[1] &gt; 0</code>보다 작으므로 고객이 없는데도 <code>depart</code>가 호출되어 비정상 상태(또는 <code>tne[2]</code> 미갱신 시 무한 루프)를 유발한다.",
-      "창구 이용률이 자동으로 100%로 고정된다.",
-      "컴파일 단계에서 문법 오류가 발생해 실행되지 않는다."
+      "창구가 비어 있음을 자동으로 감지해 첫 도착 사건 tne[1]부터 정상적으로 실행된다.",
+      "tne[2]=0이 더 작아 고객 없이 depart가 호출돼 오류나 무한루프가 난다.",
+      "초기 출발 사건이 즉시 완료 처리되면서 창구 이용률이 100%로 고정된 채 시뮬레이션이 진행된다.",
+      "초기화 변수 타입 불일치로 컴파일 단계에서 문법 오류가 발생해 실행 파일이 생성되지 않는다."
     ],
     "answer": 1,
     "okMsg": "tne[2]=0.0이면 빈 시스템에서 depart가 먼저 실행되어 상태 오염·오작동을 일으킵니다!",
@@ -3081,10 +3081,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.10 심화",
     "stemHtml": "<code>timing</code> 루틴에서 도착 시각과 출발 시각이 정확히 일치할 때(<code>tne[1] == tne[2]</code>), 비교 조건을 <code>if (tne[1] &lt;= tne[2]) next = 1</code>(도착 우선)로 쓴 경우와 <code>if (tne[1] &lt; tne[2]) next = 1</code>(출발 우선)로 쓴 경우의 차이로 올바른 것은?",
     "choices": [
-      "도착 우선 처리 시 시뮬레이션 시계가 거꾸로 감소한다.",
-      "출발 우선 처리 시 도착 사건이 영구히 삭제된다.",
-      "도착 우선 처리 시 창구가 아직 바쁜 상태로 인식되어 도착 고객이 잠시 대기열에 들어갔다 같은 시각 출발에서 바로 나오므로, 평균 대기시간은 같더라도 기록되는 최대 대기열 길이가 1 커질 수 있다.",
-      "두 방식 모두 평균 대기시간이 2배 이상 차이 난다."
+      "도착 우선 처리 시 tne[1]과 tne[2]가 같아져 시뮬레이션 시계가 역행하는 오류가 발생한다.",
+      "출발 우선 처리 시 같은 시각에 예정되어 있던 도착 사건이 사건 목록에서 덮어씌워져 삭제된다.",
+      "도착 우선이면 고객이 잠시 대기열을 거쳐 평균 대기는 같아도 최대 대기열이 1 커진다.",
+      "도착 우선과 출발 우선 방식은 누적 면적 계산이 달라져 평균 대기시간이 2배 이상 차이 난다."
     ],
     "answer": 2,
     "okMsg": "동시 사건 tie-breaking에서 도착 우선이면 순간적으로 queue가 +1 되었다가 즉시 빠집니다!",
@@ -3095,10 +3095,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "이산사건 대기행렬 시뮬레이션에서 <strong>시간가중(Time-average) 통계량</strong>과 <strong>관측기반(Observation-based) 통계량</strong>이 바르게 짝지어진 것은?",
     "choices": [
-      "시간가중: 평균 대기시간(<code>avgwt</code>) / 관측기반: 창구 이용률(<code>util</code>)",
-      "시간가중: 총 고객 수(<code>numcus</code>) / 관측기반: 평균 대기열 길이(<code>aveque</code>)",
-      "시간가중: 평균 대기열 길이(<code>aveque</code>), 창구 이용률(<code>util</code>) / 관측기반: 평균 대기시간(<code>avgwt</code>)",
-      "시간가중과 관측기반 모두 총 시뮬레이션 시간 <code>time</code>으로 나눈다."
+      "시간가중: 평균 대기시간(avgwt) / 관측기반: 창구 이용률(util)",
+      "시간가중: 총 고객 수(numcus) / 관측기반: 평균 대기열 길이(aveque)",
+      "시간가중: 평균 대기열 길이(aveque), 창구 이용률(util) / 관측기반: 평균 대기시간(avgwt)",
+      "시간가중과 관측기반 모두 총 시뮬레이션 시간 time으로 나눈다."
     ],
     "answer": 2,
     "okMsg": "면적/총시간(aveque, util)은 시간가중, 총대기시간/고객수(avgwt)는 관측기반 통계량입니다!",
@@ -3109,10 +3109,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "<code>arrive</code>와 <code>depart</code> 부프로그램에서 <code>totque = totque + queue * (time - tlast)</code> 같은 면적 누적 문장을 <code>queue</code>나 <code>status</code> 값 변경 <strong>직전</strong>에 배치하는 이유는?",
     "choices": [
-      "구간 <code>[tlast, time]</code> 동안 유지되었던 것은 변경 후의 값이 아니라 변경 직전의 <code>queue</code>와 <code>status</code> 값이기 때문이다.",
-      "컴파일러가 덧셈을 먼저 수행해야 속도가 빨라지기 때문이다.",
-      "변경 후에 누적하면 <code>time - tlast</code>가 항상 0이 되기 때문이다.",
-      "난수 호출 전에 면적을 계산해야 난수열이 변하지 않기 때문이다."
+      "구간 [tlast, time] 동안 유지된 것은 변경 후가 아니라 변경 직전의 상태값이기 때문이다.",
+      "컴파일러 최적화 단계에서 곱셈과 덧셈을 상태 갱신보다 먼저 배치해야 속도가 빠르기 때문이다.",
+      "상태값을 변경한 뒤에 면적을 누적하면 경과 시간 time - tlast가 0으로 초기화되기 때문이다.",
+      "난수 발생 함수를 호출하기 전에 면적을 계산해야 난수 스트림의 동기화가 유지되기 때문이다."
     ],
     "answer": 0,
     "okMsg": "직전 시각 tlast부터 현재 time까지 유지된 상태는 '변경 전' 상태값이기 때문입니다!",
@@ -3123,10 +3123,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "이산사건 시뮬레이션에서 대기열에 있던 고객이 <code>depart</code> 시점에 봉사를 시작할 때 개인 대기시간 <code>delay = time - arrtime[1]</code>을 구하기 위해 <code>arrive</code> 루틴에서 반드시 수행해야 할 작업은?",
     "choices": [
-      "<code>depart</code>가 호출될 때까지 <code>time</code>을 정지시킨다.",
-      "창구가 유휴할 때만 <code>arrtime[1] = 0</code>으로 덮어쓴다.",
-      "<code>mservt</code> 값을 <code>arrtime</code> 배열에 누적한다.",
-      "창구가 바쁠 때(<code>status == 1</code>) 도착한 고객의 현재 시각 <code>time</code>을 대기열 배열(<code>arrtime[queue]</code>)에 저장한다."
+      "대기 고객의 순서가 바뀌지 않도록 depart가 호출될 때까지 시뮬레이션 시계 time을 정지시킨다.",
+      "창구가 유휴 상태일 때만 첫 번째 원소 arrtime[1]을 0으로 덮어써 대기시간을 초기화한다.",
+      "평균 봉사시간 mservt 값을 arrtime 배열에 순차적으로 누적해 총 체류시간을 미리 계산한다.",
+      "창구가 바쁠 때(status == 1) 도착한 고객의 현재 시각 time을 arrtime[queue]에 저장한다."
     ],
     "answer": 3,
     "okMsg": "대기열에 진입할 때 도착 시각 time을 배열/큐에 저장해 두어야 나중에 delay를 계산할 수 있습니다!",
@@ -3137,10 +3137,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "종료 조건으로 <strong>고정 시뮬레이션 시간 종료(<code>time &lt; T_end</code>)</strong>를 사용할 때, 마지막 사건 시각이 <code>T_end</code>보다 작다면 정확한 시간가중 통계를 위해 필요한 마감 처리는?",
     "choices": [
-      "마지막 사건 시각 이후 데이터는 무조건 버리고 분모로 <code>totarr</code>를 사용한다.",
-      "마지막 사건 이후 구간 <code>[tlast, T_end]</code>의 잔여 면적을 정산하고 분모로 <code>T_end</code>를 사용한다.",
-      "<code>status</code>를 강제로 1로 바꾼 뒤 100을 더한다.",
-      "별도 마감 처리 없이 <code>tlast</code>를 0으로 초기화한다."
+      "마지막 사건 이후 구간은 상태 변화가 없으므로 버리고 총 도착 수 totarr로 나눈다.",
+      "마지막 사건 이후 [tlast, T_end] 잔여 면적을 정산하고 T_end로 나눈다.",
+      "종료 시점의 창구 상태 status를 1로 전환한 뒤 누적 대기시간에 T_end를 더해 보정한다.",
+      "별도의 잔여 면적 정산 없이 tlast를 0으로 초기화한 뒤 마지막 사건 시각으로 나눈다."
     ],
     "answer": 1,
     "okMsg": "고정 시간 종료 시 마지막 사건부터 T_end까지의 잔여 구간 면적을 정산해야 정확합니다!",
@@ -3151,10 +3151,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "충분히 오래 실행된 정상 상태 단일 창구 이산사건 시뮬레이션에서 <code>report</code>가 출력한 평균 대기열 길이 <code>aveque</code>, 평균 대기시간 <code>avgwt</code>, 평균 도착률 <code>λ = 1/marrvt</code> 사이에 근사적으로 성립하는 법칙은?",
     "choices": [
-      "<code>aveque ≈ λ + avgwt</code>",
-      "<code>aveque ≈ avgwt / λ</code>",
-      "<code>aveque ≈ λ · avgwt</code> (리틀의 법칙)",
-      "<code>aveque ≈ λ² · avgwt</code>"
+      "aveque ≈ λ + avgwt",
+      "aveque ≈ avgwt / λ",
+      "aveque ≈ λ · avgwt (리틀의 법칙)",
+      "aveque ≈ λ² · avgwt"
     ],
     "answer": 2,
     "okMsg": "리틀의 법칙 L_q = λ · W_q! 시뮬레이션 결과의 내부 정합성 검증에도 널리 쓰입니다!",
@@ -3165,10 +3165,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.11 응용",
     "stemHtml": "시뮬레이션 시간 <code>t = 0</code>부터 <code>t = 20</code>까지 대기열 길이 <code>queue</code>의 변화가 다음과 같다.<br>• <code>[0, 4)</code>: 0명 &nbsp;• <code>[4, 10)</code>: 2명 &nbsp;• <code>[10, 15)</code>: 1명 &nbsp;• <code>[15, 20)</code>: 3명<br><code>t = 20</code> 시점의 누적 대기 면적 <code>totque</code>와 평균 대기열 길이 <code>aveque</code>는?",
     "choices": [
-      "<code>totque = 28, aveque = 1.4</code>",
-      "<code>totque = 30, aveque = 1.5</code>",
-      "<code>totque = 36, aveque = 1.8</code>",
-      "<code>totque = 32, aveque = 1.6</code>"
+      "totque = 28, aveque = 1.4",
+      "totque = 30, aveque = 1.5",
+      "totque = 36, aveque = 1.8",
+      "totque = 32, aveque = 1.6"
     ],
     "answer": 3,
     "okMsg": "totque = 0×4 + 2×6 + 1×5 + 3×5 = 32, aveque = 32 / 20 = 1.6명!",
@@ -3179,10 +3179,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.11 응용",
     "stemHtml": "총 50분 동안 수행된 단일 창구 시뮬레이션에서 창구가 유휴 상태(<code>status = 0</code>)였던 구간은 <code>[0, 3]</code>, <code>[18, 25]</code>, <code>[40, 45]</code> 세 구간뿐이었다. 창구 가동 면적 <code>totbusy</code>와 창구 이용률 <code>util</code>은?",
     "choices": [
-      "<code>totbusy = 15분, util = 30%</code>",
-      "<code>totbusy = 35분, util = 70%</code>",
-      "<code>totbusy = 38분, util = 76%</code>",
-      "<code>totbusy = 40분, util = 80%</code>"
+      "totbusy = 15분, util = 30%",
+      "totbusy = 35분, util = 70%",
+      "totbusy = 38분, util = 76%",
+      "totbusy = 40분, util = 80%"
     ],
     "answer": 1,
     "okMsg": "유휴 합 = 3 + 7 + 5 = 15분 → 가동 totbusy = 50 - 15 = 35분 → util = 35/50 = 70%!",
@@ -3193,10 +3193,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.11 응용",
     "stemHtml": "FIFO 대기열에 고객 A(도착 <code>t = 2.0</code>), B(도착 <code>t = 5.0</code>), C(도착 <code>t = 7.5</code>)가 순서대로 대기 중이다. 현재 시각 <code>t = 11.0</code>에 <code>depart</code>가 호출되었을 때, 새로 봉사를 시작하는 고객의 대기시간 <code>delay</code>와 남은 대기열 길이 <code>queue</code>는?",
     "choices": [
-      "<code>delay = 9.0, queue = 2</code>",
-      "<code>delay = 3.5, queue = 2</code>",
-      "<code>delay = 6.0, queue = 3</code>",
-      "<code>delay = 9.0, queue = 3</code>"
+      "delay = 9.0, queue = 2",
+      "delay = 3.5, queue = 2",
+      "delay = 6.0, queue = 3",
+      "delay = 9.0, queue = 3"
     ],
     "answer": 0,
     "okMsg": "FIFO 선두인 A(t=2.0)가 봉사를 시작하므로 delay = 11.0 - 2.0 = 9.0, 남은 queue = 2명(B, C)!",
@@ -3205,7 +3205,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 5강 추적",
-    "stemHtml": "다음은 5강 <strong>포식자-피식자(prey-predator)</strong> 모델에서 토끼 개체수 <code>r</code>을 1개월(<code>dt=1.0</code>) 갱신하는 C 코드이다. <code>r=500, rmax=1000, f=10</code>일 때 갱신 후 <code>r</code> 값은?<pre class=\"code-snippet\">double dr = (2.0 * r * (1.0 - r / rmax)\n            - 15.0 * f * (r / rmax)) * dt;\nr = r + dr;</pre>",
+    "stemHtml": "다음은 5강 <strong>포식자-피식자(prey-predator)</strong> 모델에서 토끼 개체수 <code>r</code>을 1개월(<code>dt=1.0</code>) 갱신하는 C 코드이다. <code>r=500, rmax=1000, f=10</code>일 때 갱신 후 <code>r</code> 값은?&lt;pre class=\"code-snippet\"&gt;double dr = (2.0 * r * (1.0 - r / rmax)\n            - 15.0 * f * (r / rmax)) * dt;\nr = r + dr;&lt;/pre&gt;",
     "choices": [
       "925.0",
       "850.0",
@@ -3218,7 +3218,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 4강 추적",
-    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?&lt;pre class=\"code-snippet\"&gt;for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}&lt;/pre&gt;",
     "choices": [
       "(1, 2, 4)",
       "(2, 2, 5)",
@@ -3232,7 +3232,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 6강 추적",
-    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?<pre class=\"code-snippet\">for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);</pre>",
+    "stemHtml": "다음 복수창구(주유대 <code>n_pumps = 2</code>) 시뮬레이션 C 코드에서 <code>tlimit = 120</code>분 실행 후 <code>totbusy = 144</code>가 누적되었다. 주유대 평균 이용률 <code>util</code>은?&lt;pre class=\"code-snippet\"&gt;for (int i = 0; i &lt; n_pumps; i++) {\n    if (tpump[i] &gt; 0) {\n        totbusy++;\n        tpump[i]--;\n    }\n}\n/* 종료 후 */\ndouble util = (double)totbusy / (n_pumps * tlimit);&lt;/pre&gt;",
     "choices": [
       "0.40 (40%)",
       "0.50 (50%)",
@@ -3246,7 +3246,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 7강 추적",
-    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?<pre class=\"code-snippet\">double aveque = (double)totque / tlimit;</pre>",
+    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double aveque = (double)totque / tlimit;&lt;/pre&gt;",
     "choices": [
       "0.67 — 주유소 창구의 평균 유휴 비율",
       "1.50 — 고객 1명이 주유하는 평균 봉사시간(분)",
@@ -3260,7 +3260,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 9강 추적",
-    "stemHtml": "다음은 9강 다음사건 이산사건 시뮬레이션의 <code>timing()</code>과 <code>depart()</code> 일부이다. 대기열이 비어 서버가 유휴(<code>status = 0</code>)로 바뀔 때 <code>tne[2] = 1.0e+30;</code>을 대입하는 이유로 가장 옳은 것은?<pre class=\"code-snippet\">/* depart() 내 */\nif (queue == 0) {\n    status = 0;\n    tne[2] = 1.0e+30;\n}\n/* timing() 내 */\nif (tne[1] &lt;= tne[2]) { next_event = 1; time = tne[1]; }\nelse                  { next_event = 2; time = tne[2]; }</pre>",
+    "stemHtml": "다음은 9강 다음사건 이산사건 시뮬레이션의 <code>timing()</code>과 <code>depart()</code> 일부이다. 대기열이 비어 서버가 유휴(<code>status = 0</code>)로 바뀔 때 <code>tne[2] = 1.0e+30;</code>을 대입하는 이유로 가장 옳은 것은?&lt;pre class=\"code-snippet\"&gt;/* depart() 내 */\nif (queue == 0) {\n    status = 0;\n    tne[2] = 1.0e+30;\n}\n/* timing() 내 */\nif (tne[1] &lt;= tne[2]) { next_event = 1; time = tne[1]; }\nelse                  { next_event = 2; time = tne[2]; }&lt;/pre&gt;",
     "choices": [
       "예정된 출발 사건이 없으므로 다음사건 비교(tne[1] <= tne[2])에서 출발 사건이 선택되지 않도록 무한대 시각으로 설정하기 위해서이다.",
       "시뮬레이션 시계 time을 즉시 1.0e+30으로 점프시켜 프로그램을 종료하기 위해서이다.",
@@ -3274,7 +3274,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "[워크북·코드] 9강 추적",
-    "stemHtml": "다음사건 이산사건 시뮬레이션에서 사건 발생 직전 상태가 <code>tlast = 4.0</code>, <code>queue = 3</code>, <code>totque = 12.0</code>이었고, 새 사건이 <code>time = 9.5</code>에 발생해 아래 코드가 실행되었다. 실행 직후 <code>totque</code>와 <code>tlast</code>의 값은?<pre class=\"code-snippet\">double time_since_last = time - tlast;\ntlast = time;\ntotque += queue * time_since_last;</pre>",
+    "stemHtml": "다음사건 이산사건 시뮬레이션에서 사건 발생 직전 상태가 <code>tlast = 4.0</code>, <code>queue = 3</code>, <code>totque = 12.0</code>이었고, 새 사건이 <code>time = 9.5</code>에 발생해 아래 코드가 실행되었다. 실행 직후 <code>totque</code>와 <code>tlast</code>의 값은?&lt;pre class=\"code-snippet\"&gt;double time_since_last = time - tlast;\ntlast = time;\ntotque += queue * time_since_last;&lt;/pre&gt;",
     "choices": [
       "totque = 16.5,  tlast = 4.0",
       "totque = 28.5,  tlast = 9.5",
@@ -3356,10 +3356,10 @@ window.QUIZ_POOL = [
     "source": "10강 핵심 예상",
     "stemHtml": "시뮬레이션 전용언어를 선택할 때 고려하는 <strong>단점(제약)</strong>으로 가장 적절한 것은?",
     "choices": [
-      "소프트웨어 구입 비용이 비싸고, 새로운 전용 문법 학습이 필요하며, 특이한 로직 구현 시 융통성이 떨어질 수 있다.",
-      "난수 발생 기능이 전혀 없다.",
-      "대기행렬 모델을 만들 수 없다.",
-      "통계 보고서를 전혀 출력하지 못한다."
+      "구입 비용과 문법 학습 부담이 크고 특이한 로직 구현 시 융통성이 낮다.",
+      "내장 난수 발생기와 확률분포 함수가 부족해 모든 분포를 수동 구현해야 한다.",
+      "대기행렬과 자원 점유 구조를 표현할 기본 블록이 없어 모델링이 어렵다.",
+      "시뮬레이션 종료 후 평균 대기시간 같은 기본 통계 보고서를 자동 생성하지 못한다."
     ],
     "answer": 0,
     "okMsg": "전용언어 단점 = 라이선스 비용 · 별도 학습 부담 · 특수 로직의 융통성 한계!",
@@ -3369,10 +3369,10 @@ window.QUIZ_POOL = [
     "source": "10강 핵심 예상",
     "stemHtml": "범용언어(C, Java 등)로 시뮬레이션을 직접 구현할 때 발생하는 대표적인 단점은?",
     "choices": [
-      "사건 목록 관리, 난수 생성, 통계 수집, 애니메이션 등을 직접 코딩해야 하므로 개발 시간이 오래 걸린다.",
-      "거의 모든 컴퓨터에서 실행할 수 없다.",
-      "출력 보고서 형식을 자유롭게 바꿀 수 없다.",
-      "알고리즘을 세밀하게 제어할 수 없다."
+      "사건 목록, 난수 생성, 통계 수집 등을 직접 코딩해야 해 개발 시간이 길다.",
+      "특정 운영체제에 종속되어 일반적인 개인용 컴퓨터 환경에서는 실행할 수 없다.",
+      "언어 구조상 사용자가 원하는 형식으로 출력 보고서나 그래프를 자유롭게 바꾸기 어렵다.",
+      "고정된 내장 블록만 제공하므로 특수한 대기열 규칙이나 알고리즘을 세밀하게 제어할 수 없다."
     ],
     "answer": 0,
     "okMsg": "범용언어는 자유도는 최고지만 시뮬레이션 기본 인프라를 직접 짜야 해서 개발 시간↑!",
@@ -3382,10 +3382,10 @@ window.QUIZ_POOL = [
     "source": "10강 핵심 예상",
     "stemHtml": "SLAM(Simulation Language for Alternative Modeling)과 이를 계승한 AweSim의 특징으로 알맞은 것은?",
     "choices": [
-      "이산형(사건/네트워크)과 연속형 시뮬레이션을 모두 지원하는 범용 시뮬레이션 언어 계열이다.",
-      "오직 웹 브라우저 UI만 그리는 마크업 언어다.",
-      "결정적 저축 문제만 풀 수 있는 계산기다.",
-      "네트워크 패킷 캡처 전용 하드웨어다."
+      "이산형(사건/네트워크)과 연속형 시뮬레이션을 모두 지원하는 전용언어 계열이다.",
+      "웹 브라우저에서 애니메이션과 그래프 UI만 렌더링하기 위해 만든 마크업 언어다.",
+      "확률변수를 배제하고 결정적 저축 문제와 회계 계산만 수행하는 전용 계산기 도구다.",
+      "실제 통신망에서 흐르는 이더넷 패킷을 실시간으로 수집하는 패킷 캡처 전용 장비다."
     ],
     "answer": 0,
     "okMsg": "SLAM / AweSim = 이산·연속·혼합 모델링을 포괄 지원하는 대표 시뮬레이션 언어!",
@@ -3407,7 +3407,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "2019-2 기말 기출 (63번)",
-    "stemHtml": "컴퓨터를 이용하여 난수를 발생하는 경우 <strong>갖추어야 할 점이 아닌</strong> 것은?",
+    "stemHtml": "컴퓨터로 난수를 발생시킬 때 <strong>갖추어야 할 조건이 아닌</strong> 것은?",
     "choices": [
       "반복발생이 가능해야 한다.",
       "상관관계가 없어야 한다.",
@@ -3436,10 +3436,10 @@ window.QUIZ_POOL = [
     "source": "2017-2 기말 기출 (64~66번 통합)",
     "stemHtml": "<code>X_i = 2X_{i-1} + 3 (mod 10)</code>에서 <code>X_0 = 5</code>일 때, <code>X_1</code>, <code>X_2</code>와 이 수열의 <strong>주기</strong>는?",
     "choices": [
-      "<code>X_1 = 3, X_2 = 9, 주기 = 4</code>",
-      "<code>X_1 = 5, X_2 = 3, 주기 = 3</code>",
-      "<code>X_1 = 6, X_2 = 5, 주기 = 5</code>",
-      "<code>X_1 = 9, X_2 = 1, 주기 = 6</code>"
+      "X_1 = 3, X_2 = 9, 주기 = 4",
+      "X_1 = 5, X_2 = 3, 주기 = 3",
+      "X_1 = 6, X_2 = 5, 주기 = 5",
+      "X_1 = 9, X_2 = 1, 주기 = 6"
     ],
     "answer": 0,
     "okMsg": "X0=5 → X1=(10+3)%10=3 → X2=(6+3)%10=9 → X3=(18+3)%10=1 → X4=(2+3)%10=5! (5→3→9→1 반복, 주기 4!)",
@@ -3449,10 +3449,10 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (65~66번 통합)",
     "stemHtml": "<code>X_i = 5X_{i-1} + 3 (mod 10)</code>에서 <code>X_0 = 1</code>일 때, <code>X_1</code>과 이 수열의 <strong>주기</strong>는?",
     "choices": [
-      "<code>X_1 = 3, 주기 = 4</code>",
-      "<code>X_1 = 5, 주기 = 3</code>",
-      "<code>X_1 = 8, 주기 = 2</code>",
-      "<code>X_1 = 10, 주기 = 5</code>"
+      "X_1 = 3, 주기 = 4",
+      "X_1 = 5, 주기 = 3",
+      "X_1 = 8, 주기 = 2",
+      "X_1 = 10, 주기 = 5"
     ],
     "answer": 2,
     "okMsg": "X0=1 → X1=(5+3)%10=8 → X2=(40+3)%10=3 → X3=(15+3)%10=8! (8→3 반복, 주기 2!)",
@@ -3462,10 +3462,10 @@ window.QUIZ_POOL = [
     "source": "2019-2 기말 기출 (65~67번 통합)",
     "stemHtml": "<code>X_i = 2X_{i-1} + 3 (mod 10)</code>에서 <code>X_0 = 3</code>일 때, <code>X_1</code>, <code>X_2</code>와 <strong>주기</strong>는?",
     "choices": [
-      "<code>X_1 = 9, X_2 = 1, 주기 = 4</code>",
-      "<code>X_1 = 3, X_2 = 9, 주기 = 3</code>",
-      "<code>X_1 = 5, X_2 = 3, 주기 = 5</code>",
-      "<code>X_1 = 1, X_2 = 5, 주기 = 6</code>"
+      "X_1 = 9, X_2 = 1, 주기 = 4",
+      "X_1 = 3, X_2 = 9, 주기 = 3",
+      "X_1 = 5, X_2 = 3, 주기 = 5",
+      "X_1 = 1, X_2 = 5, 주기 = 6"
     ],
     "answer": 0,
     "okMsg": "X0=3 → X1=9 → X2=1 → X3=5 → X4=3! (3→9→1→5 반복, 주기 4!)",
@@ -3488,10 +3488,10 @@ window.QUIZ_POOL = [
     "source": "11강 핵심 예상",
     "stemHtml": "폰 노이만이 제안한 <strong>중앙 이승법(Mid-square Method)</strong>의 치명적인 단점으로 알맞은 것은?",
     "choices": [
-      "중간에 0이 나오면 이후 계속 0만 생성되거나 주기가 매우 짧아질 수 있다.",
-      "곱셈 연산을 전혀 쓰지 못한다.",
-      "같은 시드를 넣어도 반복 발생이 불가능하다.",
-      "무조건 최대 주기 m을 보장한다."
+      "중간에 0이 나오면 이후 0만 반복되거나 주기가 매우 짧아질 수 있다.",
+      "제곱 연산 대신 덧셈만 사용해 연산 속도가 느리고 구현이 복잡하다.",
+      "동일한 초기 시드를 입력해도 매번 다른 수열이 나와 재현이 불가능하다.",
+      "법(modulus)을 지정하지 않아 생성되는 난수의 주기가 지나치게 길어진다."
     ],
     "answer": 0,
     "okMsg": "중앙 이승법은 제곱 후 중간 자릿수가 0000이 되면 영원히 0에 빠지는 단점!",
@@ -3501,10 +3501,10 @@ window.QUIZ_POOL = [
     "source": "11강 핵심 예상",
     "stemHtml": "선형 합동법 <code>X_i = (aX_{i-1} + c) mod m</code>으로 생성한 정수 <code>X_i</code>를 <code>[0, 1)</code> 구간의 일양 난수 <code>U_i</code>로 변환하는 공식은?",
     "choices": [
-      "<code>U_i = X_i / m</code>",
-      "<code>U_i = X_i * m</code>",
-      "<code>U_i = X_i + c</code>",
-      "<code>U_i = X_i / a</code>"
+      "U_i = X_i / m",
+      "U_i = X_i * m",
+      "U_i = X_i + c",
+      "U_i = X_i / a"
     ],
     "answer": 0,
     "okMsg": "0 ≤ X_i ≤ m-1 이므로 m으로 나누면 정확히 [0, 1) 범위!",
@@ -3514,10 +3514,10 @@ window.QUIZ_POOL = [
     "source": "11강 핵심 예상",
     "stemHtml": "선형 합동법 <code>X_i = (aX_{i-1} + c) mod m</code>에서 이론상 얻을 수 있는 <strong>최대 주기</strong>는?",
     "choices": [
-      "<code>m</code>",
-      "<code>a</code>",
-      "<code>c</code>",
-      "<code>X_0</code>"
+      "m",
+      "a",
+      "c",
+      "X_0"
     ],
     "answer": 0,
     "okMsg": "mod m의 나머지는 0 ~ m-1까지 최대 m개이므로 이론상 최대 주기는 m!",
@@ -3569,7 +3569,7 @@ window.QUIZ_POOL = [
     "source": "2018-2 기말 기출 (69번)",
     "stemHtml": "난수의 검정 중에서 <strong>독립성(무상관)을 검정</strong>하는 것은?",
     "choices": [
-      "<code>χ²</code> 검정",
+      "χ² 검정",
       "연속형 검정",
       "Run-up 검정 (Runs 검정)",
       "Kolmogorov-Smirnov 검정"
@@ -3583,10 +3583,10 @@ window.QUIZ_POOL = [
     "source": "12강 핵심 예상",
     "stemHtml": "<code>χ² = (k/n) Σ (O_i - n/k)²</code> 검정에서 산출된 <code>χ²</code> 통계량 값이 임계값보다 <strong>작을 때</strong>의 해석은?",
     "choices": [
-      "관측 빈도와 기대 빈도의 차이가 작으므로 일양분포 가설을 기각하지 않는다(양호한 난수).",
-      "난수가 전혀 일양분포를 따르지 않으므로 즉시 폐기한다.",
-      "난수의 주기가 0임을 뜻한다.",
-      "자유도가 음수임을 뜻한다."
+      "관측 빈도와 기대 빈도의 차이가 작으므로 일양분포 가설을 기각하지 않는다.",
+      "관측 빈도가 기대 빈도와 크게 어긋나 일양분포를 따르지 않으므로 난수열을 폐기한다.",
+      "생성된 난수열의 주기가 구간 수 k보다 짧아 반복 패턴이 발생했음을 의미한다.",
+      "표본 크기 n이 구간 수 k에 비해 부족해 카이제곱 검정의 자유도가 음수가 되었음을 뜻한다."
     ],
     "answer": 0,
     "okMsg": "O_i가 기대값 n/k에 가까울수록 χ² 값이 작아져 일양성 합격!",
@@ -3597,10 +3597,10 @@ window.QUIZ_POOL = [
     "source": "12강 핵심 예상",
     "stemHtml": "난수의 <strong>일양성(Uniformity)</strong>을 검정하는 대표적인 두 가지 방법은?",
     "choices": [
-      "<code>χ²</code> 검정과 Kolmogorov-Smirnov(K-S) 검정",
-      "Runs 검정과 자기상관 검정",
-      "중앙 이승법과 승산식 합동법",
-      "역변환법과 채택기각법"
+      "χ² 검정과 Kolmogorov-Smirnov(K-S) 검정",
+      "연(Runs) 검정과 시차별 자기상관(Autocorrelation) 검정",
+      "폰 노이만 중앙 이승법과 승산식 선형합동법",
+      "누적분포 역변환법과 확률밀도 채택-기각법"
     ],
     "answer": 0,
     "okMsg": "일양성(적합도) 검정 = χ² 검정 & K-S 검정!",
@@ -3625,10 +3625,10 @@ window.QUIZ_POOL = [
     "source": "12강 핵심 예상",
     "stemHtml": "<code>χ²</code> 검정과 비교했을 때 <strong>Kolmogorov-Smirnov(K-S) 검정</strong>의 특징으로 올바른 것은?",
     "choices": [
-      "구간을 나눌 필요 없이 개별 표본의 누적분포함수 차이를 보므로 표본 크기 <code>n</code>이 작을 때도 적용 가능하다.",
-      "반드시 표본이 10,000개 이상이어야만 쓸 수 있다.",
-      "독립성만 검정하고 일양성은 검정하지 못한다.",
-      "이산형 데이터에만 사용할 수 있다."
+      "구간 분할 없이 개별 표본의 누적분포 차이를 보므로 소표본 n에도 적용 가능하다.",
+      "표본을 여러 구간으로 나누어 기대 빈도를 계산하므로 표본이 10,000개 이상 필요하다.",
+      "연속된 난수 간의 독립성만 검정할 수 있고 [0, 1) 구간의 일양성은 검정하지 못한다.",
+      "연속형 균등난수에는 적용할 수 없고 정수 형태의 이산형 데이터에만 사용할 수 있다."
     ],
     "answer": 0,
     "okMsg": "K-S 검정 = 구간 분할 불필요, 소표본에서도 강력한 연속형 일양성 검정!",
@@ -3639,10 +3639,10 @@ window.QUIZ_POOL = [
     "source": "12강 핵심 예상",
     "stemHtml": "난수 검정에서 <strong>2차원 연속형 검정(Serial Test)</strong>을 수행하는 주된 이유는?",
     "choices": [
-      "1차원 일양성은 통과하더라도 연속된 두 난수 쌍 <code>(U_i, U_{i+1})</code>이 특정 영역에 몰리는 종속성을 잡아내기 위해서다.",
-      "난수 발생 속도를 2배로 높이기 위해서다.",
-      "시드 값을 자동으로 찾기 위해서다.",
-      "정규분포의 평균을 구하기 위해서다."
+      "연속 난수 쌍 (U_i, U_{i+1})의 특정 영역 편중과 종속을 검출하기 위해",
+      "난수 두 개를 한 번에 묶어 처리함으로써 시뮬레이션 난수 발생 속도를 2배 높이기 위해",
+      "선형합동법에서 최대 주기를 보장하는 최적의 초기 시드 값을 자동으로 탐색하기 위해",
+      "생성된 일양난수로부터 이변량 정규분포의 모평균과 공분산을 직접 추정하기 위해"
     ],
     "answer": 0,
     "okMsg": "1차원 빈도는 고르지만 (U_i, U_{i+1}) 순서쌍이 편향된 가짜 난수를 적발!",
@@ -3680,14 +3680,14 @@ window.QUIZ_POOL = [
     "source": "13강 핵심 예상",
     "stemHtml": "지수분포 역변환법 <code>x = -m · ln(1 - U)</code>에서 <code>1 - U</code> 대신 <code>U</code>를 그대로 써서 <code>x = -m · ln(U)</code>로 계산해도 되는 수학적 이유는?",
     "choices": [
-      "<code>U</code>가 <code>[0,1)</code> 일양분포를 따르면 <code>1 - U</code> 역시 동일한 <code>(0,1]</code> 일양분포를 따르기 때문이다.",
-      "<code>ln(1-U)</code>와 <code>ln(U)</code>의 값이 모든 <code>U</code>에서 항상 같기 때문이다.",
-      "<code>m</code>이 항상 0이기 때문이다.",
-      "지수분포는 음수 값을 갖기 때문이다."
+      "U가 [0,1) 일양분포를 따르면 1 - U도 동일한 일양분포를 따르기 때문이다.",
+      "모든 U 값에서 ln(1 - U)와 ln(U)의 함수값이 정확히 일치하기 때문이다.",
+      "평균 도착간격 m이 충분히 클 때는 1 - U와 U의 로그 차이가 상쇄되기 때문이다.",
+      "지수분포는 대칭 분포여서 U 대신 1 - U를 써도 음수와 양수가 균형을 이루기 때문이다."
     ],
     "answer": 0,
     "okMsg": "U ~ Uniform(0,1)이면 1-U도 동일한 Uniform(0,1) 분포!",
-    "explanationHtml": "분포가 동일하므로 뺄셈 연산을 하나 줄여 <code>x = -m · ln(U)</code>(단, <code>U > 0</code>)로 효율적으로 계산합니다.",
+    "explanationHtml": "분포가 동일하므로 뺄셈 연산을 하나 줄여 <code>x = -m · ln(U)</code>(단, <code>U &gt; 0</code>)로 효율적으로 계산합니다.",
     "explainDiagram": "sim_inverse_transform"
   },
   {
@@ -3734,10 +3734,10 @@ window.QUIZ_POOL = [
     "source": "13강 핵심 예상",
     "stemHtml": "표준정규 확률변수 <code>Z ~ N(0, 1)</code>을 얻었을 때, 평균이 <code>μ</code>이고 표준편차가 <code>σ</code>인 정규확률변수 <code>X</code>로 변환하는 공식은?",
     "choices": [
-      "<code>X = μ + σ · Z</code>",
-      "<code>X = μ · Z + σ</code>",
-      "<code>X = (Z - μ) / σ</code>",
-      "<code>X = μ - Z / σ</code>"
+      "X = μ + σ · Z",
+      "X = μ · Z + σ",
+      "X = (Z - μ) / σ",
+      "X = μ - Z / σ"
     ],
     "answer": 0,
     "okMsg": "X = μ + σZ! (표준화 Z = (X-μ)/σ의 역변환!)",
@@ -3762,10 +3762,10 @@ window.QUIZ_POOL = [
     "source": "13강 핵심 예상",
     "stemHtml": "구간 <code>[a, b]</code> 위의 연속 일양분포 확률변수를 <code>U ∈ [0,1)</code>로부터 역변환법으로 생성하는 공식은?",
     "choices": [
-      "<code>X = a + (b - a) · U</code>",
-      "<code>X = b + a · U</code>",
-      "<code>X = (a + b) · U</code>",
-      "<code>X = a - b · U</code>"
+      "X = a + (b - a) · U",
+      "X = b + a · U",
+      "X = (a + b) · U",
+      "X = a - b · U"
     ],
     "answer": 0,
     "okMsg": "U=0일 때 a, U→1일 때 b → X = a + (b - a)U!",
@@ -3776,10 +3776,10 @@ window.QUIZ_POOL = [
     "source": "13강 핵심 예상",
     "stemHtml": "포아송 분포(단위 시간당 사건 발생 횟수)와 지수분포(사건 간 도착 간격)의 관계로 올바른 것은?",
     "choices": [
-      "단위 시간당 도착 횟수가 평균 λ인 포아송 분포를 따르면, 도착 간격은 평균 1/λ인 지수분포를 따른다.",
-      "둘은 서로 아무 관련이 없는 독립 이론이다.",
-      "포아송 분포는 연속형, 지수분포는 이산형이다.",
-      "도착 간격이 커질수록 도착률 λ가 커진다."
+      "도착 횟수가 평균 λ인 포아송 분포면 도착 간격은 평균 1/λ인 지수분포를 따른다.",
+      "포아송 분포와 지수분포는 매개변수 구조가 달라 서로 관련이 없는 독립적 확률 이론이다.",
+      "포아송 분포는 연속형 시간 간격을, 지수분포는 이산형 사건 발생 횟수를 나타내는 분포다.",
+      "평균 도착 간격이 길어질수록 단위 시간당 평균 도착률 λ도 비례하여 함께 커진다."
     ],
     "answer": 0,
     "okMsg": "포아송 도착(이산, 평균 λ) ↔ 지수 도착간격(연속, 평균 1/λ)!",
@@ -3803,10 +3803,10 @@ window.QUIZ_POOL = [
     "source": "14강 핵심 예상",
     "stemHtml": "시뮬레이션 모델의 <strong>검증(Verification)</strong>과 <strong>타당성(Validation)</strong>을 바르게 구별한 것은?",
     "choices": [
-      "검증은 모델이 프로그램으로 의도대로 정확히 구현되었는지(디버깅), 타당성은 모델이 실시스템을 정확히 대변하는지 확인한다.",
-      "검증은 실시스템과 비교하는 것이고, 타당성은 코드 문법 오류를 찾는 것이다.",
-      "검증과 타당성은 완전히 같은 용어다.",
-      "타당성만 통과하면 프로그램 버그는 무시해도 된다."
+      "검증은 코드가 의도대로 구현됐는지, 타당성은 모델이 실시스템을 대변하는지 확인한다.",
+      "검증은 모델 출력을 실시스템과 비교하는 과정이고, 타당성은 코드 문법 오류를 찾는 과정이다.",
+      "검증과 타당성은 모두 시뮬레이션 완료 후 보고서 오탈자를 검토하는 동일한 절차의 별칭이다.",
+      "실시스템 데이터와의 타당성 비교만 통과하면 프로그램 내부의 논리적 버그는 무시해도 된다."
     ],
     "answer": 0,
     "okMsg": "Verification(검증) = Build the model right(구현 정확성) / Validation(타당성) = Build the right model(현실 일치성)!",
@@ -3829,10 +3829,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.11 심화",
     "stemHtml": "<code>arrive</code> 루틴의 <code>else</code>(창구 바쁨) 블록에서 개발자가 실수로 <code>queue = queue + 1;</code>을 먼저 실행한 <strong>뒤에</strong> <code>totque = totque + queue * (time - tlast);</code>를 작성했다. 이 버그가 최종 출력 <code>aveque</code>에 미치는 영향은?",
     "choices": [
-      "실제 평균 대기열 길이보다 항상 과소 추정된다.",
-      "<code>depart</code>에서 상쇄되므로 최종 <code>aveque</code>는 정확하다.",
-      "도착 직전 구간 <code>[tlast, time]</code>의 대기 인원이 실제보다 1명 많게 적분되어 <code>aveque</code>가 과대 추정된다.",
-      "창구 이용률 <code>util</code>만 0으로 변하고 <code>aveque</code>는 영향이 없다."
+      "대기 인원이 실제보다 1명 적게 계산되어 최종 평균 대기열 길이가 과소 추정된다.",
+      "depart 루틴의 면적 계산에서 증가분이 상쇄되므로 최종 aveque에는 오차가 남지 않는다.",
+      "직전 구간 [tlast, time] 대기 인원이 1명 많게 적분돼 aveque가 과대 추정된다.",
+      "대기열 길이는 정상 계산되지만 창구 이용률 util만 0에 가깝게 왜곡되어 출력된다."
     ],
     "answer": 2,
     "okMsg": "상태 변경 후 면적을 계산하면 직전 구간에 새 인원(+1)이 소급 적용되어 과대 계상됩니다!",
@@ -3843,10 +3843,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.11 심화",
     "stemHtml": "<code>arrive</code>에는 <code>tlast = time</code>이 정상 구현되었으나 <code>depart</code>에서 <code>tlast = time</code> 갱신을 누락했다. <code>t = 2</code>에 도착 후 <code>queue = 2</code>가 되었고(<code>tlast = 2</code>), <code>t = 5</code>에 출발하여 <code>queue = 1</code>로 줄었으며(<code>tlast</code> 미갱신), <code>t = 9</code>에 다음 도착이 발생했다. <code>t = 9</code> 시점에 잘못 누적되는 구간 면적 오차(버그값 − 실제값)는?",
     "choices": [
-      "<code>-3</code> (3만큼 과소 계산)",
-      "<code>0</code> (오차 없음)",
-      "<code>+6</code> (6만큼 과대 계산)",
-      "<code>+3</code> (3만큼 과대 계산)"
+      "-3 (3만큼 과소 계산)",
+      "0 (오차 없음)",
+      "+6 (6만큼 과대 계산)",
+      "+3 (3만큼 과대 계산)"
     ],
     "answer": 3,
     "okMsg": "실제 [5, 9] 면적은 1×4=4인데 tlast=2가 남아 1×(9-2)=7이 더해져 +3 과대 계산됩니다!",
@@ -3857,10 +3857,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.12 보강",
     "stemHtml": "Arena, SIMAN, GPSS 같은 프로세스 지향 시뮬레이션 전용언어에서 고객(개체)이 창구 자원을 할당받아 봉사를 수행한 뒤 반납하는 표준 3단계 블록 시퀀스는?",
     "choices": [
-      "<code>SEIZE - DELAY - RELEASE</code>",
-      "<code>INIT - TIMING - REPORT</code>",
-      "<code>CREATE - SORT - MERGE</code>",
-      "<code>PUSH - POP - FREE</code>"
+      "SEIZE - DELAY - RELEASE",
+      "INIT - TIMING - REPORT",
+      "CREATE - SORT - MERGE",
+      "PUSH - POP - FREE"
     ],
     "answer": 0,
     "okMsg": "자원 점유(SEIZE) → 봉사 지연(DELAY) → 자원 반납(RELEASE)이 프로세스 지향의 핵심 3단계입니다!",
@@ -3896,10 +3896,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.12 보강",
     "stemHtml": "<strong>사건 지향(Event-oriented)</strong> 모델링과 <strong>프로세스 지향(Process-oriented)</strong> 모델링의 차이를 가장 바르게 설명한 것은?",
     "choices": [
-      "사건 지향은 고정시간법만 사용하고, 프로세스 지향은 가변시간법만 사용한다.",
-      "사건 지향은 확률변수를 쓰지 못하고, 프로세스 지향만 확률변수를 쓴다.",
-      "프로세스 지향은 C언어로만 구현할 수 있고, 사건 지향은 Arena로만 구현한다.",
-      "사건 지향은 상태가 바뀌는 개별 사건 루틴(arrive, depart 등)을 작성하고, 프로세스 지향은 개체가 시스템을 통과하는 전체 흐름을 작성한다."
+      "사건 지향은 고정시간 진행법만 사용하고, 프로세스 지향은 가변시간 진행법만 사용한다.",
+      "사건 지향은 결정적 수식만 다루고, 프로세스 지향만 난수 기반 확률변수를 지원한다.",
+      "프로세스 지향은 C나 Java 같은 범용언어로만 구현하며 사건 지향은 Arena로만 작성한다.",
+      "사건 지향은 개별 사건 루틴을 작성하고, 프로세스 지향은 개체의 전체 통과 흐름을 작성한다."
     ],
     "answer": 3,
     "okMsg": "사건 지향 = 사건별 상태 전이 루틴 작성 / 프로세스 지향 = 개체의 생애주기 흐름 작성!",
@@ -3909,10 +3909,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.12 보강",
     "stemHtml": "SIMAN(Arena의 기반 언어)에서 <strong>모델 프레임(Model Frame)</strong>과 <strong>실험 프레임(Experiment Frame)</strong>을 분리하여 구성할 때 얻는 가장 큰 이점은?",
     "choices": [
-      "시스템 논리 구조(모델)를 건드리지 않고도 자원 수, 도착률, 실행 시간 등 실험 조건만 바꿔 다양한 대안을 빠르게 실험할 수 있다.",
-      "난수 생성 없이 결정적 결과만 출력할 수 있다.",
-      "프로그래밍 없이 실제 하드웨어 센서를 자동 제작할 수 있다.",
-      "모든 연속형 미분방정식을 해석적 적분으로 자동 변환한다."
+      "모델 로직을 바꾸지 않고 자원 수·도착률 등 실험 조건만 변경해 대안을 빠르게 비교한다.",
+      "난수 발생 과정을 실험 프레임에서 제거해 결정적 해석 해를 자동으로 도출할 수 있다.",
+      "별도의 프로그래밍 코드 작성 없이 실제 공장의 하드웨어 센서와 제어기를 자동 생성한다.",
+      "이산사건 네트워크 블록으로 작성한 모델을 연속형 미분방정식 해석 해로 자동 변환한다."
     ],
     "answer": 0,
     "okMsg": "논리 구조(Model)와 실험 파라미터(Experiment)를 분리하면 대안 시나리오 실험이 매우 간편합니다!",
@@ -3922,10 +3922,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.12 응용",
     "stemHtml": "Arena의 <code>Process</code> 모듈에서 은행 고객이 창구 직원 1명을 배정받아 5분간 업무를 처리한 뒤 직원을 반납하는 단일 단계 프로세스를 모델링할 때 선택해야 할 <code>Action</code> 옵션은?",
     "choices": [
-      "<code>Delay</code>",
-      "<code>Seize Delay</code>",
-      "<code>Seize Delay Release</code>",
-      "<code>Delay Release</code>"
+      "Delay",
+      "Seize Delay",
+      "Seize Delay Release",
+      "Delay Release"
     ],
     "answer": 2,
     "okMsg": "자원 배정(Seize) + 업무 처리(Delay) + 반납(Release)을 한 번에 처리하는 Seize Delay Release!",
@@ -3948,10 +3948,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.12 응용",
     "stemHtml": "단일 서버(용량 1)를 사용하는 프로세스 지향 모델 <code>CREATE(매 5분마다 도착) → SEIZE(Server, 1) → DELAY(고정 8분) → RELEASE(Server, 1) → DISPOSE</code>에서 첫 개체가 <code>t = 0</code>에 도착했다. <strong>3번째 개체(<code>t = 10</code> 도착)</strong>가 <code>SEIZE</code>를 통과해 봉사를 시작하는 시각은?",
     "choices": [
-      "<code>t = 10</code>",
-      "<code>t = 16</code>",
-      "<code>t = 13</code>",
-      "<code>t = 24</code>"
+      "t = 10",
+      "t = 16",
+      "t = 13",
+      "t = 24"
     ],
     "answer": 1,
     "okMsg": "1번[0~8], 2번[8~16] 봉사 후 t=16에 서버 반납 → 3번 개체는 t=16에 SEIZE 통과!",
@@ -3962,10 +3962,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.12 심화",
     "stemHtml": "사용자가 Arena나 GPSS 같은 프로세스 지향 전용언어로 <code>SEIZE - DELAY - RELEASE</code> 블록만 배치했을 때, 내부 시뮬레이션 엔진이 실제로 시간을 전진시키고 다수 개체를 병행 처리하는 원리로 올바른 것은?",
     "choices": [
-      "내부적으로는 이산사건 스케줄러(FEL)가 각 개체의 <code>DELAY</code> 종료 시각 등을 재개 사건으로 등록하고 가장 이른 사건 시각으로 시계를 점프시킨다.",
-      "개체마다 운영체제 물리 CPU 코어를 1개씩 영구 할당해 실시간으로 대기한다.",
-      "매 0.001초마다 고정시간 루프를 돌며 모든 블록을 전수 스캔한다.",
-      "모든 개체가 직렬로 1명씩 완전히 끝난 뒤에야 다음 개체를 생성한다."
+      "내부 FEL 스케줄러가 DELAY 종료 시각 등을 재개 사건으로 등록해 시계를 점프시킨다.",
+      "생성된 각 개체마다 운영체제의 물리 CPU 코어를 1개씩 할당해 실제 시간만큼 대기시킨다.",
+      "매 0.001초 간격의 고정시간 루프를 돌며 모델에 배치된 모든 블록의 상태를 전수 검사한다.",
+      "개체 간 충돌을 막기 위해 앞선 개체가 DISPOSE로 완전히 종료된 뒤에야 다음 개체를 생성한다."
     ],
     "answer": 0,
     "okMsg": "프로세스 지향 언어도 내부 커널은 미래 사건 목록(FEL) 기반의 이산사건 스케줄러로 동작합니다!",
@@ -3976,10 +3976,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.12 심화",
     "stemHtml": "프로세스 지향 모델에서 개체가 <code>SEIZE(Machine_1)</code> 후 조건 분기(<code>Decide</code>)를 거치는데, 불량 판정 경로에 실수로 <code>RELEASE(Machine_1)</code> 없이 바로 <code>DISPOSE</code>를 연결했다. 첫 불량 개체가 발생한 직후 시스템에 나타나는 현상은?",
     "choices": [
-      "<code>DISPOSE</code>가 모든 자원을 자동 반납하므로 정상 동작한다.",
-      "<code>Machine_1</code>이 반납되지 않은 영구 점유(자원 누수/교착) 상태가 되어 이후 도착하는 모든 개체가 대기열에 무한히 쌓인다.",
-      "<code>Machine_1</code>의 처리 속도가 2배 빨라진다.",
-      "시뮬레이션 시계가 0으로 초기화된다."
+      "DISPOSE 블록이 개체 소멸 시 점유 중인 모든 자원을 자동 반납하므로 정상 동작한다.",
+      "Machine_1이 반납되지 않아 자원 점유(교착) 상태가 되고 이후 개체가 대기열에 무한히 쌓인다.",
+      "불량 개체가 해제 절차를 건너뛰어 처리 단계가 줄어들므로 Machine_1의 처리 속도가 2배 빨라진다.",
+      "자원 불일치 예외가 발생하면서 시뮬레이션 시계와 누적 통계가 0으로 자동 초기화된다."
     ],
     "answer": 1,
     "okMsg": "SEIZE와 RELEASE 짝이 어긋나면 자원이 영구 고갈(Resource Leak)되어 대기열이 폭발합니다!",
@@ -3989,10 +3989,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "컴퓨터가 선형합동법 등 수학적 알고리즘으로 생성하는 난수를 진난수(True Random)가 아니라 <strong>의사난수(Pseudo-random Number)</strong>라고 부르는 이유는?",
     "choices": [
-      "출력값이 항상 정수이기 때문이다.",
-      "생성 속도가 너무 느려 실시간 시뮬레이션에 쓸 수 없기 때문이다.",
-      "컴퓨터 CPU에서는 소수점 계산이 불가능하기 때문이다.",
-      "결정적 수식에 의해 생성되어 초기값(시드)이 같으면 동일한 수열이 재현되지만, 통계적 검정에서는 난수처럼 행동하기 때문이다."
+      "선형합동법의 모듈러 연산 결과가 정수 형태로만 출력되어 실수 난수로 변환하기 어렵기 때문이다.",
+      "수학적 점화식 계산량이 커서 대규모 이산사건 시뮬레이션의 실시간 요구 속도를 못 맞추기 때문이다.",
+      "컴퓨터 CPU의 부동소수점 반올림 오차 때문에 [0, 1) 구간의 연속 분포를 표현할 수 없기 때문이다.",
+      "결정적 수식으로 생성되어 같은 시드면 수열이 재현되지만 통계적으로는 난수처럼 보이기 때문이다."
     ],
     "answer": 3,
     "okMsg": "결정적 알고리즘이라 시드가 같으면 재현되지만 통계적으로 무작위성을 띠므로 의사난수라 합니다!",
@@ -4016,10 +4016,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "선형합동법(LCG) 점화식 <code>X_i = (a X_{i-1} + c) mod m</code>에서 각 기호의 명칭이 바르게 연결된 것은?",
     "choices": [
-      "<code>a</code>: 법(Modulus), <code>c</code>: 승수(Multiplier), <code>m</code>: 증분(Increment)",
-      "<code>a</code>: 증분(Increment), <code>c</code>: 초기값(Seed), <code>m</code>: 주기(Period)",
-      "<code>a</code>: 승수(Multiplier), <code>c</code>: 증분(Increment), <code>m</code>: 법(Modulus)",
-      "<code>a</code>: 초기값(Seed), <code>c</code>: 법(Modulus), <code>m</code>: 승수(Multiplier)"
+      "a: 법(Modulus), c: 승수(Multiplier), m: 증분(Increment)",
+      "a: 증분(Increment), c: 초기값(Seed), m: 주기(Period)",
+      "a: 승수(Multiplier), c: 증분(Increment), m: 법(Modulus)",
+      "a: 초기값(Seed), c: 법(Modulus), m: 승수(Multiplier)"
     ],
     "answer": 2,
     "okMsg": "a = 승수(multiplier), c = 증분(increment), m = 법(modulus), X_0 = 초기값(seed)!",
@@ -4030,9 +4030,9 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "증분 <code>c = 0</code>인 <strong>승산식 합동법</strong> <code>X_i = (a X_{i-1}) mod m</code>에서 초기값 <code>X_0 = 0</code>을 절대 사용하면 안 되는 이유는?",
     "choices": [
-      "<code>X_1 = X_2 = … = 0</code>이 되어 0만 영구히 반복 출력된다.",
+      "X_1 = X_2 = … = 0이 되어 0만 영구히 반복 출력된다.",
       "나눗셈 0 오류가 발생해 프로그램이 즉시 강제 종료된다.",
-      "주기가 <code>m + 1</code>로 초과되어 오버플로가 난다.",
+      "주기가 m + 1로 초과되어 오버플로가 난다.",
       "음수 난수가 교대로 출력된다."
     ],
     "answer": 0,
@@ -4043,10 +4043,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "실무 시뮬레이션용 선형합동법 생성기에서 법(Modulus) <code>m</code>을 <code>2^31 - 1</code>처럼 매우 큰 값으로 설정하는 주된 이유는?",
     "choices": [
-      "<code>m</code>이 클수록 시드 <code>X_0</code>를 입력하지 않아도 되기 때문이다.",
-      "<code>m</code>이 클수록 <code>U_i = X_i / m</code>의 값이 1보다 커지기 때문이다.",
-      "<code>m</code>이 작으면 중앙이승법으로 자동 전환되기 때문이다.",
-      "최대 주기가 <code>m</code> 이하로 제한되므로, 시뮬레이션 도중 난수열이 반복되지 않도록 충분히 긴 주기와 높은 해상도를 확보하기 위해서이다."
+      "법 m을 충분히 크게 잡으면 초기 시드 X_0를 별도로 입력하지 않아도 난수가 자동 생성되기 때문이다.",
+      "법 m이 클수록 정규화된 난수 U_i = X_i / m의 값 범위가 1 이상으로 확장되어 정밀도가 높아지기 때문이다.",
+      "법 m을 작은 소수로 설정하면 선형합동법이 폰 노이만의 중앙이승법으로 자동 전환되어 주기가 짧아지기 때문이다.",
+      "최대 주기가 m 이하로 제한되므로 난수 반복을 막고 긴 주기와 높은 해상도를 확보하기 위해서다."
     ],
     "answer": 3,
     "okMsg": "LCG의 주기는 최대 m이므로, 긴 주기와 촘촘한 [0,1) 구간 분할을 위해 m을 매우 크게 잡습니다!",
@@ -4057,10 +4057,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.13 응용",
     "stemHtml": "4자리 초기값 <code>X_0 = 1234</code>에 폰 노이만의 <strong>중앙이승법(Mid-square Method)</strong>을 1회 적용할 때(8자리 표기 후 중앙 4자리 추출), 생성되는 <code>X_1</code>과 일양난수 <code>U_1</code>은?",
     "choices": [
-      "<code>X_1 = 1522, U_1 = 0.1522</code>",
-      "<code>X_1 = 5227, U_1 = 0.5227</code>",
-      "<code>X_1 = 2275, U_1 = 0.2275</code>",
-      "<code>X_1 = 2756, U_1 = 0.2756</code>"
+      "X_1 = 1522, U_1 = 0.1522",
+      "X_1 = 5227, U_1 = 0.5227",
+      "X_1 = 2275, U_1 = 0.2275",
+      "X_1 = 2756, U_1 = 0.2756"
     ],
     "answer": 1,
     "okMsg": "1234² = 1,522,756 → 8자리 '01522756'의 중앙 4자리는 5227 → U_1 = 0.5227!",
@@ -4070,10 +4070,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.13 응용",
     "stemHtml": "혼합합동법 <code>X_i = (5 X_{i-1} + 1) mod 8</code>에서 초기값 <code>X_0 = 3</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기(Period)는?",
     "choices": [
-      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 8",
-      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 4",
-      "<code>X_1 = 2, X_2 = 3, X_3 = 0</code>, 주기 = 2",
-      "<code>X_1 = 7, X_2 = 4, X_3 = 5</code>, 주기 = 8"
+      "X_1 = 0, X_2 = 1, X_3 = 6, 주기 = 8",
+      "X_1 = 0, X_2 = 1, X_3 = 6, 주기 = 4",
+      "X_1 = 2, X_2 = 3, X_3 = 0, 주기 = 2",
+      "X_1 = 7, X_2 = 4, X_3 = 5, 주기 = 8"
     ],
     "answer": 0,
     "okMsg": "3 → 0 → 1 → 6 → 7 → 4 → 5 → 2 → 3! 0~7이 모두 한 번씩 나타나므로 최대 주기 8입니다!",
@@ -4084,10 +4084,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.13 응용",
     "stemHtml": "승산합동법 <code>X_i = (3 X_{i-1}) mod 7</code>에서 초기값 <code>X_0 = 2</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기는?",
     "choices": [
-      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 7",
-      "<code>X_1 = 5, X_2 = 1, X_3 = 3</code>, 주기 = 6",
-      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 6",
-      "<code>X_1 = 6, X_2 = 2, X_3 = 6</code>, 주기 = 2"
+      "X_1 = 6, X_2 = 4, X_3 = 5, 주기 = 7",
+      "X_1 = 5, X_2 = 1, X_3 = 3, 주기 = 6",
+      "X_1 = 6, X_2 = 4, X_3 = 5, 주기 = 6",
+      "X_1 = 6, X_2 = 2, X_3 = 6, 주기 = 2"
     ],
     "answer": 2,
     "okMsg": "2 → 6 → 4 → 5 → 1 → 3 → 2! 0을 제외한 6개 정수를 모두 순환하므로 주기 = 6(m-1)!",
@@ -4098,10 +4098,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.13 심화",
     "stemHtml": "<strong>Hull-Dobell 정리</strong>에 따르면 혼합합동법 <code>X_i = (a X_{i-1} + c) mod m</code>이 최대 주기 <code>m</code>을 갖기 위해서는 ① <code>gcd(c, m) = 1</code>, ② <code>m</code>의 모든 소인수 <code>p</code>가 <code>a - 1</code>을 나눔, ③ <code>4 | m</code>이면 <code>4 | (a - 1)</code>을 모두 만족해야 한다. 다음 중 <strong>최대 주기 <code>m</code>을 달성하는</strong> 생성기는?",
     "choices": [
-      "<code>X_i = (5 X_{i-1} + 2) mod 16</code>",
-      "<code>X_i = (3 X_{i-1} + 5) mod 16</code>",
-      "<code>X_i = (6 X_{i-1} + 7) mod 15</code>",
-      "<code>X_i = (9 X_{i-1} + 5) mod 16</code>"
+      "X_i = (5 X_{i-1} + 2) mod 16",
+      "X_i = (3 X_{i-1} + 5) mod 16",
+      "X_i = (6 X_{i-1} + 7) mod 15",
+      "X_i = (9 X_{i-1} + 5) mod 16"
     ],
     "answer": 3,
     "okMsg": "9X + 5 (mod 16): gcd(5,16)=1, 2|(9-1), 4|(9-1) 세 조건을 모두 만족해 주기 16 달성!",
@@ -4112,10 +4112,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.13 심화",
     "stemHtml": "선형합동법(LCG)으로 생성한 연속 난수를 <code>k</code>차원 점 <code>(U_i, U_{i+1}, …, U_{i+k-1})</code>으로 표현할 때 나타나는 구조적 한계(<strong>Marsaglia 효과</strong>)로 올바른 것은?",
     "choices": [
-      "생성된 점들이 초입방체 공간에 균등하게 흩어지지 않고 소수의 평행한 초평면(격자 구조) 위에만 정렬된다.",
-      "난수값이 항상 0.5 이상으로만 치우쳐 평균이 0.75가 된다.",
-      "생성 속도가 지수적으로 느려져 1,000개 이상 생성할 수 없다.",
-      "시드를 바꾸어도 항상 완전히 똑같은 난수열이 출력된다."
+      "생성된 점들이 초입방체에 고르게 퍼지지 않고 소수의 평행 초평면 위에만 놓인다.",
+      "연속된 난수값이 0.5 이상 영역으로 치우치면서 표본 평균이 0.75 부근으로 편향된다.",
+      "차원 k가 커질수록 모듈러 연산 비용이 지수적으로 증가해 대량 난수 생성이 어려워진다.",
+      "서로 다른 초기 시드를 입력해도 고차원 공간에서는 동일한 난수 격자 경로가 반복된다."
     ],
     "answer": 0,
     "okMsg": "LCG의 치명적 구조 결함인 Marsaglia 효과: 고차원 좌표가 소수의 평행 초평면 위에 격자 배열됩니다!",
@@ -4125,10 +4125,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.14 보강",
     "stemHtml": "난수 통계검정에서 귀무가설 <code>H_0</code>(\"난수열이 일양분포 및 독립성을 만족한다\")를 유의수준 <code>α = 0.05</code>로 검정할 때, <code>α = 0.05</code>의 정확한 통계적 의미는?",
     "choices": [
-      "난수열의 5%가 0으로 출력될 확률",
-      "실제로는 이상적인 난수열(<code>H_0</code> 참)인데도 표본의 우연 때문에 기각할 확률(제1종 오류의 최대 허용 한계)",
-      "불량 난수열을 통과시킬 확률(제2종 오류)",
-      "구간 개수 <code>k</code>를 5개로 제한해야 한다는 조건"
+      "생성된 난수열 전체 중 5%의 표본이 구간 경계값인 0 또는 1로 출력될 확률",
+      "실제로 양호한 난수열(H_0 참)인데도 우연히 기각할 확률(제1종 오류의 유의수준)",
+      "일양성이나 독립성이 깨진 불량 난수열을 정상으로 잘못 통과시킬 확률(제2종 오류)",
+      "카이제곱 적합도 검정 시 구간 개수 k를 5개 이하로 제한해야 하는 자유도 조건"
     ],
     "answer": 1,
     "okMsg": "유의수준 α = 0.05는 참인 귀무가설(좋은 난수)을 잘못 기각할 제1종 오류 확률이 5%임을 뜻합니다!",
@@ -4139,10 +4139,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.14 보강",
     "stemHtml": "난수 검정 기법 중 <strong>포커 검정(Poker Test)</strong>의 수행 원리로 가장 알맞은 것은?",
     "choices": [
-      "각 난수의 연속된 자릿수(예: 3자리 또는 5자리)에서 같은 숫자가 반복되는 패턴 조합(모두 다름, 원페어, 트리플 등)의 관측빈도를 이론 확률과 χ² 비교한다.",
-      "난수를 오름차순 정렬해 이론 누적분포와의 최대 수직 거리를 측정한다.",
-      "특정 구간 <code>[α, β]</code>에 속한 난수 사이의 간격 길이만 측정한다.",
-      "인접한 두 난수의 차이 부호(+, -)가 바뀌는 횟수만 센다."
+      "난수 연속 자릿수의 숫자 반복 패턴(원페어, 트리플 등) 빈도를 이론 확률과 χ² 비교한다.",
+      "생성된 난수를 오름차순으로 정렬한 뒤 이론적 누적분포함수와의 최대 수직 거리를 측정한다.",
+      "특정 구간 [α, β] 안에 속한 난수들이 다시 나타날 때까지의 간격 길이 분포를 검정한다.",
+      "연속된 두 난수의 증감 부호(+, -)가 바뀌는 연(run)의 개수와 길이를 이론치와 비교한다."
     ],
     "answer": 0,
     "okMsg": "포커 검정은 포커 패처럼 자릿수 중복 조합(모두 다름/원페어/트리플 등) 빈도를 이론값과 비교합니다!",
@@ -4165,10 +4165,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.14 보강",
     "stemHtml": "난수열의 <strong>자기상관 검정(Autocorrelation Test)</strong>이 직접적으로 검증하려는 특성은?",
     "choices": [
-      "난수열의 평균이 정확히 0.5인지 여부",
-      "난수 생성기의 CPU 실행 속도",
-      "일정 시차(lag <code>l</code>)만큼 떨어진 난수들 <code>U_i</code>와 <code>U_{i+l}</code> 사이에 선형적 상관관계가 존재하는지 여부",
-      "난수열의 최댓값과 최솟값의 차이"
+      "생성된 난수열 전체의 표본 평균이 이론적 기댓값인 0.5와 통계적으로 일치하는지 여부",
+      "동일한 난수 생성 알고리즘을 다양한 CPU 환경에서 실행했을 때의 초당 생성 속도",
+      "일정 시차(lag l)만큼 떨어진 난수 U_i와 U_{i+l} 사이의 선형 상관관계 존재 여부",
+      "난수열을 여러 구간으로 나누었을 때 최댓값과 최솟값의 범위가 [0, 1)에 고르게 분포하는지 여부"
     ],
     "answer": 2,
     "okMsg": "자기상관 검정은 시차 l만큼 떨어진 난수 U_i와 U_{i+l} 간의 상관관계(독립성 위반)를 탐지합니다!",
@@ -4178,10 +4178,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.14 보강",
     "stemHtml": "χ² 적합도 검정에서 검정통계량이 카이제곱 분포를 잘 근사하도록 하기 위해, 각 구간(계급)의 기대빈도 <code>E_i = n / k</code>에 대해 일반적으로 요구되는 기준은?",
     "choices": [
-      "<code>E_i = 1</code>이 되도록 구간 수 <code>k</code>를 <code>n</code>과 같게 설정한다.",
-      "<code>E_i ≥ 5</code> 이상이 되도록 표본 수 <code>n</code>을 충분히 확보하거나 구간을 적절히 설정한다.",
-      "<code>E_i</code>가 반드시 소수(Prime Number)여야 한다.",
-      "<code>E_i ≤ 3</code> 이하로 유지해야 자유도가 커진다."
+      "E_i = 1이 되도록 구간 수 k를 n과 같게 설정한다.",
+      "E_i ≥ 5 이상이 되도록 표본 수 n을 충분히 확보하거나 구간을 적절히 설정한다.",
+      "E_i가 반드시 소수(Prime Number)여야 한다.",
+      "E_i ≤ 3 이하로 유지해야 자유도가 커진다."
     ],
     "answer": 1,
     "okMsg": "χ² 근사 정확도를 위해 모든 구간의 기대빈도 E_i ≥ 5(보통 n ≥ 5k)를 만족해야 합니다!",
@@ -4192,10 +4192,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.14 응용",
     "stemHtml": "<code>n = 100</code>개의 난수를 <code>k = 5</code>개의 동일 구간으로 나누어 χ² 일양성 검정을 수행했더니 관측빈도가 <code>[18, 25, 17, 22, 18]</code>이었다. 기대빈도 <code>E_i = 20</code>일 때 산출되는 <strong>χ² 통계량 값</strong>과 유의수준 0.05(임계값 <code>χ²_{0.05, 4} = 9.488</code>)에서의 판정은?",
     "choices": [
-      "<code>χ² = 2.30</code> → 귀무가설 채택(일양성 인정)",
-      "<code>χ² = 4.60</code> → 귀무가설 채택(일양성 인정)",
-      "<code>χ² = 11.50</code> → 귀무가설 기각(일양성 불합격)",
-      "<code>χ² = 2.30</code> → 귀무가설 기각(일양성 불합격)"
+      "χ² = 2.30 → 귀무가설 채택(일양성 인정)",
+      "χ² = 4.60 → 귀무가설 채택(일양성 인정)",
+      "χ² = 11.50 → 귀무가설 기각(일양성 불합격)",
+      "χ² = 2.30 → 귀무가설 기각(일양성 불합격)"
     ],
     "answer": 0,
     "okMsg": "((−2)² + 5² + (−3)² + 2² + (−2)²) / 20 = 46 / 20 = 2.30 < 9.488 → 귀무가설 채택!",
@@ -4206,10 +4206,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.14 응용",
     "stemHtml": "<code>N = 5</code>개의 난수를 오름차순으로 정렬한 결과가 <code>R_(1)=0.05, R_(2)=0.14, R_(3)=0.44, R_(4)=0.81, R_(5)=0.93</code>이다. <strong>Kolmogorov-Smirnov(K-S) 검정</strong>에서 <code>D^+ = max(i/N - R_(i))</code>, <code>D^- = max(R_(i) - (i-1)/N)</code>로 구한 검정통계량 <code>D = max(D^+, D^-)</code>의 값은?",
     "choices": [
-      "<code>0.15</code>",
-      "<code>0.21</code>",
-      "<code>0.26</code>",
-      "<code>0.44</code>"
+      "0.15",
+      "0.21",
+      "0.26",
+      "0.44"
     ],
     "answer": 2,
     "okMsg": "D^+ = max(0.15, 0.26, 0.16, -0.01, 0.07) = 0.26, D^- = 0.21 → D = 0.26!",
@@ -4219,10 +4219,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.14 응용",
     "stemHtml": "난수열 <code>0.41, 0.68, 0.89, 0.94, 0.74, 0.31, 0.25, 0.82</code>에 대해 이론 평균 <code>0.5</code>를 기준으로 이상이면 <code>+</code>, 미만이면 <code>-</code>로 변환하는 <strong>평균 상하 런(Runs Above/Below the Mean) 검정</strong>을 수행할 때, 부호열과 총 런(Run)의 개수는?",
     "choices": [
-      "<code>- + + + - - - +</code>, 총 4개",
-      "<code>- + + + + - - +</code>, 총 3개",
-      "<code>+ - - - - + + -</code>, 총 5개",
-      "<code>- + + + + - - +</code>, 총 4개"
+      "- + + + - - - +, 총 4개",
+      "- + + + + - - +, 총 3개",
+      "+ - - - - + + -, 총 5개",
+      "- + + + + - - +, 총 4개"
     ],
     "answer": 3,
     "okMsg": "0.5 기준 부호는 [-][++++][--][+] → 연속 블록(런)이 총 4개입니다!",
@@ -4233,9 +4233,9 @@ window.QUIZ_POOL = [
     "stemHtml": "어떤 불량 난수 생성기가 <code>0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95</code>의 10개 값을 순서대로 100회 반복하여 총 1,000개를 출력했다. 이 수열에 <strong>10구간 χ² 일양성 검정</strong>과 <strong>Runs 독립성 검정</strong>을 각각 적용한 결과는?",
     "choices": [
       "χ² 일양성 검정 기각, Runs 독립성 검정 채택",
-      "χ² 일양성 검정 통과(<code>χ² = 0</code>), Runs 독립성 검정 기각",
+      "χ² 일양성 검정 통과(χ² = 0), Runs 독립성 검정 기각",
       "두 검정 모두 통과",
-      "두 검정 모두 <code>χ² = 0</code>으로 판정 불가"
+      "두 검정 모두 χ² = 0으로 판정 불가"
     ],
     "answer": 1,
     "okMsg": "10개 구간에 정확히 100개씩 들어가 χ²=0으로 일양성은 통과하지만, 규칙적 증가 패턴이라 Runs 검정에서 기각됩니다!",
@@ -4246,10 +4246,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.14 심화",
     "stemHtml": "<code>12,000</code>개의 일양난수로 겹치지 않는 3차원 튜플 <code>(U_1, U_2, U_3), (U_4, U_5, U_6), …</code>을 만들고, 단위 정육면체 <code>[0, 1)^3</code>을 각 축당 5등분(<code>5 × 5 × 5</code>)하여 <strong>3차원 연속형 검정(3D Serial Test)</strong>을 수행할 때 자유도(<code>df</code>)와 셀당 기대빈도(<code>E</code>)는?",
     "choices": [
-      "<code>df = 124, E = 96</code>",
-      "<code>df = 125, E = 32</code>",
-      "<code>df = 124, E = 32</code>",
-      "<code>df = 14, E = 800</code>"
+      "df = 124, E = 96",
+      "df = 125, E = 32",
+      "df = 124, E = 32",
+      "df = 14, E = 800"
     ],
     "answer": 2,
     "okMsg": "3차원 튜플 수 = 12,000/3 = 4,000개, 셀 수 k = 5³ = 125개 → df = 124, E = 4,000/125 = 32!",
@@ -4260,10 +4260,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.15 보강",
     "stemHtml": "확률질량함수가 알려진 <strong>이산 확률변수</strong>에 역변환법(Inverse Transform Method)을 적용하여 표본을 생성하는 올바른 절차는?",
     "choices": [
-      "일양난수 12개를 더해 6을 뺀 뒤 정수로 내림한다.",
-      "확률값 <code>p_i</code>에 <code>-ln(U)</code>를 곱한 뒤 반올림한다.",
-      "누적분포함수 <code>F(x_i)</code>의 계단 구간 <code>[F(x_{i-1}), F(x_i))</code>에 일양난수 <code>U</code>가 속하는 <code>x_i</code>를 반환한다.",
-      "항상 확률이 가장 높은 최빈값 <code>x_i</code>만 반환한다."
+      "독립 일양난수 12개를 더해 6을 뺀 뒤 가장 가까운 이산 정수값으로 내림 변환한다.",
+      "각 사건의 확률질량 p_i에 지수 변환식 -ln(U)를 곱한 뒤 누적 합으로 반올림한다.",
+      "누적분포 구간 [F(x_{i-1}), F(x_i))에 U가 속하는 x_i를 반환한다.",
+      "일양난수 U와 무관하게 확률질량함수 값이 가장 큰 최빈값 x_i를 대표 표본으로 선택한다."
     ],
     "answer": 2,
     "okMsg": "이산 역변환법은 누적확률 구간 [F(x_{i-1}), F(x_i))에 U가 떨어지는 x_i를 선택합니다!",
@@ -4274,10 +4274,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.15 보강",
     "stemHtml": "<strong>채택-기각법(Acceptance-Rejection Method)</strong>에서 목표 밀도함수 <code>f(x)</code>를 감싸는 보조 분포 <code>c · g(x) ≥ f(x)</code>를 설계할 때, 계산 효율을 높이기 위한 핵심 원칙은?",
     "choices": [
-      "상수 <code>c</code>를 가능한 한 크게(예: <code>c = 100</code>) 잡아야 채택률이 높아진다.",
-      "보조 분포 <code>g(x)</code>는 반드시 정규분포만 사용해야 한다.",
-      "<code>c · g(x)</code>가 <code>f(x)</code>보다 작아도 무방하다.",
-      "상수 <code>c</code>를 1에 가깝게 최소화할수록 평균 채택 확률(<code>1/c</code>)이 높아져 기각되는 낭비가 줄어든다."
+      "상수 c를 가능한 한 크게(예: c = 100) 잡아야 채택률이 높아진다.",
+      "보조 분포 g(x)는 반드시 정규분포만 사용해야 한다.",
+      "c · g(x)가 f(x)보다 작아도 무방하다.",
+      "상수 c를 1에 가깝게 최소화할수록 평균 채택 확률(1/c)이 높아져 기각되는 낭비가 줄어든다."
     ],
     "answer": 3,
     "okMsg": "채택 확률 = 1/c이므로 c가 1에 가까울수록(g(x)가 f(x)에 밀착할수록) 효율이 극대화됩니다!",
@@ -4287,9 +4287,9 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.15 보강",
     "stemHtml": "<strong>컨볼루션법(결합법/회선법, Convolution Method)</strong>을 사용하여 확률변량을 생성하는 대표적 사례로 바르게 짝지어진 것은?",
     "choices": [
-      "얼랑(Erlang-<code>k</code>) 분포: 독립 지수확률변수 <code>k</code>개의 합 / 이항분포 <code>B(n, p)</code>: 독립 베르누이 시행 <code>n</code>개의 합",
+      "얼랑(Erlang-k) 분포: 독립 지수확률변수 k개의 합 / 이항분포 B(n, p): 독립 베르누이 시행 n개의 합",
       "지수분포: 정규분포 2개의 제곱합 / 균등분포: 포아송분포 2개의 곱",
-      "삼각분포: <code>F^{-1}(U)</code> 직접 계산 / 지수분포: <code>-m ln(U)</code>",
+      "삼각분포: F^{-1}(U) 직접 계산 / 지수분포: -m ln(U)",
       "베타분포: 채택-기각법으로 후보 기각 / 포아송분포: 중앙이승법"
     ],
     "answer": 0,
@@ -4300,10 +4300,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.15 보강",
     "stemHtml": "중심극한정리를 이용해 12개의 독립 일양난수 합으로 표준정규분포 근사식 <code>Z = (∑_{i=1}^{12} U_i) - 6</code>을 사용할 때의 수학적 근거와 한계로 올바른 것은?",
     "choices": [
-      "정확한 이론적 표준정규분포를 생성하므로 Box-Muller 방법보다 정밀도가 높다.",
-      "평균 <code>12×0.5 = 6</code>, 분산 <code>12×(1/12) = 1</code>이라 표준화가 간단하지만, 값이 <code>[-6, 6]</code>에 제한되어 극단 꼬리 분포에 근사 오차가 존재한다.",
-      "난수 1개만 사용하므로 역변환법보다 항상 빠르다.",
-      "분산이 12가 되므로 6으로 나누어야 표준정규분포가 된다."
+      "이론적 표준정규분포를 정확히 생성하므로 Box-Muller 변환보다 꼬리 구간 정밀도가 높다.",
+      "평균 6·분산 1이라 표준화는 쉽지만 [-6, 6]에 제한돼 꼬리 오차가 생긴다.",
+      "균등난수 1개와 덧셈 연산만으로 계산되므로 역변환법이나 극좌표법보다 연산량이 훨씬 적다.",
+      "12개 균등난수 합의 분산이 12가 되므로 평균을 뺀 뒤 표준편차 √12로 나누어야 정규화된다."
     ],
     "answer": 1,
     "okMsg": "E[∑U_i]=6, Var(∑U_i)=12×(1/12)=1로 간단히 표준화되지만, 근사법이라 꼬리(±6 밖) 표현에 한계가 있습니다!",
@@ -4423,10 +4423,10 @@ window.QUIZ_POOL = [
     "source": "14강 핵심 예상",
     "stemHtml": "시뮬레이션 결과의 신뢰구간 폭을 좁혀 통계적 정확도를 높이는 가장 기본적인 방법은?",
     "choices": [
-      "독립적인 반복 실행(Replication) 횟수 또는 시뮬레이션 실행 시간을 충분히 늘린다.",
-      "매 실행마다 똑같은 난수 시드를 반복 사용한다.",
-      "시간 간격 <code>tstep</code>을 무한대로 키운다.",
-      "확률변수를 모두 상수로 바꾼다."
+      "독립 반복 실행(Replication) 횟수나 실행 시간을 충분히 늘린다.",
+      "매 반복 실행마다 동일한 난수 시드를 재사용해 결과 변동을 없앤다.",
+      "고정시간 진행법의 시간 간격 tstep을 크게 키워 스텝 수를 줄인다.",
+      "도착 간격과 봉사시간의 확률변수를 모두 상수 평균값으로 대체한다."
     ],
     "answer": 0,
     "okMsg": "서로 다른 시드로 독립 반복(Replication) 횟수를 늘리면 표본오차(σ/√n)가 감소!",
@@ -4436,10 +4436,10 @@ window.QUIZ_POOL = [
     "source": "14강 핵심 예상",
     "stemHtml": "두 대안 시스템(예: 창구 1개 vs 2개)을 공정하게 비교하기 위해 <strong>동일한 난수열(공통 난수, CRN)</strong>을 두 대안에 적용하는 기법의 목적은?",
     "choices": [
-      "두 대안 성능 차이의 분산을 줄여(분산 감소 기법) 순수한 설계 차이만 또렷하게 비교하기 위해서다.",
-      "난수 발생기를 고장 내기 위해서다.",
-      "두 대안의 결과를 강제로 똑같이 만들기 위해서다.",
-      "시뮬레이션 시간을 10배 늘리기 위해서다."
+      "두 대안 성능 차이의 분산을 줄여 순수한 설계 차이만 또렷하게 비교하기 위해서다.",
+      "난수 생성기의 주기 제한을 우회하고 통계적 일양성 검정 단계를 생략하기 위해서다.",
+      "두 대안 시스템의 평균 대기시간과 이용률 출력값을 강제로 동일하게 맞추기 위해서다.",
+      "반복 실행 횟수를 늘리지 않고도 시뮬레이션 실행 시간을 10배 이상 연장하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "공통 난수(Common Random Numbers) = 대표적 분산 감소 기법!",
@@ -4464,9 +4464,9 @@ window.QUIZ_POOL = [
     "stemHtml": "종료 시점이 명확한 시뮬레이션(예: 은행 영업시간 9시~16시)을 무엇이라 부르는가?",
     "choices": [
       "종료형 시뮬레이션 (Terminating Simulation)",
-      "비종료형(정상상태) 시뮬레이션",
-      "결정적 시뮬레이션",
-      "연속형 시뮬레이션"
+      "비종료형 정상상태 시뮬레이션 (Steady-State Simulation)",
+      "시간에 따른 변화가 없는 정적 결정적 시뮬레이션",
+      "미분방정식으로 상태를 추적하는 연속형 시뮬레이션"
     ],
     "answer": 0,
     "okMsg": "자연스러운 시작·종료 시점이 정해진 시스템 = 종료형 시뮬레이션!",
@@ -4490,9 +4490,9 @@ window.QUIZ_POOL = [
     "stemHtml": "시뮬레이션 출력 데이터가 자기상관(Autocorrelation)을 띠는 대표적 예는?",
     "choices": [
       "대기행렬에서 앞 고객의 대기시간이 길면 바로 뒤 고객의 대기시간도 길어지는 현상",
-      "독립된 주사위를 두 번 던진 결과",
-      "서로 다른 시드로 돌린 두 복제 실험의 평균",
-      "정적 몬테카를로 π 추정"
+      "공정한 주사위 두 개를 서로 독립적으로 던졌을 때 각 눈의 합이 분포하는 현상",
+      "서로 다른 독립 난수 시드로 실행한 두 복제 실험의 표본 평균을 비교하는 경우",
+      "독립 균등난수 쌍 (x, y)를 추출해 단위원 내부 비율로 원주율 π를 추정하는 과정"
     ],
     "answer": 0,
     "okMsg": "연속된 고객들의 대기시간은 서로 강하게 양의 자기상관을 가짐!",
@@ -4567,10 +4567,10 @@ window.QUIZ_POOL = [
     "source": "15강 핵심 예상",
     "stemHtml": "15강 네트워크 시뮬레이션 실습에서 사용하는 <strong>Riverbed Modeler(구 OPNET)</strong>의 일반적인 작업 순서로 가장 알맞은 것은?",
     "choices": [
-      "네트워크 토폴로지(모델) 설계 → 조건 설정 및 통계 항목 선택 → 시나리오 실행 → 결과 그래프 분석",
-      "결과 그래프 분석 → 토폴로지 설계 → 실행",
-      "난수 삭제 → 실행 → 토폴로지 설계",
-      "컴파일러 제작 → OS 설치 → 실행"
+      "토폴로지 설계 → 조건·통계 항목 설정 → 시나리오 실행 → 결과 그래프 분석",
+      "결과 그래프 분석 → 네트워크 토폴로지 설계 → 시나리오 실행 → 통계 항목 선택",
+      "기존 난수 시드 삭제 → 시나리오 강제 실행 → 네트워크 토폴로지 역설계 → 보고서 작성",
+      "전용 C 컴파일러 제작 → 운영체제 커널 패치 → 네트워크 장비 연결 → 실시간 실행"
     ],
     "answer": 0,
     "okMsg": "모델 설계 → 조건/통계 설정 → 시나리오 실행 → 결과 분석!",
@@ -4580,10 +4580,10 @@ window.QUIZ_POOL = [
     "source": "15강 핵심 예상",
     "stemHtml": "Riverbed Modeler(OPNET)에서 기존 네트워크에 서버를 증설하거나 대역폭을 늘렸을 때의 성능을 비교하기 위해 활용하는 핵심 기능은?",
     "choices": [
-      "시나리오 복제(Duplicate Scenario) 후 다중 시나리오 결과 오버레이 비교",
-      "하드디스크 포맷",
-      "수동 전선 배선",
-      "중앙 이승법 수계산"
+      "시나리오 복제 후 다중 시나리오 결과 비교",
+      "기존 토폴로지를 삭제하고 노드 모델을 처음부터 새로 작성해 수동 대조",
+      "물리 케이블 배선을 변경한 뒤 실시간 패킷 캡처 장비로 트래픽 측정",
+      "중앙 이승법으로 트래픽 난수를 직접 계산해 엑셀 차트에 수동 입력"
     ],
     "answer": 0,
     "okMsg": "Baseline 시나리오를 복제해 변경안을 만들고 한 그래프에 겹쳐 비교!",
@@ -4606,10 +4606,10 @@ window.QUIZ_POOL = [
     "source": "15강 핵심 예상",
     "stemHtml": "네트워크 시뮬레이션 도구(Riverbed Modeler, NS-3 등)가 실제 네트워크 장비를 구축하기 전에 반드시 활용되는 이유는?",
     "choices": [
-      "고가의 실제 라우터·스위치 장비 투자나 서비스 중단 없이 병목과 장애 시나리오를 사전 검증할 수 있기 때문이다.",
-      "실제 네트워크보다 항상 100% 동일한 물리 전파를 복제하기 때문이다.",
-      "네트워크 프로토콜 표준을 없애기 위해서다.",
-      "트래픽을 영구적으로 0으로 만들기 위해서다."
+      "고가의 실제 장비 투자나 서비스 중단 없이 병목과 장애 시나리오를 사전 검증할 수 있다.",
+      "실제 네트워크의 전자기 간섭과 물리 전파 환경을 오차 없이 그대로 복제할 수 있기 때문이다.",
+      "기존 통신 프로토콜 표준의 호환성 제약을 우회해 임의의 전송 규칙을 적용하기 위해서다.",
+      "실제 망에 유입되는 외부 트래픽과 패킷 손실률을 사전에 완전히 제거하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "비용·위험 없이 대규모 트래픽 병목과 장애 대안을 사전 평가!",
@@ -4632,10 +4632,10 @@ window.QUIZ_POOL = [
     "source": "15강 핵심 예상",
     "stemHtml": "훈련용 시뮬레이터(조종사·원자력·운전)가 실제 현장 훈련보다 갖는 가장 큰 장점은?",
     "choices": [
-      "실제로 재현하기 위험하거나 치명적 사고를 부르는 극한 비상 상황을 안전하게 반복 훈련할 수 있다.",
-      "실제 기기와 전혀 다른 조작법으로 훈련한다.",
-      "난수를 전혀 쓰지 않는다.",
-      "훈련생의 실수를 기록하지 않는다."
+      "실제로 재현하기 위험하거나 사고 우려가 큰 극한 비상 상황을 안전하게 반복 훈련할 수 있다.",
+      "실제 기기와 다른 단순화된 조작 체계를 사용해 초보자도 장비 구조 없이 쉽게 익힐 수 있다.",
+      "확률적 돌발 변수를 배제한 고정 시나리오만 반복해 훈련생 간 점수 편차를 없앨 수 있다.",
+      "훈련 중 발생한 조작 실수를 기록하지 않고 즉시 초기화해 심리적 부담 없이 실습할 수 있다."
     ],
     "answer": 0,
     "okMsg": "엔진 화재·원자로 냉각 상실 등 치명적 비상 상황을 안전하고 저비용으로 반복 훈련!",
@@ -4645,10 +4645,10 @@ window.QUIZ_POOL = [
     "source": "15강 핵심 예상",
     "stemHtml": "시뮬레이션 결과 데이터를 대량 축적해 차세대 인공지능(머신러닝) 학습 데이터로 연계할 때 얻을 수 있는 가장 큰 이점은?",
     "choices": [
-      "현실에서 수집하기 어려운 희귀 재난·극한 상황의 합성 학습 데이터를 안전하게 대량 생성할 수 있다.",
-      "실제 데이터 검증이 영원히 불필요해진다.",
-      "확률 오차가 항상 0이 된다.",
-      "컴퓨터 연산량이 0이 된다."
+      "현실에서 얻기 힘든 희귀 재난·극한 상황의 합성 학습 데이터를 안전하게 대량 생성할 수 있다.",
+      "시뮬레이션 데이터만으로 모델 일반화가 보장되어 실제 현장 데이터 검증 단계를 생략할 수 있다.",
+      "학습 데이터 분포가 결정적으로 통제되므로 머신러닝 모델의 예측 오차와 분산을 제거할 수 있다.",
+      "물리 실험 대신 가상 데이터를 사용하면 신경망 학습에 필요한 GPU 연산량 자체를 크게 줄일 수 있다."
     ],
     "answer": 0,
     "okMsg": "시뮬레이터는 현실에서 얻기 힘든 희귀·극한 시나리오의 학습 데이터를 만들어 냅니다!",
@@ -4669,7 +4669,7 @@ window.QUIZ_POOL = [
   },
   {
     "source": "최종 모의고사 (2017-2 #39)",
-    "stemHtml": "다음 중 <strong>확률적 시뮬레이션</strong>에 해당하는 것은?",
+    "stemHtml": "다음 보기 중 <strong>확률적 시뮬레이션</strong>에 해당하는 것은?",
     "choices": [
       "저축문제 I",
       "대기행렬문제",
@@ -4724,10 +4724,10 @@ window.QUIZ_POOL = [
     "source": "최종 모의고사 (2017-2 #46)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>평균 대기행렬 길이(<code>aveque</code>)</strong> 공식은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 3,
     "okMsg": "평균 대기행렬 길이 = totque / (tlimit / tstep)!",
@@ -4738,10 +4738,10 @@ window.QUIZ_POOL = [
     "source": "최종 모의고사 (2018-2 #48)",
     "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong> 공식은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = totque / totarr!",
@@ -4752,10 +4752,10 @@ window.QUIZ_POOL = [
     "source": "최종 모의고사 (2017-2 #48)",
     "stemHtml": "단일 창구 대기행렬 알고리즘을 <strong>2개 복수창구</strong>로 확장할 때 배열로 직접 수정되는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>tpump</code>",
-      "<code>totarr</code>"
+      "queue",
+      "totque",
+      "tpump",
+      "totarr"
     ],
     "answer": 2,
     "okMsg": "창구별 남은 봉사시간 tpump → tpump(1), tpump(2)!",
@@ -4766,10 +4766,10 @@ window.QUIZ_POOL = [
     "source": "최종 모의고사 (2017-2 #49)",
     "stemHtml": "주유소 대기행렬에서 연료탱크가 정규분포를 따를 때 급유량 <code>liters</code>를 생성하는 호출문은?",
     "choices": [
-      "<code>call random(nseed, nmean, U)</code>",
-      "<code>call poissn(nseed, nmean, liters)</code>",
-      "<code>call normal(nseed, nmean, stdev, liters)</code>",
-      "<code>call expon(nseed, nmean, liters)</code>"
+      "call random(nseed, nmean, U)",
+      "call poissn(nseed, nmean, liters)",
+      "call normal(nseed, nmean, stdev, liters)",
+      "call expon(nseed, nmean, liters)"
     ],
     "answer": 2,
     "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
@@ -4814,17 +4814,17 @@ window.QUIZ_POOL = [
     ],
     "answer": 0,
     "okMsg": "고정시간법 = tlimit(처리 시간), 가변시간법 = totarr(처리 고객 수)!",
-    "explanationHtml": "고정시간법은 <code>time < tlimit</code>, 가변시간법은 <code>numcus < totarr</code>가 표준 종료조건입니다.",
+    "explanationHtml": "고정시간법은 <code>time &lt; tlimit</code>, 가변시간법은 <code>numcus &lt; totarr</code>가 표준 종료조건입니다.",
     "explainDiagram": "sim_time_advance"
   },
   {
     "source": "최종 모의고사 (2017-2 #59~60)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 간격 <code>e_arr</code>와 새 봉사시간 <code>e_dep</code>를 생성하는 호출문은 순서대로?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code> / <code>call expon(nseed, mservt, e_dep)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code> / <code>call expon(nseed, marrvt, e_dep)</code>",
-      "<code>call random(seed, marrvt, tne[1])</code> / <code>call random(nseed, mservt, tne[2])</code>",
-      "<code>call normal(seed, marrvt, e_arr)</code> / <code>call poissn(nseed, mservt, e_dep)</code>"
+      "call expon(seed, marrvt, e_arr) / call expon(nseed, mservt, e_dep)",
+      "call expon(seed, mservt, e_arr) / call expon(nseed, marrvt, e_dep)",
+      "call random(seed, marrvt, tne[1]) / call random(nseed, mservt, tne[2])",
+      "call normal(seed, marrvt, e_arr) / call poissn(nseed, mservt, e_dep)"
     ],
     "answer": 0,
     "okMsg": "도착간격은 marrvt → e_arr, 봉사시간은 mservt → e_dep!",
@@ -4851,7 +4851,7 @@ window.QUIZ_POOL = [
       "반복발생이 가능해야 한다.",
       "상호 독립(무상관)이어야 한다.",
       "발생 속도가 빨라야 한다.",
-      "정규분포 <code>N(0,1)</code>을 기본으로 직접 생성해야 한다."
+      "정규분포 N(0,1)을 기본으로 직접 생성해야 한다."
     ],
     "answer": 3,
     "okMsg": "기본 난수는 정규분포가 아니라 [0,1) 구간의 '일양분포'를 만족해야 합니다!",
@@ -4889,7 +4889,7 @@ window.QUIZ_POOL = [
     "source": "최종 모의고사 (2018-2 #69)",
     "stemHtml": "난수열의 <strong>독립성</strong>을 검정하는 방법은?",
     "choices": [
-      "<code>χ²</code> 검정",
+      "χ² 검정",
       "Kolmogorov-Smirnov 검정",
       "Run-up(Runs) 검정",
       "역변환법"
@@ -4929,10 +4929,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.15 보강",
     "stemHtml": "확률변량 생성 기법 중 <strong>역변환법(Inverse Transform Method)</strong>이 분산감소기법(공통난수 CRN, 대조변수 Antithetic)과 함께 쓰일 때 특히 선호되는 이유는?",
     "choices": [
-      "채택-기각법보다 항상 더 많은 난수를 소비하기 때문이다.",
-      "역함수가 존재하지 않는 분포에도 무조건 적용할 수 있기 때문이다.",
-      "난수 1개로 변량 1개를 단조 증가 1:1 대응시켜 생성하므로 난수 간 동기화와 상관관계가 완벽히 보존되기 때문이다.",
-      "정규분포의 누적분포함수 역함수가 초등함수로 간단히 닫히기 때문이다."
+      "채택-기각법보다 변량당 더 많은 균등난수를 소비해 표본 다양성을 높이기 때문이다.",
+      "누적분포함수의 역함수가 닫힌 형태로 없는 분포에도 별도 근사 없이 적용할 수 있기 때문이다.",
+      "난수 1개를 변량 1개로 단조 1:1 매핑해 난수 동기화와 상관관계를 유지하기 때문이다.",
+      "정규분포나 감마분포의 누적분포함수 역함수가 초등함수로 간단히 계산되기 때문이다."
     ],
     "answer": 2,
     "okMsg": "역변환법은 U → X가 1:1 단조 매핑이라 공통난수(CRN)·대조변수(Antithetic)에서 분산감소 효과가 최대화됩니다!",
@@ -4943,10 +4943,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.15 응용",
     "stemHtml": "이산 확률변수 <code>X</code>의 확률분포가 <code>P(X=0) = 0.30</code>, <code>P(X=1) = 0.45</code>, <code>P(X=2) = 0.25</code>이다. 일양난수 <code>U_1 = 0.28</code>, <code>U_2 = 0.72</code>, <code>U_3 = 0.85</code>에 역변환법을 적용해 생성되는 표본 <code>(X_1, X_2, X_3)</code>는?",
     "choices": [
-      "<code>(0, 1, 2)</code>",
-      "<code>(0, 2, 2)</code>",
-      "<code>(1, 1, 2)</code>",
-      "<code>(0, 1, 1)</code>"
+      "(0, 1, 2)",
+      "(0, 2, 2)",
+      "(1, 1, 2)",
+      "(0, 1, 1)"
     ],
     "answer": 0,
     "okMsg": "누적확률 구간 [0, 0.30)→0, [0.30, 0.75)→1, [0.75, 1.00)→2이므로 (0.28, 0.72, 0.85) → (0, 1, 2)!",
@@ -4957,10 +4957,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.15 응용",
     "stemHtml": "구간 <code>[0, 1]</code>에서 확률밀도함수 <code>f(x) = 2x</code>(누적분포함수 <code>F(x) = x²</code>)를 따르는 연속 확률변수가 있다. 일양난수 <code>U = 0.36</code>이 주어졌을 때 역변환법으로 생성되는 확률변량 <code>X</code>의 값은?",
     "choices": [
-      "<code>0.18</code>",
-      "<code>0.36</code>",
-      "<code>0.72</code>",
-      "<code>0.60</code>"
+      "0.18",
+      "0.36",
+      "0.72",
+      "0.60"
     ],
     "answer": 3,
     "okMsg": "F(x) = x² = U → x = √U = √0.36 = 0.60!",
@@ -4971,10 +4971,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.15 응용",
     "stemHtml": "<strong>Box-Muller 변환</strong> 공식 <code>Z_1 = √(-2 ln U_1) cos(2π U_2)</code>, <code>Z_2 = √(-2 ln U_1) sin(2π U_2)</code>에 독립 일양난수 <code>U_1 = e^{-2}</code>, <code>U_2 = 0.25</code>를 대입했을 때 생성되는 표준정규 표본 쌍 <code>(Z_1, Z_2)</code>는?",
     "choices": [
-      "<code>(2, 0)</code>",
-      "<code>(0, 2)</code>",
-      "<code>(-2, 0)</code>",
-      "<code>(√2, √2)</code>"
+      "(2, 0)",
+      "(0, 2)",
+      "(-2, 0)",
+      "(√2, √2)"
     ],
     "answer": 1,
     "okMsg": "√(-2 ln e^{-2}) = √4 = 2이고 2π(0.25) = π/2이므로 (2 cos(π/2), 2 sin(π/2)) = (0, 2)!",
@@ -4984,10 +4984,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.15 심화",
     "stemHtml": "최솟값 <code>a = 0</code>, 최빈값 <code>c = 2</code>, 최댓값 <code>b = 4</code>인 대칭 삼각분포에서 <code>0 ≤ x ≤ 2</code> 구간의 누적분포함수는 <code>F(x) = x² / 8</code>이다. 일양난수 <code>U = 0.18</code>이 생성되었을 때 역변환법으로 얻어지는 확률변량 <code>X</code>의 값은?",
     "choices": [
-      "<code>0.72</code>",
-      "<code>1.44</code>",
-      "<code>1.20</code>",
-      "<code>2.80</code>"
+      "0.72",
+      "1.44",
+      "1.20",
+      "2.80"
     ],
     "answer": 2,
     "okMsg": "U = 0.18 ≤ F(2)=0.5이므로 x²/8 = 0.18 → x² = 1.44 → x = 1.20!",
@@ -4998,10 +4998,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.15 심화",
     "stemHtml": "지수 확률변량 생성기를 C 언어로 <code>x = -m * log(U);</code>로 구현했다. 만약 난수 생성기가 구간 <code>[0, 1)</code>에서 <code>U = 0.0</code>을 반환할 수 있다면 <code>log(0.0)</code>으로 인해 <code>-∞</code>(런타임 오류)가 발생한다. 분포를 전혀 바꾸지 않고 이 함정을 제거하는 가장 올바른 수정은?",
     "choices": [
-      "<code>x = -m * log(U + 1.0);</code>으로 바꾼다.",
-      "<code>U = 0.0</code>일 때 <code>x = 0.0</code>으로 강제 치환한다.",
-      "<code>x = m * log(U);</code>로 부호만 바꾼다.",
-      "<code>x = -m * log(1.0 - U);</code>로 바꾼다."
+      "x = -m * log(U + 1.0);으로 바꾼다.",
+      "U = 0.0일 때 x = 0.0으로 강제 치환한다.",
+      "x = m * log(U);로 부호만 바꾼다.",
+      "x = -m * log(1.0 - U);로 바꾼다."
     ],
     "answer": 3,
     "okMsg": "U ∈ [0, 1)이면 1.0 - U ∈ (0, 1]이므로 log(0)이 절대 발생하지 않고 지수분포도 정확히 유지됩니다!",
@@ -5025,10 +5025,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.16 보강",
     "stemHtml": "시뮬레이션 모델의 <strong>검증(Verification)</strong>을 수행하기 위한 대표적 기법으로 가장 적절한 것은?",
     "choices": [
-      "실제 공장의 지난 3년간 생산량과 시뮬레이션 출력을 통계적으로 비교한다.",
-      "사건 추적(Trace) 출력, 모듈별 단위 디버깅, 극단/단순화 파라미터를 넣어 이론적 대기행렬 공식과 코드 결과가 일치하는지 확인한다.",
-      "현장 작업자에게 모델의 최종 보고서만 보여주고 현실감을 평가하게 한다.",
-      "입력 데이터를 수집하지 않고 전문가의 직관으로 평균값만 입력한다."
+      "실제 공장의 지난 3년간 생산 실적 데이터와 시뮬레이션 출력 평균을 통계적으로 비교한다.",
+      "사건 추적(Trace), 단위 디버깅, 단순화 입력의 이론 공식 대조로 코드 정확성을 확인한다.",
+      "현장 관리자에게 시뮬레이션 최종 요약 보고서만 제시해 현실 반영 수준을 평가받는다.",
+      "현장 입력 데이터 수집을 생략하고 전문가의 직관으로 추정한 평균값만 모델에 입력한다."
     ],
     "answer": 1,
     "okMsg": "검증(Verification) = '모델을 올바르게 구현했는가' → Trace, 디버깅, 단순화 이론식 대조!",
@@ -5064,10 +5064,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.16 보강",
     "stemHtml": "빈 시스템(<code>queue = 0, status = 0</code>)에서 출발하는 정상상태 대기행렬 시뮬레이션에서 초반 <strong>워밍업(Warm-up) 구간을 제거하지 않고</strong> 전체 평균을 계산할 때 나타나는 대표적 편향(Initialization Bias)은?",
     "choices": [
-      "초반의 한산한 구간이 포함되어 평균 대기시간과 평균 대기열 길이가 실제 정상상태보다 과소 추정된다.",
-      "평균 대기시간이 실제 정상상태보다 항상 10배 과대 추정된다.",
-      "창구 이용률이 항상 100%를 초과한다.",
-      "편향은 전혀 없고 분산만 0이 된다."
+      "초반 한산한 구간이 섞여 평균 대기시간과 대기열 길이가 정상상태보다 과소 추정된다.",
+      "초기 과도기의 급격한 혼잡 때문에 평균 대기시간이 실제 정상상태보다 크게 과대 추정된다.",
+      "빈 상태에서 출발해 초기 유휴시간이 누적되면서 창구 이용률이 100%를 초과하게 된다.",
+      "시뮬레이션 시간이 길어지면 초기 상태 편향은 사라지고 표본 분산만 0에 수렴한다."
     ],
     "answer": 0,
     "okMsg": "빈 시스템에서 시작하면 초반에 대기가 거의 없으므로 워밍업을 빼지 않으면 평균 대기시간이 과소 추정됩니다!",
@@ -5077,10 +5077,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.16 응용",
     "stemHtml": "종료형 시뮬레이션을 <code>n = 16</code>회 독립 반복한 결과 평균 대기시간의 표본평균 <code>X̄ = 12.0분</code>, 표본표준편차 <code>S = 4.0분</code>을 얻었다. 정규근사(<code>z_{0.025} = 1.96</code>) 기준 <strong>95% 신뢰구간의 반폭(Half-width, <code>h</code>)</strong>은?",
     "choices": [
-      "<code>0.49분</code>",
-      "<code>1.96분</code>",
-      "<code>3.92분</code>",
-      "<code>7.84분</code>"
+      "0.49분",
+      "1.96분",
+      "3.92분",
+      "7.84분"
     ],
     "answer": 1,
     "okMsg": "h = z × (S / √n) = 1.96 × (4.0 / √16) = 1.96 × 1.0 = 1.96분!",
@@ -5090,10 +5090,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.16 응용",
     "stemHtml": "어떤 시뮬레이션을 <code>n = 25</code>회 독립 반복해 구한 95% 신뢰구간 반폭이 <code>h = 2.0분</code>이었다. 표본표준편차가 동일하다고 가정할 때, 신뢰구간 반폭을 절반인 <strong><code>1.0분</code> 이하</strong>로 줄이기 위해 필요한 최소 독립 반복횟수는?",
     "choices": [
-      "<code>50회</code>",
-      "<code>75회</code>",
-      "<code>100회</code>",
-      "<code>250회</code>"
+      "50회",
+      "75회",
+      "100회",
+      "250회"
     ],
     "answer": 2,
     "okMsg": "반폭 h ∝ 1/√n이므로 반폭을 1/2로 줄이려면 반복횟수를 2² = 4배(25 × 4 = 100회)로 늘려야 합니다!",
@@ -5103,10 +5103,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.16 응용",
     "stemHtml": "정상상태 시뮬레이션을 <code>t = 0 ~ 1,000분</code> 동안 실행한 결과 전체 누적 대기열 면적은 <code>totque(1000) = 2,100</code>(명·분)이었고, 초반 워밍업 구간 <code>t = 0 ~ 200분</code>의 누적 면적은 <code>totque(200) = 100</code>(명·분)이었다. 워밍업 구간을 제거한 정상상태 <code>[200, 1000]</code> 구간의 평균 대기열 길이는?",
     "choices": [
-      "<code>2.0명</code>",
-      "<code>2.1명</code>",
-      "<code>2.625명</code>",
-      "<code>2.5명</code>"
+      "2.0명",
+      "2.1명",
+      "2.625명",
+      "2.5명"
     ],
     "answer": 3,
     "okMsg": "(2100 - 100) / (1000 - 200) = 2000 / 800 = 2.5명! (워밍업 미제거 시 2.1명으로 과소 추정!)",
@@ -5117,10 +5117,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.16 심화",
     "stemHtml": "한 연구팀이 시뮬레이션 출력 평균이 실제 공장 과거 데이터와 1% 이내로 일치하는 것을 보고 타당성(Validation) 통과를 선언했다. 그러나 추후 코드 추적(Trace) 결과, 도착률 입력 단위 오류와 대기시간 계산 버그가 우연히 서로 상쇄되어 있었던 것으로 드러났다. 이 사례가 주는 가장 중요한 방법론적 교훈은?",
     "choices": [
-      "검증(Verification)을 통해 코드 구현의 정확성을 먼저 확보하지 않은 채 출력 비교(타당성)만 수행하면 '버그 상쇄에 의한 거짓 타당성'에 속을 수 있다.",
-      "출력이 1% 이내로 일치하면 코드 버그는 무시해도 실무 예측에 문제가 없다.",
-      "타당성 검사는 항상 코딩 전에 완료해야 한다.",
-      "단일 난수 시드만 고정하면 코드 버그는 자동으로 사라진다."
+      "검증으로 코드 정확성을 확보하지 않고 출력만 비교하면 버그 상쇄에 의한 거짓 타당성에 속는다.",
+      "과거 실적과 출력 평균이 1% 이내로 일치한다면 내부 버그가 있어도 향후 예측력에는 지장이 없다.",
+      "타당성 확인은 프로그램 구현 이전에 전문가 검토만으로 완료해야 코드 오류 영향을 막을 수 있다.",
+      "동일한 난수 시드를 고정해 반복 실험하면 입력 단위 오류와 계산 버그가 통계적으로 보정된다."
     ],
     "answer": 0,
     "okMsg": "검증(Verification) 없는 타당성(Validation)은 버그 상쇄의 함정에 빠집니다! 검증 → 타당성 순서가 필수!",
@@ -5130,10 +5130,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.16 심화",
     "stemHtml": "정상상태 대기행렬 시뮬레이션의 단일 실행에서 연속된 고객 1,000명의 대기시간 <code>W_1, W_2, …, W_{1000}</code>은 강한 <strong>양의 자기상관(Positive Autocorrelation)</strong>을 띤다. 이를 무시하고 독립 표본 공식 <code>S² / n</code>으로 모평균의 95% 신뢰구간을 구할 때 발생하는 치명적 문제는?",
     "choices": [
-      "신뢰구간 폭이 무한대로 발산한다.",
-      "모평균 분산이 심하게 과소 추정되어 신뢰구간 폭이 지나치게 좁아지고, 실제 모평균 포함 확률(Coverage)이 95%보다 훨씬 낮아진다.",
-      "표본평균 <code>W̄</code>가 항상 음수가 된다.",
-      "독립 표본 공식이 자기상관을 자동으로 보정하므로 문제가 없다."
+      "자기상관 때문에 표본 분산 S²가 과대 추정되어 신뢰구간이 지나치게 넓어진다.",
+      "모평균 분산이 과소 추정되어 신뢰구간이 좁아지고 실제 포함 확률이 95%보다 낮아진다.",
+      "양의 자기상관이 누적되면서 표본평균 W̄가 실제 모평균보다 체계적으로 음수 편향된다.",
+      "관측치 수가 1,000명 이상이면 독립 표본 공식이 자기상관 효과를 상쇄해 오차가 사라진다."
     ],
     "answer": 1,
     "okMsg": "양의 자기상관을 무시하면 S²/n이 실제 분산을 과소 추정해 지나치게 좁은(과신하는) 신뢰구간을 만듭니다!",
@@ -5143,10 +5143,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.17 보강",
     "stemHtml": "분산감소기법 중 <strong>대조변수법(Antithetic Variates)</strong>의 핵심 작동 원리로 가장 올바른 것은?",
     "choices": [
-      "반복 횟수를 1회로 줄여 계산 시간만 단축한다.",
-      "두 번의 실행에 완전히 똑같은 난수열 <code>U</code>를 사용하여 <code>Cov &gt; 0</code>을 만든다.",
-      "난수 대신 상수 0.5만 대입하여 분산을 0으로 만든다.",
-      "첫 실행에 난수열 <code>U</code>를, 두 번째 실행에 <code>1 - U</code>를 사용하여 두 결과 <code>X_1, X_2</code> 사이에 음의 상관관계(<code>Cov &lt; 0</code>)를 유도해 평균의 분산을 줄인다."
+      "반복 실행 횟수를 1회로 축소하고 시뮬레이션 시간만 늘려 계산 비용을 줄인다.",
+      "두 번의 실행에 완전히 동일한 난수열 U를 적용해 양의 상관관계(Cov > 0)를 만든다.",
+      "확률적 변동성을 없애기 위해 난수 대신 중앙값 상수 0.5만 대입해 분산을 0으로 만든다.",
+      "두 실행에 난수열 U와 1 - U를 써서 음의 상관관계(Cov < 0)를 유도해 평균 분산을 줄인다."
     ],
     "answer": 3,
     "okMsg": "U와 1-U를 짝지어 음의 상관(Cov < 0)을 유도함으로써 Var((X1+X2)/2)를 줄이는 대조변수법!",
@@ -5156,10 +5156,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.17 보강",
     "stemHtml": "두 대안 시스템의 성능 차이 <code>D = X_1 - X_2</code>를 추정할 때 <strong>공통난수법(CRN, Common Random Numbers)</strong>이 분산을 감소시키는 수학적 원리는?",
     "choices": [
-      "<code>Var(X_1)</code>과 <code>Var(X_2)</code>를 각각 0으로 강제 고정한다.",
-      "<code>Cov(X_1, X_2) &lt; 0</code>을 유도하여 빼는 항을 음수로 만든다.",
-      "<code>Var(X_1 - X_2) = Var(X_1) + Var(X_2) - 2 Cov(X_1, X_2)</code>에서 동일한 난수 환경을 공유해 <code>Cov(X_1, X_2) &gt; 0</code>을 유도한다.",
-      "<code>X_1</code>과 <code>X_2</code>를 서로 다른 확률분포로 변경한다."
+      "두 대안의 출력 분산 Var(X_1)과 Var(X_2) 자체를 0으로 강제 고정해 오차를 없앤다.",
+      "서로 반대되는 난수열을 적용해 Cov(X_1, X_2) < 0을 유도하여 분산 식의 빼기 항을 키운다.",
+      "동일한 난수 환경을 공유해 Cov(X_1, X_2) > 0을 유도하여 Var(X_1 - X_2)를 줄인다.",
+      "두 대안 시스템의 입력 확률분포를 정규분포로 통일해 출력값의 변동 폭을 축소한다."
     ],
     "answer": 2,
     "okMsg": "차이(X_1 - X_2)의 분산에서는 -2Cov가 붙으므로, CRN으로 양의 상관(Cov > 0)을 유도해 분산을 줄입니다!",
@@ -5182,10 +5182,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.17 보강",
     "stemHtml": "시뮬레이션 대안 비교에서 <strong>쌍체 t-신뢰구간(Paired-t CI)</strong>과 <strong>본페로니(Bonferroni) 부등식</strong>의 용도가 바르게 연결된 것은?",
     "choices": [
-      "쌍체 t-구간: 공통난수로 짝지은 두 대안의 차이 <code>D_j = X_{1j} - X_{2j}</code> 분석 / 본페로니: 3개 이상 대안의 다중비교 시 전체 유의수준 <code>α</code> 유지를 위해 개별 유의수준을 <code>α / c</code>로 조정",
-      "쌍체 t-구간: 단일 대안의 일양성 검정 / 본페로니: 난수 주기 연장",
-      "쌍체 t-구간: 10개 이상 대안 동시 비교 / 본페로니: 두 대안의 분산 합산",
-      "둘 다 워밍업 구간 길이를 결정하는 데만 사용된다."
+      "쌍체 t-구간: 짝지은 두 대안 차이 분석 / 본페로니: 다중비교 시 개별 유의수준 α/c 조정",
+      "쌍체 t-구간: 단일 대안의 일양성 검정 / 본페로니: 선형합동법 난수 생성기의 최대 주기 연장",
+      "쌍체 t-구간: 10개 이상 대안의 동시 비교 / 본페로니: 두 대안의 표본 분산을 합산해 신뢰구간 축소",
+      "쌍체 t-구간과 본페로니 부등식 모두 정상상태 시뮬레이션의 워밍업 구간 길이를 결정하는 데 쓰인다."
     ],
     "answer": 0,
     "okMsg": "두 대안(CRN 짝) 비교 = 쌍체 t-구간, c개 동시 다중비교 = 본페로니(개별 α/c)!",
@@ -5195,10 +5195,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.17 보강",
     "stemHtml": "네트워크 시뮬레이션 도구인 <strong>Riverbed Modeler(구 OPNET)</strong>의 3계층 모델링 구조(네트워크 모델 → 노드 모델 → 프로세스 모델)에서 <strong>노드 모델(Node Model)</strong>이 정의하는 내용은?",
     "choices": [
-      "전 세계 도시 간 광케이블 토폴로지와 지리적 배치",
-      "시뮬레이션 종료 후 작성하는 경영진 보고서 표지",
-      "단일 프로토콜 내부의 상태 전이도(FSM) 및 C/C++ 코드",
-      "라우터·서버·단말 등 개별 네트워크 장비 내부의 프로세서, 큐, 송수신기 모듈 간의 데이터 흐름 구조"
+      "전 세계 도시 간 광케이블 토폴로지와 네트워크 장비들의 지리적 배치 구조",
+      "시뮬레이션 실행 완료 후 의사결정자에게 제출하는 통계 요약 보고서 구성",
+      "단일 통신 프로토콜 내부의 상태 전이도(FSM)와 세부 C/C++ 처리 코드",
+      "라우터·서버 등 개별 장비 내부의 프로세서, 큐, 송수신기 간 데이터 흐름 구조"
     ],
     "answer": 3,
     "okMsg": "네트워크(토폴로지) → 노드(장비 내부 모듈 흐름) → 프로세스(FSM 상태 전이도) 3계층!",
@@ -5208,10 +5208,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.17 응용",
     "stemHtml": "두 대안 시스템 A, B의 출력 분산이 각각 <code>Var(X_A) = 16</code>, <code>Var(X_B) = 25</code>이다. 독립 난수로 비교할 때의 <code>Var(X_A - X_B)</code>와, 공통난수(CRN)를 적용해 공분산 <code>Cov(X_A, X_B) = 12</code>를 얻었을 때의 <code>Var(X_A - X_B)</code>는 순서대로?",
     "choices": [
-      "<code>41</code>, <code>29</code>",
-      "<code>9</code>, <code>17</code>",
-      "<code>41</code>, <code>17</code>",
-      "<code>41</code>, <code>65</code>"
+      "41, 29",
+      "9, 17",
+      "41, 17",
+      "41, 65"
     ],
     "answer": 2,
     "okMsg": "독립: 16 + 25 = 41 / CRN: 16 + 25 - 2(12) = 41 - 24 = 17! 분산이 절반 이하로 감소!",
@@ -5221,10 +5221,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.17 응용",
     "stemHtml": "단일 시스템 시뮬레이션에서 1회 실행 출력의 분산이 <code>Var(X_1) = Var(X_2) = 20</code>이다. 대조변수법(<code>U</code>와 <code>1 - U</code>)을 적용해 공분산 <code>Cov(X_1, X_2) = -12</code>를 얻었을 때, 두 실행의 평균 추정량 <code>Y = (X_1 + X_2) / 2</code>의 분산 <code>Var(Y)</code>는?",
     "choices": [
-      "<code>8</code>",
-      "<code>4</code>",
-      "<code>10</code>",
-      "<code>16</code>"
+      "8",
+      "4",
+      "10",
+      "16"
     ],
     "answer": 1,
     "okMsg": "Var((X_1+X_2)/2) = (20 + 20 + 2(-12)) / 4 = 16 / 4 = 4! (독립 시 10 대비 60% 감소!)",
@@ -5234,10 +5234,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.17 응용",
     "stemHtml": "4개의 네트워크 구성 대안(A, B, C, D)에 대해 모든 가능한 쌍을 동시에 비교하고자 한다. 전체 가족별 신뢰수준(Family-wise Confidence Level)을 최소 <strong>94%(<code>α = 0.06</code>)</strong>로 보장하기 위해 본페로니(Bonferroni) 방법을 적용할 때, 총 비교 쌍 수 <code>c</code>와 각 쌍에 적용할 개별 유의수준 <code>α_i</code>는?",
     "choices": [
-      "<code>c = 6</code>쌍, <code>α_i = 0.01</code>",
-      "<code>c = 4</code>쌍, <code>α_i = 0.015</code>",
-      "<code>c = 8</code>쌍, <code>α_i = 0.0075</code>",
-      "<code>c = 12</code>쌍, <code>α_i = 0.005</code>"
+      "c = 6쌍, α_i = 0.01",
+      "c = 4쌍, α_i = 0.015",
+      "c = 8쌍, α_i = 0.0075",
+      "c = 12쌍, α_i = 0.005"
     ],
     "answer": 0,
     "okMsg": "4개 대안의 쌍 수 c = 4C2 = 6쌍 → 개별 유의수준 α_i = 0.06 / 6 = 0.01 (개별 99% 신뢰구간)!",
@@ -5247,10 +5247,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.17 심화",
     "stemHtml": "두 대안(창구 1개 vs 2개)을 비교할 때 같은 시드를 주었으나, 도착 간격 생성과 봉사시간 생성을 <strong>하나의 공통 난수 스트림</strong>으로 섞어 호출했다. 이 경우 공통난수(CRN)의 분산감소 효과가 깨지거나 오히려 역효과가 날 수 있는 근본 원인은?",
     "choices": [
-      "단일 스트림은 지수분포를 생성할 수 없기 때문이다.",
-      "창구가 2개면 난수 생성 속도가 절반으로 줄어들기 때문이다.",
-      "시드가 같으면 두 대안의 출력이 항상 완전히 동일해지기 때문이다.",
-      "두 대안에서 사건 순서가 달라지면서 같은 난수가 A에서는 도착 간격에, B에서는 봉사시간에 소비되는 '동기화(Synchronization) 붕괴'가 일어나 양의 상관이 깨지기 때문이다."
+      "단일 스트림으로 지수분포를 생성하면 역변환 시 음수 변량이 섞여 분산이 커지기 때문이다.",
+      "창구가 2개로 늘어나면 난수 생성 속도가 절반으로 떨어져 반복 횟수가 부족해지기 때문이다.",
+      "동일 시드를 공유하면 두 대안의 대기열 상태가 완전히 같아져 성능 차이를 구별할 수 없기 때문이다.",
+      "사건 순서가 달라져 같은 난수가 다른 용도로 쓰이는 동기화 붕괴로 양의 상관이 깨지기 때문이다."
     ],
     "answer": 3,
     "okMsg": "CRN의 핵심은 동기화(Synchronization)! 도착용 스트림과 봉사시간용 스트림을 분리해야 합니다!",
@@ -5260,10 +5260,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.17 심화",
     "stemHtml": "총 정상상태 관측치 수 <code>N = k · m</code>이 고정된 <strong>배치 평균법(Batch Means)</strong>에서 배치 개수 <code>k</code>와 배치 크기 <code>m</code>의 설정 트레이드오프로 올바른 것은?",
     "choices": [
-      "<code>k</code>를 너무 크게(<code>m</code>을 너무 작게) 잡으면 인접 배치 평균 간 자기상관이 남아 분산이 과소 추정되고, 반대로 <code>k</code>를 너무 작게 잡으면 자유도(<code>k - 1</code>)가 줄어 t-신뢰구간이 지나치게 넓어진다.",
-      "<code>k</code>가 클수록 자기상관이 줄어들고 자유도도 동시에 줄어든다.",
-      "<code>m = 1</code>로 설정하면 자기상관이 완전히 제거된다.",
-      "배치 개수 <code>k</code>와 배치 크기 <code>m</code>은 신뢰구간 정확도에 아무 영향을 주지 않는다."
+      "k가 크면 배치 간 자기상관이 남고, k가 작으면 자유도가 줄어 구간이 넓어진다.",
+      "배치 개수 k가 커질수록 인접 배치 간 자기상관이 줄어들고 동시에 t-분포의 자유도도 감소한다.",
+      "배치 크기 m을 1로 설정해 개별 관측치를 배치로 쓰면 자기상관과 분산 추정이 가장 정확해진다.",
+      "총 관측치 수 N만 고정되어 있다면 배치 개수 k와 크기 m의 분할 비율은 신뢰구간에 영향이 없다."
     ],
     "answer": 0,
     "okMsg": "m이 작으면 배치 간 자기상관 잔존(편향), k가 작으면 자유도 부족(넓은 CI)! 보통 k=20~30의 균형을 씁니다!",
@@ -5287,10 +5287,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.18 보강",
     "stemHtml": "시뮬레이션 시간 전진 방식 중 <strong>고정시간 진행법</strong>과 비교했을 때 <strong>가변시간(사건중심) 진행법</strong>이 사건 발생이 드문 시스템에서 압도적으로 효율적인 이유는?",
     "choices": [
-      "모든 사건을 동시에 <code>t = 0</code>에 처리하기 때문이다.",
-      "난수 생성기를 전혀 호출하지 않아도 되기 때문이다.",
-      "사건이 전혀 일어나지 않는 빈 시간 구간을 한 번에 다음 사건 시각으로 건너뛰어 불필요한 반복 검사를 제거하기 때문이다.",
-      "고정시간 진행법은 컴퓨터로 구현할 수 없기 때문이다."
+      "예정된 모든 미래 사건을 시뮬레이션 시작 시각 t = 0에 일괄 처리해 루프를 줄이기 때문이다.",
+      "사건 시각이 미리 결정되어 있어 실행 도중 난수 생성기를 호출할 필요가 없기 때문이다.",
+      "사건이 없는 빈 구간을 다음 사건 시각으로 건너뛰어 불필요한 반복 검사를 없애기 때문이다.",
+      "고정시간 진행법은 부동소수점 오차 때문에 범용 프로그래밍 언어로 구현하기 어렵기 때문이다."
     ],
     "answer": 2,
     "okMsg": "가변시간법은 다음 예정 사건 시각으로 시계를 점프시켜 빈 구간의 헛돌기를 없앱니다!",
@@ -5301,10 +5301,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.18 보강",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션을 <strong>복수창구(예: 2개 창구)</strong>로 확장했을 때의 시스템 동작 설명으로 올바른 것은?",
     "choices": [
-      "도착한 고객은 두 창구가 모두 유휴 상태일 때 두 창구에서 동시에 봉사를 받는다.",
-      "복수창구에서는 선입선출(FIFO) 대기열을 사용할 수 없다.",
-      "창구 수가 2배가 되면 대기열 길이도 항상 2배로 늘어난다.",
-      "창구별 남은 봉사시간(또는 상태)을 배열로 관리하며, 유휴 창구가 하나라도 있으면 즉시 그 창구에서 봉사를 시작하고 모든 창구가 바쁠 때만 대기열에 진입한다."
+      "도착한 고객은 두 창구가 모두 유휴 상태일 때 두 창구에서 동시에 분할 봉사를 받는다.",
+      "복수창구에서는 고객 출발 순서가 뒤바뀔 수 있어 선입선출(FIFO) 대기열을 적용할 수 없다.",
+      "창구 수가 2배로 늘어나면 시스템 도착률도 함께 증가해 평균 대기열 길이가 2배가 된다.",
+      "창구별 상태를 배열로 관리하며 유휴 창구가 있으면 즉시 배정하고 모두 바쁠 때만 대기한다."
     ],
     "answer": 3,
     "okMsg": "복수창구는 창구별 상태/잔여시간을 배열로 관리하며, 빈 창구가 없을 때만 대기열에 들어갑니다!",
@@ -5317,8 +5317,8 @@ window.QUIZ_POOL = [
     "choices": [
       "공통난수법(CRN) — 난수열의 독립성 여부를 검정하는 가설검정",
       "χ² 검정 및 K-S 검정 — 난수의 일양성(Uniformity) 검정",
-      "역변환법(<code>x = -m ln U</code>) — 일양난수를 지수 확률변량으로 변환",
-      "선형합동법(LCG) — 일양 의사난수 <code>U ∈ [0, 1)</code> 생성"
+      "역변환법(x = -m ln U) — 일양난수를 지수 확률변량으로 변환",
+      "선형합동법(LCG) — 일양 의사난수 U ∈ [0, 1) 생성"
     ],
     "answer": 0,
     "okMsg": "공통난수법(CRN)은 독립성 검정이 아니라 두 대안 비교 시 분산을 줄이는 분산감소기법입니다!",
@@ -5328,10 +5328,10 @@ window.QUIZ_POOL = [
     "source": "[하·이론] EP.18 보강",
     "stemHtml": "시뮬레이션 연구의 전체 수행 과정에서 <strong>검증(Verification)</strong>과 <strong>타당성 확인(Validation)</strong>의 관계 및 특성으로 가장 올바른 것은?",
     "choices": [
-      "검증과 타당성 확인은 프로젝트 맨 마지막에 딱 한 번만 수행하면 된다.",
-      "검증은 코드 구현의 정확성을, 타당성 확인은 모델과 실제 시스템의 일치성을 점검하며, 문제가 발견되면 이전 단계로 되돌아가 수정하는 반복적(Iterative) 과정이다.",
-      "검증에 실패하더라도 타당성만 통과하면 즉시 현장에 배포한다.",
-      "전용언어(Arena 등)를 사용하면 검증과 타당성 확인이 모두 불필요하다."
+      "검증과 타당성 확인은 모든 실험과 분석이 끝난 프로젝트 마지막 단계에 한 번만 수행한다.",
+      "검증은 코드 정확성, 타당성은 실시스템 일치성을 점검하며 문제 시 되돌아가는 반복 과정이다.",
+      "코드 검증에 일부 오류가 있더라도 출력 타당성만 통과하면 즉시 의사결정에 적용할 수 있다.",
+      "Arena나 ProModel 같은 시뮬레이션 전용언어를 사용하면 검증과 타당성 확인을 생략할 수 있다."
     ],
     "answer": 1,
     "okMsg": "검증(코드 정확성)과 타당성(현실 일치성)은 프로젝트 전반에 걸쳐 반복적으로 수행해야 합니다!",
@@ -5341,10 +5341,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "혼합합동법 <code>X_i = (5 X_{i-1} + 3) mod 16</code>(초기값 <code>X_0 = 1</code>)으로 첫 번째 일양난수 <code>U_1 = X_1 / 16</code>을 생성한 뒤, 평균 도착간격 <code>marrvt = 4.0</code>인 지수 역변환법 <code>e_arr = -4.0 · ln(U_1)</code>으로 다음 도착 간격을 구한다(단, <code>ln(0.5) ≈ -0.693</code>). 현재 시각 <code>time = 10.0</code>일 때 다음 도착 예정 시각 <code>tne[1]</code>은?",
     "choices": [
-      "<code>11.39</code>",
-      "<code>14.00</code>",
-      "<code>12.77</code>",
-      "<code>15.54</code>"
+      "11.39",
+      "14.00",
+      "12.77",
+      "15.54"
     ],
     "answer": 2,
     "okMsg": "X_1 = 8 → U_1 = 0.5 → e_arr = -4×(-0.693) = 2.772 → tne[1] = 10.0 + 2.772 ≈ 12.77!",
@@ -5355,10 +5355,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "단일 창구 시뮬레이션을 <code>T = 1,000분</code> 동안 수행해 총 <code>200명</code>의 고객을 처리한 결과, 누적 대기열 면적 <code>totque = 600</code>(명·분), 누적 창구 가동 시간 <code>totbusy = 750</code>(분)을 얻었다. 평균 대기열 길이(<code>aveque</code>), 창구 이용률(<code>util</code>), 그리고 리틀의 법칙으로 산출한 평균 대기시간(<code>avgwt</code>)은?",
     "choices": [
-      "<code>aveque = 0.6명, util = 75%, avgwt = 3.0분</code>",
-      "<code>aveque = 0.6명, util = 75%, avgwt = 1.2분</code>",
-      "<code>aveque = 3.0명, util = 75%, avgwt = 0.6분</code>",
-      "<code>aveque = 0.6명, util = 60%, avgwt = 3.0분</code>"
+      "aveque = 0.6명, util = 75%, avgwt = 3.0분",
+      "aveque = 0.6명, util = 75%, avgwt = 1.2분",
+      "aveque = 3.0명, util = 75%, avgwt = 0.6분",
+      "aveque = 0.6명, util = 60%, avgwt = 3.0분"
     ],
     "answer": 0,
     "okMsg": "aveque = 600/1000 = 0.6, util = 750/1000 = 75%, λ = 200/1000 = 0.2 → avgwt = 0.6/0.2 = 3.0분!",
@@ -5369,10 +5369,10 @@ window.QUIZ_POOL = [
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "몬테카를로 시뮬레이션으로 원주율 <code>π</code>를 추정하기 위해 단위 정사각형 <code>[0, 1] × [0, 1]</code> 안에 독립 일양난수 쌍 <code>(U_1, U_2)</code>를 <code>1,000</code>개 생성했다. 사분원 내부 조건 <code>U_1² + U_2² ≤ 1</code>을 만족한 점이 <code>785</code>개였을 때, 추정된 원주율 <code>π̂</code>는?",
     "choices": [
-      "<code>2.85</code>",
-      "<code>3.10</code>",
-      "<code>3.24</code>",
-      "<code>3.14</code>"
+      "2.85",
+      "3.10",
+      "3.24",
+      "3.14"
     ],
     "answer": 3,
     "okMsg": "사분원 면적 π/4 ≈ 785/1000 = 0.785 → π̂ = 4 × 0.785 = 3.14!",
@@ -5383,10 +5383,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.18 심화",
     "stemHtml": "단일 창구 M/M/1 대기행렬 시뮬레이션에서 평균 도착간격 <code>marrvt = 3.0분</code>, 평균 봉사시간 <code>mservt = 3.5분</code>으로 설정하고 10,000분간 실행한 뒤 \"평균 대기열 길이의 정상상태 95% 신뢰구간\"을 보고했다. 이 실험의 근본적인 이론적 결함은?",
     "choices": [
-      "실행 시간이 10,000분이라 너무 길어 오버플로가 발생했다.",
-      "트래픽 강도 <code>ρ = mservt / marrvt = 3.5 / 3.0 &gt; 1</code>이므로 대기열이 시간에 따라 무한히 발산하여 정상상태(Steady-state) 자체가 존재하지 않는다.",
-      "평균 봉사시간이 도착간격보다 크면 창구 이용률이 0%가 된다.",
-      "지수분포 대신 삼각분포를 쓰면 정상상태가 자동 보장된다."
+      "실행 시간이 10,000분으로 너무 길어 누적 대기시간 변수에 부동소수점 오버플로가 발생했다.",
+      "ρ = 3.5 / 3.0 > 1이므로 대기열이 무한 발산하여 정상상태 자체가 존재하지 않는다.",
+      "평균 봉사시간이 도착간격보다 크면 창구가 과부하로 중단되어 창구 이용률이 0%가 된다.",
+      "도착간격과 봉사시간에 지수분포 대신 삼각분포를 적용하면 ρ > 1에서도 정상상태가 보장된다."
     ],
     "answer": 1,
     "okMsg": "ρ = 3.5 / 3.0 = 1.167 ≥ 1이면 시스템이 불안정(폭발)하므로 정상상태 평균 자체가 존재하지 않습니다!",
@@ -5397,10 +5397,10 @@ window.QUIZ_POOL = [
     "source": "[상·심화] EP.18 심화",
     "stemHtml": "응급실 운영 대안 A와 B의 정상상태 평균 대기시간 차이를 정밀하게 비교하기 위해 ① 초기 24시간 <strong>워밍업 제거</strong>, ② 도착·진료 스트림을 분리한 <strong>공통난수(CRN)</strong>, ③ 채택-기각법 대신 <strong>역변환법</strong>, ④ 30회 독립 반복 기반 <strong>쌍체 t-신뢰구간</strong>을 결합 설계했다. 이 4가지 설계 요소의 통합적 시너지로 가장 정확한 설명은?",
     "choices": [
-      "역변환법과 공통난수를 함께 쓰면 타당성 확인과 검증 단계를 모두 생략할 수 있다.",
-      "4가지 기법은 서로 충돌하므로 동시에 적용하면 신뢰구간이 오히려 넓어진다.",
-      "초기 과도기 편향을 제거(워밍업)하고, 스트림 동기화와 단조 1:1 매핑으로 양의 상관을 극대화(CRN + 역변환법)한 뒤, 짝지은 차이의 분산 축소를 통계적으로 검정(쌍체 t-구간)해 최소 비용으로 높은 정밀도를 달성한다.",
-      "쌍체 t-신뢰구간을 사용하면 워밍업 제거가 필요 없어진다."
+      "역변환법과 공통난수를 결합하면 입력 모델 타당성 확인과 코드 검증 절차를 생략할 수 있다.",
+      "워밍업 제거와 분산감소기법은 통계적으로 충돌해 함께 적용하면 신뢰구간 폭이 넓어진다.",
+      "초기 편향 제거, 스트림 동기화·단조 매핑, 쌍체 t-구간을 결합해 정밀도를 높인다.",
+      "30회 독립 반복 기반의 쌍체 t-신뢰구간을 적용하면 초기 과도기 워밍업 제거가 불필요해진다."
     ],
     "answer": 2,
     "okMsg": "워밍업(편향 제거) + CRN·역변환법(동기화·분산 감소 극대화) + 쌍체 t-구간(정확한 차이 추론)의 완벽한 조합입니다!",

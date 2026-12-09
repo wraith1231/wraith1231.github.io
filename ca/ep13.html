@@ -132,7 +132,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[기출] 2012-2 기말 #26",
-    "stemHtml": "다음 중 <strong>4단계 명령어 파이프라인</strong>에 해당되지 <u>않는</u> 단계는?",
+    "stemHtml": "다음 중 <strong>4단계 명령어 파이프라인</strong>에 해당되지 &lt;u&gt;않는&lt;/u&gt; 단계는?",
     "choices": [
       "명령어 해독(ID)",
       "오퍼랜드 실행",
@@ -161,7 +161,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[기출] 2014-2 기말 #26",
-    "stemHtml": "다음 중 <strong>CISC(Complex Instruction Set Computer)</strong>의 특징으로 올바르지 <u>않은</u> 것은?",
+    "stemHtml": "다음 중 <strong>CISC(Complex Instruction Set Computer)</strong>의 특징으로 올바르지 &lt;u&gt;않은&lt;/u&gt; 것은?",
     "choices": [
       "주로 마이크로프로그램에 의한 제어 방식을 사용한다.",
       "여러 사이클이 걸리는 복잡한 명령어 형식을 갖는다.",
@@ -175,7 +175,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[기출] 2018-2 기말 #16",
-    "stemHtml": "CISC에서 주로 채택하는 <strong>마이크로프로그램에 의한 제어 방식</strong>에 대한 설명으로 <u>잘못된</u> 것은?",
+    "stemHtml": "CISC에서 주로 채택하는 <strong>마이크로프로그램에 의한 제어 방식</strong>에 대한 설명으로 &lt;u&gt;잘못된&lt;/u&gt; 것은?",
     "choices": [
       "비교적 복잡한 명령어 집합 컴퓨터(CISC)에 적합하다.",
       "다양한 주소지정방식을 구현하기 쉽다.",
@@ -247,7 +247,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[기출변형] EP.13 핵심",
-    "stemHtml": "파이프라인의 이상적인 성능 향상을 방해하는 <strong>3대 해저드(Hazard)</strong>에 해당하지 <u>않는</u> 것은?",
+    "stemHtml": "파이프라인의 이상적인 성능 향상을 방해하는 <strong>3대 해저드(Hazard)</strong>에 해당하지 &lt;u&gt;않는&lt;/u&gt; 것은?",
     "choices": [
       "제어 해저드(Control Hazard)",
       "데이터 해저드(Data Hazard)",
@@ -261,7 +261,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[기출변형] EP.13 핵심",
-    "stemHtml": "RISC 설계 철학에 부합하는 특징만을 모두 고른 것은?<div class=\"code-box\">㉠ 고정 길이 명령어 형식 &nbsp;&nbsp; ㉡ 다수의 범용 레지스터<br>㉢ 복잡한 주소지정방식 &nbsp;&nbsp;&nbsp; ㉣ 단일 클럭 사이클 실행 지향</div>",
+    "stemHtml": "RISC 설계 철학에 부합하는 특징만을 모두 고른 것은?&lt;div class=\"code-box\"&gt;㉠ 고정 길이 명령어 형식 &nbsp;&nbsp; ㉡ 다수의 범용 레지스터<br>㉢ 복잡한 주소지정방식 &nbsp;&nbsp;&nbsp; ㉣ 단일 클럭 사이클 실행 지향&lt;/div&gt;",
     "choices": [
       "㉠, ㉡, ㉣",
       "㉠, ㉡, ㉢, ㉣",
@@ -277,10 +277,10 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "파이프라인에서 명령어 인출(IF) 단계와 오퍼랜드 인출(OF) 단계가 동시에 하나의 주기억장치에 접근하려 할 때 발생하는 해저드와 그 대표적 해결책은?",
     "choices": [
-      "데이터 해저드 — 데이터 포워딩 적용",
-      "데이터 해저드 — 지연 분기 슬롯 삽입",
-      "제어 해저드 — 분기 예측기 도입",
-      "구조적 해저드 — 명령어 캐시와 데이터 캐시 분리(하버드 구조)"
+      "데이터 해저드 — 실행 단계 결과를 앞당기는 데이터 포워딩 적용",
+      "데이터 해저드 — 컴파일러가 분기 뒤에 지연 분기 슬롯 삽입",
+      "제어 해저드 — 분기 이력 테이블 기반 동적 분기 예측기 도입",
+      "구조적 해저드 — 명령어·데이터 캐시 분리(하버드 구조)"
     ],
     "answer": 3,
     "okMsg": "정확합니다! 동일 하드웨어 자원(메모리) 충돌은 구조적 해저드이며, I-Cache/D-Cache 분리로 해결합니다.",
@@ -291,10 +291,10 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "앞 명령어가 아직 레지스터에 결과를 쓰기 전에 뒤 명령어가 그 레지스터 값을 읽으려 할 때 발생하는 <strong>RAW(Read After Write) 데이터 해저드</strong>를 지연 없이 완화하는 하드웨어 기법은?",
     "choices": [
-      "사이클 스틸링(Cycle Stealing)",
-      "인터리빙(Interleaving)",
-      "페이징(Paging)",
-      "데이터 포워딩(Data Forwarding / 전방전달)"
+      "사이클 스틸링(Cycle Stealing / 버스 가로채기)",
+      "메모리 인터리빙(Memory Interleaving / 뱅크 분산)",
+      "요구 페이징(Demand Paging / 가상메모리 기법)",
+      "데이터 포워딩(Data Forwarding)"
     ],
     "answer": 3,
     "okMsg": "정답입니다! 포워딩은 ALU 출력 결과를 레지스터 기록 전 다음 명령어의 ALU 입력으로 직접 전달합니다.",
@@ -303,7 +303,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[하·이론] EP.13 보강",
-    "stemHtml": "조건 분기(Branch) 명령어로 인해 다음에 인출할 명령어 주소가 확정되지 않아 발생하는 <strong>제어 해저드(Control Hazard)</strong>의 해결 기법이 <u>아닌</u> 것은?",
+    "stemHtml": "조건 분기(Branch) 명령어로 인해 다음에 인출할 명령어 주소가 확정되지 않아 발생하는 <strong>제어 해저드(Control Hazard)</strong>의 해결 기법이 &lt;u&gt;아닌&lt;/u&gt; 것은?",
     "choices": [
       "지연 분기(Delayed Branch)",
       "기억장치 인터리빙(Memory Interleaving)",
@@ -333,10 +333,10 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "명령어 파이프라인의 각 단계 사이에 배치되는 <strong>파이프라인 레지스터(버퍼 래치)</strong>의 주된 목적은?",
     "choices": [
-      "주기억장치의 가상주소를 물리주소로 변환한다.",
-      "외부 입출력 장치의 인터럽트 우선순위를 결정한다.",
-      "현재 단계의 출력 결과를 임시 저장하여 다음 클럭에 다음 단계로 안정적으로 전달한다.",
-      "캐시 미스 시 희생 블록을 선택하여 교체한다."
+      "가상기억장치 시스템에서 CPU가 생성한 논리주소를 주기억장치 물리주소로 빠르게 변환한다.",
+      "여러 외부 입출력 장치가 동시에 인터럽트를 요청할 때 하드웨어 우선순위를 신속히 판별한다.",
+      "현재 단계의 출력 결과를 임시 저장해 다음 클럭에 다음 단계로 전달한다.",
+      "캐시 미스 발생 시 교체 알고리즘에 따라 주기억장치로 내보낼 희생 블록을 선택한다."
     ],
     "answer": 2,
     "okMsg": "정확합니다! 단계 간 파이프라인 레지스터가 각 명령어의 중간 결과를 격리·보관해 동시 실행을 가능하게 합니다.",
@@ -374,7 +374,7 @@
   {
     "topic": "5. CPU·파이프라인·RISC",
     "source": "[중·응용] EP.13 응용",
-    "stemHtml": "다음 연속된 두 명령어가 파이프라인에 진입할 때 발생하는 데이터 종속성의 종류는?<div class=\"code-box\">I<sub>1</sub> : ADD R1, R2, R3 &nbsp;&nbsp;(R1 ← R2 + R3)<br>I<sub>2</sub> : SUB R4, R1, R5 &nbsp;&nbsp;(R4 ← R1 - R5)</div>",
+    "stemHtml": "다음 연속된 두 명령어가 파이프라인에 진입할 때 발생하는 데이터 종속성의 종류는?&lt;div class=\"code-box\"&gt;I<sub>1</sub> : ADD R1, R2, R3 &nbsp;&nbsp;(R1 ← R2 + R3)<br>I<sub>2</sub> : SUB R4, R1, R5 &nbsp;&nbsp;(R4 ← R1 - R5)&lt;/div&gt;",
     "choices": [
       "RAW (Read After Write) 진종속성",
       "WAW (Write After Write) 출력종속성",

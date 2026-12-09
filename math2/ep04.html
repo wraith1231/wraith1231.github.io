@@ -207,8 +207,8 @@ window.QUIZ_POOL = [
     "choices": [
       "tuple(map(sum, zip(*vectors)))",
       "vectors[0] + vectors[1]",
-      "sum(vectors)",
-      "zip(vectors)"
+      "list(sum(v) for v in vectors)",
+      "[sum(vectors[i]) for i in n]"
     ],
     "answer": 0,
     "okMsg": "zip(*vectors)로 같은 자리 성분끼리 묶고 map(sum, ...)으로 합산!",

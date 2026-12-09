@@ -165,9 +165,9 @@ window.QUIZ_POOL = [
     "stemHtml": "기저 변환된 닮음 행렬 <code>Ã = S⁻¹ A S</code>의 트레이스 <code>tr(Ã)</code>가 원래 행렬의 <code>tr(A)</code>와 항상 같은 이유를 가장 간결히 증명한 식은?",
     "choices": [
       "tr(S⁻¹AS) = tr(ASS⁻¹) = tr(AI) = tr(A)",
-      "tr(S⁻¹AS) = tr(S⁻¹)tr(A)tr(S)",
-      "S⁻¹AS = A이므로 같다",
-      "tr(S) = 1이므로 같다"
+      "tr(S⁻¹AS) = tr(S⁻¹)·tr(A)·tr(S)",
+      "tr(S⁻¹AS) = tr(S⁻¹) + tr(A) + tr(S)",
+      "S⁻¹AS = A이므로 대각 원소가 동일하다"
     ],
     "answer": 0,
     "okMsg": "순환 불변성으로 S⁻¹을 맨 뒤로 돌리면 S·S⁻¹ = I로 깔끔하게 상쇄됩니다!",
@@ -190,10 +190,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "임의의 실수 <code>m × n</code> 행렬 <code>X</code>에 대해 <code>tr(Xᵀ X)</code>가 나타내는 값은 무엇과 항상 같은가?",
     "choices": [
-      "행렬 X의 모든 원소의 합 ∑ X_ij",
-      "행렬 X의 모든 원소의 제곱 합 ∑ X_ij² (프로베니우스 노름의 제곱)",
-      "행렬 X의 행렬식 det(X)",
-      "항상 0이다"
+      "행렬 X의 모든 성분 값을 부호 그대로 더한 총합 ∑ X_ij",
+      "행렬 X의 모든 원소 제곱 합 ∑ X_ij² (프로베니우스 노름 제곱)",
+      "행렬 X의 주대각 원소를 모두 곱해 얻는 행렬식 det(X)의 절댓값",
+      "행렬 X의 최대 특잇값과 최소 특잇값의 비율로 정의되는 조건수 κ(X)"
     ],
     "answer": 1,
     "okMsg": "(XᵀX)의 k번째 대각 원소는 X의 k번째 열의 제곱합이므로, 모두 더하면 X의 모든 원소 제곱합 ∑ X_ij²!",

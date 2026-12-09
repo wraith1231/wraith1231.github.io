@@ -132,12 +132,12 @@
     window.QUIZ_POOL = [
   {
     "source": "4강 핵심 예상",
-    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U &lt; prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
     "choices": [
       "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
-      "봉사가 끝난 고객을 대기열에서 제거한다.",
-      "시뮬레이션 종료 시간을 1분 연장한다.",
-      "난수 초기값을 1 증가시킨다."
+      "봉사가 완료된 고객 1명을 대기열에서 꺼내고 누적 출발 인원을 1 증가시킨다.",
+      "도착 사건이 발생할 때마다 시뮬레이션 종료 예정 시간 tlimit을 1분씩 연장한다.",
+      "다음 시간 스텝의 독립성을 보장하기 위해 난수 초기값 seed를 1씩 증가시킨다."
     ],
     "answer": 0,
     "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",
@@ -159,7 +159,7 @@
   },
   {
     "source": "[워크북·코드] 4강 추적",
-    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?<pre class=\"code-snippet\">for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}</pre>",
+    "stemHtml": "다음 단일 주유소 고정시간증분(1분 단위) C 코드에서 초기값이 <code>tpump=2, queue=1, totque=0</code>이고, 3분 동안 도착 여부 <code>arrived</code>가 차례로 <code>1, 0, 1</code>(신규 봉사시간 <code>3</code>분 고정)일 때 3분 종료 직후 <code>(tpump, queue, totque)</code>는?&lt;pre class=\"code-snippet\"&gt;for (int t = 1; t &lt;= 3; t++) {\n    if (arrived[t]) queue++;\n    if (tpump &gt; 0) tpump--;\n    if (tpump == 0 &amp;&amp; queue &gt; 0) {\n        queue--;\n        tpump = 3;\n    }\n    totque += queue;\n}&lt;/pre&gt;",
     "choices": [
       "(1, 2, 4)",
       "(2, 2, 5)",
@@ -203,10 +203,10 @@
     "source": "2017-2 기말 기출 (43번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 시간당 15명 도착 시 <code>prarr = 0.25</code>로 설정할 때, <strong>고객의 도착 비율</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>tstep</code>",
-      "<code>prarr</code>",
-      "<code>seed</code>",
-      "<code>mean</code>"
+      "tstep",
+      "prarr",
+      "seed",
+      "mean"
     ],
     "answer": 1,
     "okMsg": "prarr = 분당 고객 도착 비율 (15명/60분 = 0.25)!",
@@ -217,10 +217,10 @@
     "source": "2017-2 기말 기출 (44번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>지금까지 도착한 총 고객의 수</strong>를 표현하는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>totarr</code>",
-      "<code>tpump</code>"
+      "queue",
+      "totque",
+      "totarr",
+      "tpump"
     ],
     "answer": 2,
     "okMsg": "totarr = total arrivals (누적 도착 고객 수)!",
@@ -231,10 +231,10 @@
     "source": "2017-2 기말 기출 (45번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>고객의 봉사시간(남은 서비스 시간)</strong>을 표현하는 변수는?",
     "choices": [
-      "<code>queue</code>",
-      "<code>totque</code>",
-      "<code>totarr</code>",
-      "<code>tpump</code>"
+      "queue",
+      "totque",
+      "totarr",
+      "tpump"
     ],
     "answer": 3,
     "okMsg": "tpump = 현재 창구에서 남은 봉사시간!",
@@ -245,10 +245,10 @@
     "source": "4강 핵심 예상",
     "stemHtml": "고객 도착 상태가 <strong>시간당 평균 30명</strong>이고 <code>tstep = 1</code>(분)일 때, <code>prarr</code>의 초기값은?",
     "choices": [
-      "<code>0.5</code> (1/2)",
-      "<code>0.33</code> (1/3)",
-      "<code>0.25</code> (1/4)",
-      "<code>0.2</code> (1/5)"
+      "0.5 (1/2)",
+      "0.33 (1/3)",
+      "0.25 (1/4)",
+      "0.2 (1/5)"
     ],
     "answer": 0,
     "okMsg": "30명 / 60분 = 0.5!",
@@ -259,9 +259,9 @@
     "source": "[하·이론] EP.04 보강",
     "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
     "choices": [
-      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
-      "ρ = 1 (즉, λ = μ)",
-      "ρ > 1 (즉, λ > μ)",
+      "ρ의 크기와 무관하게 시뮬레이션 시간만 늘리면 정상상태에 도달한다.",
+      "ρ = 1 (즉, 도착률 λ와 봉사율 μ가 정확히 같을 때)",
+      "ρ > 1 (즉, 도착률 λ가 봉사율 μ보다 클 때)",
       "ρ < 1 (즉, λ < μ)"
     ],
     "answer": 3,

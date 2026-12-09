@@ -124,10 +124,10 @@
     "source": "2018-2 / 2019-2 기말 기출 (54/55번)",
     "stemHtml": "주유소 정규분포 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 평균(연료탱크 평균)</strong>을 나타내는 변수는?",
     "choices": [
-      "<code>liters</code>",
-      "<code>nseed</code>",
-      "<code>nmean</code>",
-      "<code>stdev</code>"
+      "liters",
+      "nseed",
+      "nmean",
+      "stdev"
     ],
     "answer": 2,
     "okMsg": "nmean = normal mean (정규분포 평균)!",
@@ -138,10 +138,10 @@
     "source": "2017-2 기말 기출 (49번)",
     "stemHtml": "단일 창구 주유소 시뮬레이션에서 <strong>연료탱크가 평균 18ℓ, 표준편차 2인 정규분포</strong>를 따를 때, 급유량 <code>liters</code>를 생성하는 빈칸 호출문은?",
     "choices": [
-      "<code>call random(nseed, nmean, U)</code>",
-      "<code>call random(nseed, nmean, stdev, liters)</code>",
-      "<code>call normal(nseed, nmean, stdev, liters)</code>",
-      "<code>call normal(nseed, prarr, stdev, liters)</code>"
+      "call random(nseed, nmean, U)",
+      "call random(nseed, nmean, stdev, liters)",
+      "call normal(nseed, nmean, stdev, liters)",
+      "call normal(nseed, prarr, stdev, liters)"
     ],
     "answer": 2,
     "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
@@ -152,10 +152,10 @@
     "source": "2018-2 기말 기출 (55번)",
     "stemHtml": "위 알고리즘 <code>call normal(nseed, nmean, stdev, liters)</code>에서 <strong>정규확률변수의 표준편차</strong>를 나타내는 변수는?",
     "choices": [
-      "<code>liters</code>",
-      "<code>nseed</code>",
-      "<code>nmean</code>",
-      "<code>stdev</code>"
+      "liters",
+      "nseed",
+      "nmean",
+      "stdev"
     ],
     "answer": 3,
     "okMsg": "stdev = standard deviation (표준편차)!",
@@ -166,10 +166,10 @@
     "source": "최종 모의고사 (2017-2 #49)",
     "stemHtml": "주유소 대기행렬에서 연료탱크가 정규분포를 따를 때 급유량 <code>liters</code>를 생성하는 호출문은?",
     "choices": [
-      "<code>call random(nseed, nmean, U)</code>",
-      "<code>call poissn(nseed, nmean, liters)</code>",
-      "<code>call normal(nseed, nmean, stdev, liters)</code>",
-      "<code>call expon(nseed, nmean, liters)</code>"
+      "call random(nseed, nmean, U)",
+      "call poissn(nseed, nmean, liters)",
+      "call normal(nseed, nmean, stdev, liters)",
+      "call expon(nseed, nmean, liters)"
     ],
     "answer": 2,
     "okMsg": "정규확률변수 생성 = call normal(nseed, nmean, stdev, liters)!",
@@ -234,9 +234,9 @@
     "source": "[하·이론] EP.04 보강",
     "stemHtml": "단일 창구 대기행렬(M/M/1)에서 도착률 <code>λ</code>와 봉사율 <code>μ</code>의 비인 가동률(트래픽 강도) <code>ρ = λ / μ</code>가 <strong>정상상태(Steady-State)</strong>에 도달하기 위한 필수 조건은?",
     "choices": [
-      "ρ의 값과 무관하게 항상 정상상태가 존재한다.",
-      "ρ = 1 (즉, λ = μ)",
-      "ρ > 1 (즉, λ > μ)",
+      "ρ의 크기와 무관하게 시뮬레이션 시간만 늘리면 정상상태에 도달한다.",
+      "ρ = 1 (즉, 도착률 λ와 봉사율 μ가 정확히 같을 때)",
+      "ρ > 1 (즉, 도착률 λ가 봉사율 μ보다 클 때)",
       "ρ < 1 (즉, λ < μ)"
     ],
     "answer": 3,
@@ -248,14 +248,14 @@
     "source": "[하·이론] EP.04 보강",
     "stemHtml": "M/M/1 대기행렬에서 지수분포가 갖는 <strong>무기억성(Memoryless Property)</strong>에 대한 설명으로 가장 알맞은 것은?",
     "choices": [
-      "창구가 이전 고객의 이름을 기억하지 못한다.",
-      "시뮬레이션이 끝나면 모든 통계 변수가 자동으로 0이 된다.",
-      "시간이 지날수록 남은 봉사시간의 평균이 반드시 선형적으로 감소한다.",
-      "이미 일정 시간 t만큼 경과했더라도, 앞으로 남은 시간이 특정 기간 s를 초과할 확률은 처음 시작할 때와 동일하다."
+      "창구 서버가 이전에 봉사를 마친 고객의 대기시간이나 식별 번호를 기록하지 못한다.",
+      "한 번의 시뮬레이션 실행이 종료되면 누적된 모든 통계 변수가 자동으로 0으로 초기화된다.",
+      "이미 봉사가 진행된 시간이 길어질수록 앞으로 남은 봉사시간의 기댓값이 선형적으로 줄어든다.",
+      "이미 시간 t가 경과했더라도 남은 시간이 s를 초과할 확률이 처음 시작할 때와 동일하다."
     ],
     "answer": 3,
     "okMsg": "P(T > t + s | T > t) = P(T > s)가 바로 지수분포의 무기억성입니다!",
-    "explanationHtml": "지수분포는 <code>P(T > t + s | T > t) = P(T > s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
+    "explanationHtml": "지수분포는 <code>P(T &gt; t + s | T &gt; t) = P(T &gt; s)</code>를 만족합니다. 즉, 과거에 얼마나 기다렸거나 봉사가 얼마나 진행되었는지와 무관하게 앞으로 남은 시간의 확률분포가 변하지 않습니다."
   }
 ];
   </script>

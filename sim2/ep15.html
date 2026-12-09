@@ -128,10 +128,10 @@
     "source": "최종 모의고사 (2017-2 #59~60)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 간격 <code>e_arr</code>와 새 봉사시간 <code>e_dep</code>를 생성하는 호출문은 순서대로?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code> / <code>call expon(nseed, mservt, e_dep)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code> / <code>call expon(nseed, marrvt, e_dep)</code>",
-      "<code>call random(seed, marrvt, tne[1])</code> / <code>call random(nseed, mservt, tne[2])</code>",
-      "<code>call normal(seed, marrvt, e_arr)</code> / <code>call poissn(nseed, mservt, e_dep)</code>"
+      "call expon(seed, marrvt, e_arr) / call expon(nseed, mservt, e_dep)",
+      "call expon(seed, mservt, e_arr) / call expon(nseed, marrvt, e_dep)",
+      "call random(seed, marrvt, tne[1]) / call random(nseed, mservt, tne[2])",
+      "call normal(seed, marrvt, e_arr) / call poissn(nseed, mservt, e_dep)"
     ],
     "answer": 0,
     "okMsg": "도착간격은 marrvt → e_arr, 봉사시간은 mservt → e_dep!",
@@ -142,10 +142,10 @@
     "source": "2017-2 기말 기출 (59번)",
     "stemHtml": "이산사건 <code>arrive</code> 부프로그램에서 다음 도착 시각 <code>tne[1] = time + e_arr</code> 직전 빈칸에 들어갈 지수확률변수 생성 호출문은?",
     "choices": [
-      "<code>call expon(seed, marrvt, e_arr)</code>",
-      "<code>call expon(seed, mservt, e_arr)</code>",
-      "<code>call expon(seed, marrvt, tne[1])</code>",
-      "<code>call expon(seed, mservt, tne[1])</code>"
+      "call expon(seed, marrvt, e_arr)",
+      "call expon(seed, mservt, e_arr)",
+      "call expon(seed, marrvt, tne[1])",
+      "call expon(seed, mservt, tne[1])"
     ],
     "answer": 0,
     "okMsg": "도착 간격 e_arr 생성 = 평균 도착간격 marrvt 전달 → call expon(seed, marrvt, e_arr)!",
@@ -156,10 +156,10 @@
     "source": "2018-2 기말 기출 (60번)",
     "stemHtml": "이산사건 시뮬레이션 <code>arrive</code> 부프로그램에서 <code>tne[1] = time + e_arr</code>, <code>tne[2] = time + e_dep</code>일 때, <strong>다음에 도착하는 고객의 예정 시간</strong>을 저장하는 변수는?",
     "choices": [
-      "<code>e_arr</code>",
-      "<code>e_dep</code>",
-      "<code>tne[1]</code>",
-      "<code>tne[2]</code>"
+      "e_arr",
+      "e_dep",
+      "tne[1]",
+      "tne[2]"
     ],
     "answer": 2,
     "okMsg": "tne[1] = time of next arrival event (다음 도착 시각), tne[2] = 다음 출발 시각!",
@@ -170,10 +170,10 @@
     "source": "2018-2 기말 기출 (59번)",
     "stemHtml": "이산사건 시뮬레이션에서 <strong>현재 고객의 봉사시간을 구하려고 한다(<code>call expon(nseed, mservt, e_dep)</code>).</strong> 관계없는 변수는?",
     "choices": [
-      "<code>nseed</code>",
-      "<code>e_dep</code>",
-      "<code>marrvt</code>",
-      "<code>mservt</code>"
+      "nseed",
+      "e_dep",
+      "marrvt",
+      "mservt"
     ],
     "answer": 2,
     "okMsg": "marrvt는 도착 간격 평균이므로 봉사시간 계산과는 무관!",
@@ -184,10 +184,10 @@
     "source": "9강 핵심 예상",
     "stemHtml": "이산사건 시뮬레이션에서 <code>arrive</code> 부프로그램이 호출되자마자 가장 먼저 다음 도착 사건 <code>tne[1] = time + e_arr</code>를 예약하는 이유는?",
     "choices": [
-      "도착 사건 사슬이 끊기지 않고 시뮬레이션 종료까지 계속 이어지도록 보장하기 위해서다.",
-      "현재 도착한 고객을 바로 돌려보내기 위해서다.",
-      "출발 사건을 막기 위해서다.",
-      "창구 수를 2개로 늘리기 위해서다."
+      "도착 사건 사슬이 끊기지 않고 종료까지 계속 이어지도록 보장하기 위해서다.",
+      "창구가 바쁠 때 방금 도착한 고객을 대기열에 넣지 않고 즉시 돌려보내기 위해서다.",
+      "다음 출발 예정 시각 tne[2]보다 도착 사건이 먼저 처리되지 않도록 막기 위해서다.",
+      "혼잡도가 높아질 때 대기열 길이에 맞춰 가용 창구 수를 2개로 자동 확장하기 위해서다."
     ],
     "answer": 0,
     "okMsg": "부트스트래핑(자기 스케줄링): 도착 사건이 다음 도착 사건을 예약해야 시뮬레이션이 멈추지 않음!",
@@ -198,10 +198,10 @@
     "source": "[중·응용] EP.10 응용",
     "stemHtml": "초기 상태가 <code>time = 0.0</code>, <code>tne[1] = 3.2</code>, <code>tne[2] = 10^30</code>, <code>status = 0</code>, <code>queue = 0</code>, <code>numcus = 0</code>이다. 첫 번째 <code>timing</code> 후 <code>arrive</code>가 실행되어 새 도착 간격 <code>e_arr = 4.5</code>, 봉사시간 <code>e_dep = 2.1</code>이 생성되었다. 직후의 변수 값으로 올바른 것은?",
     "choices": [
-      "<code>time = 3.2, tne[1] = 7.7, tne[2] = 5.3, status = 1, numcus = 1</code>",
-      "<code>time = 3.2, tne[1] = 4.5, tne[2] = 2.1, status = 1, numcus = 1</code>",
-      "<code>time = 4.5, tne[1] = 7.7, tne[2] = 6.6, status = 0, numcus = 1</code>",
-      "<code>time = 3.2, tne[1] = 7.7, tne[2] = 10^30, status = 1, numcus = 0</code>"
+      "time = 3.2, tne[1] = 7.7, tne[2] = 5.3, status = 1, numcus = 1",
+      "time = 3.2, tne[1] = 4.5, tne[2] = 2.1, status = 1, numcus = 1",
+      "time = 4.5, tne[1] = 7.7, tne[2] = 6.6, status = 0, numcus = 1",
+      "time = 3.2, tne[1] = 7.7, tne[2] = 10^30, status = 1, numcus = 0"
     ],
     "answer": 0,
     "okMsg": "tne[1] = 3.2 + 4.5 = 7.7, tne[2] = 3.2 + 2.1 = 5.3, status = 1, numcus = 1!",
@@ -212,10 +212,10 @@
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "혼합합동법 <code>X_i = (5 X_{i-1} + 3) mod 16</code>(초기값 <code>X_0 = 1</code>)으로 첫 번째 일양난수 <code>U_1 = X_1 / 16</code>을 생성한 뒤, 평균 도착간격 <code>marrvt = 4.0</code>인 지수 역변환법 <code>e_arr = -4.0 · ln(U_1)</code>으로 다음 도착 간격을 구한다(단, <code>ln(0.5) ≈ -0.693</code>). 현재 시각 <code>time = 10.0</code>일 때 다음 도착 예정 시각 <code>tne[1]</code>은?",
     "choices": [
-      "<code>11.39</code>",
-      "<code>14.00</code>",
-      "<code>12.77</code>",
-      "<code>15.54</code>"
+      "11.39",
+      "14.00",
+      "12.77",
+      "15.54"
     ],
     "answer": 2,
     "okMsg": "X_1 = 8 → U_1 = 0.5 → e_arr = -4×(-0.693) = 2.772 → tne[1] = 10.0 + 2.772 ≈ 12.77!",
@@ -224,12 +224,12 @@
   },
   {
     "source": "4강 핵심 예상",
-    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U < prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
+    "stemHtml": "단일 창구 대기행렬 루프에서 <code>if U &lt; prarr * tstep then { arrive = 1; queue = queue + arrive; totarr = totarr + 1 }</code>의 의미는?",
     "choices": [
       "난수 U가 도착 확률보다 작으면 고객 1명이 도착해 대기열에 합류한다.",
-      "봉사가 끝난 고객을 대기열에서 제거한다.",
-      "시뮬레이션 종료 시간을 1분 연장한다.",
-      "난수 초기값을 1 증가시킨다."
+      "봉사가 완료된 고객 1명을 대기열에서 꺼내고 누적 출발 인원을 1 증가시킨다.",
+      "도착 사건이 발생할 때마다 시뮬레이션 종료 예정 시간 tlimit을 1분씩 연장한다.",
+      "다음 시간 스텝의 독립성을 보장하기 위해 난수 초기값 seed를 1씩 증가시킨다."
     ],
     "answer": 0,
     "okMsg": "U < prarr * tstep → 해당 단위시간에 고객 도착 발생!",

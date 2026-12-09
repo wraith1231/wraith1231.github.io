@@ -118,10 +118,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "선형변환 <code>T</code>를 행렬 <code>M</code>으로 적을 때, 행렬의 각 <strong>세로 열(Column)</strong>에 들어가는 것은?",
     "choices": [
-      "표준 기저벡터들이 변환된 도착지 벡터 T(e₁), T(e₂), ...",
-      "아무 무작위 숫자",
-      "입력 벡터의 크기",
-      "원점 좌표"
+      "표준 기저벡터의 변환 결과 T(e₁), T(e₂), …",
+      "변환 전 표준 기저벡터의 길이와 방향각을 나열한 스칼라",
+      "입력 벡터의 각 성분을 제곱해 정규화한 단위벡터들",
+      "변환 후 원점이 이동한 평행이동 좌표와 역행렬 계수 목록"
     ],
     "answer": 0,
     "okMsg": "1열 = T(e₁), 2열 = T(e₂), 3열 = T(e₃)!",
@@ -198,8 +198,8 @@ window.QUIZ_POOL = [
     "choices": [
       "tuple(dot(row, v) for row in M)",
       "tuple(row + v for row in M)",
-      "dot(M, v)",
-      "sum(M) * sum(v)"
+      "tuple(dot(M, x) for x in v)",
+      "tuple(sum(M) * x for x in v)"
     ],
     "answer": 0,
     "okMsg": "행렬의 각 가로 행(row)과 벡터 v의 내적(dot)을 차례로 구합니다!",
@@ -209,10 +209,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "행렬-벡터 곱 <code>M·v</code>를 '열(Column) 관점'으로 해석한 올바른 설명은?",
     "choices": [
-      "입력 벡터 v의 성분들을 각 열벡터의 가중치로 곱해 모두 더한 선형결합이다",
-      "각 행을 모두 더한 뒤 v를 곱한다",
-      "첫째 열과 마지막 열만 곱한다",
-      "열의 개수를 제곱한다"
+      "v의 각 성분을 열벡터의 가중치로 곱해 더한 선형결합이다",
+      "각 행의 원소를 모두 더한 뒤 v의 대응 성분을 곱한 벡터이다",
+      "첫째 열과 마지막 열의 외적을 구한 뒤 v의 크기를 곱한다",
+      "행렬의 열벡터들을 서로 내적해 얻은 스칼라를 v에 곱한다"
     ],
     "answer": 0,
     "okMsg": "M·(x, y, z) = x·col₁ + y·col₂ + z·col₃!",

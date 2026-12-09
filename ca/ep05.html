@@ -137,12 +137,12 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2018-2 기말 #3",
-    "stemHtml": "다음 프로그램을 실행하여 계산되는 수식으로 올바른 것은?<pre class=\"code-snippet\">LOAD  A      ; AC ← M[A]       (a)\nSUB   B      ; AC ← AC - M[B]  (b)\nSTORE T      ; M[T] ← AC       (c)\nLOAD  C      ; AC ← M[C]       (d)\nMUL   T      ; AC ← AC × M[T]  (e)\nSTORE X      ; M[X] ← AC       (f)</pre>",
+    "stemHtml": "다음 프로그램을 실행하여 계산되는 수식으로 올바른 것은?&lt;pre class=\"code-snippet\"&gt;LOAD  A      ; AC ← M[A]       (a)\nSUB   B      ; AC ← AC - M[B]  (b)\nSTORE T      ; M[T] ← AC       (c)\nLOAD  C      ; AC ← M[C]       (d)\nMUL   T      ; AC ← AC × M[T]  (e)\nSTORE X      ; M[X] ← AC       (f)&lt;/pre&gt;",
     "choices": [
-      "<code>X = A - (B × C)</code>",
-      "<code>X = (A + B) × C</code>",
-      "<code>X = (A - B) × C</code>",
-      "<code>X = (C - B) × A</code>"
+      "X = A - (B × C)",
+      "X = (A + B) × C",
+      "X = (A - B) × C",
+      "X = (C - B) × A"
     ],
     "answer": 2,
     "okMsg": "T에 (A-B)를 임시 저장한 뒤 C와 곱하여 X에 저장하므로 X = (A - B) × C입니다.",
@@ -151,21 +151,21 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2018-2 기말 #4",
-    "stemHtml": "아래 프로그램에서 <code>(f)</code>의 괄호 안에 들어갈 마이크로연산 식으로 알맞은 것은?<pre class=\"code-snippet\">LOAD  A      ; AC ← M[A]       (a)\nSUB   B      ; AC ← AC - M[B]  (b)\nSTORE T      ; M[T] ← AC       (c)\nLOAD  C      ; AC ← M[C]       (d)\nMUL   T      ; AC ← AC × M[T]  (e)\nSTORE X      ; (     ?     )   (f)</pre>",
+    "stemHtml": "아래 프로그램에서 <code>(f)</code>의 괄호 안에 들어갈 마이크로연산 식으로 알맞은 것은?&lt;pre class=\"code-snippet\"&gt;LOAD  A      ; AC ← M[A]       (a)\nSUB   B      ; AC ← AC - M[B]  (b)\nSTORE T      ; M[T] ← AC       (c)\nLOAD  C      ; AC ← M[C]       (d)\nMUL   T      ; AC ← AC × M[T]  (e)\nSTORE X      ; (     ?     )   (f)&lt;/pre&gt;",
     "choices": [
-      "<code>AC ← M[X]</code>",
-      "<code>AC ← AC × M[X]</code>",
-      "<code>M[X] ← M[T]</code>",
-      "<code>M[X] ← AC</code>"
+      "AC ← M[X]",
+      "AC ← AC × M[X]",
+      "M[X] ← M[T]",
+      "M[X] ← AC"
     ],
     "answer": 3,
     "okMsg": "STORE X는 누산기(AC)의 내용을 기억장치 X번지에 저장하는 M[X] ← AC입니다.",
-    "explanationHtml": "<code>STORE X</code> 명령어는 현재 누산기(<code>AC</code>)에 들어 있는 최종 연산 결과를 기억장치 <code>X</code>번지로 저장하므로 <b><code>M[X] ← AC</code></b>가 들어갑니다."
+    "explanationHtml": "<code>STORE X</code> 명령어는 현재 누산기(<code>AC</code>)에 들어 있는 최종 연산 결과를 기억장치 <code>X</code>번지로 저장하므로 &lt;b&gt;<code>M[X] ← AC</code>&lt;/b&gt;가 들어갑니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2018-2 기말 #5",
-    "stemHtml": "다음 프로그램에서 사용된 명령어 형식과 관계가 깊은 컴퓨터 내부구조는?<pre class=\"code-snippet\">LOAD  A\nSUB   B\nSTORE T\nLOAD  C\nMUL   T\nSTORE X</pre>",
+    "stemHtml": "다음 프로그램에서 사용된 명령어 형식과 관계가 깊은 컴퓨터 내부구조는?&lt;pre class=\"code-snippet\"&gt;LOAD  A\nSUB   B\nSTORE T\nLOAD  C\nMUL   T\nSTORE X&lt;/pre&gt;",
     "choices": [
       "스택(Stack)을 가진 구조",
       "다중 레지스터를 가진 구조",
@@ -174,17 +174,17 @@
     ],
     "answer": 2,
     "okMsg": "LOAD, SUB, MUL, STORE 뒤에 주소 1개만 오므로 1-주소 명령어(단일 누산기 구조)입니다.",
-    "explanationHtml": "모든 명령어가 피연산자 주소를 1개만 명시하는 <b>1-주소 명령어</b>이며, 연산 결과가 묵시적으로 누산기(<code>AC</code>)에 누적되므로 <b>단일 누산기를 가진 구조</b>입니다."
+    "explanationHtml": "모든 명령어가 피연산자 주소를 1개만 명시하는 &lt;b&gt;1-주소 명령어&lt;/b&gt;이며, 연산 결과가 묵시적으로 누산기(<code>AC</code>)에 누적되므로 &lt;b&gt;단일 누산기를 가진 구조&lt;/b&gt;입니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #3",
-    "stemHtml": "다음 2-주소 명령어 프로그램은 어느 수식을 계산하는 것인가?<pre class=\"code-snippet\">MOV  R1, A   ; R1 ← M[A]       (a)\nADD  R1, B   ; R1 ← R1 + M[B]  (b)\nMOV  R2, C   ; R2 ← M[C]       (c)\nADD  R2, D   ; R2 ← R2 + M[D]  (d)\nMUL  R1, R2  ; R1 ← R1 × R2    (e)\nMOV  X, R1   ; M[X] ← R1       (f)</pre>",
+    "stemHtml": "다음 2-주소 명령어 프로그램은 어느 수식을 계산하는 것인가?&lt;pre class=\"code-snippet\"&gt;MOV  R1, A   ; R1 ← M[A]       (a)\nADD  R1, B   ; R1 ← R1 + M[B]  (b)\nMOV  R2, C   ; R2 ← M[C]       (c)\nADD  R2, D   ; R2 ← R2 + M[D]  (d)\nMUL  R1, R2  ; R1 ← R1 × R2    (e)\nMOV  X, R1   ; M[X] ← R1       (f)&lt;/pre&gt;",
     "choices": [
-      "<code>X = A + B × C + D</code>",
-      "<code>X = (A - B) × (C - D)</code>",
-      "<code>X = (A × B) + (C × D)</code>",
-      "<code>X = (A + B) × (C + D)</code>"
+      "X = A + B × C + D",
+      "X = (A - B) × (C - D)",
+      "X = (A × B) + (C × D)",
+      "X = (A + B) × (C + D)"
     ],
     "answer": 3,
     "okMsg": "R1에 A+B, R2에 C+D를 구한 뒤 R1×R2를 X에 저장하므로 X = (A + B) × (C + D)입니다.",
@@ -193,21 +193,21 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #4",
-    "stemHtml": "다음 프로그램의 <code>(a)</code> 괄호 안에 들어갈 마이크로연산으로 알맞은 것은?<pre class=\"code-snippet\">MOV  R1, A   ; (     ?     )   (a)\nADD  R1, B   ; R1 ← R1 + M[B]  (b)\nMOV  R2, C   ; R2 ← M[C]       (c)\nADD  R2, D   ; R2 ← R2 + M[D]  (d)\nMUL  R1, R2  ; R1 ← R1 × R2    (e)\nMOV  X, R1   ; M[X] ← R1       (f)</pre>",
+    "stemHtml": "다음 프로그램의 <code>(a)</code> 괄호 안에 들어갈 마이크로연산으로 알맞은 것은?&lt;pre class=\"code-snippet\"&gt;MOV  R1, A   ; (     ?     )   (a)\nADD  R1, B   ; R1 ← R1 + M[B]  (b)\nMOV  R2, C   ; R2 ← M[C]       (c)\nADD  R2, D   ; R2 ← R2 + M[D]  (d)\nMUL  R1, R2  ; R1 ← R1 × R2    (e)\nMOV  X, R1   ; M[X] ← R1       (f)&lt;/pre&gt;",
     "choices": [
-      "<code>M[A] ← R1</code>",
-      "<code>R1 ← R1 + M[A]</code>",
-      "<code>R1 ← M[A]</code>",
-      "<code>AC ← M[A]</code>"
+      "M[A] ← R1",
+      "R1 ← R1 + M[A]",
+      "R1 ← M[A]",
+      "AC ← M[A]"
     ],
     "answer": 2,
     "okMsg": "MOV R1, A는 메모리 A의 내용을 레지스터 R1으로 전송하는 R1 ← M[A]입니다.",
-    "explanationHtml": "2-주소 <code>MOV dst, src</code> 명령어에서 첫 번째 인자가 도착지, 두 번째 인자가 출발지입니다. 따라서 <code>MOV R1, A</code>는 <b><code>R1 ← M[A]</code></b>를 의미합니다."
+    "explanationHtml": "2-주소 <code>MOV dst, src</code> 명령어에서 첫 번째 인자가 도착지, 두 번째 인자가 출발지입니다. 따라서 <code>MOV R1, A</code>는 &lt;b&gt;<code>R1 ← M[A]</code>&lt;/b&gt;를 의미합니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 기말 #5",
-    "stemHtml": "다음 프로그램에 사용된 명령어 형식은?<pre class=\"code-snippet\">MOV  R1, A\nADD  R1, B\nMOV  R2, C\nADD  R2, D\nMUL  R1, R2\nMOV  X, R1</pre>",
+    "stemHtml": "다음 프로그램에 사용된 명령어 형식은?&lt;pre class=\"code-snippet\"&gt;MOV  R1, A\nADD  R1, B\nMOV  R2, C\nADD  R2, D\nMUL  R1, R2\nMOV  X, R1&lt;/pre&gt;",
     "choices": [
       "3-주소 명령어",
       "0-주소 명령어",
@@ -216,17 +216,17 @@
     ],
     "answer": 3,
     "okMsg": "각 명령어가 2개의 오퍼랜드(도착지, 출발지)를 가지므로 2-주소 명령어입니다.",
-    "explanationHtml": "<code>MOV R1, A</code>, <code>ADD R1, B</code>, <code>MUL R1, R2</code> 모두 2개의 주소(레지스터 또는 메모리)를 명시하는 <b>2-주소 명령어</b> 형식이며, 다중 레지스터 구조에 해당합니다."
+    "explanationHtml": "<code>MOV R1, A</code>, <code>ADD R1, B</code>, <code>MUL R1, R2</code> 모두 2개의 주소(레지스터 또는 메모리)를 명시하는 &lt;b&gt;2-주소 명령어&lt;/b&gt; 형식이며, 다중 레지스터 구조에 해당합니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 출대 #2",
-    "stemHtml": "다음 스택 기반 프로그램은 어느 수식을 계산하는 것인가?<pre class=\"code-snippet\">PUSH A   ; TOS ← M[A]           (a)\nPUSH B   ; TOS ← M[B]           (b)\nADD      ; TOS ← (A + B)        (c)\nPUSH C   ; TOS ← M[C]           (d)\nPUSH D   ; TOS ← M[D]           (e)\nSUB      ; TOS ← (C - D)        (f)\nMUL      ; TOS ← (A+B) × (C-D)  (g)\nPOP  X   ; M[X] ← TOS           (h)</pre>",
+    "stemHtml": "다음 스택 기반 프로그램은 어느 수식을 계산하는 것인가?&lt;pre class=\"code-snippet\"&gt;PUSH A   ; TOS ← M[A]           (a)\nPUSH B   ; TOS ← M[B]           (b)\nADD      ; TOS ← (A + B)        (c)\nPUSH C   ; TOS ← M[C]           (d)\nPUSH D   ; TOS ← M[D]           (e)\nSUB      ; TOS ← (C - D)        (f)\nMUL      ; TOS ← (A+B) × (C-D)  (g)\nPOP  X   ; M[X] ← TOS           (h)&lt;/pre&gt;",
     "choices": [
-      "<code>X = (A + B) × (C - D)</code>",
-      "<code>X = (A - B) × (C + D)</code>",
-      "<code>X = (A + B) - (C × D)</code>",
-      "<code>X = A + (B × C) - D</code>"
+      "X = (A + B) × (C - D)",
+      "X = (A - B) × (C + D)",
+      "X = (A + B) - (C × D)",
+      "X = A + (B × C) - D"
     ],
     "answer": 0,
     "okMsg": "스택에 A+B와 C-D를 차례로 만든 뒤 MUL로 곱해 X에 팝하므로 X = (A + B) × (C - D)입니다.",
@@ -235,16 +235,16 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2019-2 출대 #3",
-    "stemHtml": "다음 스택 프로그램에서 <code>(b)</code>의 괄호 안에 들어갈 식으로 알맞은 것은?<pre class=\"code-snippet\">PUSH A   ; TOS ← M[A]       (a)\nPUSH B   ; (     ?     )    (b)\nADD      ; TOS ← (A + B)    (c)\nPOP  X   ; M[X] ← TOS       (d)</pre>",
+    "stemHtml": "다음 스택 프로그램에서 <code>(b)</code>의 괄호 안에 들어갈 식으로 알맞은 것은?&lt;pre class=\"code-snippet\"&gt;PUSH A   ; TOS ← M[A]       (a)\nPUSH B   ; (     ?     )    (b)\nADD      ; TOS ← (A + B)    (c)\nPOP  X   ; M[X] ← TOS       (d)&lt;/pre&gt;",
     "choices": [
-      "<code>M[B] ← TOS</code>",
-      "<code>AC ← M[B]</code>",
-      "<code>TOS ← M[B]</code>",
-      "<code>TOS ← TOS + M[B]</code>"
+      "M[B] ← TOS",
+      "AC ← M[B]",
+      "TOS ← M[B]",
+      "TOS ← TOS + M[B]"
     ],
     "answer": 2,
     "okMsg": "PUSH B는 메모리 B의 값을 스택 최상단(TOS)에 푸시하는 TOS ← M[B]입니다.",
-    "explanationHtml": "<code>PUSH B</code>는 기억장치 <code>B</code>번지의 값을 읽어 스택 최상위(<code>TOS</code>)에 적재하는 동작이므로 <b><code>TOS ← M[B]</code></b>입니다."
+    "explanationHtml": "<code>PUSH B</code>는 기억장치 <code>B</code>번지의 값을 읽어 스택 최상위(<code>TOS</code>)에 적재하는 동작이므로 &lt;b&gt;<code>TOS ← M[B]</code>&lt;/b&gt;입니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
@@ -258,31 +258,31 @@
     ],
     "answer": 0,
     "okMsg": "연산 명령어(ADD, SUB, MUL)에 주소 필드가 없으므로 0-주소 명령어 형식입니다.",
-    "explanationHtml": "스택 컴퓨터는 연산 명령어(<code>ADD</code>, <code>SUB</code>, <code>MUL</code> 등)가 피연산자 주소를 명시하지 않는 <b>0-주소 명령어</b> 형식을 사용합니다. (단, 메모리 입출력용 <code>PUSH X</code>, <code>POP X</code>만 예외적으로 1개 주소를 가집니다.)"
+    "explanationHtml": "스택 컴퓨터는 연산 명령어(<code>ADD</code>, <code>SUB</code>, <code>MUL</code> 등)가 피연산자 주소를 명시하지 않는 &lt;b&gt;0-주소 명령어&lt;/b&gt; 형식을 사용합니다. (단, 메모리 입출력용 <code>PUSH X</code>, <code>POP X</code>만 예외적으로 1개 주소를 가집니다.)"
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[기출] 2016-2 기말 #5",
-    "stemHtml": "다음 3-주소 명령어 프로그램에서 <code>(c)</code>의 괄호 안에 들어갈 마이크로연산으로 올바른 것은?<pre class=\"code-snippet\">ADD  R1, A, B   ; R1 ← M[A] + M[B]  (a)\nSUB  R2, C, D   ; R2 ← M[C] - M[D]  (b)\nMUL  X, R1, R2  ; (       ?       ) (c)</pre>",
+    "stemHtml": "다음 3-주소 명령어 프로그램에서 <code>(c)</code>의 괄호 안에 들어갈 마이크로연산으로 올바른 것은?&lt;pre class=\"code-snippet\"&gt;ADD  R1, A, B   ; R1 ← M[A] + M[B]  (a)\nSUB  R2, C, D   ; R2 ← M[C] - M[D]  (b)\nMUL  X, R1, R2  ; (       ?       ) (c)&lt;/pre&gt;",
     "choices": [
-      "<code>R1 ← M[X] × R2</code>",
-      "<code>M[X] ← R1 × R2</code>",
-      "<code>R2 ← M[X] × R1</code>",
-      "<code>AC ← R1 × R2</code>"
+      "R1 ← M[X] × R2",
+      "M[X] ← R1 × R2",
+      "R2 ← M[X] × R1",
+      "AC ← R1 × R2"
     ],
     "answer": 1,
     "okMsg": "3-주소 명령어 MUL X, R1, R2는 R1 × R2 결과를 첫 번째 주소 M[X]에 저장합니다.",
-    "explanationHtml": "3-주소 명령어 <code>OP dst, src1, src2</code>는 <code>dst ← src1 OP src2</code>로 동작합니다. 따라서 <code>MUL X, R1, R2</code>는 <b><code>M[X] ← R1 × R2</code></b>를 수행합니다."
+    "explanationHtml": "3-주소 명령어 <code>OP dst, src1, src2</code>는 <code>dst ← src1 OP src2</code>로 동작합니다. 따라서 <code>MUL X, R1, R2</code>는 &lt;b&gt;<code>M[X] ← R1 × R2</code>&lt;/b&gt;를 수행합니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.05 보강",
     "stemHtml": "1-주소 명령어 프로그램에서 <code>X = (A + B) × (C + D)</code>를 계산할 때 임시 기억장소 <code>T</code>(<code>STORE T</code>)가 반드시 필요한 이유는?",
     "choices": [
-      "누산기(AC)가 단 1개뿐이므로 중간 결과 <code>A + B</code>를 잠시 대피시켜야 하기 때문",
-      "곱셈 명령어 <code>MUL</code>은 누산기를 사용할 수 없기 때문",
-      "메모리에서 값을 두 번 이상 읽을 수 없기 때문",
-      "1-주소 컴퓨터에는 덧셈 명령어가 없기 때문"
+      "누산기(AC)가 1개뿐이라 중간 결과 A + B를 잠시 대피시켜야 하기 때문",
+      "1-주소 명령어 구조에서는 곱셈 명령어 MUL이 누산기 값을 참조할 수 없기 때문",
+      "주기억장치에서 동일한 변수의 피연산자 값을 두 번 이상 연속해 읽을 수 없기 때문",
+      "1-주소 컴퓨터 명령어 집합에는 괄호 안의 덧셈을 직접 처리하는 명령어가 없기 때문"
     ],
     "answer": 0,
     "okMsg": "단일 누산기 구조는 연산 레지스터가 AC 하나뿐이어서 C+D를 계산하기 전에 A+B를 메모리 T에 백업해야 합니다.",
@@ -291,54 +291,54 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.05 보강",
-    "stemHtml": "다음 스택(0-주소) 명령어 시퀀스가 나타내는 후위 표기식(Postfix Notation)은?<pre class=\"code-snippet\">PUSH A\nPUSH B\nMUL\nPUSH C\nADD</pre>",
+    "stemHtml": "다음 스택(0-주소) 명령어 시퀀스가 나타내는 후위 표기식(Postfix Notation)은?&lt;pre class=\"code-snippet\"&gt;PUSH A\nPUSH B\nMUL\nPUSH C\nADD&lt;/pre&gt;",
     "choices": [
-      "<code>A B × C +</code>",
-      "<code>A B C + ×</code>",
-      "<code>A B + C ×</code>",
-      "<code>A C + B ×</code>"
+      "A B × C +",
+      "A B C + ×",
+      "A B + C ×",
+      "A C + B ×"
     ],
     "answer": 0,
     "okMsg": "PUSH A, PUSH B, MUL → (A B ×), 이어서 PUSH C, ADD → A B × C +입니다.",
-    "explanationHtml": "0-주소 스택 프로그램은 수식의 <b>후위 표기법(역폴란드 표기법)</b> 순서와 1:1로 일치합니다. <code>A</code>, <code>B</code>를 넣고 <code>×</code>한 뒤 <code>C</code>를 넣고 <code>+</code>하므로 <b><code>A B × C +</code></b> (중위식 <code>A×B + C</code>)입니다."
+    "explanationHtml": "0-주소 스택 프로그램은 수식의 &lt;b&gt;후위 표기법(역폴란드 표기법)&lt;/b&gt; 순서와 1:1로 일치합니다. <code>A</code>, <code>B</code>를 넣고 <code>×</code>한 뒤 <code>C</code>를 넣고 <code>+</code>하므로 &lt;b&gt;<code>A B × C +</code>&lt;/b&gt; (중위식 <code>A×B + C</code>)입니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.05 보강",
-    "stemHtml": "2-주소 명령어에서 <code>SUB R1, R2</code>의 의미가 <code>R1 ← R1 - R2</code>일 때, 이 명령어 실행 직후 값이 <b>변경되지 않고 보존되는</b> 레지스터는?",
+    "stemHtml": "2-주소 명령어에서 <code>SUB R1, R2</code>의 의미가 <code>R1 ← R1 - R2</code>일 때, 이 명령어 실행 직후 값이 &lt;b&gt;변경되지 않고 보존되는&lt;/b&gt; 레지스터는?",
     "choices": [
-      "<code>R1</code>",
-      "<code>R2</code>",
-      "<code>R1</code>과 <code>R2</code> 모두 변경된다",
-      "<code>R1</code>과 <code>R2</code> 모두 보존된다"
+      "R1",
+      "R2",
+      "R1과 R2 모두 변경된다",
+      "R1과 R2 모두 보존된다"
     ],
     "answer": 1,
     "okMsg": "R1은 뺄셈 결과로 덮어쓰여지지만, 출발지 오퍼랜드인 R2는 값이 그대로 유지됩니다.",
-    "explanationHtml": "<code>R1 ← R1 - R2</code>에서 <code>R1</code>은 결과 저장 위치이므로 기존 값이 덮어쓰여지지만, 두 번째 오퍼랜드 <b><code>R2</code></b>는 읽기만 수행되므로 원래 값이 보존됩니다."
+    "explanationHtml": "<code>R1 ← R1 - R2</code>에서 <code>R1</code>은 결과 저장 위치이므로 기존 값이 덮어쓰여지지만, 두 번째 오퍼랜드 &lt;b&gt;<code>R2</code>&lt;/b&gt;는 읽기만 수행되므로 원래 값이 보존됩니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.05 보강",
-    "stemHtml": "다음 1-주소 명령어 중 실행 시 <code>AC</code>의 값이 <b>변경되지 않는</b> 명령어는?",
+    "stemHtml": "다음 1-주소 명령어 중 실행 시 <code>AC</code>의 값이 &lt;b&gt;변경되지 않는&lt;/b&gt; 명령어는?",
     "choices": [
-      "<code>LOAD A</code>",
-      "<code>ADD B</code>",
-      "<code>SUB C</code>",
-      "<code>STORE X</code>"
+      "LOAD A",
+      "ADD B",
+      "SUB C",
+      "STORE X"
     ],
     "answer": 3,
     "okMsg": "STORE X는 AC의 값을 메모리 X로 복사(M[X] ← AC)할 뿐, AC 자체는 바꾸지 않습니다.",
-    "explanationHtml": "<code>LOAD</code>, <code>ADD</code>, <code>SUB</code>는 모두 <code>AC ← ...</code> 형태로 누산기 값을 갱신합니다. 반면 <b><code>STORE X</code></b>는 <code>M[X] ← AC</code>로 메모리에 쓰기만 수행하므로 <code>AC</code> 값은 그대로 유지됩니다."
+    "explanationHtml": "<code>LOAD</code>, <code>ADD</code>, <code>SUB</code>는 모두 <code>AC ← ...</code> 형태로 누산기 값을 갱신합니다. 반면 &lt;b&gt;<code>STORE X</code>&lt;/b&gt;는 <code>M[X] ← AC</code>로 메모리에 쓰기만 수행하므로 <code>AC</code> 값은 그대로 유지됩니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[하·이론] EP.05 보강",
-    "stemHtml": "다음 3-주소 프로그램이 계산하는 수식은?<pre class=\"code-snippet\">MUL R1, A, B\nMUL R2, C, D\nSUB X, R1, R2</pre>",
+    "stemHtml": "다음 3-주소 프로그램이 계산하는 수식은?&lt;pre class=\"code-snippet\"&gt;MUL R1, A, B\nMUL R2, C, D\nSUB X, R1, R2&lt;/pre&gt;",
     "choices": [
-      "<code>X = (A - B) × (C - D)</code>",
-      "<code>X = (A × B) - (C × D)</code>",
-      "<code>X = (A × C) - (B × D)</code>",
-      "<code>X = (C × D) - (A × B)</code>"
+      "X = (A - B) × (C - D)",
+      "X = (A × B) - (C × D)",
+      "X = (A × C) - (B × D)",
+      "X = (C × D) - (A × B)"
     ],
     "answer": 1,
     "okMsg": "R1 = A×B, R2 = C×D, X = R1 - R2이므로 X = (A × B) - (C × D)입니다.",
@@ -347,12 +347,12 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.05 응용",
-    "stemHtml": "메모리에 <code>M[A]=10, M[B]=4, M[C]=3</code>이 저장되어 있을 때, 아래 프로그램 실행 완료 후 <code>M[X]</code>에 저장되는 값은?<pre class=\"code-snippet\">LOAD  A\nSUB   B\nMUL   C\nADD   B\nSTORE X</pre>",
+    "stemHtml": "메모리에 <code>M[A]=10, M[B]=4, M[C]=3</code>이 저장되어 있을 때, 아래 프로그램 실행 완료 후 <code>M[X]</code>에 저장되는 값은?&lt;pre class=\"code-snippet\"&gt;LOAD  A\nSUB   B\nMUL   C\nADD   B\nSTORE X&lt;/pre&gt;",
     "choices": [
-      "<code>18</code>",
-      "<code>22</code>",
-      "<code>26</code>",
-      "<code>34</code>"
+      "18",
+      "22",
+      "26",
+      "34"
     ],
     "answer": 1,
     "okMsg": "AC: 10 → 10-4=6 → 6×3=18 → 18+4=22이므로 M[X] = 22입니다.",
@@ -361,12 +361,12 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.05 응용",
-    "stemHtml": "메모리에 <code>M[A]=5, M[B]=3, M[C]=7, M[D]=2</code>가 저장되어 있을 때, 아래 스택 프로그램 실행 후 <code>M[X]</code>의 값은? (단, <code>SUB</code>는 <code>(아래 원소) - (최상단 원소)</code>로 정의한다.)<pre class=\"code-snippet\">PUSH A\nPUSH B\nADD\nPUSH C\nPUSH D\nSUB\nMUL\nPOP  X</pre>",
+    "stemHtml": "메모리에 <code>M[A]=5, M[B]=3, M[C]=7, M[D]=2</code>가 저장되어 있을 때, 아래 스택 프로그램 실행 후 <code>M[X]</code>의 값은? (단, <code>SUB</code>는 <code>(아래 원소) - (최상단 원소)</code>로 정의한다.)&lt;pre class=\"code-snippet\"&gt;PUSH A\nPUSH B\nADD\nPUSH C\nPUSH D\nSUB\nMUL\nPOP  X&lt;/pre&gt;",
     "choices": [
-      "<code>35</code>",
-      "<code>40</code>",
-      "<code>45</code>",
-      "<code>-40</code>"
+      "35",
+      "40",
+      "45",
+      "-40"
     ],
     "answer": 1,
     "okMsg": "(5 + 3) × (7 - 2) = 8 × 5 = 40입니다.",
@@ -375,12 +375,12 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[중·응용] EP.05 응용",
-    "stemHtml": "메모리에 <code>M[A]=6, M[B]=2, M[C]=5</code>가 저장되어 있을 때, 아래 2-주소 프로그램 실행 후 레지스터 <code>R1</code>과 <code>R2</code>의 최종 값은?<pre class=\"code-snippet\">MOV R1, A\nMOV R2, B\nADD R1, R2\nMUL R2, C\nSUB R2, R1</pre>",
+    "stemHtml": "메모리에 <code>M[A]=6, M[B]=2, M[C]=5</code>가 저장되어 있을 때, 아래 2-주소 프로그램 실행 후 레지스터 <code>R1</code>과 <code>R2</code>의 최종 값은?&lt;pre class=\"code-snippet\"&gt;MOV R1, A\nMOV R2, B\nADD R1, R2\nMUL R2, C\nSUB R2, R1&lt;/pre&gt;",
     "choices": [
-      "<code>R1 = 8, R2 = 2</code>",
-      "<code>R1 = 8, R2 = 10</code>",
-      "<code>R1 = 6, R2 = 2</code>",
-      "<code>R1 = 8, R2 = -2</code>"
+      "R1 = 8, R2 = 2",
+      "R1 = 8, R2 = 10",
+      "R1 = 6, R2 = 2",
+      "R1 = 8, R2 = -2"
     ],
     "answer": 0,
     "okMsg": "R1=6→8, R2=2→10→10-8=2이므로 최종 R1=8, R2=2입니다.",
@@ -389,7 +389,7 @@
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[상·심화] EP.05 심화",
-    "stemHtml": "아래 스택(0-주소) 프로그램을 실행하는 동안, 스택에 동시에 쌓이는 <b>최대 원소 개수(최대 스택 깊이)</b>는?<pre class=\"code-snippet\">PUSH A\nPUSH B\nADD\nPUSH C\nPUSH D\nPUSH E\nMUL\nADD\nMUL\nPOP  X</pre>",
+    "stemHtml": "아래 스택(0-주소) 프로그램을 실행하는 동안, 스택에 동시에 쌓이는 &lt;b&gt;최대 원소 개수(최대 스택 깊이)&lt;/b&gt;는?&lt;pre class=\"code-snippet\"&gt;PUSH A\nPUSH B\nADD\nPUSH C\nPUSH D\nPUSH E\nMUL\nADD\nMUL\nPOP  X&lt;/pre&gt;",
     "choices": [
       "2개",
       "3개",
@@ -398,12 +398,12 @@
     ],
     "answer": 2,
     "okMsg": "PUSH E 직후 스택에 [A+B, C, D, E] 총 4개의 원소가 동시에 존재합니다.",
-    "explanationHtml": "각 명령어 직후 스택 깊이:<br>• <code>PUSH A</code>(1) → <code>PUSH B</code>(2) → <code>ADD</code>(1: <code>[A+B]</code>)<br>• <code>PUSH C</code>(2) → <code>PUSH D</code>(3) → <code>PUSH E</code>(<b>4</b>: <code>[A+B, C, D, E]</code>)<br>• <code>MUL</code>(3) → <code>ADD</code>(2) → <code>MUL</code>(1) → <code>POP X</code>(0)<br>따라서 최대 스택 깊이는 <b>4개</b>입니다."
+    "explanationHtml": "각 명령어 직후 스택 깊이:<br>• <code>PUSH A</code>(1) → <code>PUSH B</code>(2) → <code>ADD</code>(1: <code>[A+B]</code>)<br>• <code>PUSH C</code>(2) → <code>PUSH D</code>(3) → <code>PUSH E</code>(&lt;b&gt;4&lt;/b&gt;: <code>[A+B, C, D, E]</code>)<br>• <code>MUL</code>(3) → <code>ADD</code>(2) → <code>MUL</code>(1) → <code>POP X</code>(0)<br>따라서 최대 스택 깊이는 &lt;b&gt;4개&lt;/b&gt;입니다."
   },
   {
     "topic": "2. 명령어·주소지정방식",
     "source": "[상·심화] EP.05 심화",
-    "stemHtml": "다음 중 수식 <code>X = A × B + C × D</code>를 1-주소(단일 누산기) 명령어로 계산할 때, <b>데이터 접근을 위한 주기억장치 읽기/쓰기 횟수</b>(명령어 인출 제외)가 가장 적은 올바른 프로그램은 몇 번의 메모리 데이터 접근이 필요한가?",
+    "stemHtml": "다음 중 수식 <code>X = A × B + C × D</code>를 1-주소(단일 누산기) 명령어로 계산할 때, &lt;b&gt;데이터 접근을 위한 주기억장치 읽기/쓰기 횟수&lt;/b&gt;(명령어 인출 제외)가 가장 적은 올바른 프로그램은 몇 번의 메모리 데이터 접근이 필요한가?",
     "choices": [
       "4번",
       "5번",
@@ -412,7 +412,7 @@
     ],
     "answer": 3,
     "okMsg": "LOAD A(1), MUL B(2), STORE T(3), LOAD C(4), MUL D(5), ADD T(6), STORE X(7)로 총 7번입니다.",
-    "explanationHtml": "1-주소 프로그램: <code>LOAD A</code>(읽기1) → <code>MUL B</code>(읽기2) → <code>STORE T</code>(쓰기3) → <code>LOAD C</code>(읽기4) → <code>MUL D</code>(읽기5) → <code>ADD T</code>(읽기6) → <code>STORE X</code>(쓰기7). 임시변수 <code>T</code>의 저장·재읽기 2회를 포함해 총 <b>7번</b>의 메모리 데이터 접근이 필요합니다."
+    "explanationHtml": "1-주소 프로그램: <code>LOAD A</code>(읽기1) → <code>MUL B</code>(읽기2) → <code>STORE T</code>(쓰기3) → <code>LOAD C</code>(읽기4) → <code>MUL D</code>(읽기5) → <code>ADD T</code>(읽기6) → <code>STORE X</code>(쓰기7). 임시변수 <code>T</code>의 저장·재읽기 2회를 포함해 총 &lt;b&gt;7번&lt;/b&gt;의 메모리 데이터 접근이 필요합니다."
   }
 ];
   </script>

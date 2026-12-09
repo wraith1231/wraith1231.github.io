@@ -903,10 +903,10 @@
     "source": "15강 핵심 예상",
     "stemHtml": "강화학습에서 <strong>지연된 보상(Delayed Reward / 신용 할당 문제)</strong>이 학습을 어렵게 만드는 이유는?",
     "choices": [
-      "최종 승패나 보상이 여러 스텝 뒤에야 주어지므로, 앞서 취한 수많은 행동 중 어느 행동이 결정적이었는지 판단하기 어렵기 때문이다.",
-      "보상이 매 스텝 무한대로 주어지기 때문이다.",
-      "에이전트가 행동을 할 수 없기 때문이다.",
-      "상태가 단 1개뿐이기 때문이다."
+      "보상이 여러 스텝 뒤에 주어져 앞선 행동 중 어느 것이 결정적이었는지 판단하기 어렵기 때문이다.",
+      "매 스텝마다 주어지는 즉각적 보상 크기가 지나치게 커서 가치함수가 무한대로 빠르게 발산하기 때문이다.",
+      "보상이 도착하기 전까지 에이전트가 다음 행동을 선택하지 못하고 대기해야 해 탐험이 멈추기 때문이다.",
+      "지연된 보상 환경에서는 마르코프 성질이 깨져 전체 에피소드가 단일 상태 하나로 축소되기 때문이다."
     ],
     "answer": 0,
     "okMsg": "바둑 200수 끝에 승리했을 때 어느 수가 결정타였는지 역추적하는 Credit Assignment 문제!",
@@ -917,10 +917,10 @@
     "source": "15강 핵심 예상",
     "stemHtml": "<strong>Q-학습(Q-Learning)</strong>의 핵심 업데이트 공식 <code>Q(s,a) ← Q(s,a) + α [ r + γ max_{a'} Q(s', a') - Q(s,a) ]</code>에서 <code>r + γ max_{a'} Q(s', a')</code>가 의미하는 것은?",
     "choices": [
-      "실제 얻은 보상과 다음 상태 최선 가치로 추정한 시간차 타깃(TD Target)",
-      "현재 상태의 손실함수 미분값",
-      "에이전트의 탐험 확률",
-      "배치 크기"
+      "보상과 다음 상태 최선 가치로 구한 시간차 타깃(TD Target)",
+      "현재 상태의 손실함수를 정책 파라미터로 편미분한 정책 경사 벡터",
+      "에이전트가 무작위 탐험 행동을 선택할 확률을 결정하는 ε-감쇠 계수",
+      "경험 리플레이 버퍼에서 한 번에 추출해 학습하는 미니배치 샘플 크기"
     ],
     "answer": 0,
     "okMsg": "타깃(r + γ max Q(s',a'))과 현재 추정치(Q(s,a))의 오차(TD Error)만큼 α 비율로 갱신!",
@@ -944,10 +944,10 @@
     "source": "[하·이론] EP.16 보강",
     "stemHtml": "TD 제어 알고리즘인 <strong>SARSA</strong>와 <strong>Q-러닝(Q-Learning)</strong>을 <strong>On-Policy</strong>와 <strong>Off-Policy</strong> 관점에서 바르게 짝지은 것은?",
     "choices": [
-      "SARSA: Off-Policy / Q-러닝: On-Policy",
-      "둘 다 On-Policy",
-      "SARSA: On-Policy (실제 선택한 다음 행동 a'로 갱신) / Q-러닝: Off-Policy (실제 행동과 무관하게 max_{a'}로 최적 정책 갱신)",
-      "둘 다 Off-Policy"
+      "SARSA: Off-Policy (최적 행동 max_{a'}로 갱신) / Q-러닝: On-Policy (실제 행동 a'로 갱신)",
+      "SARSA와 Q-러닝 모두 현재 행동 정책이 실제로 선택한 다음 행동 a'만 사용하는 On-Policy 알고리즘",
+      "SARSA: On-Policy (실제 행동 a'로 갱신) / Q-러닝: Off-Policy (max_{a'}로 최적 정책 갱신)",
+      "SARSA와 Q-러닝 모두 행동 정책과 무관하게 그리디 타깃만 사용하는 Off-Policy 알고리즘"
     ],
     "answer": 2,
     "okMsg": "실제 다음 행동 Q(s', a') 사용 = On-Policy(SARSA), 최댓값 max Q(s', a') 사용 = Off-Policy(Q-러닝)!",
@@ -956,7 +956,7 @@
   },
   {
     "source": "[워크북·계산] 1강 계산",
-    "stemHtml": "이진 분류 모델의 테스트 결과 100개 샘플에 대한 혼동행렬(Confusion Matrix)이 다음과 같을 때, <strong>정확도(Accuracy)</strong>와 <strong>정밀도(Precision)</strong>를 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 40</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 20</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 10</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 30</td></tr></table>",
+    "stemHtml": "이진 분류 모델의 테스트 결과 100개 샘플에 대한 혼동행렬(Confusion Matrix)이 다음과 같을 때, <strong>정확도(Accuracy)</strong>와 <strong>정밀도(Precision)</strong>를 순서대로 바르게 계산한 것은?<br>&lt;table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'&gt;&lt;tr&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;구분&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 양성(P)&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 음성(N)&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 양성(P)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TP = 40&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FN = 20&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 음성(N)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FP = 10&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TN = 30&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;",
     "choices": [
       "정확도 = 0.70, 정밀도 = 0.67",
       "정확도 = 0.70, 정밀도 = 0.80",
@@ -969,7 +969,7 @@
   },
   {
     "source": "[워크북·계산] 1강 계산",
-    "stemHtml": "다음 혼동행렬에서 <strong>F1-Score</strong>, <strong>특이도(Specificity)</strong>, <strong>위양성률(FPR)</strong>을 순서대로 바르게 계산한 것은?<br><table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'><tr><th style='border:1px solid #888;padding:4px 8px;'>구분</th><th style='border:1px solid #888;padding:4px 8px;'>예측 양성(P)</th><th style='border:1px solid #888;padding:4px 8px;'>예측 음성(N)</th></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 양성(P)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>TP = 18</td><td style='border:1px solid #888;padding:4px 8px;'>FN = 42</td></tr><tr><td style='border:1px solid #888;padding:4px 8px;'><strong>실제 음성(N)</strong></td><td style='border:1px solid #888;padding:4px 8px;'>FP = 12</td><td style='border:1px solid #888;padding:4px 8px;'>TN = 28</td></tr></table>",
+    "stemHtml": "다음 혼동행렬에서 <strong>F1-Score</strong>, <strong>특이도(Specificity)</strong>, <strong>위양성률(FPR)</strong>을 순서대로 바르게 계산한 것은?<br>&lt;table style='border-collapse:collapse;margin:8px 0;font-size:0.92em;'&gt;&lt;tr&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;구분&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 양성(P)&lt;/th&gt;&lt;th style='border:1px solid #888;padding:4px 8px;'&gt;예측 음성(N)&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 양성(P)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TP = 18&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FN = 42&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;<strong>실제 음성(N)</strong>&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;FP = 12&lt;/td&gt;&lt;td style='border:1px solid #888;padding:4px 8px;'&gt;TN = 28&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;",
     "choices": [
       "F1-Score = 0.45, 특이도 = 0.70, FPR = 0.30",
       "F1-Score = 0.40, 특이도 = 0.30, FPR = 0.70",
@@ -997,10 +997,10 @@
     "source": "15강 핵심 예상",
     "stemHtml": "전통적인 테이블 기반 <strong>Q-학습(Q-Table)</strong>을 아타리 게임 영상이나 복잡한 현실 제어 문제에 그대로 적용할 수 없는 근본적 이유는?",
     "choices": [
-      "상태(영상 픽셀 등)와 행동의 조합 수가 천문학적으로 폭발해 Q-테이블에 저장·탐색하는 것이 불가능하기 때문이다.",
-      "Q-학습은 미로 찾기도 풀 수 없기 때문이다.",
-      "보상이 정수일 때만 작동하기 때문이다.",
-      "할인율을 쓸 수 없기 때문이다."
+      "상태(픽셀 등)와 행동 조합 수가 폭발해 Q-테이블에 저장·탐색하기 어렵기 때문이다.",
+      "테이블 기반 Q-학습은 격자 미로 같은 소규모 이산 환경에서도 수렴성이 증명되지 않기 때문이다.",
+      "Q-테이블은 환경 보상이 이산 정수값으로 주어질 때만 벨만 방정식 갱신이 성립하기 때문이다.",
+      "고차원 영상 입력 환경에서는 할인율 γ를 0과 1 사이의 실수로 설정할 수 없기 때문이다."
     ],
     "answer": 0,
     "okMsg": "무한에 가까운 연속·고차원 상태 공간 → 테이블 불가 → 신경망으로 Q를 근사하는 Q-신경망(DQN)!",
@@ -1011,10 +1011,10 @@
     "source": "15강 핵심 예상",
     "stemHtml": "딥마인드의 <strong>DQN(Deep Q-Network)</strong>이 신경망 기반 Q-학습의 불안정성을 해결하기 위해 도입한 <strong>두 가지 핵심 기술</strong>은?",
     "choices": [
-      "경험 리플레이(Experience Replay)와 타깃 네트워크(Target Network) 분리",
-      "드롭아웃과 원-핫 인코딩",
-      "PCA와 LDA",
-      "배깅과 가지치기"
+      "경험 리플레이와 타깃 네트워크 분리",
+      "은닉층 드롭아웃(Dropout)과 범주형 원-핫 인코딩",
+      "주성분분석(PCA) 차원 축소와 선형판별분석(LDA)",
+      "부트스트랩 배깅(Bagging)과 결정 트리 가지치기"
     ],
     "answer": 0,
     "okMsg": "DQN 2대 비기 = ① 경험 리플레이(상관관계 제거·데이터 재사용) ② 타깃 네트워크(목표값 흔들림 고정)!",
@@ -1025,14 +1025,14 @@
     "source": "15강 핵심 예상",
     "stemHtml": "Q-학습 업데이트 공식에서 <strong>학습률 <code>α</code>가 <code>0</code></strong>이라면 어떤 일이 벌어지는가?",
     "choices": [
-      "새로운 경험이 전혀 반영되지 않아 Q-값이 초기값에서 단 한 번도 갱신되지 않는다.",
-      "이전 기억을 완전히 지우고 새 경험만 100% 덮어쓴다.",
-      "할인율이 1이 된다.",
-      "즉시 최적 정책에 도달한다."
+      "새 경험이 반영되지 않아 Q-값이 초기값에서 갱신되지 않는다.",
+      "이전까지 누적된 Q-값을 모두 버리고 방금 얻은 새 경험 값만 100% 덮어쓴다.",
+      "벨만 방정식의 시간차 오차 항이 사라지면서 할인율 γ가 자동으로 1로 고정된다.",
+      "탐험 없이 즉시 그리디 정책으로 전환되어 단 1에피소드 만에 최적 정책에 도달한다."
     ],
     "answer": 0,
     "okMsg": "α = 0이면 학습 정지, α = 1이면 과거 Q를 완전히 버리고 최신 TD 타깃만 채택!",
-    "explanationHtml": "적절한 <code>0 < α < 1</code>로 기존 추정치와 새로운 경험의 균형을 맞춥니다.",
+    "explanationHtml": "적절한 <code>0 &lt; α &lt; 1</code>로 기존 추정치와 새로운 경험의 균형을 맞춥니다.",
     "explainDiagram": "ml_rl_dqn"
   }
 ];

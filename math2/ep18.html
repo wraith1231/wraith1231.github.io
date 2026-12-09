@@ -119,10 +119,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Product(a, b).derivative('x')</code>가 반환해야 하는 새 트리는?",
     "choices": [
-      "Product(a', b')",
+      "Product(a.derivative('x'), b')",
       "Sum(Product(a', b), Product(a, b'))",
-      "Sum(a', b')",
-      "Product(a', b)"
+      "Sum(a.derivative('x'), b')",
+      "Product(a.derivative('x'), b)"
     ],
     "answer": 1,
     "okMsg": "곱의 미분법: a'·b + a·b'!",
@@ -132,10 +132,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Apply(sin, u).derivative('x')</code>가 반환해야 하는 트리는?",
     "choices": [
-      "Apply(cos, u)",
+      "Apply(cos, u) + u.derivative('x')",
       "Product(Apply(cos, u), u.derivative('x'))",
       "Apply(cos, u.derivative('x'))",
-      "Negative(Apply(cos, u))"
+      "Negative(Product(Apply(cos, u), u))"
     ],
     "answer": 1,
     "okMsg": "연쇄법칙: 겉미분 cos(u) × 속미분 u'!",
@@ -184,10 +184,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "기호 미분 엔진에 <code>x² · sin(3x)</code>를 넣어 얻은 정확한 도함수는?",
     "choices": [
-      "2x·cos(3x)",
+      "2x·cos(3x) + x²·sin(3x)",
       "2x·sin(3x) + 3x²·cos(3x)",
       "2x·sin(3x) + x²·cos(3x)",
-      "6x·cos(3x)"
+      "6x·cos(3x) + x²·sin(3x)"
     ],
     "answer": 1,
     "okMsg": "곱의 미분법 + 연쇄법칙: 2x·sin(3x) + x²·(3 cos(3x))!",
@@ -197,10 +197,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "수치 미분, 기호 미분, 자동 미분(AutoDiff)의 특징 비교로 올바른 것은?",
     "choices": [
-      "수치 미분은 dt 근사 오차가 있고, 기호 미분은 깊은 식에서 수식 팽창이 생기며, 자동 미분은 둘의 단점을 해결한다",
-      "수치 미분은 오차가 0이다",
-      "기호 미분은 항상 자동 미분보다 빠르다",
-      "세 기법은 완전히 같다"
+      "수치 미분은 dt 오차, 기호 미분은 식 팽창이 있고 자동 미분이 이를 해결한다",
+      "수치 미분은 부동소수점 오차가 없으며 기호 미분보다 대규모 신경망에 빠르다",
+      "기호 미분은 깊은 합성함수에서도 수식 길이가 늘어나지 않아 자동 미분보다 빠르다",
+      "세 기법 모두 유한 차분 공식을 내부적으로 호출하므로 정확도와 속도가 동일하다"
     ],
     "answer": 0,
     "okMsg": "자동 미분은 계산 그래프 위에서 정확한 수치 미분값을 효율적으로 계산합니다!",
@@ -210,10 +210,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "기호 적분이 기호 미분보다 컴퓨터로 구현하기 훨씬 어려운 이유는?",
     "choices": [
-      "적분은 미분처럼 단순한 재귀 규칙만으로 안 풀리며, e^(-x²)처럼 초등함수 적분 공식이 아예 없는 경우도 있기 때문",
-      "적분은 정수로만 계산되기 때문",
-      "컴퓨터가 덧셈을 못 해서",
-      "적분은 항상 0이기 때문"
+      "단순 재귀 규칙으로 안 풀리며 e^(-x²)처럼 초등함수 적분이 없는 경우도 있다",
+      "적분은 정수 계수 다항식에서만 정의되어 실수 계수 함수에는 적용할 수 없기 때문이다",
+      "컴퓨터는 무한 합을 처리하지 못해 어떤 함수도 기호적으로 적분할 수 없기 때문이다",
+      "정적분과 달리 부정적분은 상수항 때문에 유일한 도함수가 존재하지 않기 때문이다"
     ],
     "answer": 0,
     "okMsg": "e^(-x²) 같은 함수는 초등함수 원시함수가 없어 결국 수치 적분으로 구해야 합니다!",
@@ -238,8 +238,8 @@ window.QUIZ_POOL = [
     "choices": [
       "Product(Number(n), Power(u, Number(n - 1)))",
       "Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))",
-      "Power(u.derivative('x'), Number(n - 1))",
-      "Sum(Number(n), u.derivative('x'))"
+      "Product(Power(u.derivative('x'), Number(n - 1)), Number(n))",
+      "Sum(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))"
     ],
     "answer": 1,
     "okMsg": "겉미분 n·u^(n-1)에 속미분 u.derivative('x')까지 곱해야 연쇄법칙이 완성됩니다!",

@@ -71,10 +71,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "연속 확률변수 <code>X</code>의 확률밀도함수(PDF) <code>p(x)</code>에 대한 설명으로 <strong>옳은</strong> 것은?",
     "choices": [
-      "p(x)는 항상 0과 1 사이의 값만 갖는다",
-      "특정 한 점 X = a일 확률 P(X = a)는 항상 0이며, 구간 [a, b]의 확률은 적분 ∫_a^b p(x) dx로 구한다",
-      "p(x)는 음수가 될 수 있다",
-      "전체 구간 적분 ∫ p(x) dx는 무한대이다"
+      "밀도함수 p(x)의 값은 어떤 구간에서든 0과 1 사이를 넘을 수 없다",
+      "한 점의 확률 P(X = a)는 0이며 구간 확률은 ∫_a^b p(x) dx로 구한다",
+      "연속 분포의 기울기에 따라 특정 구간에서는 p(x)가 음수 값을 가질 수 있다",
+      "실수 전체 구간에 대해 확률밀도함수를 적분한 ∫ p(x) dx 값은 무한대로 발산한다"
     ],
     "answer": 1,
     "okMsg": "연속 분포에서 점 하나의 확률은 0이고, PDF는 밀도이므로 1보다 클 수 있으며 전체 적분이 1입니다!",
@@ -87,7 +87,7 @@ window.QUIZ_POOL = [
       "합의 법칙(Sum Rule / 주변화)",
       "곱의 법칙(Product Rule)",
       "연쇄법칙(Chain Rule)",
-      "대수의 법칙"
+      "큰 수의 법칙(LLN)"
     ],
     "answer": 0,
     "okMsg": "p(x) = ∑_y p(x, y)처럼 원치 않는 변수를 합산·적분해 소거하는 것이 합의 법칙(주변화)입니다!",
@@ -188,10 +188,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "두 이산 확률변수 <code>X, Y</code>가 서로 <strong>통계적으로 독립(Independent)</strong>일 때, 곱의 법칙 <code>p(x, y) = p(y | x)p(x)</code>가 단순화되는 조건으로 항상 옳은 것은?",
     "choices": [
-      "p(x, y) = p(x) + p(y)",
+      "p(x, y) = p(x) + p(y) (주변확률의 단순 합)",
       "p(x, y) = p(x) · p(y) (즉 p(y | x) = p(y))",
-      "p(x, y) = 0",
-      "p(y | x) = 1"
+      "p(x, y) = 0 (두 사건이 서로 배반이라 동시 발생 불가)",
+      "p(y | x) = 1 (x가 관측되면 y가 확정적으로 발생)"
     ],
     "answer": 1,
     "okMsg": "독립이면 x를 알아도 y의 분포가 변하지 않아 p(y | x) = p(y), 따라서 p(x, y) = p(x)·p(y)!",

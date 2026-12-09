@@ -175,10 +175,10 @@
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
     "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",
@@ -189,10 +189,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
     "choices": [
-      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
-      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
-      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
-      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+      "aveque = 0.4, avgwt = 2.0",
+      "aveque = 2.0, avgwt = 0.4",
+      "aveque = 4.0, avgwt = 0.5",
+      "aveque = 0.2, avgwt = 5.0"
     ],
     "answer": 0,
     "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
@@ -203,10 +203,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
     "choices": [
-      "<code>L_q = λ · W_q</code>",
-      "<code>L_q = λ / W_q</code>",
-      "<code>W_q = λ · L_q</code>",
-      "<code>L_q = λ + W_q</code>"
+      "L_q = λ · W_q",
+      "L_q = λ / W_q",
+      "W_q = λ · L_q",
+      "L_q = λ + W_q"
     ],
     "answer": 0,
     "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
@@ -215,12 +215,12 @@
   },
   {
     "source": "2018-2 기말 기출 (47번)",
-    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i < 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
+    "stemHtml": "복수창구 대기행렬 알고리즘에서 2개 창구 루프(<code>while(i &lt; 2)</code>)가 끝난 직후, 바깥 루프 끝 빈칸에 들어갈 누적 대기열 갱신 문장은?",
     "choices": [
-      "<code>totque = totarr + tpump(i)</code>",
-      "<code>totque = totque + totarr</code>",
-      "<code>totque = totque + tstep</code>",
-      "<code>totque = totque + queue</code>"
+      "totque = totarr + tpump(i)",
+      "totque = totque + totarr",
+      "totque = totque + tstep",
+      "totque = totque + queue"
     ],
     "answer": 3,
     "okMsg": "모든 창구 배정 후 남은 대기자 queue를 totque에 누적!",

@@ -144,10 +144,10 @@
     "source": "2017-2 기말 기출 (46번)",
     "stemHtml": "단일 창구 대기행렬 시뮬레이션에서 <strong>평균 대기행렬의 길이(<code>aveque</code>)</strong>를 구하는 공식으로 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 3,
     "okMsg": "평균 대기행렬 길이 = 누적 대기열(totque) / 총 시간 스텝 수(tlimit / tstep)!",
@@ -158,10 +158,10 @@
     "source": "2019-2 기말 기출 (49번)",
     "stemHtml": "대기행렬 시뮬레이션 코드에서 <strong>평균 대기행렬 길이</strong>를 저장하는 변수는?",
     "choices": [
-      "<code>aveque</code>",
-      "<code>queue</code>",
-      "<code>prarr</code>",
-      "<code>tpump</code>"
+      "aveque",
+      "queue",
+      "prarr",
+      "tpump"
     ],
     "answer": 0,
     "okMsg": "aveque = average queue length!",
@@ -172,10 +172,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "단일 창구 시뮬레이션에서 <code>tlimit = 100</code>, <code>tstep = 1</code>, <code>totque = 40</code>, <code>totarr = 20</code>일 때, <code>aveque</code>와 <code>avgwt</code>는 각각 얼마인가?",
     "choices": [
-      "<code>aveque = 0.4</code>, <code>avgwt = 2.0</code>",
-      "<code>aveque = 2.0</code>, <code>avgwt = 0.4</code>",
-      "<code>aveque = 4.0</code>, <code>avgwt = 0.5</code>",
-      "<code>aveque = 0.2</code>, <code>avgwt = 5.0</code>"
+      "aveque = 0.4, avgwt = 2.0",
+      "aveque = 2.0, avgwt = 0.4",
+      "aveque = 4.0, avgwt = 0.5",
+      "aveque = 0.2, avgwt = 5.0"
     ],
     "answer": 0,
     "okMsg": "aveque = 40/100 = 0.4명, avgwt = 40/20 = 2.0분!",
@@ -186,10 +186,10 @@
     "source": "5강 핵심 예상",
     "stemHtml": "대기행렬 시스템에서 리틀의 법칙(Little's Law)에 해당하는 평균 대기열 길이 <code>L_q</code>, 도착률 <code>λ</code>, 평균 대기시간 <code>W_q</code>의 관계는?",
     "choices": [
-      "<code>L_q = λ · W_q</code>",
-      "<code>L_q = λ / W_q</code>",
-      "<code>W_q = λ · L_q</code>",
-      "<code>L_q = λ + W_q</code>"
+      "L_q = λ · W_q",
+      "L_q = λ / W_q",
+      "W_q = λ · L_q",
+      "L_q = λ + W_q"
     ],
     "answer": 0,
     "okMsg": "L = λW! (aveque = (totarr/tlimit) × (totque/totarr) = totque/tlimit!)",
@@ -200,10 +200,10 @@
     "source": "[상·심화] EP.05 심화",
     "stemHtml": "빈 시스템(초기 고객 0명, 유휴 상태)에서 출발하는 단일 창구 시뮬레이션을 매우 짧은 시간(<code>tlimit</code> 작음)만 실행해 정상상태 평균 대기열 <code>aveque</code>를 추정할 때 나타나는 대표적 편향과 해결책은?",
     "choices": [
-      "초기 상태는 짧은 실행에서도 평균에 전혀 영향을 주지 않는다.",
-      "초기 빈 상태의 영향으로 정상상태보다 항상 과대추정되므로, 실행 시간을 최대한 줄여야 한다.",
-      "초기 빈 상태의 영향(과도상태 편향)으로 정상상태보다 과소추정되므로, 워밍업(Warm-up) 구간을 제거하거나 실행 시간을 충분히 늘려야 한다.",
-      "시드를 0으로 바꾸면 과도상태가 즉시 사라진다."
+      "초기 빈 상태는 짧은 실행에서도 통계에 영향을 주지 않으므로 추가 조치가 필요 없다.",
+      "초기 빈 상태 영향으로 정상상태보다 과대 추정되므로 실행 시간 tlimit을 더 줄여야 한다.",
+      "초기 과도상태 편향으로 과소 추정되므로 워밍업 구간을 제거하거나 실행 시간을 늘려야 한다.",
+      "난수 시드를 0으로 초기화해 반복 실행하면 초기 과도상태 편향이 자동으로 상쇄된다."
     ],
     "answer": 2,
     "okMsg": "빈 시스템에서 시작하면 초반의 낮은 혼잡도가 평균을 끌어내리므로 워밍업 구간 제거가 필요합니다!",
@@ -213,10 +213,10 @@
     "source": "[하·이론] EP.11 보강",
     "stemHtml": "충분히 오래 실행된 정상 상태 단일 창구 이산사건 시뮬레이션에서 <code>report</code>가 출력한 평균 대기열 길이 <code>aveque</code>, 평균 대기시간 <code>avgwt</code>, 평균 도착률 <code>λ = 1/marrvt</code> 사이에 근사적으로 성립하는 법칙은?",
     "choices": [
-      "<code>aveque ≈ λ + avgwt</code>",
-      "<code>aveque ≈ avgwt / λ</code>",
-      "<code>aveque ≈ λ · avgwt</code> (리틀의 법칙)",
-      "<code>aveque ≈ λ² · avgwt</code>"
+      "aveque ≈ λ + avgwt",
+      "aveque ≈ avgwt / λ",
+      "aveque ≈ λ · avgwt (리틀의 법칙)",
+      "aveque ≈ λ² · avgwt"
     ],
     "answer": 2,
     "okMsg": "리틀의 법칙 L_q = λ · W_q! 시뮬레이션 결과의 내부 정합성 검증에도 널리 쓰입니다!",
@@ -225,7 +225,7 @@
   },
   {
     "source": "[워크북·코드] 7강 추적",
-    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?<pre class=\"code-snippet\">double aveque = (double)totque / tlimit;</pre>",
+    "stemHtml": "단일/다중 주유소 시뮬레이션 종료 보고서 코드에서 <code>tlimit = 240</code>분, 누적 대기행렬 합 <code>totque = 360</code>(대·분)일 때 <code>aveque</code>의 값과 물리적 의미로 옳은 것은?&lt;pre class=\"code-snippet\"&gt;double aveque = (double)totque / tlimit;&lt;/pre&gt;",
     "choices": [
       "0.67 — 주유소 창구의 평균 유휴 비율",
       "1.50 — 고객 1명이 주유하는 평균 봉사시간(분)",
@@ -241,10 +241,10 @@
     "source": "[중·응용] EP.18 응용",
     "stemHtml": "단일 창구 시뮬레이션을 <code>T = 1,000분</code> 동안 수행해 총 <code>200명</code>의 고객을 처리한 결과, 누적 대기열 면적 <code>totque = 600</code>(명·분), 누적 창구 가동 시간 <code>totbusy = 750</code>(분)을 얻었다. 평균 대기열 길이(<code>aveque</code>), 창구 이용률(<code>util</code>), 그리고 리틀의 법칙으로 산출한 평균 대기시간(<code>avgwt</code>)은?",
     "choices": [
-      "<code>aveque = 0.6명, util = 75%, avgwt = 3.0분</code>",
-      "<code>aveque = 0.6명, util = 75%, avgwt = 1.2분</code>",
-      "<code>aveque = 3.0명, util = 75%, avgwt = 0.6분</code>",
-      "<code>aveque = 0.6명, util = 60%, avgwt = 3.0분</code>"
+      "aveque = 0.6명, util = 75%, avgwt = 3.0분",
+      "aveque = 0.6명, util = 75%, avgwt = 1.2분",
+      "aveque = 3.0명, util = 75%, avgwt = 0.6분",
+      "aveque = 0.6명, util = 60%, avgwt = 3.0분"
     ],
     "answer": 0,
     "okMsg": "aveque = 600/1000 = 0.6, util = 750/1000 = 75%, λ = 200/1000 = 0.2 → avgwt = 0.6/0.2 = 3.0분!",
@@ -255,10 +255,10 @@
     "source": "2017-2 / 2018-2 / 2019-2 기말 기출 (47/48/50번)",
     "stemHtml": "대기행렬 시뮬레이션에서 <strong>평균 대기시간(<code>avgwt</code>)</strong>을 구하는 공식으로 가장 적당한 것은?",
     "choices": [
-      "<code>totque / totarr</code>",
-      "<code>totque / arrive</code>",
-      "<code>totque / queue</code>",
-      "<code>totque / (tlimit / tstep)</code>"
+      "totque / totarr",
+      "totque / arrive",
+      "totque / queue",
+      "totque / (tlimit / tstep)"
     ],
     "answer": 0,
     "okMsg": "평균 대기시간 = 총 대기시간 누적(totque) / 총 도착 고객 수(totarr)!",

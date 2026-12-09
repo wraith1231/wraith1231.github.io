@@ -118,10 +118,10 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "실무 시뮬레이션용 선형합동법 생성기에서 법(Modulus) <code>m</code>을 <code>2^31 - 1</code>처럼 매우 큰 값으로 설정하는 주된 이유는?",
     "choices": [
-      "<code>m</code>이 클수록 시드 <code>X_0</code>를 입력하지 않아도 되기 때문이다.",
-      "<code>m</code>이 클수록 <code>U_i = X_i / m</code>의 값이 1보다 커지기 때문이다.",
-      "<code>m</code>이 작으면 중앙이승법으로 자동 전환되기 때문이다.",
-      "최대 주기가 <code>m</code> 이하로 제한되므로, 시뮬레이션 도중 난수열이 반복되지 않도록 충분히 긴 주기와 높은 해상도를 확보하기 위해서이다."
+      "법 m을 충분히 크게 잡으면 초기 시드 X_0를 별도로 입력하지 않아도 난수가 자동 생성되기 때문이다.",
+      "법 m이 클수록 정규화된 난수 U_i = X_i / m의 값 범위가 1 이상으로 확장되어 정밀도가 높아지기 때문이다.",
+      "법 m을 작은 소수로 설정하면 선형합동법이 폰 노이만의 중앙이승법으로 자동 전환되어 주기가 짧아지기 때문이다.",
+      "최대 주기가 m 이하로 제한되므로 난수 반복을 막고 긴 주기와 높은 해상도를 확보하기 위해서다."
     ],
     "answer": 3,
     "okMsg": "LCG의 주기는 최대 m이므로, 긴 주기와 촘촘한 [0,1) 구간 분할을 위해 m을 매우 크게 잡습니다!",
@@ -158,10 +158,10 @@
     "source": "11강 핵심 예상",
     "stemHtml": "선형 합동법 <code>X_i = (aX_{i-1} + c) mod m</code>에서 이론상 얻을 수 있는 <strong>최대 주기</strong>는?",
     "choices": [
-      "<code>m</code>",
-      "<code>a</code>",
-      "<code>c</code>",
-      "<code>X_0</code>"
+      "m",
+      "a",
+      "c",
+      "X_0"
     ],
     "answer": 0,
     "okMsg": "mod m의 나머지는 0 ~ m-1까지 최대 m개이므로 이론상 최대 주기는 m!",
@@ -171,10 +171,10 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "선형합동법(LCG) 점화식 <code>X_i = (a X_{i-1} + c) mod m</code>에서 각 기호의 명칭이 바르게 연결된 것은?",
     "choices": [
-      "<code>a</code>: 법(Modulus), <code>c</code>: 승수(Multiplier), <code>m</code>: 증분(Increment)",
-      "<code>a</code>: 증분(Increment), <code>c</code>: 초기값(Seed), <code>m</code>: 주기(Period)",
-      "<code>a</code>: 승수(Multiplier), <code>c</code>: 증분(Increment), <code>m</code>: 법(Modulus)",
-      "<code>a</code>: 초기값(Seed), <code>c</code>: 법(Modulus), <code>m</code>: 승수(Multiplier)"
+      "a: 법(Modulus), c: 승수(Multiplier), m: 증분(Increment)",
+      "a: 증분(Increment), c: 초기값(Seed), m: 주기(Period)",
+      "a: 승수(Multiplier), c: 증분(Increment), m: 법(Modulus)",
+      "a: 초기값(Seed), c: 법(Modulus), m: 승수(Multiplier)"
     ],
     "answer": 2,
     "okMsg": "a = 승수(multiplier), c = 증분(increment), m = 법(modulus), X_0 = 초기값(seed)!",
@@ -185,9 +185,9 @@
     "source": "[하·이론] EP.13 보강",
     "stemHtml": "증분 <code>c = 0</code>인 <strong>승산식 합동법</strong> <code>X_i = (a X_{i-1}) mod m</code>에서 초기값 <code>X_0 = 0</code>을 절대 사용하면 안 되는 이유는?",
     "choices": [
-      "<code>X_1 = X_2 = … = 0</code>이 되어 0만 영구히 반복 출력된다.",
+      "X_1 = X_2 = … = 0이 되어 0만 영구히 반복 출력된다.",
       "나눗셈 0 오류가 발생해 프로그램이 즉시 강제 종료된다.",
-      "주기가 <code>m + 1</code>로 초과되어 오버플로가 난다.",
+      "주기가 m + 1로 초과되어 오버플로가 난다.",
       "음수 난수가 교대로 출력된다."
     ],
     "answer": 0,
@@ -198,10 +198,10 @@
     "source": "[중·응용] EP.13 응용",
     "stemHtml": "혼합합동법 <code>X_i = (5 X_{i-1} + 1) mod 8</code>에서 초기값 <code>X_0 = 3</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기(Period)는?",
     "choices": [
-      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 8",
-      "<code>X_1 = 0, X_2 = 1, X_3 = 6</code>, 주기 = 4",
-      "<code>X_1 = 2, X_2 = 3, X_3 = 0</code>, 주기 = 2",
-      "<code>X_1 = 7, X_2 = 4, X_3 = 5</code>, 주기 = 8"
+      "X_1 = 0, X_2 = 1, X_3 = 6, 주기 = 8",
+      "X_1 = 0, X_2 = 1, X_3 = 6, 주기 = 4",
+      "X_1 = 2, X_2 = 3, X_3 = 0, 주기 = 2",
+      "X_1 = 7, X_2 = 4, X_3 = 5, 주기 = 8"
     ],
     "answer": 0,
     "okMsg": "3 → 0 → 1 → 6 → 7 → 4 → 5 → 2 → 3! 0~7이 모두 한 번씩 나타나므로 최대 주기 8입니다!",
@@ -212,10 +212,10 @@
     "source": "[중·응용] EP.13 응용",
     "stemHtml": "승산합동법 <code>X_i = (3 X_{i-1}) mod 7</code>에서 초기값 <code>X_0 = 2</code>일 때, <code>X_1, X_2, X_3</code>의 값과 이 수열의 주기는?",
     "choices": [
-      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 7",
-      "<code>X_1 = 5, X_2 = 1, X_3 = 3</code>, 주기 = 6",
-      "<code>X_1 = 6, X_2 = 4, X_3 = 5</code>, 주기 = 6",
-      "<code>X_1 = 6, X_2 = 2, X_3 = 6</code>, 주기 = 2"
+      "X_1 = 6, X_2 = 4, X_3 = 5, 주기 = 7",
+      "X_1 = 5, X_2 = 1, X_3 = 3, 주기 = 6",
+      "X_1 = 6, X_2 = 4, X_3 = 5, 주기 = 6",
+      "X_1 = 6, X_2 = 2, X_3 = 6, 주기 = 2"
     ],
     "answer": 2,
     "okMsg": "2 → 6 → 4 → 5 → 1 → 3 → 2! 0을 제외한 6개 정수를 모두 순환하므로 주기 = 6(m-1)!",
@@ -226,10 +226,10 @@
     "source": "[상·심화] EP.13 심화",
     "stemHtml": "<strong>Hull-Dobell 정리</strong>에 따르면 혼합합동법 <code>X_i = (a X_{i-1} + c) mod m</code>이 최대 주기 <code>m</code>을 갖기 위해서는 ① <code>gcd(c, m) = 1</code>, ② <code>m</code>의 모든 소인수 <code>p</code>가 <code>a - 1</code>을 나눔, ③ <code>4 | m</code>이면 <code>4 | (a - 1)</code>을 모두 만족해야 한다. 다음 중 <strong>최대 주기 <code>m</code>을 달성하는</strong> 생성기는?",
     "choices": [
-      "<code>X_i = (5 X_{i-1} + 2) mod 16</code>",
-      "<code>X_i = (3 X_{i-1} + 5) mod 16</code>",
-      "<code>X_i = (6 X_{i-1} + 7) mod 15</code>",
-      "<code>X_i = (9 X_{i-1} + 5) mod 16</code>"
+      "X_i = (5 X_{i-1} + 2) mod 16",
+      "X_i = (3 X_{i-1} + 5) mod 16",
+      "X_i = (6 X_{i-1} + 7) mod 15",
+      "X_i = (9 X_{i-1} + 5) mod 16"
     ],
     "answer": 3,
     "okMsg": "9X + 5 (mod 16): gcd(5,16)=1, 2|(9-1), 4|(9-1) 세 조건을 모두 만족해 주기 16 달성!",
