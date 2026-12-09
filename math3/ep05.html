@@ -58,6 +58,21 @@
           <li><strong>직교보공간(Orthogonal Complement, <code>U⊥</code>)</strong>: 부분공간 <code>U</code>의 모든 벡터와 직교하는 벡터들의 집합. 항상 <code>dim(U) + dim(U⊥) = dim(V)</code>.</li>
           <li><strong>함수의 내적</strong>: 연속 함수 공간에서 <code>⟨u, v⟩ = ∫<sub>a</sub><sup>b</sup> u(x)v(x) dx</code>로 내적을 정의하며, 적분이 0이면 두 함수는 서로 직교한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>그람-슈미트(Gram-Schmidt) 정규직교화</strong>를 바닥부터 구현해 임의의 선형독립 벡터 3개를 정규직교기저로 바꿔 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>u_k = v_k - Σ (v_k·e_j) e_j</code> 후 단위화 <code>e_k = u_k / ||u_k||</code></li>
+            <li>결과 행렬 <code>Q</code>에 대해 <code>Q^T Q == I</code>(직교성·단위길이) 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>np.allclose(Q.T @ Q, np.eye(3))</code>가 <code>True</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for v in vs:
+  u = v - sum(np.dot(v, e)*e for e in basis)
+  basis.append(u / np.linalg.norm(u))</pre>
+          </details>
+        </div>
       </details>
     </article>
 

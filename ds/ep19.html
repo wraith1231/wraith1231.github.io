@@ -301,6 +301,20 @@
 · 적재 밀도 (α) : α = n / (b · s) ≤ 1   (n: 저장 자료 수, b: 버킷 수, s: 버킷당 슬롯 수)
 · 충돌과 동거자 : 서로 다른 키가 같은 버킷 주소로 해싱 → 충돌(collision), 그 키들 → 동거자(synonym)
 · 오버플로 해결 : 선형·이차 조사 · 이중 해싱 (개방 조사법) / 연결 리스트로 연결 (체이닝)</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 제산 해시 함수 <code>h(k) = k % M</code> 기반 <strong>선형 조사법(Open Addressing)</strong>과 <strong>체이닝(Chaining)</strong> 해시 테이블을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>크기 <code>M=11</code> 테이블에 키 8개를 삽입하며 충돌 횟수와 평균 탐색 길이 측정</li>
+            <li>선형 조사법에서 1차 군집화(Primary Clustering)가 발생하는 위치를 출력으로 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 충돌이 발생한 키들도 삽입 후 100% 정상 검색되고, 체이닝과 선형 조사법의 동작 차이를 설명할 수 있으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Linear Probing: idx = (h(k) + step) % M
+# Chaining: table[h(k)].append(k)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

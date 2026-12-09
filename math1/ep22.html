@@ -107,6 +107,20 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>시그마(Σ)의 선형성</strong>과 <strong>3대 함정(곱·나눗셈·제곱은 Σ 분리 불가)</strong>을 반례로 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>Σ(2k + 3) == 2·Σk + 3n</code> 성립 확인</li>
+            <li><code>Σ(a_k * b_k) != (Σa_k)*(Σb_k)</code>와 <code>Σ(a_k²) != (Σa_k)²</code>를 작은 배열로 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 선형성은 <code>True</code>, 곱·제곱 분리는 반례 숫자가 뚜렷하게 다르게 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>a, b = [1, 2, 3], [4, 5, 6]
+print(sum(x*y for x,y in zip(a,b)), sum(a)*sum(b))  # 32 != 90</pre>
+          </details>
+        </div>
       </div>
     </details>
 

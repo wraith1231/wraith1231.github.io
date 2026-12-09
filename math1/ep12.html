@@ -102,6 +102,19 @@
   <li><strong>세 점이 일직선 위에 있을 조건</strong>: 두 점씩 짝지어 구한 기울기가 서로 같다.</li>
   <li><strong>점과 직선 사이의 거리</strong>: 점 <code>(x₁, y₁)</code>에서 직선 <code>ax + by + c = 0</code>까지의 최단 수직 거리는 <strong><code>d = |ax₁ + by₁ + c| / √(a² + b²)</code></strong>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 점 <code>(x0, y0)</code>에서 직선 <code>ax + by + c = 0</code>까지의 <strong>수직 거리 공식</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>dist = abs(a*x0 + b*y0 + c) / math.hypot(a, b)</code> 작성</li>
+            <li>두 직선이 평행(<code>a1*b2 == a2*b1</code>)하거나 수직(<code>a1*a2 + b1*b2 == 0</code>)인지 판별하는 함수 추가</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 원점 <code>(0,0)</code>에서 직선 <code>3x + 4y - 10 = 0</code>까지의 거리가 정확히 <code>2.0</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>d = abs(a*x0 + b*y0 + c) / math.hypot(a, b)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

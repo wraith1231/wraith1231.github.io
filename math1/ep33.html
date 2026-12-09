@@ -100,6 +100,19 @@
   <li><strong>필수 암기 결과</strong>: <code>∫ ln x dx = x ln x - x + C</code> (<code>1 × ln x</code>로 보고 부분적분).</li>
   <li><strong>순환 부분적분</strong>: <code>∫ e<sup>ax</sup> sin bx dx</code> 꼴은 부분적분을 2회 적용해 원래 식 <code>I</code>가 다시 나타나면 좌변으로 이항해 푼다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 손계산 & 수치 검산</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>부분적분(로다삼지)</strong>으로 <code>∫_0^1 x·e^x dx</code>와 <code>∫_1^e ln(x) dx</code>를 손으로 풀고 수치 적분으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>u = x, dv = e^x dx</code> 선택 → <code>[x e^x]_0^1 - ∫_0^1 e^x dx = 1</code> 유도</li>
+            <li><code>∫ ln x dx = x ln x - x + C</code>를 <code>[1, e]</code>에 대입해 <code>1</code>이 나옴을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 두 정적분 모두 손계산 결과 <code>1.0</code>이 수치 적분과 소수점 4자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># ∫ u dv = uv - ∫ v du</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -102,6 +102,20 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 원의 일반형 <code>x² + y² + Ax + By + C = 0</code>을 <strong>표준형 중심·반지름</strong>으로 바꾸고, 두 원의 위치관계(외접·내접·교차·분리)를 판별해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>중심 <code>(-A/2, -B/2)</code>, 반지름 <code>sqrt((A/2)²+(B/2)²-C)</code> 계산</li>
+            <li>두 중심 거리 <code>d</code>와 <code>r1+r2</code>, <code>|r1-r2|</code>를 비교해 6가지 위치관계 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(0,0,r=3)</code>과 <code>(5,0,r=2)</code>가 정확히 <code>외접(d == r1+r2)</code>으로 판별되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>d = math.hypot(x2-x1, y2-y1)
+if abs(d - (r1+r2)) &lt; 1e-9: print(&#x27;외접&#x27;)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

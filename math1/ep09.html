@@ -114,6 +114,20 @@
     <br><strong><code>x = (-b ± √(b² - 4ac)) / (2a)</code></strong></li>
   <li><strong>부호 실수 주의</strong>: <code>b</code>나 <code>c</code>가 음수일 때 <code>-b</code>와 <code>-4ac</code>의 부호가 플러스로 뒤집히는 것을 괄호로 반드시 확인하자. 예: <code>x² - x - 1 = 0</code>에서 <code>b = -1, c = -1</code> → <code>x = (1 ± √5) / 2</code>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이차방정식 <code>ax² + bx + c = 0</code>의 <strong>판별식 <code>D = b² - 4ac</code></strong>에 따라 서로 다른 두 실근·중근·허근을 분기 출력하는 풀이기를 만들어 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>D > 0, D == 0, D < 0</code> 3가지 경우 분기 처리 (<code>cmath.sqrt</code>로 허근까지 지원)</li>
+            <li>구한 두 근 <code>x1, x2</code>가 <code>x1 + x2 == -b/a</code>, <code>x1 * x2 == c/a</code>를 만족하는지 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x² - 5x + 6 = 0 → (3, 2)</code>, <code>x² + 1 = 0 → (±1j)</code>가 정확히 출력되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>import cmath
+D = b*b - 4*a*c; r1 = (-b + cmath.sqrt(D))/(2*a); r2 = (-b - cmath.sqrt(D))/(2*a)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -269,6 +269,20 @@
           <li><strong>객체지향 3대 특성</strong>: <strong>캡슐화</strong>(정보 은닉), <strong>상속</strong>(재사용과 계층 확장), <strong>다형성</strong>(오버로딩, 제네릭/템플릿, 오버라이딩+동적 바인딩).</li>
           <li><strong>C++ vs Java</strong>: C++은 스택/힙 할당, 생성자·소멸자, 다중 상속, <code>virtual</code> 동적 바인딩. Java는 <strong>모든 객체 힙 할당</strong>, <strong>가비지 컬렉션(GC)</strong> 자동 회수, 인터페이스 다중 구현.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>추상 자료형(ADT) BankAccount</strong>를 구현해 캡슐화·상속·다형성(오버라이딩)을 코드로 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>비공개 잔액 <code>__balance</code>와 메서드 <code>deposit/withdraw</code>로 캡슐화 구현</li>
+            <li><code>SavingsAccount(BankAccount)</code>가 <code>withdraw</code>를 오버라이딩해 다형적 리스트 순회 시 각자 규칙대로 동작하게 구현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 동일한 <code>acc.withdraw(100)</code> 호출이 객체 타입에 따라 다르게 동작(동적 바인딩)하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for acc in [BankAccount(500), SavingsAccount(500)]:
+    acc.withdraw(100)  # 다형성</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -89,6 +89,20 @@
   <li><strong>쌍곡선</strong> (<code>x²/a² - y²/b² = ±1</code>): 두 초점까지 <strong>거리의 차</strong>가 일정. 초점 <code>c² = a² + b²</code>. <strong>점근선 = <code>y = ±(b/a)x</code></strong>.</li>
   <li><strong>포물선</strong> (<code>y² = ax</code>): 한 초점과 한 정직선(준선)까지의 거리가 같은 점들의 자취. 빛·전파를 초점으로 모으는 반사경 원리에 쓰인다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>타원(<code>x²/a² + y²/b² = 1</code>)</strong>과 <strong>쌍곡선(<code>x²/a² - y²/b² = 1</code>)</strong>의 초점 거리 <code>c</code>와 이심률 <code>e = c/a</code>를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>타원: <code>c = sqrt(a² - b²)</code> (<code>0 < e < 1</code>), 쌍곡선: <code>c = sqrt(a² + b²)</code> (<code>e > 1</code>) 및 점근선 기울기 <code>±b/a</code> 출력</li>
+            <li>타원 위의 점 <code>(a cos t, b sin t)</code>에서 두 초점까지 거리 합이 항상 <code>2a</code>임을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>a=5, b=3</code> 타원에서 <code>c=4</code>, 임의의 점 10곳의 초점 거리 합이 전부 <code>10.0</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>c = math.sqrt(a**2 - b**2)  # 타원
+# 거리 합: hypot(x-c, y) + hypot(x+c, y) == 2*a</pre>
+          </details>
+        </div>
       </div>
     </details>
 

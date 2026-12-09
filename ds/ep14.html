@@ -315,6 +315,21 @@
 · B+ 트리      : 잎(단말) 노드들을 순차적으로 연결하는 포인터 집합이 존재
 · B* 트리      : 노드 분할을 줄이기 위해 각 노드가 약 2/3 이상 채워지도록 유지
 · 레드-블랙 트리: 2-3-4 트리를 이진 트리 형태로 나타낸 균형 이진 탐색 트리</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>AVL 트리의 균형 인수(BF = h_L - h_R)</strong> 계산과 <strong>LL(우회전)·RR(좌회전)</strong> 단일 회전 함수를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>노드 높이 갱신 및 <code>bf(node) = height(L) - height(R)</code> 계산</li>
+            <li><code>10 → 20 → 30</code> 순서 삽입(편향 발생) 시 RR 좌회전으로 루트가 <code>20</code>이 되며 균형 복구 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 편향 입력 <code>[10, 20, 30]</code> 삽입 후 루트가 <code>20</code>, 좌 <code>10</code>, 우 <code>30</code>, 모든 노드 <code>|BF| ≤ 1</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def rotate_left(x):
+    y = x.right; x.right = y.left; y.left = x
+    # update heights of x, y; return y</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -310,6 +310,23 @@
           <li><strong>하향식 구문 분석 (Top-Down · LL)</strong>: 루트(시작 기호)에서 단말로 내려오며 <strong>좌측 유도</strong>를 구성한다. <strong>좌순환(<code>A → Aα</code>)</strong>이 있으면 무한 루프에 빠지므로 반드시 제거해야 한다.</li>
           <li><strong>상향식 구문 분석 (Bottom-Up · LR)</strong>: 단말에서 루트로 올라가며 <strong>우측 유도의 역순</strong>을 구성한다. <strong>이동(Shift)</strong>과 <strong>환원(Reduce)</strong>을 반복하며 좌순환도 처리 가능하다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 좌순환을 제거한 문법으로 <strong>LL(1) 재귀 하강 파서(Recursive Descent Parser)</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>parse_expr()</code>, <code>parse_term()</code>, <code>parse_factor()</code> 3개 함수로 <code>+, -, *, /, ()</code> 수식 파싱</li>
+            <li>좌순환 <code>E → E + T</code>를 그대로 재귀로 짜면 무한 재귀(StackOverflow)가 남을 확인하고 반복문(EBNF)으로 해결</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>'(2 + 3) * (10 - 4) / 2'</code> 입력 시 정확히 <code>15.0</code>을 반환하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def parse_expr():
+    val = parse_term()
+    while peek() in (&#x27;+&#x27;, &#x27;-&#x27;):
+        op = consume(); val = val + parse_term() if op == &#x27;+&#x27; else val - parse_term()
+    return val</pre>
+          </details>
+        </div>
       </div>
     </details>
 

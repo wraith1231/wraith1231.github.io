@@ -82,6 +82,20 @@
     (2) <strong>행 관점</strong>: 행렬의 각 가로 행(Row)과 입력 벡터 <code>v</code>의 <strong>내적(<code>dot</code>)</strong>을 차례로 쌓은 결과.</li>
   <li><strong>코드 구현</strong>: <code>def multiply_matrix_vector(matrix, vector): return tuple(dot(row, vector) for row in matrix)</code>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>행렬-벡터 곱 <code>mat_vec(A, v)</code></strong>을 ‘행과 내적 관점’과 ‘열벡터 선형결합 관점’ 두 가지로 각각 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>관점 1: 각 행과 <code>v</code>의 내적 리스트</li>
+            <li>관점 2: <code>A</code>의 각 열에 <code>v[j]</code>를 곱해 모두 더하기(기저벡터 변환 조합)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 임의의 <code>3×3</code> 행렬과 벡터에서 두 관점의 결과가 완전히 동일하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># 관점1: tuple(dot(row, v) for row in A)
+# 관점2: add(*(scale(c, col) for c, col in zip(v, zip(*A))))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

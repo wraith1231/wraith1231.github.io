@@ -265,6 +265,19 @@
           <li><strong>논리형(선언형) 패러다임</strong>: 1차 술어 논리 기반. 해결 절차 대신 사실과 규칙(What)을 선언하면 추론 엔진이 해를 탐색(Prolog).</li>
           <li><strong>객체지향 패러다임</strong>: 데이터와 연산을 캡슐화한 객체 간의 메시지 전달, 상속과 다형성으로 시스템을 모델링(Smalltalk, C++, Java).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 같은 문제(‘리스트에서 짝수만 제곱해 합산’)를 <strong>명령형·함수형·객체지향</strong> 3가지 패러다임으로 각각 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>명령형: <code>for</code> 루프 + 가변 누적 변수 사용</li>
+            <li>함수형: <code>sum(map(..., filter(...)))</code>(상태 변경 없음), 객체지향: <code>EvenSquareSummer</code> 클래스 메서드 구현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 입력 <code>[1, 2, 3, 4, 5, 6]</code>에서 세 패러다임 모두 <code>56</code>을 반환하고 각 스타일의 장단점을 1줄씩 적으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># 함수형: sum(map(lambda x: x*x, filter(lambda x: x%2==0, nums)))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

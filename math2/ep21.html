@@ -82,6 +82,20 @@
   <li><strong>현실 물리 시뮬레이션</strong>: 고도 차이, 맞바람, 공기 저항이 포함되면 깔끔한 닫힌 공식이 깨지므로, <strong>오일러 시뮬레이터 자체를 사거리 함수 <code>landing_position(θ)</code></strong>로 만들어 최적각을 탐색한다.</li>
   <li><strong>고차원 최적화로의 확장</strong>: 변수가 1개일 때는 전수 조사(격자 탐색)가 가능하지만, 변수가 많아지면 조합이 폭증하므로 다음 화의 <strong>경사 상승법/하강법</strong>이 필수적이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 발사각 <code>θ</code>에 따른 <strong>포물선 사거리 시뮬레이터</strong>를 오일러 방법으로 구현해 공기저항 유무에 따른 최적 발사각을 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>초속 <code>v0=30 m/s</code>, 중력 <code>9.8</code>로 <code>y >= 0</code> 동안 비행해 착지 거리 <code>x</code> 반환</li>
+            <li>공기저항 없음(최적각 <code>45°</code>) vs 공기저항 <code>F_drag = -k·v</code> 적용 시 최적 발사각 변화 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 공기저항 없을 때 <code>45°</code>에서 최대 사거리(약 <code>91.8m</code>), 공기저항이 있으면 최적각이 <code>45°</code>보다 작아지면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>vx, vy = v0*math.cos(th), v0*math.sin(th)
+while y &gt;= 0: vx += (-k*vx)*dt; vy += (-g - k*vy)*dt; x += vx*dt; y += vy*dt</pre>
+          </details>
+        </div>
       </div>
     </details>
 

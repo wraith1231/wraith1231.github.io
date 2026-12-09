@@ -87,6 +87,20 @@
   <li><strong>왜 <code>atan(y/x)</code> 대신 <code>atan2(y, x)</code>인가?</strong>: <code>(-4)/(-3) = (+4)/(+3)</code>처럼 나눗셈을 먼저 하면 <code>x, y</code>의 부호 정보가 사라져 1사분면과 3사분면을 구별하지 못한다. <code>atan2(y, x)</code>는 두 부호를 모두 받아 <code>-π ~ +π</code> 전 방향을 정확히 구분하며 <code>x = 0</code> 오류도 방지한다.</li>
   <li><strong>벡터 집합 회전</strong>: 모든 점 <code>(x, y)</code>를 <code>to_polar → 각도에 φ 더하기 → to_cartesian</code> 파이프라인에 통과시키면 도형 전체를 원하는 각도만큼 회전할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>직교좌표 ↔ 극좌표 변환</strong>과 <strong>벡터 집합 회전(<code>rotate(angle, pts)</code>)</strong>을 <code>math.atan2</code>로 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>to_polar(x, y) -> (r, theta)</code> (<code>atan2(y, x)</code> 사용)와 <code>to_cartesian(r, theta) -> (x, y)</code> 작성</li>
+            <li><code>(-1, -1)</code>에서 <code>atan(y/x)</code>(1사분면 오류)와 <code>atan2(y, x)</code>(3사분면 정상) 차이 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(1, 0)</code>을 <code>90°(π/2)</code> 회전하면 <code>(0, 1)</code>, <code>(-1, -1)</code>의 <code>atan2</code>가 <code>-135°(-3π/4)</code>로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>r, th = math.hypot(x, y), math.atan2(y, x)
+rot = (r*math.cos(th+ang), r*math.sin(th+ang))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

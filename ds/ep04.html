@@ -278,6 +278,20 @@
 3. 다항식(Polynomial) 배열 표현 2가지
    · 방법 1 (모든 차수 저장): 차수 d일 때 d+1개 배열 → 희소 다항식(x^1000 + 1)에서 메모리 극심한 낭비!
    · 방법 2 (0이 아닌 항만 &lt;계수, 지수&gt; 쌍으로 저장): 희소 다항식에 매우 효율적!</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2차원 행렬을 <strong>희소행렬 3원소 표현 <code>(row, col, val)</code></strong>으로 압축하고 <strong>전치 행렬(Transpose)</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>0이 아닌 원소만 추출해 <code>[(rows, cols, nnz), (r, c, v), ...]</code> 리스트 생성</li>
+            <li>행과 열을 맞바꾼 뒤 새 행 번호 기준으로 정렬하는 전치 함수 작성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>5×5</code> 행렬에 0이 아닌 원소 4개만 넣었을 때 전치 후 <code>M[r][c] == T[c][r]</code>가 전부 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>triples = [(r, c, v) for r, row in enumerate(M) for c, v in enumerate(row) if v != 0]
+transposed = sorted((c, r, v) for r, c, v in triples)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

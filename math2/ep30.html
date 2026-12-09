@@ -93,6 +93,19 @@
   <li><strong>[2부 전 범위 총정리 · 3~4막 (EP.13~24)]</strong> 수치 미분(중심 차분·부동소수점 한계) · 수치 적분(리만 합·사다리꼴 공식) · 등속/등가속도 시뮬레이션 · 오일러 방법과 시간 간격 <code>Δt</code> 오차 · 수식 트리(AST) · 기호 미분·자동 미분과 기호 적분 한계 · 벡터장과 역제곱 중력장 · 위치에너지와 그래디언트(<code>F = -∇U</code>) · 포물선 최적화 · 경사 상승법 · 소리 샘플링·정현파 합성 · 푸리에 급수 분해(함수 내적).</li>
   <li><strong>[2부 전 범위 총정리 · 5막 (EP.25~30)]</strong> 선형 회귀·비용함수(MSE)·경사 하강법·데이터 정규화 · 비선형 회귀(지수 감쇠·과소/과적합) · 결정 경계와 선형 분류 · 로지스틱 회귀(시그모이드)와 이진 교차 엔트로피 · 다층 신경망(MLP) 순전파(<code>a = σ(Wa + b)</code>) · 역전파(Backpropagation)와 3부(《Mathematics for Machine Learning》) 직결.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (NumPy · 45분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 수학 2부 완결 복습 겸, <strong>29화 MLP 순전파에 연쇄법칙 역전파</strong>를 붙여 비선형 원형(동심원) 2D 데이터를 분류해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>2D 평면 안쪽 원(클래스 0) vs 바깥 고리(클래스 1) 데이터 200개 생성</li>
+            <li>은닉층 8뉴런 MLP로 2,000 에포크 역전파 학습 후 로지스틱 회귀(선형 경계)와 정확도 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 선형 로지스틱 회귀는 ~50%에 머무는 동심원 데이터를 MLP가 95%+ 정확도로 분류하면 수학 2부 30화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Linear(fail ~50%) vs 2-Layer MLP with Backprop(pass 95%+) on concentric circles</pre>
+          </details>
+        </div>
       </div>
     </details>
 

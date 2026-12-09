@@ -127,6 +127,20 @@
           <li><strong>문자형 상수 (<code>char</code>)</strong>: 한 문자를 기억하며 단일 인용 부호(<code>' '</code>)로 묶는다(이중 인용 부호 <code>" "</code>와 끝의 널 문자 <code>'\0'</code>는 문자열의 특징). 내부적으로 <strong>ASCII 코드 정수값</strong>으로 처리된다.</li>
           <li><strong>ASCII 문자 연산</strong>: <code>'A'</code>는 65, <code>'B'</code>는 66이다. <code>putchar('A' + 2)</code>는 <code>'C'</code>, <code>putchar('K' + 1)</code>은 <code>'L'</code>을 출력한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>sizeof</code>로 기본 자료형 크기를 출력하고 <strong><code>signed char</code> / <code>unsigned char</code> 오버플로</strong>를 직접 재현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>char, short, int, long, float, double</code>의 바이트 크기를 <code>sizeof</code>로 출력</li>
+            <li><code>signed char c = 127; c++;</code>와 <code>unsigned char u = 255; u++;</code>의 결과값 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>signed char</code>는 <code>-128</code>로, <code>unsigned char</code>는 <code>0</code>으로 래핑되는 현상이 출력되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>signed char c = 127; c = c + 1;   // -128
+unsigned char u = 255; u = u + 1; // 0</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -76,6 +76,19 @@
   <li><strong>등가속도 운동</strong>: 가속도 벡터 <code>a</code>가 일정할 때, 속도는 <code>v(t) = v₀ + a·t</code>, 위치는 <code>s(t) = s₀ + v₀·t + (1/2)·a·t²</code>.</li>
   <li><strong>시뮬레이션 루프의 한계와 확장</strong>: 등가속도 공식은 가속도가 상수일 때만 성립한다. 공기 저항이나 난기류처럼 가속도가 매 순간 변하는 현실 세계에서는 다음 화의 <strong>오일러 방법(Euler's Method)</strong>으로 한 걸음씩 수치 적분해야 한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 초기 위치·속도·일정 가속도 벡터로 <strong>2D 등가속도 운동</strong>을 시간 <code>t</code>에 따라 시뮬레이션해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>p(t) = p0 + v0*t + 0.5*a*t²</code> 해석식과 <code>v(t) = v0 + a*t</code> 구현</li>
+            <li><code>t = 0..5</code>초 0.5초 간격으로 위치·속도·속력 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 중력 <code>a=(0, -9.8)</code>, <code>p0=(0, 100), v0=(10, 0)</code>에서 <code>t=4</code>초 위치가 <code>(40.0, 21.6)</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>pos = (p0[0]+v0[0]*t+0.5*a[0]*t*t, p0[1]+v0[1]*t+0.5*a[1]*t*t)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

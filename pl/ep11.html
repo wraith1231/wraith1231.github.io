@@ -275,6 +275,20 @@
           <li><strong>2차원 배열 저장 방식</strong>: <strong>행우선(Row-Major)</strong>은 <strong>열 인덱스가 먼저 증가</strong>(C, Java, Pascal), <strong>열우선(Column-Major)</strong>은 <strong>행 인덱스가 먼저 증가</strong>(Fortran).</li>
           <li><strong>포인터 vs C++ 참조형</strong>: C++ 참조형(<code>int &amp;r = x;</code>)은 기존 변수의 <strong>별명(Alias)</strong>으로, 선언 시 반드시 초기화해야 하며 한 번 바인딩되면 <strong>다른 대상으로 변경할 수 없다</strong>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2차원 배열 <code>A[M][N]</code>의 <strong>행우선(Row-Major) vs 열우선(Column-Major) 메모리 주소 계산기</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>시작 주소 <code>base</code>, 원소 크기 <code>esize</code>, 차원 <code>(M, N)</code>을 받아 <code>A[i][j]</code>의 주소를 두 방식으로 계산</li>
+            <li>하한(lower bound)이 0이 아닌 <code>1..M, 1..N</code>일 때의 일반 공식도 옵션으로 지원</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>base=1000, esize=4, A[4][5]</code>에서 <code>A[2][3]</code>이 행우선 <code>1052</code>, 열우선 <code>1056</code>으로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>row_major = base + (i * N + j) * esize
+col_major = base + (j * M + i) * esize</pre>
+          </details>
+        </div>
       </div>
     </details>
 

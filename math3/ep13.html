@@ -53,6 +53,20 @@
           <li><strong>합의 법칙(Sum Rule / 주변화)</strong>: 결합분포에서 불필요한 변수를 모두 더해(또는 적분해) 제거한다: <code>p(x) = ∑<sub>y</sub> p(x, y)</code> 또는 <code>∫ p(x, y) dy</code>.</li>
           <li><strong>곱의 법칙(Product Rule)</strong>: 결합확률을 조건부확률과 주변확률의 곱으로 분해한다: <code>p(x, y) = p(y | x) p(x) = p(x | y) p(y)</code>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2차원 결합확률분포표 <code>P(X, Y)</code>로부터 <strong>주변확률 <code>P(X), P(Y)</code>·조건부확률 <code>P(X|Y)</code>·독립성 여부</strong>를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>행 합(<code>P(X)</code>), 열 합(<code>P(Y)</code>), 조건부 <code>P(X,Y)/P(Y)</code> 계산</li>
+            <li>모든 <code>(x,y)</code>에서 <code>P(X,Y) == P(X)P(Y)</code>인지 검사해 독립/종속 판정</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 주변확률 합이 <code>1.0</code>, 각 조건부 열 합이 <code>1.0</code>이고 독립/종속 두 표를 정확히 구분하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Px = Pxy.sum(axis=1); Py = Pxy.sum(axis=0)
+is_indep = np.allclose(Pxy, np.outer(Px, Py))</pre>
+          </details>
+        </div>
       </details>
     </article>
 

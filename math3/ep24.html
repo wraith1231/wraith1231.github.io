@@ -52,6 +52,20 @@
           <li><strong>거듭제곱 반복법(Power Iteration)</strong>: 임의의 벡터에 <code>S</code>를 반복 곱하고 정규화해 가장 큰 고윳값의 고유벡터를 빠르게 근사한다.</li>
           <li><strong>확률적 PCA(PPCA)와 잠재변수</strong>: 저차원 잠재변수 <code>z ~ N(0, I)</code>로부터 <code>x = Bz + μ + ε</code>(<code>ε ~ N(0, σ²I)</code>)가 생성된다는 확률 모델. <code>σ² → 0</code> 극한에서 고전 PCA와 일치한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 데이터 수 <code>N=20</code>, 차원 <code>D=500</code>인 <strong>고차원(<code>D ≫ N</code>) 데이터</strong>에 <strong>고차원 PCA 트릭(<code>N×N</code> 그람 행렬)</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>500×500</code> 공분산 대신 <code>20×20</code> 행렬 <code>(1/N) Xc Xc^T</code>의 고유벡터 <code>v</code>를 구한 뒤 <code>u = Xc^T v</code> 정규화</li>
+            <li><code>np.linalg.svd(Xc, full_matrices=False)</code>의 주성분과 코사인 유사도(절댓값 1.0) 및 실행 시간 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>N×N</code> 트릭으로 구한 상위 주성분이 SVD 결과와 <code>|cos| > 0.9999</code>로 일치하면서 훨씬 빠르면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>G = (Xc @ Xc.T) / N; vals, vecs = np.linalg.eigh(G)
+u = Xc.T @ vecs[:, -1]; u /= np.linalg.norm(u)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

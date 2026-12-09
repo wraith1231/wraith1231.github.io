@@ -95,6 +95,19 @@
   <li><strong>미분 기호</strong>: 뉴턴 표기 <code>y'</code>, <code>f'(x)</code>와 라이프니츠 표기 <code>dy/dx</code>는 모두 같은 도함수를 뜻한다.</li>
   <li><strong>정의식 유도 예시</strong>: <code>f(x) = x²</code> → <code>((x+h)² - x²)/h = (2xh + h²)/h = 2x + h</code> → <code>h → 0</code>이면 <strong><code>f'(x) = 2x</code></strong>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>h = 1e-1, 1e-3, 1e-6</code>으로 줄여가며 <strong>평균변화율이 순간변화율(미분계수)에 수렴</strong>하는 과정을 관찰해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(x) = x³</code>의 <code>x=2</code>에서 <code>(f(2+h)-f(2))/h</code> 출력</li>
+            <li>해석적 도함수 <code>f'(2) = 3·2² = 12</code>와의 오차 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>h=1e-6</code>일 때 수치 미분값이 <code>12.00000...</code>에 수렴하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for h in [1e-1, 1e-3, 1e-6]: print(h, ((2+h)**3 - 2**3)/h)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

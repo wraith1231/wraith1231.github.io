@@ -82,6 +82,19 @@
     정답이 <code>1</code>일 때 <code>p → 0</code>으로 크게 틀리면 벌점이 <code>∞</code>로 폭발해, 제곱 오차보다 훨씬 강력하고 빠르게 오차를 수정한다.</li>
   <li><strong>단순화된 기울기</strong>: 시그모이드와 교차 엔트로피를 결합해 미분하면 기울기가 깔끔하게 <code>(p - y)·x</code> 형태로 정리된다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>로지스틱 회귀(시그모이드 + 이진 교차 엔트로피 BCE)</strong>를 경사하강법으로 학습해 2D 이진 분류를 완성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>p = 1 / (1 + exp(-(ax+by+c)))</code>와 <code>BCE = -mean(y log p + (1-y) log(1-p))</code> 구현</li>
+            <li>확신하고 틀렸을 때(<code>y=1, p=0.01</code>) BCE 벌점이 급증함을 수치로 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 학습 후 BCE 손실이 단조 감소하고 테스트 분류 정확도가 95% 이상 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>err = p - y; da += err*x; db += err*y; dc += err</pre>
+          </details>
+        </div>
       </div>
     </details>
 

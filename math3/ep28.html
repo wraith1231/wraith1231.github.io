@@ -54,6 +54,20 @@
           <li><strong>쌍대(Dual) SVM</strong>: <code>w = ∑ αₙ yₙ xₙ</code>(오직 <code>αₙ &gt; 0</code>인 서포트 벡터만 기여), <code>max<sub>α</sub> ∑αₙ - (1/2)∑ᵢ∑ⱼ αᵢαⱼyᵢyⱼ(xᵢᵀxⱼ)</code> s.t. <code>0 ≤ αₙ ≤ C, ∑αₙyₙ = 0</code>.</li>
           <li><strong>내적 의존성</strong>: 쌍대 문제와 예측식 <code>f(x) = ∑ αₙ yₙ (xₙᵀ x) + b</code> 모두 데이터를 오직 내적 <code>xᵢᵀ xⱼ</code> 형태로만 사용하므로 커널 트릭 적용이 가능해진다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>소프트 마진 SVM(슬랙 변수 + 힌지 손실)</strong>에서 <code>C</code>값 변화에 따른 슬랙 총합과 마진 폭의 트레이드오프를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>슬랙 <code>ξ_i = max(0, 1 - y_i(w^T x_i + b))</code>와 목적함수 <code>0.5||w||² + C·Σξ_i</code> 구현</li>
+            <li>선형 분리 불가능한 노이즈 데이터에서 <code>C=0.1</code> vs <code>C=100</code> 학습 후 마진 폭 <code>2/||w||</code> 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>C</code>가 커질수록 슬랙 합 <code>Σξ_i</code>는 줄고 마진 폭 <code>2/||w||</code>는 좁아지면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>slack = np.maximum(0.0, 1.0 - y * (X @ w + b))
+loss = 0.5 * np.dot(w, w) + C * np.sum(slack)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

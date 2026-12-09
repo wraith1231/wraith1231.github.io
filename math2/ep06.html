@@ -85,6 +85,19 @@
     (2) <strong>뒷면 제거(Backface Culling)</strong>: 법선의 시선 방향 성분이 양수인 앞면만 그림 ·
     (3) <strong>음영(Shading)</strong>: 단위 법선 벡터와 광원 벡터의 <strong>내적</strong> 값으로 각 삼각형의 밝기를 결정한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>3D 외적 <code>cross(u, v)</code></strong>로 삼각형 면의 법선 벡터를 구하고, 광원 벡터와의 내적으로 <strong>평면 음영(밝기)</strong>을 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>cross((ux,uy,uz), (vx,vy,vz))</code> 구현 및 <code>dot(cross(u,v), u) == 0</code>(수직성) 검증</li>
+            <li>단위 법선 벡터 <code>n</code>과 광원 방향 <code>L</code>의 내적 <code>max(0, dot(n, L))</code>으로 0~1 밝기 계산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>cross((1,0,0), (0,1,0)) == (0,0,1)</code>(오른손 법칙)이고 반대 순서 <code>cross(v, u) == (0,0,-1)</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def cross(u, v): return (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])</pre>
+          </details>
+        </div>
       </div>
     </details>
 

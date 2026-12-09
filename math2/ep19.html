@@ -78,6 +78,20 @@
   <li><strong>뉴턴 중력장 공식</strong>: 중심을 향하는 단위 방향 벡터 <code>(-x/r, -y/r)</code>에 역제곱 크기 <code>k / r²</code>를 곱해 <strong><code>F(x, y) = -k·(x, y) / r³</code></strong> (단, <code>r = √(x² + y²)</code>). 거리가 2배 멀어지면 힘은 <code>1/4</code>로 줄어든다.</li>
   <li><strong>중력장 + 오일러 시뮬레이션</strong>: 매 시간 간격 <code>dt</code>마다 현재 위치에서 벡터장 <code>F(x, y)</code>를 계산해 가속도로 삼고 속도와 위치를 갱신하면, 행성 공전이나 슬링샷 같은 현실적인 궤도를 시뮬레이션할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 역제곱 <strong>중력 벡터장 <code>F = -G·M·r / |r|³</code></strong>에서 행성이 원 궤도를 도는 2D 오일러 시뮬레이션을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>중심 질량 <code>(0,0)</code>에 대해 위치 <code>(x,y)</code>에서의 가속도 벡터 계산</li>
+            <li>초기 위치 <code>(1, 0)</code>, 속도 <code>(0, 1)</code>(<code>GM=1</code>)로 <code>Δt=0.001</code>씩 <code>2π</code>초 시뮬레이션해 제자리 복귀 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 1주기(<code>t ≈ 6.283</code>) 후 위치가 <code>(1, 0)</code> 근처로 돌아오며 궤도 반지름이 <code>1.0</code> 부근을 유지하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>r3 = (x*x + y*y)**1.5
+ax, ay = -GM*x/r3, -GM*y/r3; vx += ax*dt; vy += ay*dt; x += vx*dt; y += vy*dt</pre>
+          </details>
+        </div>
       </div>
     </details>
 

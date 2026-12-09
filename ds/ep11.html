@@ -308,6 +308,20 @@
    · 부모 노드: floor(i / 2)
    · 왼쪽 자식: 2 * i       (2i ≤ n일 때)
    · 오른쪽 자식: 2 * i + 1 (2i + 1 ≤ n일 때)</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이진트리 노드 클래스를 만들고 <strong>단말 노드 수(<code>n0</code>)와 차수 2 노드 수(<code>n2</code>)의 관계 <code>n0 = n2 + 1</code></strong>을 코드로 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>임의의 이진트리 3종(편향·완전·포화)을 구성하고 재귀로 높이·전체 노드 수·<code>n0</code>·<code>n2</code> 계산</li>
+            <li>배열 표현(1-based)에서 인덱스 <code>i</code>의 부모(<code>i//2</code>), 왼쪽(<code>2i</code>), 오른쪽(<code>2i+1</code>) 자식 조회 함수 작성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 3종 트리 모두에서 <code>n0 == n2 + 1</code>이 성립하고 포화 이진트리 높이 <code>h</code>의 노드 수가 <code>2^h - 1</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if not node.left and not node.right: n0 += 1
+elif node.left and node.right: n2 += 1</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -127,6 +127,19 @@
           <li><strong>문자열 입출력 표준 함수</strong>: 입력은 <code>gets(s)</code> 또는 <code>scanf("%s", s)</code>(배열명 <code>s</code>에 <code>&amp;</code> 불필요), 출력은 <code>puts(s)</code> 또는 <code>printf("%s", s)</code>를 사용한다. <code>strings()</code>라는 표준 함수는 존재하지 않는다.</li>
           <li><strong>표준 출력 스트림 <code>stdout</code></strong>: <code>fprintf(stdout, "문장");</code>은 파일이 아니라 표준 출력 장치인 <strong>모니터 화면</strong>에 문장을 출력한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>printf</code>의 <strong>폭·정밀도·진법 서식 지정자</strong>와 <code>scanf</code> 입력 버퍼 처리를 실습해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>실수 <code>3.141592</code>를 <code>%8.2f</code>, <code>%-8.3f</code>, <code>%08.2f</code>로 출력해 정렬·패딩 차이 확인</li>
+            <li>정수 <code>255</code>를 <code>%d, %o, %x, %X</code>로 동시 출력하고 <code>scanf(" %c", &ch)</code>의 앞 공백 역할을 테스트</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>255</code>가 <code>255 / 377 / ff / FF</code>로 출력되고, <code>scanf(" %c")</code>가 개행 문자를 깔끔히 건너뛰면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>printf(&quot;%8.2f | %-8.3f | %x\n&quot;, 3.141592, 3.141592, 255);</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -80,6 +80,19 @@
   <li><strong>학습 프레임워크의 통일성</strong>: 모델 식만 직선에서 비선형 곡선으로 바꿀 뿐, <strong>제곱 오차 비용함수(MSE)와 경사 하강법 알고리즘은 완전히 동일하게 재사용</strong>한다.</li>
   <li><strong>과소적합 vs 과적합</strong>: 모델이 너무 단순해 추세를 못 따라가면 <strong>과소적합</strong>(직선으로 곡선 근사), 차수를 지나치게 높여 잡음까지 외우면 <strong>과적합</strong>(새 데이터 예측 폭망)이 발생한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 지수 감쇠 데이터 <code>y = A·e^(-k·x)</code>에 <strong>로그 선형화(<code>ln y = ln A - k x</code>)</strong>를 적용해 비선형 파라미터 <code>(A, k)</code>를 피팅해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>y</code>에 <code>math.log</code>를 취해 25화 선형 회귀로 기울기 <code>-k</code>와 절편 <code>ln A</code> 추정</li>
+            <li><code>A = math.exp(b)</code>로 복원해 직선 피팅 vs 지수 곡선 피팅의 MSE 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>y = 100·e^(-0.3x)</code> 데이터에서 <code>A ≈ 100, k ≈ 0.3</code>이 복원되고 직선 피팅보다 MSE가 압도적으로 작으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># ln(y) = (-k)*x + ln(A) -&gt; linear regression on (x, log(y))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -76,6 +76,20 @@
   <li><strong>유일해 조건과 행렬식 <code>det(A)</code></strong>: 2×2 행렬 <code>[[a, b], [c, d]]</code>에서 <code>det(A) = ad - bc ≠ 0</code>이면 교점이 딱 하나 존재한다. <code>det(A) = 0</code>(특이행렬)이면 두 직선이 평행(해 없음)하거나 일치(해 무수히 많음)한다.</li>
   <li><strong>기저 변환 (Change of Basis)</strong>: 표준 좌표 벡터 <code>w</code>를 새로운 기저벡터 <code>u, v</code>의 좌표 <code>(c₁, c₂)</code>로 바꾸는 문제는 <code>c₁·u + c₂·v = w</code>, 즉 <code>u, v</code>를 열로 세운 행렬 방정식 <code>A·c = w</code>를 푸는 것과 완전히 같다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>연립일차방정식 <code>Ax = b</code></strong>를 <code>np.linalg.solve</code>로 풀고, 행렬식 <code>det(A) == 0</code>인 특이행렬 케이스를 판별해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>3×3 시스템 <code>Ax = b</code> 해를 구하고 <code>np.allclose(A @ x, b)</code>로 검산</li>
+            <li>한 행이 다른 행의 배수인 특이행렬에서 <code>abs(np.linalg.det(A)) < 1e-10</code> 경고 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 정칙 행렬은 잔차 <code>||Ax - b|| < 1e-12</code>, 특이행렬은 <code>det ≈ 0</code>으로 감지되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if abs(np.linalg.det(A)) &lt; 1e-10: print(&#x27;Singular!&#x27;)
+else: x = np.linalg.solve(A, b)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

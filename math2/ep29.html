@@ -77,6 +77,20 @@
   <li><strong>비선형 활성화 함수가 필수인 이유</strong>: 활성화 함수 <code>σ</code> 없이 행렬 곱만 쌓으면 <code>W²(W¹x) = (W²W¹)x</code>로 하나의 단층 선형 변환으로 붕괴되어 복잡한 패턴을 학습할 수 없다.</li>
   <li><strong>매개변수 폭발과 역전파의 필요성</strong>: <code>64 → 16 → 10</code> 신경망만 해도 가중치·편향이 <code>1,210</code>개에 달하므로, 수치 미분 대신 연쇄법칙 기반의 <strong>역전파(Backpropagation)</strong>로 모든 기울기를 한 번에 구해야 한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>3층 다층 퍼셉트론(MLP) 순전파</strong>를 행렬 곱 <code>A_l = σ(W_l A_{l-1} + b_l)</code>만으로 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>입력 <code>4차원 → 은닉 8차원(ReLU) → 출력 3차원(Softmax)</code> 순전파 함수 작성</li>
+            <li>각 층의 행렬 차원 <code>(out, in)</code>과 총 파라미터 수 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 배치 <code>(10, 4)</code> 입력 시 출력 shape가 <code>(10, 3)</code>이고 각 행의 확률 합이 모두 <code>1.0</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>h = np.maximum(0, X @ W1 + b1)
+out = softmax(h @ W2 + b2)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

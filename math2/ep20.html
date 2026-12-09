@@ -88,6 +88,20 @@
   <li><strong>그래디언트 (Gradient · <code>∇U</code>)</strong>: 각 변수 편미분을 묶은 벡터 <code>∇U = (∂U/∂x, ∂U/∂y)</code>. 함숫값이 <strong>가장 가파르게 증가하는 오르막 방향</strong>을 가리키며 항상 등고선에 수직이다.</li>
   <li><strong>힘과 위치에너지의 관계</strong>: 자연의 힘은 에너지가 낮아지는 내리막 방향으로 작용하므로 <strong><code>F = -∇U</code></strong>이다. 중력 위치에너지 <code>U = -k/r</code>에 <code>-∇U</code>를 취하면 역제곱 중력장 <code>F = -k(x, y)/r³</code>가 정확히 유도된다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 스칼라 위치에너지장 <code>U(x, y) = x² + 2y²</code>의 <strong>그래디언트 <code>∇U</code></strong>와 힘 <strong><code>F = -∇U</code></strong>를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>수치 그래디언트 <code>grad(U, x, y)</code> 함수 작성</li>
+            <li>임의의 점 <code>(3, 2)</code>에서 <code>-∇U</code>가 에너지가 가장 가파르게 줄어드는 방향(원점 쪽)을 가리킴을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(3, 2)</code>에서 <code>∇U ≈ (6, 8)</code>, 힘 <code>F = -∇U ≈ (-6, -8)</code>이고 <code>U(x + 0.01*Fx, y + 0.01*Fy) < U(x, y)</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>gx = (U(x+h,y)-U(x-h,y))/(2*h); gy = (U(x,y+h)-U(x,y-h))/(2*h)
+Fx, Fy = -gx, -gy</pre>
+          </details>
+        </div>
       </div>
     </details>
 

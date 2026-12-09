@@ -107,6 +107,19 @@
   </li>
   <li><strong>전공 연결</strong>: 딥러닝(머신러닝)에서 출력층의 오차를 은닉층·입력층 가중치로 거꾸로 전파하는 <strong>오류 역전파(Backpropagation)</strong>의 수학적 본질이 바로 연쇄법칙이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>연쇄법칙(Chain Rule)</strong>으로 합성함수 <code>y = sin(3x² + 1)</code>의 도함수 <code>6x·cos(3x² + 1)</code>을 구하고 수치 미분으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>바깥 미분 <code>dy/du = cos(u)</code>와 안쪽 미분 <code>du/dx = 6x</code>를 따로 계산해 곱하기</li>
+            <li>3단 합성 <code>y = exp(sin(x²))</code>도 연쇄법칙 3항 곱으로 구현 후 검산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x=1.0</code>에서 3단 합성의 연쇄법칙 결과와 수치 미분 오차가 <code>1e-8</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># y = exp(sin(x^2)) -&gt; dy/dx = exp(sin(x^2)) * cos(x^2) * 2x</pre>
+          </details>
+        </div>
       </div>
     </details>
 

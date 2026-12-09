@@ -285,6 +285,19 @@
 5. 순환(Recursion) 알고리즘:
    · 자기 자신을 다시 호출하며 반드시 종료 조건(기저 조건) 필수
    · 코드는 간결하지만 매 호출마다 시스템 스택에 복귀 주소·지역변수가 쌓여 공간·시간 오버헤드 발생</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 같은 탐색 문제를 <strong><code>O(N)</code> 선형 탐색</strong>과 <strong><code>O(log N)</code> 이진 탐색</strong>으로 구현해 <code>N=100,000</code>에서 연산 횟수를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>비교 횟수 카운터를 넣어 <code>N = 100, 10000, 1000000</code>에서 최악 비교 횟수 출력</li>
+            <li>이중 루프 <code>O(N²)</code>과 <code>O(N log N)</code>의 성장 속도 차이도 간단히 측정</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>N=1,000,000</code>에서 선형 탐색은 최대 1,000,000회, 이진 탐색은 최대 <code>20</code>회 비교로 끝나면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># log2(1,000,000) ≈ 19.93 -&gt; 최대 20번 비교</pre>
+          </details>
+        </div>
       </div>
     </details>
 

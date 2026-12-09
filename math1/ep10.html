@@ -134,6 +134,20 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2×2 연립일차방정식 <code>ax + by = e, cx + dy = f</code>를 <strong>크래머 공식(행렬식)</strong>으로 푸는 함수를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>행렬식 <code>det = a*d - b*c</code>가 0이면 해가 없거나 무수히 많음(특이) 안내 출력</li>
+            <li><code>det != 0</code>이면 <code>x = (e*d - b*f)/det</code>, <code>y = (a*f - e*c)/det</code> 반환 후 원방정식 대입 검산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>2x + y = 5, x - y = 1</code> 입력 시 <code>(x=2, y=1)</code>이 나오고, 평행한 두 식에서는 특이 판정이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>det = a*d - b*c
+x, y = (e*d - b*f)/det, (a*f - e*c)/det</pre>
+          </details>
+        </div>
       </div>
     </details>
 

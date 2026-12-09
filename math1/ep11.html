@@ -110,6 +110,19 @@
   <li><strong>평행이동</strong>: <code>x</code>축으로 <code>m</code>, <code>y</code>축으로 <code>n</code>만큼 이동 시, <strong>점</strong>은 <code>(x + m, y + n)</code>, <strong>도형(식)</strong>은 부호 반대로 <code>y - n = f(x - m)</code>.</li>
   <li><strong>대칭이동</strong>: <code>x</code>축(<code>y</code> 부호 반대) · <code>y</code>축(<code>x</code> 부호 반대) · 원점(둘 다 반대) · <code>y = x</code>(<code>x, y</code> 자리 교환) · <code>y = -x</code>(자리 교환 + 부호 모두 반대).</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 두 점 <code>A(x1,y1), B(x2,y2)</code>의 <strong>거리·중점·<code>m:n</code> 내분점·외분점</strong> 계산 함수를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>내분점 <code>((m*x2+n*x1)/(m+n), ...)</code>과 외분점 <code>((m*x2-n*x1)/(m-n), ...)</code> 구현</li>
+            <li>원점 대칭·x축 대칭·y축 대칭 변환 함수 추가</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>A(0,0), B(6,8)</code>의 거리가 <code>10.0</code>, 중점이 <code>(3,4)</code>, <code>1:2</code> 내분점이 <code>(2, 8/3)</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>inner = ((m*x2 + n*x1)/(m+n), (m*y2 + n*y1)/(m+n))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

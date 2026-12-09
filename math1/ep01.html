@@ -168,6 +168,20 @@
   <li><strong>등호(=)와 이항의 진짜 원리</strong>: 등호는 양팔 저울이다. 양변에 똑같은 수를 더하거나 빼거나 곱하거나(0 제외) 나누어도 수평이 유지된다. <code>2x - 6 = 10</code>에서 <code>-6</code>이 넘어가 <code>+6</code>이 되는 이유는 양변에 똑같이 <code>+6</code>을 더했기 때문이다.</li>
   <li><strong>분수 방정식 처리</strong>: 분모가 거슬릴 때는 양변의 <strong>모든 항</strong>에 분모의 최소공배수를 똑같이 곱해 분모를 없앤 뒤 푼다. 예: <code>(3/4)x - 2 = 7</code> → 양변 ×4 → <code>3x - 8 = 28</code> → <code>3x = 36</code> → <code>x = 12</code>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 손계산 & 코드 검산</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 분수·음수·분배법칙이 섞인 일차방정식을 손으로 풀고 Python <code>fractions.Fraction</code>으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>-(2/3)(3x - 6) + 4 = 2x - 8</code>을 양변에 분모 곱하기 → 분배 → 이항 순서로 풀기</li>
+            <li>Python <code>Fraction</code>으로 부동소수점 오차 없이 좌변과 우변이 일치하는지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x = 4</code> 대입 시 좌변·우변 모두 정확히 <code>0</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>from fractions import Fraction
+x = Fraction(4); assert -Fraction(2,3)*(3*x-6)+4 == 2*x-8</pre>
+          </details>
+        </div>
       </div>
     </details>
 

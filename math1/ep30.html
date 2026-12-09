@@ -96,6 +96,19 @@
     <br>예: <code>x³ + y³ = 9</code> → <code>3x² + 3y²(dy/dx) = 0</code> → <code>dy/dx = -x²/y²</code>.
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 손계산 & 검산 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>로그 미분법(<code>y = x^x</code>)</strong>과 <strong>음함수 미분법(<code>x² + y² = 25</code>)</strong>을 손으로 유도한 뒤 수치 미분으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>ln y = x ln x</code> 양변을 미분해 <code>(x^x)' = x^x (ln x + 1)</code> 유도 후 <code>x=2</code>에서 수치 미분 검산</li>
+            <li>원 <code>x² + y² = 25</code> 위의 점 <code>(3, 4)</code>에서 접선 기울기 <code>dy/dx = -x/y = -3/4</code> 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x=2</code>에서 <code>4*(ln 2 + 1) ≈ 6.7726</code>이 수치 미분과 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># y = x^x -&gt; y&#x27; = x^x * (math.log(x) + 1)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

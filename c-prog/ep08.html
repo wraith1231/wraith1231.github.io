@@ -177,6 +177,19 @@
           <li><strong>값 호출 vs 주소 호출</strong>: 값 호출은 값을 복사해 전달하므로 호출 측 원본 변수가 변하지 않는다. 원본 변수를 변경하려면 주소(<code>&amp;</code>)를 포인터 매개변수로 넘겨야 한다.</li>
           <li><strong>재귀 함수</strong>: 함수가 자기 자신을 다시 호출하는 구조로, 반드시 종료 조건이 있어야 스택 오버플로를 방지할 수 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>값 호출 <code>swap_val(int a, int b)</code> vs 주소 호출 <code>swap_ptr(int *a, int *b)</code></strong>와 <strong>재귀 팩토리얼</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>두 <code>swap</code> 함수를 호출해 원본 변수가 실제로 바뀌는지 비교 출력</li>
+            <li>재귀 <code>fact(n)</code>과 반복문 <code>fact_iter(n)</code>을 구현해 <code>n=10</code> 결과 일치 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>swap_val</code>은 원본 불변, <code>swap_ptr</code>은 원본 교환, <code>fact(10) == 3628800</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>void swap_ptr(int *a, int *b) { int t = *a; *a = *b; *b = t; }</pre>
+          </details>
+        </div>
       </div>
     </details>
 

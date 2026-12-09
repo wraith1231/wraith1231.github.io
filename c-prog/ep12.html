@@ -130,6 +130,20 @@
           <li><strong>포인터 덧셈과 뺄셈</strong>: <code>p + n</code>은 가리키는 자료형 크기만큼 <code>n</code>칸 이동한 주소이다. 두 포인터의 차 <code>p - q</code>는 바이트가 아닌 <strong>원소 칸 수의 차이</strong>를 반환한다(예: <code>q = p + 3</code>이면 <code>p - q = -3</code>).</li>
           <li><strong>포인터 이동 추적</strong>: <code>a[] = {10,20,30,40,50}</code>에서 <code>pt = a</code>이면 <code>*pt + *(pt+2) = 10 + 30 = 40</code>, 이어서 <code>pt = pt + 2</code>이면 <code>*pt + *(pt+2) = 30 + 50 = 80</code>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 포인터 연산 <strong><code>p + 1</code>이 가리키는 타입 크기만큼 이동</strong>함을 <code>char *</code>와 <code>int *</code>로 직접 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>int arr[5] = {10,20,30,40,50}; int *p = arr;</code>에서 <code>*(p+2)</code>와 <code>p[2]</code>가 동일함을 확인</li>
+            <li><code>(char*)(p+1) - (char*)p</code>가 <code>sizeof(int)</code>와 같음을 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>*(p+2) == 30</code>이고, 포인터 1 증가 시 주소 차이가 <code>char*</code>는 1바이트, <code>int*</code>는 4바이트면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>int *p = arr;
+printf(&quot;diff=%td, val=%d\n&quot;, (char*)(p+1)-(char*)p, *(p+2));</pre>
+          </details>
+        </div>
       </div>
     </details>
 

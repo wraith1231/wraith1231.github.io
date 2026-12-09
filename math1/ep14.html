@@ -103,6 +103,19 @@
   <li><strong>기본공식 3종 (피타고라스 정리에서 유도)</strong>: <code>sin²θ + cos²θ = 1</code>, <code>1 + tan²θ = sec²θ</code>, <code>1 + cot²θ = csc²θ</code>.</li>
   <li><strong>특수각 암기 팁</strong>: <code>0°, 30°, 45°, 60°, 90°</code>의 <code>sin</code> 값은 <code>√0/2, √1/2, √2/2, √3/2, √4/2</code> 순서이며, <code>cos</code>은 그 역순이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 특수각 <code>0°, 30°, 45°, 60°, 90°</code>를 라디안으로 변환해 <strong><code>sin²θ + cos²θ = 1</code>과 <code>tan θ = sin θ / cos θ</code></strong>를 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>deg_to_rad(d) = d * math.pi / 180</code> 구현</li>
+            <li>단위원 위의 점 <code>(cos θ, sin θ)</code>이 원점으로부터 항상 거리 <code>1.0</code>임을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>30°(π/6)</code>에서 <code>sin ≈ 0.5</code>, <code>60°(π/3)</code>에서 <code>cos ≈ 0.5</code>, 모든 각도에서 <code>sin²+cos² ≈ 1.0</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>r = math.radians(deg); assert abs(math.sin(r)**2 + math.cos(r)**2 - 1.0) &lt; 1e-12</pre>
+          </details>
+        </div>
       </div>
     </details>
 

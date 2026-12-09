@@ -319,6 +319,19 @@
            printf("%d", T-&gt;data);   // 루트 마지막!
        }
    }</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이진트리의 <strong>전위(Pre)·중위(In)·후위(Post)·레벨(Level) 순회</strong> 4종을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>전위·중위·후위는 재귀로, 레벨 순회는 큐(<code>deque</code>)로 구현</li>
+            <li>수식 트리 <code>(A+B)*(C-D)</code>에 전위·중위·후위 순회를 돌려 각각 전위·중위·후위 표기식이 나옴을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 전위 <code>*+AB-CD</code>, 중위 <code>A+B*C-D</code>, 후위 <code>AB+CD-*</code>가 정확히 출력되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Pre: visit, L, R | In: L, visit, R | Post: L, R, visit</pre>
+          </details>
+        </div>
       </div>
     </details>
 

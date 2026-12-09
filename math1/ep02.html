@@ -142,6 +142,20 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> Python <code>set</code>으로 합·교·차·여집합과 <strong>포함-배제 원리 <code>|A∪B| = |A|+|B|-|A∩B|</code></strong>를 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>전체집합 <code>U=set(range(1,21))</code>에서 2의 배수 <code>A</code>, 3의 배수 <code>B</code> 생성</li>
+            <li>드모르간 법칙 <code>(U - (A|B)) == ((U-A) &amp; (U-B))</code>와 포함-배제 원리를 코드로 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>|A∪B| == 13 == 10 + 6 - 3</code>이고 드모르간 법칙이 <code>True</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>U = set(range(1,21)); A = {x for x in U if x%2==0}; B = {x for x in U if x%3==0}
+assert len(A|B) == len(A) + len(B) - len(A&amp;B)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

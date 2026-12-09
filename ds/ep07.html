@@ -294,6 +294,19 @@
   운영체제 작업 대기열 · 라운드 로빈(RR) 스케줄링 · 프린터 스풀링 · BFS 너비 우선 탐색
 · 우선순위 큐(Priority Queue):
   들어간 순서와 무관하게 '우선순위가 가장 높은 원소'가 먼저 삭제됨 (주로 히프로 구현)</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 고정 크기 배열로 <strong>선형 큐(Linear Queue)</strong>를 구현해 <strong>포화 오인(False Full)</strong> 현상을 직접 재현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>front = -1, rear = -1</code>로 시작해 <code>enqueue</code>(<code>rear++</code>)와 <code>dequeue</code>(<code>front++</code>) 구현</li>
+            <li>크기 4인 큐에 4개 삽입 → 2개 삭제 후 다시 삽입 시도 시 앞 공간이 비었는데도 포화 에러가 남을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 실제 원소는 2개뿐인데 <code>rear == cap - 1</code> 때문에 삽입이 거부되는 선형 큐의 한계가 재현되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if rear == cap - 1: raise OverflowError(&#x27;False Full!&#x27;)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

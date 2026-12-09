@@ -51,6 +51,19 @@
           <li><strong>확률적/미니배치 경사하강법(SGD)</strong>: 전체 데이터 <code>N</code>개 대신 무작위 부분집합(미니배치)으로 기울기의 불편 추정치를 계산해 매우 빠르게 갱신하며, 적당한 잡음으로 안장점·얕은 극소 탈출에도 유리하다.</li>
           <li><strong>학습률 스케줄링</strong>: SGD의 막판 진동을 줄이고 정확한 최솟점에 수렴시키기 위해 반복이 진행됨에 따라 학습률 <code>γ</code>를 점차 감소시킨다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 타원형 손실 <code>f(x,y) = x² + 50y²</code>에서 <strong>경사하강법(GD) vs 모멘텀(Momentum)</strong>의 수렴 속도를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>초기점 <code>(10, 1)</code>에서 GD와 Momentum(<code>β=0.9</code>)을 100스텝 실행</li>
+            <li>각 스텝의 손실값 감소 속도와 지그재그 진동 폭 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 모멘텀이 일반 GD보다 훨씬 적은 스텝으로 <code>f(x,y) < 1e-4</code>에 도달하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>v = beta * v + grad; w -= lr * v</pre>
+          </details>
+        </div>
       </details>
     </article>
 

@@ -376,6 +376,19 @@
           <li><strong>힙 할당 (동적)</strong>: 실행 중 명시적 요청(<code>malloc</code>, <code>new</code>)으로 할당, <code>free</code> 또는 <strong>가비지 컬렉션</strong>으로 해제. 댕글링 포인터·메모리 누수 주의.</li>
           <li><strong>가비지 컬렉션(GC)</strong>: <strong>참조 계수</strong>(참조 수 0이면 즉시 회수, 순환 참조 약점)와 <strong>표시-회수(Mark-and-Sweep)</strong>(루트에서 도달 가능한 객체 표시 후 미표시 일괄 회수).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>참조 카운팅(Reference Counting) 미니 가비지 컬렉터</strong>를 구현하고 순환 참조(Cycle) 누수를 재현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>객체 딕셔너리에서 <code>inc_ref</code>, <code>dec_ref</code> 시 카운트가 0이 되면 즉시 해제 로그 출력</li>
+            <li>두 객체 A↔B가 서로 참조한 뒤 외부 참조를 끊었을 때 카운트가 1로 남아 해제되지 않는 순환 참조 재현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 일반 객체는 <code>ref==0</code>에 즉시 해제되지만, 순환 참조 쌍은 남아있는 현상(그래서 Mark-Sweep 필요)이 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if obj.ref == 0: del heap[obj.id]  # cycle A-&gt;B-&gt;A keeps ref=1</pre>
+          </details>
+        </div>
       </div>
     </details>
 

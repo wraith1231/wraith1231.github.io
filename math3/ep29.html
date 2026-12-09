@@ -54,6 +54,19 @@
           <li><strong>머서 조건(Mercer's Condition)</strong>: 임의의 점들로 구성한 그람(커널) 행렬 <code>K<sub>ij</sub> = k(xᵢ, xⱼ)</code>이 대칭 양의 준정부호(PSD)일 때 유효한 커널 함수가 된다.</li>
           <li><strong>커널 SVM 예측식</strong>: <code>f(x) = ∑<sub>n</sub> αₙ yₙ k(xₙ, x) + b</code> (오직 서포트 벡터들과의 커널 값만 계산).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>다항 커널 <code>(x^T z + 1)²</code></strong>과 <strong>RBF 커널 <code>exp(-γ||x-z||²)</code></strong>이 명시적 고차원 매핑 <code>φ(x)^T φ(z)</code>과 같음을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>2D 입력 <code>x=(x1,x2)</code>의 6차원 매핑 <code>φ(x) = [1, √2 x1, √2 x2, √2 x1 x2, x1², x2²]</code> 직접 작성</li>
+            <li><code>np.dot(phi(x), phi(z))</code>가 <code>(np.dot(x, z) + 1)**2</code>와 일치함과 RBF 커널 행렬의 양반정치성(모든 고윳값 ≥ 0) 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 다항 커널 오차 <code>< 1e-12</code>이고 RBF 커널 행렬의 최소 고윳값이 <code>>= -1e-10</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>phi = lambda x: np.array([1, math.sqrt(2)*x[0], math.sqrt(2)*x[1], math.sqrt(2)*x[0]*x[1], x[0]**2, x[1]**2])</pre>
+          </details>
+        </div>
       </details>
     </article>
 

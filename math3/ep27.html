@@ -51,6 +51,19 @@
           <li><strong>하드마진 원문제(Primal) SVM</strong>: <code>min<sub>w,b</sub> (1/2)‖w‖₂²</code> subject to <code>yₙ(wᵀxₙ + b) ≥ 1</code> (모든 <code>n</code>). 볼록 이차 계획법이므로 전역 최적해가 유일하다.</li>
           <li><strong>서포트 벡터(Support Vector)</strong>: 마진 경계선 <code>yₙ(wᵀxₙ + b) = 1</code> 위에 딱 놓여 초평면을 지탱하는 핵심 소수 데이터 점들.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 분리 초평면 <code>w^T x + b = 0</code>에 대해 <strong>기하학적 마진 <code>y_i(w^T x_i + b) / ||w||</code></strong>과 서포트 벡터를 판별해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>데이터셋과 초평면 <code>(w, b)</code>를 받아 모든 점의 함수적/기하학적 마진과 최소 마진 계산</li>
+            <li><code>w, b</code>를 동시에 10배 스케일해도 기하학적 마진은 변하지 않음을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(w, b)</code>를 10배 키워도 최소 기하학적 마진이 소수점 12자리까지 불변이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>geo_margins = y * (X @ w + b) / np.linalg.norm(w)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

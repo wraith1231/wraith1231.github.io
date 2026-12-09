@@ -51,6 +51,20 @@
           <li><strong>MLE vs MAP와 정규화</strong>: 가우시안 사전분포의 MAP는 <code>L₂</code> 정규화(릿지), 라플라스 사전분포의 MAP는 <code>L₁</code> 정규화(라쏘)와 수학적으로 동치이다. 데이터가 많아지면 MAP는 MLE에 수렴한다.</li>
           <li><strong>유향 그래픽 모델(베이지안 네트워크 / DAG)</strong>: 변수 간 인과·조건부 독립 구조를 화살표 그래프로 나타내 결합분포를 <code>p(x₁,…,x<sub>K</sub>) = ∏ p(x<sub>k</sub> | Pa<sub>k</sub>)</code>로 인수분해한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 동전 던지기 <code>(앞 4회, 뒤 1회)</code>에서 <strong>MLE(<code>4/5=0.8</code>) vs Beta(2,2) 사전 기반 MAP(<code>5/7≈0.714</code>)</strong>를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>데이터 수 <code>N = 5, 50, 500</code>(동일 비율 80%)에서 MLE와 MAP 추정치 차이 출력</li>
+            <li><code>N</code>이 커질수록 MAP가 MLE에 수렴함(데이터가 사전분포를 압도)을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>N=5</code>에서는 MAP가 0.5 쪽으로 수축되고, <code>N=500</code>에서는 <code>|MAP - MLE| < 0.01</code>이 되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>mle = k / n
+map_est = (k + alpha - 1) / (n + alpha + beta - 2)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

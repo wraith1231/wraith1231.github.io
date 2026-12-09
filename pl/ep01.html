@@ -311,6 +311,21 @@
           <li><strong>추상화 (Abstraction)</strong>: 복잡한 내부 구현을 숨기고 핵심 개념만 드러내는 원리. <strong>자료 추상화</strong>(수, 문자열, 배열, 레코드 등)와 <strong>제어 추상화</strong>(조건문, 반복문, 프로시저 등)로 나뉜다.</li>
           <li><strong>언어 설계 기준과 직교성</strong>: 판독성·작성력·신뢰성·비용이 4대 평가 축이며, 구체적 설계 기준으로 <strong>직교성</strong>(소수의 기본 개념을 예외 없이 조합하여 <strong>부작용을 방지</strong>), 표현력, 부분성(제한성), 컴퓨터 독립성(이식성), 안전성, 정확성이 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 설명 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 자료 추상화·제어 추상화와 6대 언어 설계 기준(직교성·표현력·이식성·안전성 등)을 백지에 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>직교성(Orthogonality)이 깨진 언어 예시 1개와 잘 지켜진 예시 1개를 직접 들어보기</li>
+            <li>자료 추상화 vs 제어 추상화를 코드 예시(구조체 vs 반복문/함수)로 구분하기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ‘예외 규칙 없이 작은 기능 조합이 예측 가능하게 동작하는 성질’로 직교성을 설명하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>자료 추상화: struct/class/배열 (데이터 숨김)
+제어 추상화: if/while/함수 (실행 흐름 숨김)
+직교성: 기능 조합에 불필요한 예외가 없음</pre>
+          </details>
+        </div>
       </div>
     </details>
 

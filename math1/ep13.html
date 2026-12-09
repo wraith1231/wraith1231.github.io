@@ -108,6 +108,20 @@
   <li><strong>유리함수 (분수함수)</strong>: <code>y = k/(x - m) + n</code>. 분모가 0이 될 수 없으므로 <strong>점근선 <code>x = m</code>, <code>y = n</code></strong>이 생긴다.</li>
   <li><strong>무리함수</strong>: <code>y = √(a(x - m)) + n</code>. <strong>루트 안 ≥ 0</strong>이 정의역이며, 시작점 <code>(m, n)</code>에서 <code>a</code>와 루트 앞 부호에 따라 뻗어 나가는 방향이 결정된다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이차함수 <code>ax² + bx + c</code>를 <strong>표준형 꼭짓점 <code>(p, q)</code></strong>으로 변환하고 구간 내 최댓값/최솟값을 구해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>p = -b / (2*a)</code>, <code>q = f(p)</code>로 꼭짓점과 축의 방정식 출력</li>
+            <li>구간 <code>[L, R]</code> 안에 꼭짓점 <code>p</code>가 포함되는지 여부에 따라 구간 최솟값/최댓값 자동 판정</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>f(x) = x² - 4x + 7</code>의 꼭짓점이 <code>(2, 3)</code>이고, 구간 <code>[0, 5]</code>에서 최솟값 <code>3</code>·최댓값 <code>12</code>가 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>p = -b / (2*a); pts = [L, R] + ([p] if L &lt;= p &lt;= R else [])
+mn, mx = min(f(x) for x in pts), max(f(x) for x in pts)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

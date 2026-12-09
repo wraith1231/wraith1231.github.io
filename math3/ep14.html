@@ -51,6 +51,20 @@
           <li><strong>공분산 행렬(Covariance Matrix)</strong>: <code>Σ = E[(x - μ)(x - μ)ᵀ]</code>. 대각 원소는 각 변수의 분산, 비대각 원소는 공분산이며 항상 대칭 양의 준정부호(PSD) 행렬이다.</li>
           <li><strong>독립과 무상관의 차이</strong>: 독립이면 항상 <code>Cov(X, Y) = 0</code>이지만, 역(<code>Cov = 0 ⇒ 독립</code>)은 비선형 종속 관계(예: <code>Y = X²</code>) 때문에 항상 성립하지 않는다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 다변량 데이터 행렬 <code>X (N×D)</code>로부터 <strong>표본 평균·공분산 행렬·상관계수 행렬</strong>을 바닥부터 계산해 <code>np.cov</code>와 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>Xc = X - X.mean(axis=0)</code>, <code>Cov = (Xc.T @ Xc) / (N - 1)</code> 직접 구현</li>
+            <li>대각 원소가 각 특성의 분산이고 공분산 행렬이 대칭 양반정치임을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 구현한 공분산 행렬이 <code>np.cov(X, rowvar=False)</code>와 소수점 10자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Xc = X - X.mean(axis=0)
+cov = (Xc.T @ Xc) / (len(X) - 1)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

@@ -81,6 +81,20 @@
   <li><strong>경사 하강법 (Gradient Descent)</strong>: 비용함수 <code>C(a, b)</code>를 최소화하기 위해 그래디언트의 반대 방향 <code>-∇C</code>로 매개변수를 갱신한다: <code>a ← a - η·(∂C/∂a)</code>, <code>b ← b - η·(∂C/∂b)</code>.</li>
   <li><strong>데이터 정규화(스케일링) 필수</strong>: 입력 <code>x</code>의 크기가 수천 단위로 크면 그래디언트가 폭발해 발산하므로, 데이터를 <code>0~1</code> 범위로 스케일링한 뒤 학습시키는 것이 실전 철칙이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>선형 회귀 <code>y = ax + b</code></strong>를 <strong>MSE 비용함수 + 경사하강법</strong>으로 바닥부터 학습해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>데이터 <code>(x_i, y_i)</code>에 대해 <code>∂MSE/∂a</code>, <code>∂MSE/∂b</code>를 계산해 1,000스텝 업데이트</li>
+            <li>입력 <code>x</code>가 0~10000일 때 스케일링 전(발산) vs 0~1 스케일링 후(안정 수렴) 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 노이즈 없는 <code>y = 3x + 7</code> 데이터에서 <code>a ≈ 3.0, b ≈ 7.0</code>, MSE <code>< 1e-4</code>로 수렴하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>da = (2/N) * sum((a*x + b - y)*x for x, y in data)
+db = (2/N) * sum((a*x + b - y) for x, y in data)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

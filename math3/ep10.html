@@ -56,6 +56,20 @@
           <li><strong>저랭크 근사(에카르트-영 정리)</strong>: <code>A = ∑<sub>i=1</sub><sup>r</sup> σᵢ uᵢ vᵢᵀ</code>에서 상위 <code>k</code>개 항만 남긴 <code>Â<sub>k</sub></code>가 모든 랭크-<code>k</code> 행렬 중 <code>A</code>에 가장 가까운 최적 근사(스펙트럼 오차 <code>σ<sub>k+1</sub></code>)이다.</li>
           <li><strong>유사역행렬(Pseudoinverse)</strong>: <code>A⁺ = V Σ⁺ Uᵀ</code>로 직사각형·특이 행렬의 일반화 역행렬을 구할 수 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>특잇값 분해(SVD)</strong>로 <code>50×50</code> 행렬을 <strong>랭크-k(<code>k=1, 5, 10</code>) 저랭크 근사</strong>하고 압축률과 재구성 오차를 측정해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>U, s, Vt = np.linalg.svd(A)</code> 후 상위 <code>k</code>개 항만으로 <code>A_k = U[:,:k] @ diag(s[:k]) @ Vt[:k,:]</code> 복원</li>
+            <li>에카르트-영 정리 확인: 프로베니우스 오차 <code>||A - A_k||_F == sqrt(sum(s[k:]²))</code> 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 프로베니우스 오차와 버려진 특잇값 제곱합의 제곱근이 소수점 10자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Ak = (U[:, :k] * s[:k]) @ Vt[:k, :]
+assert np.isclose(np.linalg.norm(A - Ak, &#x27;fro&#x27;), np.sqrt(np.sum(s[k:]**2)))</pre>
+          </details>
+        </div>
       </details>
     </article>
 

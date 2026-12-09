@@ -52,6 +52,21 @@
           <li><strong>다변수 연쇄법칙</strong>: 합성 벡터함수 <code>f(g(x))</code>의 야코비안은 각 단계 야코비안의 행렬 곱 <code>J<sub>f∘g</sub>(x) = J<sub>f</sub>(g(x)) · J<sub>g</sub>(x)</code>과 같다.</li>
           <li><strong>야코비안 행렬식</strong>: 정방 야코비안의 절댓값 <code>|det(J)|</code>는 비선형 변환에 의한 국소 넓이·부피 확대 배율을 뜻한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 벡터 함수 <code>f: R³ → R²</code>의 <strong>야코비안 행렬 <code>J</code></strong>를 수치 미분으로 계산하고 해석적 야코비안과 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(x,y,z) = [x²y + z, sin(x) + yz]</code>의 <code>2×3</code> 야코비안을 열별 중심차분으로 계산</li>
+            <li>다변수 연쇄법칙 <code>J_{g∘f}(x) = J_g(f(x)) @ J_f(x)</code>도 2단 합성으로 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 수치 야코비안과 해석적 야코비안의 최대 원소 오차가 <code>1e-8</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for j in range(d_in):
+  e = np.zeros(d_in); e[j] = h
+  J[:, j] = (f(x+e) - f(x-e)) / (2*h)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

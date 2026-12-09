@@ -81,6 +81,19 @@
   <li><strong>파동의 합성 (벡터 덧셈)</strong>: 서로 다른 주파수의 사인파들을 더하면 화음과 다양한 음색이 만들어진다. 특히 홀수 배음 <code>sin(x) + (1/3)sin(3x) + (1/5)sin(5x) + ...</code>을 더하면 각진 사각파(Square Wave)에 수렴한다.</li>
   <li><strong>푸리에의 원리</strong>: 모든 주기 파동은 단순한 사인파와 코사인파의 선형결합(가중합)으로 분해·조립할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 440Hz(라)와 880Hz(한 옥타브 위 라) <strong>정현파를 초당 44,100Hz로 샘플링</strong>해 합성 파형을 만들어 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>sin(2π f t)</code>로 0.01초 구간 샘플 배열 생성 및 두 파형의 진폭 가중합 계산</li>
+            <li>샘플링 주파수가 나이퀴스트 한계(<code>2f</code>)보다 낮을 때 파형이 왜곡(에일리어싱)됨을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 440Hz 파형의 1주기(약 100샘플)마다 값이 정확히 원점으로 돌아오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>samples = [math.sin(2*math.pi*440*i/44100) + 0.5*math.sin(2*math.pi*880*i/44100) for i in range(441)]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -129,6 +129,20 @@
           <li><strong>같은 변수를 가리키는 포인터와 <code>(*p)++</code></strong>: <code>p1 = &amp;n; p2 = p1;</code>일 때 <code>(*p1)++</code>는 <code>n</code>의 값을 출력한 뒤 1 증가시키고, 이어진 <code>(*p2)++</code>는 증가된 값을 출력한 뒤 다시 1 증가시킨다.</li>
           <li><strong>이중 포인터 (<code>**pp</code>)</strong>: 포인터 변수의 주소를 저장하는 포인터. <code>int **pp = &amp;p;</code>일 때 <code>*pp</code>는 <code>p</code>, <code>**pp</code>는 <code>p</code>가 가리키는 최종 값이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>포인터 배열(<code>char *names[3]</code>)</strong>과 <strong>배열 포인터(<code>int (*p)[4]</code>)</strong>, 그리고 <strong>이중 포인터(<code>int **pp</code>)</strong>를 한 파일에 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>문자열 3개를 담은 <code>char *names[]</code>를 순회 출력</li>
+            <li>2차원 배열 <code>int a[2][4]</code>를 <code>int (*p)[4] = a;</code>로 받아 <code>p[1][2]</code> 접근 + <code>**pp</code>로 변수 값 변경</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>sizeof(char*[3])</code>과 <code>sizeof(int(*)[4])</code>의 차이를 확인하고 <code>**pp</code>로 원본 변수가 바뀌면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>int a[2][4] = {{1,2,3,4},{5,6,7,8}};
+int (*p)[4] = a; // p[1][2] == 7</pre>
+          </details>
+        </div>
       </div>
     </details>
 

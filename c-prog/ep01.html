@@ -123,6 +123,21 @@
           <li><strong>문법 주의사항</strong>: 함수 정의 헤더(<code>void main()</code>) 뒤에 세미콜론(<code>;</code>)을 붙이면 문법 오류이다. 변수 선언은 <code>자료형 변수명;</code>(예: <code>double a;</code>) 형식을 따른다.</li>
           <li><strong>표준 함수와 주석</strong>: 표준 함수의 원형은 헤더 파일에, 실체는 라이브러리 파일에 들어 있으며 <code>#include</code>로 포함한다(<code>#define</code> 아님!). 설명문(주석)은 <code>/* ... */</code> 또는 <code>//</code>로 작성한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>gcc</code>로 C 소스 파일을 <strong>전처리 → 컴파일 → 어셈블 → 링크</strong> 단계별로 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>hello.c</code>를 작성하고 <code>gcc -E</code>(전처리), <code>gcc -S</code>(어셈블리), <code>gcc -o</code>(실행파일) 순서로 실행</li>
+            <li>주석(<code>/* */</code>, <code>//</code>)이 전처리 단계에서 제거되는지 <code>.i</code> 파일로 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>main()</code>이 정상 종료 코드 <code>0</code>을 반환하고 4단계 산출물 차이를 설명할 수 있으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>gcc -E hello.c -o hello.i
+gcc -S hello.c -o hello.s
+gcc hello.c -o hello</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -255,6 +255,21 @@
           <li><strong>인터프리트 구현</strong>: 목적 코드를 만들지 않고 원시 프로그램을 <strong>논리적 실행 순서</strong>대로 한 문장씩 직접 해석·실행한다. 디버깅과 이식성이 좋으나 반복 실행 시 속도가 느리다.</li>
           <li><strong>하이브리드(혼합) 구현</strong>: 원시 코드를 중간 언어(바이트코드)로 컴파일한 뒤 가상 머신(예: Java의 JVM)이 인터프리트/JIT 실행하여 이식성과 실행 속도의 균형을 잡는다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 사칙연산 바이트코드(<code>PUSH, ADD, MUL, PRINT</code>)를 실행하는 <strong>미니 스택 가상머신(VM)</strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>명령어 튜플 리스트를 순차 해석하는 인터프리터 루프 작성</li>
+            <li>컴파일(소스→바이트코드)과 실행(VM)을 두 함수로 분리해 하이브리드 방식(JVM 원리) 체감</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>[('PUSH',3),('PUSH',4),('ADD',),('PUSH',2),('MUL',)]</code> 실행 시 스택 최상단이 <code>14</code>가 되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for op, *arg in bytecode:
+    if op == &#x27;PUSH&#x27;: st.append(arg[0])
+    elif op == &#x27;ADD&#x27;: b,a = st.pop(), st.pop(); st.append(a+b)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

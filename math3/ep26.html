@@ -54,6 +54,20 @@
           <li><strong>단조 수렴 보장(ELBO)</strong>: 옌센 부등식으로 유도된 증거 하한(ELBO)을 매 스텝 최대화하므로 로그우도 <code>L(θ<sup>(t+1)</sup>) ≥ L(θ<sup>(t)</sup>)</code>가 항상 보장된다.</li>
           <li><strong>지역 최댓값과 초기화</strong>: GMM 로그우도는 비볼록이므로 초기값에 따라 지역 최댓값에 수렴할 수 있다. K-평균 초기화 또는 다중 랜덤 재시작으로 해결한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 30분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 25화 책임도(E-Step)에 <strong>파라미터 갱신(M-Step)</strong>을 붙여 <strong>1D GMM EM 알고리즘</strong>을 완성하고 로그우도 단조 증가를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>E-Step: <code>r_{nk}</code> 계산 / M-Step: <code>N_k = Σ r_{nk}</code>, <code>μ_k = Σ r_{nk} x_n / N_k</code>, <code>σ_k²</code>, <code>π_k = N_k / N</code> 갱신</li>
+            <li>매 반복마다 총 로그우도 <code>Σ log(Σ π_k N(x_n|...))</code>를 기록해 단 한 번도 감소하지 않음을 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 두 가우시안 혼합 데이터(예: <code>μ=-3, +4</code>)에서 20스텝 내 원래 평균·분산이 복원되고 로그우도가 단조 증가하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Nk = r.sum(axis=0); pi = Nk / N
+mu = (r * x[:, None]).sum(axis=0) / Nk</pre>
+          </details>
+        </div>
       </details>
     </article>
 

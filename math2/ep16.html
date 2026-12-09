@@ -82,6 +82,20 @@
   <li><strong>시간 간격 <code>dt</code>와 누적 오차</strong>: <code>dt</code>가 크면 곡선을 거친 직선으로 꺾어 근사하므로 오차가 크게 누적된다. 오일러 방법에서 <code>dt</code>를 <code>1/N</code>로 줄이면 오차도 대략 <code>1/N</code>로 줄어든다.</li>
   <li><strong>정밀도 vs 계산량 트레이드오프</strong>: <code>dt</code>를 작게 할수록 정확해지지만 계산 횟수가 비례해 늘어나므로, 목적에 맞는 적절한 <code>dt</code>(예: <code>0.01</code>)를 선택해야 한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>오일러 방법(Euler's Method)</strong>으로 <code>y' = y, y(0) = 1</code>(해석해 <code>e^t</code>)을 <code>Δt = 0.5, 0.1, 0.01</code>로 풀어 누적 오차를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>y += y * dt</code> 루프로 <code>t = 0 → 1</code>까지 전진</li>
+            <li>각 <code>Δt</code>별 최종값과 <code>math.e</code>의 오차를 출력해 <code>Δt</code>가 1/10이 될 때 오차도 1/10이 됨을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>Δt=0.01</code>에서 오일러 근사가 <code>2.7048...</code>(오차 약 <code>0.013</code>)으로 <code>e</code>에 접근하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>y = 1.0
+for _ in range(int(1/dt)): y += y * dt</pre>
+          </details>
+        </div>
       </div>
     </details>
 

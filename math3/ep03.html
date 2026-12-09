@@ -62,6 +62,19 @@
           <li><strong>아핀공간(Affine Space)</strong>: 부분공간 <code>U</code>를 지지점 <code>x₀</code>만큼 평행이동한 집합 <code>L = x₀ + U</code>. 원점을 지나지 않는 직선·평면·초평면이 대표적 예이다.</li>
           <li><strong>아핀사상(Affine Mapping)</strong>: 선형사상에 평행이동을 더한 함수 <code>f(x) = A·x + b</code>. 비동차 방정식 <code>A·x = b</code>의 해 집합은 아핀공간이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 표준 기저에서 표현된 변환 행렬 <code>A</code>를 <strong>새 기저 <code>P</code> 기준 행렬 <code>A' = P⁻¹ A P</code></strong>로 변환해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>임의의 가역 기저 행렬 <code>P</code>와 벡터 <code>x</code>에 대해 <code>P⁻¹(Ax) == (P⁻¹AP)(P⁻¹x)</code> 성립 확인</li>
+            <li>기저 변환 전후로 <code>det(A) == det(A')</code>, <code>trace(A) == trace(A')</code> 불변량 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 기저 변환 후에도 행렬식·트레이스·변환 결과가 <code>1e-12</code> 오차 이내로 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>A_prime = np.linalg.inv(P) @ A @ P</pre>
+          </details>
+        </div>
       </details>
     </article>
 

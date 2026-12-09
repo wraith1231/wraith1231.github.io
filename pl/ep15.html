@@ -280,6 +280,21 @@
           <li><strong>결과 호출 / 값-결과 호출</strong>: 서브프로그램 실행 중에는 지역 복사본만 수정하고, <strong>종료(반환) 시점</strong>에 최종 값을 실 매개변수에 복사한다.</li>
           <li><strong>이름 호출 (Call by Name)</strong>: 실 매개변수 수식(텍스트) 자체를 형식 매개변수 자리에 그대로 치환하여 사용될 때마다 재평가한다(지연 평가).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>값 호출 · 참조 호출 · 값-결과 호출 · 이름 호출</strong> 4가지 매개변수 전달 방식의 실행 결과를 시뮬레이션해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>swap(i, a[i])</code> (<code>i=1, a=[0, 2, 10]</code>)를 4가지 전달 방식으로 각각 추적하는 함수 작성</li>
+            <li>이름 호출(Call-by-Name)은 인자 수식을 람다(Thunk)로 넘겨 호출부에서 매번 재평가하도록 구현</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>swap(i, a[i])</code>에서 값 호출은 변화 없음, 참조 호출은 <code>i=2, a[1]=1</code>, 이름 호출은 <code>a[2]</code>가 덮어써지는 젠센의 장치 부작용이 재현되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Call-by-Value: 사본만 변경
+# Call-by-Reference: 주소 공유
+# Call-by-Name: t=i; i=a[i]; a[i]=t -&gt; a[2]가 바뀜!</pre>
+          </details>
+        </div>
       </div>
     </details>
 

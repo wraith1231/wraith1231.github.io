@@ -54,6 +54,19 @@
           <li><strong>볼록 함수(Convex Function)</strong>: <code>f(θx + (1-θ)y) ≤ θf(x) + (1-θ)f(y)</code> (<code>0 ≤ θ ≤ 1</code>), 2차 조건은 헤시안이 모든 곳에서 양의 준정부호(<code>H(x) ≽ 0</code>). <strong>모든 지역 최솟값이 곧 전역 최솟값</strong>이다.</li>
           <li><strong>KKT 조건</strong>: 볼록 제약 최적화의 최적해 조건 — ① 정류 조건(<code>∇<sub>x</sub>L = 0</code>), ② 원문제 실행 가능(<code>gᵢ(x) ≤ 0</code>), ③ 쌍대 실행 가능(<code>λᵢ ≥ 0</code>), ④ <strong>상보적 여유성(<code>λᵢ gᵢ(x) = 0</code>)</strong>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 제약 최적화 <strong><code>min x² + y²  s.t.  x + y = 4</code></strong>를 <strong>라그랑주 승수법(KKT 조건)</strong>으로 풀고 수치 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>KKT 방정식 <code>∇f + λ∇g = 0, g = 0</code>을 3×3 선형시스템으로 세워 <code>(x*, y*, λ*)</code> 계산</li>
+            <li>제약선 <code>x + y = 4</code> 위의 다른 점들 100개를 넣어 <code>(2, 2)</code>가 진짜 최솟값인지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(x*, y*, λ*) = (2, 2, -4)</code>, 최솟값 <code>8</code>이 나오고 <code>∇f(2,2) = (4,4)</code>가 <code>∇g = (1,1)</code>과 평행하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># [2,0,1; 0,2,1; 1,1,0] @ [x,y,lam] = [0,0,4]</pre>
+          </details>
+        </div>
       </details>
     </article>
 

@@ -97,6 +97,19 @@
   <li><strong>정적분 치환 주의</strong>: 변수를 <code>x → t</code>로 바꿀 때 <strong>적분 구간 <code>[a, b]</code>도 반드시 <code>t</code>의 구간으로 함께 변환</strong>하면 다시 <code>x</code>로 되돌릴 필요가 없다.</li>
   <li><strong>황금 공식</strong>: 분모의 미분이 분자이면 <strong><code>∫ (f'(x)/f(x)) dx = ln|f(x)| + C</code></strong>. (예: <code>∫ tan x dx = -ln|cos x| + C</code>)</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 손계산 & 수치 검산</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>치환적분</strong> <code>∫_0^1 2x·e^(x²) dx</code>와 <code>∫_1^e (1/x) dx</code>를 손으로 푼 뒤 수치 적분으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>u = x²</code> 치환 시 적분 구간도 <code>x∈[0,1] → u∈[0,1]</code>로 함께 바꾸기</li>
+            <li>사다리꼴 공식 <code>N=1000</code>으로 구한 수치 적분값과 <code>e - 1 ≈ 1.71828</code> 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 손계산 <code>e - 1</code>과 수치 적분값의 차이가 <code>1e-4</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># u = x^2, du = 2x dx -&gt; ∫_0^1 e^u du = e - 1</pre>
+          </details>
+        </div>
       </div>
     </details>
 

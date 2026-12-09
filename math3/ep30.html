@@ -55,6 +55,19 @@
           <li><strong>확률·분포·통계적 추론(Ch.6, 8)</strong>: 합의/곱의 법칙·베이즈 정리·다변량 가우시안·켤레사전분포·지수족·ERM·교차검증·MLE/MAP·그래픽 모델로 불확실성을 정량화한다.</li>
           <li><strong>4대 핵심 머신러닝 모델(Ch.9–12)</strong>: <strong>선형회귀</strong>(정규방정식·직교정사영·릿지·베이지안 회귀), <strong>PCA</strong>(최대분산·최소재구성오차·SVD), <strong>GMM</strong>(책임도·EM 단조 수렴), <strong>SVM</strong>(최대 마진·소프트 마진·쌍대 문제·커널 트릭).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (NumPy · 60분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 수학 3부작 대단원 복습 겸, <strong>SVD 기반 PCA → 베이지안/릿지 선형회귀 → EM 기반 GMM</strong> 3대 알고리즘을 NumPy만으로 한 노트북/스크립트에 통합해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>합성 다변량 데이터를 생성해 ① SVD로 2D 축소(재구성 오차 확인), ② 릿지 회귀(정규방정식 + 잔차 직교성 확인), ③ 2-군집 GMM EM(로그우도 단조 증가 확인) 순차 실행</li>
+            <li>외부 ML 라이브러리 없이 오직 <code>numpy</code>만으로 3단계 전부 통과시키기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 재구성 오차 공식 일치 + <code>X^T r ≈ 0</code> + EM 로그우도 단조 증가 3관왕을 달성하면 수학 3부작 전 96화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>Data -&gt; SVD PCA (Eckart-Young check) -&gt; Ridge Regression (orthogonality check) -&gt; GMM EM (monotonic log-likelihood)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

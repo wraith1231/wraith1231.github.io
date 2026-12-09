@@ -408,6 +408,19 @@
           <li><strong>모호한 문법 (Ambiguous Grammar)</strong>: 동일한 문장에 대해 서로 다른 파스 트리가 2개 이상 생성되는 문법. 수식 문법은 비단말 계층(<code>E → E+T</code>, <code>T → T*F</code>)을 나누어 우선순위·결합성을 고정해 모호성을 제거한다.</li>
           <li><strong>현수 else (Dangling else) 해결책</strong>: 기본 규칙은 <strong>짝 없는 가장 가까운 <code>if</code></strong>와 결합. 바깥쪽 <code>if</code>와 결합하려면 <strong>빈 <code>else</code> 추가</strong>, <strong><code>begin~end</code>(중괄호) 감싸기</strong>, 또는 <strong>종료 예약어 <code>fi</code></strong>를 사용한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 모호한 수식 문법 <code>E → E + E | E * E | num</code>과 비모호 문법(<code>E→E+T, T→T*F</code>)의 <strong>파스 트리 결과 차이</strong>를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>1 + 2 * 3</code>에 대해 덧셈 우선 트리 <code>(1+2)*3=9</code>와 곱셈 우선 트리 <code>1+(2*3)=7</code>을 AST 노드로 구성</li>
+            <li>현수 else(<code>if A if B S1 else S2</code>)가 가장 가까운 <code>if B</code>에 결합되는 규칙을 코드로 테스트</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 비모호 문법의 재귀 하강 파서가 <code>1 + 2 * 3</code>을 정확히 <code>7</code>로 평가하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># E -&gt; T (&#x27;+&#x27; T)*  |  T -&gt; F (&#x27;*&#x27; F)*  |  F -&gt; num | &#x27;(&#x27; E &#x27;)&#x27;</pre>
+          </details>
+        </div>
       </div>
     </details>
 

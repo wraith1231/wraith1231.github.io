@@ -81,6 +81,19 @@
   <li><strong>기저(Basis)와 차원(Dimension)</strong>: 공간의 모든 벡터를 중복 없이(선형독립) 조합해 낼 수 있는 최소 기본 벡터 묶음이 기저이며, 기저의 개수가 그 공간의 차원이다.</li>
   <li><strong>부분공간 (Subspace)</strong>: 큰 벡터공간 안에서 <strong>원점(영벡터)을 포함</strong>하고 덧셈·스칼라배에 닫혀 있는 부분집합(예: 3D에서 원점을 지나는 직선=1D, 원점을 지나는 평면=2D).</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 벡터공간 추상화 실습으로 <strong>다항식 벡터 클래스 <code>Poly([c0, c1, c2])</code></strong>에 덧셈(<code>+</code>)과 스칼라배(<code>*</code>)를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>다항식 계수 리스트를 벡터로 보고 <code>__add__</code>, <code>__rmul__</code> 연산자 오버로딩</li>
+            <li>기저 <code>1, x, x²</code>의 선형결합으로 임의의 2차 다항식을 조립하고 <code>x=3</code>에서 평가</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>2*(1 + x) + 3*(x²)</code>를 <code>x=3</code>에서 평가한 값이 <code>35</code>로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># [2, 2, 0] + [0, 0, 3] = [2, 2, 3] -&gt; 2 + 2*3 + 3*9 = 35</pre>
+          </details>
+        </div>
       </div>
     </details>
 

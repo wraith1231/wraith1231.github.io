@@ -319,6 +319,19 @@
 · 합병 정렬 (합병·분할정복): 정렬된 부분 리스트를 하나로 합병 (안정 · 외부 정렬 적합)
 · 히프 정렬 (선택·완전이진트리): 완전 이진트리 히프 활용, 일정 기억장소, 최악에도 O(n log n)
 · 기수 정렬 (분배법): 비교 없이 자릿수(MSD·LSD)별로 분배하여 여러 키 레코드 정렬 (안정)</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>삽입 정렬(<code>O(N²)</code>)</strong>과 <strong>합병 정렬(<code>O(N log N)</code>)</strong>을 직접 구현해 <code>N=5,000</code>에서 실행 시간을 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>무작위 배열과 이미 정렬된 배열 두 경우에서 삽입 정렬 vs 합병 정렬 실행 시간 측정</li>
+            <li>합병 정렬이 분할→병합 과정에서 안정 정렬(Stable)임을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 무작위 5,000개에서는 합병 정렬이 압도적으로 빠르고, 이미 정렬된 배열에서는 삽입 정렬이 <code>O(N)</code>으로 매우 빠르면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Merge: i, j 포인터로 두 정렬 배열을 O(N)에 병합</pre>
+          </details>
+        </div>
       </div>
     </details>
 

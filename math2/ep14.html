@@ -80,6 +80,20 @@
   <li><strong>왼쪽 합 · 오른쪽 합 · 사다리꼴 공식</strong>: 증가하는 함수에서는 왼쪽 합이 과소평가, 오른쪽 합이 과대평가된다. 둘의 평균인 <strong>사다리꼴 공식 <code>[r(t) + r(t+dt)] / 2 · dt</code></strong>을 쓰면 훨씬 정확하다.</li>
   <li><strong>누적량 복원</strong>: 시각 <code>T</code>에서의 총량 <code>V(T) = V(0) + ∑ r(t)·dt</code>. 수치 적분 결과를 다시 수치 미분하면 원래 변화율 함수가 복원된다(미적분학 기본정리의 수치적 확인).</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>리만 합(좌/우 직사각형)</strong>과 <strong>사다리꼴 공식</strong>으로 <code>∫_0^π sin(x) dx = 2</code>의 근사 정확도를 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>동일 분할 수 <code>N = 10, 100</code>에서 좌리만 합 vs 사다리꼴 공식의 오차 비교</li>
+            <li>구간 <code>[0, t]</code>의 누적 적분 배열을 계산해 원시함수 <code>1 - cos(t)</code>와 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>N=100</code>에서 사다리꼴 공식 오차가 <code>1e-3</code> 미만으로 리만 합보다 훨씬 정확하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>h = (b - a) / N
+trap = h * (0.5*f(a) + sum(f(a+i*h) for i in range(1,N)) + 0.5*f(b))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

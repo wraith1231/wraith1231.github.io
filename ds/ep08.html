@@ -288,6 +288,21 @@
 
 [데크(Deque · Double-Ended Queue)]
 · 스택과 큐의 동작을 복합하여 양쪽 끝(left, right) 어디서든 삽입과 삭제가 모두 가능!</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 7화의 문제를 해결하는 <strong>원형 큐(Circular Queue, 모듈러 연산)</strong>를 공백/포화 구분 포함해 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>배열 크기 <code>N</code> 중 1칸을 비워 공백(<code>front == rear</code>)과 포화(<code>(rear + 1) % N == front</code>) 구분</li>
+            <li>크기 4 배열(최대 3개 저장)에서 3개 삽입 → 2개 삭제 → 2개 재삽입이 정상 순환하는지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 삽입·삭제를 20번 반복해도 포화 오인 없이 정확히 FIFO 순서로 데이터가 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>is_empty = (front == rear)
+is_full  = ((rear + 1) % N == front)
+rear = (rear + 1) % N</pre>
+          </details>
+        </div>
       </div>
     </details>
 

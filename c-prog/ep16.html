@@ -129,6 +129,20 @@
           <li><strong>헤더 파일 포함 (<code>#include</code>)</strong>: 표준 함수 헤더는 <code>#include &lt;stdio.h&gt;</code>(시스템 경로 검색), 사용자 정의 헤더는 <code>#include "my.h"</code>(현재 디렉터리 우선 검색)를 사용한다.</li>
           <li><strong>조건부 컴파일</strong>: <code>#ifdef</code>, <code>#ifndef</code>, <code>#else</code>, <code>#endif</code>, <code>#undef</code>를 이용해 특정 조건에 따라 코드 블록의 컴파일 포함 여부를 제어한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong><code>#define</code> 매크로 함수의 괄호 누락 함정</strong>과 <strong>부작용(<code>SQUARE(x++)</code>)</strong>을 직접 재현하고 고쳐 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>#define BAD_SQ(x) x*x</code> vs <code>#define GOOD_SQ(x) ((x)*(x))</code>에 <code>1+2</code>를 넣어 결과 비교</li>
+            <li><code>GOOD_SQ(i++)</code> 호출 시 <code>i</code>가 2번 증가하는 부작용을 확인하고 <code>static inline</code> 함수와 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>BAD_SQ(1+2) == 5</code>(오류), <code>GOOD_SQ(1+2) == 9</code>(정상) 차이가 직접 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>#define BAD_SQ(x)  x * x          // 1+2*1+2 = 5
+#define GOOD_SQ(x) ((x) * (x))    // (1+2)*(1+2) = 9</pre>
+          </details>
+        </div>
       </div>
     </details>
 

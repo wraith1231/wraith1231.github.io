@@ -140,6 +140,20 @@
   </li>
   <li><strong>실수 방지 포인트</strong>: 괄호 밖의 지수는 안쪽의 <strong>숫자 계수에도 반드시 적용</strong>해야 하며(예: <code>(6a⁴)² = 36a⁸</code>), 음수 지수를 나눌 때는 <code>- (-5) = +5</code>처럼 괄호로 부호를 명확히 챙겨야 한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>지수법칙 5종(곱·나눗셈·거듭제곱·0제곱·음수지수)</strong>을 수치로 검증하는 함수를 작성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>임의의 밑 <code>a=3</code>, 정수 지수 <code>m=4, n=-2</code>에 대해 <code>a**m * a**n == a**(m+n)</code> 확인</li>
+            <li><code>a**0 == 1</code>과 <code>a**(-n) == 1/(a**n)</code>을 <code>Fraction</code>으로 오차 없이 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 모든 5개 지수법칙 항등식이 <code>Fraction</code> 기준 <code>True</code>를 반환하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>from fractions import Fraction
+a = Fraction(3); assert a**4 * a**(-2) == a**2</pre>
+          </details>
+        </div>
       </div>
     </details>
 

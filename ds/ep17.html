@@ -332,6 +332,23 @@
 3. 작업 순서와 일정 관리 (방향 비순환 그래프 DAG)
    · 위상 정렬 (AOV 네트워크): 진입 차수가 0인 정점부터 차례로 제거하며 선행 순서 결정
    · 주 경로   (AOE 네트워크): 가중 방향 그래프에서 두 정점 사이 가장 긴(최대 소요 시간) 경로</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 30분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>크루스컬 MST(Union-Find)</strong>와 <strong>다익스트라 최단 경로(<code>heapq</code>)</strong> 중 하나 이상을 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>크루스컬: 간선 가중치 오름차순 정렬 + Union-Find로 사이클 없는 <code>V-1</code>개 간선 선택</li>
+            <li>다익스트라: 우선순위 큐로 시작 정점에서 모든 정점까지의 최소 비용 계산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 5개 정점 가중치 그래프에서 손계산한 MST 총 가중치 또는 다익스트라 최단 거리 배열과 100% 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>while pq:
+    d, u = heapq.heappop(pq)
+    if d &gt; dist[u]: continue
+    for v, w in adj[u]:
+        if d + w &lt; dist[v]: dist[v] = d + w; heapq.heappush(pq, (d+w, v))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

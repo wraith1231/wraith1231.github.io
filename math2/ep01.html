@@ -123,6 +123,19 @@
   <li><strong>좌표 복원과 역함수 적용</strong>: 모든 좌표에 <code>(x + 3, y - 2)</code> 교란이 걸렸다면, 복원 함수 <code>def decode(x, y): return (x - 3, y + 2)</code>를 데이터 목록 전체에 일괄 적용해 1초 만에 원상 복구할 수 있다.</li>
   <li><strong>프로그래머 수학의 핵심 태도</strong>: 공식을 무조건 암기하기 전에, 작은 함수 블록을 조립해 시뮬레이션하고 눈으로 패턴을 검증한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 함수를 인자로 받는 <strong>고차 함수 변환기 <code>transform_all(fn, data)</code></strong>로 벡터 리스트를 일괄 변환해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>scale(k)</code>가 새 변환 함수를 반환하는 클로저 작성</li>
+            <li>좌표 리스트 <code>[(1,2), (3,4)]</code>에 2배 확대 → x축 +5 평행이동을 파이프라인처럼 합성 적용</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>[(1,2), (3,4)]</code>가 확대 후 평행이동되어 <code>[(7,4), (11,8)]</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def scale(k): return lambda v: (k*v[0], k*v[1])</pre>
+          </details>
+        </div>
       </div>
     </details>
 

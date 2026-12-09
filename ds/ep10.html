@@ -349,6 +349,20 @@
    x-&gt;llink-&gt;rlink = x-&gt;rlink;        // 선행 노드의 rlink가 후속 노드를 가리킴
    x-&gt;rlink-&gt;llink = x-&gt;llink;        // 후속 노드의 llink가 선행 노드를 가리킴
    free(x);                           // 삭제 노드 x의 메모리 반환</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>이중 연결 리스트(Doubly Linked List)</strong>에 헤더 노드를 두고 앞/뒤 양방향 순회 및 <code>O(1)</code> 노드 삭제를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>각 노드에 <code>prev, next</code> 포인터를 두고 <code>delete_node(node)</code> 시 앞뒤 링크 2개만 재연결</li>
+            <li>정방향(<code>head→tail</code>)과 역방향(<code>tail→head</code>) 출력이 정확히 역순인지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 중간 노드 삭제 후 정방향·역방향 순회 모두 깨지지 않고 정확히 역순 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>node.prev.next = node.next
+node.next.prev = node.prev</pre>
+          </details>
+        </div>
       </div>
     </details>
 

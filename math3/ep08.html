@@ -57,6 +57,20 @@
           <li><strong>중복도</strong>: 특성다항식의 근의 중복 횟수가 대수적 중복도(AM), 고유공간 차원이 기하학적 중복도(GM). 항상 <code>1 ≤ GM ≤ AM</code>.</li>
           <li><strong>실수 대칭행렬의 성질</strong>: 모든 고윳값이 실수이며, 서로 다른 고윳값의 고유벡터는 항상 서로 직교한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>멱거듭제곱법(Power Iteration)</strong>으로 행렬의 <strong>최대 고윳값과 고유벡터</strong>를 직접 구해 <code>np.linalg.eig</code>와 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>임의의 벡터 <code>v</code>에 <code>v = A @ v / ||A @ v||</code>를 50회 반복하고 레일리 몫 <code>v^T A v</code> 계산</li>
+            <li>모든 고윳값 합 == <code>trace(A)</code>, 곱 == <code>det(A)</code> 성질도 함께 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 구한 최대 고윳값이 <code>np.linalg.eig(A)</code>의 최대 고윳값과 소수점 6자리까지 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for _ in range(50): v = A @ v; v /= np.linalg.norm(v)
+lam_max = float(v @ A @ v)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

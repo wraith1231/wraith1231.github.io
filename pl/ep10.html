@@ -264,6 +264,20 @@
           <li><strong>동적 영역 (Dynamic Scope)</strong>: <strong>실행 시간의 호출 순서</strong>에 따라 최근 활성화된 변수를 찾음. 인터프리터 기반 언어에 적합하며 정적 형검사가 어렵다.</li>
           <li><strong>참조 환경 (Referencing Environment)</strong>: 특정 시점에 접근 가능한 모든 지역 변수와 비지역 변수의 집합.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 같은 중첩 함수 코드에서 <strong>정적 영역(Static/Lexical Scope)</strong>과 <strong>동적 영역(Dynamic Scope)</strong>의 실행 결과 차이를 시뮬레이션해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>호출 스택 딕셔너리 리스트를 두고, 동적 영역(호출자 체인 탐색) vs 정적 영역(정의 위치 체인 탐색) 조회 함수 구현</li>
+            <li>전역 <code>x=1</code>, 함수 <code>f()</code>가 <code>x</code> 출력, 함수 <code>g()</code>가 지역 <code>x=2</code> 선언 후 <code>f()</code> 호출 시 두 방식 결과 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 정적 영역은 <code>1</code>, 동적 영역은 <code>2</code>를 출력하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># Static: lookup in f&#x27;s defining env -&gt; 1
+# Dynamic: lookup in call stack [global(x=1), g(x=2), f()] -&gt; 2</pre>
+          </details>
+        </div>
       </div>
     </details>
 

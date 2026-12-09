@@ -98,6 +98,20 @@
   <li><strong>[전 범위 총정리 · 방정식·함수·도형·수열 (EP.09~23)]</strong> 이차방정식(근의 공식)·고차/연립방정식·근과 계수 · 좌표평면(거리·내/외분·평행/대칭이동) · 일차/이차(꼭짓점·판별식)/유리(점근선)/무리함수 · 삼각함수(라디안·둔각·덧셈정리·배각/반각) · 지수(<code>e<sup>x</sup></code>)·자연로그(<code>ln x</code>) · 원(공통접선)·타원(<code>πab</code>)·쌍곡선(점근선)·포물선 · 부등식과 구간 표기 · 등차/등비수열 · 시그마(<code>∑</code>) 성질·3대 금기 · 거듭제곱 합과 망원급수.</li>
   <li><strong>[전 범위 총정리 · 미분·적분·다변수 (EP.24~36)]</strong> 양/음함수·합성/역/역삼각함수 · 극한·순간변화율(접선의 기울기) · 기본/곱/몫 미분법 · 삼각/지수/로그 도함수 · <strong>연쇄법칙(겉미분×속미분)</strong> · 로그/음함수 미분법 · 부정적분(<code>+C</code>)·정적분(<code>f(b)-f(a)</code>) · 치환/부분(로다삼지)/삼각치환/유리함수 적분 · <strong>편미분(<code>∂f/∂x</code>)</strong> · 이중/삼중적분.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (Python · 30분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 기초수학·미적분 총정리 겸, <strong>이중적분 <code>∬_{[0,1]×[0,2]} (x² + y) dx dy</code></strong>를 반복적분 손계산과 2D 격자 수치적분으로 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>안쪽 <code>x</code> 적분 후 바깥쪽 <code>y</code> 적분으로 정확한 값 <code>8/3 ≈ 2.6667</code> 손계산</li>
+            <li><code>N×M = 200×200</code> 2D 격자 중점법으로 수치 이중적분 계산 후 오차 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 수치 이중적분 값이 <code>2.6667 ± 0.01</code> 안에 들어오면 수학 1부 36화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>dx, dy = 1/N, 2/M
+val = sum(((i+0.5)*dx)**2 + (j+0.5)*dy for i in range(N) for j in range(M)) * dx * dy</pre>
+          </details>
+        </div>
       </div>
     </details>
 

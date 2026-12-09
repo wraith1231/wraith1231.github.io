@@ -82,6 +82,19 @@
     <code>bₙ = 2 ∫₀¹ f(t)·sin(2πnt) dt</code>.
     복합 파동에서 원하는 주파수 성분(스펙트럼)의 진폭만 정확히 추출할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>함수 내적 <code>∫_0^1 f(t)g(t)dt</code></strong>으로 삼각함수 직교성을 확인하고 합성 파형에서 <strong>푸리에 계수 <code>b_n</code></strong>을 추출해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(t) = 3·sin(2π·1·t) + 1.5·sin(2π·3·t)</code>에 대해 <code>b_n = 2 ∫_0^1 f(t) sin(2π n t) dt</code> 계산 (<code>n=1..5</code>)</li>
+            <li>직교성 덕분에 <code>n=1, 3</code>만 살아남고 나머지 <code>n=2, 4, 5</code>는 0이 됨을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>b_1 ≈ 3.0, b_2 ≈ 0.0, b_3 ≈ 1.5, b_4 ≈ 0.0</code>으로 원본 주파수 진폭이 정확히 복원되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>bn = 2 * sum(f(i/N) * math.sin(2*math.pi*n*i/N) for i in range(N)) / N</pre>
+          </details>
+        </div>
       </div>
     </details>
 

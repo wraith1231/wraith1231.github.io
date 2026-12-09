@@ -328,6 +328,21 @@
           <li><strong>전위 검사 vs 후위 검사 반복문</strong>: <code>while</code>과 <code>for</code>는 진입 전 조건 검사(0회 실행 가능), <code>do-while</code>은 본체 실행 후 조건 검사(<strong>최소 1회</strong> 실행 보장).</li>
           <li><strong>구조적 프로그래밍 3대 제어</strong>: 순차, 선택(<code>if-else</code>, <code>switch</code>), 반복(<code>for</code>, <code>while</code>, <code>do-while</code>). 무조건 분기 <code>goto</code>는 제어 흐름을 해치고 부작용을 유발한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>while</code>과 <code>do-while</code>의 실행 횟수 차이를 조건이 처음부터 거짓인 경우로 직접 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>Python에 없는 <code>do-while</code>을 <code>while True: ... if not cond: break</code> 패턴으로 구현</li>
+            <li>초기값 <code>x = 10</code>, 조건 <code>x < 5</code>일 때 두 반복문의 본문 실행 횟수(0회 vs 1회) 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>while</code>은 0회, <code>do-while</code>은 최소 1회 실행됨이 출력으로 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>while True:
+    count += 1
+    if not (x &lt; 5): break</pre>
+          </details>
+        </div>
       </div>
     </details>
 

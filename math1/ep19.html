@@ -103,6 +103,19 @@
   <li><strong>구간 표기법</strong>: 경계 미포함은 소괄호 <code>(a, b)</code>(열린구간), 경계 포함은 대괄호 <code>[a, b]</code>(닫힌구간). 무한대 <code>±∞</code> 쪽은 항상 소괄호만 쓴다.</li>
   <li><strong>부등식의 영역</strong>: <code>y &gt; f(x)</code>는 그래프 윗부분, <code>y &lt; f(x)</code>는 아랫부분. <code>x² + y² &lt; r²</code>은 원의 내부, <code>x² + y² &gt; r²</code>은 원의 외부. 연립부등식은 모든 영역의 공통 부분(교집합)을 색칠한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 이차부등식 <code>ax² + bx + c > 0</code>(<code>a > 0</code>)의 <strong>해 구간</strong>을 판별식 <code>D</code>에 따라 자동 출력해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>D > 0</code>: 바깥 구간 <code>(-∞, α) ∪ (β, ∞)</code>, <code>D == 0</code>: <code>x ≠ α</code>, <code>D < 0</code>: 모든 실수 출력</li>
+            <li>격자점 <code>x ∈ [-10, 10]</code>을 대입해 부등식을 만족하는 점들이 구간과 일치하는지 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x² - 5x + 6 < 0</code>의 해 구간이 <code>(2, 3)</code>으로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># a&gt;0, D&gt;0: ax^2+bx+c &lt; 0 =&gt; (r1, r2), &gt; 0 =&gt; (-inf, r1) U (r2, inf)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

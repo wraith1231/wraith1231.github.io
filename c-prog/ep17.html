@@ -122,6 +122,21 @@
           <li><strong>순차 파일 vs 랜덤 파일</strong>: 순차 파일은 레코드 길이가 가변적이고 기억 공간이 절약되지만 검색이 느리다. 랜덤 파일은 레코드 길이가 일정하고 직접 접근이 가능해 <strong>검색이 빠르다</strong>.</li>
           <li><strong>파일 입출력 함수 분류</strong>: 랜덤(이진) 블록 입출력은 <code>fread()</code>, <code>fwrite()</code> · 문자 입출력은 <code>getc()</code>, <code>putc()</code>(또는 <code>fgetc</code>, <code>fputc</code>) · 위치 제어는 <code>fseek()</code>, <code>ftell()</code>, <code>rewind()</code>.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>fopen / fprintf / fscanf / fseek / ftell / rewind</code>로 <strong>텍스트 파일 저장 및 크기 측정기</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>"w"</code> 모드로 학생 이름·점수 3줄 저장 후 닫기(<code>fclose</code>)</li>
+            <li><code>"r"</code> 모드로 다시 열어 <code>fseek(fp, 0, SEEK_END)</code> + <code>ftell(fp)</code>로 파일 바이트 크기 출력 후 <code>rewind(fp)</code>로 내용 다시 읽기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 파일 크기가 0보다 큰 정확한 바이트 수로 나오고, <code>rewind</code> 후 3명의 데이터가 빠짐없이 복원되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>fseek(fp, 0, SEEK_END);
+long sz = ftell(fp);
+rewind(fp);</pre>
+          </details>
+        </div>
       </div>
     </details>
 

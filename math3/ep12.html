@@ -53,6 +53,19 @@
           <li><strong>헤시안 고윳값과 임계점 판정</strong>: <code>∇f = 0</code>인 점에서 <code>H</code>가 양의 정부호(고윳값 모두 양수)면 극솟값, 음의 정부호면 극댓값, 부호가 섞인 부정부호면 안장점(Saddle Point)이다.</li>
           <li><strong>다변수 테일러 2차 근사</strong>: <code>f(x₀ + δ) ≈ f(x₀) + ∇f(x₀)·δ + (1/2) δᵀ H(x₀) δ</code>. 1차 접평면 근사에 2차 곡률 보정항을 더한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 스칼라 연산 그래프에서 <strong>역방향 자동미분(Mini Reverse-Mode Autodiff)</strong>을 30줄 클래스(<code>Value</code>)로 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>덧셈·곱셈 노드가 <code>.data, .grad, ._backward</code>를 가지고 <code>backward()</code> 호출 시 위상정렬 역순으로 기울기 누적</li>
+            <li><code>z = (x * y + x) * y</code>에서 <code>dz/dx = y² + y</code>, <code>dz/dy = 2xy + x</code> 자동 계산 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>x=3, y=4</code>에서 <code>x.grad == 20</code>, <code>y.grad == 27</code>이 자동으로 계산되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># z = x*y -&gt; x.grad += y.data * z.grad; y.grad += x.data * z.grad</pre>
+          </details>
+        </div>
       </details>
     </article>
 

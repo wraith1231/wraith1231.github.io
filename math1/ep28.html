@@ -108,6 +108,19 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>sin x, cos x, e^x, ln x</code> 4대 초월함수의 <strong>해석적 도함수 vs 중심차분 수치 미분</strong>을 <code>x=1.2</code>에서 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>(e^x)' = e^x</code>, <code>(ln x)' = 1/x</code>, <code>(sin x)' = cos x</code>, <code>(cos x)' = -sin x</code> 각각 검산</li>
+            <li><code>a^x</code>의 도함수가 <code>a^x · ln(a)</code>임도 <code>a=2</code>로 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 5개 초월함수 모두 해석적 도함수와 수치 미분 오차가 <code>1e-8</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>d_num = lambda f, x, h=1e-6: (f(x+h) - f(x-h)) / (2*h)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

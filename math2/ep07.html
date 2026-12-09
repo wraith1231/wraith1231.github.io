@@ -101,6 +101,19 @@
   <li><strong>비선형 판별 팁</strong>: <code>T(x, y) = (2x + y + 1, x - y + 3)</code>처럼 상수항이 더해지면 <code>T(0, 0) ≠ (0, 0)</code>이므로 선형변환이 아니다.</li>
   <li><strong>기저벡터(Basis Vector)의 위력</strong>: 어떤 3D 벡터 <code>(x, y, z) = x·e₁ + y·e₂ + z·e₃</code>든, 표준 기저벡터 <code>e₁, e₂, e₃</code>의 도착지 세 개 <code>T(e₁), T(e₂), T(e₃)</code>만 알면 <code>x·T(e₁) + y·T(e₂) + z·T(e₃)</code>로 즉시 계산된다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 주어진 함수 <code>T(v)</code>가 <strong>선형변환의 두 조건(가산성·동차성)</strong>을 만족하는지 자동 판별하는 테스터를 만들어 보세요.</p>
+          <ul class="practice-box-list">
+            <li>무작위 벡터 <code>u, v</code>와 스칼라 <code>c</code>로 <code>T(u+v)==T(u)+T(v)</code>, <code>T(c·u)==c·T(u)</code> 검증</li>
+            <li>회전 변환(선형 <code>True</code>)과 평행이동 <code>v+(1,0)</code>(비선형 <code>False</code>)을 각각 테스트</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 회전은 <code>True</code>, 평행이동·제곱 변환은 <code>False</code>(원점 보존 실패)로 판별되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>is_lin = close(T(add(u,v)), add(T(u),T(v))) and close(T(scale(c,u)), scale(c,T(u)))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -128,6 +128,19 @@
           <li><strong><code>free()</code></strong>: 동적 할당받은 힙 메모리를 시스템에 반환한다(미해제 시 메모리 누수 발생).</li>
           <li><strong>기출 단골 함정 <code>memset()</code></strong>: <code>memset()</code>은 메모리를 특정 문자로 채우는 초기화 함수이지, 힙 공간을 동적으로 할당하거나 해제하는 함수가 아니다!</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>malloc · calloc · realloc · free</code>로 <strong>자동 확장되는 동적 정수 배열</strong>을 직접 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>초기 용량 2로 <code>malloc</code> 할당 후, 원소가 찰 때마다 <code>realloc</code>으로 용량을 2배 확장</li>
+            <li>NULL 반환 검사 + 종료 전 반드시 <code>free(arr); arr = NULL;</code>로 댕글링 포인터 방지</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 정수 10개를 순서대로 삽입했을 때 용량이 <code>2→4→8→16</code>으로 늘어나고 모든 값이 손실 없이 출력되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>if (len == cap) { cap *= 2; arr = realloc(arr, cap * sizeof(int)); }</pre>
+          </details>
+        </div>
       </div>
     </details>
 

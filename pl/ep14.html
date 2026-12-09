@@ -285,6 +285,20 @@
           <li><strong>형식 매개변수 vs 실 매개변수</strong>: 서브프로그램 정의부(헤더)에 선언된 변수가 <strong>형식 매개변수</strong>, 호출할 때 실제로 전달하는 값·변수가 <strong>실 매개변수</strong>이다.</li>
           <li><strong>매개변수 대응 방식</strong>: 순서대로 짝짓는 <strong>위치 대응</strong>과 이름을 명시해 순서와 무관하게 짝짓는 <strong>키워드 대응</strong>이 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 정리 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>서브프로그램(프로시저·함수) 4요소</strong>와 <strong>형식 매개변수 vs 실 매개변수</strong>의 위치·키워드·기본값 매칭 방식을 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>프로시저 4요소(이름·매개변수·본체·지역환경)를 적고 함수와의 차이(반환값 유무) 명시</li>
+            <li>위치 기반 매칭과 키워드 기반 매칭의 장단점을 Python 함수 호출 예시로 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 형식 매개변수(정의부)와 실 매개변수(호출부)의 구분과 4요소를 막힘없이 적으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>정의부: def foo(a, b=10):  # a, b = 형식 매개변수
+호출부: foo(b=3, a=1)      # 1, 3 = 실 매개변수</pre>
+          </details>
+        </div>
       </div>
     </details>
 

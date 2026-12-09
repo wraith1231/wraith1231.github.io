@@ -142,6 +142,22 @@
           <li><strong><code>extern</code></strong>: 다른 파일이나 뒤쪽에 정의된 전역변수를 참조할 때 사용한다.</li>
           <li><strong><code>register</code></strong>: 자주 쓰는 변수를 CPU 레지스터에 저장 요청(고속 접근, 단 메모리 주소 연산자 <code>&amp;</code> 사용 불가).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 함수 내부에 <strong><code>auto</code> 지역변수</strong>와 <strong><code>static</code> 정적 지역변수</strong>를 함께 두고 함수를 5번 호출해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>void counter()</code> 안에서 <code>int a = 0; static int s = 0;</code>을 각각 1씩 증가시켜 출력</li>
+            <li><code>static</code> 변수가 최초 1회만 초기화되고 함수 종료 후에도 값을 유지함을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 5회 호출 시 <code>a</code>는 매번 <code>1</code>, <code>s</code>는 <code>1, 2, 3, 4, 5</code>로 누적 출력되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>void counter(void) {
+  int a = 0; static int s = 0;
+  printf(&quot;a=%d s=%d\n&quot;, ++a, ++s);
+}</pre>
+          </details>
+        </div>
       </div>
     </details>
 

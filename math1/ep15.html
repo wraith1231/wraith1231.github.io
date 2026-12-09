@@ -114,6 +114,19 @@
   <li><strong>2배각 · 반각 공식</strong>: <code>sin 2α = 2sin α cos α</code>, <code>cos 2α = cos²α - sin²α</code> / <code>sin²(α/2) = (1 - cos α)/2</code>, <code>cos²(α/2) = (1 + cos α)/2</code>.</li>
   <li><strong>삼각방정식</strong>: <code>sin²x + cos²x = 1</code>을 이용해 하나의 삼각함수로 통일한 뒤 인수분해로 푼다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>삼각함수 덧셈정리·2배각 공식</strong>을 임의의 각도 <code>α=25°, β=40°</code>에서 수치로 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>sin(α+β) == sin α cos β + cos α sin β</code>와 <code>cos(2α) == cos²α - sin²α == 1 - 2sin²α</code> 확인</li>
+            <li>둔각 변환 <code>sin(π - θ) == sin θ</code>, <code>cos(π - θ) == -cos θ</code> 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 모든 항등식의 좌변·우변 차이가 <code>1e-12</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>assert abs(math.sin(a+b) - (math.sin(a)*math.cos(b) + math.cos(a)*math.sin(b))) &lt; 1e-12</pre>
+          </details>
+        </div>
       </div>
     </details>
 

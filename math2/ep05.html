@@ -86,6 +86,20 @@
   <li><strong>3차원 두 벡터의 사잇각</strong>: <code>u · v = |u|·|v|·cos(θ)</code>에서 <code>cos(θ) = (u · v) / (|u|·|v|)</code>, 따라서 <code>θ = acos((u · v) / (|u|·|v|))</code>.</li>
   <li><strong>코드 구현</strong>: <code>def dot(u, v): return sum(c1 * c2 for c1, c2 in zip(u, v))</code> — 2D·3D·고차원 모두 한 줄로 동작한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>내적 <code>dot(u, v)</code></strong>과 <strong>두 3D 벡터의 사잇각 <code>angle_between(u, v)</code></strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>dot(u, v) = sum(a*b for a, b in zip(u, v))</code> 작성</li>
+            <li><code>acos(dot(u,v) / (|u||v|))</code>로 사잇각 계산 (부동소수점 오차 방지를 위해 <code>[-1, 1]</code> 클램핑 포함)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(1, 0, 0)</code>과 <code>(0, 1, 0)</code>의 내적이 <code>0</code>(직교, <code>90°</code>), <code>(1,1,0)</code>과 <code>(1,0,0)</code>의 사잇각이 <code>45°</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>cos_t = max(-1.0, min(1.0, dot(u, v) / (length(u) * length(v))))
+ang_deg = math.degrees(math.acos(cos_t))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

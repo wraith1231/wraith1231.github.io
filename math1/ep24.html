@@ -102,6 +102,20 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>합성함수 <code>(f∘g)(x)</code></strong>의 비가환성(<code>f(g(x)) ≠ g(f(x))</code>)과 <strong>역함수 <code>f⁻¹(f(x)) = x</code></strong>를 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(x) = 2x + 3</code>, <code>g(x) = x²</code>에 대해 <code>f(g(4))</code> vs <code>g(f(4))</code> 비교</li>
+            <li><code>f_inv(y) = (y - 3) / 2</code> 및 <code>math.asin(math.sin(0.5)) == 0.5</code> 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>f(g(4))=35</code>, <code>g(f(4))=121</code>로 다르고, <code>f_inv(f(x)) == x</code>가 모든 테스트 값에서 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>f = lambda x: 2*x + 3; f_inv = lambda y: (y - 3)/2
+assert abs(f_inv(f(7.5)) - 7.5) &lt; 1e-12</pre>
+          </details>
+        </div>
       </div>
     </details>
 

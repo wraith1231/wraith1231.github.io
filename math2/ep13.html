@@ -83,6 +83,20 @@
     전진 차분 <code>[f(t + dt) - f(t)] / dt</code>보다 좌우 대칭인 <strong>중심 차분 <code>[f(t + dt) - f(t - dt)] / (2·dt)</code></strong>이 오차가 훨씬 작다.</li>
   <li><strong>부동소수점 반올림 오차 주의</strong>: 컴퓨터에서 <code>dt</code>를 <code>10⁻¹⁶</code>처럼 지나치게 작게 잡으면 <code>f(t + dt) - f(t)</code>의 유효숫자가 소실되어 오차가 폭발한다. 실전에서는 <code>10⁻⁴ ~ 10⁻⁶</code> 수준이 적절하다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>전진 차분 vs 중심 차분</strong>의 오차를 <code>h = 1e-1 .. 1e-12</code>까지 줄여가며 <strong>부동소수점 반올림 오차</strong>가 튀는 지점을 찾아보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(x) = sin(x)</code>의 <code>x=1.0</code>에서 전진차분 <code>O(h)</code>과 중심차분 <code>O(h²)</code>의 오차 비교</li>
+            <li><code>h = 1e-12</code> 이하에서 오히려 오차가 커지는 부동소수점 한계 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 중심차분이 <code>h=1e-5</code> 부근에서 전진차분보다 수만 배 정확하고, 너무 작은 <code>h</code>에서 오차가 반등하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>fwd = (f(x+h) - f(x)) / h
+cen = (f(x+h) - f(x-h)) / (2*h)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

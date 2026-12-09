@@ -52,6 +52,20 @@
           <li><strong>확률변수의 변수변환</strong>: 가역 변환 <code>y = f(x)</code>에 대해 확률 넓이 보존을 위해 역변환의 야코비안 행렬식을 곱한다: <code>p<sub>y</sub>(y) = p<sub>x</sub>(f⁻¹(y)) · |det(∂f⁻¹(y)/∂y)|</code>.</li>
           <li><strong>역변환 샘플링</strong>: 균등 난수 <code>u ~ U(0, 1)</code>을 목표 분포의 역누적분포함수 <code>F⁻¹(u)</code>에 통과시켜 원하는 확률분포의 표본을 생성한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>Beta-Binomial 켤레사전분포</strong>로 동전 앞면 확률 <code>θ</code>의 사후분포가 관측마다 어떻게 갱신되는지 시뮬레이션해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>사전 <code>Beta(α=2, β=2)</code>에서 동전 10회 던져 앞면 7회 관측 → 사후 <code>Beta(α+7, β+3)</code> 갱신</li>
+            <li>관측 횟수가 늘수록 사후 평균 <code>α/(α+β)</code>이 실제 확률에 수렴하고 사후 분산이 줄어듦을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 관측 <code>(앞7, 뒤3)</code> 후 사후 평균 <code>9/14 ≈ 0.643</code>, 100회 관측 후 분산이 크게 줄면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>alpha_post = alpha + heads; beta_post = beta + tails
+post_mean = alpha_post / (alpha_post + beta_post)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

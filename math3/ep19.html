@@ -51,6 +51,19 @@
           <li><strong>K-겹 교차검증(K-Fold Cross-Validation)</strong>: 데이터를 <code>K</code>조각으로 나누어 매번 1조각을 검증용, <code>K-1</code>조각을 훈련용으로 써 <code>K</code>번 평균 검증 오차로 모델·하이퍼파라미터를 선택한다.</li>
           <li><strong>훈련 / 검증 / 테스트 분할 철칙</strong>: 테스트 세트는 모델 선택에 절대 쓰지 않고 최종 일반화 성능 평가에 단 한 번만 사용한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 다항식 차수 <code>d = 1, 3, 9</code>에 대해 <strong>훈련 오차(ERM) vs 5-Fold 교차검증 오차</strong>를 비교해 편향-분산 트레이드오프를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>노이즈 섞인 3차 곡선 데이터 30개 생성 후 <code>np.polyfit</code>으로 1차·3차·9차 피팅</li>
+            <li>각 차수의 훈련 MSE와 5-Fold 검증 MSE 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 9차 모델이 훈련 MSE는 가장 낮지만 검증 MSE는 폭증하고, 3차 모델이 검증 MSE 최저를 기록하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>coeffs = np.polyfit(x_tr, y_tr, deg); pred = np.polyval(coeffs, x_val)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

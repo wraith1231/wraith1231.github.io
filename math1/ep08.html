@@ -127,6 +127,22 @@
   </li>
   <li><strong>주의사항</strong>: <code>(x² - 4)(x² + 1)</code>처럼 1차 분해 후에도 더 쪼개지는 인수(<code>x² - 4 = (x + 2)(x - 2)</code>)가 남았는지 끝까지 확인해야 한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>조립제법(Synthetic Division)</strong> 함수를 구현해 삼차식 <code>x³ - 6x² + 11x - 6</code>을 인수분해해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>계수 리스트 <code>coeffs</code>와 후보 근 <code>r</code>을 받아 몫 계수와 나머지를 반환하는 <code>synthetic_div(coeffs, r)</code> 작성</li>
+            <li>상수항 약수 <code>±1, ±2, ±3, ±6</code>을 순회해 나머지가 0인 근을 자동 탐색</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 근 <code>1, 2, 3</code>이 차례로 찾아져 <code>(x-1)(x-2)(x-3)</code>으로 완전 인수분해되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def syn_div(c, r):
+    out = [c[0]]
+    for x in c[1:]: out.append(out[-1]*r + x)
+    return out[:-1], out[-1]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

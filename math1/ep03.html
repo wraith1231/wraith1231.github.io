@@ -140,6 +140,21 @@
   <li><strong>충분조건과 필요조건</strong>: <code>p ⇒ q</code>(즉 <code>P ⊂ Q</code>)일 때, 화살을 쏘는 작은 쪽 <code>p</code>는 <strong>충분조건</strong>, 화살을 맞는 큰 쪽 <code>q</code>는 <strong>필요조건</strong>. 양방향(<code>p ⇔ q</code>)이면 <strong>필요충분조건</strong>이다.</li>
   <li><strong>실전 예제 핵심</strong>: <code>|x - 2| &lt; a ⇒ x² - x - 20 &lt; 0</code>이 참이 되려면 <code>(2 - a, 2 + a) ⊂ (-4, 5)</code>여야 하므로 <code>2 - a ≥ -4</code>(<code>a ≤ 6</code>)와 <code>2 + a ≤ 5</code>(<code>a ≤ 3</code>)의 공통 범위인 <code>a ≤ 3</code>에서 최댓값은 <strong><code>3</code></strong>이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 임의의 명제 <code>p → q</code>에 대해 <strong>원명제·역·이·대우 진리표</strong>를 출력해 원명제와 대우가 항상 동치임을 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>(p, q)</code> 4조합에 대해 <code>imp(p, q) = (not p) or q</code> 계산</li>
+            <li><code>imp(p, q) == imp(not q, not p)</code>(대우 동치)는 항상 참, 역(<code>q→p</code>)은 거짓인 행이 있음을 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 4행 모두 원명제와 대우가 100% 일치하고, <code>(p=False, q=True)</code>에서 역은 거짓이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>imp = lambda p, q: (not p) or q
+for p in (True, False):
+  for q in (True, False): print(p, q, imp(p,q), imp(not q, not p))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

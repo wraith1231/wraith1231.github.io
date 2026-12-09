@@ -304,6 +304,20 @@
 3. 그래프의 컴퓨터 내부 표현
    · 인접 행렬  : n × n 배열에 연결되면 1, 아니면 0 (무방향은 대칭 행렬, 공간 O(n²))
    · 인접 리스트: 각 정점마다 인접한 정점을 연결 리스트로 저장 (희소 그래프에 유리)</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 간선 리스트를 입력받아 <strong>인접 행렬</strong>과 <strong>인접 리스트</strong>를 동시에 생성하고 정점별 차수를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>무방향/방향 그래프 옵션을 모두 지원</li>
+            <li>방향 그래프에서 각 정점의 진입 차수(in-degree)와 진출 차수(out-degree)를 계산해 합이 총 간선 수 <code>|E|</code>와 같음을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 무방향 그래프에서 모든 정점 차수의 합이 정확히 <code>2 × |E|</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>adj_mat[u][v] = 1; adj_list[u].append(v)
+# 방향: sum(in_deg) == sum(out_deg) == E</pre>
+          </details>
+        </div>
       </div>
     </details>
 

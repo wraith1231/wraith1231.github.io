@@ -289,6 +289,19 @@
           <li><strong>동적 체인 vs 정적 체인</strong>: 동적 체인은 호출 순서 역추적(반환 복귀), 정적 체인은 정적 영역에서 <strong>비지역 변수</strong> 탐색에 쓰인다.</li>
           <li><strong>디스플레이 (Display) 기법</strong>: 정적 체인의 긴 탐색 시간을 단축하기 위해 각 중첩 레벨의 활성화 레코드 주소를 <strong>1차원 가변 배열</strong>에 저장해 비지역 변수에 직접 접근하는 기법이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 함수 호출 시 <strong>활성화 레코드(Activation Record)</strong>를 스택에 push/pop하며 <strong>동적 체인(호출자)과 정적 체인(정의자)</strong>을 추적해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>각 프레임에 <code>{name, locals, dyn_link, stat_link}</code>를 담아 호출 스택을 시각화</li>
+            <li>중첩 함수 <code>main → A → B → C</code> 호출 시 동적 링크와 정적 링크가 서로 다른 프레임을 가리키는 경우를 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 동적 체인은 호출 순서대로, 정적 체인은 어휘적 부모를 따라 비지역 변수를 정확히 찾아내면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>frame = {&#x27;name&#x27;: fn, &#x27;locals&#x27;: {}, &#x27;dyn&#x27;: stack[-1], &#x27;stat&#x27;: def_frame}</pre>
+          </details>
+        </div>
       </div>
     </details>
 

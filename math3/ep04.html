@@ -58,6 +58,20 @@
           <li><strong>유도 거리·각도와 코시-슈바르츠 부등식</strong>: <code>‖x‖ = √⟨x, x⟩</code>, <code>d(x, y) = ‖x - y‖</code>, <code>cos ω = ⟨x, y⟩ / (‖x‖·‖y‖)</code>이며 <code>|⟨x, y⟩| ≤ ‖x‖·‖y‖</code>가 항상 성립한다.</li>
           <li><strong>일반화 직교(Orthogonality)</strong>: <code>⟨x, y⟩ = xᵀ A y = 0</code>이면 행렬 <code>A</code>가 정의하는 내적 공간에서 두 벡터는 서로 직교(수직)한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>L1 노름 · L2 노름 · 양정치 행렬 <code>A</code> 기반 일반화 내적 <code>x^T A y</code></strong>를 구현하고 코시-슈바르츠 부등식을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>대칭 양정치 행렬 <code>A = [[2,1],[1,2]]</code>로 일반화 내적 <code>ip(x, y) = x @ A @ y</code> 및 노름 <code>sqrt(ip(x, x))</code> 작성</li>
+            <li>무작위 벡터 100쌍에서 <code>|ip(x, y)| <= norm(x) * norm(y)</code> 성립 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 100쌍 전부 코시-슈바르츠 부등식이 성립하고, <code>x, y</code>가 평행할 때 등호가 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>ip = lambda x, y: float(x @ A @ y)
+assert abs(ip(x,y)) &lt;= math.sqrt(ip(x,x)*ip(y,y)) + 1e-12</pre>
+          </details>
+        </div>
       </details>
     </article>
 

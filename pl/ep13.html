@@ -302,6 +302,20 @@
           <li><strong>단락 평가 (Short-Circuit Evaluation)</strong>: 논리식의 왼쪽 결과만으로 전체 값이 확정되면 오른쪽 피연산자를 평가하지 않는 기법(배열 경계 오류 방지 등에 유용).</li>
           <li><strong>부작용 (Side Effect)</strong>: 수식·함수 평가 중 전역변수나 외부 상태를 변경하는 현상. <code>goto</code>·포인터·전역변수 변경이 유발하며, <strong>값 전달</strong>로 방지할 수 있다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>단락 평가(Short-Circuit Evaluation)</strong>와 <strong>함수 부작용(Side Effect)</strong>이 수식 결과를 어떻게 바꾸는지 코드로 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>x = 0</code>일 때 <code>x != 0 and (10 / x > 1)</code>이 <code>ZeroDivisionError</code> 없이 <code>False</code>를 반환함을 확인</li>
+            <li>전역 변수 <code>a</code>를 수정하는 함수 <code>f()</code>에 대해 <code>a + f()</code> vs <code>f() + a</code> 결과 차이 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 단락 평가 덕분에 0 나눗셈이 건너뛰어지고, 부작용 함수는 평가 순서에 따라 값이 달라짐이 확인되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>def f(): global a; a += 5; return a
+# a=1 -&gt; a + f() = 1 + 6 = 7, f() + a = 6 + 6 = 12</pre>
+          </details>
+        </div>
       </div>
     </details>
 

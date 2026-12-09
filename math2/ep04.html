@@ -91,6 +91,19 @@
   <li><strong>차원 독립 코드</strong>: <code>tuple(map(sum, zip(*vectors)))</code>처럼 작성하면 2D·3D·N차원 벡터를 하나의 함수로 처리할 수 있다.</li>
   <li><strong>3차원 길이와 거리</strong>: 피타고라스 정리를 두 번 적용해 <code>|v| = √(x² + y² + z²)</code>. 예: <code>(2, 3, 6)</code>의 길이는 <code>√(4 + 9 + 36) = 7</code>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 3차원 벡터 연산(<code>add3, scale3, length3, dist3</code>)을 구현하고 3D 다면체 꼭짓점을 이동·확대해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>zip</code>을 활용해 임의의 <code>n</code>차원에서도 동작하는 일반 <code>add(*vecs)</code> 작성</li>
+            <li>원점에서 <code>(2, 3, 6)</code>까지의 3D 거리 <code>7.0</code> 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>length3((2, 3, 6)) == 7.0</code>이고 다차원 <code>add((1,2,3),(4,5,6)) == (5,7,9)</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>add = lambda *vs: tuple(sum(coords) for coords in zip(*vs))</pre>
+          </details>
+        </div>
       </div>
     </details>
 

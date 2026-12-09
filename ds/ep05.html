@@ -357,6 +357,20 @@
   ① 시스템 스택 (서브루틴·함수 호출 복귀 주소 저장)
   ② 수식 변환(중위→후위) 및 후위 수식 계산
   ③ 웹 브라우저 뒤로 가기(방문 기록) · 에디터 되돌리기(Undo) · 괄호 짝 검사 · DFS</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 고정 크기 배열 기반 <strong>스택(<code>push, pop, peek</code>)</strong>을 구현하고 <strong>괄호 짝 검사기</strong>를 만들어 보세요.</p>
+          <ul class="practice-box-list">
+            <li>오버플로(<code>top == cap - 1</code>)와 언더플로(<code>top == -1</code>) 예외 처리 포함</li>
+            <li><code>'({[()]})'</code>는 <code>True</code>, <code>'([)]'</code>는 <code>False</code>를 반환하는 괄호 검사 함수 작성</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>'(([]){})' → True</code>, <code>'(()' → False</code>, <code>'([)]' → False</code>가 모두 정확하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>pairs = {&#x27;)&#x27;:&#x27;(&#x27;, &#x27;]&#x27;:&#x27;[&#x27;, &#x27;}&#x27;:&#x27;{&#x27;}
+# 여는 괄호 push, 닫는 괄호 시 top과 짝 비교</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -300,6 +300,19 @@
           <li><strong>3막 · 트리 · BST · 히프 · 균형트리 (11~14화)</strong>: 이진트리(차수 ≤ 2, 공백 허용, <code>n0 = n2 + 1</code>, 레벨 <code>i</code> 최대 <code>2^(i-1)</code>, 깊이 <code>k</code> 최대 <code>2^k - 1</code>, 배열 왼쪽 자식 <code>2i</code>) · 순회(전위 VLR / 중위 LVR / 후위 LRV) · 스레드 이진트리(빈 <code>NULL</code> 링크 활용, 왼쪽=선행 / 오른쪽=후속) · BST(왼쪽 &lt; 루트 &lt; 오른쪽) · 히프(완전 이진트리, 삭제 후에도 완전 이진트리 유지) · AVL(좌우 높이 차 ≤ 1) · Splay(자주 찾는 키를 루트 근처) · 차수 m B-트리(루트 ≥ 2, 내부 ≥ <code>⌈m/2⌉</code>, 모든 단말 같은 레벨) · B+(잎 순차 포인터) · B*(2/3 이상) · 레드-블랙(2-3-4 트리의 이진 표현).</li>
           <li><strong>4막 · 그래프 · 정렬 · 탐색 · 해싱 (15~19화)</strong>: 최대 간선 수 무방향 <code>n(n-1)/2</code> / 방향 <code>n(n-1)</code> · 진입 차수(머리) / 진출 차수(꼬리) · DFS(스택·재귀) / BFS(큐) · 신장 트리(간선 <code>n-1</code>개) · 크루스컬(최소 간선, 사이클 제외) / 프림(정점 확장) · 다익스트라(단일 출발 최단 경로) · 위상 정렬(진입 차수 0) · 주 경로(가중 방향 그래프 최장 경로) · 내부 정렬(주기억) vs 외부 정렬(보조기억, 2원 합병) · 히프 정렬(완전 이진트리, <code>O(n log n)</code>) · 기수 정렬(분배법, MSD/LSD) · 이진 탐색(<code>m=⌊(low+high)/2⌋</code>) · 피보나치 탐색(덧셈·뺄셈만) · 해싱(제산 소수, 중간제곱, 폴딩 · 충돌/동거자 · 적재밀도 <code>n/(bs) ≤ 1</code>).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 완결 통합 프로젝트 (Python · 60분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 자료구조 전 범위 복습 겸, <strong>해시 테이블 + 그래프(인접 리스트) + 다익스트라 최단 경로</strong>로 미니 지하철 노선 최단 경로 탐색기를 완성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>역 이름→노드 ID 매핑은 직접 구현한 해시 테이블로, 역 간 소요시간은 인접 리스트 그래프로 표현</li>
+            <li>출발역과 도착역을 입력하면 다익스트라로 최단 시간과 경유 역 경로를 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 10개 이상 역과 환승역이 있는 미니 노선도에서 최단 시간·경로가 정확히 출력되면 자료구조 20화 완전 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>HashTable(station-&gt;id) + AdjList Graph + Dijkstra(heapq) + parent path backtrack</pre>
+          </details>
+        </div>
       </div>
     </details>
 

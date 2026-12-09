@@ -307,6 +307,19 @@
           <li><strong>바인딩 시간 4단계</strong>: ① 언어 정의 시간 → ② 언어 구현 시간 → ③ 번역(컴파일) 시간 → ④ 실행(런타임) 시간. (<strong>디버깅 시간</strong>은 바인딩 시간이 아님!)</li>
           <li><strong>정적 바인딩 vs 동적 바인딩</strong>: 실행 전 결정되어 유지되는 정적 바인딩은 실행 효율과 안전성이 높고, 실행 중 결정되는 동적 바인딩은 유연성이 높다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 정리 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>변수 4요소(이름·주소·값·타입)</strong>와 <strong>L-value / R-value</strong>, 그리고 <strong>바인딩 시간 4단계</strong>를 백지에 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>x = x + 1</code>에서 왼쪽 <code>x</code>(L-value: 주소)와 오른쪽 <code>x</code>(R-value: 값)의 차이를 Barron 표기법으로 설명</li>
+            <li>언어 설계 시 · 컴파일 시 · 링크/로드 시 · 실행 시 바인딩 각각의 대표 예시 1개씩 매칭</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ‘정적 바인딩 = 실행 전 고정, 동적 바인딩 = 실행 중 결정’을 예시 4개와 함께 막힘없이 적으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>설계시(연산자 의미) / 컴파일시(C 변수 타입) / 로드시(전역변수 주소) / 실행시(지역변수·동적할당)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

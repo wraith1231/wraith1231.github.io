@@ -99,6 +99,19 @@
   </li>
   <li><strong>유리함수 적분</strong>: 분모가 인수분해되면 <strong>부분분수</strong>로 쪼갠 뒤 <code>∫ 1/(x + a) dx = ln|x + a| + C</code>로 적분한다. 분모에 인수분해되지 않는 2차식(<code>x² + b</code>)이 있으면 분자를 1차식(<code>Bx + C</code>)으로 두고 분해해 <code>ln</code>과 <code>arctan</code>으로 적분한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 손계산 & 수치 검산</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>삼각치환(<code>∫_0^1 √(1-x²) dx = π/4</code>)</strong>과 <strong>부분분수 적분(<code>∫_1^2 1/(x(x+1)) dx</code>)</strong>을 손으로 풀고 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>x = sin θ</code> 치환으로 사분원 넓이 <code>π/4 ≈ 0.7854</code> 유도</li>
+            <li><code>1/(x(x+1)) = 1/x - 1/(x+1)</code>로 쪼개 <code>ln(4/3) ≈ 0.2877</code> 유도 후 수치 적분 검산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 두 결과 모두 수치 적분과 <code>1e-4</code> 이내로 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># ∫_1^2 (1/x - 1/(x+1)) dx = [ln(x/(x+1))]_1^2 = ln(2/3) - ln(1/2) = ln(4/3)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

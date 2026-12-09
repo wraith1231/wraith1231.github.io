@@ -108,6 +108,19 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 다항식 계수 리스트를 받아 <strong>도함수 계수 리스트를 반환하는 <code>poly_deriv(coeffs)</code></strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>c_k x^k → (k·c_k) x^{k-1}</code> 규칙 적용 (상수항은 0으로 소멸)</li>
+            <li><code>3x⁴ - 2x² + 5x - 7</code>을 미분해 <code>12x³ - 4x + 5</code>가 나오는지 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 도함수에 <code>x=2</code>를 넣은 값이 25화 수치 미분값(<code>93</code>)과 일치하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre># coeffs = [c0, c1, c2, ...] -&gt; [k * c for k, c in enumerate(coeffs) if k &gt; 0]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

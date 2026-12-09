@@ -52,6 +52,20 @@
           <li><strong>조건부 분포(Conditional)</strong>: <code>p(x | y) = N(x | μ<sub>x|y</sub>, Σ<sub>x|y</sub>)</code>이며 <code>μ<sub>x|y</sub> = μ<sub>x</sub> + Σ<sub>xy</sub>Σ<sub>yy</sub>⁻¹(y - μ<sub>y</sub>)</code>, <code>Σ<sub>x|y</sub> = Σ<sub>xx</sub> - Σ<sub>xy</sub>Σ<sub>yy</sub>⁻¹Σ<sub>yx</sub></code>(불확실성 감소).</li>
           <li><strong>가우시안의 닫힘 성질</strong>: 가우시안 분포는 선형변환, 독립 합, 주변화, 조건부 연산 후에도 항상 가우시안 분포를 유지한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>다변량 가우시안 확률밀도(PDF)</strong>와 <strong>마할라노비스 거리 <code>√((x-μ)^T Σ⁻¹ (x-μ))</code></strong>를 구현해 유클리드 거리와 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>mvnorm_pdf(x, mu, Sigma)</code>와 <code>mahalanobis(x, mu, Sigma)</code> 작성</li>
+            <li>분산이 가로로 길게 늘어진 타원 분포에서 유클리드 거리는 같지만 마할라노비스 거리가 다른 두 점 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 분산이 큰 축 방향 점의 마할라노비스 거리가 분산이 작은 축 방향 점보다 작고, 확률밀도(PDF)는 더 높게 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>d = x - mu
+maha = np.sqrt(d @ np.linalg.inv(Sigma) @ d)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

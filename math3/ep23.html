@@ -52,6 +52,20 @@
           <li><strong>최소재구성오차 관점</strong>: <code>M</code>차원 직교정사영 복원 오차 <code>(1/N)∑‖xₙ - x̃ₙ‖₂²</code>를 최소화해도 동일한 상위 <code>M</code>개 고유벡터가 얻어지며, 최소 오차는 버려진 고윳값의 합 <code>∑<sub>j=M+1</sub><sup>D</sup> λ<sub>j</sub></code>이다.</li>
           <li><strong>설명 분산 비율(Explained Variance Ratio)</strong>: 상위 <code>M</code>개 주성분이 보존하는 분산 비율은 <code>(∑<sub>i=1</sub><sup>M</sup> λ<sub>i</sub>) / (∑<sub>i=1</sub><sup>D</sup> λ<sub>i</sub>)</code>이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> PCA의 두 관점 — <strong>① 투영 분산 최대화</strong>와 <strong>② 재구성 오차 최소화</strong>가 같은 주성분을 준다는 것을 수치로 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>2D 타원 데이터에서 각도 <code>θ ∈ [0°, 180°)</code>를 1°씩 돌려가며 투영 분산과 재구성 MSE를 모두 계산</li>
+            <li>투영 분산이 최대인 각도 == 재구성 MSE가 최소인 각도 == 공분산 행렬 1번 고유벡터 각도임을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 세 각도가 1° 이내로 일치하고, <code>투영 분산 + 재구성 오차 == 전체 분산</code>(피타고라스 정리)이 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>proj = Xc @ u; var_proj = np.var(proj)
+recon_err = np.mean(np.sum((Xc - np.outer(proj, u))**2, axis=1))</pre>
+          </details>
+        </div>
       </details>
     </article>
 

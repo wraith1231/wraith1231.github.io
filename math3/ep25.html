@@ -49,6 +49,20 @@
           <li><strong>닫힌 해가 없는 이유</strong>: 로그우도 <code>∑ ln(∑ π<sub>k</sub> N<sub>k</sub>)</code>에서 로그 안에 덧셈이 갇혀 매개변수와 책임도가 서로 얽히므로 반복 최적화(EM)가 필요하다.</li>
           <li><strong>특이성(Singularity) 함정</strong>: 한 가우시안이 단일 데이터 점에 붕괴(<code>Σ<sub>k</sub> → 0</code>)하면 로그우도가 <code>+∞</code>로 발산하므로, 공분산 대각선에 작은 <code>εI</code>를 더해 방지한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 1D 혼합 가우시안(2개 군집)에서 각 데이터 포인트의 <strong>책임도(Responsibility, <code>r_{nk}</code>)</strong>를 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>혼합 가중치 <code>π_k</code>, 평균 <code>μ_k</code>, 분산 <code>σ_k²</code>가 주어졌을 때 <code>r_{nk} = π_k N(x_n|μ_k,σ_k²) / Σ_j π_j N(x_n|μ_j,σ_j²)</code> 구현</li>
+            <li>K-Means의 하드 할당(0 또는 1)과 GMM 책임도의 소프트 확률(예: 0.73 vs 0.27) 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 모든 데이터 포인트 <code>n</code>에 대해 <code>r_{n1} + r_{n2} == 1.0</code>이고 두 군집 경계에 있는 점이 <code>0.5</code> 근처면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>num = pi * norm_pdf(x[:, None], mu, std)
+r = num / num.sum(axis=1, keepdims=True)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

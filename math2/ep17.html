@@ -78,6 +78,21 @@
     (2) <strong>조합기(Node)</strong>: <code>Sum</code>, <code>Product</code>, <code>Power</code>, <code>Apply(func, arg)</code>.</li>
   <li><strong>재귀적 평가 (<code>evaluate</code>)</strong>: 각 노드가 자식 노드의 <code>evaluate</code> 결과를 받아 자기 연산만 수행해 위로 올려 보냄으로써, 아무리 복잡한 중첩 수식도 깔끔하게 계산·전개·변형할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>수식 추상 구문 트리(AST)</strong> 클래스(<code>Number, Variable, Add, Mul</code>)를 만들고 <code>evaluate(bindings)</code>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>각 노드가 <code>evaluate(env)</code>를 재귀 호출해 수식 값을 계산</li>
+            <li><code>Add(Mul(Number(3), Variable('x')), Number(5))</code>를 <code>{'x': 4}</code>로 평가</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>3*x + 5</code>에 <code>x=4</code> 대입 시 <code>17</code>이 반환되고, 중첩 식도 재귀적으로 정확히 계산되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>class Mul:
+  def __init__(self, a, b): self.a, self.b = a, b
+  def evaluate(self, env): return self.a.evaluate(env) * self.b.evaluate(env)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

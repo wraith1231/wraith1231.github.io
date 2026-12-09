@@ -119,6 +119,20 @@
   <li><strong>분모의 유리화</strong>: 분모의 무리수를 없애기 위해 분자·분모에 같은 루트를 곱한다. 예: <code>3/√5 = 3√5/5</code>.</li>
   <li><strong>복소수와 켤레복소수</strong>: <code>i² = -1</code>(<code>i = √(-1)</code>). 복소수 <code>z = a + bi</code>의 켤레복소수는 <code>a - bi</code>이며, 복소수 나눗셈에서는 분모의 켤레복소수를 분자·분모에 곱해 분모를 실수 <code>c² + d²</code>로 바꾼다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 복소수 <code>z = 3 + 4j</code>의 <strong>켤레복소수·크기(<code>|z|</code>)·분모 유리화(실수화)</strong>를 코드로 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>z * z.conjugate()</code>가 항상 실수 <code>a² + b²</code>임을 확인</li>
+            <li><code>1 / (3 + 4j)</code>를 분자·분모에 켤레 <code>3 - 4j</code>를 곱해 실수부/허수부 분리 계산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>1 / (3 + 4j) == 0.12 - 0.16j</code>이고 <code>|z| == 5.0</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>z = 3 + 4j
+print(z * z.conjugate(), abs(z), 1 / z)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

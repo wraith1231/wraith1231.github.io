@@ -104,6 +104,20 @@
   <li><strong>벡터 뺄셈과 변위</strong>: 출발점 <code>P</code>에서 도착점 <code>M</code>으로 가는 화살표는 <code>M - P = (x₂ - x₁, y₂ - y₁)</code>.</li>
   <li><strong>벡터 길이와 두 점 사이 거리</strong>: 피타고라스 정리로 <code>|v| = √(x² + y²)</code>, 두 점 거리는 <code>length(subtract(M, P))</code>. 예: <code>(4, 3)</code>의 길이는 <code>5</code>, <code>(-5, 12)</code>의 길이는 <code>13</code>.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2D 벡터의 <strong>덧셈·뺄셈·스칼라배·길이·거리</strong> 유틸리티 모듈(<code>vec2.py</code>)을 직접 작성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>add(u, v)</code>, <code>scale(s, v)</code>, <code>length(v)</code>, <code>distance(u, v)</code> 구현</li>
+            <li>다각형 꼭짓점 리스트를 <code>translate(vec, pts)</code>로 통째로 평행이동</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>distance((1,2), (4,6)) == 5.0</code>이고 삼각부등식 <code>length(add(u,v)) <= length(u)+length(v)</code>가 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>add = lambda u, v: (u[0]+v[0], u[1]+v[1])
+length = lambda v: math.hypot(v[0], v[1])</pre>
+          </details>
+        </div>
       </div>
     </details>
 

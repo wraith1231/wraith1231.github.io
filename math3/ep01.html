@@ -64,6 +64,22 @@
           <li><strong>선형 연립방정식의 해 3가지 경우</strong>: 유일해(모든 변수가 기본 변수), 해 없음(불능, <code>[0 ... 0 | c≠0]</code> 행 등장), 무수히 많은 해(자유 변수 존재).</li>
           <li><strong>일반해 구조</strong>: <code>x = x<sub>p</sub> + x<sub>h</sub></code> (특수해 1개 + 동차방정식 <code>A·x = 0</code>의 해들의 선형결합).</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>가우스 소거법(전진 소거 → 행 사다리꼴 REF → 역대입)</strong>을 직접 구현해 <code>Ax = b</code>를 풀어 보세요.</p>
+          <ul class="practice-box-list">
+            <li>피벗이 0일 때 행 교환(Partial Pivoting)을 포함해 <code>[A|b]</code> 확대행렬을 상삼각 형태로 변환</li>
+            <li>역대입으로 해 <code>x</code>를 구해 <code>np.linalg.solve(A, b)</code>와 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 3×3, 4×4 시스템에서 <code>np.allclose(x, np.linalg.solve(A, b))</code>가 <code>True</code>면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for k in range(n):
+  piv = k + np.argmax(np.abs(M[k:, k]))
+  M[[k, piv]] = M[[piv, k]]
+  for i in range(k+1, n): M[i, k:] -= (M[i,k]/M[k,k]) * M[k, k:]</pre>
+          </details>
+        </div>
       </details>
     </article>
 

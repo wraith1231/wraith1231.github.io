@@ -106,6 +106,19 @@
   </li>
   <li><strong>정적분 (미적분학의 기본정리)</strong>: <strong><code>∫<sub>a</sub><sup>b</sup> f'(x) dx = [f(x)]<sub>a</sub><sup>b</sup> = f(b) - f(a)</code></strong>. 곡선 아래의 누적 넓이를 위끝·아래끝 대입 차로 단숨에 구한다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 다항식 <code>f(x) = 3x² + 2x</code>의 <strong>정적분 <code>∫_0^2 f(x)dx</code></strong>를 <strong>미적분학의 기본정리(<code>F(2)-F(0)</code>)</strong>와 사다리꼴 근사로 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>원시함수 <code>F(x) = x³ + x²</code>로 정확한 정적분값 계산</li>
+            <li>구간 <code>[0, 2]</code>를 <code>N=10, 100, 1000</code>등분한 리만 합이 <code>F(2)-F(0)=12</code>에 수렴함을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>N=1000</code> 리만 합과 <code>F(2)-F(0)=12.0</code>의 오차가 <code>0.01</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>exact = (2**3 + 2**2) - 0  # 12</pre>
+          </details>
+        </div>
       </div>
     </details>
 

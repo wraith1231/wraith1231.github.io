@@ -123,6 +123,20 @@
           <li><strong>구조체 포인터 연산</strong>: <code>p = hs; p += 2;</code>는 구조체 크기만큼 2칸 이동하여 <code>hs[2]</code>를 가리킨다.</li>
           <li><strong>공용체 (<code>union</code>) · <code>typedef</code> · <code>enum</code></strong>: 공용체는 모든 멤버가 하나의 메모리 공간을 공유한다(크기 = 가장 큰 멤버 크기). <code>typedef</code>는 자료형 별칭 정의, <code>enum</code>은 정수 상수 집합 정의에 쓰인다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (C · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>typedef struct</code>로 학생 구조체를 정의하고 <strong><code>.</code> vs <code>-&gt;</code> 연산자</strong>, 그리고 <strong><code>struct</code> vs <code>union</code> 크기 차이</strong>를 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>Student</code> 구조체 포인터를 받아 점수를 수정하는 함수 작성(<code>s-&gt;score = ...</code>)</li>
+            <li>같은 멤버(<code>int, double, char</code>)를 가진 <code>struct</code>와 <code>union</code>의 <code>sizeof</code> 출력 비교</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>sizeof(union)</code>은 가장 큰 멤버 크기(8바이트)와 같고, <code>sizeof(struct)</code>는 패딩 포함 합계(16~24바이트)로 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>typedef struct { char name[16]; int score; } Student;
+void boost(Student *s) { s-&gt;score += 5; }</pre>
+          </details>
+        </div>
       </div>
     </details>
 

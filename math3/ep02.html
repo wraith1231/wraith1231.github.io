@@ -63,6 +63,20 @@
           <li><strong>행렬의 랭크(Rank)</strong>: 선형독립인 열(또는 행)의 최대 개수로, 행 사다리꼴(REF)의 피벗 개수와 같다. 항상 <code>rank(A) ≤ min(m, n)</code>.</li>
           <li><strong>랭크-영공간 정리(Rank-Nullity Theorem)</strong>: <code>m × n</code> 행렬 <code>A</code>에 대해 <code>rank(A) + nullity(A) = n</code>(열의 개수)이 항상 성립한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 주어진 행렬 <code>A</code>의 <strong>랭크(Rank)와 영공간(Null Space) 기저</strong>를 확인해 <strong>랭크-널리티 정리 <code>rank + nullity = n</code></strong>을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>np.linalg.matrix_rank(A)</code>로 랭크 계산, SVD(<code>U, s, Vt</code>)에서 <code>s ≈ 0</code>에 해당하는 <code>Vt</code> 행들로 영공간 기저 추출</li>
+            <li>추출한 영공간 벡터 <code>v</code>에 대해 <code>A @ v ≈ 0</code> 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>3×4</code> 랭크-2 행렬에서 <code>rank=2, nullity=2 (2+2=4)</code>이고 <code>||A @ v|| < 1e-12</code>이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>U, s, Vt = np.linalg.svd(A)
+rank = np.sum(s &gt; 1e-10); null_basis = Vt[rank:]</pre>
+          </details>
+        </div>
       </details>
     </article>
 

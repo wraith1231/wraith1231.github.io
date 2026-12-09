@@ -55,6 +55,20 @@
           <li><strong>정사영의 핵심 성질</strong>: 오차 <code>x - π<sub>U</sub>(x)</code>는 부분공간 <code>U</code>의 모든 벡터와 직교하며(최소거리), 정사영 행렬은 대칭(<code>Pᵀ = P</code>)이자 멱등(<code>P² = P</code>)이다.</li>
           <li><strong>회전 행렬(Rotation Matrix)</strong>: 직교행렬(<code>RᵀR = I</code>)이면서 행렬식이 <code>det(R) = +1</code>인 행렬(특수직교군 <code>SO(n)</code>). 2차원 회전은 가환이지만 3차원 회전은 비가환(<code>R₁R₂ ≠ R₂R₁</code>)이다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 부분공간 기저 행렬 <code>B</code> 위로의 <strong>직교정사영 행렬 <code>P = B(B^T B)⁻¹ B^T</code></strong>를 구현하고 핵심 성질 3가지를 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>정사영 행렬 <code>P</code> 계산 및 <code>P @ P == P</code>(멱등성), <code>P.T == P</code>(대칭성) 확인</li>
+            <li>임의의 벡터 <code>x</code>에 대해 잔차 <code>x - Px</code>가 <code>B</code>의 모든 열과 직교(<code>B.T @ (x - Px) ≈ 0</code>)함을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 멱등성·대칭성·잔차 직교성 3가지가 모두 <code>1e-12</code> 이내로 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>P = B @ np.linalg.inv(B.T @ B) @ B.T
+assert np.allclose(P @ P, P) and np.allclose(B.T @ (x - P @ x), 0)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

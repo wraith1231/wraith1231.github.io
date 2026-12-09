@@ -131,6 +131,19 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>곱셈공식 변형(<code>a²+b² = (a+b)²-2ab</code>, <code>a³+b³ = (a+b)³-3ab(a+b)</code>)</strong>을 계수 입력으로 자동 계산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>합 <code>s = a + b</code>와 곱 <code>p = a * b</code>만 입력받아 <code>a²+b²</code>, <code>(a-b)²</code>, <code>a³+b³</code> 계산</li>
+            <li>실제 <code>a=2, b=5</code>로 직접 대입한 값과 공식 변형 값 일치 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>s=7, p=10</code> 입력 시 <code>a²+b²=29</code>, <code>(a-b)²=9</code>, <code>a³+b³=133</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>sq_sum = s**2 - 2*p; cube_sum = s**3 - 3*p*s</pre>
+          </details>
+        </div>
       </div>
     </details>
 

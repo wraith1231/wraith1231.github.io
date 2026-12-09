@@ -127,6 +127,19 @@
   </li>
   <li><strong>전공 연결</strong>: 시뮬레이션 지수분포 난수 생성 <code>x = -m·ln(U)</code>와 머신러닝 교차 엔트로피 손실 <code>-log(p)</code>의 직접 기반이다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>자연상수 <code>e = lim (1 + 1/n)^n</code></strong> 수렴 확인과 <strong>로그 밑변환 공식 <code>log_a(b) = ln(b)/ln(a)</code></strong>을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>n = 10, 100, 10000, 1000000</code>일 때 <code>(1 + 1/n)**n</code>이 <code>math.e</code>에 수렴하는 과정 출력</li>
+            <li><code>log(a*b) == log(a) + log(b)</code>와 밑변환 공식 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>n=10^6</code>에서 <code>2.71828...</code>으로 수렴하고 <code>ln(8)/ln(2) == 3.0</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>for n in [10, 1000, 1000000]: print(n, (1 + 1/n)**n)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

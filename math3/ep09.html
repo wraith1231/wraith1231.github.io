@@ -55,6 +55,19 @@
           <li><strong>스펙트럼 정리(Spectral Theorem)</strong>: 실수 대칭행렬(<code>A = Aᵀ</code>)은 항상 직교행렬 <code>Q</code>(<code>Q⁻¹ = Qᵀ</code>)로 대각화된다: <code>A = Q D Qᵀ</code>.</li>
           <li><strong>숄레스키 분해(Cholesky Decomposition)</strong>: 대칭 양의 정부호(SPD) 행렬 <code>A</code>는 대각 성분이 양수인 유일한 하삼각행렬 <code>L</code>에 대해 <code>A = L Lᵀ</code>로 분해된다. (<code>det(A) = (∏ Lᵢᵢ)²</code>)</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (NumPy · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 대칭 양정치 행렬 <code>A</code>에 대해 <strong>고유분해(<code>A = Q Λ Q^T</code>)</strong>와 <strong>숄레스키 분해(<code>A = L L^T</code>)</strong>를 구현·검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>A = M.T @ M + 0.1*I</code>로 대칭 양정치 행렬 생성 후 <code>eigh</code>와 <code>cholesky</code> 실행</li>
+            <li><code>Q @ diag(vals) @ Q.T ≈ A</code>, <code>L @ L.T ≈ A</code> 및 <code>A^5 = Q Λ^5 Q^T</code> 검증</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 복원 오차 <code>< 1e-12</code>이고 <code>L</code>이 하삼각행렬이며 대각 원소가 모두 양수면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>L = np.linalg.cholesky(A); assert np.allclose(L @ L.T, A)</pre>
+          </details>
+        </div>
       </details>
     </article>
 

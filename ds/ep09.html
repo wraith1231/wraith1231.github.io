@@ -386,6 +386,20 @@
 3. 순회와 마지막 노드 탐색
    · 이동: p = p-&gt;link;
    · 끝 탐색: while (LastNode-&gt;link != NULL) LastNode = LastNode-&gt;link;</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 25분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <code>Node(data, next)</code> 클래스로 <strong>단순 연결 리스트</strong>의 맨 앞 삽입·중간 삽입·삭제·탐색을 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>insert_front</code>(<code>O(1)</code>), <code>insert_after(prev, val)</code>, <code>delete(val)</code> 구현</li>
+            <li>리스트가 비어있거나 첫 노드(<code>head</code>)를 삭제하는 경계 케이스 처리</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>10→20→30</code>에서 <code>20</code> 삭제 시 <code>10→30</code>, <code>10</code> 삭제 시 <code>30</code>만 남으면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>new_node.next = prev.next
+prev.next = new_node</pre>
+          </details>
+        </div>
       </div>
     </details>
 

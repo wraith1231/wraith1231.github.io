@@ -98,6 +98,19 @@
   <li><strong>몫의 미분법</strong>: <strong><code>(g/h)' = (g'h - gh') / h²</code></strong> (분모 제곱 분의, 위 미분 아래 그대로 - 위 그대로 아래 미분). 뺄셈 순서 주의!</li>
   <li><strong>실전 시간 단축 팁</strong>: 특정 점 <code>x = a</code>에서의 미분계수 <code>f'(a)</code>만 구할 때는 식을 길게 전개하지 말고 <code>g(a), g'(a), h(a), h'(a)</code> 숫자를 먼저 구해 바로 대입하자.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>곱의 미분법 <code>(fg)' = f'g + fg'</code></strong>과 <strong>몫의 미분법 <code>(f/g)' = (f'g - fg')/g²</code></strong>을 수치 미분으로 검산해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>f(x)=x²+1, g(x)=3x-2</code>에 대해 공식으로 구한 <code>x=2</code> 미분계수와 중심차분 수치미분 비교</li>
+            <li>흔한 실수인 <code>f'(x)·g'(x)</code>와 값이 완전히 다름을 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 곱의 미분 공식 결과와 중심차분 결과의 오차가 <code>1e-8</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>num_d = (h(x+1e-6) - h(x-1e-6)) / 2e-6</pre>
+          </details>
+        </div>
       </div>
     </details>
 

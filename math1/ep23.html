@@ -105,6 +105,19 @@
     </ul>
   </li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>자연수 거듭제곱 합(<code>Σk, Σk², Σk³</code>)</strong>과 <strong>망원급수 <code>Σ 1/(k(k+1)) = n/(n+1)</code></strong>을 검증해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>n=50</code>에서 <code>Σk³ == (Σk)²</code> 항등식 확인</li>
+            <li>망원급수 부분합이 <code>1 - 1/(n+1)</code>과 소수점 12자리까지 일치함을 확인</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>n=10</code>에서 <code>Σk=55, Σk²=385, Σk³=3025 == 55²</code>가 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>s1 = n*(n+1)//2; s2 = n*(n+1)*(2*n+1)//6; s3 = s1**2</pre>
+          </details>
+        </div>
       </div>
     </details>
 

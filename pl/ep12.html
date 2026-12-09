@@ -267,6 +267,20 @@
           <li><strong>묵시적 형변환 vs 명시적 형변환</strong>: 컴파일러가 자동으로 수행하는 것은 <strong>묵시적 형변환(강제 변환)</strong>, 프로그래머가 <code>cast</code>로 직접 지정하는 것은 <strong>명시적 형변환</strong>이다.</li>
           <li><strong>이름 동치 vs 구조 동치</strong>: <strong>이름 동치</strong>는 타입 이름이 같아야 동일 타입으로 인정하고, <strong>구조 동치</strong>는 이름이 달라도 내부 구조가 같으면 동일 타입으로 인정한다.</li>
         </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 백지 비교 챌린지</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>정적 vs 동적 형검사</strong>, <strong>묵시적 vs 명시적 형변환</strong>, <strong>이름 동치 vs 구조 동치</strong>를 코드 예시와 함께 백지에 비교해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>struct A { int x; }; struct B { int x; };</code>에서 이름 동치(불일치) vs 구조 동치(일치) 판정 결과 적기</li>
+            <li>확대 변환(int→double, 안전) vs 축소 변환(double→int, 정보 손실) 예시 1개씩 적기</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 세 쌍의 개념을 각각 ‘언제 결정되는가 / 무엇을 비교하는가’ 기준으로 1줄씩 설명하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>이름 동치: 타입 이름이 같아야 동치 (엄격, C struct)
+구조 동치: 내부 구성 타입이 같으면 동치 (유연, TypeScript)</pre>
+          </details>
+        </div>
       </div>
     </details>
 

@@ -103,6 +103,19 @@
   </li>
   <li><strong>유도 원리</strong>: <code>S<sub>n</sub></code>에서 <code>r·S<sub>n</sub></code>을 빼면 중간 항들이 연쇄 소거되어 첫 항과 마지막 항만 남는다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>등비수열의 합 <code>a1(1-r^n)/(1-r)</code></strong>과 <code>|r| < 1</code>일 때 <strong>무한등비급수 <code>a1/(1-r)</code></strong> 수렴을 확인해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>r == 1</code>인 예외(<code>n * a1</code>)와 <code>r != 1</code> 분기 처리</li>
+            <li><code>a1=1, r=0.5</code>에서 <code>n=5, 10, 30</code>일 때 부분합이 <code>2.0</code>에 수렴함을 출력</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>n=30</code>에서 부분합과 <code>a1/(1-r)=2.0</code>의 오차가 <code>1e-8</code> 미만이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>S_inf = a1 / (1 - r)  # |r| &lt; 1</pre>
+          </details>
+        </div>
       </div>
     </details>
 

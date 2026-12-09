@@ -78,6 +78,19 @@
   <li><strong>행렬 곱셈 가능 조건</strong>: <code>(m × k) · (k × n) = (m × n)</code>. 앞 행렬의 열 개수와 뒤 행렬의 행 개수(<code>k</code>)가 반드시 같아야 한다.</li>
   <li><strong>동차좌표 (Homogeneous Coordinates)</strong>: 평행이동은 원점을 옮기므로 원래 차원에서는 행렬로 쓸 수 없다. 차원을 1 올려 2D <code>(x, y)</code>를 3D <code>(x, y, 1)</code>로(3D는 4D <code>(x, y, z, 1)</code>로) 표현하면 <strong>3×3 (또는 4×4) 행렬 곱셈 하나로 회전·확대·평행이동을 모두 합성</strong>할 수 있다.</li>
 </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 20분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> <strong>3×3 동차좌표(Homogeneous Coordinates) 행렬</strong>로 2D 평행이동·회전·확대를 단 하나의 행렬 곱으로 합성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>2D 점 <code>(x, y)</code>를 <code>(x, y, 1)</code>로 확장해 평행이동 행렬 <code>T(dx, dy)</code> 작성</li>
+            <li>원점 기준 회전 → <code>(5, 3)</code> 평행이동을 <code>M = T @ R</code> 한 번의 행렬 곱으로 적용</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>(1, 0, 1)</code>을 90° 회전 후 <code>(+5, +3)</code> 평행이동 시 <code>(5, 4, 1)</code>이 나오면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>T = [[1,0,dx],[0,1,dy],[0,0,1]]</pre>
+          </details>
+        </div>
       </div>
     </details>
 

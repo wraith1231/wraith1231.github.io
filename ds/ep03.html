@@ -311,6 +311,20 @@
 3. 배열 vs 레코드(Record)
    · 배열  : 동질의(같은) 자료형 원소들을 인덱스로 접근
    · 레코드: 이질의(서로 다른) 자료형 필드들을 필드 이름으로 묶어 표현</div>
+        <div class="practice-box">
+          <div class="practice-box-title">🛠️ 직접 구현해 보기 (Python · 15분)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 2차원 배열 <code>A[M][N]</code>의 <strong>행우선·열우선 1차원 인덱스 변환기</strong>를 구현해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>to_1d_row(i, j, N)</code>와 <code>to_1d_col(i, j, M)</code> 작성 및 역변환 <code>from_1d_row(idx, N) -> (i, j)</code> 구현</li>
+            <li>시작 주소와 원소 크기를 받아 실제 메모리 바이트 주소까지 계산</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>A[4][5]</code>의 모든 <code>(i, j)</code>에 대해 <code>from_1d_row(to_1d_row(i, j, 5), 5) == (i, j)</code>가 100% 성립하면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 핵심 힌트</summary>
+            <pre>idx = i * N + j
+i, j = divmod(idx, N)</pre>
+          </details>
+        </div>
       </div>
     </details>
 
