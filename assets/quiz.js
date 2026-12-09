@@ -267,11 +267,20 @@
           ? '<span class="quiz-stratum">' + escapeHtml(strataLabels[qIdx]) + "</span>"
           : "";
 
+      var rawSrc = String(q.difficulty || q.source || "");
+      var diffLabel = "";
+      if (/\[하|(?:\s|^)하(?:\s|$|·)|기초/.test(rawSrc)) diffLabel = "난이도: 하";
+      else if (/\[중|(?:\s|^)중(?:\s|$|·)|응용/.test(rawSrc)) diffLabel = "난이도: 중";
+      else if (/\[상|(?:\s|^)상(?:\s|$|·)|심화/.test(rawSrc)) diffLabel = "난이도: 상";
+      var diffBadge = diffLabel
+        ? '<span class="quiz-source">' + diffLabel + "</span>"
+        : "";
+
       card.innerHTML =
         '<div class="quiz-q-top">' +
           '<span class="quiz-num">Q' + (qIdx + 1) + "</span>" +
           stratumBadge +
-          '<span class="quiz-source">' + escapeHtml(q.source || "") + "</span>" +
+          diffBadge +
         "</div>" +
         '<p class="quiz-stem">' + q.stemHtml + "</p>" +
         diagramHtml +
