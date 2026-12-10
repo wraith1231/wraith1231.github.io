@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제4화. 패킷이 흐르는 방향 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="4">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 번역기가 지운 동사들 · EP.04</div>
+      <h1>제4화. 패킷이 흐르는 방향</h1>
+      <p class="ep-sub">Ch.04 · 전치사 이미지 지도 · 데이터 흐름과 위치·경유·제한 읽기</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 열 시 반, 서울 지사 42층 개발 구역은 묘한 정적에 휩싸여 있었다. 최현우 대리가 철수한 뒤에도 사내 메신저에는 ‘보안 감사 진행 중 — 바벨-링크 우회 금지’라는 노란 배너가 상단에 고정되어 있었다. 한도윤은 책상 위에 펼쳐진 패킷 덤프 출력물 사이로 고개를 파묻고 있었다. 그 옆에서는 강민재가 다리를 달달 떨며 패킷 분석 창을 새로고침하고 있었다.</p>
+      <p>“도윤 씨, 이거 봐요.” 민재가 화면 구석의 붉은 줄을 손가락으로 툭 쳤다. “아까 취리히 엘레나 씨가 넘겨준 아서 첸 감사관의 오픈소스 검증 툴 로그예요. 감사관이 바벨-링크 번역 계층을 통째로 벗겨 내고 순수 라우팅 헤더만 뽑아내는 디코더를 직접 짰대요. 귀찮은 거 딱 질색하는 양반이라더니, 막상 툴 하나 깎아 내는 솜씨는 괴물이네요.”</p>
+      <p>도윤이 화면을 바짝 당겨 들여다보았다. 영문 네트워크 트레이스 다섯 줄이 깔끔하게 정렬되어 있었다.</p>
+      <p><em>1. Packet created in Seoul node at 00:01:25.</em></p>
+      <p><em>2. Service listens on port 8443 on Linux kernel 6.8.</em></p>
+      <p><em>3. Payload routed from Seoul to Zurich via relay-09.</em></p>
+      <p><em>4. Response must arrive within 50ms without modification.</em></p>
+      <p><em>5. Header signed with key-A, verified by gateway-B.</em></p>
+      <p>“선배님, 단어 자체는 어제보다 훨씬 눈에 들어오는데요…” 도윤이 연필 끝으로 작은 단어들을 톡톡 짚었다. “in, at, on, from, to, via, within, without, with, by. 이 짧은 전치사들이 한꺼번에 쏟아지니까 머릿속에서 경로가 꼬여요. 한국어로 다 ‘~에서’, ‘~으로’ 비슷하게 번역되잖아요.”</p>
+      <p>서지혜가 커피 잔을 내려놓고 화이트보드 앞에 섰다. 그녀는 글자를 쓰는 대신, 먼저 네모난 상자 하나, 평평한 판 하나, 그리고 작은 점 하나를 쓱쓱 그려 넣었다.</p>
+      <p>“도윤아, 토익 공부할 때 전치사를 한국어 뜻으로 외우면 100퍼센트 망해. 기술 영어에서 전치사는 뜻이 아니라 ‘그림’이야. 패킷이 움직이는 지도라고 생각해 봐.”</p>
+      <p>지혜가 네모난 상자 안쪽에 <em>in</em>이라고 적었다. “첫 번째 그림, in은 상자나 공간의 ‘안쪽’이야. <em>in Seoul node</em>, <em>in memory</em>, <em>in the header</em>, <em>in the database</em>. 무언가가 그릇 안에 담겨 있을 때 써. 반면에 평평한 판 위에 얹혀 있는 건 <em>on</em>이야. <em>on port 8443</em>, <em>on Linux</em>, <em>on the server</em>. 운영체제나 서버, 포트라는 ‘플랫폼 표면 위’에서 서비스가 돌아간다는 그림이지.”</p>
+      <p>“아, 그래서 포트나 운영체제 앞에 자꾸 on이 붙는 거군요!” 도윤의 눈이 커졌다. “그럼 at은요?”</p>
+      <p>“at은 저 작은 ‘점’이야. 아주 정확한 한 지점이나 시각.” 지혜가 점 위에 <em>at</em>을 썼다. “<em>at 00:01:25</em>, <em>at index 0</em>, <em>at runtime</em>, <em>at the end of the file</em>. 넓이도 깊이도 없는 핀포인트 좌표지.”</p>
+      <p>민재가 고개를 끄덕이며 끼어들었다. “오, 상자(in), 표면(on), 점(at)으로 보니까 진짜 안 헷갈리네요. 그럼 3번 문장의 from, to, via는요? 여기서 제일 수상한 놈이 바로 저 <em>via relay-09</em>거든요.”</p>
+      <p>“from은 출발점, to는 도착점. 서울에서 취리히로 화살표가 쭉 뻗어 가지.” 지혜가 서울과 취리히 사이에 작은 중간 원 하나를 그려 넣고 그 아래에 <em>via / through</em>라고 썼다. “via와 through는 ‘무언가를 경유해서, 통과해서’라는 뜻이야. 원래 서울 정산 패킷은 서울에서 취리히 메인 게이트웨이로 직통으로 가야 해. 그런데 아서 첸의 디코더가 <em>via relay-09</em>를 잡아낸 거야. 패킷이 9번 중계기를 거쳐 갔다는 증거지.”</p>
+      <p>도윤이 곧바로 4번과 5번 문장으로 시선을 옮겼다. “4번은 <em>Response must arrive within 50ms without modification.</em> within은 ‘50밀리초라는 테두리 이내에’, without은 ‘수정 없이’네요! 응답은 수정 없이 50밀리초 이내에 도착해야 한다!”</p>
+      <p>“정확해. within은 시간이나 거리의 ‘허용 범위 안쪽’을 말해. by 09:00가 ‘9시라는 마감선까지’를 뜻한다면, within 50ms는 ‘50밀리초라는 구간 안에’를 뜻하지.” 지혜가 5번 문장의 <em>with</em>와 <em>by</em>에 동그라미를 쳤다. “그리고 마지막으로 with랑 by! 둘 다 한국어로 ‘~로’라고 번역해서 제일 많이 틀려. <em>signed with key-A</em>에서 with는 ‘손에 쥔 도구나 재료’야. A 키라는 도구를 사용해 서명됐다는 뜻이지. 반면에 <em>verified by gateway-B</em>에서 by는 지난 화에 배운 ‘행위자’나 ‘전송 수단·방식’이야. B 게이트웨이에 의해 검증됐다, 혹은 by TCP—TCP 방식으로 전송됐다!”</p>
+      <p>그때 취리히 지사의 엘레나 로스에게서 암호화 영상 통화 요청이 울렸다. 지혜가 수락 버튼을 누르자, 눈 내리는 취리히 창가를 배경으로 엘레나가 굳은 표정으로 나타났다.</p>
+      <p>“지혜, 도윤 씨, 그리고 민재 씨. 방금 아서 첸 감사관이 새로 만든 패킷 디코더 결과를 공식 감사 채널에 올렸어.” 엘레나가 모니터 한쪽을 가리키며 냉소적으로 입꼬리를 올렸다. “대단한 기술적 돌파구였지. 바벨-링크가 암호화 터널 안에 숨겨 둔 <em>via relay-09</em> 경유 흔적을 완벽하게 벗겨 냈으니까. 나도 순간 이제 끝났다고 생각했어.”</p>
+      <p>민재가 눈을 반짝이며 몸을 앞으로 기울였다. “그럼 마커스 베일 이사 측이 완전 코너에 몰린 거 아닙니까? 승인받지 않은 중계기를 경유해서 패킷을 가로챈 거잖아요!”</p>
+      <p>“그랬으면 얼마나 좋았겠어.” 엘레나가 붉은 펜을 책상에 톡 내려놓았다. “아서 첸이 디코더 로그를 올린 지 딱 4분 만에, 마커스 베일이 반박 문서를 첨부했어. 그리고 감사관도 고개를 끄덕여 버렸지.”</p>
+      <p>엘레나가 공유한 화면에는 마커스 베일이 제출한 영문 아키텍처 부속 문서가 떠 있었다. 단 두 줄이었다.</p>
+      <p><em>Regional traffic may be routed through authorized relay nodes for load balancing.</em></p>
+      <p><em>Relay-09 was registered in the global whitelist on March 12.</em></p>
+      <p>도윤이 전치사를 하나씩 짚으며 숨을 삼켰다. “<em>through authorized relay nodes</em>—승인된 중계 노드를 통과해서… <em>for load balancing</em>—부하 분산을 위해… <em>in the global whitelist</em>—글로벌 화이트리스트 안에… <em>on March 12</em>—3월 12일에 등록되었다!”</p>
+      <p>“맞아.” 엘레나가 한숨을 내쉬었다. “아서 첸이 엄청난 디코더를 깎아 내서 숨겨진 경유지를 찾아냈는데, 마커스가 미리 3월 12일에 9번 중계기를 공식 화이트리스트에 올려 둔 거야. 게다가 아서 첸은 ‘기술적 돌파구로 경유 사실은 확인했지만, 화이트리스트에 등록된 노드이니 추가 위법 증거가 나오기 전까지는 48시간 동결 상태를 그대로 유지하겠다’고 못 박았어.”</p>
+      <p>민재가 머리를 감싸 쥐며 의자에 기대었다. “와, 진짜 숨 막히네요. 제3세력 감사관이 그렇게 엄청난 걸 찾아내 놓고도, 결국 상황은 하나도 안 바뀐 거잖아요. 서울 지사 권한은 여전히 묶여 있고, 우린 아직 9번 중계기 안에서 무슨 짓을 했는지 입증도 못 했고.”</p>
+      <p>“상황이 안 바뀐 게 다행일 수도 있어.” 지혜가 차분하게 마커스의 반박 문서 첫 줄을 다시 가리켰다. “마커스는 결코 허술한 사람이 아니야. 화이트리스트에 등록했다는 말은 진짜일 거야. 거짓말을 안 하니까. 하지만 도윤아—네가 방금 읽은 첫 번째 문장에 아주 묘한 단어 하나가 숨어 있는 거 못 봤니?”</p>
+      <p>도윤이 화면을 다시 들여다보았다. <em>Regional traffic <strong>may</strong> be routed through authorized relay nodes for load balancing.</em></p>
+      <p>“어… may요? ‘~할 수도 있다’?”</p>
+      <p>“그래. 그리고 아까 네가 읽은 아서 첸 디코더 로그의 4번 문장에는 뭐가 붙어 있었지?” 지혜의 눈빛이 날카롭게 빛났다. “<em>Response <strong>must</strong> arrive within 50ms without modification.</em>”</p>
+      <p>도윤의 머릿속에서 두 문장이 강하게 부딪혔다. “잠깐만요! 마커스 쪽 부속 문서에는 <em>may</em>—허용, 선택 사항으로 적혀 있는데, 정작 핵심 프로토콜 스펙에는 <em>must arrive without modification</em>—수정 없이 반드시 도착해야 한다는 절대 의무가 걸려 있잖아요! 만약 9번 중계기가 부하 분산만 한 게 아니라, 그 안에서 바벨-링크 번역 필터를 돌려 패킷을 ‘수정’했다면—”</p>
+      <p>“그건 화이트리스트 등록 여부와 상관없이 명백한 국제 표준 RFC 스펙 위반이야!” 취리히 화면 너머의 엘레나가 처음으로 환하게 웃었다. “도윤 씨, 관찰력이 보통이 아닌데? 맞아. 마커스는 전치사 경로 싸움은 화이트리스트로 막아 냈지만, 조동사 스펙 강도 싸움까지는 아직 못 막았어.”</p>
+      <p>민재가 번쩍 정신을 차리며 키보드에 손을 올렸다. “그럼 우리가 남은 시간 안에 9번 중계기를 거치기 전 패킷과 거친 후 패킷의 체크섬 차이만 잡으면 되겠네요! 그리고 국제 표준 RFC 2119 문서에서 MUST, SHALL, SHOULD, MAY가 정확히 어떤 법적·기술적 구속력을 가지는지 조목조목 들이미는 거죠.”</p>
+      <p>“좋아.” 지혜가 화이트보드의 전치사 지도 옆에 굵은 글씨로 <em>MUST / SHALL / SHOULD / MAY</em>를 크게 써 내려갔다. “도윤아, 지금까지는 문장의 뼈대, 시제, 수동태, 전치사 지도를 잡았어. 이제 1차 관문의 마지막 열쇠는 바로 조동사야. 바벨-링크가 ‘절대 금지’를 어떻게 ‘단순 권고’로 둔갑시켜 왔는지, 그 뿌리를 통째로 뽑아 버리자고.”</p>
+
+      <details class="study-box">
+        <summary>📘 제4화 핵심 개념 정리 펼치기 (Ch.04 · 전치사 이미지 지도 · 데이터 흐름과 위치·경유·제한 읽기)</summary>
+        <ul>
+          <li><strong>위치·시간 3대장 (그림으로 구분하기)</strong>:
+            <br>• <code>in</code> (상자·내부): <code>in memory</code>, <code>in the header</code>, <code>in the database</code>, <code>in the whitelist</code>.
+            <br>• <code>on</code> (표면·플랫폼·특정 날짜): <code>on port 8443</code>, <code>on Linux</code>, <code>on the server</code>, <code>on March 12</code>.
+            <br>• <code>at</code> (정확한 점·시각·인덱스): <code>at 00:01:25</code>, <code>at index 0</code>, <code>at runtime</code>.</li>
+          <li><strong>방향·경유 전치사 (패킷·데이터 흐름)</strong>:
+            <br>• <code>from A to B</code>: A(출발지)에서 B(도착지)로.
+            <br>• <code>into</code> / <code>out of</code>: 내부로 진입 / 외부로 이탈.
+            <br>• <code>via</code> / <code>through</code>: ~을 경유하여 / 통과하여 (예: <code>routed via relay-09</code>).</li>
+          <li><strong>도구 vs 행위자·수단 (<code>with</code> vs <code>by</code>)</strong>:
+            <br>• <code>with</code>: 사용하는 도구·재료·옵션 포함 (예: <code>signed with key-A</code>, <code>encrypted with AES-256</code>).
+            <br>• <code>by</code>: 동작의 행위자, 통신 방식, 마감 시점 (예: <code>verified by gateway-B</code>, <code>by TCP</code>, <code>by 09:00</code>).</li>
+          <li><strong>범위·부재 전치사 (<code>within</code> vs <code>without</code>)</strong>:
+            <br>• <code>within</code>: 제한 시간·거리·허용 범위 이내 (예: <code>within 50ms</code>).
+            <br>• <code>without</code>: ~없이 (예: <code>without modification</code>, <code>without authentication</code>).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 전치사 빈칸 채우기 챌린지 (EP.04)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 4개 기술 문장의 빈칸에 가장 알맞은 전치사(<code>in / on / via / with / within</code>)를 직접 골라 채워 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>The API server runs ___ port 443 ___ Ubuntu Linux.</code></li>
+            <li>② <code>All requests are forwarded ___ a reverse proxy.</code></li>
+            <li>③ <code>The payload is encrypted ___ SHA-256 and stored ___ memory.</code></li>
+            <li>④ <code>The client must respond ___ 200ms.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① <code>on / on</code>, ② <code>via</code>(또는 <code>through</code>), ③ <code>with / in</code>, ④ <code>within</code>으로 채웠다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① on port 443 / on Ubuntu Linux (포트·OS 플랫폼 표면 위 → on)
+② via (또는 through) a reverse proxy (프록시를 경유해 전달 → via/through)
+③ with SHA-256 / in memory (암호화 도구 → with, 메모리 공간 내부 → in)
+④ within 200ms (200ms라는 허용 시간 범위 이내 → within)</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제4화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.04 하",
+    "stemHtml": "기술 문서에서 포트 번호(<code>port 8443</code>)나 운영체제 플랫폼(<code>Linux</code>) 앞에 가장 자연스럽게 붙는 전치사는?",
+    "choices": [
+      "in",
+      "on",
+      "at",
+      "from"
+    ],
+    "answer": 1,
+    "okMsg": "포트, 운영체제, 서버 등 플랫폼 표면 위에서 실행될 때는 on을 씁니다!",
+    "explanationHtml": "<code>on port 8443</code>, <code>on Linux</code>, <code>on the server</code>처럼 서비스가 올라가 동작하는 기반 표면에는 <code>on</code>을 사용합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "다음 문장에서 전치사 <code>via</code>의 의미로 가장 알맞은 것은?<br><blockquote><code>The payload is routed from Seoul to Zurich via relay-09.</code></blockquote>",
+    "choices": [
+      "relay-09를 제외하고",
+      "relay-09를 경유하여",
+      "relay-09의 내부에 저장되어",
+      "relay-09가 종료된 이후에"
+    ],
+    "answer": 1,
+    "okMsg": "via는 네트워크·데이터 흐름에서 '~을 경유하여/통하여'를 뜻합니다!",
+    "explanationHtml": "<code>via</code>는 중간 지점이나 경로를 거친다는 뜻으로, <code>through</code>와 함께 네트워크 라우팅 로그에 자주 등장합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "다음 중 정확한 시각·인덱스·실행 시점(핀포인트 좌표)을 나타낼 때 쓰는 <code>at</code>의 올바른 예시는?",
+    "choices": [
+      "at memory",
+      "at runtime",
+      "at AES-256",
+      "at Linux"
+    ],
+    "answer": 1,
+    "okMsg": "at runtime(실행 시점에), at index 0, at 00:01:25처럼 정확한 한 지점에는 at을 씁니다!",
+    "explanationHtml": "<code>in memory</code>, <code>with AES-256</code>, <code>on Linux</code>가 올바르며, <code>at runtime</code>이 정확한 <code>at</code>의 용법입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "다음 문장에서 <code>within 50ms</code>의 정확한 의미는?<br><blockquote><code>The response must arrive within 50ms.</code></blockquote>",
+    "choices": [
+      "정확히 50밀리초가 지난 뒤에",
+      "50밀리초 이내에",
+      "50밀리초마다 반복해서",
+      "50밀리초를 초과하여"
+    ],
+    "answer": 1,
+    "okMsg": "within은 시간이나 거리의 허용 범위 '이내에'를 뜻합니다!",
+    "explanationHtml": "<code>within + 시간/거리</code>는 ‘그 범위 안쪽에(이내에)’라는 뜻입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "다음 중 ‘~없이’라는 부재의 의미를 전달해 보안·예외 조건에서 자주 쓰이는 전치사는?",
+    "choices": [
+      "with",
+      "within",
+      "without",
+      "through"
+    ],
+    "answer": 2,
+    "okMsg": "without modification(수정 없이), without authentication(인증 없이)처럼 부재를 나타냅니다!",
+    "explanationHtml": "<code>without</code>은 ‘~없이’를 뜻하며, 보안 명세에서 누락·무단 접근 조건을 기술할 때 핵심이 됩니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "다음 빈칸 ㄱ, ㄴ, ㄷ에 들어갈 전치사를 순서대로 올바르게 짝지은 것은?<br><blockquote><code>The header is signed ( ㄱ ) key-A, verified ( ㄴ ) gateway-B, and cached ( ㄷ ) memory.</code></blockquote>",
+    "choices": [
+      "ㄱ-by, ㄴ-with, ㄷ-on",
+      "ㄱ-with, ㄴ-by, ㄷ-in",
+      "ㄱ-in, ㄴ-by, ㄷ-with",
+      "ㄱ-with, ㄴ-in, ㄷ-on"
+    ],
+    "answer": 1,
+    "okMsg": "도구(with key-A) - 행위자(by gateway-B) - 공간 내부(in memory)!",
+    "explanationHtml": "서명 도구에는 <code>with</code>, 검증 행위자에는 <code>by</code>, 메모리 공간 내부에는 <code>in</code>이 정확합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "다음 보기 중 전치사 사용이 <strong>자연스럽고 올바른 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>The bug occurs at index 0.</code><br>ㄴ. <code>The certificate expires on March 12.</code><br>ㄷ. <code>Data flows to Seoul from Zurich.</code> (취리히에서 서울로 이동)</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(정확한 인덱스 at), ㄴ(특정 날짜 on), ㄷ(from 출발지 + to 도착지는 어순이 바뀌어도 뜻이 유지됨) 모두 옳습니다!",
+    "explanationHtml": "ㄱ·ㄴ은 표준 전치사 용법이며, ㄷ은 <code>from Zurich</code>(출발)과 <code>to Seoul</code>(도착)이므로 순서와 무관하게 ‘취리히에서 서울로’라는 뜻이 정확합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "두 문장의 시간 표현 차이로 가장 알맞은 것은?<br><blockquote>(A) <code>Submit the patch by 09:00.</code><br>(B) <code>Submit the patch within 2 hours.</code></blockquote>",
+    "choices": [
+      "(A)는 소요 기간의 한도를 말하고, (B)는 특정 마감 시각을 말한다",
+      "(A)는 9시라는 마감 시각까지를 말하고, (B)는 2시간이라는 기간 이내를 말한다",
+      "(A)는 9시 정각 이후를 뜻하고, (B)는 2시간 동안 계속 제출해야 함을 뜻한다",
+      "(A)와 (B) 모두 마감 없이 자율적으로 제출해도 된다는 권고 표현이다"
+    ],
+    "answer": 1,
+    "okMsg": "by + 시점(~까지 마감), within + 기간(~이내에)으로 구분합니다!",
+    "explanationHtml": "<code>by</code> 뒤에는 특정 마감 시점(<code>09:00</code>), <code>within</code> 뒤에는 허용 기간·범위(<code>2 hours</code>)가 옵니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "다음 영문 문장에는 전치사 오용이 1곳 숨어 있다. 보안·기술 문맥에 맞게 올바르게 고친 것은?<br><blockquote><code>The session token was encrypted by AES-256 and sent without port 443.</code></blockquote>",
+    "choices": [
+      "without port 443을 on port 443(또는 over port 443)으로 고치고, 암호화 도구 앞은 with AES-256으로 쓰는 것이 자연스럽다",
+      "encrypted를 encrypting으로 바꾸고 by를 from으로 고쳐 출발지를 명시한다",
+      "sent를 arrived로 바꾸고 without을 within으로 고쳐 시간 제한을 나타낸다",
+      "AES-256 앞에 at을 붙이고 port 443 앞은 in으로 고쳐 내부 저장을 뜻하게 한다"
+    ],
+    "answer": 0,
+    "okMsg": "암호화 알고리즘/도구는 with(with AES-256), 전송 포트는 on/over(on port 443)를 써야 문맥이 맞습니다!",
+    "explanationHtml": "<code>without port 443</code>은 ‘443 포트 없이’라는 엉뚱한 뜻이 되므로 <code>on/over port 443</code>으로, 암호화 도구는 <code>with AES-256</code>으로 고쳐야 자연스럽습니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "다음 네트워크 정책 문장을 정확히 해석했을 때, <strong>스펙 위반(장애/보안 경고)</strong>에 해당하는 사례는?<br><blockquote><code>Internal packets must travel from Seoul to Zurich via authorized relays within 50ms without altering the header.</code></blockquote>",
+    "choices": [
+      "서울에서 출발해 승인된 중계기를 거쳐 32ms 만에 헤더 변경 없이 취리히에 도착했다",
+      "서울에서 출발해 승인된 중계기를 거쳐 49ms 만에 원문 헤더 그대로 취리히에 도착했다",
+      "서울에서 출발해 승인된 중계기를 거쳐 18ms 만에 도착했으나 중계기가 헤더 1바이트를 수정했다",
+      "서울에서 출발해 직통 경로로 12ms 만에 헤더 변경 없이 취리히에 도착했다"
+    ],
+    "answer": 2,
+    "okMsg": "without altering the header(헤더 변경 없이) 조건을 어겼으므로 18ms 만에 도착했더라도 명백한 스펙 위반입니다!",
+    "explanationHtml": "<code>within 50ms</code>는 만족했지만 <code>without altering the header</code>(헤더 수정 없이)를 위반했으므로 3번이 스펙 위반 사례입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

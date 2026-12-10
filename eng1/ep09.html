@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제9화. 원인과 결과의 사슬 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="9">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 괄호 밖의 긴 문장 · EP.09</div>
+      <h1>제9화. 원인과 결과의 사슬</h1>
+      <p class="ep-sub">Ch.09 · 원인과 결과(due to / therefore / lead to / result in / result from) · 버그 인과 분석</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 네 시 반, 서울 지사 42층의 모니터에는 취리히의 엘레나 로스가 보내온 장애 분석 초안과 본사 보안국 최현우 대리가 감사 채널에 먼저 제출한 반박 보고서가 나란히 떠 있었다. 아서 첸 감사관은 양쪽 모두에게 ‘어젯밤 장애의 정확한 인과 사슬을 영문 원문으로 정리해 제출하라’고 요구한 상태였다.</p>
+      <p>한도윤은 두 문서를 번갈아 보다가 갑자기 펜을 멈추었다. “선배님, 이상한데요? 최 대리님이 낸 반박 보고서 문장들이 얼핏 보면 우리 보고서랑 단어가 거의 똑같아요. <em>header rewrite</em>, <em>validation failure</em>, <em>Seoul patch</em>… 그런데 끝까지 읽고 나면 범인이 완전 반대로 뒤집혀 있어요!”</p>
+      <p>서지혜가 도윤의 등 뒤로 다가와 화면을 훑더니 낮게 혀를 찼다. “최현우 대리, 영문 작문 솜씨가 꽤 교활하네. 도윤아, 바로 저 두 문장 비교해 봐.”</p>
+      <p>지혜가 본사 보고서의 한 문장과 취리히 초안의 한 문장을 화이트보드에 위아래로 나란히 옮겨 적었다.</p>
+      <p>본사 보고서: <em>The checksum mismatch resulted from the Seoul patch, leading to an emergency relay rewrite.</em></p>
+      <p>취리히 초안: <em>The 4-byte relay rewrite resulted in the checksum mismatch; therefore, the Zurich gate rejected the Seoul patch.</em></p>
+      <p>“어…?” 도윤이 두 문장을 가리키며 눈을 크게 떴다. “둘 다 <em>resulted</em>가 들어가 있는데, 위에는 <em>from</em>이 붙어 있고 아래에는 <em>in</em>이 붙어 있어요!”</p>
+      <p>“그 전치사 두 글자가 화살표 방향을 180도 뒤집어 놓는 거야.” 지혜가 화이트보드에 굵은 화살표 두 개를 정반대 방향으로 그렸다.</p>
+      <p>위쪽 화살표: <em>[원인] → result in / lead to / cause / trigger → [결과]</em></p>
+      <p>아래쪽 화살표: <em>[결과] ← result from / stem from ← [원인]</em></p>
+      <p>“자, 머릿속에 그림으로 박아 둬.” 지혜가 마커로 <em>in</em>과 <em>from</em>에 동그라미를 쳤다. “<em>in</em>은 어떤 결과 ‘안으로’ 들어간다는 뜻이야. 그래서 <em>A results in B</em>는 ‘A가 원인이 되어 B라는 결과를 낳는다’—화살표가 오른쪽으로 가. <em>lead to</em>, <em>cause</em>, <em>trigger</em>도 전부 똑같이 [원인 → 결과] 방향이지.”</p>
+      <p>“그럼 <em>from</em>은 출발점이니까…” 도윤이 지난 화에 배운 전치사 지도를 떠올리며 중얼거렸다. “<em>A results from B</em>는 ‘A라는 결과가 B라는 원인으로부터 출발했다’—화살표가 왼쪽으로 거꾸로 가네요!”</p>
+      <p>“정확해!” 지혜가 손뼉을 한 번 쳤다. “이제 최현우가 쓴 본사 보고서를 화살표로 읽어 봐. <em>The checksum mismatch resulted from the Seoul patch</em> — 체크섬 불일치가 서울 패치로부터 비롯되었다! 그리고 <em>leading to an emergency relay rewrite</em> — 그것이 긴급 중계기 재작성으로 이어졌다! 완전히 시간 순서랑 인과관계를 거꾸로 뒤집어 놓은 거지.”</p>
+      <p>옆에서 듣고 있던 강민재가 헛웃음을 터뜨렸다. “와, 만약 바벨-링크 번역본이나 대충 단어만 훑고 지나갔으면 ‘체크섬 불일치랑 서울 패치랑 중계기 재작성이 얽혔구나’ 하고 넘어갈 뻔했네요. <em>result in</em>이랑 <em>result from</em> 하나만 잘못 읽어도 피해자가 가해자로 둔갑하잖아요!”</p>
+      <p>“인과 표현은 동사 말고도 두 세트를 더 챙겨야 해.” 지혜가 화이트보드 아래쪽에 두 줄을 덧붙였다. “첫째, 원인을 밝히는 <em>because</em>랑 <em>because of / due to</em>. 차이는 아주 단순해. <em>because</em> 뒤에는 주어+동사 문장이 오고, <em>because of</em>랑 <em>due to</em> 뒤에는 명사 덩어리만 와. 기술 문서에서는 <em>because of</em>보다 격식 있는 <em>due to</em>를 압도적으로 많이 쓰지. 예컨대 <em>The crash occurred due to a 4-byte header rewrite.</em> — 충돌은 4바이트 헤더 재작성 때문에 발생했다.”</p>
+      <p>도윤이 노트에 빠르게 받아 적었다. “<em>due to + 명사</em>! 그럼 두 번째 세트는요?”</p>
+      <p>“결과를 뽑아내는 연결 부사 3대장. <em>therefore</em>, <em>consequently</em>, <em>thus</em>. 전부 ‘그러므로, 그 결과’라는 뜻이야. 주로 세미콜론 뒤에 붙어서 앞 문장의 원인을 받아 뒤 문장의 결론을 땅땅 못 박아 주지. 취리히 초안 봐 봐. <em>The 4-byte relay rewrite resulted in the checksum mismatch; therefore, the Zurich gate rejected the Seoul patch.</em>”</p>
+      <p>도윤이 막힘없이 직독직해했다. “4바이트 중계기 재작성이 체크섬 불일치라는 결과를 낳았다; 그러므로, 취리히 게이트가 서울 패치를 거절했다!”</p>
+      <p>그때 취리히 지사의 엘레나 로스가 화상 창을 열었다. 그녀는 화면에 타임스탬프가 찍힌 원문 로그 4단계를 띄워 놓고 있었다. “서울 팀, 내가 타임라인을 아서 첸 감사관 스타일로 딱 네 줄로 압축해 봤어. 아서 첸은 길고 감정적인 보고서를 질색하거든. 인과 화살표가 한눈에 들어오게 검증해 줘.”</p>
+      <p>화면에는 00시 01분 28초부터 49초까지의 사건이 깔끔한 영문 네 줄로 정리되어 있었다.</p>
+      <p><em>1. At 00:01:28, Babel-Link pushed a filter update, which triggered the shadow buffer hook.</em></p>
+      <p><em>2. At 00:01:30, the hook altered 4 bytes in the routing header; consequently, the signature became invalid.</em></p>
+      <p><em>3. The validation failure at 00:01:48 resulted from that invalid signature, not from the Seoul patch.</em></p>
+      <p><em>4. Due to the missing checksum check on relay-09, the corrupted packet reached Zurich and caused the audit alert.</em></p>
+      <p>도윤이 네 줄을 천천히 소리 내어 읽으며 화살표 방향을 하나씩 검산했다. “1번, <em>triggered</em> — 필터 업데이트가 섀도 버퍼 훅을 촉발했다, 원인에서 결과. 2번, <em>consequently</em> — 4바이트가 변조되었고, 그 결과 서명이 무효화되었다. 3번, <em>resulted from</em> — 48초의 검증 실패는 서울 패치가 아니라 바로 그 무효화된 서명으로부터 비롯되었다! 4번, <em>Due to + 명사</em> — 9번 중계기의 체크섬 검사 누락 때문에, 손상된 패킷이 취리히에 도달했고 감사 경보를 일으켰다(caused)!”</p>
+      <p>“완벽해.” 지혜가 만족스럽게 고개를 끄덕였다. “최현우 대리가 아무리 <em>result from</em>을 거꾸로 꼬아 써도, 타임스탬프가 28초 → 30초 → 48초로 찍혀 있는 이상 인과 화살표는 절대 거짓말을 못 해. 엘레나, 이 네 줄 그대로 아서 첸 감사관에게 제출해.”</p>
+      <p>엘레나가 전송 버튼을 누르자, 감사 채널에 ‘증빙 #04 접수 완료’ 표시가 떴다. 민재가 기지개를 켜며 웃었다. “이제 최 대리 반박 보고서는 완전히 논파됐네요. 슬슬 아서 첸 감사관도 본사 쪽 잘못이라고 결론 내리지 않을까요?”</p>
+      <p>“글쎄, 아직 하나 더 이상한 게 남아 있어.” 엘레나가 붉은 펜을 톡톡 두드리며 화면을 전환했다. 그녀가 새로 띄운 것은 9번 중계기의 시간대별 응답 지연과 처리량 성능표였다. “아까 섀도 버퍼 패킷을 추적하다가 9번 중계기 성능 로그를 같이 긁어 왔거든. 그런데 숫자가 아주 기묘해.”</p>
+      <p>도윤이 화면을 들여다보았다. 일반 중계기의 평균 지연 시간은 4밀리초였는데, 9번 중계기는 자정 무렵에 무려 38밀리초까지 치솟아 있었다. 표 하단에는 영문 벤치마크 주석 세 줄이 달려 있었다.</p>
+      <p><em>Relay-09 takes up to 38ms per packet, whereas standard relays take at most 5ms.</em></p>
+      <p><em>Instead of simply forwarding headers, the node scans at least 64KB of payload rather than skipping encrypted blocks.</em></p>
+      <p>“잠깐만요…” 도윤의 눈이 커졌다. “단순히 4바이트 호환성 태그 하나 붙이는 데 38밀리초나 걸릴 리가 없잖아요! 여기 적힌 <em>up to</em>, <em>at most</em>, <em>whereas</em>, <em>at least</em>, <em>rather than</em>… 이거 9번 중계기가 암호화된 본문 64킬로바이트 이상을 통째로 훑어보고 있다는 소리 아닙니까?!”</p>
+      <p>지혜의 얼굴에서 웃음기가 싹 가셨다. “단순한 조동사 번역 필터가 아니었어. 9번 중계기가 지나가는 전체 소스코드와 페이로드를 통째로 스캔하고 있었어. 도윤아, 성능표의 비교·대조·한계 표현들—<em>whereas</em>, <em>rather than</em>, <em>up to</em>, <em>at least</em>—한 글자도 놓치지 말고 뜯어보자. 저 38밀리초 안에 본사가 숨겨 둔 진짜 목적이 들어 있어.”</p>
+
+      <details class="study-box">
+        <summary>📘 제9화 핵심 개념 정리 펼치기 (Ch.09 · 원인과 결과(due to / therefore / lead to / result in / result from) · 버그 인과 분석)</summary>
+        <ul>
+          <li><strong>인과 화살표 방향 구분 (최고 빈출 함정!)</strong>:
+            <br>• <strong>[원인 → 결과]</strong>: <code>result in</code>, <code>lead to</code>, <code>cause</code>, <code>trigger</code>
+            <br>  예: <em>The rewrite <strong>resulted in</strong> a mismatch.</em> (재작성이 불일치라는 결과를 낳았다.)
+            <br>• <strong>[결과 ← 원인]</strong>: <code>result from</code>, <code>stem from</code>
+            <br>  예: <em>The mismatch <strong>resulted from</strong> the rewrite.</em> (불일치는 재작성에서 비롯되었다.)</li>
+          <li><strong>원인 도입 표현 (접속사 vs 전치사)</strong>:
+            <br>• <code>because / since + 주어+동사(절)</code>: <em>because the signature was invalid</em>
+            <br>• <code>due to / because of + 명사(구)</code>: <em><strong>due to</strong> an invalid signature</em> (기술 문서에서는 <code>due to</code>가 압도적으로 많이 쓰임!)</li>
+          <li><strong>결과 연결 부사 (주로 세미콜론 <code>;</code> 뒤)</strong>:
+            <br>• <code>therefore</code>, <code>consequently</code>, <code>thus</code>, <code>as a result</code> — ‘그러므로, 그 결과’.
+            <br>  예: <em>The key expired; <strong>therefore</strong>, the server rejected the request.</em></li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 인과 화살표 판별 챌린지 (EP.09)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 장애 보고서 문장을 읽고 <strong>[원인] → [결과]</strong>를 화살표로 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>The memory leak resulted from an unclosed database connection.</code></li>
+            <li>② <code>Missing index keys led to a severe query timeout.</code></li>
+            <li>③ <code>Due to high traffic, the cache overflowed; consequently, latency spiked.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①에서 <code>resulted from</code>의 방향을 뒤집어 ‘닫히지 않은 DB 연결 → 메모리 누수’로 적었다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① [원인] 닫히지 않은 DB 연결(unclosed DB connection) → [결과] 메모리 누수(memory leak)
+② [원인] 인덱스 키 누락(missing index keys) → [결과] 심각한 쿼리 타임아웃(query timeout)
+③ [원인] 높은 트래픽(high traffic) → [중간 결과] 캐시 오버플로 → [최종 결과] 지연 시간 급증(latency spiked)</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제9화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 문장에서 <strong>원인</strong>과 <strong>결과</strong>를 올바르게 짝지은 것은?<br><blockquote><code>The validation failure resulted from the 4-byte rewrite.</code></blockquote>",
+    "choices": [
+      "원인: 검증 실패 / 결과: 4바이트 재작성",
+      "원인: 4바이트 재작성 / 결과: 검증 실패",
+      "원인: 검증 성공 / 결과: 4바이트 삭제",
+      "원인: 패킷 암호화 / 결과: 4바이트 압축"
+    ],
+    "answer": 1,
+    "okMsg": "A results from B는 'A(결과)가 B(원인)로부터 비롯되었다'라는 방향입니다!",
+    "explanationHtml": "<code>result from</code>은 <code>[결과] ← [원인]</code> 방향이므로 원인은 <code>the 4-byte rewrite</code>, 결과는 <code>the validation failure</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 빈칸에 문법적으로 가장 알맞은 표현은?<br><blockquote><code>The service crashed ___ a corrupted configuration file.</code></blockquote>",
+    "choices": [
+      "because",
+      "therefore",
+      "due to",
+      "consequently"
+    ],
+    "answer": 2,
+    "okMsg": "뒤에 동사 없는 명사구(a corrupted configuration file)가 왔으므로 전치사구 due to가 정확합니다!",
+    "explanationHtml": "<code>due to</code>(및 <code>because of</code>)는 전치사구이므로 뒤에 명사구가 오고, <code>because</code> 뒤에는 주어+동사 절이 와야 합니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 중 <strong>[원인 → 결과]</strong> 방향을 나타내는 동사·표현과 거리가 <strong>먼</strong> 것은?",
+    "choices": [
+      "result in",
+      "lead to",
+      "trigger",
+      "result from"
+    ],
+    "answer": 3,
+    "okMsg": "result from만 [결과 ← 원인]으로 방향이 정반대입니다!",
+    "explanationHtml": "<code>result in</code>, <code>lead to</code>, <code>trigger</code>는 모두 <code>원인 → 결과</code> 방향이고, <code>result from</code>은 <code>결과 ← 원인</code> 방향입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 문장에서 세미콜론 뒤 <code>therefore</code>의 역할로 가장 적절한 것은?<br><blockquote><code>The signature became invalid; therefore, the gate rejected the packet.</code></blockquote>",
+    "choices": [
+      "앞 문장의 원인을 받아 뒤 문장의 결론·결과를 이끈다",
+      "앞 문장과 정반대되는 예외 조건을 제시한다",
+      "앞 문장의 동작을 시간상 더 과거로 되돌린다",
+      "앞 문장의 주어를 수동태 행위자로 전환한다"
+    ],
+    "answer": 0,
+    "okMsg": "therefore(그러므로/따라서)는 앞선 원인의 논리적 결과를 이끄는 연결 부사입니다!",
+    "explanationHtml": "<code>therefore</code>, <code>consequently</code>, <code>thus</code>는 모두 앞 문장을 원인으로 삼아 뒤 문장의 결과를 연결합니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 문장의 가장 자연스러운 해석은?<br><blockquote><code>The missing lock led to a race condition.</code></blockquote>",
+    "choices": [
+      "레이스 컨디션 때문에 잠금이 누락되었다",
+      "누락된 잠금이 레이스 컨디션으로 이어졌다",
+      "잠금이 누락되지 않는 한 레이스 컨디션이 발생한다",
+      "레이스 컨디션은 잠금 누락과 무관하게 종료되었다"
+    ],
+    "answer": 1,
+    "okMsg": "A led to B는 'A가 B로 이어졌다(B를 초래했다)'라는 원인 → 결과 표현입니다!",
+    "explanationHtml": "<code>lead to</code>의 과거형 <code>led to</code>는 <code>[원인] → [결과]</code> 방향을 나타냅니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 세 문장의 빈칸 ㄱ, ㄴ, ㄷ에 들어갈 표현을 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>The timeout occurred ( ㄱ ) a slow database query.</code><br>ㄴ. <code>The slow query resulted ( ㄴ ) a timeout.</code><br>ㄷ. <code>The timeout resulted ( ㄷ ) a slow query.</code></blockquote>",
+    "choices": [
+      "ㄱ-because, ㄴ-from, ㄷ-in",
+      "ㄱ-due to, ㄴ-in, ㄷ-from",
+      "ㄱ-due to, ㄴ-from, ㄷ-in",
+      "ㄱ-therefore, ㄴ-in, ㄷ-from"
+    ],
+    "answer": 1,
+    "okMsg": "명사 앞 원인(due to) - 원인→결과(resulted in) - 결과←원인(resulted from)!",
+    "explanationHtml": "ㄱ은 명사구 앞이므로 <code>due to</code>, ㄴ은 원인(느린 쿼리)→결과(타임아웃)이므로 <code>in</code>, ㄷ은 결과←원인이므로 <code>from</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 보기 중 문법과 인과 방향이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>The crash stemmed from a null pointer.</code> (널 포인터가 원인)<br>ㄴ. <code>Because of the server was overloaded, requests failed.</code><br>ㄷ. <code>The token expired; consequently, access was denied.</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ이 참! ㄴ은 뒤에 주어+동사 절(the server was overloaded)이 왔으므로 Because of가 아니라 Because를 써야 합니다!",
+    "explanationHtml": "ㄱ: <code>stem from</code>은 <code>result from</code>과 같은 <code>결과 ← 원인</code>(참). ㄴ: 절 앞에는 <code>because of</code> 불가(거짓). ㄷ: <code>consequently</code>로 결과 연결(참)."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 두 문장 중 <strong>‘헤더 변조’를 원인으로 지목하는 문장</strong>으로 올바른 것은?<br><blockquote>(A) <code>The header rewrite resulted in the alert.</code><br>(B) <code>The header rewrite resulted from the alert.</code></blockquote>",
+    "choices": [
+      "(A)만 헤더 변조를 원인으로 지목한다",
+      "(B)만 헤더 변조를 원인으로 지목한다",
+      "(A)와 (B) 모두 헤더 변조를 원인으로 지목한다",
+      "(A)와 (B) 모두 경보를 원인으로 지목한다"
+    ],
+    "answer": 0,
+    "okMsg": "resulted in은 [원인 → 결과]이므로 (A)만 헤더 변조가 원인이고, (B)는 경보 때문에 헤더 변조가 일어났다는 정반대 뜻입니다!",
+    "explanationHtml": "(A)는 헤더 변조 → 경보, (B)는 경보 → 헤더 변조로 인과 방향이 정반대입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "다음 장애 보고서 문장에는 인과 표현의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Due to the proxy modified four bytes in the header, the checksum failed.</code></blockquote>",
+    "choices": [
+      "Due to를 Because(또는 Since)로 고쳐 뒤에 주어+동사 절이 오게 맞춘다",
+      "failed를 resulted from으로 고쳐 결과를 앞으로 보낸다",
+      "modified를 modifying으로 고쳐 명사구로 바꾼다",
+      "four bytes를 due to four bytes로 바꾼다"
+    ],
+    "answer": 0,
+    "okMsg": "the proxy modified ~는 주어+동사가 있는 완전한 절이므로 전치사구 Due to 대신 접속사 Because/Since를 써야 합니다!",
+    "explanationHtml": "<code>Due to</code> 뒤에는 명사구(<code>the proxy's modification</code>)만 올 수 있고, 주어+동사 절 앞에는 접속사 <code>Because</code> 또는 <code>Since</code>를 써야 합니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "다음 3단계 인과 서술을 읽고, 사건이 일어난 <strong>시간 순서(최초 원인 → 중간 단계 → 최종 결과)</strong>를 바르게 배열한 것은?<br><blockquote><code>The service outage stemmed from a queue overflow, which was triggered by a retry storm; thus, clients received 503 errors.</code></blockquote>",
+    "choices": [
+      "503 에러 수신 → 큐 오버플로 → 재시도 폭풍 → 서비스 장애",
+      "재시도 폭풍 → 큐 오버플로 → 서비스 장애 → 503 에러 수신",
+      "서비스 장애 → 재시도 폭풍 → 큐 오버플로 → 503 에러 수신",
+      "큐 오버플로 → 서비스 장애 → 재시도 폭풍 → 503 에러 수신"
+    ],
+    "answer": 1,
+    "okMsg": "retry storm(최초 촉발) → queue overflow(중간) → service outage(발생) → 503 errors(최종 결과)!",
+    "explanationHtml": "<code>triggered by a retry storm</code>이 최초 원인, 그로 인해 <code>queue overflow</code>가 발생했고, 그로부터 <code>service outage</code>가 비롯되었으며(<code>stemmed from</code>), 따라서(<code>thus</code>) 클라이언트가 503 에러를 받았습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

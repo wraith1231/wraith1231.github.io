@@ -103,6 +103,14 @@ window.SITE_CONFIG = {
       ready: true,
       relatedId: "math2",
       relatedLabel: "2부 프로그래머 수학 보기"
+    },
+    {
+      id: "eng1",
+      course: "공학 영어 (1부)",
+      shortCourse: "공학 영어(1부 26화)",
+      title: "원문 없는 번역망",
+      episodes: 26,
+      ready: true
     }
   ]
 };

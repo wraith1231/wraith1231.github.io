@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제17화. 50자 안의 선언 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="17">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 원문으로 쏘아 올린 패치 · EP.17</div>
+      <h1>제17화. 50자 안의 선언</h1>
+      <p class="ep-sub">Ch.17 · Git 커밋 메시지 공식 · Conventional Commits, 명령형 동사, 50자 규칙</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 네 시 십 분, 감사 채널 상단에 마커스 베일 이사의 ‘감사 기한 24시간 단축 요청서’가 여전히 붉은 배지로 떠 있었다. 아서 첸 감사관은 아직 승인도 기각도 누르지 않은 채 침묵하고 있었다. 서울 지사 42층 개발 구역에서 한도윤은 박 대리가 망쳐 놓은 PR #4821의 후속 수정 브랜치를 열고 터미널 앞에 앉았다.</p>
+      <p>“선배님, 코드 수정은 끝났습니다.” 도윤이 테스트 통과 녹색 표시를 가리키며 말했다. “<em>parseHeaderV2()</em> 호출부에 <em>try-catch</em> 예외 처리를 넣고, <em>strictMode</em> 검증 테스트도 다 붙였어요. 이제 바로 커밋해서 올릴게요.”</p>
+      <p>도윤이 습관처럼 터미널에 <em>git commit -m "Fixed the bug in header parser and added try catch."</em>라고 치려는 순간, 서지혜가 도윤의 손목을 톡 건드렸다.</p>
+      <p>“잠깐, 엔터 치지 마.” 지혜가 모니터 속 커밋 메시지를 가리키며 고개를 저었다. “도윤아, 방금 네가 친 커밋 메시지 한 줄 안에 글로벌 협업에서 제일 싫어하는 감점 요소가 네 개나 들어 있어. 지금 마커스 베일이 데드라인 단축을 걸어 놓은 판에, 아서 첸 감사관과 전 지사 개발자들이 다 볼 커밋 히스토리에 저런 아마추어 메시지를 올릴 셈이야?”</p>
+      <p>도윤이 손을 멈추고 눈을 깜박였다. “어… 문법은 맞는 것 같은데요? ‘헤더 파서의 버그를 고쳤고 try-catch를 추가했다’—틀린 데가 네 개나 있다고요?”</p>
+      <p>“토익 500점대 개발자들이 영문 Git 커밋을 쓸 때 100퍼센트 저지르는 실수야.” 지혜가 화이트보드에 커밋 메시지 황금 공식 네 줄을 깔끔하게 적어 내려갔다.</p>
+      <p>첫째, <em>Conventional Commits</em> 접두사를 붙여라. <em>feat:</em>는 새 기능 추가, <em>fix:</em>는 버그 수정, <em>refactor:</em>는 동작 변화 없는 코드 구조 개선, <em>docs:</em>는 문서 수정, <em>test:</em>는 테스트 추가, <em>chore:</em>는 빌드나 설정 같은 잡무다.</p>
+      <p>둘째, 과거형 <em>Fixed</em>나 진행형 <em>Fixing</em> 대신 무조건 <strong>명령형 동사원형</strong>을 써라. <em>Fix</em>, <em>Add</em>, <em>Remove</em>, <em>Update</em>, <em>Prevent</em>.</p>
+      <p>“잠깐만요, 선배님. 이미 고친 뒤에 커밋하는데 왜 과거형 <em>Fixed</em>가 아니라 명령형 <em>Fix</em>를 쓰나요?” 도윤이 고개를 갸웃했다.</p>
+      <p>“Git 공식 가이드의 마법 문장 하나만 외우면 평생 안 헷갈려.” 지혜가 화이트보드에 밑줄을 쭉 그었다. “<em>If applied, this commit will ______.</em> ‘이 커밋이 적용되면, 이 커밋은 ~할 것이다.’ 저 빈칸에 자연스럽게 들어가는 동사원형을 쓰는 거야! <em>If applied, this commit will fix checksum validation</em>, <em>will add retry guard</em>, <em>will prevent token leaks</em>. 과거형 <em>will fixed</em>는 말이 안 되잖아?”</p>
+      <p>“우와, 진짜 명쾌하네요!” 도윤의 눈이 번쩍 뜨였다. “<em>will</em> 뒤에 넣어서 말이 되는 동사원형! <em>Add, Fix, Remove, Prevent, Refactor!</em>”</p>
+      <p>“셋째, 제목 줄은 공백 포함 <strong>50자 이내</strong>로 짧게 끊고, 끝에 마침표는 절대 찍지 마.” 지혜가 도윤의 화면을 가리켰다. “터미널이나 GitHub 로그 화면에서 50자를 넘기면 제목이 잘려서 점점점으로 뭉개지거든. 그리고 넷째—이게 제일 중요해. 제목 아래 한 줄을 비우고 본문을 쓸 때는 ‘어떻게 고쳤는지’가 아니라 <strong>‘왜 고쳤는지’</strong>를 적어.”</p>
+      <p>옆에서 듣고 있던 강민재가 고개를 끄덕였다. “맞아요. <em>try-catch</em>를 넣었다는 건 코드 diff만 봐도 누구나 알 수 있거든요. 리뷰어와 감사관이 진짜 알고 싶은 건 ‘v2.0의 Breaking change 때문에 예외 처리가 왜 필요했는지’ 그 이유죠.”</p>
+      <p>도윤이 방금 배운 네 가지 공식에 맞춰 커밋 메시지를 완전히 새로 다듬었다.</p>
+      <p>제목: <em>fix(parser): handle ChecksumMismatchError in v2</em></p>
+      <p>본문: <em>v2.0 throws ChecksumMismatchError by default instead of returning null. Catch the exception and log the exact 4-byte mismatch without exposing raw keys.</em></p>
+      <p>글자 수를 세어 보니 제목은 딱 47자. 마침표 없음. 접두사 <em>fix(parser):</em>에 명령형 동사원형 <em>handle</em>. 본문에는 ‘왜’에 해당하는 v2.0 기본 동작 변경과 ‘무엇을 막는지’에 해당하는 원본 키 비노출 기록이 단 두 문장으로 또렷하게 담겼다. 도윤은 커밋 창을 다시 한 번 처음부터 끝까지 소리 내어 읽으며 오타가 없는지 확인했다.</p>
+      <p>“완벽해.” 취리히의 엘레나 로스가 공유 터미널을 확인하며 만족스럽게 말했다. “도윤 씨, 불과 며칠 전까지 토익 500점대라고 움츠러들던 사람이 맞아? 이 커밋 메시지 그대로 푸시해. 마침 아서 첸 감사관이 지금 마커스의 데드라인 단축 요청을 검토 중이거든.”</p>
+      <p>도윤이 숨을 고르고 <em>git push</em>를 눌렀다. 3초 뒤, 글로벌 공용 저장소의 PR #4821 후속 커밋이 전 지사 개발자들과 감사관의 피드에 일제히 올라갔다.</p>
+      <p>십 분쯤 지났을까. 공식 감사 채널에 화상 알림이 울렸다. 마커스 베일 이사와 아서 첸 감사관이 동시에 화면에 떠올랐다.</p>
+      <p>“감사관님, 서울 지사의 반복된 스펙 오독을 고려해 감사 기한을 24시간으로 단축해 주시길 거듭 요청합니다.” 마커스 베일이 차분하고 정중한 어조로 말했다. “시간을 끌수록 글로벌 결제 게이트웨이의 보안 리스크만 커집니다. 본사 번역망 통제 아래 빠르게 마무리하는 것이 모두를 위한 원칙입니다.”</p>
+      <p>아서 첸이 커피 머그를 천천히 내려놓았다. 그의 시선은 마커스가 아니라 방금 도윤이 푸시한 커밋 로그 창에 머물러 있었다.</p>
+      <p>“마커스, 방금 올라온 서울 지사의 후속 커밋을 읽어 보았소.” 아서 첸이 화면을 가리켰다. “<em>fix(parser): handle ChecksumMismatchError in v2</em>. 50자 안에 핵심을 정확히 담았고, 본문에는 v2.0의 호환성 변경 이유와 원본 키 비노출 원칙까지 영어 원문으로 깔끔하게 정리해 두었더군. 바벨-링크 번역기를 거치지 않고도 이 정도 수준의 커밋과 패치를 낼 수 있는 팀이라면, ‘원문 소통 불능’이라는 본사의 단축 사유는 성립하지 않소.”</p>
+      <p>마커스 베일의 눈동자가 아주 미세하게 흔들렸다. 하지만 그는 금세 부드러운 미소를 되찾으며 고개를 끄덕였다. “흥미롭군요. 한도윤 개발자의 성장이 놀랍습니다. 그렇다면 감사관님의 판단에 따라 기존 감사 기한을 그대로 유지하겠습니다. 대신 서울 지사가 주장하는 9번 중계기의 이차 시간 병목과 4바이트 변조 의혹 역시, 구두 주장이 아니라 누구나 재현 가능한 공식 버그 리포트와 PR로 제출해 주시길 바랍니다.”</p>
+      <p>“동의하오.” 아서 첸이 건조하게 못을 박았다. “데드라인 단축 요청은 기각하겠소. 기존 마감 시간은 그대로 유지하되, 서울·취리히 팀은 9번 중계기의 버그를 재현할 수 있는 공식 GitHub Issue와 현장 검증 패치를 제출하시오.”</p>
+      <p>화상 창이 닫히자, 강민재가 주먹을 불끈 쥐며 외쳤다. “막아 냈습니다! 마커스 이사님이 직접 건 데드라인 단축 공세를 도윤 씨의 47자짜리 커밋 메시지 한 방으로 무력화시켰어요! 상황은 팽팽하게 유지됐지만, 적어도 시간에 쫓겨 밀려날 위기는 넘겼습니다!”</p>
+      <p>서지혜가 도윤의 어깨를 가볍게 두드렸다. “잘했어, 도윤아. 50자짜리 선언 하나로 마커스의 압박을 정면으로 받아냈네. 하지만 마커스가 던진 다음 미션 들었지? ‘누구나 재현 가능한 공식 버그 리포트’를 쓰라고. 이제는 대충 ‘안 돼요, 느려요’라고 징징대는 이슈가 아니라, 아서 첸과 취리히 개발자들이 1분 만에 똑같이 버그를 터뜨려 볼 수 있는 완벽한 영문 버그 리포트를 작성할 차례야.”</p>
+      <p>도윤이 새 이슈 작성 창을 열었다. 화면 위에는 네 개의 빈 칸이 도윤을 기다리고 있었다. <em>Environment</em>, <em>Steps to reproduce</em>, <em>Expected behavior</em>, <em>Actual behavior</em>. 이제는 방어가 아니라, 9번 중계기의 심장을 정면으로 겨누는 첫 번째 고발장을 영어로 써 내려갈 순간이었다. 밤공기가 서늘하게 식어 가는 여의도 42층에서, 도윤의 손가락이 힘차게 키보드 위로 내려앉았다.</p>
+
+      <details class="study-box">
+        <summary>📘 제17화 핵심 개념 정리 펼치기 (Ch.17 · Git 커밋 메시지 공식 · Conventional Commits, 명령형 동사, 50자 규칙)</summary>
+        <ul>
+          <li><strong>Conventional Commits 핵심 접두사 6대장</strong>:
+            <br>• <code>feat:</code> 새 기능 추가 / <code>fix:</code> 버그 수정 / <code>refactor:</code> 동작 변화 없는 구조 개선
+            <br>• <code>docs:</code> 문서·주석 수정 / <code>test:</code> 테스트 추가·수정 / <code>chore:</code> 빌드·설정·의존성 관리
+            <br>• 괄호로 범위(scope) 표기 가능: <code>fix(parser): ...</code>, <code>feat(auth): ...</code></li>
+          <li><strong>명령형 동사원형 규칙 (과거형 <code>Fixed</code> 금지!)</strong>:
+            <br>• 테스트 문장: <em>“If applied, this commit will <strong>______</strong>.”</em> 빈칸에 들어갈 동사원형 사용.
+            <br>• 단골 동사: <code>Add</code>, <code>Fix</code>, <code>Remove</code>, <code>Update</code>, <code>Prevent</code>, <code>Handle</code>, <code>Refactor</code>, <code>Avoid</code>.</li>
+          <li><strong>50 / 72 규칙 &amp; 본문 작성 원칙</strong>:
+            <br>• 제목(Subject)은 <strong>50자 이내</strong>, 끝에 <strong>마침표(.) 생략</strong>.
+            <br>• 제목과 본문(Body) 사이는 빈 줄 1개로 구분하며, 본문에는 코드만 봐서는 알 수 없는 <strong>“왜(Why)”</strong>를 적는다.</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 영문 Git 커밋 메시지 작성 챌린지 (EP.17)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3가지 개발 상황을 <strong>Conventional Commits + 명령형 동사원형 + 50자 이내</strong> 규칙에 맞춰 영문 커밋 제목으로 작성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① 인증 모듈에서 만료된 세션 토큰이 캐시되는 버그를 수정함</li>
+            <li>② 결제 API에 멱등성 키(idempotency key) 검증 기능을 새로 추가함</li>
+            <li>③ 동작은 그대로 두고 중복된 헤더 파서 함수를 깔끔하게 구조 개선함</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① <code>fix(auth): prevent caching expired tokens</code>, ② <code>feat(payment): add idempotency key check</code>, ③ <code>refactor(parser): simplify header logic</code>처럼 명령형+50자 이내+마침표 없음이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+            <pre>① fix(auth): prevent caching expired session tokens
+② feat(payment): add idempotency key validation
+③ refactor(parser): remove duplicate header logic</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제17화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.17 하",
+    "stemHtml": "Git 커밋 메시지 제목에서 <code>Fixed bug</code> 대신 <code>Fix bug</code>처럼 <strong>명령형 동사원형</strong>을 쓰는 기준 문장은?",
+    "choices": [
+      "Yesterday, the developer carefully ___.",
+      "If applied, this commit will ___.",
+      "This entire repository was never ___.",
+      "Before pushing code, users might ___."
+    ],
+    "answer": 1,
+    "okMsg": "'If applied, this commit will ___' 문장을 자연스럽게 완성하는 동사원형을 씁니다!",
+    "explanationHtml": "Git 공식 가이드라인은 <code>If applied, this commit will [동사원형]</code>에 맞춰 명령형으로 작성하도록 권장합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "Conventional Commits에서 <strong>기능 동작은 바꾸지 않고 내부 코드 구조만 개선</strong>했을 때 쓰는 접두사는?",
+    "choices": [
+      "feat:",
+      "fix:",
+      "refactor:",
+      "docs:"
+    ],
+    "answer": 2,
+    "okMsg": "refactor:는 외부 동작 변화 없이 코드 가독성이나 구조를 개선할 때 쓰는 접두사입니다!",
+    "explanationHtml": "<code>feat:</code>는 새 기능, <code>fix:</code>는 버그 수정, <code>refactor:</code>는 리팩토링, <code>docs:</code>는 문서 수정입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "Git 커밋 메시지 제목(Subject) 작성 관례로 <strong>올바르지 않은</strong> 것은?",
+    "choices": [
+      "제목은 공백 포함 50자 이내로 간결하게 작성한다",
+      "제목 맨 끝에 마침표(.)를 붙이지 않고 생략한다",
+      "과거형 동사(Added, Fixed)로 제목을 시작한다",
+      "제목과 본문 사이에 빈 줄을 반드시 한 줄 둔다"
+    ],
+    "answer": 2,
+    "okMsg": "커밋 제목은 과거형(Added, Fixed)이 아니라 명령형 동사원형(Add, Fix)으로 시작해야 합니다!",
+    "explanationHtml": "명령형 동사원형, 50자 이내, 마침표 생략, 제목-본문 사이 빈 줄 1개가 표준 커밋 작성 규칙입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "빌드 스크립트 수정이나 패키지 의존성 버전 정리처럼 <strong>프로덕션 코드 변경 없는 잡무</strong>에 붙이는 커밋 접두사는?",
+    "choices": [
+      "feat:",
+      "chore:",
+      "fix:",
+      "perf:"
+    ],
+    "answer": 1,
+    "okMsg": "chore:는 빌드 설정, 패키지 업데이트 등 자잘한 관리 작업에 붙이는 접두사입니다!",
+    "explanationHtml": "<code>chore</code>는 ‘잡무/관리 작업’을 뜻하며, 설정·빌드 도구 업데이트 커밋에 사용됩니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "Git 커밋 본문(Body)을 작성할 때 <strong>가장 중점적으로 담아야 할 내용</strong>은?",
+    "choices": [
+      "모든 수정된 파일의 줄 번호와 전체 diff 목록",
+      "코드만 봐서는 알기 어려운 변경 이유(Why)",
+      "개발자가 당일 작업에 사용한 편집기와 테마 종류",
+      "컴파일러가 출력한 전체 경고 로그와 타임스탬프"
+    ],
+    "answer": 1,
+    "okMsg": "어떻게(How) 고쳤는지는 코드 diff에 나오므로, 본문에는 왜(Why) 그렇게 고쳤는지를 남겨야 합니다!",
+    "explanationHtml": "커밋 본문은 동료나 미래의 자신이 ‘왜 이런 결정을 내렸는지(Why)’를 이해할 수 있도록 맥락을 기록합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 작업 내용에 알맞은 Conventional Commits 접두사를 순서대로 짝지은 것은?<br><blockquote>ㄱ. API README 문서의 오타 수정<br>ㄴ. 64KB 페이로드 타임아웃 버그 수정<br>ㄷ. 체크섬 검증 단위 테스트 추가</blockquote>",
+    "choices": [
+      "ㄱ-docs, ㄴ-fix, ㄷ-test",
+      "ㄱ-chore, ㄴ-feat, ㄷ-test",
+      "ㄱ-docs, ㄴ-refactor, ㄷ-chore",
+      "ㄱ-test, ㄴ-fix, ㄷ-docs"
+    ],
+    "answer": 0,
+    "okMsg": "문서(docs) - 버그 수정(fix) - 테스트 추가(test)!",
+    "explanationHtml": "ㄱ은 <code>docs:</code>, ㄴ은 <code>fix:</code>, ㄷ은 <code>test:</code>가 정확합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 보기 중 <strong>표준 Git 커밋 메시지 규칙을 모두 지킨 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>fix(auth): prevent token leak on timeout</code><br>ㄴ. <code>feat(api): Added new login endpoint.</code><br>ㄷ. <code>refactor(relay): extract header checksum helper</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ이 모범 커밋! ㄴ은 과거형(Added)과 마침표(.)를 둘 다 써서 규칙에 어긋납니다!",
+    "explanationHtml": "ㄱ과 ㄷ은 명령형 동사원형(<code>prevent</code>, <code>extract</code>), 50자 이내, 마침표 생략을 모두 지켰습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 나쁜 커밋 메시지를 가장 모범적인 영문 커밋 제목으로 고친 것은?<br><blockquote><code>Fixed the problem where the server was crashing when the header was empty.</code></blockquote>",
+    "choices": [
+      "fix(server): avoid crash on empty header",
+      "fix(server): Fixed crashing problem on empty header.",
+      "chore(server): Updating some header crash stuff.",
+      "feat(server): Server was crashing when header is empty."
+    ],
+    "answer": 0,
+    "okMsg": "접두사(fix) + 범위(server) + 명령형 동사(avoid) + 50자 이내 + 마침표 생략까지 완벽합니다!",
+    "explanationHtml": "1번 <code>fix(server): avoid crash on empty header</code>가 40자로 간결하며 모든 커밋 관례를 충족합니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 커밋 제목과 본문 조합에서 <strong>가장 큰 문제점</strong>은?<br><blockquote><code>fix(parser): update parser.py<br><br>Changed line 42 from if x == None to try-except block.</code></blockquote>",
+    "choices": [
+      "제목이 불명확하고 본문에 '왜(Why)'가 빠져 있다",
+      "제목에 마침표를 찍지 않았고 50자보다 너무 짧게 작성해 규칙을 어겼다",
+      "접두사 fix 뒤에 괄호로 범위(parser)를 표기하는 것은 Git 문법 오류다",
+      "본문에 과거형 동사 Changed를 쓰는 것은 절대 금지된 영어 문법이다"
+    ],
+    "answer": 0,
+    "okMsg": "'update parser.py'는 무엇을 고쳤는지 불명확하고, 본문도 diff를 보면 아는 줄 번호 변경(How)만 적고 이유(Why)를 빼먹었습니다!",
+    "explanationHtml": "제목은 구체적 변경 의도를 드러내야 하며, 본문은 단순 코드 변경(How) 대신 변경 이유(Why)와 영향 범위를 설명해야 합니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "Conventional Commits에서 <strong>하위 호환성을 깨뜨리는 변경(Breaking Change)</strong>이 포함된 커밋임을 제목에 명시하는 표준 표기법은?",
+    "choices": [
+      "feat(api)!: drop legacy v1 header support",
+      "fix(api)?: drop legacy v1 header support",
+      "chore(api)*: drop legacy v1 header support",
+      "docs(api)#: drop legacy v1 header support"
+    ],
+    "answer": 0,
+    "okMsg": "Conventional Commits에서는 콜론(:) 바로 앞에 느낌표(!)를 붙여 Breaking Change임을 명시합니다!",
+    "explanationHtml": "<code>feat(api)!:</code>처럼 타입/범위 뒤에 느낌표(<code>!</code>)를 붙이거나 본문 푸터에 <code>BREAKING CHANGE:</code>를 명시하는 것이 표준입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

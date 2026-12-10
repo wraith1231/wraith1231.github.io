@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화. 레거시의 침묵 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 괄호 밖의 긴 문장 · EP.11</div>
+      <h1>제11화. 레거시의 침묵</h1>
+      <p class="ep-sub">Ch.11 · 부정·제한 함정(no longer / hardly / rarely / neither...nor / only if) · 오독하면 장애 나는 표현</p>
+    </div>
+
+    <article class="story-card">
+      <p>밤 아홉 시 사십 분, 여의도 42층 사무실에는 시계 초침 소리마저 들릴 듯한 깊은 정적이 내려앉아 있었다. 아서 첸 감사관의 상태 표시등이 회색으로 꺼진 지 꼬박 칠 분째였다. 강민재는 두 손을 깍지 낀 채 감사 채널의 연결 로그만 조용히 응시했고, 한도윤은 화면에 띄워 둔 <em>lingua_collector_v1.conf</em> 파일의 마지막 네 줄을 꼼꼼히 훑어 내렸다.</p>
+      <p><em>1. Legacy v1 collector is no longer maintained, and its purge flag is rarely documented.</em></p>
+      <p><em>2. Neither the standard sandbox nor the local firewall blocks the self-purge hook.</em></p>
+      <p><em>3. The raw archive survives only if the dry-run option is passed before execution.</em></p>
+      <p><em>4. Modern audit tools can hardly isolate legacy kernel hooks, and not all traces are recoverable.</em></p>
+      <p>도윤이 네 줄을 다 읽기도 전에 숨을 멈추었다. “선배님… 여기 문장들, <em>not</em>이라는 단어가 4번 끝에만 딱 한 번 보이는데요? 그런데 읽을수록 전부 다 ‘안 된다, 못 막는다, 거의 불가능하다’라는 부정문 투성이예요!”</p>
+      <p>서지혜가 고개를 끄덕이며 나직한 목소리로 답했다. “잘 봤어, 도윤아. 토익 500점대 개발자들이 영문 기술 문서에서 대형 사고를 치는 마지막 관문이 바로 ‘not 없는 부정문’이야. 눈에 띄는 not이 없으니까 긍정문으로 쓱 넘겨 읽었다가, 서버를 통째로 날려 버리는 경우가 수두룩하거든.”</p>
+      <p>지혜가 조용히 화이트보드 앞으로 걸어가 마커를 들었다. 야심한 밤이라 마커가 보드를 스치는 사각거림마저 또렷하게 울렸다.</p>
+      <p>“먼저 1번과 4번에 숨어 있는 준부정 부사부터 잡아 두자. <em>hardly</em>, <em>rarely</em>, <em>seldom</em>, <em>barely</em>. 이 네 단어는 문장에 not이 하나도 없어도 ‘거의 ~하지 않는다’라는 강력한 부정이야. <em>is rarely documented</em>는 ‘거의 문서화되어 있지 않다’, <em>can hardly isolate</em>는 ‘거의 격리할 수 없다’지. 이걸 ‘열심히 격리한다’로 읽는 순간—”</p>
+      <p>“아…” 도윤이 이마를 짚었다. “저 옛날에 <em>hardly</em>를 hard에서 나온 말인 줄 알고 ‘열심히’라고 해석해서 틀린 적 있어요! 전혀 딴뜻이네요. ‘거의 ~않다’!”</p>
+      <p>“맞아. 그리고 1번 앞부분의 <em>no longer</em>는 ‘더 이상 ~하지 않는다’야. 과거에는 유지보수됐지만 지금은 완전히 끊겼다는 뜻이지. <em>Legacy v1 collector is no longer maintained.</em> 구형 v1 수집기는 더 이상 유지보수되지 않는다.”</p>
+      <p>민재가 조용히 화면의 2번 줄을 가리켰다. “선배님, 그럼 2번의 <em>Neither A nor B</em>는요? ‘A도 B도 둘 다 아니다’ 맞죠?”</p>
+      <p>“정확해.” 지혜가 2번 문장을 천천히 읽었다. “<em>Neither the standard sandbox nor the local firewall blocks the self-purge hook.</em> 표준 샌드박스도, 로컬 방화벽도 자가 삭제 훅을 막지 못한다. 동사 <em>blocks</em> 자체는 긍정형이지만, 주어에 <em>Neither ~ nor ~</em>가 걸리는 순간 문장 전체가 ‘둘 다 못 막는다’로 뒤집혀.”</p>
+      <p>도윤이 3번 문장을 짚으며 눈을 크게 떴다. “그리고 3번! <em>The raw archive survives only if the dry-run option is passed before execution.</em> 여기 <em>only if</em>는 그냥 if보다 훨씬 무섭네요. ‘오직 실행 전에 드라이런 옵션이 전달된 경우에만’ 원문 아카이브가 살아남는다—즉, 그 옵션을 안 넣고 실행하면 아카이브가 즉각 삭제된다는 소리잖아요!”</p>
+      <p>취리히의 엘레나가 음성 채널로 낮게 한숨을 내쉬었다. “바로 그거야. 아서 첸 감사관이 3년 전 레거시 파티션에서 <em>lingua_collector_v1</em>을 건져 올렸을 때, 드라이런 옵션 없이 그냥 샌드박스 안에서 실행 버튼을 눌러 버린 모양이야. 레거시 코드의 자가 삭제 훅이 샌드박스를 뚫고 역습해서 감사관의 분석 터미널을 통째로 얼려 버린 거지.”</p>
+      <p>사무실의 침묵이 한층 더 무거워졌다. 도윤은 4번 문장의 마지막 구절을 천천히 읊조렸다. “<em>not all traces are recoverable.</em> 여기서 <em>not all</em>은… ‘모든 흔적이 다 복구 불가능하다’가 아니라, ‘모든 흔적이 다 복구 가능한 것은 아니다’—부분 부정이죠?”</p>
+      <p>“정확해.” 지혜가 도윤을 보며 조용히 미소 지었다. “<em>not all</em>이나 <em>not always</em>는 ‘전부 아니다’가 아니라 ‘전부 그런 건 아니다, 일부는 그렇고 일부는 아니다’라는 부분 부정이야. 즉, 레거시 자가 삭제 훅이 터졌더라도 흔적 전부가 날아간 건 아니라는 뜻이지.”</p>
+      <p>그 말이 끝나기가 무섭게, 꺼져 있던 아서 첸 감사관의 상태 표시등이 회색에서 다시 보라색으로 켜졌다. 곧이어 감사 채널에 아서 첸의 피곤한 음성이 흘러나왔다.</p>
+      <p>“…다들 안 자고 있었군. 미안하오, 내 테스트 샌드박스가 10분 동안 먹통이 됐소.”</p>
+      <p>엘레나가 곧장 물었다. “감사관님, 괜찮으십니까? 설마 <em>lingua_collector_v1</em>의 자가 삭제 훅 때문에 프로젝트 링구아 증거가 전부 날아간 겁니까?”</p>
+      <p>“하마터면 그럴 뻔했지.” 아서 첸이 커피를 한 모금 마시는 소리가 마이크 너머로 들렸다. “3년 전 레거시 코드가 샌드박스를 뚫고 임시 실행 로그를 싹 지워 버리더군. 자가 삭제 훅이 드라이런 옵션 없이 돌면 그렇게 역습하게 짜여 있을 줄이야. 덕분에 내가 10분 동안 커널 패닉 복구하느라 귀찮아 죽는 줄 알았소.”</p>
+      <p>민재가 숨을 죽이며 물었다. “그럼 증거가 다 사라진 건가요?”</p>
+      <p>“내가 그 정도로 허술한 사람은 아니오.” 아서 첸이 무덤덤하게 대꾸했다. “실행하기 전에 읽기 전용 체크섬 스냅샷은 미리 떠 뒀소. 물론 방금 레거시 역습 때문에 ‘실시간 실행 트레이스’는 날아갔으니, 이 레거시 파일 하나만으로 본사를 즉시 기소할 수는 없게 됐지. 결국 본사도 면죄부를 못 얻었고, 서울·취리히 팀도 결정타를 못 날렸소. 상황은 아까와 똑같소.”</p>
+      <p>도윤이 작게 숨을 내쉬었다. 제3세력인 감사관이 레거시 코드의 역습을 맞았지만, 치명적 손실 없이 원점으로 돌아온 셈이었다. 누구의 승리도, 누구의 패배도 아닌 팽팽한 정적.</p>
+      <p>“하지만 하나는 확실해졌소.” 아서 첸의 목소리가 미세하게 낮아졌다. “3년 전 레거시 설정 파일에 왜 굳이 ‘샌드박스도 못 막는 자가 삭제 훅’을 심어 뒀는지, 그건 내일 본사 쪽에 정식으로 따져 물을 거요. 양쪽 다 오늘 밤은 이쯤에서 쉬시오. 내일은 본격적으로 코드 내부 변수명, 에러 스택트레이스, 그리고 실제 API 명세서 원본 대조에 들어가겠소.”</p>
+      <p>감사 채널이 조용히 닫혔다. 여의도의 밤하늘에는 자정을 앞둔 차가운 바람만 스쳐 지나갔다. 폭풍 전야처럼 고요한 사무실 안에서, 도윤은 노트 한 페이지를 넘겼다. 빼곡하게 적어 둔 영문 예문과 끊어 읽기 사선들 위로 형광등 불빛이 부드럽게 내려앉았다.</p>
+      <p>5형식 뼈대, 시제, 수동태, 전치사, RFC 조동사. 그리고 관계절, 분사구문, 조건문, 인과관계, 비교·한계, 부정·제한 함정까지. 불과 며칠 전만 해도 한 줄도 제대로 못 읽던 영문 기술 문장의 모든 구조가 이제 하나의 지도로 머릿속에 자리 잡았다. 민재는 내일 아침 일찍 스택트레이스 로그를 분류할 수 있도록 터미널 창을 정리해 둔 채 가방을 챙겼다.</p>
+      <p>“선배님.” 도윤이 노트북을 덮으며 조용히 말했다. “이제 문장 껍데기를 쪼개는 법은 알 것 같습니다. 그런데 내일부터 아서 첸 감사관이 진짜 소스코드랑 스택트레이스, API 명세서를 통째로 깐다고 했잖아요. 문장 구조는 보여도, 정작 개발자 어휘랑 에러 메시지 뜻을 모르면 또 막힐 것 같아요.”</p>
+      <p>“당연하지. 구조라는 뼈대를 세웠으니 이제 살을 붙일 차례야.” 서지혜가 불을 끄기 위해 자리에서 일어서며 웃었다. “내일은 코드 속 변수·함수 이름 짓는 감각부터, 붉은 스택트레이스, 수식·복잡도 읽기, 그리고 핵심 공학 어휘까지 한 번에 뚫어 버리자고. 마커스 베일도 내일은 가만히 있지 않을 테니까—오늘 밤은 푹 자 둬, 도윤아.”</p>
+
+      <details class="study-box">
+        <summary>📘 제11화 핵심 개념 정리 펼치기 (Ch.11 · 부정·제한 함정(no longer / hardly / rarely / neither...nor / only if) · 오독하면 장애 나는 표현)</summary>
+        <ul>
+          <li><strong><code>not</code> 없는 준부정 부사 (거의 ~하지 않는다)</strong>:
+            <br>• <code>hardly</code>, <code>rarely</code>, <code>seldom</code>, <code>barely</code> — 긍정문처럼 보이지만 의미는 <strong>강력한 부정</strong>!
+            <br>  예: <em>Audit tools can <strong>hardly</strong> isolate legacy hooks.</em> (감사 도구는 레거시 훅을 거의 격리할 수 없다. ※ <code>hardly</code> ≠ ‘열심히’!)</li>
+          <li><strong>상태 종료 (<code>no longer</code>)</strong>: ‘더 이상 ~하지 않는다’ (과거엔 유효했으나 현재는 중단).
+            <br>  예: <em>Legacy v1 is <strong>no longer</strong> maintained.</em></li>
+          <li><strong>양쪽 모두 부정 (<code>neither A nor B</code>)</strong>: ‘A도 B도 둘 다 아닌’. 동사는 긍정형으로 쓰되 문장 전체가 부정된다.
+            <br>  예: <em><strong>Neither</strong> the sandbox <strong>nor</strong> the firewall blocks the hook.</em></li>
+          <li><strong>엄격한 필요조건 (<code>only if</code>)</strong>: ‘오직 ~인 경우에만’. 조건을 만족하지 못하면 주절은 절대 성립하지 않는다.</li>
+          <li><strong>부분 부정 (<code>not all</code> / <code>not always</code>)</strong>: ‘모두 ~한 것은 아니다 / 항상 ~한 것은 아니다’ (일부는 해당하고 일부는 해당하지 않음).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 부정·제한 함정 해독 챌린지 (EP.11)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 영문 기술 경고문에서 <strong>부정·제한 키워드</strong>를 찾아내고, 오독 없이 정확한 한국어로 옮겨 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>TLS 1.0 is no longer supported, and legacy ciphers are rarely accepted.</code></li>
+            <li>② <code>Neither the primary node nor the replica responded within 50ms.</code></li>
+            <li>③ <code>The database commits the transaction only if all checks pass; not all errors are fatal.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① ‘더 이상 ~않다 / 거의 ~않다’, ② ‘둘 다 응답하지 않았다’, ③ ‘오직 ~인 경우에만 / 모든 에러가 치명적인 것은 아니다(부분 부정)’로 해석했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① TLS 1.0은 더 이상 지원되지 않으며, 레거시 암호는 거의 허용되지 않는다.
+② 주 노드도 복제 노드도 둘 다 50ms 이내에 응답하지 않았다.
+③ 모든 검사가 통과한 경우에만 DB가 트랜잭션을 커밋한다; 모든 에러가 치명적인 것은 아니다(일부만 치명적).</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제11화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.11 하",
+    "stemHtml": "다음 문장에서 <code>hardly</code>의 올바른 의미와 해석은?<br><blockquote><code>Modern tools can hardly isolate legacy kernel hooks.</code></blockquote>",
+    "choices": [
+      "열심히 — 최신 도구는 레거시 커널 훅을 열심히 격리할 수 있다",
+      "거의 ~않다 — 최신 도구는 레거시 커널 훅을 거의 격리할 수 없다",
+      "반드시 — 최신 도구는 레거시 커널 훅을 반드시 격리해야 한다",
+      "빠르게 — 최신 도구는 레거시 커널 훅을 빠르게 격리한다"
+    ],
+    "answer": 1,
+    "okMsg": "hardly는 '열심히'가 아니라 '거의 ~하지 않는다'라는 준부정 부사입니다!",
+    "explanationHtml": "<code>hardly</code>, <code>rarely</code>, <code>seldom</code>, <code>barely</code>는 <code>not</code> 없이 문장을 부정하는 준부정 부사입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "기술 문서에서 <code>This API is no longer supported.</code>의 정확한 의미는?",
+    "choices": [
+      "이 API는 이전보다 더 오래 지원된다",
+      "이 API는 더 이상 지원되지 않는다",
+      "이 API는 아직 출시되지 않았다",
+      "이 API는 관리자 계정에서만 지원된다"
+    ],
+    "answer": 1,
+    "okMsg": "no longer는 과거에는 되었으나 '더 이상 ~하지 않는다'라는 상태 종료를 뜻합니다!",
+    "explanationHtml": "<code>no longer</code>(= <code>not ... anymore</code>)는 기존 지원이나 동작이 중단되었음을 나타냅니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "다음 문장의 올바른 해석은?<br><blockquote><code>Neither the sandbox nor the firewall blocks the hook.</code></blockquote>",
+    "choices": [
+      "샌드박스와 방화벽 둘 다 그 훅을 완벽히 차단한다",
+      "샌드박스는 훅을 차단하지만 방화벽은 차단하지 못한다",
+      "샌드박스도 방화벽도 둘 다 그 훅을 차단하지 못한다",
+      "샌드박스나 방화벽 중 하나만 훅을 차단하면 충분하다"
+    ],
+    "answer": 2,
+    "okMsg": "Neither A nor B는 'A도 B도 둘 다 ~아니다'라는 양쪽 전체 부정입니다!",
+    "explanationHtml": "동사 <code>blocks</code>가 긍정형이라도 <code>Neither A nor B</code>가 주어이면 양쪽 모두 부정합니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "다음 중 ‘거의 ~하지 않는다’라는 준부정 부사 계열에 속하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "hardly",
+      "rarely",
+      "seldom",
+      "frequently"
+    ],
+    "answer": 3,
+    "okMsg": "frequently는 '자주/빈번하게'라는 긍정 빈도 부사입니다!",
+    "explanationHtml": "<code>hardly</code>, <code>rarely</code>, <code>seldom</code>은 준부정 부사이고, <code>frequently</code>는 ‘자주’를 뜻합니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "다음 부분 부정 문장 <code>Not all traces are recoverable.</code>의 정확한 의미는?",
+    "choices": [
+      "모든 흔적이 예외 없이 전부 복구 불가능한 상태가 된다",
+      "모든 흔적이 다 복구 가능한 것은 아니다(일부 복구 불가)",
+      "모든 흔적이 관리자 개입 없이 자동으로 완벽히 복구된다",
+      "흔적이 하나도 남아 있지 않아 별도의 복구가 불필요하다"
+    ],
+    "answer": 1,
+    "okMsg": "not all은 전체 부정이 아니라 '모두 ~한 것은 아니다(일부는 아니고 일부는 맞다)'라는 부분 부정입니다!",
+    "explanationHtml": "<code>not all</code>, <code>not always</code>, <code>not every</code>는 전체를 부정하는 것이 아니라 ‘일부 예외가 있음’을 나타내는 부분 부정입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "다음 표현과 그 의미가 <strong>모두 올바르게</strong> 짝지어진 것은?<br><blockquote>ㄱ. <code>only if A</code> — (가)<br>ㄴ. <code>no longer</code> — (나)<br>ㄷ. <code>not always</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-더 이상 ~않다, ㄴ-오직 A인 경우에만, ㄷ-항상 ~인 것은 아니다",
+      "ㄱ-오직 A인 경우에만, ㄴ-더 이상 ~않다, ㄷ-항상 ~인 것은 아니다",
+      "ㄱ-오직 A인 경우에만, ㄴ-항상 ~인 것은 아니다, ㄷ-절대 ~않다",
+      "ㄱ-A가 아닌 한, ㄴ-더 이상 ~않다, ㄷ-거의 ~않다"
+    ],
+    "answer": 1,
+    "okMsg": "only if(오직 ~인 경우에만) - no longer(더 이상 ~않다) - not always(항상 ~인 것은 아니다)!",
+    "explanationHtml": "ㄱ은 엄격한 조건(<code>only if</code>), ㄴ은 상태 종료(<code>no longer</code>), ㄷ은 부분 부정(<code>not always</code>)입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "다음 보기 중 영문 문장과 해석이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>This error rarely occurs in production.</code> → 이 에러는 운영 환경에서 거의 발생하지 않는다.<br>ㄴ. <code>The build succeeds only if all tests pass.</code> → 모든 테스트가 통과한 경우에만 빌드가 성공한다.<br>ㄷ. <code>Neither A nor B is valid.</code> → A와 B 중 하나는 반드시 유효하다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 Neither A nor B는 'A도 B도 둘 다 유효하지 않다'입니다!",
+    "explanationHtml": "ㄱ: <code>rarely</code>=거의 ~않다(참). ㄴ: <code>only if</code>=오직 ~인 경우에만(참). ㄷ: <code>Neither ~ nor ~</code>는 둘 다 부정(거짓)."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "다음 두 문장의 의미 차이로 가장 알맞은 것은?<br><blockquote>(A) <code>None of the logs were recovered.</code><br>(B) <code>Not all of the logs were recovered.</code></blockquote>",
+    "choices": [
+      "(A)는 일부 로그만 복구되었음을 뜻하고, (B)는 단 하나도 복구되지 않았음을 뜻한다",
+      "(A)는 단 하나도 복구되지 않음을, (B)는 전부 복구된 것은 아님을 뜻한다",
+      "(A)와 (B) 모두 전체 로그가 100% 완전히 복구되었다는 동일한 결과를 뜻한다",
+      "(A)는 미래의 백업 복구 계획이고, (B)는 과거의 복구 완료 기록을 뜻한다"
+    ],
+    "answer": 1,
+    "okMsg": "None of(전체 부정: 0%) vs Not all of(부분 부정: 100%는 아님)!",
+    "explanationHtml": "<code>None</code>은 전체 부정(단 하나도 ~않다), <code>Not all</code>은 부분 부정(모두 ~한 것은 아니다)입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "다음 영문 기술 문장에는 부정 표현의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The legacy script cannot hardly run without administrator privileges.</code></blockquote>",
+    "choices": [
+      "cannot hardly에서 not을 빼고 can hardly로 고쳐 이중 부정을 없앤다",
+      "without을 with로 바꾸어 관리자 권한이 없어도 항상 실행되게 고친다",
+      "run을 running으로 고쳐 문장 전체를 행위자 없는 수동태로 전환한다",
+      "hardly를 rarely로 교체하고 조동사 cannot은 원래 그대로 유지한다"
+    ],
+    "answer": 0,
+    "okMsg": "hardly 자체가 이미 부정 의미를 가지므로 cannot과 함께 쓰면 이중 부정 오류가 됩니다! can hardly가 맞습니다!",
+    "explanationHtml": "준부정 부사 <code>hardly</code>, <code>rarely</code>, <code>barely</code>는 <code>not</code>과 함께 쓰지 않고 <code>can hardly run</code>처럼 긍정 조동사와 결합합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "다음 레거시 모듈 주의사항을 정확히 읽었을 때, <strong>원문 아카이브가 삭제되지 않고 안전하게 보존되는 경우</strong>는?<br><blockquote><code>The raw archive survives only if the dry-run flag is passed before execution. Neither default settings nor sandbox mode disables the purge hook.</code></blockquote>",
+    "choices": [
+      "드라이런 플래그 없이 샌드박스 모드에서 실행한 경우",
+      "기본 설정으로 실행한 뒤 실행 도중에 드라이런 플래그를 추가한 경우",
+      "실행 전에 드라이런 플래그를 먼저 전달한 뒤 실행한 경우",
+      "기본 설정과 샌드박스 모드를 동시에 켜고 드라이런 플래그는 생략한 경우"
+    ],
+    "answer": 2,
+    "okMsg": "only if the dry-run flag is passed before execution(실행 전 드라이런 플래그 전달) 조건을 만족하는 3번만 살아남습니다!",
+    "explanationHtml": "기본 설정도 샌드박스 모드도 삭제 훅을 끄지 못하며(<code>Neither ~ nor ~</code>), 오직 실행 전 드라이런 플래그를 전달한 경우(<code>only if ~ before execution</code>)에만 아카이브가 보존됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

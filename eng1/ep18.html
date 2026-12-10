@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제18화. 재현 가능한 고발장 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="18">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 원문으로 쏘아 올린 패치 · EP.18</div>
+      <h1>제18화. 재현 가능한 고발장</h1>
+      <p class="ep-sub">Ch.18 · 버그 리포트 &amp; GitHub Issue 영작 · Steps to reproduce / Expected vs Actual / Workaround</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 다섯 시 반, 서울 지사 42층의 모니터에는 글로벌 공용 저장소의 ‘New Issue’ 작성 화면이 열려 있었다. 마커스 베일의 24시간 데드라인 단축 공세는 겨우 막아 냈지만, 아서 첸 감사관의 요구는 명확했다. 9번 중계기의 4바이트 변조와 이차 시간 병목을 누구나 똑같이 재현할 수 있는 공식 영문 버그 리포트로 제출하라는 것이었다.</p>
+      <p>“자, 도윤아. 마커스 베일한테 들이밀 고발장을 네 손으로 직접 써 봐.” 서지혜가 빈 머그잔을 흔들며 말했다. “개발자가 영어 버그 리포트를 못 쓰면 어떤 일이 벌어지는지 알아? 메인테이너가 딱 한 줄 댓글 달고 이슈를 닫아 버려. <em>Cannot reproduce. Closing.</em> ‘재현 불가, 종료함.’ 그러면 우리가 밤새 찾은 증거도 그대로 쓰레기통으로 직행하는 거야.”</p>
+      <p>한도윤이 키보드 위에 손을 올리고 침을 삼켰다. “어떻게 쓰면 절대 <em>Cannot reproduce</em>로 안 닫히나요?”</p>
+      <p>“딱 여섯 칸만 채우면 돼. 영문 버그 리포트는 글짓기가 아니라 정해진 양식에 사실만 채워 넣는 조립식이거든.” 지혜가 화이트보드에 여섯 개의 영문 헤더를 순서대로 적었다.</p>
+      <p>1. <em>Title</em> — 증상과 조건을 한 줄에 압축.</p>
+      <p>2. <em>Environment</em> — 운영체제, 버전, 커밋 해시.</p>
+      <p>3. <em>Steps to reproduce</em> — 번호를 매긴 명령형 재현 절차.</p>
+      <p>4. <em>Expected behavior</em> — 정상 스펙대로라면 일어나야 할 기대 동작.</p>
+      <p>5. <em>Actual behavior</em> — 실제로 터진 오류 현상과 수치.</p>
+      <p>6. <em>Workaround</em> — 정식 패치 전까지 당장 불을 끌 수 있는 임시 우회책.</p>
+      <p>“먼저 제목부터 보자.” 지혜가 도윤을 쳐다보았다. “<em>Relay bug</em>나 <em>Timeout problem</em>처럼 뭉뚱그려 쓰면 최악이야. ‘어디서, 어떤 조건일 때, 무슨 증상이 나는지’를 딱 박아 줘야지.”</p>
+      <p>도윤이 잠시 생각하더니 키보드를 두드렸다. <em>[Bug] relay-09 modifies signed headers and times out on payloads &ge; 64KB</em></p>
+      <p>“오, 아주 좋아!” 취리히의 엘레나 로스가 공유 화면을 보며 엄지를 세웠다. “제목만 읽어도 어디서—relay-09, 무슨 조건에—64KB 이상, 어떤 증상—서명 헤더 변조 및 타임아웃이 나는지 2초 만에 잡혀. 이제 <em>Environment</em>에는 <em>Relay v2.4.1, Linux Kernel 6.8, Seoul-Zurich Staging Bridge</em>를 적어 넣어.”</p>
+      <p>“그리고 세 번째 칸, <em>Steps to reproduce</em>가 버그 리포트의 심장이야.” 지혜가 손가락으로 세 번 톡톡 두드렸다. “여기도 Git 커밋이랑 똑같이 <strong>번호를 매긴 명령형 동사원형</strong>으로 써. ‘내가 어제 이렇게 해 봤더니…’ 같은 일기체 절대 금지! 남이 그대로 복사해서 따라 치면 100퍼센트 똑같이 터지게 단계를 끊어 줘.”</p>
+      <p>도윤이 강민재가 만들어 둔 재현 스크립트를 보며 1, 2, 3단계로 깔끔하게 영작했다.</p>
+      <p><em>1. Generate a 64KB signed payload with a valid SHA-256 checksum.</em></p>
+      <p><em>2. Route the payload from Seoul node to Zurich gate via relay-09.</em></p>
+      <p><em>3. Compare the outbound checksum and measure end-to-end latency.</em></p>
+      <p>“완벽해.” 민재가 고개를 끄덕였다. “1단계, 유효한 체크섬을 가진 64KB 서명 페이로드를 생성하라. 2단계, 9번 중계기를 경유해 취리히 게이트로 라우팅하라. 3단계, 출력 체크섬을 비교하고 종단 간 지연을 측정하라! 누가 봐도 군더더기 없는 재현 절차네요.”</p>
+      <p>도윤은 이어서 네 번째와 다섯 번째 칸인 <em>Expected behavior</em>와 <em>Actual behavior</em>를 나란히 채워 나갔다.</p>
+      <p><em>Expected behavior: Relay-09 should forward the payload within 50ms without modifying the signed header.</em></p>
+      <p><em>Actual behavior: Latency spikes to 3072ms (triggering ConnectionTimeoutError), and 4 bytes of the header are altered when the HQ override flag is enabled.</em></p>
+      <p>마지막 여섯 번째 칸 앞에서 도윤이 잠깐 멈칫했다. “선배님, <em>Workaround</em>는 꼭 써야 하나요? 임시 우회책이라는 뜻이죠?”</p>
+      <p>“그래. ‘일하다가 돌아간다’는 뜻에서 나온 단어로, 근본 해결책인 <em>Fix</em>가 나오기 전에 당장 서비스 장애를 피하는 임시 방편이야.” 지혜가 씩 웃었다. “버그 리포트에 <em>Workaround</em>까지 챙겨 적으면, 단순 불평꾼이 아니라 현장을 이해하는 프로 엔지니어로 보이거든. 아까 우리가 찾은 우회책 두 개를 적어 넣어.”</p>
+      <p>도윤이 마지막 줄을 완성했다. <em>Workaround: Split settlement batches under 32KB, or bypass relay-09 via the direct Zurich endpoint until the scanner hook is removed.</em></p>
+      <p>이슈 #9042가 글로벌 저장소에 등록되자마자, 아서 첸 감사관이 즉각 ‘현장 재현 테스트’ 채널을 열었다. 서울의 도윤·지혜·민재, 취리히의 엘레나, 그리고 본사 측 박성훈 수석과 최현우 대리가 모두 지켜보는 가운데, 아서 첸이 이슈 #9042에 적힌 1, 2, 3단계를 자기 터미널에서 직접 실행해 보기로 한 것이다.</p>
+      <p>“좋소, 한도윤 씨가 쓴 <em>Steps to reproduce</em> 그대로 64KB 더미 서명 페이로드를 9번 중계기로 쏘겠소.” 아서 첸이 엔터를 눌렀다.</p>
+      <p>1초, 2초, 3초… 터미널 화면에 붉은 글씨가 선명하게 찍혔다.</p>
+      <p><em>ConnectionTimeoutError: timed out after 3084ms. Checksum mismatch: expected 0x9A1C, got 0x9A10.</em></p>
+      <p>“성공했습니다!” 민재가 자리에서 벌떡 일어나 주먹을 불끈 쥐었다. “감사관님 터미널에서 100퍼센트 똑같이 재현됐어요! 3084밀리초 타임아웃에 체크섬 불일치까지 한 치의 오차도 없이 터졌습니다!”</p>
+      <p>하지만 환호는 딱 5초 만에 멈췄다. 엘레나가 동시에 걸어 둔 ‘딥 패킷 목적지 추적 훅’이 본사 경계 방화벽에 걸려 빨간 차단 메시지를 뱉어 냈기 때문이다.</p>
+      <p><em>TRACE BLOCKED: Outbound inspection to internal R&amp;D subnet denied by HQ firewall policy.</em></p>
+      <p>화면 속 박성훈 수석이 침착하게 안경을 밀어 올렸다. “감사관님, 보시다시피 64KB 대용량 패킷에서 타임아웃이 재현된 것은 인정합니다. 저희 v2.4 패치가 대용량 레거시 페이로드의 성능 최적화를 아직 덜 끝낸 탓입니다. 하지만 서울·취리히 팀이 주장하는 ‘외부 AI 클러스터로의 데이터 유출’은 방금 현장 테스트에서도 전혀 입증되지 않았습니다.”</p>
+      <p>아서 첸이 한숨을 길게 내쉬며 터미널을 닫았다. “현장 테스트 결과는 반쪽짜리군. 이슈 #9042의 타임아웃과 4바이트 변조 버그는 명백히 재현되었소. 그러니 본사는 이 이슈를 <em>Cannot reproduce</em>로 덮을 수 없소. 하지만 프로젝트 링구아로의 유출 증거는 방화벽에 막혀 확인하지 못했으니, 지금 당장 본사 번역망을 강제 중단할 수도 없소. 상황은 다시 원점이오.”</p>
+      <p>재현에는 성공했지만 최종 유출 경로 추적에는 실패한 반쪽짜리 현장 테스트. 그러나 서지혜의 눈빛은 오히려 더욱 단단해져 있었다.</p>
+      <p>“충분해, 도윤아. 이제 공식 저장소에 이슈 #9042가 영구 박제됐잖아. 본사도 더 이상 버그 자체를 부인 못 해. 이제 다음 수순이야—이슈 #9042를 근본적으로 해결하고, 9번 중계기의 <em>proc_x</em> 스캐너와 조동사 변조 훅을 통째로 제거하는 <strong>공식 Pull Request</strong>를 우리 손으로 직접 올리는 거야.”</p>
+      <p>도윤이 결연하게 고개를 끄덕였다. “이슈가 고발장이었다면, PR은 우리가 직접 내놓는 판결문이자 해결책이네요. <em>Summary, Why, Changes, How to test</em>—리뷰어들이 반박할 틈이 없는 완벽한 PR 설명서를 써 보겠습니다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제18화 핵심 개념 정리 펼치기 (Ch.18 · 버그 리포트 &amp; GitHub Issue 영작 · Steps to reproduce / Expected vs Actual / Workaround)</summary>
+        <ul>
+          <li><strong>영문 버그 리포트(GitHub Issue) 표준 6단 구조</strong>:
+            <br>① <code>Title</code>: <code>[Bug] 위치 + 조건 + 증상</code>을 구체적으로 한 줄 요약 (예: <code>[Bug] relay-09 times out on payloads &ge; 64KB</code>).
+            <br>② <code>Environment</code>: OS, 런타임/라이브러리 버전, 커밋 해시 등 실행 환경.
+            <br>③ <code>Steps to reproduce</code>: 번호를 매긴 <strong>명령형 동사원형</strong>으로 누구나 100% 똑같이 버그를 재현할 수 있는 단계.
+            <br>④ <code>Expected behavior</code>: 정상 스펙대로라면 일어나야 할 기대 동작.
+            <br>⑤ <code>Actual behavior</code>: 실제로 발생한 오류·에러 메시지·수치.
+            <br>⑥ <code>Workaround</code>: 정식 수정(<code>Fix</code>) 전까지 장애를 피할 수 있는 임시 우회책.</li>
+          <li><strong>실무 핵심 어휘</strong>: <code>reproduce</code>(재현하다), <code>Cannot reproduce</code>(재현 불가), <code>workaround</code>(임시 우회책), <code>end-to-end</code>(종단 간), <code>intermittent</code>(간헐적인), <code>regression</code>(이전엔 잘 되던 기능이 새 변경 후 깨진 퇴행 버그).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 영문 버그 리포트 작성 챌린지 (EP.18)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> “로그인 API에 빈 이메일을 보내면 400 에러 대신 500 서버 에러가 터진다”는 상황을 <strong>Steps / Expected / Actual</strong> 3칸 영문으로 작성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>Steps to reproduce:</code> (1~2단계 명령형으로 작성)</li>
+            <li>② <code>Expected behavior:</code> (기대 동작 1문장)</li>
+            <li>③ <code>Actual behavior:</code> (실제 동작 1문장)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> Steps에 <code>Send</code>/<code>Observe</code> 같은 명령형 동사를 쓰고, Expected에는 <code>400 Bad Request</code>, Actual에는 <code>500 Internal Server Error</code>를 명확히 대조했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+            <pre>Steps to reproduce:
+1. Send a POST request to /api/login with an empty email string.
+2. Observe the HTTP status code in the response.
+
+Expected behavior: The server should return 400 Bad Request with a validation error.
+Actual behavior: The server crashes with 500 Internal Server Error.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제18화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.18 하",
+    "stemHtml": "영문 버그 리포트에서 <code>Workaround</code> 항목에 작성해야 할 내용으로 가장 알맞은 것은?",
+    "choices": [
+      "버그를 처음 발견한 개발자의 입사 연도",
+      "정식 패치 전까지 장애를 피하는 임시 우회책",
+      "이슈를 자동으로 닫기 위한 관리자 비밀번호",
+      "전체 프로젝트의 연간 서버 유지 비용 표"
+    ],
+    "answer": 1,
+    "okMsg": "Workaround는 근본 수정(Fix)이 나오기 전까지 당장 문제를 피해 가는 임시 우회책입니다!",
+    "explanationHtml": "<code>workaround</code>는 영구적 수정(<code>permanent fix</code>)이 나오기 전에 적용할 수 있는 임시 방편을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "GitHub Issue의 <code>Steps to reproduce</code>를 작성할 때 가장 권장되는 문체와 형식은?",
+    "choices": [
+      "번호를 매긴 명령형 동사원형 단계 목록",
+      "감정과 추측을 담은 긴 과거형 수필 문체",
+      "로그 없이 에러 코드 숫자만 나열한 한 줄",
+      "해결책만 먼저 쓰고 발생 조건은 생략한 문장"
+    ],
+    "answer": 0,
+    "okMsg": "누구나 그대로 따라 해서 똑같이 버그를 재현할 수 있도록 번호 매긴 명령형 단계로 작성합니다!",
+    "explanationHtml": "<code>1. Generate ... 2. Route ... 3. Compare ...</code>처럼 번호와 명령형 동사원형을 쓰면 재현성이 극대화됩니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "이전 버전에서는 정상 작동하던 기능이 최근 업데이트 이후 갑자기 깨졌을 때 쓰는 영문 버그 용어는?",
+    "choices": [
+      "Workaround",
+      "Regression",
+      "Idempotency",
+      "Throughput"
+    ],
+    "answer": 1,
+    "okMsg": "Regression(퇴행 버그)은 잘 되던 기능이 새 변경 후 다시 망가진 현상을 뜻합니다!",
+    "explanationHtml": "<code>regression</code>은 소프트웨어 품질이 이전보다 후퇴해 기존 기능이 깨진 버그를 가리킵니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "다음 중 GitHub Issue의 <strong>버그 제목(Title)</strong>으로 가장 구체적이고 우수한 것은?",
+    "choices": [
+      "Help! Server not working!",
+      "Bug in relay",
+      "[Bug] relay-09 times out on payloads ≥ 64KB",
+      "Something is weird today"
+    ],
+    "answer": 2,
+    "okMsg": "위치(relay-09) + 조건(64KB 이상) + 증상(타임아웃)이 한 줄에 명확히 담긴 3번이 모범 제목입니다!",
+    "explanationHtml": "좋은 이슈 제목은 대상 모듈, 트리거 조건, 증상을 간결하고 구체적으로 담아야 합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "메인테이너가 버그 리포트에 <code>Cannot reproduce. Closing.</code>이라고 댓글을 달았을 때의 의미는?",
+    "choices": [
+      "버그를 완벽히 수정했으므로 이슈를 닫는다",
+      "버그를 재현할 수 없어서 이슈를 닫는다",
+      "임시 우회책이 위험해서 서버를 종료한다",
+      "테스트 환경이 최신 버전이라 배포를 승인한다"
+    ],
+    "answer": 1,
+    "okMsg": "reproduce는 '재현하다'이므로 Cannot reproduce는 '재현 불가'라는 뜻입니다!",
+    "explanationHtml": "재현 절차(<code>Steps to reproduce</code>)나 환경(<code>Environment</code>)이 부실하면 <code>Cannot reproduce</code>로 이슈가 종료됩니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 버그 리포트 항목과 들어갈 예문을 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>Environment</code> — (가)<br>ㄴ. <code>Expected behavior</code> — (나)<br>ㄷ. <code>Actual behavior</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ: Ubuntu 24.04, v2.4.1 / ㄴ: Latency spikes to 3072ms / ㄷ: Should finish within 50ms",
+      "ㄱ: Ubuntu 24.04, v2.4.1 / ㄴ: Should finish within 50ms / ㄷ: Latency spikes to 3072ms",
+      "ㄱ: Should finish within 50ms / ㄴ: Ubuntu 24.04, v2.4.1 / ㄷ: Latency spikes to 3072ms",
+      "ㄱ: Latency spikes to 3072ms / ㄴ: Should finish within 50ms / ㄷ: Ubuntu 24.04, v2.4.1"
+    ],
+    "answer": 1,
+    "okMsg": "실행 환경(Environment) - 기대 동작(Expected) - 실제 발생 현상(Actual)!",
+    "explanationHtml": "OS·버전은 <code>Environment</code>, 정상 기대값은 <code>Expected behavior</code>, 실제 오류 현상은 <code>Actual behavior</code>에 적습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 보기 중 버그 리포트 관련 영문 표현의 해석이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>intermittent failure</code> → 매번이 아니라 간헐적으로 발생하는 실패<br>ㄴ. <code>end-to-end latency</code> → 출발지부터 최종 목적지까지의 종단 간 지연<br>ㄷ. <code>permanent workaround</code> → 근본 원인을 완전히 제거한 최종 정식 패치</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! workaround는 근본 수정이 아니라 임시 우회책이므로 ㄷ은 거짓입니다!",
+    "explanationHtml": "<code>intermittent</code>는 간헐적인, <code>end-to-end</code>는 종단 간을 뜻합니다. 근본 수정은 <code>root-cause fix</code>라 부릅니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 문장이 버그 리포트의 어느 섹션에 들어가기에 가장 적절한가?<br><blockquote><code>Split settlement batches under 32KB until the v2.5 patch is released.</code></blockquote>",
+    "choices": [
+      "Environment",
+      "Workaround",
+      "Actual behavior",
+      "Stack trace"
+    ],
+    "answer": 1,
+    "okMsg": "v2.5 정식 패치가 나오기 전까지 32KB 미만으로 쪼개 보내는 임시 방편이므로 Workaround입니다!",
+    "explanationHtml": "정식 패치 출시 전(<code>until the v2.5 patch is released</code>) 장애를 피하는 임시 방법이므로 <code>Workaround</code> 항목입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 버그 리포트 초안에서 메인테이너가 <strong>추가 정보를 요청할 가능성이 가장 높은 결정적 누락</strong>은?<br><blockquote><code>Title: [Bug] Login fails with 500 error<br>Steps: 1. Open login page. 2. Click submit.<br>Expected: 200 OK. Actual: 500 Error.</code></blockquote>",
+    "choices": [
+      "구체적인 입력값과 실행 환경(OS·버전)이 빠져 있다",
+      "제목 앞에 [Bug] 태그를 붙이는 것은 GitHub 공식 문법에 어긋나는 표기이다",
+      "Expected behavior에 200 OK 대신 500 Error를 적어야 문맥이 자연스럽다",
+      "Steps 항목을 2단계로 끊지 않고 반드시 10단계 이상으로 늘려야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "단순히 Submit을 클릭했다고만 적으면 재현이 안 됩니다! 구체적인 입력 데이터, 환경(버전/OS), 에러 로그가 핵심입니다!",
+    "explanationHtml": "재현 가능한 버그 리포트가 되려면 구체적인 입력 조건, 실행 환경(<code>Environment</code>), 실제 에러 로그가 반드시 포함되어야 합니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 이슈 댓글의 의도를 가장 정확하게 파악한 것은?<br><blockquote><code>This looks like a regression introduced in v2.4.1; it worked fine in v2.4.0, and the bug is reproducible 100% of the time.</code></blockquote>",
+    "choices": [
+      "v2.4.0부터 있던 간헐적 버그라 재현이 거의 불가능하므로 이슈를 닫아야 한다",
+      "v2.4.0에선 정상이었고 v2.4.1에서 새로 유입된 100% 재현 가능한 퇴행 버그다",
+      "v2.4.1에서 문제가 완전히 해결되어 임시 우회책이 더 이상 필요하지 않다",
+      "v2.4.0으로 롤백해도 버그가 동일하게 재현되므로 환경 설정 오류로 보인다"
+    ],
+    "answer": 1,
+    "okMsg": "regression introduced in v2.4.1(v2.4.1에서 유입된 퇴행 버그) + reproducible 100% of the time(100% 재현 가능)!",
+    "explanationHtml": "<code>worked fine in v2.4.0</code>이었고 <code>introduced in v2.4.1</code>이며 <code>reproducible 100%</code>이므로 2번이 정확합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

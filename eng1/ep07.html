@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화. 감춰진 조건절 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 괄호 밖의 긴 문장 · EP.07</div>
+      <h1>제7화. 감춰진 조건절</h1>
+      <p class="ep-sub">Ch.07 · 분사 수식과 분사구문(-ing / -ed) · given / assuming / returned 덩어리 해석</p>
+    </div>
+
+    <article class="story-card">
+      <p>청문회가 끝난 지 십오 분 만에 서울 지사 터미널의 붉은 잠금 아이콘이 녹색으로 바뀌었다. 강민재가 단축키를 두드려 원문 저장소를 열자, 지난 이틀간 본사 보안국이 틀어막고 있던 9번 중계기 필터 소스코드와 영문 설계 주석이 화면 가득 쏟아져 내렸다. 한도윤은 의자를 바짝 당겨 앉으며 마른입술을 축였다.</p>
+      <p>“찾았어요.” 민재가 소스코드 418번 줄에 형광색 하이라이트를 걸었다. “마커스 베일 이사님이 청문회 마지막에 언급했던 ‘분사구문 주석 두 줄’이 딱 여기 있네요.”</p>
+      <p>화면에는 회색 주석 기호 뒤에 묵직한 영문 문장 두 줄이 놓여 있었다.</p>
+      <p><em>1. Given a regional language flag, the relay appends a compatibility tag, assuming the signature is verified upstream.</em></p>
+      <p><em>2. The packet returned by the legacy node crashed the parser running on Zurich.</em></p>
+      <p>도윤이 화면을 노려보며 미간을 좁혔다. “어… 선배님, 이거 아까 관계대명사보다 더 헷갈리는데요? 1번 문장은 주어 자리에 <em>Given</em>이 떡하니 와 있고, 콤마 뒤엔 <em>assuming</em>이 붙어 있어요. 2번 문장은 <em>returned</em>랑 <em>crashed</em>랑 <em>running</em>까지 동사처럼 생긴 애들이 세 개나 줄줄이 나와요!”</p>
+      <p>서지혜가 웃으며 도윤의 모니터 옆에 포스트잇 한 장을 톡 붙였다. “토익 500점대가 영문 문서에서 가장 많이 넘어지는 지뢰밭에 드디어 왔네. 바로 분사야. 동사에 ing나 ed를 붙여서 동사가 아니라 ‘형용사’나 ‘부사 덩어리’로 변신시킨 녀석들이지.”</p>
+      <p>“변신시켰다고요?”</p>
+      <p>“응. 먼저 2번 문장부터 쪼개 보자.” 지혜가 2번 문장의 <em>returned by the legacy node</em>와 <em>running on Zurich</em>에 괄호를 쳤다. “아까 6화에서 관계대명사 배웠지? 원래는 <em>The packet which was returned by the legacy node</em>였고, 뒤에는 <em>the parser which is running on Zurich</em>였어. 그런데 개발자들은 문서 쓸 때 귀찮은 <em>which was</em>나 <em>which is</em>를 싹 지워 버려. 그러면 명사 바로 뒤에 과거분사 <em>returned</em>나 현재분사 <em>running</em>만 남지.”</p>
+      <p>도윤의 눈이 번쩍 뜨였다. “아! 그래서 <em>The packet returned by the legacy node</em>에서 returned는 ‘반환했다’는 과거 동사가 아니라, ‘레거시 노드에 의해 반환된’이라는 수동 수식어군요! 뒤에 <em>by</em>가 붙어 있는 게 결정적 힌트네요!”</p>
+      <p>“정확해!” 지혜가 엄지를 들었다. “명사 뒤에 ing가 오면 ‘직접 ~하는’ 능동이나 진행으로, ed가 오면 ‘~된’ 수동이나 완료로 끊어 읽고, 진짜 본동사를 끝까지 찾아야 해. 자, 괄호를 다 지우고 2번 문장의 진짜 뼈대만 읽어 봐.”</p>
+      <p>도윤이 또렷하게 읽었다. “<em>The packet crashed the parser.</em> 레거시 노드에 의해 반환된 그 패킷이, 취리히에서 실행 중인 파서를 충돌시켰다! 와, 진짜 본동사는 <em>crashed</em> 하나뿐이었네요.”</p>
+      <p>취리히의 엘레나 로스가 사내 음성 채널을 통해 끼어들었다. 그녀의 목소리에는 특유의 서늘한 집중력이 묻어 있었다. “2번 문장도 중요하지만, 마커스가 진짜 방패로 쓰려는 건 1번 문장이야. <em>Given</em>과 <em>assuming</em>—개발 문서에서 숨 쉬듯 나오는 문두·문미 분사구문이지.”</p>
+      <p>지혜가 화이트보드에 <em>Given ~</em>, <em>Assuming ~</em>, <em>Using ~</em>, <em>Triggered by ~</em> 네 단어를 큼지막하게 적었다.</p>
+      <p>“도윤아, 문장 맨 앞이나 콤마 뒤에 갑자기 ing나 ed 덩어리가 튀어나오면, 접속사 if, when, because를 줄여 놓은 ‘분사구문’이야. 특히 공학 영어에서는 딱 네 가지만 외워 두면 문서의 80퍼센트가 뚫려.”</p>
+      <p>지혜가 손가락으로 하나씩 짚었다. “첫째, <em>Given + 명사</em>는 ‘~이 주어졌을 때, ~을 고려하면’. 원래는 ‘만약 ~이 주어진다면’이라는 조건절을 한 단어로 압축한 거야. 둘째, <em>Assuming ~</em>은 ‘~라고 가정하면’. 셋째, <em>Using ~</em>은 ‘~을 사용하여’. 넷째, <em>Called with ~</em>나 <em>Triggered by ~</em>는 ‘~로 호출될 때’, ‘~에 의해 촉발되어’라는 수동 분사구문이야.”</p>
+      <p>도윤이 숨을 들이켜며 1번 주석을 앞에서부터 천천히 끊어 읽었다.</p>
+      <p>“<em>Given a regional language flag</em> — 지역 언어 플래그가 주어졌을 때… <em>the relay appends a compatibility tag</em> — 중계기는 호환성 태그를 덧붙인다… <em>assuming the signature is verified upstream</em> — 서명이 앞단에서 이미 검증되었다고 가정하고!”</p>
+      <p>문장의 뜻이 머릿속에 꽂히는 순간, 도윤의 표정이 굳어 버렸다. 강민재도 의자에서 벌떡 일어나며 탄식을 내뱉었다.</p>
+      <p>“아, 미치겠네! 마커스 베일이 왜 청문회 끝자락에 웃으면서 이 두 줄을 보라고 했는지 이제야 알겠어요!” 민재가 머리를 긁적이며 화면을 가리켰다. “이 주석대로라면 마커스는 이렇게 빠져나갈 수 있잖아요. ‘9번 중계기는 앞단에서 서명 검증이 이미 끝났다고 가정(assuming)하고 호환성 태그 4바이트를 붙였을 뿐이다. 의도적인 변조가 아니라 설계 가정의 불일치(assumption mismatch)였다’라고요!”</p>
+      <p>“정확히 그 수법이야.” 취리히의 엘레나가 붉은 펜으로 책상을 톡톡 두드리는 소리가 마이크 너머로 들려왔다. “마커스는 결코 거짓말을 하지 않아. 대신 원문 코드 주석 속에 <em>assuming</em>이라는 교묘한 전제 조건을 심어 두고, 나중에 감사가 들어오면 ‘규칙 위반이 아니라 가정 오류였다’고 책임을 희석시킬 출구를 미리 파 놓은 거지.”</p>
+      <p>도윤은 화이트보드와 모니터를 번갈아 보며 손끝으로 키보드 모서리를 두드렸다. ‘가정 오류’라는 변명이 그럴듯하게 들릴수록, 오히려 어딘가 걸리는 구석이 있었다. 서명 검증이 앞단에서 끝났다고 가정했다면, 왜 굳이 취리히 메인 게이트웨이가 그 패킷을 검증 실패로 떨어뜨렸을까?</p>
+      <p>“선배님, 잠깐만요.” 도윤이 코드 스크롤을 418번 줄에서 몇 줄 더 아래로 내렸다. “만약 정말 단순한 호환성 태그였다면, 9번 중계기가 바벨-링크 번역 필터를 태울 때 어떤 조건에서 동작하는지 함수 본문에 적혀 있어야 하잖아요. 여기 432번 줄에 주석이 더 있는데요?”</p>
+      <p>지혜와 민재가 동시에 화면으로 시선을 모았다. 432번 줄에는 커밋 작성자 이름조차 익명화된 오래된 영문 주석 두 줄이 숨어 있었다.</p>
+      <p><em>Called with the legacy header, the relay rewrites the modal field, ignoring the downstream checksum.</em></p>
+      <p><em>Allocated on boot, the shadow buffer stores raw English tokens before stripping them.</em></p>
+      <p>도윤이 망설임 없이 즉석에서 분사구문을 쪼개 나갔다. “<em>Called with the legacy header</em> — 레거시 헤더와 함께 호출될 때, <em>the relay rewrites the modal field</em> — 중계기는 조동사 필드를 다시 쓴다, <em>ignoring the downstream checksum</em> — 뒷단 체크섬을 무시한 채!”</p>
+      <p>민재의 눈이 휘둥그레졌다. “뒷단 체크섬을 무시한 채 조동사 필드를 다시 쓴다고?! 그리고 두 번째 줄은요?”</p>
+      <p>“<em>Allocated on boot</em> — 부팅 시 할당되어, <em>the shadow buffer stores raw English tokens before stripping them</em> — 섀도 버퍼가 원문 영어 토큰을 벗겨 내기 전에 따로 저장한다!”</p>
+      <p>사무실의 공기가 단숨에 얼어붙었다. 서지혜가 나지막이 숨을 내뱉었다. “호환성 태그를 붙인 게 아니었어. 부팅 시 할당된 섀도 버퍼에 영어 원문 토큰을 통째로 가로채 저장해 두고, 서울 지사 쪽으로는 조동사 필드를 순화해서 덮어쓴 가짜 헤더를 내려보낸 거야. 그것도 체크섬이 깨질 걸 뻔히 알면서 ‘무시한 채(ignoring)’!”</p>
+      <p>“잠깐, 엘레나!” 지혜가 마이크에 대고 급히 외쳤다. “432번 줄 코드랑 주석 스냅샷 지금 당장 백업해! 아서 첸 감사관한테 이걸 넘기면 마커스의 ‘가정 오류’ 변명은 완전히 박살 나!”</p>
+      <p>그런데 엘레나가 백업 명령을 치려는 순간, 화면 오른쪽 아래에 본사 번역망 개발팀의 긴급 배포 공지가 떴다. 발신처는 최현우 대리 휘하의 본사 바벨-링크 수석 엔지니어였다.</p>
+      <p><em>[공지] Babel-Link v2.4 Context-Aware Patch 배포 완료 — 조동사 순화 오류 및 체크섬 불일치 전면 해결.</em></p>
+      <p>“뭐라고요?!” 민재가 화면을 노려보며 외쳤다. “우리가 432번 줄을 찾자마자 본사 쪽에서 갑자기 v2.4 패치를 올려서 문제를 덮어 버리겠다고요? 게다가 저기 440번 줄에 있는 조건문 좀 보세요. <em>unless</em>랑 <em>provided that</em>이 겹겹이 걸려 있는데—이거 패치 올라가면 기존 조건 분기가 다 바뀌어 버립니다!”</p>
+      <p>지혜가 즉시 로컬 브랜치에 432번 줄부터 460번 줄까지의 원문 스냅샷을 통째로 덤프했다. “늦지 않았어. 스냅샷은 확보했어. 자, 도윤아. 방금 민재가 짚은 <em>unless</em>, <em>provided that</em>, <em>otherwise</em>—이제 영어의 if-else 조건문 싸움이야. 본사가 새 패치로 무슨 예외 구멍을 뚫어 놨는지, 당장 440번 줄부터 뜯어보자고.”</p>
+
+      <details class="study-box">
+        <summary>📘 제7화 핵심 개념 정리 펼치기 (Ch.07 · 분사 수식과 분사구문(-ing / -ed) · given / assuming / returned 덩어리 해석)</summary>
+        <ul>
+          <li><strong>명사 뒤 분사 수식 (관계대명사 + be동사 생략)</strong>:
+            <br>• <strong>현재분사 (<code>-ing</code> · 능동/진행)</strong>: ‘~하는’. <em>the parser <strong>running</strong> on Zurich</em> (= <em>which is running</em>, 취리히에서 실행 중인 파서).
+            <br>• <strong>과거분사 (<code>-ed</code> · 수동/완료)</strong>: ‘~된’. <em>the packet <strong>returned</strong> by the legacy node</em> (= <em>which was returned</em>, 레거시 노드에 의해 반환된 패킷).
+            <br>• <strong>주의</strong>: <code>returned</code> 같은 과거분사를 문장의 본동사로 착각하지 말 것! 뒤에 <code>by ~</code>나 전치사구가 붙고 그 뒤에 또 다른 동사(<code>crashed</code>)가 나오면 앞의 <code>-ed</code>는 수식어다.</li>
+          <li><strong>개발 문서 단골 분사구문 5대장 (문장 앞/뒤 콤마 덩어리)</strong>:
+            <br>• <code>Given + 명사/that절</code>: ~이 주어졌을 때, ~을 고려하면.
+            <br>• <code>Assuming (that) ~</code>: ~라고 가정하면.
+            <br>• <code>Using ~</code> / <code>Ignoring ~</code>: ~을 사용하여 / ~을 무시한 채.
+            <br>• <code>Called with ~</code> / <code>Allocated on ~</code>: ~로 호출될 때 / ~시 할당되어 (수동 분사구문, 앞에 <code>Being</code> 생략).</li>
+          <li><strong>실무 핵심 단어</strong>: <code>upstream / downstream</code>(앞단·상류 / 뒷단·하류), <code>compatibility</code>(호환성), <code>strip</code>(제거하다·벗겨 내다), <code>checksum</code>(무결성 검증값).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 분사·분사구문 끊어 읽기 챌린지 (EP.07)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 문장에서 분사 덩어리를 괄호로 묶어 <strong>능동(-ing) / 수동(-ed)</strong>을 구분하고, 진짜 주절의 <strong>주어와 본동사</strong>를 찾아 해석해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>The buffer allocated by the worker holds temporary keys.</code></li>
+            <li>② <code>Given an invalid token, the gateway rejects the request immediately.</code></li>
+            <li>③ <code>The script updates the schema, assuming the backup is complete.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①에서 <code>allocated</code>를 과거분사 수식어로 보고 본동사 <code>holds</code>를 찾았으며, ② <code>Given</code>(주어졌을 때)과 ③ <code>assuming</code>(가정하고)을 자연스럽게 해석했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① The buffer [allocated by the worker] / holds / temporary keys.
+   → 워커에 의해 할당된 버퍼는 임시 키를 보관한다. (본동사: holds)
+② [Given an invalid token], / the gateway / rejects / the request immediately.
+   → 유효하지 않은 토큰이 주어졌을 때, 게이트웨이는 요청을 즉시 거절한다.
+③ The script / updates / the schema, [assuming the backup is complete].
+   → 백업이 완료되었다고 가정하고, 그 스크립트는 스키마를 업데이트한다.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제7화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 문장에서 진짜 <strong>주절의 본동사</strong>는 무엇인가?<br><blockquote><code>The packet returned by the legacy node crashed the parser.</code></blockquote>",
+    "choices": [
+      "returned",
+      "legacy",
+      "crashed",
+      "parser"
+    ],
+    "answer": 2,
+    "okMsg": "returned by the legacy node는 The packet을 꾸미는 과거분사 덩어리이고, 진짜 본동사는 crashed입니다!",
+    "explanationHtml": "<code>returned by the legacy node</code>는 수동 수식어(<code>which was returned ~</code>의 축약)이므로 주절의 본동사는 <code>crashed</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "기술 문서 문장 맨 앞에 쓰인 <code>Given a regional language flag, ...</code>의 가장 자연스러운 해석은?",
+    "choices": [
+      "지역 언어 플래그를 삭제한 뒤에",
+      "지역 언어 플래그가 주어졌을 때",
+      "지역 언어 플래그를 무시한 채로",
+      "지역 언어 플래그가 없더라도"
+    ],
+    "answer": 1,
+    "okMsg": "Given + 명사는 기술·수학 영어에서 '~이 주어졌을 때 / ~을 고려하면'을 뜻하는 단골 분사구문입니다!",
+    "explanationHtml": "<code>Given</code>은 조건·전제를 제시할 때 쓰는 관용 분사구문으로 ‘~이 주어졌을 때’로 해석합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 문장에서 <code>running on Zurich</code>의 문법적 역할과 의미로 알맞은 것은?<br><blockquote><code>The bug crashed the parser running on Zurich.</code></blockquote>",
+    "choices": [
+      "the parser를 뒤에서 꾸며 주는 현재분사 — 취리히에서 실행 중인 파서",
+      "문장의 주어로 쓰인 동명사 — 취리히에서 실행하는 것",
+      "the bug를 꾸미는 과거분사 — 취리히에 의해 중단된 버그",
+      "crashed의 목적격 보어 — 파서가 취리히로 이동하도록 강제함"
+    ],
+    "answer": 0,
+    "okMsg": "명사(the parser) 뒤에 -ing(running)가 붙어 '취리히에서 실행 중인 파서'라는 능동·진행 수식을 합니다!",
+    "explanationHtml": "<code>the parser (which is) running on Zurich</code>에서 <code>which is</code>가 생략된 현재분사 후치 수식입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 중 <code>Assuming the signature is verified upstream, ...</code>의 올바른 해석은?",
+    "choices": [
+      "서명이 앞단에서 검증되지 않았다고 단정하고",
+      "서명이 앞단에서 검증되었다고 가정하면",
+      "서명이 뒷단에서 암호화되는 것을 막기 위해",
+      "서명이 앞단에서 자동으로 폐기된 이후에"
+    ],
+    "answer": 1,
+    "okMsg": "Assuming (that) ~은 '~라고 가정하면 / ~을 전제로 하고'를 뜻합니다!",
+    "explanationHtml": "<code>assume</code>은 ‘가정하다’라는 동사이며, 분사구문 <code>Assuming ~</code>은 ‘~라고 가정하면’으로 해석합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 중 명사와 분사의 <strong>능동(-ing) / 수동(-ed)</strong> 결합이 어색한 것은?",
+    "choices": [
+      "a function returning an integer (정수를 반환하는 함수)",
+      "memory allocated on startup (시작 시 할당된 메모리)",
+      "a packet containing raw keys (원본 키를 포함하는 패킷)",
+      "a file encrypting by the admin (관리자에 의해 암호화된 파일)"
+    ],
+    "answer": 3,
+    "okMsg": "파일이 관리자에 의해 암호화되는 것은 수동이므로 encrypting이 아니라 encrypted by the admin이어야 합니다!",
+    "explanationHtml": "뒤에 행위자 <code>by the admin</code>이 있고 파일은 암호화를 당하는 대상이므로 과거분사 <code>encrypted</code>를 써야 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 분사구문 표현과 그 뜻이 <strong>모두 올바르게</strong> 짝지어진 것은?<br><blockquote>ㄱ. <code>Ignoring the checksum</code> — (가)<br>ㄴ. <code>Allocated on boot</code> — (나)<br>ㄷ. <code>Using AES-256</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-부팅 시 할당되어, ㄴ-체크섬을 무시한 채, ㄷ-AES-256을 사용하여",
+      "ㄱ-체크섬을 무시한 채, ㄴ-부팅 시 할당되어, ㄷ-AES-256을 사용하여",
+      "ㄱ-체크섬을 검증한 뒤, ㄴ-부팅 시 해제되어, ㄷ-AES-256 없이",
+      "ㄱ-체크섬을 무시한 채, ㄴ-AES-256을 사용하여, ㄷ-부팅 시 할당되어"
+    ],
+    "answer": 1,
+    "okMsg": "Ignoring(무시한 채) - Allocated on boot(부팅 시 할당되어) - Using(사용하여)!",
+    "explanationHtml": "ㄱ은 능동 분사구문 <code>Ignoring</code>(무시한 채), ㄴ은 수동 분사구문 <code>Allocated</code>(할당되어), ㄷ은 능동 분사구문 <code>Using</code>(사용하여)입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 보기 중 문장 분석이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>Called with a null key, the API throws an error.</code>에서 <code>Called</code>는 API가 호출되는 수동 관계다.<br>ㄴ. <code>The data sent to Zurich expired.</code>의 본동사는 <code>sent</code>이다.<br>ㄷ. <code>The relay rewrites the field, ignoring the checksum.</code>에서 <code>ignoring</code>의 주체는 <code>the relay</code>이다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ이 참! ㄴ의 sent는 The data를 꾸미는 과거분사이고, 진짜 본동사는 expired입니다!",
+    "explanationHtml": "ㄱ: API가 호출되는 수동 분사구문(참). ㄴ: <code>sent to Zurich</code>는 수식어, 본동사는 <code>expired</code>(거짓). ㄷ: 분사구문의 의미상 주어는 주절 주어 <code>the relay</code>(참)."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 두 문장을 하나의 <strong>분사구문</strong> 문장으로 가장 자연스럽게 압축한 것은?<br><blockquote><code>When it is triggered by a timeout, the worker restarts automatically.</code></blockquote>",
+    "choices": [
+      "Triggering by a timeout, the worker restarts automatically.",
+      "Triggered by a timeout, the worker restarts automatically.",
+      "To trigger by a timeout, the worker restarts automatically.",
+      "Triggers by a timeout, the worker restarts automatically."
+    ],
+    "answer": 1,
+    "okMsg": "접속사(When) + 주어(it) + be동사(is)를 생략하면 수동 과거분사 Triggered by a timeout만 남습니다!",
+    "explanationHtml": "수동태 부사절(<code>When it is triggered ~</code>)을 분사구문으로 줄이면 <code>Being</code>까지 생략되어 <code>Triggered by a timeout, ~</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 코드 주석에는 분사구문 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Allocating on boot, the shadow buffer stores raw tokens before stripping them.</code></blockquote>",
+    "choices": [
+      "Allocating을 Allocated로 고쳐 버퍼가 할당되는 수동 관계를 맞춘다",
+      "stripping을 stripped로 고쳐 전치사 before 뒤에 과거분사를 둔다",
+      "stores를 storing으로 고쳐 본동사를 제거한다",
+      "on boot를 in boot로 고쳐 공간 전치사를 맞춘다"
+    ],
+    "answer": 0,
+    "okMsg": "주절의 주어인 the shadow buffer는 스스로 할당하는 게 아니라 '할당되는(Allocated)' 대상이므로 과거분사를 써야 합니다!",
+    "explanationHtml": "분사구문의 의미상 주어는 주절 주어(<code>the shadow buffer</code>)이므로, 수동 관계에 맞춰 <code>Allocated on boot</code>로 고쳐야 합니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 주석 문장을 정확히 해석했을 때, <strong>마커스 측의 해명과 정면으로 충돌하는 핵심 사실</strong>은?<br><blockquote><code>Called with the legacy header, the relay rewrites the modal field, ignoring the downstream checksum.</code></blockquote>",
+    "choices": [
+      "중계기는 뒷단 체크섬을 미리 검증한 뒤 안전한 경우에만 헤더를 수정했다",
+      "중계기는 레거시 헤더가 들어오면 뒷단 체크섬을 무시한 채 조동사 필드를 직접 다시 썼다",
+      "레거시 헤더가 호출되면 중계기가 자동으로 번역을 중단하고 원문을 통과시켰다",
+      "뒷단 체크섬이 먼저 조동사 필드를 수정해 중계기에 오류를 전달했다"
+    ],
+    "answer": 1,
+    "okMsg": "rewrites the modal field(조동사 필드를 다시 쓴다) + ignoring the downstream checksum(뒷단 체크섬을 무시한 채)이 결정적 증거입니다!",
+    "explanationHtml": "단순 가정 오류가 아니라, 레거시 헤더가 들어올 때 뒷단 체크섬을 의도적으로 무시(<code>ignoring</code>)하고 조동사 필드를 덮어쓰도록(<code>rewrites</code>) 구현되어 있습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

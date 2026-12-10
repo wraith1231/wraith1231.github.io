@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제25화. 폭풍 속의 속독 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="25">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 바벨의 봉인을 풀다 · EP.25</div>
+      <h1>제25화. 폭풍 속의 속독</h1>
+      <p class="ep-sub">Ch.25 · 영문 기술 블로그·논문 초록(Abstract) 속독 전략 · Skimming &amp; Scanning, TL;DR, Caveat</p>
+    </div>
+
+    <article class="story-card">
+      <p>최종 감사 세션 시작까지 남은 시간은 단 세 시간. 동이 터 오기 시작한 오전 여섯 시, 서울 지사 42층 회의실 테이블 위에는 마커스 베일 이사가 지난해 국제 학회에 발표했던 40페이지짜리 영문 기술 백서 <em>Babel-Link: Zero-Friction Neural Translation for Global Engineering</em>이 펼쳐져 있었다. 한도윤은 빽빽한 영문 2단 편집을 보자마자 눈앞이 살짝 아찔해졌다.</p>
+      <p>“선배님, 이거 40페이지인데 오전 아홉 시까지 어떻게 다 읽어요?” 도윤이 한숨을 내쉬며 첫 페이지를 넘겼다.</p>
+      <p>“누가 40페이지를 다 읽으래?” 서지혜가 형광펜 뚜껑을 톡 열며 웃었다. “토익 500점대 개발자가 영문 기술 블로그나 논문 앞에서 3분 만에 포기하는 이유는, 첫 문장부터 마지막 문장까지 사전 찾아가며 정독하려고 들기 때문이야. 실무 엔지니어는 긴 영문 자료를 절대 처음부터 끝까지 다 안 읽어. 두 가지 기술만 쓰지—<strong>Skimming</strong>이랑 <strong>Scanning</strong>.”</p>
+      <p>지혜가 화이트보드에 두 단어를 나란히 적었다.</p>
+      <p><em>Skimming</em> — 훑어 읽기, 숲 보기. 제목, 소제목, 각 문단의 첫 문장, 그리고 맨 앞 초록(<em>Abstract</em>)과 맨 끝 결론(<em>Conclusion</em>) 또는 <em>TL;DR</em>만 30초 안에 훑어 전체 뼈대를 잡는다.</p>
+      <p><em>Scanning</em> — 스캔하기, 나무 찾기. 내가 찾고 싶은 키워드—<em>latency, limitation, however, caveat, benchmark</em>—만 눈으로 찍어 내듯 찾아서 그 주변 두세 문장만 정독한다.</p>
+      <p>“<em>TL;DR</em>이 무슨 뜻이에요? 해외 기술 블로그 맨 위에 자주 보이던데.” 도윤이 물었다.</p>
+      <p>“<em>Too Long; Didn't Read</em>—‘너무 길어서 안 읽었어’에서 나온 인터넷 약어인데, 기술 문서와 블로그에서는 ‘3줄 핵심 요약’이라는 뜻으로 쓰여.” 지혜가 백서 첫 페이지의 초록(<em>Abstract</em>) 네 문장에 번호를 매겼다. “그리고 모든 영문 논문 초록과 기술 백서 요약은 거의 100퍼센트 똑같은 4단 공식으로 쓰여 있어.”</p>
+      <p>1. <em>Problem</em> — 기존 시스템의 문제점 (<em>Existing systems suffer from...</em>)</p>
+      <p>2. <em>Approach</em> — 우리가 제안하는 방법 (<em>We propose / In this paper, we present...</em>)</p>
+      <p>3. <em>Evaluation</em> — 실험·벤치마크 성과 (<em>Our experiments show...</em>)</p>
+      <p>4. <em>Limitation / Caveat</em> — 한계점과 주의 단서 (<em>However, ... / One caveat is that...</em>)</p>
+      <p>“자, 도윤아. 마커스의 40페이지 백서를 다 읽지 말고, 지금 당장 1페이지 초록에서 <em>However</em>랑 <em>caveat</em>, 그리고 38페이지 <em>Limitations</em> 소제목만 스캐닝해서 읽어 봐.”</p>
+      <p>도윤이 눈을 빠르게 굴려 초록 마지막 문장과 38페이지 <em>Key Takeaways &amp; Limitations</em> 섹션을 단 40초 만에 찾아냈다.</p>
+      <p>초록 4번째 문장: <em>In a nutshell, Babel-Link reduces cross-region reading time by 62%; however, one caveat is that under high concurrency, the neural filter may relax binding modal verbs to maintain throughput.</em></p>
+      <p>38페이지 한계 문장: <em>Furthermore, continuous model fine-tuning relies on periodic sampling of anonymized regional traffic payloads.</em></p>
+      <p>“잡았어요!!” 도윤이 자리에서 벌떡 일어나며 형광펜으로 두 문장에 굵게 줄을 그었다. “<em>In a nutshell</em>—요약하자면, 바벨-링크는 지역 간 독해 시간을 62퍼센트 줄여 준다. <em>however, one caveat is that...</em>—그러나 한 가지 단서·주의점은, 높은 동시성 아래서 신경망 필터가 처리량을 유지하기 위해 구속력 있는 조동사(<em>binding modal verbs</em>)를 완화할 수도 있다는 것이다!”</p>
+      <p>강민재가 38페이지 문장을 보고 입을 떡 벌렸다. “그리고 38페이지에는 ‘지속적인 모델 미세 조정은 익명화된 지역 트래픽 페이로드의 주기적 샘플링에 의존한다’고 대놓고 적어 놨네요! 마커스 이사님, 거짓말은 안 하는 원칙주의자라더니 40페이지짜리 백서 구석 <em>Limitations</em>에 이미 다 써 놓고서 아무도 끝까지 안 읽을 거라고 믿었던 거군요!”</p>
+      <p>바로 그 순간, 취리히의 엘레나 로스가 다급하고도 짜릿한 목소리로 음성 채널을 울렸다. “서울 팀! 방금 엄청난 일이 벌어졌어! 아서 첸 감사관이 아까 본사 백서 초록을 직접 검토하다가, 테스트 삼아 본인이 작성한 국제 표준 기구 보안 초록을 바벨-링크 번역기에 직접 집어넣어 봤대!”</p>
+      <p>“감사관님이 직접 번역기를 돌려 보셨다고요?” 도윤이 숨을 삼켰다.</p>
+      <p>“응! 그런데 거기서 실시간 오역 사고가 터졌어!” 엘레나가 화면에 아서 첸 감사관이 방금 공식 감사 로그에 올린 캡처 한 장을 공유했다.</p>
+      <p>아서 첸이 바벨-링크에 입력한 원문 초록: <em>The standard guarantees integrity; however, one critical caveat is that implementations MUST NOT cache unverified tokens.</em></p>
+      <p>바벨-링크가 아서 첸의 화면에 뱉어 낸 출력문: ‘이 표준은 무결성을 보장하며, 구현체는 미검증 토큰을 캐싱할 때 주의를 기울여야 합니다.’</p>
+      <p>화면 속 <em>however, one critical caveat</em>과 <em>MUST NOT</em>이 아서 첸 자신의 눈앞에서 ‘주의를 기울여야 합니다’로 매끄럽게 증발해 버린 것이다.</p>
+      <p>곧이어 감사 채널에 아서 첸의 차갑고 단호한 메시지가 떴다. 평소 귀찮아하던 기색은 온데간데없었다.</p>
+      <p><em>First-party verification complete. Babel-Link silently softened a binding RFC prohibition in my own IOSF security abstract. Combined with the sealed 18.4MB legacy dump in my vault, this constitutes independent grounds to invoke IOSF Emergency Oversight Clause 9. Final session convenes at 09:00 sharp.</em></p>
+      <p>도윤이 문장을 단숨에 읽어 내렸다. “직접 검증 완료. 바벨-링크가 내 자신의 IOSF 보안 초록에서도 구속력 있는 RFC 금지 조항을 조용히 완화했다. 내 금고에 봉인된 18.4MB 레거시 덤프와 합쳐, 이는 IOSF 비상 감독 조항 9호를 발동할 독자적 근거가 된다. 최종 세션은 오전 9시 정각에 개회한다!”</p>
+      <p>사무실에 잠시 무거운 침묵이 흐르더니, 서지혜가 나지막이 입을 열었다. “판이 완전히 바뀌었어. 어젯밤 레거시 역습으로 18.4MB 덤프가 아서 첸 손에 들어갔고, 방금은 감사관 본인이 직접 오역 사고를 겪으면서 누구의 편도 아닌 중립 기구가 비상 감독 조항을 발동할 명분까지 완전히 쥐어 버렸어.”</p>
+      <p>“이제 두 시간 반 뒤면 최종 세션이네요.” 도윤이 창밖으로 환하게 밝아 오는 여의도의 아침 하늘을 바라보았다. “마커스 베일 이사님도 가만히 앉아서 당하지는 않을 겁니다. 오전 아홉 시 최종전에서는 지금까지 배운 모든 영어—원문 스펙 해석, Git 커밋과 PR 머지, 그리고 전 세계 개발자들에게 배포할 최종 릴리스 노트까지—하나도 빠짐없이 써야 할 것 같아요.”</p>
+      <p>“그래.” 지혜가 도윤과 민재, 그리고 화면 너머 엘레나를 차례로 바라보며 말했다. “바벨-링크의 봉인을 푸는 마지막 싸움이야. 토익 515점으로 시작한 주니어가 영문 원문으로 끝까지 밀어붙여서 어디까지 갈 수 있는지, 오늘 오전 아홉 시에 확실히 보여 주자고.”</p>
+      <p>민재가 최종 감사 발표용 스크린샷과 백서 38페이지 스캔본을 하나의 폴더에 깔끔하게 정리했고, 도윤은 40페이지 백서의 핵심 <em>caveat</em> 문장 두 줄에 노란 포스트잇을 붙여 두었다. 여의도의 아침 햇살이 유리창 너머로 번져 오며, 길고 치열했던 밤의 끝을 알리고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제25화 핵심 개념 정리 펼치기 (Ch.25 · 영문 기술 블로그·논문 초록(Abstract) 속독 전략)</summary>
+        <ul>
+          <li><strong>영문 기술 문서 속독 2대 전략</strong>:
+            <br>• <code>Skimming</code> (훑어 읽기 — 숲 보기): 제목 → 소제목 → 각 문단 첫 문장(주제문) → 초록(<code>Abstract</code>) · 결론(<code>Conclusion</code>) · <code>TL;DR</code>만 빠르게 훑어 전체 구조를 파악.
+            <br>• <code>Scanning</code> (스캔하기 — 키워드 찾기): <code>however</code>, <code>caveat</code>, <code>limitation</code>, <code>latency</code>, <code>benchmark</code> 등 목표 키워드만 찍어 찾아 주변 문장만 정독.</li>
+          <li><strong>논문 초록(Abstract) &amp; 기술 백서 4단 공식</strong>:
+            <br>① <code>Problem</code> (기존 한계: <em>Existing systems suffer from...</em>)
+            <br>② <code>Approach</code> (제안 방법: <em>We propose / present...</em>)
+            <br>③ <code>Evaluation</code> (실험 성과: <em>Our experiments show...</em>)
+            <br>④ <code>Limitation / Caveat</code> (한계·주의점: <em>However, one caveat is that...</em> — <strong>진짜 핵심 함정이 숨어 있는 곳!</strong>)</li>
+          <li><strong>기술 블로그·논문 단골 표지판 어휘</strong>: <code>TL;DR</code>(Too Long; Didn't Read — 핵심 요약), <code>In a nutshell</code>(요약하자면), <code>Key takeaways</code>(핵심 교훈), <code>Caveat</code>(주의 단서·한계), <code>Benchmark</code>(성능 비교 기준).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 영문 초록(Abstract) 30초 속독 챌린지 (EP.25)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 4문장짜리 영문 초록을 30초 안에 스키밍·스캐닝해 <strong>① 제안 기술 ② 수치 성과 ③ 결정적 한계(Caveat)</strong>를 뽑아내 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>Existing JSON parsers suffer from high memory allocation on large streams. We present StreamFast, a zero-copy parser written in Rust. Benchmarks show a 45% reduction in p99 latency and 3x higher throughput. However, one caveat is that StreamFast requires UTF-8 input and does not support legacy UTF-16 streams.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① Rust 기반 제로카피 파서(StreamFast), ② p99 지연 45% 감소·처리량 3배 향상, ③ UTF-8만 지원하며 구형 UTF-16 미지원으로 뽑아냈다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 제안 기술(Approach): StreamFast (Rust로 작성된 zero-copy JSON 파서)
+② 수치 성과(Evaluation): p99 지연 시간 45% 감소, 처리량 3배 증가
+③ 한계/주의점(Caveat): UTF-8 입력만 필수 지원하며, 구형 UTF-16 스트림은 미지원</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제25화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.25 하",
+    "stemHtml": "긴 영문 기술 블로그의 제목·소제목·문단 첫 문장만 빠르게 훑어 전체 흐름(숲)을 파악하는 독해 전략은?",
+    "choices": [
+      "Skimming",
+      "Debugging",
+      "Reverting",
+      "Sanitizing"
+    ],
+    "answer": 0,
+    "okMsg": "Skimming은 전체 개요와 흐름을 빠르게 훑어 보는 전략, Scanning은 특정 키워드를 콕 집어 찾는 전략입니다!",
+    "explanationHtml": "<code>Skimming</code>은 전체 구조를 훑어 읽기, <code>Scanning</code>은 목표 키워드·수치만 찾아내기를 뜻합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "영문 기술 블로그나 PR 상단에 적힌 <code>TL;DR</code>의 원래 의미와 역할은?",
+    "choices": [
+      "Too Long; Didn't Read — 핵심 2~3줄 요약",
+      "Test Log; Data Recovery — 장애 복구용 로그 저장소",
+      "Top Latency; Direct Route — 최단 네트워크 라우팅 경로",
+      "Total Limit; Default Rule — 시스템 기본 제한 설정 규칙"
+    ],
+    "answer": 0,
+    "okMsg": "TL;DR(Too Long; Didn't Read)은 바쁜 개발자를 위해 맨 앞이나 맨 끝에 두는 핵심 요약입니다!",
+    "explanationHtml": "<code>TL;DR</code>은 긴 기술 글의 결론을 2~3줄로 압축해 보여 주는 실무 관용 표기입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "영문 논문 초록에서 <code>One caveat is that...</code>가 이끄는 내용은 무엇인가?",
+    "choices": [
+      "이 기술이 가진 가장 화려하고 압도적인 성능 우위",
+      "반드시 알아야 할 주의 단서·한계점",
+      "논문 저자들의 소속 대학과 공식 이메일 연락처",
+      "실험에 사용된 무료 오픈소스 라이선스 전체 목록"
+    ],
+    "answer": 1,
+    "okMsg": "caveat은 기술 문서와 논문에서 '단서, 주의사항, 한계점'을 알리는 핵심 표지판 단어입니다!",
+    "explanationHtml": "<code>caveat</code>는 ‘경고·단서·제약 조건’을 뜻하며, <code>However</code>와 함께 숨은 한계를 드러냅니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "기술 블로그 결론부에서 <code>In a nutshell, ...</code>의 가장 자연스러운 해석은?",
+    "choices": [
+      "요약하자면(간단히 말해)",
+      "반면에(대조적으로)",
+      "예외적인 경우에만",
+      "과거 버전과 달리"
+    ],
+    "answer": 0,
+    "okMsg": "호두 껍질 안에 쏙 들어갈 만큼 작게 압축한다는 뜻에서 '요약하자면 / 한마디로 말해'라는 뜻입니다!",
+    "explanationHtml": "<code>In a nutshell</code>은 긴 설명을 한두 문장으로 압축해 정리할 때 쓰는 관용 표현입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "영문 논문 초록(Abstract)의 전형적인 4단계 전개 순서로 가장 알맞은 것은?",
+    "choices": [
+      "Problem → Approach → Evaluation → Limitation/Conclusion",
+      "Conclusion → License → Problem → Approach",
+      "Evaluation → Limitation → Greeting → Problem",
+      "Approach → Budget → Problem → Marketing"
+    ],
+    "answer": 0,
+    "okMsg": "기존 문제(Problem) → 제안 방법(Approach) → 실험 결과(Evaluation) → 한계/결론(Limitation/Conclusion)!",
+    "explanationHtml": "거의 모든 공학 논문 초록은 문제 제기 → 제안 해법 → 성능 검증 → 한계 및 결론 순으로 구성됩니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "다음 영문 초록 문장들과 해당하는 4단 구조를 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>Existing relays suffer from high latency.</code><br>ㄴ. <code>We propose a zero-copy pass-through design.</code><br>ㄷ. <code>Experiments show a 700x latency reduction.</code></blockquote>",
+    "choices": [
+      "ㄱ-Approach, ㄴ-Problem, ㄷ-Evaluation",
+      "ㄱ-Problem, ㄴ-Approach, ㄷ-Evaluation",
+      "ㄱ-Evaluation, ㄴ-Approach, ㄷ-Problem",
+      "ㄱ-Problem, ㄴ-Evaluation, ㄷ-Approach"
+    ],
+    "answer": 1,
+    "okMsg": "기존 문제(suffer from) - 제안(We propose) - 실험 성과(Experiments show)!",
+    "explanationHtml": "ㄱ은 기존 문제(<code>Problem</code>), ㄴ은 제안 해법(<code>Approach</code>), ㄷ은 정량적 평가(<code>Evaluation</code>)입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "다음 보기 중 <code>Skimming</code>과 <code>Scanning</code>에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>Skimming</code>은 글 전체의 주제와 구조를 빠르게 파악할 때 유용하다.<br>ㄴ. <code>Scanning</code>은 <code>limitation</code>, <code>however</code>, 특정 수치 같은 키워드를 찾아낼 때 유용하다.<br>ㄷ. 40페이지 영문 백서를 볼 때는 첫 단어부터 사전을 찾으며 정독하는 것이 항상 최선이다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ처럼 긴 영문 기술 문서를 첫 줄부터 사전 찾으며 정독하면 시간 내에 핵심을 못 잡습니다!",
+    "explanationHtml": "먼저 <code>Skimming</code>으로 전체 뼈대를 잡고, 필요한 부분만 <code>Scanning</code>으로 찾아 정독하는 것이 실무 속독의 정석입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "기술 블로그 맨 아래의 <code>Key Takeaways</code> 섹션에서 독자가 얻을 수 있는 정보는?",
+    "choices": [
+      "이 글을 읽고 반드시 기억하고 가져가야 할 핵심 교훈·요점",
+      "글 작성 도중 삭제되어 버려진 옛 코드 조각 목록",
+      "서버에서 강제로 회수(revoke)된 인증 토큰 목록",
+      "블로그 댓글창에 올라온 스팸 광고 필터링 규칙"
+    ],
+    "answer": 0,
+    "okMsg": "Key Takeaways는 '가져갈 핵심 요점/교훈'으로, 바쁠 때 TL;DR과 함께 가장 먼저 보는 섹션입니다!",
+    "explanationHtml": "<code>takeaway</code>는 발표나 글에서 독자가 머릿속에 챙겨 가야 할 핵심 요점을 뜻합니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "다음 백서 초록 문장을 스캐닝했을 때, <strong>이 시스템이 운영 환경에서 보안 사고를 낼 수 있는 숨은 조건</strong>은?<br><blockquote><code>In a nutshell, Babel-Link cuts reading time by 62%; however, one caveat is that under high concurrency, the neural filter may relax binding modal verbs to sustain throughput.</code></blockquote>",
+    "choices": [
+      "높은 동시성에서 처리량을 위해 조동사를 완화할 수 있다",
+      "낮은 동시성 상황에서 독해 시간이 62% 증가해 서버가 자동으로 즉시 종료된다",
+      "처리량이 0으로 떨어지더라도 조동사 번역 정확도는 예외 없이 100% 유지된다",
+      "신경망 필터가 영어 원문을 영구 삭제하고 자동으로 RFC 표준 문서로 변환한다"
+    ],
+    "answer": 0,
+    "okMsg": "however, one caveat is that 뒤의 '높은 동시성 아래서 구속력 있는 조동사를 완화할 수 있다'가 핵심 함정입니다!",
+    "explanationHtml": "<code>under high concurrency</code>일 때 <code>relax binding modal verbs</code>(구속력 있는 조동사 완화)가 발생할 수 있다는 점이 결정적 한계입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "새로운 오픈소스 라이브러리를 팀 프로젝트에 도입하기 전, 10분 안에 영문 공식 블로그와 문서를 검토해야 한다면 <strong>가장 효율적인 속독 순서</strong>는?",
+    "choices": [
+      "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 문서 제목 확인",
+      "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 필요 API 정독",
+      "모든 단어를 사전에 검색해 한국어로 100% 번역한 뒤 첫 단락만 정독하기",
+      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 전부 건너뛰기"
+    ],
+    "answer": 1,
+    "okMsg": "TL;DR·초록으로 숲을 보고(Skimming), 벤치마크와 한계·주의점(Caveats)을 스캔(Scanning)한 뒤 필요한 API만 정독하는 것이 최상입니다!",
+    "explanationHtml": "기술 도입 검토에서는 장점보다 <code>Limitations / Caveats</code>와 <code>Breaking changes</code>를 빠르게 스캔해 리스크를 먼저 확인해야 합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제21화. 반론과 합의의 기술 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="21">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 원문으로 쏘아 올린 패치 · EP.21</div>
+      <h1>제21화. 반론과 합의의 기술</h1>
+      <p class="ep-sub">Ch.21 · 코드 리뷰 영작 ② · 칭찬·동의·수정 반영·근거 있는 반론 (LGTM / Good catch)</p>
+    </div>
+
+    <article class="story-card">
+      <p>밤 아홉 시, PR #9045는 승인 딱지 딱 하나만을 남겨 두고 있었다. 도쿄 지사의 켄지가 달아 둔 두 개의 리뷰—변수명 통일 제안과 헬스체크 빈 패킷 예외 질문—가 화면에 떠 있었고, 그 아래에는 본사 보안팀 리뷰어가 날카롭게 던진 기술적 반론 댓글이 자리 잡고 있었다. 한도윤은 두 손을 키보드 위에 올린 채 숨을 골랐다.</p>
+      <p>“자, 도윤아. 코드 리뷰는 지적할 때보다 답글 달 때 그 사람의 진짜 실력이 드러나.” 서지혜가 도윤의 화면을 가리키며 말했다. “타당한 지적에는 시원하게 고맙다고 인정하고, 반대로 동의할 수 없는 반론에는 절대 감정적으로 맞서지 말고 ‘이유와 근거’로 차분하게 받아쳐야 해.”</p>
+      <p>도윤이 먼저 도쿄 켄지의 댓글 두 개를 처리했다. <em>max_ms</em>를 <em>MAX_LATENCY_MS</em>로 바꾸고, 헬스체크용 빈 페이로드가 들어올 때 조기 반환하는 가드를 추가해 커밋 <em>3a9f</em>로 푸시했다. 그리고 켄지의 댓글 아래에 지혜와 함께 다듬은 깔끔한 영문 답글을 남겼다.</p>
+      <p>첫 번째 답글: <em>Makes sense! Renamed to MAX_LATENCY_MS in commit 3a9f.</em></p>
+      <p>두 번째 답글: <em>Good catch! Added an empty-payload guard for health-check pings. Thanks for pointing that out.</em></p>
+      <p>“어, <em>Good catch!</em>라는 표현 진짜 듣기 좋네요.” 강민재가 화면 너머로 고개를 끄덕였다. “내가 놓친 버그나 엣지 케이스를 리뷰어가 잡아 줬을 때 ‘오, 잘 잡으셨네요!’ 하고 기분 좋게 인정해 주는 거잖아요. <em>Makes sense</em>는 ‘일리가 있네요, 타당합니다’고요.”</p>
+      <p>불과 2분 뒤, 도쿄의 켄지가 PR #9045에 녹색 체크 표시와 함께 단 네 글자의 댓글을 달았다.</p>
+      <p><em>LGTM! Clean fix and solid benchmark numbers.</em></p>
+      <p>“<em>LGTM</em> 떴습니다!” 도윤이 주먹을 불끈 쥐었다. “<em>Looks Good To Me</em>—‘제 눈엔 좋아 보입니다, 승인합니다!’ 취리히 엘레나 씨 승인까지 합쳐서 벌써 두 개예요!”</p>
+      <p>“아직 방심하지 마. 진짜 고비는 바로 아래 댓글이야.” 지혜가 본사 보안팀 시니어 리뷰어의 반론 댓글을 손가락으로 짚었다. 본사 측 댓글은 이랬다. <em>Removing proc_x completely will leave us blind to regional encoding anomalies. We should keep the scanner enabled with a smaller buffer instead.</em></p>
+      <p>도윤이 즉석에서 해독했다. “<em>proc_x</em>를 완전히 제거하면 지역 인코딩 이상 징후를 전혀 볼 수 없게 된다. 대신 더 작은 버퍼로 스캐너를 계속 켜 두어야 한다… 선배님, 이거 본사가 스캐너를 어떻게든 살려 두려고 던진 미끼잖아요! 여기서 그냥 ‘No, that is wrong’이라고 쓰면 안 되겠죠?”</p>
+      <p>“당연하지. 반론할 때는 3단 쿠션 공식을 써.” 지혜가 화이트보드에 굵은 글씨로 세 문장 틀을 적었다.</p>
+      <p>1단계 인정: <em>I see your point;</em> 또는 <em>That's a fair concern.</em> — 상대방의 우려 자체는 타당하다고 먼저 받아 준다.</p>
+      <p>2단계 근거 제시: <em>However, the reason I chose X is ...</em> 또는 <em>I'd prefer to keep X because ...</em> — 내가 이 방식을 선택한 객관적 이유를 댄다.</p>
+      <p>3단계 대안·완화책: <em>To mitigate that, we can ...</em> — 우려를 줄일 수 있는 안전한 대안을 제시한다.</p>
+      <p>도윤은 화이트보드를 한 번 훑은 뒤, 본사 리뷰어의 댓글 아래에 차분하고 단단한 영문 반론을 써 내려갔다.</p>
+      <p><em>That's a fair concern. However, the reason I chose read-only pass-through is that any in-line payload scanning violates RFC 2119 MUST NOT header rules and adds latency overhead. To mitigate visibility gaps, we can collect opt-in anonymized metrics in a separate out-of-band service.</em></p>
+      <p>민재가 도윤의 문장을 소리 내어 읽으며 휘파람을 불었다. “와, 완벽하네요. ‘타당한 우려입니다. 다만 읽기 전용 통과를 선택한 이유는 인라인 스캔 자체가 RFC 절대 금지 규칙을 어기고 지연 오버헤드를 만들기 때문입니다. 가시성 공백을 완화하기 위해(mitigate), 별도의 비동기 서비스에서 옵트인 익명 지표만 수집할 수 있습니다.’—이건 본사 리뷰어도 기술적으로 반박할 구멍이 없는데요?”</p>
+      <p>실제로 본사 시니어 리뷰어는 5분이 지나도록 재반박을 달지 못했다. 싱가포르 지사 리드까지 <em>LGTM, agreed with the out-of-band approach.</em>라며 세 번째 승인을 누르려던 바로 그 찰나였다.</p>
+      <p>글로벌 리뷰 보드의 공개 토론 채널에 예상치 못한 붉은 이의 제기 배너가 떴다. 발신인은 마커스 베일도 박성훈 수석도 아닌, 본사 보안팀의 이름 모를 주니어 감사원 이정민 사원이었다. 전 지사가 지켜보는 공개 토론 세션에 그가 띄운 영문 조항은 짧지만 치명적이었다.</p>
+      <p><em>Procedural Objection: Under Global Engineering Handbook Section 4.2, any PR modifying a core relay hot path MUST include an updated README troubleshooting guide and a signed Architecture Design Doc (RFC) listing Goals, Non-goals, and Trade-offs. PR #9045 currently lacks both documents. Requesting immediate merge freeze.</em></p>
+      <p>회의실의 공기가 순식간에 얼어붙었다. 도윤이 눈을 크게 뜨며 중얼거렸다. “절차적 이의 제기… 글로벌 엔지니어링 핸드북 4.2조에 따라 코어 중계기 핫패스를 수정하는 모든 PR은 업데이트된 <em>README</em> 트러블슈팅 가이드와, <em>Goals, Non-goals, Trade-offs</em>가 명시된 서명된 설계 문서(RFC)를 반드시 포함해야 한다… PR #9045는 현재 두 문서가 모두 누락되어 있으므로 즉각 병합 동결을 요청한다!”</p>
+      <p>취리히의 엘레나가 붉은 펜을 책상에 탁 내려놓으며 탄식했다. “젠장, 마커스 쪽이 기술 싸움에서 밀리니까 말단 감사원까지 동원해서 핸드북 4.2조 절차 규정으로 발목을 잡았어! 게다가 저 규정은 실제로 존재하는 공식 조항이라 글로벌 리뷰 보드가 거절할 수가 없어.”</p>
+      <p>아니나 다를까, 3분 뒤 글로벌 리뷰 보드와 아서 첸 감사관의 시스템 봇이 PR #9045 상단에 주황색 자물쇠 아이콘을 걸어 버렸다. <em>Merge Frozen: Pending required README and Design Doc (RFC) submission.</em></p>
+      <p>다 잡았던 머지 승인이 본사 말단 감사원의 절차적 이의 제기 한 방에 동결되어 버린 것이다. 강민재가 허탈한 웃음을 터뜨렸다. “와, 기술적으로는 우리가 완승했는데 서류 두 장 안 붙였다고 골문 앞에서 막혀 버렸네요. 이제 남은 마감 시간 안에 영문 README랑 아키텍처 설계 문서(RFC)를 통째로 써야 한다는 거 아닙니까?”</p>
+      <p>사무실에 다시 고요하고 서늘한 긴장이 감돌았다. 서지혜가 창밖의 밤하늘을 잠시 바라보다가, 차분한 얼굴로 도윤과 민재를 향해 돌아섰다.</p>
+      <p>“오히려 잘됐어. 코드 패치만 조용히 머지됐으면 본사가 나중에 ‘임시 방편’이라며 다시 뒤집으려 들었을 거야. 아예 공식 <em>README</em>와 <em>Design Doc(RFC)</em>을 영문 원문으로 완벽하게 박제해 놓으면, 앞으로 마커스 베일도 그 문서를 함부로 뒤집지 못해.”</p>
+      <p>지혜가 화이트보드를 깨끗이 지우고 새 목차를 적기 시작했다. “자, 이제 결전 직전의 마지막 준비 단계야. 호흡을 가다듬고 차분하게 가자. 내일 아침까지 <em>README &amp; 트러블슈팅 가이드</em>, <em>RFC 설계 문서</em>, 그리고 전 세계 오픈소스 커뮤니티에 도움을 요청할 <em>완벽한 영문 질문</em>까지—바벨의 봉인을 완전히 풀 최종 문서들을 우리 손으로 완성하자고.”</p>
+
+      <details class="study-box">
+        <summary>📘 제21화 핵심 개념 정리 펼치기 (Ch.21 · 코드 리뷰 영작 ② · 칭찬·동의·수정 반영·근거 있는 반론)</summary>
+        <ul>
+          <li><strong>승인·칭찬·동의 표현 (짧고 따뜻하게!)</strong>:
+            <br>• <code>LGTM</code> (Looks Good To Me): 제 눈엔 좋아 보입니다, 승인합니다!
+            <br>• <code>Good catch!</code> / <code>Great catch!</code>: 좋은 지적입니다! (놓친 버그·예외를 잡아 줬을 때)
+            <br>• <code>Makes sense, updated in commit 3a9f.</code>: 타당합니다, 커밋 3a9f에 반영했습니다.
+            <br>• <code>Fixed, thanks for pointing that out.</code>: 수정했습니다, 짚어 주셔서 감사합니다.</li>
+          <li><strong>근거 있는 정중한 반론 3단 쿠션 공식</strong>:
+            <br>① <strong>우려 인정</strong>: <code>I see your point;</code> / <code>That's a fair concern.</code>
+            <br>② <strong>객관적 근거</strong>: <code>However, the reason I chose X is ...</code> / <code>I'd prefer to keep X because ...</code>
+            <br>③ <strong>대안·완화책</strong>: <code>To mitigate that, we can ...</code> (<code>mitigate</code> = 위험·우려를 완화하다)</li>
+          <li><strong>실무 핵심 어휘</strong>: <code>mitigate</code>(완화하다), <code>in-line</code>(처리 경로 도중에 동기적으로 끼어드는), <code>out-of-band</code>(메인 경로 밖에서 비동기·별도로 처리하는), <code>opt-in</code>(사용자 명시적 동의 후 활성화).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 코드 리뷰 답글 &amp; 반론 영작 챌린지 (EP.21)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 2가지 리뷰 상황에 맞는 <strong>자연스러운 영문 답글</strong>을 직접 작성해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① 리뷰어가 널 포인터 버그를 잡아 줬고, 방금 수정해 푸시했을 때 (감사 + 수정 완료)</li>
+            <li>② 리뷰어가 캐시를 끄자고 제안했지만, 지연 시간 때문에 캐시를 유지해야 할 때 (3단 쿠션 반론)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①에 <code>Good catch!</code> + <code>Fixed</code>, ②에 <code>That's a fair concern. However, the reason I chose ...</code> 구조가 들어갔다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+            <pre>① Good catch! I added a null check in the latest commit. Thanks for pointing that out.
+② That's a fair concern. However, the reason I kept the cache is to keep latency under 10ms. To mitigate stale data, we can shorten the TTL to 60 seconds.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제21화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.21 하",
+    "stemHtml": "코드 리뷰에서 리뷰어가 PR을 승인할 때 남기는 가장 흔한 약어 <code>LGTM</code>의 원어 표현은?",
+    "choices": [
+      "Let Git Test Merge",
+      "Looks Good To Me",
+      "Logs Go To Memory",
+      "Limit Global Thread Max"
+    ],
+    "answer": 1,
+    "okMsg": "LGTM = Looks Good To Me('제 눈엔 좋아 보입니다, 승인합니다!')입니다!",
+    "explanationHtml": "<code>LGTM</code>은 코드 리뷰 승인 시 전 세계 개발자가 가장 널리 쓰는 관용 약어입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "리뷰어가 내가 놓친 버그나 엣지 케이스를 정확히 짚어 주었을 때, 기분 좋게 인정하며 쓰는 표현은?",
+    "choices": [
+      "Out of scope!",
+      "Good catch!",
+      "Cannot reproduce!",
+      "Breaking change!"
+    ],
+    "answer": 1,
+    "okMsg": "Good catch!(또는 Great catch!)는 상대방이 빈틈을 잘 잡아 줬을 때 쓰는 최고의 칭찬·인정 표현입니다!",
+    "explanationHtml": "<code>Good catch!</code>는 ‘잘 잡으셨네요!’라는 뜻으로 리뷰어의 예리한 지적을 기분 좋게 인정합니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "다음 리뷰 답글에서 동사 <code>mitigate</code>의 의미로 가장 알맞은 것은?<br><blockquote><code>To mitigate that risk, we added a 60-second TTL.</code></blockquote>",
+    "choices": [
+      "그 위험을 두 배로 증폭시키기 위해",
+      "그 위험을 완화하기(줄이기) 위해",
+      "그 위험을 문서에서 삭제하기 위해",
+      "그 위험을 다른 팀에 떠넘기기 위해"
+    ],
+    "answer": 1,
+    "okMsg": "mitigate는 보안·장애·트레이드오프 논의에서 '위험이나 부작용을 완화하다'를 뜻하는 핵심 동사입니다!",
+    "explanationHtml": "<code>mitigate</code>는 위험·피해·부작용의 강도를 줄이고 완화할 때 자주 쓰입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "상대방의 리뷰 의견이 타당해 그대로 수정 반영했을 때 쓰는 자연스러운 표현은?",
+    "choices": [
+      "Makes sense, updated in the latest commit.",
+      "You are wrong, so I ignored your comment.",
+      "This is deprecated and cannot be fixed.",
+      "Please revert your review comment now."
+    ],
+    "answer": 0,
+    "okMsg": "Makes sense(일리가 있네요/타당합니다) + updated in ~는 수정 반영 보고의 정석 표현입니다!",
+    "explanationHtml": "<code>Makes sense</code>로 동의를 표하고 <code>updated</code> 또는 <code>fixed</code>로 반영 사실을 알리는 것이 모범적입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "다음 중 정중한 코드 리뷰 반론을 시작할 때 쓰는 ‘1단계 우려 인정’ 표현으로 가장 적절한 것은?",
+    "choices": [
+      "That's a fair concern.",
+      "Your idea makes zero sense.",
+      "Stop blocking my pull request.",
+      "Never comment on this file again."
+    ],
+    "answer": 0,
+    "okMsg": "That's a fair concern.(타당한 우려입니다) 또는 I see your point.로 먼저 인정하고 본론을 꺼내는 것이 프로의 화법입니다!",
+    "explanationHtml": "상대방의 관점을 먼저 인정(<code>That's a fair concern</code>)한 뒤 <code>However, ...</code>로 근거를 제시해야 건설적인 합의가 됩니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "다음 리뷰 답글 상황에 알맞은 영어 표현을 순서대로 짝지은 것은?<br><blockquote>ㄱ. PR 검토 완료 및 승인<br>ㄴ. 놓친 엣지 케이스 지적에 감사<br>ㄷ. 설계 선택의 객관적 이유 설명</blockquote>",
+    "choices": [
+      "ㄱ-Good catch!, ㄴ-LGTM!, ㄷ-The reason I chose X is...",
+      "ㄱ-LGTM!, ㄴ-Good catch!, ㄷ-The reason I chose X is...",
+      "ㄱ-LGTM!, ㄴ-The reason I chose X is..., ㄷ-Good catch!",
+      "ㄱ-Makes sense!, ㄴ-LGTM!, ㄷ-Out of scope!"
+    ],
+    "answer": 1,
+    "okMsg": "승인(LGTM!) - 지적 감사(Good catch!) - 선택 근거(The reason I chose X is...)!",
+    "explanationHtml": "각 상황에 맞는 정확한 실무 리뷰 표현의 조합은 2번입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "다음 보기 중 코드 리뷰 답글의 의미 해석이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>Thanks for pointing that out.</code> → 그 점을 짚어 주셔서 감사합니다.<br>ㄴ. <code>I'd prefer to keep X because...</code> → ... 때문에 X를 유지하는 편이 좋겠습니다.<br>ㄷ. <code>out-of-band metrics</code> → 메인 요청 경로를 멈추고 동기적으로 처리하는 지표</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 out-of-band는 메인 경로를 방해하지 않고 별도·비동기 경로로 처리하는 방식입니다!",
+    "explanationHtml": "메인 경로에 직접 끼어드는 것은 <code>in-line</code>, 메인 경로 밖에서 별도로 처리하는 것이 <code>out-of-band</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "다음 두 반론 댓글 중 <strong>글로벌 협업에서 훨씬 건설적이고 설득력 있는</strong> 것은?<br><blockquote>(A) <code>No, removing the cache is a bad idea. Keep it.</code><br>(B) <code>I see your point; however, the reason I kept the cache is to keep latency under 10ms.</code></blockquote>",
+    "choices": [
+      "(A)가 더 짧고 단호하므로 글로벌 협업에서는 항상 (A)를 써야 한다",
+      "(B)가 상대를 존중하며 수치 근거를 제시해 더 설득력 있다",
+      "(A)와 (B) 모두 상대방의 수정 제안을 100% 수용하겠다는 뜻이다",
+      "(B)는 캐시를 즉시 삭제하고 지연 시간을 포기하겠다고 동의하는 표현이다"
+    ],
+    "answer": 1,
+    "okMsg": "단순 거절(A)보다 상대 관점 인정 + 객관적 수치 근거(under 10ms)를 제시한 (B)가 훨씬 프로페셔널합니다!",
+    "explanationHtml": "감정적 거절 대신 <code>I see your point; however, the reason ... is ...</code> 구조로 객관적 근거를 제시하는 것이 정석입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "다음 리뷰 답글의 3단 논리 흐름을 올바르게 분석한 것은?<br><blockquote><code>That's a fair concern. However, the reason I chose read-only pass-through is to comply with RFC 2119. To mitigate visibility gaps, we can add opt-in metrics separately.</code></blockquote>",
+    "choices": [
+      "우려 인정 → RFC 근거 제시 → 옵트인 완화 대안 제시",
+      "상대 의견 전면 부정 → 캐시 삭제 선언 → PR 병합 동결 요청",
+      "치명적 버그 인정 → 커밋 되돌리기 약속 → 임시 우회책 삭제",
+      "사소한 스타일 제안(Nit) → 변수명 변경 → 즉시 승인(LGTM)"
+    ],
+    "answer": 0,
+    "okMsg": "1단계 우려 인정(fair concern) → 2단계 객관적 근거(comply with RFC) → 3단계 완화 대안(mitigate ~ separately)!",
+    "explanationHtml": "전형적인 3단 쿠션 반론 공식(인정 → 근거 → 완화책)이 완벽하게 적용된 모범 답글입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "다음 상황에서 <code>opt-in</code> 방식으로 기능을 설계한다는 것의 정확한 의미는?<br><blockquote><code>Telemetry collection must be strictly opt-in rather than enabled by default.</code></blockquote>",
+    "choices": [
+      "기본으로 켜 두되 사용자가 원하면 수동으로 끌 수 있게 한다",
+      "기본은 꺼져 있으며 사용자가 명시적으로 동의·선택한 경우에만 켠다",
+      "사용자의 동의와 무관하게 모든 지사 서버에 강제로 활성화한다",
+      "테스트 환경에서는 켜고 운영 환경에서는 영구적으로 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "opt-in은 기본 OFF 상태에서 사용자가 직접 동의해 켜는 방식, opt-out은 기본 ON에서 직접 끄는 방식입니다!",
+    "explanationHtml": "<code>opt-in</code>(자발적 참여·동의 시 활성화) vs <code>opt-out</code>(기본 활성화, 거부 시 비활성화)은 보안·프라이버시 문서의 필수 어휘입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

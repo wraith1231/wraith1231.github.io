@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제3화. 주어가 사라진 로그 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="3">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 번역기가 지운 동사들 · EP.03</div>
+      <h1>제3화. 주어가 사라진 로그</h1>
+      <p class="ep-sub">Ch.03 · 수동태 독해 · 행위자 없는 기술 문장 해부</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 아홉 시 정각, 서울 지사 42층 소회의실의 대형 월 스크린이 켜졌다. 테이블 맞은편에는 최현우 대리가 정갈하게 노트북을 펼쳐 두고 있었고, 화면 중앙에는 취리히 본사 글로벌 보안·번역망 총괄 이사 마커스 베일의 얼굴이 선명하게 떠올랐다. 화면 오른쪽 작은 창에는 국제 오픈소스 표준화 기구 외부 감사관 아서 첸이 헐렁한 카디건 차림으로 턱을 괸 채 앉아 있었다. 아서 첸은 하품을 참는 듯 눈을 천천히 깜박였다.</p>
+      <p>“반갑습니다, 서울 지사 여러분. 밤새 고생이 많으셨습니다.” 마커스 베일의 목소리는 뜻밖에도 부드럽고 예의 바랐다. “서지혜 아키텍트님, 그리고 한도윤 개발자님. 이번 일은 누구를 문책하려는 자리가 아닙니다. 글로벌 클라우드 연합의 안전 원칙을 지키기 위한 사실 확인일 뿐이죠.”</p>
+      <p>한도윤은 테이블 아래에서 무릎에 얹은 손끝을 꾹 눌렀다. 최현우가 날카롭게 몰아붙일 줄 알았는데, 정작 본사 총괄 이사는 다정하게 이름을 불러 주며 원칙을 말하고 있었다. 오히려 그 침착함이 등줄기를 서늘하게 만들었다.</p>
+      <p>“사실 확인부터 하죠, 마커스.” 화면 속 아서 첸이 귀찮다는 듯 손가락을 한 번 까딱했다. “어젯밤 스테이징 브리지에서 이상 패킷이 내 감사 큐로 쏟아져 들어와서 내가 버퍼를 잠갔소. 덕분에 서류 작업이 산더미처럼 늘었지. 핵심만 묻겠소. 본사 보안국이 보낸 요약 보고서에는 ‘서울 지사 주니어가 토큰 버퍼를 수정했다’고 되어 있는데, 내가 열어 본 원문 시스템 로그는 이렇게 적혀 있더군.”</p>
+      <p>아서 첸이 화면 공유를 띄웠다. 하얀 배경 위에 영문 로그 네 줄이 선명하게 박혀 있었다.</p>
+      <p><em>1. The audit buffer is initialized at boot time.</em></p>
+      <p><em>2. The session token was modified before verification.</em></p>
+      <p><em>3. Sensitive keys must not be logged in plain text.</em></p>
+      <p><em>4. The routing table has been altered since 00:01:30.</em></p>
+      <p>최현우가 미소를 유지한 채 끼어들었다. “감사관님, 2번 문장을 보십시오. ‘세션 토큰이 검증 전에 수정되었다’입니다. 그 시각에 서울 지사에서 패치를 올린 사람은 한도윤 씨뿐입니다. 그러니 수정한 주체도 당연히—”</p>
+      <p>“잠깐만요, 최 대리님.” 서지혜가 의자를 앞으로 당기며 단호하게 말을 끊었다. “방금 대리님이 ‘당연히’라고 붙인 그 주어는, 원문 로그 어디에도 없는데요?”</p>
+      <p>회의실 공기가 미세하게 흔들렸다. 지혜가 도윤 쪽으로 고개를 살짝 돌리며 눈짓했다. 새벽 내내 화이트보드 앞에서 연습한 바로 그 구문이었다. 도윤은 마른침을 삼키고 화면의 2번 문장을 똑바로 가리켰다.</p>
+      <p>“2번 문장은 <em>The session token was modified before verification.</em> 입니다. 동사가 그냥 modified가 아니라 be동사 더하기 과거분사, 즉 was modified—수동태로 쓰여 있습니다. 그리고 문장 끝에 행위자를 밝히는 by 누구누구가 아예 빠져 있습니다.”</p>
+      <p>도윤의 목소리가 처음에는 살짝 떨렸지만, 문장 구조를 짚어 내려가자 점차 또렷해졌다. “기술 영어와 시스템 로그는 ‘누가 했는지’보다 ‘어떤 데이터가 어떤 처리를 당했는지’를 주인공으로 세우기 때문에 수동태를 씁니다. 토큰이 검증 전에 수정되었다는 사실만 기록되어 있을 뿐, 제 패치가 수정했다는 말은 한 글자도 없습니다.”</p>
+      <p>마커스 베일의 눈동자가 흥미롭다는 듯 살짝 커졌다. “오, 한도윤 씨. 토익 점수가 500점대라고 인사 기록에서 봤는데, 원문 구문을 아주 정확하게 짚으시는군요. 맞습니다. 저는 거짓말을 하지 않습니다. 2번 로그 자체에는 행위자가 적혀 있지 않아요.”</p>
+      <p>도윤이 잠깐 숨을 돌리려는 순간, 마커스가 부드럽게 다음 카드를 꺼냈다. “하지만 1번과 3번, 그리고 4번까지 함께 보셔야죠. 1번, <em>The audit buffer is initialized at boot time.</em> 버퍼는 부팅 시 초기화됩니다. 현재 수동태죠—시스템의 기본 규칙입니다. 그리고 3번, <em>Sensitive keys must not be logged in plain text.</em> 민감한 키는 평문으로 기록되어서는 안 됩니다. 조동사 더하기 be 더하기 과거분사, 즉 금지 의무의 수동태죠.”</p>
+      <p>마커스의 손가락이 4번 줄을 가리켰다. “문제는 4번입니다. <em>The routing table has been altered since 00:01:30.</em>”</p>
+      <p>도윤의 눈이 커졌다. 어제 새벽 지혜에게 배운 현재완료에, 오늘 배운 수동태가 합쳐진 형태였다. <em>has been altered!</em></p>
+      <p>“현재완료 수동태군요.” 취리히의 다른 회의실 창에서 지켜보던 엘레나 로스가 마이크를 켜며 차갑게 말을 얹었다. “has been 더하기 과거분사—과거에 변조되었고, 지금 이 순간까지도 변조된 상태로 남아 있다는 뜻이죠. 마커스, 시간 좀 똑바로 봐요. since 00:01:30. 도윤 씨의 정산 패치가 배포된 건 00시 01분 47초예요. 패치가 올라가기 17초 전에 라우팅 테이블이 이미 변조되어 있었다고요!”</p>
+      <p>최현우의 눈썹이 아주 잠깐 꿈틀했다. 하지만 마커스 베일은 표정 하나 흐트러지지 않은 채 고개를 끄덕였다. “엘레나, 여전히 날카롭군. 17초의 선행 변조가 있었다는 점은 나도 인정해. 하지만 그게 오히려 내 원칙을 증명해 주지 않나? 서울 지사에는 영문 원문 스펙을 실시간으로 정밀 검증할 인력이 부족했고, 그 틈에 알 수 없는 경로로 라우팅 테이블이 건드려졌어. 그래서 본사가 바벨-링크 번역망과 중앙 권한 통제를 강화하려는 거야. 주니어를 보호하기 위해서라도 말이야.”</p>
+      <p>거짓말은 단 한 마디도 없었다. 그런데도 논리의 칼끝이 순식간에 다시 서울 지사의 목덜미로 돌아왔다. 도윤은 속으로 혀를 내둘렀다. 마커스 베일은 억지를 부리는 사람이 아니었다. 원문 수동태에 행위자(by)가 없다는 사실마저 인정하면서, 그 ‘알 수 없는 행위자’의 공백을 곧장 중앙 통제의 명분으로 뒤집어 버리는 치밀한 전략가였다.</p>
+      <p>그때 화면 오른쪽의 아서 첸이 턱을 괴고 있던 손을 내려놓으며 안경을 밀어 올렸다.</p>
+      <p>“두 분 다 말은 그럴듯하군. 그런데 내가 제일 싫어하는 게 뭔지 아시오? ‘누가 했는지 모른다’는 보고서를 두 번 쓰는 거요.” 아서 첸이 키보드를 두 번 두드리자, 화면 아래쪽에 숨겨져 있던 다섯 번째 로그 한 줄이 펼쳐졌다.</p>
+      <p><em>The filter rule was updated by Babel-Link Core Service at 00:01:28.</em></p>
+      <p>회의실에 짧은 정적이 떨어졌다. 최현우의 얼굴에서 처음으로 미소가 싹 사라졌다.</p>
+      <p>“어…?” 도윤이 숨을 들이켰다. “저기 끝에… by가 붙어 있어요! <em>was updated by Babel-Link Core Service!</em> 00시 01분 28초에 바벨-링크 코어 서비스에 의해 필터 규칙이 업데이트되었다고 적혀 있잖아요!”</p>
+      <p>“그렇지.” 지혜가 팔짱을 낀 채 최현우를 정면으로 바라보았다. “기술 문서와 로그에서 평소에는 by를 생략하지만, 책임을 명확히 남겨야 하는 핵심 주체가 있을 때는 반드시 by 뒤에 행위자를 붙여. 00시 01분 28초에 바벨-링크 코어 서비스가 필터 규칙을 바꿨고, 딱 2초 뒤인 30초에 라우팅 테이블이 변조됐어. 도윤 씨 패치가 올라가기 19초 전이야.”</p>
+      <p>마커스 베일의 눈빛이 잠시 깊어졌다. 그는 변명하지 않았다. 대신 깔끔하게 고개를 숙였다. “흥미로운 로그군요, 감사관님. 00시 01분 28초의 자동 필터 업데이트는 본사 번역망의 정기 보안 패치였습니다. 하지만 그 패치가 라우팅 테이블 변조와 인과관계가 있는지는 별도 검증이 필요합니다. 바벨-링크 패킷이 어떤 경로를 거쳐 서울 지사로 전달됐는지, 전송 경로 전체를 추적해 보셔야 할 겁니다.”</p>
+      <p>“귀찮게 됐군.” 아서 첸이 한숨을 길게 내쉬며 메모장에 뭔가를 끄적였다. “서울 지사 원문 권한 동결은 일단 48시간으로 줄이겠소. 대신 그 안에 양쪽 다 패킷이 어떤 경로로 오갔는지 정확한 기술 증빙을 제출하시오. 난 바벨-링크 요약본은 안 읽소. 영어 원문만 보내시오.”</p>
+      <p>화상 회의 창이 꺼지자, 최현우가 노트북을 닫으며 도윤을 한 번 힐끗 쳐다보았다. “한도윤 씨, 수동태 공부는 제법 하셨나 보네요. 하지만 48시간 뒤에는 행위자가 정말 본사인지, 아니면 서울 지사 내부의 누군가인지 똑똑히 드러날 겁니다.”</p>
+      <p>최현우가 회의실을 빠져나가자, 도윤은 그제야 참았던 숨을 길게 토해 냈다. 손바닥이 흥건히 젖어 있었지만, 가슴 한편에서는 묘한 쾌감이 끓어올랐다. 토익 515점짜리 주니어가 본사 총괄 이사와 감사관 앞에서 영어 원문 수동태 한 줄로 첫 방어전을 버텨 낸 것이다.</p>
+      <p>“잘 버텼어, 도윤아.” 지혜가 엄지를 치켜세웠다. “아까 마커스가 마지막에 던진 말 들었지? 패킷이 어떤 경로를 거쳐 전달됐는지 추적하라고. 다음 싸움은 전치사야. in, on, to, from, by, via, within—패킷이 서버 안으로 들어갔는지, 경유했는지, 제한 시간 안에 도착했는지, 전치사 한 글자가 사건의 경로를 통째로 바꿀 거거든.”</p>
+      <p>그때 복도 끝에서 기다리던 강민재가 문을 살짝 열고 고개를 들이밀었다. 그의 손에는 밤새 캡처한 네트워크 패킷 덤프 출력물이 들려 있었다. “선배님, 도윤 씨… 방금 취리히 엘레나 씨한테서 연락 왔어요. 아서 첸 감사관이 아무도 몰래 독자적으로 돌리던 오픈소스 검증 툴에서 이상한 걸 하나 찾아냈대요.”</p>
+      <p>도윤이 눈을 반짝이며 자리에서 일어났다. “아서 첸 감사관이요? 뭘 찾아냈답니까?”</p>
+      <p>“바벨-링크 번역 패킷이 서울로 올 때, 공식 API 경로가 아니라 어딘가 낯선 프록시를 ‘경유해서’—via로 찍혀 들어온 흔적이 있대요. 당장 자리로 가서 원문 패킷 헤더부터 뜯어봅시다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제3화 핵심 개념 정리 펼치기 (Ch.03 · 수동태 독해 · 행위자 없는 기술 문장 해부)</summary>
+        <ul>
+          <li><strong>기술 영어에서 수동태(<code>be + p.p.</code>)가 압도적으로 많은 이유</strong>: 행위자(개발자/사용자)보다 <strong>처리 대상(데이터·버퍼·토큰·메모리)</strong>이 주인공이기 때문. 행위자가 뻔하거나 중요하지 않으면 <code>by ~</code>를 생략한다.</li>
+          <li><strong>실무 수동태 4대 패턴</strong>:
+            <br>① <strong>현재 수동태</strong> (<code>is/are + p.p.</code>): 시스템 기본 동작. <em>The buffer <strong>is initialized</strong> at boot time.</em> (버퍼가 부팅 시 초기화된다.)
+            <br>② <strong>과거 수동태</strong> (<code>was/were + p.p.</code>): 과거 로그 기록. <em>The token <strong>was modified</strong> before verification.</em> (토큰이 검증 전에 수정되었다.)
+            <br>③ <strong>조동사 + 수동태</strong> (<code>must/should/can + be + p.p.</code>): 스펙 규칙·의무·금지. <em>Sensitive keys <strong>must not be logged</strong>.</em> (민감 키는 로그에 기록되어서는 안 된다.)
+            <br>④ <strong>현재완료 수동태</strong> (<code>has/have been + p.p.</code>): 과거에 처리되어 지금도 그 상태임. <em>The table <strong>has been altered</strong>.</em> (테이블이 변조되어 지금도 변조된 상태다.)</li>
+          <li><strong>행위자 <code>by</code>가 살아 있는 경우</strong>: 책임 주체나 원인을 명확히 밝혀야 할 때 등장한다. <em>The rule was updated <strong>by Babel-Link Core Service</strong>.</em></li>
+          <li><strong>능동 vs 수동 주의</strong>: <code>The server rejected the request.</code>(서버가 요청을 거절했다 — 능동) vs <code>The request was rejected.</code>(요청이 거절되었다 — 수동). <code>be</code>동사 유무를 반드시 확인하자!</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 독해·수동태 전환 챌린지 (EP.03)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 수동태 기술 문장을 해석하고, 3번 능동태 문장을 행위자 없는 기술 문서식 <strong>수동태</strong>로 바꿔 써 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>Allocated memory must be freed after use.</code> (해석하기)</li>
+            <li>② <code>The configuration file has been encrypted by the admin.</code> (해석하기)</li>
+            <li>③ <code>The system drops invalid packets automatically.</code> → <code>Invalid packets ...</code> (수동태 전환)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①=의무 수동태(~되어야 한다), ②=현재완료 수동태+행위자(by), ③=<code>Invalid packets are dropped automatically.</code>로 쓰면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 할당된 메모리는 사용 후 반드시 해제되어야 한다.
+② 설정 파일이 관리자에 의해 암호화되었다(지금도 암호화된 상태다).
+③ Invalid packets are dropped automatically.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제3화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.03 하",
+    "stemHtml": "영문 기술 문서나 시스템 로그에서 <code>by ~</code> 없는 <strong>수동태</strong>가 자주 쓰이는 가장 큰 이유는?",
+    "choices": [
+      "영어 문법상 주어가 사물일 때는 능동태를 쓸 수 없기 때문이다",
+      "행위자보다 처리 대상인 데이터나 시스템 상태가 더 중요하기 때문이다",
+      "수동태를 쓰면 문장의 길이가 항상 절반 이하로 줄어들기 때문이다",
+      "컴퓨터 로그에는 과거시제 동사를 직접 표기할 수 없기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "기술 문서에서는 '누가 했는가'보다 '어떤 객체·데이터가 어떻게 처리되는가'가 핵심입니다!",
+    "explanationHtml": "기술 영어에서는 행위자가 뻔하거나 중요하지 않은 경우가 많아 처리 대상(버퍼, 메모리, 토큰 등)을 주어로 세우는 수동태를 선호합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 문장의 가장 자연스러운 해석은?<br><blockquote><code>Allocated memory must be freed after use.</code></blockquote>",
+    "choices": [
+      "할당된 메모리는 사용 후 반드시 해제되어야 한다",
+      "할당된 메모리가 스스로 다른 프로세스를 해제했다",
+      "사용자는 메모리 할당 전 반드시 버퍼를 잠가야 한다",
+      "할당된 메모리는 사용 후에도 자동으로 유지된다"
+    ],
+    "answer": 0,
+    "okMsg": "must be + 과거분사(freed)는 '~되어야 한다'라는 의무 수동태입니다!",
+    "explanationHtml": "<code>must be freed</code>는 조동사 + 수동태 구조로 ‘반드시 해제되어야 한다’는 스펙 의무를 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 중 <strong>현재완료 수동태(<code>has/have been + p.p.</code>)</strong>가 올바르게 쓰인 문장은?",
+    "choices": [
+      "The token was modified at midnight.",
+      "The routing table has been altered.",
+      "The server has altered the routing table.",
+      "The routing table is altering right now."
+    ],
+    "answer": 1,
+    "okMsg": "has been + altered(과거분사)가 현재완료 수동태입니다!",
+    "explanationHtml": "<code>has been altered</code>가 현재완료 수동태입니다. 3번 <code>has altered</code>는 현재완료 능동태입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 로그 문장에서 <strong>행위자(동작을 수행한 주체)</strong>는 무엇인가?<br><blockquote><code>The filter rule was updated by Babel-Link Core Service at 00:01:28.</code></blockquote>",
+    "choices": [
+      "The filter rule",
+      "was updated",
+      "Babel-Link Core Service",
+      "00:01:28"
+    ],
+    "answer": 2,
+    "okMsg": "수동태 문장에서 실제 동작을 수행한 주체는 전치사 by 뒤에 위치합니다!",
+    "explanationHtml": "<code>The filter rule</code>은 업데이트를 당한 대상이고, 실제 업데이트를 수행한 행위자는 <code>by</code> 뒤의 <code>Babel-Link Core Service</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 중 <strong>수동태가 아닌(능동태)</strong> 문장은?",
+    "choices": [
+      "The request was rejected.",
+      "Sensitive keys must not be logged.",
+      "The audit buffer is initialized at startup.",
+      "The server rejected the invalid request."
+    ],
+    "answer": 3,
+    "okMsg": "The server rejected ~는 be동사 없이 동사 과거형만 쓰인 능동태입니다!",
+    "explanationHtml": "수동태는 반드시 <code>be + 과거분사</code> 형태를 갖습니다. 4번은 <code>be</code>동사가 없는 과거 능동태입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 수동태 형태와 그 의미/용도를 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>is initialized</code> — (가)<br>ㄴ. <code>has been altered</code> — (나)<br>ㄷ. <code>must not be logged</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-금지 규칙, ㄴ-현재 상태 유지, ㄷ-상시 동작",
+      "ㄱ-상시 동작, ㄴ-금지 규칙, ㄷ-현재 상태 유지",
+      "ㄱ-상시 동작, ㄴ-현재 상태 유지, ㄷ-금지 규칙",
+      "ㄱ-현재 상태 유지, ㄴ-상시 동작, ㄷ-금지 규칙"
+    ],
+    "answer": 2,
+    "okMsg": "현재 수동태(상시 동작) - 현재완료 수동태(변조되어 지금도 그 상태) - must not be p.p.(금지 규칙)!",
+    "explanationHtml": "ㄱ은 상시 동작(현재 수동), ㄴ은 과거에 변조되어 현재까지 유지되는 상태(현재완료 수동), ㄷ은 금지 의무(조동사 수동)입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "능동태 문장 <code>The parser ignores empty lines.</code>를 기술 문서 스타일의 <strong>수동태</strong>로 바르게 전환한 것은?",
+    "choices": [
+      "Empty lines are ignored by the parser.",
+      "Empty lines ignored the parser.",
+      "Empty lines were ignoring by the parser.",
+      "Empty lines have ignoring the parser."
+    ],
+    "answer": 0,
+    "okMsg": "목적어(Empty lines)가 복수이고 현재시제이므로 are + ignored가 됩니다!",
+    "explanationHtml": "현재시제 + 복수 주어(<code>Empty lines</code>)이므로 <code>are ignored</code>로 전환해야 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 보기 중 문법과 해석이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>The file was deleted.</code> → 그 파일이 삭제되었다.<br>ㄴ. <code>The file deleted.</code> → 그 파일이 삭제되었다.<br>ㄷ. <code>The cache can be cleared manually.</code> → 캐시는 수동으로 비워질 수 있다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄴ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ이 참! ㄴ처럼 be동사를 빼면 '파일이 (무언가를) 삭제했다'는 어색한 능동태가 됩니다!",
+    "explanationHtml": "<code>delete</code>는 목적어가 필요한 타동사이므로 사물(<code>The file</code>)이 주어일 때는 <code>was deleted</code>처럼 수동태로 써야 합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 보안 감사 로그 문장에는 수동태 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>All user passwords must encrypted before they are stored in the database.</code></blockquote>",
+    "choices": [
+      "must encrypted를 must be encrypted로 고친다",
+      "are stored를 storing으로 고쳐 능동태로 바꾼다",
+      "before를 by로 바꾸어 행위자를 명시한다",
+      "All user passwords를 단수형으로 바꾸고 must를 삭제한다"
+    ],
+    "answer": 0,
+    "okMsg": "조동사(must) 뒤에 수동태를 만들 때는 반드시 be를 넣어 must be + p.p. 형태로 써야 합니다!",
+    "explanationHtml": "조동사 뒤에는 동사원형이 와야 하므로 수동태는 <code>must be encrypted</code>가 되어야 합니다. <code>be</code>를 빠뜨리는 것은 토익 500대 영작의 대표적 실수입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 두 문장을 비교했을 때, 장애 조사 보고서에서 <strong>(B) 문장이 (A)보다 더 강력한 증거가 되는 이유</strong>는?<br><blockquote>(A) <code>The routing table was altered at 00:01:30.</code><br>(B) <code>The routing table has been altered by an external proxy since 00:01:30.</code></blockquote>",
+    "choices": [
+      "(B)는 변조가 이미 자동 복구되어 현재는 안전함을 보장하기 때문이다",
+      "(B)는 변조 주체(by ~)와 현재까지 변조 상태가 지속됨을 함께 명시하기 때문이다",
+      "(B)는 수동태가 아닌 능동태로 쓰여 문장 길이가 훨씬 간결하기 때문이다",
+      "(A)는 과거 시점을 알 수 없지만 (B)는 미래의 예정된 패치를 설명하기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "현재완료 수동태(has been altered)로 현재 지속 상태를, by an external proxy로 행위자까지 특정했기 때문입니다!",
+    "explanationHtml": "(A)는 과거 사건 기록만 남기지만, (B)는 <code>has been altered</code>(지금도 변조 상태)와 <code>by an external proxy</code>(행위자 명시)를 동시에 전달합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

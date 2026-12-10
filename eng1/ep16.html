@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제16화. 원문 API 명세서 해부 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="16">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 에러와 어휘의 심연 · EP.16</div>
+      <h1>제16화. 원문 API 명세서 해부</h1>
+      <p class="ep-sub">Ch.16 · 공식 문서 &amp; API 레퍼런스 실전 독해 · Parameters / Returns / Throws / Breaking change</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 세 시 이십 분, 글로벌 공용 저장소의 PR #4821 댓글창은 그야말로 아수라장이 되어 있었다. 서울 지사 정산 2팀의 박 대리가 ‘2차 청문회 때문에 구형 함수를 빨리 갈아 끼워야 한다’며 서둘러 올린 <em>parseHeaderV2()</em> 교체 패치가 발단이었다. 테스트가 실패하자 박 대리는 본사 API에 버그가 있다고 공개 댓글을 달았고, 그 아래에 본사 박성훈 수석이 차갑게 영문 API 레퍼런스 원문 전체를 복사해 붙여 넣어 버린 것이다.</p>
+      <p>한도윤과 서지혜, 강민재가 나란히 모니터 앞에 모여 앉아 그 API 명세서 블록을 들여다보았다.</p>
+      <p><em>Function: parseHeaderV2(rawBytes, strictMode = true)</em></p>
+      <p><em>Parameters: rawBytes (Buffer, required) — raw input packet. strictMode (boolean, optional, default: true) — enforces strict checksum validation.</em></p>
+      <p><em>Returns: ParsedHeader object if valid; returns null only when strictMode is false.</em></p>
+      <p><em>Throws: ChecksumMismatchError if strictMode is true and verification fails.</em></p>
+      <p><em>Warning: Breaking change in v2.0 — Unlike v1, this method no longer silently returns null on checksum failure by default.</em></p>
+      <p><em>Note: This function is pure and has no side effects on the input buffer.</em></p>
+      <p>도윤이 명세서를 끝까지 읽어 내려가자마자 탄식을 내뱉었다. “어휴… 박 대리님이 <em>Warning: Breaking change</em>랑 <em>Throws</em>를 아예 안 읽으셨네요!”</p>
+      <p>“정확히 짚었어.” 서지혜가 이마를 짚으며 한숨을 쉬었다. “토익 500점대 개발자들이 영문 공식 API 문서를 열면, 맨 위 함수 이름이랑 예제 코드 딱 두 줄만 복사해서 붙여 넣고 밑에 있는 <em>Parameters</em>, <em>Returns</em>, <em>Throws</em>, <em>Breaking change</em>는 싹 건너뛰어 버리거든. 그런데 실무에서 사고가 나는 건 언제나 그 아래 네 칸이야.”</p>
+      <p>지혜가 화면의 각 섹션 제목을 손가락으로 하나씩 짚어 나갔다.</p>
+      <p>“먼저 <em>Parameters</em> 칸을 봐. 여긴 입력값 명세야. <em>required</em>는 필수 인자, <em>optional</em>은 생략 가능한 선택 인자, <em>default: true</em>는 생략했을 때 자동으로 들어가는 기본값이지. 박 대리는 두 번째 인자 <em>strictMode</em>를 생략하고 호출했어. 그러면 기본값이 <em>true</em>가 들어간다는 뜻이야.”</p>
+      <p>도윤이 고개를 끄덕이며 곧바로 다음 칸을 읽었다. “그리고 <em>Returns</em>랑 <em>Throws</em>가 한 쌍이네요! <em>Returns</em>는 반환값—유효하면 <em>ParsedHeader</em> 객체를 반환하고, <em>strictMode</em>가 <em>false</em>일 때만 <em>null</em>을 반환한다. 반면에 <em>Throws</em>—파이썬 문서에서는 <em>Raises</em>라고 쓰죠?—<em>strictMode</em>가 <em>true</em>이고 검증에 실패하면 <em>null</em> 대신 <em>ChecksumMismatchError</em> 예외를 던진다!”</p>
+      <p>강민재가 혀를 찼다. “아, v1에서는 실패하면 그냥 조용히 <em>null</em>을 돌려줬는데, v2에서는 기본값으로 예외를 터뜨리게 바뀐 거네요! 그러니까 박 대리님이 옛날 방식대로 <em>if (result == null)</em>만 짜 놓고 <em>try-catch</em>를 안 감싸서 테스트가 뻗어 버린 건데—그걸 본사 API 버그라고 공개 리뷰에서 따졌으니…”</p>
+      <p>“제일 치명적인 건 저 <em>Breaking change</em>라는 두 단어야.” 지혜가 붉은 경고 줄을 가리켰다. “공식 문서와 릴리스 노트에서 <em>Breaking change</em>는 ‘하위 호환성을 깨뜨리는 변경’을 뜻해. 즉, 버전을 올리면 기존 코드가 반드시 깨지니까 호출 방식을 꼭 고쳐야 한다는 최상위 경보지. 그 아래 <em>Note</em>에 있는 <em>no side effects</em>는 ‘입력 버퍼나 외부 상태를 몰래 바꾸지 않는 순수 함수’라는 뜻의 참고 사항이고.”</p>
+      <p>그때 취리히의 엘레나 로스가 음성 채널로 다급하게 들어왔다. “지혜, 도윤 씨! 지금 PR #4821 댓글창에 최현우 대리가 아서 첸 감사관을 직접 태그해 버렸어! 전 지사 개발자들이 다 보는 앞에서 ‘서울 지사는 원문 권한을 돌려줘도 공식 API 레퍼런스의 <em>Breaking change</em>와 <em>Throws</em>조차 못 읽어 스펙 충돌을 일으킨다’고 대대적으로 공론화하고 있어!”</p>
+      <p>화면을 새로고침하자, 최현우 대리의 매끄러운 영문 댓글이 맨 아래에 박혀 있었다. <em>This public review clash clearly demonstrates why unguided raw-spec access introduces operational risk.</em></p>
+      <p>도윤이 주먹을 불끈 쥐었다. “지도 없는 원문 접근이 운영 리스크를 초래한다는 걸 이 공개 리뷰 충돌이 명확히 보여 준다… 완전 우리 발목을 잡으려고 벼르고 있었네요!”</p>
+      <p>도윤은 망설이지 않고 PR #4821 댓글창에 정중한 영문 수습 댓글을 직접 작성해 올렸다. 박 대리의 실수를 솔직히 인정하고, <em>strictMode</em> 기본값 변경과 예외 처리 누락을 즉시 수정하겠다는 짧은 기술 확인서였다. 하지만 이미 엎질러진 물이었다.</p>
+      <p>십 분 뒤, 공식 감사 채널에 본사 글로벌 보안 총괄 이사 마커스 베일의 공식 서한이 올라왔다. 이번에는 최현우나 박성훈이 아닌, 마커스 베일 본인이 직접 서명한 문건이었다.</p>
+      <p><em>Subject: Request for Expedited Audit Deadline and Mandatory Governance Review</em></p>
+      <p><em>To External Auditor Arthur Chen: Given the repeated deprecation neglect in Session 2 and today's public API specification clash on PR #4821, HQ formally requests shortening the remaining audit window to 24 hours.</em></p>
+      <p>도윤이 숨을 삼키며 문장을 끊어 읽었다. “<em>Given the repeated deprecation neglect</em> — 2차 세션의 반복된 폐기 경고 방치와 오늘 PR #4821의 공개 API 스펙 충돌을 고려하여, 본사는 남은 감사 기한을 24시간으로 단축할 것을 공식 요청한다!”</p>
+      <p>민재의 어깨가 푹 꺼졌다. “어제 1차 청문회 때는 우리가 이겼는데, 오늘 2차 청문회에 이어 박 대리님 PR 스펙 충돌까지 겹치니까 판이 완전히 본사 쪽으로 기울어 버렸네요. 이제 남은 시간이 24시간으로 줄어들면 어떡합니까?”</p>
+      <p>취리히의 엘레나가 냉소적이지만 단단한 어조로 답했다. “아니, 아직 아서 첸이 데드라인 단축을 최종 승인한 건 아니야. 마커스가 압박을 걸긴 했지만, 우리도 아까 찾아낸 <em>O(n squared)</em> 타임아웃 프로파일링과 <em>proc_x</em> 프로젝트 링구아 수확 증거를 가지고 있잖아.”</p>
+      <p>“맞아.” 서지혜가 자리에서 일어나며 도윤과 민재를 똑바로 바라보았다. “지금까지는 우리가 남이 써 놓은 영어 원문을 ‘읽고 방어하는’ 싸움이었어. 5형식, 시제, 수동태, 전치사, 조동사, 관계절, 분사구문, 조건·인과·비교·부정, 그리고 네이밍, 스택트레이스, 복잡도, 공학 어휘, API 명세서까지—이제 너희는 원문을 못 읽어서 당하는 주니어가 아니야.”</p>
+      <p>지혜가 화이트보드에 커다란 화살표를 그려 넣었다. 왼쪽에는 ‘독해(Reading)’, 오른쪽에는 ‘실전 영작(Writing)’.</p>
+      <p>“마커스가 24시간 데드라인을 들이밀며 우리를 압박한다면, 이제는 우리가 직접 영문 Git 커밋 메시지, 재현 가능한 버그 리포트, 완벽한 PR 설명서, 그리고 날카롭지만 프로페셔널한 코드 리뷰를 직접 써서 글로벌 저장소 한복판에 쏘아 올려야 해. 말로만 싸우는 게 아니라, 전 세계 개발자들이 고개를 끄덕일 수밖에 없는 ‘원문 패치’로 반격하는 거야.”</p>
+      <p>도윤은 손끝의 떨림이 사라진 것을 느꼈다. 토익 515점으로 시작했던 그가 이제는 직접 영문 커밋과 PR을 작성해 본사 총괄 이사의 데드라인 압박에 맞서야 할 시간이었다.</p>
+      <p>“하겠습니다, 선배님. 50자짜리 Git 커밋 메시지 한 줄부터 제대로 써서 9번 중계기의 거짓말을 코드로 박제해 버리죠.”</p>
+
+      <details class="study-box">
+        <summary>📘 제16화 핵심 개념 정리 펼치기 (Ch.16 · 공식 문서 &amp; API 레퍼런스 실전 독해 · Parameters / Returns / Throws / Breaking change)</summary>
+        <ul>
+          <li><strong>API 레퍼런스 7대 핵심 섹션 해부</strong>:
+            <br>• <code>Parameters</code>: 입력 인자 목록 — <code>required</code>(필수) vs <code>optional</code>(선택), <code>default</code>(기본값), <code>type</code>(자료형).
+            <br>• <code>Returns</code>: 정상 실행 시 반환값의 타입과 예외적 반환(<code>null</code>, 빈 배열 등) 조건.
+            <br>• <code>Throws / Raises</code>: 예외(에러)가 발생하는 조건과 예외 클래스명.
+            <br>• <code>Breaking change</code>: <strong>하위 호환성을 깨뜨리는 변경</strong> — 업그레이드 시 기존 호출 코드 수정이 필수!
+            <br>• <code>Warning / Caution</code>: 데이터 손실·보안 취약점 등 반드시 주의해야 할 위험 경고.
+            <br>• <code>Note</code>: 구현 세부 특성이나 참고 사항 (예: <code>no side effects</code> = 외부 상태를 변경하지 않는 순수 함수).
+            <br>• <code>Deprecated</code>: 폐기 예정 기능 및 권장 대체 함수(<code>Use X instead</code>).</li>
+          <li><strong>실무 핵심 어휘</strong>: <code>side effects</code>(부수 효과), <code>pure function</code>(순수 함수), <code>silently</code>(예외를 던지지 않고 조용히), <code>by default</code>(기본 설정으로), <code>backward compatibility</code>(하위 호환성).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 API 명세서 3초 스캔 챌린지 (EP.16)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 영문 API 명세를 읽고 <strong>① 필수 인자 ② 기본값 ③ 에러 발생 조건 ④ 하위 호환성 여부</strong>를 답해 보세요.</p>
+          <ul class="practice-box-list">
+            <li><code>deleteUser(userId, hardDelete = false)</code></li>
+            <li><code>Parameters: userId (string, required), hardDelete (boolean, optional, default: false)</code></li>
+            <li><code>Throws: NotFoundError if userId does not exist.</code></li>
+            <li><code>Warning: Breaking change in v3.0 — Passing an empty string now throws InvalidArgumentError instead of returning false.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① <code>userId</code>, ② <code>hardDelete = false</code>, ③ 존재하지 않는 ID 또는 빈 문자열 전달 시, ④ v3.0에서 깨짐(Breaking change)으로 정리했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 필수 인자: userId (string)
+② 선택 인자 기본값: hardDelete = false (생략 시 소프트 삭제)
+③ 예외 발생 조건: userId가 없으면 NotFoundError, v3.0부터 빈 문자열 전달 시 InvalidArgumentError
+④ 하위 호환성: Breaking change 있음 (기존에 빈 문자열 시 false를 기대하던 코드는 수정 필수)</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제16화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.16 하",
+    "stemHtml": "API 릴리스 노트에서 <code>Breaking change</code>가 의미하는 바는?",
+    "choices": [
+      "성능이 두 배 이상 빨라지는 내부 최적화 패치다",
+      "하위 호환성을 깨뜨려 코드 수정이 필요한 변경",
+      "보안 취약점 없이 내부 주석만 정리한 사소한 변경",
+      "선택적 인자의 기본값을 문서에 새로 추가한 변경"
+    ],
+    "answer": 1,
+    "okMsg": "Breaking change는 기존 호출 코드의 하위 호환성을 깨뜨리는 중대한 변경을 뜻합니다!",
+    "explanationHtml": "<code>Breaking change</code>가 포함된 메이저 업그레이드는 기존 코드가 실패할 수 있으므로 호출부 수정이 필수입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "API 레퍼런스의 <code>Throws</code>(또는 파이썬의 <code>Raises</code>) 섹션이 설명하는 내용은?",
+    "choices": [
+      "함수가 정상 종료될 때 돌려주는 반환값",
+      "함수 실행 중 발생할 수 있는 예외와 그 조건",
+      "함수 호출 시 반드시 넘겨야 하는 필수 인자",
+      "함수 설치에 필요한 운영체제 최소 사양"
+    ],
+    "answer": 1,
+    "okMsg": "Throws/Raises 섹션은 어떤 조건에서 어떤 예외(에러)가 발생하는지 알려 줍니다!",
+    "explanationHtml": "<code>Throws</code>(Java/JS 등)와 <code>Raises</code>(Python)는 함수가 던질 수 있는 예외 목록을 명시합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>Parameters</code> 명세에서 <code>strictMode (boolean, optional, default: true)</code>의 정확한 의미는?",
+    "choices": [
+      "반드시 전달해야 하며 생략 시 문법 오류가 난다",
+      "생략 가능하며 생략하면 자동으로 true가 적용된다",
+      "문자열만 전달할 수 있으며 기본값은 false이다",
+      "구버전 전용 인자이므로 현재 버전에서는 무시된다"
+    ],
+    "answer": 1,
+    "okMsg": "optional은 생략 가능, default: true는 생략 시 기본값 true가 들어감을 뜻합니다!",
+    "explanationHtml": "<code>optional</code>은 선택 인자이고, <code>default: true</code>는 호출자가 넘기지 않았을 때 기본으로 적용되는 값입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "API 문서의 <code>This function has no side effects.</code>가 보장하는 성질은?",
+    "choices": [
+      "외부 상태나 입력 버퍼를 몰래 변경하지 않는다",
+      "함수가 어떤 입력을 받아도 절대 예외를 던지지 않고 종료된다",
+      "함수가 입력 크기와 무관하게 항상 O(1) 상수 시간에 끝난다",
+      "함수가 내부적으로 데이터베이스에 자동 백업 로그를 남긴다"
+    ],
+    "answer": 0,
+    "okMsg": "no side effects(부수 효과 없음)는 전역 변수·DB·입력 객체 등 외부 상태를 바꾸지 않음을 뜻합니다!",
+    "explanationHtml": "<code>side effects</code>는 반환값 외에 외부 상태를 변경하는 부수 효과를 의미합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 중 API 레퍼런스의 표준 섹션 이름과 거리가 <strong>먼</strong> 것은?",
+    "choices": [
+      "Parameters",
+      "Returns",
+      "Throws",
+      "Quadratic"
+    ],
+    "answer": 3,
+    "okMsg": "Quadratic은 O(n^2) 시간 복잡도 용어이며 API 레퍼런스 표준 섹션 이름이 아닙니다!",
+    "explanationHtml": "<code>Parameters</code>, <code>Returns</code>, <code>Throws</code>는 API 문서의 핵심 표준 섹션입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 API 문서 섹션과 설명을 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>Parameters</code> — (가)<br>ㄴ. <code>Returns</code> — (나)<br>ㄷ. <code>Warning</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-반환값 명세, ㄴ-입력 인자 명세, ㄷ-위험·호환성 경고",
+      "ㄱ-입력 인자 명세, ㄴ-반환값 명세, ㄷ-위험·호환성 경고",
+      "ㄱ-위험·호환성 경고, ㄴ-반환값 명세, ㄷ-입력 인자 명세",
+      "ㄱ-입력 인자 명세, ㄴ-예외 목록, ㄷ-참고 메모"
+    ],
+    "answer": 1,
+    "okMsg": "Parameters(입력 인자) - Returns(반환값) - Warning(위험·호환성 경고)!",
+    "explanationHtml": "API 레퍼런스의 기본 흐름은 입력(<code>Parameters</code>) → 출력(<code>Returns</code>) → 예외(<code>Throws</code>) → 주의/경고(<code>Warning</code>)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 보기 중 API 명세 해석이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>by default</code> → 별도 옵션을 주지 않았을 때 기본 설정으로<br>ㄴ. <code>silently returns null</code> → 에러를 던지지 않고 조용히 null을 반환한다<br>ㄷ. <code>backward compatibility</code> → 오직 최신 미래 버전에서만 작동하는 성질</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 backward compatibility는 '구버전 코드와도 호환되는 하위 호환성'을 뜻합니다!",
+    "explanationHtml": "<code>backward compatibility</code>는 하위(구버전) 호환성이므로 ㄷ은 거짓입니다. ㄱ과 ㄴ은 정확한 실무 표현입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 명세에 따라 <code>parseHeaderV2(rawBytes)</code>를 호출했을 때 체크섬 검증이 실패하면 어떤 일이 벌어지는가?<br><blockquote><code>parseHeaderV2(rawBytes, strictMode = true)<br>Returns: ParsedHeader if valid; null only when strictMode is false.<br>Throws: ChecksumMismatchError if strictMode is true and verification fails.</code></blockquote>",
+    "choices": [
+      "조용히 null을 반환하고 정상 종료된다",
+      "ChecksumMismatchError 예외가 발생한다",
+      "빈 ParsedHeader 객체를 기본값으로 반환한다",
+      "strictMode가 자동으로 false로 바뀐 뒤 재시도한다"
+    ],
+    "answer": 1,
+    "okMsg": "두 번째 인자를 생략했으므로 strictMode의 기본값 true가 적용되어 ChecksumMismatchError가 발생합니다!",
+    "explanationHtml": "<code>strictMode</code> 기본값이 <code>true</code>이므로 검증 실패 시 <code>null</code>이 아니라 <code>ChecksumMismatchError</code>를 던집니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 릴리스 노트 경고를 읽고, v1에서 v2로 업그레이드할 때 개발자가 <strong>반드시 수정해야 할 코드 패턴</strong>은?<br><blockquote><code>Warning: Breaking change in v2.0 — Unlike v1, fetchKey() no longer returns null on timeout; it now throws TimeoutError by default.</code></blockquote>",
+    "choices": [
+      "fetchKey()에 try-catch로 TimeoutError를 처리한다",
+      "fetchKey()의 반환값이 null인지 검사하는 if문만 유지하고 예외 처리는 삭제한다",
+      "v2.0은 하위 호환성이 유지되므로 기존 v1 호출 코드를 수정하지 않고 그대로 배포한다",
+      "fetchKey() 대신 getKey()를 호출해 네트워크 타임아웃 자체를 영구히 비활성화한다"
+    ],
+    "answer": 0,
+    "okMsg": "v2.0부터는 타임아웃 시 null 대신 TimeoutError를 던지므로 try-catch 예외 처리로 반드시 수정해야 합니다!",
+    "explanationHtml": "<code>no longer returns null</code>(더 이상 null을 반환하지 않음)이고 <code>throws TimeoutError by default</code>이므로 기존 <code>null</code> 체크 대신 예외 처리를 추가해야 합니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 API 문서의 <code>Note</code> 항목이 멀티스레드 환경에서 개발자에게 주는 가장 중요한 기술적 시사점은?<br><blockquote><code>Note: This parser mutates the input buffer in place and is not thread-safe.</code></blockquote>",
+    "choices": [
+      "입력 버퍼를 원본 그대로 보존하므로 여러 스레드가 잠금 없이 공유해도 완전히 안전하다",
+      "원본 버퍼를 직접 수정하고 스레드 안전하지 않아 동기화가 필요하다",
+      "멀티 코어 병렬 실행을 자동으로 지원하므로 입력 크기가 커져도 상수 시간에 끝난다",
+      "호출 후 부수 효과가 전혀 없는 순수 함수이므로 별도 복사 없이 캐싱에 바로 사용한다"
+    ],
+    "answer": 1,
+    "okMsg": "mutates in place(제자리에서 원본 수정 = 부수 효과 있음) + not thread-safe(스레드 안전하지 않음)이므로 동기화나 복사가 필수입니다!",
+    "explanationHtml": "<code>mutate in place</code>는 입력 버퍼를 직접 덮어쓰는 부수 효과를 뜻하며, <code>not thread-safe</code>이므로 멀티스레드 공유 시 락(동기화) 또는 복사본 전달이 필요합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제1화. 보안 경보 00:03 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="1">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 번역기가 지운 동사들 · EP.01</div>
+      <h1>제1화. 보안 경보 00:03</h1>
+      <p class="ep-sub">Ch.01 · 기술 영어의 5형식 뼈대 · 주어·동사·목적어 핵심 추출</p>
+    </div>
+
+    <article class="story-card">
+      <p>자정을 막 넘긴 00시 03분, 서울 여의도 클라우드 연합 타워 42층의 모든 모니터가 일제히 붉게 물들었다. 천장 스피커에서 낮고 묵직한 경고음이 세 번 울렸고, 자동 번역망 《바벨-링크》의 상태 표시등이 녹색에서 주황색으로 깜박였다. 야근하던 백엔드 주니어 개발자 한도윤은 컵라면 뚜껑을 덮던 손을 그대로 멈춘 채 듀얼 모니터를 노려보았다.</p>
+      <p>화면 중앙에는 붉은 테두리의 보안 경보 창이 떠 있었다. 발신처는 취리히 본사 글로벌 보안국이었다. 바벨-링크가 실시간으로 번역해 띄운 한국어 문장은 매끄럽고 공손했다. ‘결제 게이트웨이 모듈에서 비정상 토큰 유출이 감지되었습니다. 서울 지사 담당자는 즉시 원격 디버그 세션을 유지하며 감사팀의 조치를 기다려 주시기 바랍니다.’</p>
+      <p>도윤의 손끝이 키보드 모서리를 짧게 두드렸다. 심장이 갈비뼈 안쪽을 세게 쳤지만, 눈은 빠르게 로그 타임스탬프를 훑었다. 00시 01분 47초. 자신이 퇴근 직전 배포한 소액 정산 패치가 서버에 올라간 지 딱 여덟 분 만이었다. 서랍 맨 밑바닥에 접어 둔 515점짜리 토익 성적표가 불현듯 떠올랐다. 입사 면접 때도 영어 때문에 세 번이나 말을 더듬었는데, 입사 반년 만에 글로벌 보안 사고의 용의자가 될 줄이야.</p>
+      <p>“한도윤 씨, 아직 안 갔네? 마침 잘됐어.”</p>
+      <p>유리문 너머에서 들려온 목소리는 지나치게 차분했다. 본사 보안팀 한국 연락관 최현우 대리가 정장 재킷을 단정하게 여민 채 걸어 들어왔다. 그의 손에는 태블릿 한 대가 들려 있었고, 입가에는 늘 그렇듯 흠잡을 데 없는 미소가 걸려 있었다.</p>
+      <p>“최 대리님, 방금 뜬 경보—제가 올린 정산 패치 때문인지 확인 중입니다. 로그를 열어 보려는데 갑자기 원문 접근 권한이—”</p>
+      <p>“아, 그건 본사에서 방금 잠갔어요.” 최현우가 태블릿 화면을 도윤 쪽으로 살짝 기울였다. “데이터 유출 경보가 발령되면, 관련 지사 개발자의 원문 로그와 API 명세 원본 열람 권한은 자동 회수됩니다. 오역이나 오독으로 2차 사고가 나면 안 되니까요. 바벨-링크가 번역해 주는 요약본만 보시면 됩니다.”</p>
+      <p>도윤이 입술을 깨물었다. “하지만 요약본만으로는 어떤 필드가 유출됐는지 알 수가 없습니다. 제 코드에서는 세션 토큰을 아예 외부로 내보내지 않았거든요.”</p>
+      <p>“그 판단은 서울 지사가 아니라 본사 보안국에서 합니다.” 최현우의 목소리는 여전히 부드러웠지만, 화면 위에는 이미 서울 지사 백엔드 팀 전체의 원문 저장소 접근을 72시간 동결한다는 공문이 찍혀 있었다. “마커스 베일 이사님도 보고받으셨어요. 이번 건으로 바벨-링크 강제 경유 정책이 전 부서로 확대될 겁니다. 도윤 씨는 내일 오전 감사 면담 준비나 하세요.”</p>
+      <p>최현우가 유유히 복도로 사라지자, 사무실 안에는 서버 쿨러의 낮은 웅웅거림만 남았다. 바로 그 순간, 구석 파티션 너머에서 묵직한 머그잔이 책상에 내려놓이는 소리가 났다. 시니어 아키텍트 서지혜가 안경을 고쳐 쓰며 걸어 나왔다.</p>
+      <p>“어이, 주니어. 표정이 왜 그래? 당장 해고 통지서라도 받은 얼굴이네.”</p>
+      <p>“지혜 선배님… 방금 최 대리가 본사 권한 동결을 걸고 갔어요. 제 패치 때문에 토큰이 샜다는데, 아무리 봐도 말이 안 됩니다. 바벨-링크 번역본에는 분명 ‘세션을 유지한다’고만 되어 있었거든요.”</p>
+      <p>“그래서 바벨-링크를 믿었다고?” 지혜가 한숨 대신 짧게 웃으며 도윤의 의자 옆에 바짝 다가섰다. “도윤아, 개발자가 번역기만 믿고 배포하는 건, 브레이크 배선도를 남이 요약해 준 메모만 보고 조립하는 거랑 똑같아. 잠깐 비켜 봐.”</p>
+      <p>지혜가 터미널 창을 열어 로컬 캐시 디렉터리를 뒤졌다. 본사가 중앙 서버 접근을 잠그기 30초 전, 도윤의 빌드 스크립트가 자동으로 내려받아 둔 영문 API 명세서 캐시 파일 하나가 살아남아 있었다. 화면 가득 빽빽한 영어 문장이 쏟아지자 도윤의 어깨가 저도 모르게 움츠러들었다.</p>
+      <p>“선배님, 저 솔직히 말씀드리면 토익 500점대입니다. 이렇게 긴 영문 문장은 앞부분 읽다 보면 뒷부분이 다 날아가요.”</p>
+      <p>“토익 점수가 뭐가 중요해. 지금 우리가 읽을 건 문학 소설이 아니라 기술 명세서야.” 지혜가 화이트보드 앞으로 걸어가 검은 마커 뚜껑을 입으로 톡 열었다. “기술 영어는 토익 독해보다 훨씬 단순해. 수식어라는 껍질을 다 벗겨 내면, 뼈대는 딱 세 덩어리—주어, 동사, 그리고 목적어나 보어뿐이거든.”</p>
+      <p>같은 시각, 지구 반대편 스위스 취리히. 새벽 눈발이 유리창을 스치는 18층 오피스에서 리드 엔지니어 엘레나 로스가 붉은 만년필로 출력물 한 줄에 날카롭게 밑줄을 그었다. 그녀의 모니터에도 서울 지사와 동일한 보안 경보가 떠 있었다. 하지만 엘레나의 화면에는 바벨-링크 번역 창이 아예 꺼져 있었다.</p>
+      <p>“흥, 또 시작이군.” 엘레나가 식은 에스프레소를 한 모금 삼키며 혼잣말을 내뱉었다. 그녀가 출력한 것은 서울 지사로 내려보낸 바벨-링크 한국어 번역 로그와 취리히 본사 서버의 영어 원문 대조표였다. “원문에는 ‘디버그 모드가 토큰을 외부 버퍼에 노출하게 만든다’고 적혀 있는데, 번역망은 그걸 ‘세션을 유지한다’로 뭉개 버렸잖아. 마커스, 이번엔 네 완벽한 필터가 사람을 잡겠는데.”</p>
+      <p>엘레나는 망설이지 않고 사내 직통 메신저의 암호화 채널을 열어 서울 지사 서지혜에게 짧은 영문 원문 세 줄을 쏘았다. 번역망을 우회하는 직통 텍스트였다.</p>
+      <p>서울 사무실의 모니터 구석에 엘레나의 메시지가 팝업으로 떴다. 도윤이 화면을 들여다보며 눈을 크게 떴다. 지혜가 그 세 줄을 화이트보드에 큼지막하게 옮겨 적었다.</p>
+      <p>첫 번째 문장. <em>This function returns a session token for internal auditing.</em></p>
+      <p>두 번째 문장. <em>The gateway sends the external node a raw key upon timeout.</em></p>
+      <p>세 번째 문장. <em>The debug flag makes the token buffer visible to external monitors.</em></p>
+      <p>“자, 도윤아. 겁먹지 말고 동사부터 동그라미 쳐 봐.” 지혜가 마커를 도윤의 손에 쥐여 주었다. “영어 기술 문장은 동사가 문장의 설계도야. 동사 하나만 잡으면 누가 무엇을 어떻게 하는지 뼈대가 한눈에 보여.”</p>
+      <p>도윤은 마커를 꼭 쥐고 첫 번째 문장을 천천히 훑었다. “첫 번째 동사는 returns… ‘반환한다’죠? 주어는 This function, 목적어는 a session token. 뒤에 붙은 for internal auditing은 ‘내부 감사를 위해’라는 수식어 껍질이고요.”</p>
+      <p>“빙고. 주어 + 동사 + 목적어, 전형적인 3형식이지.” 지혜가 고개를 끄덕였다. “기술 문서의 절반 이상이 이 3형식이야. Takes an input, returns a value, requires a key, throws an exception. 전부 ‘무엇이 무엇을 한다’ 구조지. 자, 그럼 두 번째 문장은?”</p>
+      <p>도윤의 시선이 두 번째 줄로 내려갔다. <em>The gateway sends the external node a raw key upon timeout.</em> “동사가 sends예요. 그런데 뒤에 명사가 두 개 붙어 있네요? the external node랑 a raw key요.”</p>
+      <p>“바로 그거야. 4형식이지. 주어 + 동사 + 받는 대상 + 전달되는 물건.” 지혜가 두 명사 아래에 각각 ‘에게’와 ‘을’이라고 짧게 적었다. “send, give, pass, return 같은 전달 동사 뒤에 명사가 연달아 두 개 오면, 앞의 대상에게 뒤의 데이터를 건넨다는 뜻이야. 게이트웨이가 외부 노드에게 원본 키를 보낸다—언제? upon timeout, 타임아웃이 발생할 때!”</p>
+      <p>도윤의 눈이 번쩍 뜨였다. “잠깐만요, 선배님! 제 패치에는 타임아웃 시 디버그 플래그를 켜는 기본 설정이 들어가 있었습니다! 그럼 세 번째 문장이—”</p>
+      <p>도윤이 숨을 들이켜며 세 번째 문장을 소리 내어 읽었다. <em>The debug flag makes the token buffer visible to external monitors.</em></p>
+      <p>“동사가 makes예요. 그리고 the token buffer가 목적어, visible이… 형용사네요? ‘보이는’!”</p>
+      <p>“5형식이야.” 지혜의 표정이 순식간에 진지해졌다. “주어 + 동사 + 목적어 + 목적격 보어. 5형식에서 make, keep, leave, force 같은 동사가 나오면, 목적어를 보어 상태로 만든다는 뜻이지. 디버그 플래그가 토큰 버퍼를 ‘외부 모니터에 보이는 상태’로 만들어 버린다. 즉, 네 코드가 버그를 만든 게 아니라, 원래 API가 디버그 플래그를 켜는 순간 토큰 버퍼를 외부로 노출하도록 설계되어 있었던 거야.”</p>
+      <p>도윤은 화이트보드 앞에서 몇 초간 말을 잃었다. “그런데 바벨-링크 번역본에는 이 문장이 빠져 있었어요! 그냥 ‘디버그 플래그는 감사 세션을 유지합니다’라고만 번역되어 있었다고요!”</p>
+      <p>“그게 이상하지 않니?” 지혜가 팔짱을 끼며 창밖 여의도의 차가운 불빛을 바라보았다. “번역 엔진이 실수로 visible to external monitors를 빼먹을 리가 없어. 요즘 신경망 번역기가 그런 기초 5형식을 틀린다고? 어림도 없지. 누군가 바벨-링크의 용어 필터에 의도적으로 ‘외부 노출’ 관련 표현을 순화 규칙으로 걸어 둔 거야.”</p>
+      <p>도윤의 가슴 속에서 아까까지의 막연한 두려움이 서서히 다른 감정으로 바뀌고 있었다. 손바닥에 땀이 배어 나왔지만, 눈빛만은 또렷하게 살아났다. “선배님, 그럼 방금 최 대리가 서울 지사 원문 권한을 72시간 동결한 것도—”</p>
+      <p>“우리가 원문 API 명세서를 대조해서 번역망의 조작을 눈치채지 못하게 막으려는 거지.” 지혜가 낮게 대꾸했다. “게다가 보안 경보를 빌미로 본사 감사팀이 서울 지사 서버 통제권까지 통째로 가져가려 들 거야. 지금 판은 완전히 저쪽에 유리하게 돌아가고 있어.”</p>
+      <p>바로 그때, 도윤의 사내 메신저에 또 하나의 알림이 울렸다. 취리히의 엘레나가 보낸 두 번째 메시지였다. 짧은 영어 한 문장이었다. <em>Do not trust the summary. Keep the local cache safe.</em></p>
+      <p>도윤이 즉각 뼈대를 쪼갰다. “첫 문장은 명령문이라 주어 없이 Do not trust + 목적어 the summary—요약본을 믿지 마라. 둘째 문장은 Keep + 목적어 the local cache + 보어 safe—로컬 캐시를 안전한 상태로 유지해라! 5형식이네요!”</p>
+      <p>“어쭈, 벌써 눈에 들어오네?” 지혜가 도윤의 어깨를 가볍게 두드렸다. “주어, 동사, 목적어, 보어. 그리고 5형식 중에는 목적어 뒤에 to부정사가 오는 녀석도 꼭 기억해 둬. This option forces the client to retry—이 옵션은 클라이언트가 재시도하도록 강제한다. 영문 기술 문서는 결국 이 3, 4, 5형식 뼈대에 전치사구 껍질만 덧붙인 거거든.”</p>
+      <p>“선배님, 저도 이 사건 끝까지 파헤쳐 보고 싶습니다.” 도윤이 의자를 바짝 당겨 앉으며 로컬 캐시 파일을 암호화 USB로 백업하기 시작했다. “최 대리가 내일 감사 면담에서 제 패치 탓으로 몰아가려 할 텐데, 번역기 끄고 원문 그대로 들이밀면 꼼짝 못 할 거 아닙니까. 저, 오늘 밤부터 영어 원문 읽는 법 제대로 배우겠습니다.”</p>
+      <p>지혜가 빈 머그잔을 들어 보이며 씩 웃었다. “좋아, 패기 하나는 인정한다. 대신 각오해. 바벨-링크를 끄는 순간부터는 네가 직접 동사 하나, 전치사 하나까지 책임져야 해. 내일 아침 9시 감사 면담 전에, 네 패치 로그에 찍힌 영어 시제와 동사부터 싹 다 해부해 보자고.”</p>
+      <p>여의도의 밤은 깊어 갔고, 취리히의 새벽 눈발은 더욱 거세졌다. 통제된 번역망이 가려 놓은 원문의 첫 문장이, 토익 515점 주니어 개발자의 손끝에서 비로소 제 모습을 드러내기 시작했다.</p>
+
+      <details class="study-box">
+        <summary>📘 제1화 핵심 개념 정리 펼치기 (Ch.01 · 기술 영어의 5형식 뼈대 · 주어·동사·목적어 핵심 추출)</summary>
+        <ul>
+          <li><strong>기술 영어 독해 제1원칙 (뼈대 먼저, 수식어는 나중)</strong>: 긴 영문 스펙을 만나면 <code>for ...</code>, <code>in ...</code>, <code>upon ...</code> 같은 전치사구 껍질을 먼저 걷어내고 <strong>주어(S) + 동사(V) + 목적어(O)/보어(C)</strong>만 남긴다.</li>
+          <li><strong>3형식 (S + V + O)</strong>: 기술 문서의 최다 패턴. <em>This function <strong>returns</strong> a session token.</em> (이 함수는 세션 토큰을 반환한다.) 단골 동사: <code>take</code>(받다), <code>return</code>(반환하다), <code>require</code>(요구하다), <code>throw</code>(예외를 던지다).</li>
+          <li><strong>4형식 (S + V + IO + DO)</strong>: ‘~에게 ~을 전달하다’. <em>The gateway <strong>sends</strong> the external node a raw key.</em> (게이트웨이가 외부 노드에게 원본 키를 보낸다.) 단골 동사: <code>send</code>, <code>pass</code>, <code>give</code>, <code>grant</code>.</li>
+          <li><strong>5형식 (S + V + O + OC)</strong>: ‘목적어를 ~한 상태로 만들다/유지하다/강제하다’.
+            <br>① 형용사 보어: <em>The debug flag <strong>makes</strong> the token buffer <strong>visible</strong>.</em> (디버그 플래그가 토큰 버퍼를 보이게 만든다.)
+            <br>② <code>to</code>부정사 보어: <em>This option <strong>forces</strong> the client <strong>to retry</strong>.</em> (이 옵션은 클라이언트가 재시도하도록 강제한다.) 단골 동사: <code>make</code>, <code>keep</code>, <code>leave</code>, <code>allow/enable/force + O + to V</code>.</li>
+          <li><strong>실무 핵심 단어</strong>: <code>audit</code>(감사하다), <code>raw</code>(가공되지 않은/원본의), <code>visible</code>(보이는/노출된), <code>persistent</code>(지속적인/영구 저장되는), <code>upon timeout</code>(타임아웃 발생 시).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 독해·영작 챌린지 (EP.01)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개의 기술 문장에서 수식어를 괄호로 묶어 덜어낸 뒤, <strong>[주어 / 동사 / 목적어 / 보어]</strong> 뼈대만 추출하고 자연스럽게 해석해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>This endpoint requires a valid token in the request header.</code> (3형식)</li>
+            <li>② <code>The auth service grants the user temporary access for ten minutes.</code> (4형식)</li>
+            <li>③ <code>The strict mode keeps the database connection read-only during maintenance.</code> (5형식)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 동사(<code>requires / grants / keeps</code>)를 먼저 찾고, 전치사구(<code>in ... / for ... / during ...</code>)를 떼어냈을 때 핵심 뜻이 3초 안에 보이면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① [This endpoint] / requires / [a valid token] (in the request header).
+   → 이 엔드포인트는 (요청 헤더에) 유효한 토큰을 요구한다.
+② [The auth service] / grants / [the user] / [temporary access] (for ten minutes).
+   → 인증 서비스는 사용자에게 (10분간) 임시 접근 권한을 부여한다.
+③ [The strict mode] / keeps / [the database connection] / [read-only] (during maintenance).
+   → 엄격 모드는 (점검 동안) DB 연결을 읽기 전용 상태로 유지한다.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제1화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 영문 기술 문장의 <strong>동사(V)</strong>와 <strong>목적어(O)</strong>를 올바르게 짝지은 것은?<br><blockquote><code>This API requires a valid key in every header.</code></blockquote>",
+    "choices": [
+      "동사: API / 목적어: header",
+      "동사: requires / 목적어: a valid key",
+      "동사: valid / 목적어: every header",
+      "동사: requires / 목적어: in every header"
+    ],
+    "answer": 1,
+    "okMsg": "전치사구(in every header)는 수식어이고, 핵심 뼈대는 requires(동사) + a valid key(목적어)입니다!",
+    "explanationHtml": "<code>This API</code>(주어) + <code>requires</code>(동사) + <code>a valid key</code>(목적어)의 3형식 문장입니다. <code>in every header</code>는 위치를 나타내는 전치사구입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "개발 문서에서 <code>The function returns an integer.</code>의 가장 자연스러운 해석은?",
+    "choices": [
+      "이 함수는 정수형 값을 반환한다",
+      "이 함수는 정수를 입력으로 요구한다",
+      "이 함수는 정수 오버플로를 무시한다",
+      "이 함수는 이전 상태로 되돌아간다"
+    ],
+    "answer": 0,
+    "okMsg": "return + 목적어(3형식)는 프로그래밍에서 '~을 반환하다'를 뜻합니다!",
+    "explanationHtml": "<code>return</code> 뒤에 목적어(<code>an integer</code>)가 바로 오면 ‘~을 반환하다’라는 뜻의 3형식 문장이 됩니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 중 4형식(<code>S + V + IO + DO</code>: ~에게 ~을 전달하다) 구조로 쓰인 문장은?",
+    "choices": [
+      "The cache stays warm during peak hours.",
+      "The parser throws a syntax error immediately.",
+      "The server sends the client an error code.",
+      "The config keeps the log file read-only."
+    ],
+    "answer": 2,
+    "okMsg": "sends 뒤에 the client(~에게)와 an error code(~을) 두 명사가 이어지는 4형식입니다!",
+    "explanationHtml": "<code>sends + the client(간접목적어) + an error code(직접목적어)</code>가 전형적인 4형식 구조입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장에서 밑줄 친 <u>visible</u>의 문법적 역할과 해석으로 알맞은 것은?<br><blockquote><code>The debug flag makes the token buffer <u>visible</u>.</code></blockquote>",
+    "choices": [
+      "주어 — 보이는 디버그 플래그가 작동한다",
+      "목적격 보어 — 토큰 버퍼를 보이는 상태로 만든다",
+      "간접목적어 — 토큰 버퍼에게 화면을 전달한다",
+      "전치사구 — 외부 모니터의 위치를 설명한다"
+    ],
+    "answer": 1,
+    "okMsg": "make + 목적어 + 형용사(목적격 보어)는 '목적어를 ~한 상태로 만들다'라는 5형식입니다!",
+    "explanationHtml": "5형식 동사 <code>makes</code>는 목적어(<code>the token buffer</code>)의 상태를 보어(<code>visible</code>)로 변화시킵니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 중 기술 문서에서 주로 <strong>5형식(목적어 + 목적격 보어)</strong>을 이끄는 동사와 거리가 먼 것은?",
+    "choices": [
+      "make",
+      "keep",
+      "force",
+      "occur"
+    ],
+    "answer": 3,
+    "okMsg": "occur는 '발생하다'라는 뜻의 자동사(1형식)로 목적어를 취하지 않습니다!",
+    "explanationHtml": "<code>make</code>, <code>keep</code>, <code>force</code>는 목적어와 보어를 취하는 대표적 5형식 동사지만, <code>occur</code>(발생하다)는 목적어 없이 쓰이는 자동사입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 설명에 해당하는 동사를 순서대로 짝지은 것은?<br><blockquote>ㄱ. 함수가 호출자에게 결과값을 돌려줄 때: <code>___ a value</code><br>ㄴ. 클라이언트가 반드시 재시도하게 강제할 때: <code>___ the client to retry</code><br>ㄷ. 함수 실행에 특정 인자가 꼭 필요할 때: <code>___ an argument</code></blockquote>",
+    "choices": [
+      "ㄱ-requires, ㄴ-returns, ㄷ-forces",
+      "ㄱ-returns, ㄴ-forces, ㄷ-requires",
+      "ㄱ-forces, ㄴ-requires, ㄷ-returns",
+      "ㄱ-returns, ㄴ-requires, ㄷ-forces"
+    ],
+    "answer": 1,
+    "okMsg": "돌려주다(returns) - 강제하다(forces + O + to V) - 요구하다(requires)!",
+    "explanationHtml": "ㄱ은 <code>returns</code>(반환하다), ㄴ은 <code>forces O to V</code>(O가 V하도록 강제하다), ㄷ은 <code>requires</code>(요구하다)가 정확합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 중 문장 구조와 의미 분석이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>Keep the local cache safe.</code>는 명령문 형태의 5형식이다.<br>ㄴ. <code>This option allows users to skip login.</code>에서 <code>to skip login</code>은 목적격 보어이다.<br>ㄷ. <code>for internal auditing</code>은 문장의 주어를 결정하는 필수 목적어이다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄷ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 for internal auditing은 목적을 덧붙이는 전치사구(수식어)입니다!",
+    "explanationHtml": "ㄱ: <code>Keep + O(the local cache) + OC(safe)</code>의 5형식 명령문(참). ㄴ: <code>allow + O + to V</code>의 5형식 구조(참). ㄷ: 전치사구는 필수 목적어가 아니라 수식어(거짓)."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 영문 API 문서를 한국어 번역기가 <em>“이 설정은 세션을 유지합니다”</em>라고만 번역했다. 원문과 대조했을 때 <strong>가장 치명적으로 누락된 핵심 정보</strong>는?<br><blockquote><code>This setting keeps the session active even after logout without encryption.</code></blockquote>",
+    "choices": [
+      "세션의 기본 타임아웃 시간이 30분으로 고정된다는 점",
+      "로그아웃 이후에도 암호화 없이 세션이 활성 상태로 남는다는 점",
+      "사용자가 직접 세션을 종료할 수 있는 버튼이 비활성화된다는 점",
+      "이 설정은 관리자 계정에서만 예외적으로 적용된다는 점"
+    ],
+    "answer": 1,
+    "okMsg": "even after logout(로그아웃 후에도) + without encryption(암호화 없이)이라는 보안 핵심 조건이 통째로 빠졌습니다!",
+    "explanationHtml": "뼈대는 <code>keeps the session active</code>(세션을 활성 상태로 유지)이고, 뒤의 수식어 <code>even after logout without encryption</code>이 치명적 보안 리스크를 알려줍니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 영문 문장에는 5형식 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The retry policy forces the worker thread reconnects immediately.</code></blockquote>",
+    "choices": [
+      "forces를 requires로 바꾸고 reconnects를 그대로 둔다",
+      "reconnects를 to reconnect로 고쳐 목적격 보어 형태를 맞춘다",
+      "the worker thread 앞에 전치사 to를 추가해 4형식으로 바꾼다",
+      "immediately를 문장 맨 앞으로 이동시켜 주어 자리에 배치한다"
+    ],
+    "answer": 1,
+    "okMsg": "force는 5형식에서 목적격 보어로 to부정사(to reconnect)를 취합니다!",
+    "explanationHtml": "<code>force + 목적어 + to부정사</code>가 올바른 5형식 구문이므로 <code>reconnects</code>를 <code>to reconnect</code>로 고쳐야 합니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server sends the proxy an alert.</code><br>(B) <code>The server makes the proxy an alert monitor.</code></blockquote>",
+    "choices": [
+      "(A)와 (B) 모두 프록시에게 경고 메시지를 전송하는 동일한 4형식이다",
+      "(A)는 프록시가 경고 모니터가 된다는 5형식이고, (B)는 경고를 보내는 4형식이다",
+      "(A)는 프록시에게 경고를 전달하는 4형식이고, (B)는 프록시를 경고 모니터로 만드는 5형식이다",
+      "(A)와 (B) 모두 목적어가 하나뿐인 3형식 문장에 전치사구가 생략된 형태이다"
+    ],
+    "answer": 2,
+    "okMsg": "4형식은 'IO ≠ DO'(전달), 5형식은 'O = OC'(상태/자격 변화)로 구별합니다!",
+    "explanationHtml": "(A)는 <code>proxy ≠ alert</code>(프록시에게 경고를 보냄: 4형식)이고, (B)는 <code>proxy = alert monitor</code>(프록시를 경고 모니터로 만듦: 5형식)입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제14화. 숫자와 복잡도의 언어 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="14">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 에러와 어휘의 심연 · EP.14</div>
+      <h1>제14화. 숫자와 복잡도의 언어</h1>
+      <p class="ep-sub">Ch.14 · 수식·부등호·분수·복잡도 영어로 읽기 · constant / linear / quadratic / exponential</p>
+    </div>
+
+    <article class="story-card">
+      <p>2차 청문회가 끝난 오후 한 시, 서울 지사 42층의 공기는 칼날처럼 팽팽했다. 사내 게시판에는 이미 ‘서울 지사 deprecated 경고 방치 사건’이 상단 인기 글로 올라가 있었고, 최현우 대리는 본사 감사 보고서에 넣을 서울 지사 징계 초안을 작성 중이라는 소문까지 돌았다. 한도윤은 식어 버린 점심 도시락을 한쪽에 밀어 둔 채, 취리히의 엘레나가 보내온 9번 중계기 프로파일링 보고서를 노려보았다.</p>
+      <p>“선배님, 저 진짜 억울해서 못 참겠습니다.” 도윤이 마우스 휠을 세게 굴렸다. “한 달 전에 제가 구형 파서 경고를 무시한 건 분명 제 잘못이 맞아요. 하지만 그 구형 파서가 3000밀리초 타임아웃까지 일으킬 리가 없거든요! 단순 헤더 파싱은 아무리 느려도 1밀리초 미만입니다!”</p>
+      <p>“맞아. 바로 그 3000밀리초가 반격의 열쇠야.” 서지혜가 엘레나의 취리히 직통 음성 채널을 스피커폰으로 켜며 화이트보드 앞에 섰다. “엘레나가 방금 9번 중계기의 숨겨진 스캐너 함수 <em>proc_x</em>를 역분석해서 성능 리포트를 뽑아냈어. 그런데 이 리포트가 전부 영문 수식과 빅오 복잡도 표현으로 적혀 있거든. 영어 회의나 문서에서 숫자와 복잡도를 제대로 못 읽으면, 아서 첸 감사관 앞에서 또 말문이 막힐 거야.”</p>
+      <p>화면에 엘레나의 영문 성능 분석 보고서 네 줄이 떠올랐다.</p>
+      <p><em>1. A normal relay forwards packets in O(1) constant time or O(n) linear time.</em></p>
+      <p><em>2. However, proc_x runs in O(n^2) quadratic time because it compares every byte pair.</em></p>
+      <p><em>3. When the payload doubles in size, execution time quadruples, and memory grows proportionally to n squared.</em></p>
+      <p><em>4. For inputs greater than or equal to 64KB, latency exceeds 3000ms, causing a timeout.</em></p>
+      <p>도윤이 화면을 들여다보며 눈을 깜박였다. “선배님, <em>O(n^2)</em>를 영어로 어떻게 읽죠? 그리고 <em>quadratic</em>이랑 <em>quadruples</em>는 처음 보는 단어예요.”</p>
+      <p>“토익 500점대 개발자가 영어 기술 면접이나 해외 협업에서 제일 먼저 당황하는 게 바로 수식이랑 복잡도야.” 지혜가 화이트보드에 빅오 복잡도 계단 다섯 줄을 일렬로 적었다.</p>
+      <p><em>O(1)</em> — constant time, 상수 시간. 입력이 커져도 시간이 똑같다.</p>
+      <p><em>O(log n)</em> — logarithmic time, 로그 시간. 입력이 두 배가 되어도 한 단계만 늘어난다.</p>
+      <p><em>O(n)</em> — linear time, 선형 시간. 입력에 정비례해서 일직선으로 늘어난다.</p>
+      <p><em>O(n^2)</em> — quadratic time, 이차 시간 또는 제곱 시간. 영어로 읽을 때는 <em>O of n squared</em>!</p>
+      <p><em>O(2^n)</em> — exponential time, 지수 시간. 영어로 읽을 때는 <em>O of two to the power of n</em>, 줄여서 <em>two to the n</em>!</p>
+      <p>“오, 제곱이 <em>squared</em>고, 세제곱은 <em>cubed</em>, 일반적인 거듭제곱은 <em>to the power of n</em>이군요!” 도윤이 노트에 빠르게 적으며 중얼거렸다. “그럼 루트 n은요?”</p>
+      <p>“<em>square root of n</em>! 그리고 분수랑 부등호도 딱 공식 하나만 잡으면 끝이야.” 지혜가 마커로 기호 네 개를 적었다. “분수는 분자를 기수로, 분모를 서수로 읽어. 1/2은 <em>one half</em>, 1/3은 <em>one third</em>, 3/4은 <em>three quarters</em> 또는 <em>three fourths</em>. 소수 0.05는 그냥 숫자대로 <em>zero point zero five</em>. 그리고 4번 문장의 부등호 <em>greater than or equal to</em>는 크거나 같다, <em>less than or equal to</em>는 작거나 같다야.”</p>
+      <p>취리히의 엘레나가 스피커 너머로 말을 이었다. “도윤 씨, 이제 3번 문장의 동사 두 개를 봐. <em>doubles</em>는 두 배가 되다, <em>halves</em>는 절반으로 줄다, 그리고 <em>quadruples</em>는 네 배로 뛰다야. <em>n squared</em>—제곱 시간에 돌아가는 알고리즘은 입력 크기가 2배가 되면 실행 시간이 2의 제곱인 4배로 폭증하잖아.”</p>
+      <p>강민재가 옆에서 벤치마크 그래프를 띄우며 감탄했다. “진짜네! 여기 그래프 보세요. 8킬로바이트일 때는 48밀리초, 16킬로바이트로 두 배(double)가 되니까 192밀리초로 딱 네 배(quadruple)가 됐어요! 32킬로바이트일 때는 768밀리초, 그리고 64킬로바이트 이상—<em>greater than or equal to 64KB</em>—이 들어오는 순간 3,072밀리초로 3초 타임아웃 선을 뚫어 버립니다!”</p>
+      <p>도윤의 눈이 번쩍 빛났다. “잠깐만요! 그럼 어젯밤 3000밀리초 타임아웃이 터진 진짜 이유는 제 <em>parseLegacyHeader()</em>가 느려서가 아니라, 9번 중계기의 숨겨진 데이터 수확 함수 <em>proc_x</em>가 <em>O(n squared)</em> 이차 시간으로 돌다가 64킬로바이트짜리 대용량 정산 배치를 만나서 스스로 뻗어 버린 거잖아요!”</p>
+      <p>“정확해!” 지혜가 화이트보드를 쾅 두드렸다. “일반 중계기라면 단순히 헤더만 넘기니까 <em>O(1)</em> 상수 시간, 아무리 바이트를 다 훑어도 <em>O(n)</em> 선형 시간으로 끝나야 해. 그런데 <em>proc_x</em>는 프로젝트 링구아 사전과 모든 바이트 쌍을 이중 반복문으로 대조하느라 <em>quadratic time</em>에 빠져 버린 거야. 본사가 감추려던 데이터 수확 스캐너의 비효율적인 알고리즘이, 결국 자기들 발목을 잡은 셈이지!”</p>
+      <p>엘레나가 차분하게 덧붙였다. “박성훈 수석이 2차 청문회에서 <em>ConnectionTimeoutError</em> 로그를 서울 지사 탓으로 몰아갔잖아. 하지만 우리가 이 <em>O(n^2)</em> 프로파일링 곡선과 영문 분석표를 아서 첸 감사관에게 제출하면, 3000밀리초 타임아웃의 진짜 주범이 9번 중계기의 불법 스캐너였다는 걸 수학적으로 증명할 수 있어.”</p>
+      <p>“좋아, 당장 스테이징에서 16KB, 32KB, 64KB 세 구간 부하 테스트를 한 번 더 돌려서 공식 재현 그래프를 뽑자.” 민재가 자리에서 일어서려던 찰나, 파티션 너머에서 서울 지사 백엔드 막내 인턴 김태호가 고개를 빼꼼 내밀었다.</p>
+      <p>“민재 선배님! 저 방금 다른 작업 끝났는데, 스테이징 부하 테스트 스크립트 돌리는 거 제가 도와드릴까요? 64킬로바이트 더미 페이로드 쏘는 거면 5분 만에 돌려 놓을 수 있어요!”</p>
+      <p>민재가 시계를 보며 잠시 망설였다. “음… 난 지금 취리히 쪽 체크섬 대조표 만들어야 해서 손이 모자라긴 한데. 태호야, 그럼 꼭 격리된 스테이징 포트 9001번으로만 쏴야 해. 절대 운영 텔레메트리 포트로 넘기지 마. 알았지?”</p>
+      <p>“네! 맡겨만 주세요!” 태호가 자신 있게 엄지를 들고 자기 자리로 돌아갔다.</p>
+      <p>도윤은 잠시 태호의 뒷모습을 보다가 다시 자신의 노트로 시선을 내렸다. <em>constant, logarithmic, linear, quadratic, exponential</em>. 숫자 하나, 부등호 하나, 배수 동사 하나까지 영어로 또렷이 읽히기 시작하자, 어제까지만 해도 막막했던 3000밀리초 타임아웃의 미스터리가 손바닥 위처럼 환하게 드러났다. 지혜는 9번 중계기의 입력 크기별 응답 시간 표를 영문 보고서 양식에 옮겨 적으며, <em>n squared</em> 성장 곡선이 단순한 네트워크 혼잡이 아니라 이중 반복문 스캐너의 명백한 지문이라는 점을 강조해 두었다.</p>
+      <p>하지만 불과 십 분 뒤, 태호의 자리에서 날카로운 경고음과 함께 모니터 전체가 주황색으로 깜박였다. 42층 사무실의 모든 시선이 한순간에 태호의 파티션으로 쏠렸다.</p>
+      <p>“어… 어?! 선배님! 죄송해요! 부하 테스트가 스테이징이 아니라 본사 텔레메트리 엔드포인트로 들어갔는지, 화면에 <em>High Latency</em>랑 <em>Non-idempotent retry</em> 보안 경고가 동시에 떴어요!”</p>
+      <p>민재의 얼굴이 순식간에 굳었다. 지혜가 곧장 태호의 자리로 뛰어갔고, 도윤도 뒤따라 달려갔다. 화면에는 <em>Latency</em>, <em>Throughput</em>, <em>Idempotent</em>, <em>Concurrency</em>, <em>Atomic</em>—개발자라면 반드시 알아야 할 CS 핵심 공학 어휘들이 붉은 경고 창 가득 쏟아져 나오고 있었다. 한 줄이라도 잘못 읽으면 스테이징 오발탄이 실제 운영 장애로 번질 판이었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제14화 핵심 개념 정리 펼치기 (Ch.14 · 수식·부등호·분수·복잡도 영어로 읽기 · constant / linear / quadratic / exponential)</summary>
+        <ul>
+          <li><strong>빅오(Big-O) 시간 복잡도 영어 표현 5대장</strong>:
+            <br>• $O(1)$: <strong>constant</strong> time (상수 시간 — 입력 크기와 무관)
+            <br>• $O(\log n)$: <strong>logarithmic</strong> time (로그 시간 — <em>O of log n</em>)
+            <br>• $O(n)$: <strong>linear</strong> time (선형 시간 — <em>O of n</em>)
+            <br>• $O(n^2)$: <strong>quadratic</strong> time (이차·제곱 시간 — <em>O of n squared</em>)
+            <br>• $O(2^n)$: <strong>exponential</strong> time (지수 시간 — <em>O of two to the power of n</em>)</li>
+          <li><strong>수식·거듭제곱·분수·부등호 영어로 읽기</strong>:
+            <br>• 거듭제곱/근: $n^2$ (<code>n squared</code>), $n^3$ (<code>n cubed</code>), $2^n$ (<code>two to the n</code>), $\sqrt{n}$ (<code>square root of n</code>)
+            <br>• 분수/소수: $1/2$ (<code>one half</code>), $1/3$ (<code>one third</code>), $3/4$ (<code>three quarters / three fourths</code>), $0.05$ (<code>zero point zero five</code>)
+            <br>• 부등호: $\ge$ (<code>greater than or equal to</code>), $\le$ (<code>less than or equal to</code>), $\neq$ (<code>not equal to</code>)</li>
+          <li><strong>성능 증감 단골 동사</strong>: <code>double</code>(2배가 되다), <code>halve</code>(절반으로 줄다), <code>quadruple</code>(4배가 되다), <code>grow proportionally to</code>(~에 비례해 증가하다), <code>scale linearly</code>(선형적으로 확장되다).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 수식·복잡도 영어 읽기 챌린지 (EP.14)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 영문 성능 문장을 읽고 <strong>빅오 표기($O(\cdot)$)와 수식/부등호</strong>로 옮겨 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>Binary search runs in logarithmic time, halving the search space at each step.</code></li>
+            <li>② <code>When n is greater than or equal to 1000, the quadratic algorithm becomes too slow.</code></li>
+            <li>③ <code>The brute-force solver takes exponential time, roughly two to the power of n operations.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① $O(\log n)$ + 매 단계 절반으로 축소, ② $n \ge 1000$ + $O(n^2)$, ③ $O(2^n)$으로 변환했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 이진 탐색은 O(log n) 로그 시간에 동작하며, 매 단계마다 탐색 공간을 절반으로 줄인다(halving).
+② n >= 1000일 때, O(n^2) 이차 시간 알고리즘은 너무 느려진다.
+③ 완전 탐색 솔버는 O(2^n) 지수 시간이 걸리며, 대략 2^n 번의 연산을 수행한다.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제14화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.14 하",
+    "stemHtml": "알고리즘 시간 복잡도 <code>O(n<sup>2</sup>)</code>을 가리키는 영어 형용사로 가장 정확한 것은?",
+    "choices": [
+      "constant time",
+      "linear time",
+      "quadratic time",
+      "logarithmic time"
+    ],
+    "answer": 2,
+    "okMsg": "O(n^2)는 quadratic time(이차/제곱 시간)이라고 부릅니다!",
+    "explanationHtml": "<code>constant</code>=O(1), <code>logarithmic</code>=O(log n), <code>linear</code>=O(n), <code>quadratic</code>=O(n²), <code>exponential</code>=O(2ⁿ)입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "부등식 <code>x ≥ 64</code>를 영어로 가장 정확하게 읽은 것은?",
+    "choices": [
+      "x is greater than 64",
+      "x is greater than or equal to 64",
+      "x is less than or equal to 64",
+      "x is not equal to 64"
+    ],
+    "answer": 1,
+    "okMsg": "≥ 기호는 'greater than or equal to'로 읽습니다!",
+    "explanationHtml": "<code>&gt;</code>는 <code>greater than</code>, <code>&ge;</code>는 <code>greater than or equal to</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "성능 리포트에서 동사 <code>halve</code>의 의미로 가장 알맞은 것은?",
+    "choices": [
+      "두 배로 늘어나다",
+      "절반으로 줄어들다",
+      "네 배로 폭증하다",
+      "일정하게 유지되다"
+    ],
+    "answer": 1,
+    "okMsg": "half(절반)의 동사형이 halve(절반으로 줄이다/줄어들다)입니다!",
+    "explanationHtml": "<code>double</code>=2배, <code>halve</code>=절반, <code>quadruple</code>=4배를 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "수식 <code>2<sup>n</sup></code>을 영어로 가장 자연스럽게 읽은 것은?",
+    "choices": [
+      "two squared n",
+      "two to the power of n",
+      "square root of two n",
+      "two divided by n"
+    ],
+    "answer": 1,
+    "okMsg": "a^b는 'a to the power of b' 또는 줄여서 'a to the b'로 읽습니다!",
+    "explanationHtml": "일반 거듭제곱은 <code>base + to the power of + exponent</code>로 읽습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "다음 중 입력 크기가 커져도 실행 시간이 일정하게 유지되는 <code>O(1)</code>을 뜻하는 표현은?",
+    "choices": [
+      "exponential time",
+      "quadratic time",
+      "constant time",
+      "linear time"
+    ],
+    "answer": 2,
+    "okMsg": "constant는 '변하지 않는/상수의'라는 뜻으로 O(1) 상수 시간을 나타냅니다!",
+    "explanationHtml": "해시 테이블 조회나 배열 인덱스 접근처럼 입력 크기에 무관한 <code>O(1)</code>을 <code>constant time</code>이라 합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 빅오 복잡도와 영어 명칭을 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>O(log n)</code> — (가)<br>ㄴ. <code>O(n)</code> — (나)<br>ㄷ. <code>O(2<sup>n</sup>)</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-linear, ㄴ-logarithmic, ㄷ-quadratic",
+      "ㄱ-logarithmic, ㄴ-linear, ㄷ-exponential",
+      "ㄱ-constant, ㄴ-linear, ㄷ-exponential",
+      "ㄱ-logarithmic, ㄴ-quadratic, ㄷ-constant"
+    ],
+    "answer": 1,
+    "okMsg": "O(log n) = logarithmic / O(n) = linear / O(2^n) = exponential!",
+    "explanationHtml": "로그 시간은 <code>logarithmic</code>, 선형 시간은 <code>linear</code>, 지수 시간은 <code>exponential</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 보기 중 수식과 영어 읽기의 짝이 <strong>모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>3/4</code> → <code>three fourths</code> (또는 <code>three quarters</code>)<br>ㄴ. <code>n<sup>3</sup></code> → <code>n cubed</code><br>ㄷ. <code>√n</code> → <code>n squared</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 √n은 n squared가 아니라 square root of n입니다!",
+    "explanationHtml": "<code>n squared</code>는 <code>n²</code>이고, <code>√n</code>은 <code>square root of n</code>으로 읽습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 성능 분석 문장에서 <strong>입력 크기와 실행 시간의 관계</strong>로 옳은 것은?<br><blockquote><code>When the input doubles in size, execution time quadruples.</code></blockquote>",
+    "choices": [
+      "입력이 2배가 되면 실행 시간이 절반으로 줄어든다",
+      "입력이 2배가 되면 실행 시간이 4배로 늘어난다",
+      "입력이 4배가 되면 실행 시간이 2배로 늘어난다",
+      "입력이 늘어나도 실행 시간은 항상 일정하다"
+    ],
+    "answer": 1,
+    "okMsg": "double(2배) → quadruple(4배)은 전형적인 O(n^2) 이차 시간의 특징입니다!",
+    "explanationHtml": "<code>doubles</code>(2배)일 때 <code>quadruples</code>(4배)가 되므로 실행 시간은 입력의 제곱에 비례합니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 영문 문장 중 <strong>가장 성능 확장성이 뛰어난(실행 시간 증가가 가장 느린)</strong> 알고리즘을 설명한 것은?",
+    "choices": [
+      "This lookup algorithm runs in logarithmic time by halving the search range each step.",
+      "This nested loop runs in quadratic time because it compares every pair of elements.",
+      "This solver runs in exponential time, doubling its steps for each additional input item.",
+      "This scanner runs in linear time, visiting every byte in the buffer sequentially."
+    ],
+    "answer": 0,
+    "okMsg": "로그 시간 O(log n)이 선형 O(n), 이차 O(n^2), 지수 O(2^n)보다 증가 속도가 가장 느려 확장성이 뛰어납니다!",
+    "explanationHtml": "복잡도 크기 비교는 <code>O(log n) &lt; O(n) &lt; O(n²) &lt; O(2ⁿ)</code> 순이므로 <code>logarithmic time</code>이 가장 빠릅니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 영문 스펙을 수식으로 옮겼을 때 <strong>조건을 만족하는 최소 정수 <code>n</code></strong>은?<br><blockquote><code>The warning triggers when n squared is strictly greater than 100 and n is an integer.</code></blockquote>",
+    "choices": [
+      "10",
+      "11",
+      "100",
+      "101"
+    ],
+    "answer": 1,
+    "okMsg": "n squared(n^2) > 100(strictly greater than = 초과, 100 불포함!)을 만족하는 최소 양의 정수는 11(11^2 = 121)입니다!",
+    "explanationHtml": "<code>strictly greater than 100</code>은 $n^2 > 100$(100 불포함)이므로 $n=10$($100$)은 해당하지 않고 $n=11$($121$)부터 조건을 만족합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

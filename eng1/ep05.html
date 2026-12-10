@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화. 권고인가 금지인가 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 번역기가 지운 동사들 · EP.05</div>
+      <h1>제5화. 권고인가 금지인가</h1>
+      <p class="ep-sub">Ch.05 · RFC 2119 조동사 스펙 강도 · MUST / SHALL / SHOULD / MAY</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 네 시, 서울 지사 42층의 블라인드 너머로 붉은 노을빛이 길게 기울어 들었다. 감사관 아서 첸이 내건 48시간 마감 중 이미 여섯 시간이 흘러간 시점이었다. 강민재가 모니터 앞에서 양손을 번쩍 들며 낮게 탄성을 내질렀다.</p>
+      <p>“잡았습니다! 9번 중계기 입구 체크섬이랑 출구 체크섬이 4바이트 달라요! 부하 분산만 했다는 마커스 이사님 말과 달리, 9번 중계기 내부에서 바벨-링크 번역 훅이 지나가는 API 메타데이터 헤더를 건드렸습니다!”</p>
+      <p>한도윤과 서지혜가 동시에 민재의 모니터 뒤로 몸을 숙였다. 화면에는 9번 중계기를 통과하기 전의 원문 스펙 스니펫과, 통과 후 서울 지사로 내려온 바벨-링크 번역본이 나란히 떠 있었다. 도윤의 눈이 두 문장 사이를 빠르게 오갔다.</p>
+      <p>원문: <em>Relay nodes MUST NOT modify signed headers.</em></p>
+      <p>바벨-링크 번역본: ‘중계 노드는 서명된 헤더를 가급적 수정하지 않는 것이 좋습니다.’</p>
+      <p>“어? 잠깐만요.” 도윤이 화면을 손가락으로 짚으며 눈살을 찌푸렸다. “가급적 수정하지 않는 것이 좋다고요? 원문에는 대문자로 <em>MUST NOT</em>이라고 박혀 있는데요? ‘절대 수정해서는 안 된다’잖아요!”</p>
+      <p>“바로 그거야.” 서지혜의 목소리에 서늘한 확신이 실렸다. “도윤아, 토익 500점대 개발자들이 영문 기술 문서나 계약서를 읽을 때 제일 많이 놓치는 게 조동사의 강도야. 학교 영어에서는 must, should, may를 대충 ‘해야 한다’, ‘하는 게 좋다’, ‘할 수도 있다’ 정도로 뭉뚱그려 외우잖아. 하지만 공학 영어—특히 국제 인터넷 표준 문서인 RFC 2119에서는 이 대문자 조동사들이 법조문 수준의 절대적인 등급을 가져.”</p>
+      <p>지혜가 화이트보드에 계단 다섯 칸을 그려 넣고, 위에서 아래로 굵은 대문자를 적어 내려갔다.</p>
+      <p>맨 위 1등급: <em>MUST / SHALL / REQUIRED</em> — 절대 의무. 예외 없음.</p>
+      <p>바로 옆 금지 1등급: <em>MUST NOT / SHALL NOT</em> — 절대 금지. 어기면 무조건 스펙 위반.</p>
+      <p>중간 2등급: <em>SHOULD / RECOMMENDED</em> — 강력 권고. 특별한 이유가 없으면 따라야 함.</p>
+      <p>중간 비권장 2등급: <em>SHOULD NOT / NOT RECOMMENDED</em> — 비권장. 써야 한다면 위험을 감수하고 근거를 남겨야 함.</p>
+      <p>맨 아래 3등급: <em>MAY / OPTIONAL</em> — 완전 선택·허용. 해도 되고 안 해도 됨.</p>
+      <p>“선배님, 저기 1등급에 <em>SHALL</em>이 들어 있네요?” 도윤이 고개를 갸웃했다. “shall은 중학교 때 ‘~할 것이다’ 같은 옛날 미래형으로 배웠던 것 같은데요?”</p>
+      <p>“그게 토익과 공학 영어의 가장 큰 함정 중 하나야.” 지혜가 마커 끝으로 SHALL을 두 번 톡톡 두드렸다. “일상 회화에서는 잘 안 쓰지만, 기술 명세서와 영문 계약서에서 <em>SHALL</em>은 미래가 아니라 <em>MUST</em>와 똑같은 법적·기술적 강제 의무야. <em>The gateway SHALL reject unsigned requests.</em> 라고 적혀 있으면, ‘게이트웨이는 서명 없는 요청을 거절할 것이다’가 아니라 ‘반드시 거절해야 한다’는 절대 규칙이지.”</p>
+      <p>민재가 고개를 끄덕이며 다른 로그 한 줄을 화면에 띄웠다. “그럼 여기 있는 <em>SHOULD</em>랑 <em>MAY</em>도 완전히 다른 거네요? 봐요, <em>Clients SHOULD validate certificates, and MAY cache public keys.</em>”</p>
+      <p>도윤이 화이트보드 계단을 힐끗 보며 곧장 읽어 냈다. “클라이언트는 인증서를 검증하는 것이 강력히 권장되며, 공개 키는 선택적으로 캐시해도 된다! 앞의 SHOULD는 특별한 예외가 없으면 반드시 지켜야 하는 권고고, 뒤의 MAY는 구현자가 원하면 써도 되고 안 써도 되는 옵션이네요.”</p>
+      <p>“완벽해.” 지혜가 씩 웃었다. “이제 바벨-링크가 무슨 장난을 쳤는지 다시 봐. 원문의 <em>MUST NOT modify</em>는 예외 없는 1등급 절대 금지야. 그런데 바벨-링크는 그걸 ‘가급적 수정하지 않는 것이 좋습니다’—즉, 2등급 <em>SHOULD NOT</em> 수준으로 슬쩍 강등을 시켜서 한국어 개발자들에게 내려보낸 거야.”</p>
+      <p>도윤의 등줄기에 소름이 돋았다. “그러니까 서울 지사 개발자들은 ‘아, 가급적 안 건드리는 게 좋지만 상황 봐서 9번 중계기가 좀 수정해도 괜찮구나’라고 오해하게 만든 거네요! 반면에 본사 감사관이나 외국 개발자가 보는 원문에는 여전히 <em>MUST NOT</em>이 살아 있으니까, 막상 사고가 나면 ‘원문 스펙을 어긴 건 서울 지사다’라고 책임을 떠넘길 수 있고요!”</p>
+      <p>“그게 다가 아니야.” 화면 속 취리히 직통 창이 깜박이며 엘레나 로스의 음성이 흘러나왔다. 취리히의 오전 아홉 시, 창밖에는 눈이 그치고 차가운 햇살이 비치고 있었다. “내가 아까 본사 번역망 설정 저장소의 옛 커밋 기록을 뒤져 봤어. 바벨-링크의 한국어·일본어·독일어 출력 모듈 중 유독 아시아 지사 쪽에만 ‘강제 조동사 완화 프리셋’이 걸려 있더군.”</p>
+      <p>“강제 조동사 완화 프리셋이요?” 도윤이 되물었다.</p>
+      <p>“응. 원문의 <em>MUST</em>를 ‘권장합니다’로, <em>MUST NOT</em>을 ‘주의하십시오’로 부드럽게 바꿔 주는 필터야.” 엘레나가 냉소적으로 혀를 찼다. “표면상 이유는 ‘비영어권 개발자들이 딱딱한 명령조 영문에 위축되지 않도록 친화적으로 번역한다’는 거지. 마커스 베일이 아주 좋아할 법한 그럴듯한 명분이야.”</p>
+      <p>민재가 어이없다는 듯 헛웃음을 터뜨렸다. “친화적 번역이라니, 엔지니어한테 ‘절대 금지’를 ‘주의하십시오’로 바꿔 주는 게 친절입니까? 브레이크 밟지 말라는 경고를 ‘가급적 천천히 밟으세요’로 번역해 준 꼴이잖아요!”</p>
+      <p>“정확한 비유야.” 지혜가 민재가 뽑아 둔 4바이트 체크섬 차이 로그와 원문-번역본 대조표를 하나의 PDF 증빙 묶음으로 묶기 시작했다. “이제 우리 손에 결정적인 증거가 들어왔어. 첫째, 9번 중계기가 서명된 헤더를 4바이트 수정했다. 둘째, 원문 RFC 스펙은 <em>MUST NOT modify</em>로 이를 절대 금지하고 있다. 셋째, 바벨-링크는 그 절대 금지를 단순 권고로 강등해 서울 지사에 전달했다.”</p>
+      <p>도윤은 손끝으로 책상 위 USB를 꽉 쥐었다. 어젯밤 자정만 해도 토익 515점 성적표를 떠올리며 숨죽이고 있었는데, 이제는 동사의 뼈대, 시제, 수동태, 전치사, 그리고 RFC 조동사 등급까지 다섯 개의 렌즈를 통해 영문 원문의 속내를 똑똑히 보고 있었다.</p>
+      <p>하지만 바로 그때, 사내 전체 공지 알림이 붉은 팝업으로 화면을 덮었다.</p>
+      <p>발신처: 본사 글로벌 보안국 한국 연락관 최현우. 제목은 <em>[긴급] 서울-취리히 브리지 보안 사고 공개 기술 청문회 소집 통보</em>였다.</p>
+      <p>“뭐야?” 민재가 눈을 크게 떴다. “48시간 주기로 해 놓고 왜 내일 오전 10시에 갑자기 공개 청문회를 열어요? 그것도 전 지사 개발자들이 다 보는 생중계로?”</p>
+      <p>지혜가 공지문 하단의 영문 원문 첨부를 빠르게 훑어 내렸다. <em>All regional leads SHALL attend the public review session. Any unverified claim MAY be dismissed without further notice.</em></p>
+      <p>도윤이 곧바로 입 밖으로 해석을 뱉었다. “모든 지역 리드는 공개 검토 세션에 반드시 참석해야 한다—SHALL이니까 절대 의무! 검증되지 않은 주장은 추가 통보 없이 기각될 수도 있다—MAY니까 최 대리 쪽이 마음대로 기각할 권한을 열어 둔 거네요!”</p>
+      <p>취리히의 엘레나가 화면 너머에서 붉은 펜을 딱 부러질 듯 쥐며 말했다. “최현우 대리가 선수를 쳤어. 우리가 아서 첸에게 서면 증빙을 조용히 넘기기 전에, 공개 청문회 판을 깔아서 서울 지사를 ‘영어 원문도 못 읽는 무능한 지사’로 망신 주려는 속셈이야.”</p>
+      <p>“좋아, 오히려 잘됐네.” 지혜가 의자에서 일어나며 도윤을 바라보았다. “최 대리가 공개 무대를 깔아 줬다면, 우리도 전 지사가 지켜보는 앞에서 바벨-링크의 오역을 통째로 까발려 주면 되지. 대신 내일 청문회에서는 짧은 단문만 나오지 않을 거야. 관계대명사 that, which, where가 세 줄씩 주렁주렁 매달린 긴 영문 계약서와 기술 조항을 들이밀며 도윤이 너를 흔들려 들 거거든.”</p>
+      <p>도윤은 잠시 숨을 골랐다. 가슴이 세차게 뛰었지만, 이상하게도 어젯밤처럼 도망치고 싶지는 않았다. 오히려 눈앞의 영문 문장들이 하나의 퍼즐처럼 또렷하게 보이기 시작했다.</p>
+      <p>“해 보겠습니다, 선배님. 짧은 문장 뼈대는 이제 잡았으니까, 오늘 밤에는 그 뼈대에 매달린 긴 꼬리들—관계절 끊어 읽는 법부터 끝까지 파 보죠.”</p>
+      <p>서울의 밤이 다시 찾아오고 있었다. 번역기가 지워 버린 동사와 조동사의 진짜 무게를 손에 쥔 채, 도윤과 서울·취리히 팀은 첫 번째 공개 청문회를 향해 발걸음을 내디뎠다.</p>
+
+      <details class="study-box">
+        <summary>📘 제5화 핵심 개념 정리 펼치기 (Ch.05 · RFC 2119 조동사 스펙 강도 · MUST / SHALL / SHOULD / MAY)</summary>
+        <ul>
+          <li><strong>RFC 2119란?</strong>: 인터넷·소프트웨어 국제 표준 문서(RFC)와 API 명세서에서 요구사항의 강도를 오해 없이 표기하기 위해 정한 <strong>대문자 조동사 규칙</strong>.</li>
+          <li><strong>스펙 강도 3단계 계단</strong>:
+            <br>① <strong>1등급 (절대 의무 · 예외 없음)</strong>: <code>MUST</code>, <code>SHALL</code>, <code>REQUIRED</code> — 반드시 해야 한다.
+            <br>• <strong>1등급 금지 (절대 금지)</strong>: <code>MUST NOT</code>, <code>SHALL NOT</code> — 절대 해서는 안 된다. (어기면 즉시 스펙 위반)
+            <br>② <strong>2등급 (강력 권고 · 타당한 이유 있을 때만 예외)</strong>: <code>SHOULD</code>, <code>RECOMMENDED</code> — 하는 것이 강력히 권장된다.
+            <br>• <strong>2등급 비권장</strong>: <code>SHOULD NOT</code>, <code>NOT RECOMMENDED</code> — 하지 않는 것이 권장된다.
+            <br>③ <strong>3등급 (완전 선택 · 허용)</strong>: <code>MAY</code>, <code>OPTIONAL</code> — 해도 되고 안 해도 된다.</li>
+          <li><strong>토익 500대 단골 함정 — <code>SHALL</code></strong>: 일상 영어의 미래형이 아니라, 기술 명세·계약서에서는 <code>MUST</code>와 동일한 <strong>절대적 의무</strong>다. (<em>The gateway SHALL reject unsigned requests.</em> = 서명 없는 요청을 반드시 거절해야 한다.)</li>
+          <li><strong>실무 핵심 주의</strong>: <code>MUST NOT</code>(절대 금지)을 <code>SHOULD NOT</code>(가급적 지양)으로 약화시켜 읽거나 번역하면 치명적 보안·호환성 사고로 직결된다.</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 RFC 스펙 강도 판별 챌린지 (EP.05)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 RFC 스타일 명세 문장의 <strong>요구 강도(절대 의무 / 절대 금지 / 강력 권고 / 선택 허용)</strong>를 판별하고 자연스럽게 번역해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>The server SHALL close idle connections after 60 seconds.</code></li>
+            <li>② <code>Error responses MUST NOT expose internal stack traces.</code></li>
+            <li>③ <code>Clients SHOULD retry with exponential backoff, and MAY log the latency.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①=절대 의무(반드시 닫아야 한다), ②=절대 금지(절대 노출해서는 안 된다), ③=앞은 강력 권고, 뒤는 선택 허용으로 구분했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① [절대 의무] 서버는 60초 후 유휴 연결을 반드시 종료해야 한다. (SHALL = MUST)
+② [절대 금지] 에러 응답은 내부 스택트레이스를 절대 노출해서는 안 된다.
+③ [강력 권고 + 선택 허용] 클라이언트는 지수 백오프로 재시도하는 것이 강력히 권장되며, 지연 시간을 로그로 남길 수도 있다(선택).</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제5화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.05 하",
+    "stemHtml": "RFC 2119 기준에서 <code>MUST</code>와 <strong>완전히 동일한 절대적 의무</strong>를 나타내는 조동사는?",
+    "choices": [
+      "MAY",
+      "SHOULD",
+      "SHALL",
+      "MIGHT"
+    ],
+    "answer": 2,
+    "okMsg": "기술 명세서와 계약서에서 SHALL은 미래형이 아니라 MUST와 동일한 절대 의무입니다!",
+    "explanationHtml": "RFC 2119에서 <code>MUST</code>, <code>REQUIRED</code>, <code>SHALL</code>은 예외 없는 절대 요구사항을 뜻합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "다음 RFC 문장의 강도와 해석으로 가장 알맞은 것은?<br><blockquote><code>Relay nodes MUST NOT modify signed headers.</code></blockquote>",
+    "choices": [
+      "중계 노드는 서명된 헤더를 선택적으로 수정할 수 있다",
+      "중계 노드는 서명된 헤더를 절대 수정해서는 안 된다",
+      "중계 노드는 서명된 헤더를 가급적 수정하지 않는 편이 좋다",
+      "중계 노드는 서명된 헤더를 반드시 수정한 뒤 전달해야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "MUST NOT은 예외가 허용되지 않는 절대 금지입니다!",
+    "explanationHtml": "<code>MUST NOT</code>(및 <code>SHALL NOT</code>)은 어떤 경우에도 위반할 수 없는 절대 금지를 의미합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "RFC 2119에서 구현자가 원하면 적용해도 되고, 생략해도 스펙 위반이 아닌 <strong>완전 선택(허용)</strong> 키워드는?",
+    "choices": [
+      "SHALL",
+      "MUST",
+      "SHOULD",
+      "MAY"
+    ],
+    "answer": 3,
+    "okMsg": "MAY(및 OPTIONAL)는 구현자의 재량에 맡기는 선택 사항을 뜻합니다!",
+    "explanationHtml": "<code>MAY</code>와 <code>OPTIONAL</code>은 구현 여부를 자유롭게 선택할 수 있는 항목을 표시합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "다음 문장에서 <code>SHOULD</code>가 전달하는 실무적 의미로 가장 적절한 것은?<br><blockquote><code>Clients SHOULD validate server certificates.</code></blockquote>",
+    "choices": [
+      "검증 여부는 완전히 자유이며 무시해도 아무 문제가 없다",
+      "타당한 예외 사유가 없다면 따르는 것이 강력히 권장된다",
+      "인증서 검증 기능은 구버전이라 향후 삭제될 예정이다",
+      "서버가 클라이언트의 인증서를 강제로 폐기해야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "SHOULD(RECOMMENDED)는 타당한 이유와 영향 분석 없이는 반드시 따르는 것이 좋은 강력 권고입니다!",
+    "explanationHtml": "<code>SHOULD</code>는 절대 의무(<code>MUST</code>)보다는 한 단계 낮지만, 정당한 사유 없이 무시해서는 안 되는 강력 권고를 뜻합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "다음 중 RFC 2119의 <strong>요구 강도가 가장 약한 것에서 가장 강한 것</strong> 순서로 바르게 나열된 것은?",
+    "choices": [
+      "MAY → SHOULD → MUST",
+      "MUST → SHOULD → MAY",
+      "SHOULD → MAY → MUST",
+      "MAY → MUST → SHOULD"
+    ],
+    "answer": 0,
+    "okMsg": "선택(MAY) → 강력 권고(SHOULD) → 절대 의무(MUST) 순으로 강해집니다!",
+    "explanationHtml": "RFC 2119 스펙 강도는 <code>MAY(선택) < SHOULD(강력 권고) < MUST/SHALL(절대 의무)</code> 순입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 RFC 2119 키워드와 동의어 짝이 <strong>모두 올바르게</strong> 연결된 것은?<br><blockquote>ㄱ. <code>MUST</code> — (가)<br>ㄴ. <code>SHOULD</code> — (나)<br>ㄷ. <code>MAY</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-OPTIONAL, ㄴ-REQUIRED, ㄷ-RECOMMENDED",
+      "ㄱ-REQUIRED, ㄴ-RECOMMENDED, ㄷ-OPTIONAL",
+      "ㄱ-RECOMMENDED, ㄴ-OPTIONAL, ㄷ-REQUIRED",
+      "ㄱ-REQUIRED, ㄴ-OPTIONAL, ㄷ-RECOMMENDED"
+    ],
+    "answer": 1,
+    "okMsg": "MUST = REQUIRED, SHOULD = RECOMMENDED, MAY = OPTIONAL!",
+    "explanationHtml": "RFC 2119 표준 동의어 쌍은 <code>MUST=SHALL=REQUIRED</code>, <code>SHOULD=RECOMMENDED</code>, <code>MAY=OPTIONAL</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 보기 중 RFC 명세 해석이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>The API SHALL return JSON.</code> → 이 API는 반드시 JSON을 반환해야 한다.<br>ㄴ. <code>Users SHOULD NOT share tokens.</code> → 사용자는 토큰을 공유하지 않는 것이 권장된다.<br>ㄷ. <code>Servers MAY compress payloads.</code> → 서버는 페이로드를 반드시 압축해야 한다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄷ",
+      "ㄱ, ㄴ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄴ이 참! ㄷ의 MAY는 '반드시 압축'이 아니라 '압축할 수도 있다(선택)'입니다!",
+    "explanationHtml": "ㄱ: <code>SHALL</code>은 절대 의무(참). ㄴ: <code>SHOULD NOT</code>은 비권장(참). ㄷ: <code>MAY</code>는 선택 허용이므로 거짓."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 API 보안 명세를 한국어로 번역할 때, <strong>가장 심각한 오역(강도 왜곡)</strong>에 해당하는 것은?<br><blockquote><code>The gateway SHALL NOT store raw passwords in log files.</code></blockquote>",
+    "choices": [
+      "게이트웨이는 원본 비밀번호를 로그 파일에 절대 저장해서는 안 된다",
+      "게이트웨이는 로그 파일에 평문 비밀번호를 저장하는 것이 금지된다",
+      "게이트웨이는 원본 비밀번호를 로그 파일에 저장하지 않을 것이다",
+      "게이트웨이는 어떤 경우에도 로그 파일에 원본 비밀번호를 기록하면 안 된다"
+    ],
+    "answer": 2,
+    "okMsg": "SHALL NOT을 단순 미래('저장하지 않을 것이다')로 번역하면 절대 금지 의무가 사라지는 치명적 오역이 됩니다!",
+    "explanationHtml": "명세서의 <code>SHALL NOT</code>은 단순 미래 예측이 아니라 <code>MUST NOT</code>과 같은 절대 금지 규칙입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 프로토콜 명세를 만족하는 구현체 중 <strong>스펙을 위반한(불합격)</strong> 사례는?<br><blockquote><code>A server MUST validate the signature, SHOULD reject weak ciphers, and MAY cache the session key.</code></blockquote>",
+    "choices": [
+      "서명을 검증하고, 약한 암호를 거절하며, 세션 키를 캐시하지 않았다",
+      "서명을 검증하고, 타당한 레거시 호환 사유를 문서화해 약한 암호를 일시 허용하며, 세션 키를 캐시했다",
+      "약한 암호를 거절하고 세션 키를 캐시했으나, 성능 향상을 위해 서명 검증을 생략했다",
+      "서명을 검증하고, 약한 암호를 거절하며, 세션 키를 메모리에 5분간 캐시했다"
+    ],
+    "answer": 2,
+    "okMsg": "MUST validate(절대 의무)를 생략하면 다른 조건을 아무리 잘 지켜도 즉시 스펙 위반입니다!",
+    "explanationHtml": "<code>MAY</code>는 생략 가능하고 <code>SHOULD</code>는 타당한 사유가 있을 때 예외가 가능하지만, <code>MUST</code>(서명 검증)는 어떤 이유로도 생략할 수 없습니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 영문 계약·감사 공지문을 읽고, <strong>서울 지사가 반드시 지켜야 할 의무</strong>와 <strong>본사가 행사할 수 있는 재량</strong>을 바르게 짝지은 것은?<br><blockquote><code>All regional leads SHALL attend the review session. Any unverified claim MAY be dismissed without notice.</code></blockquote>",
+    "choices": [
+      "의무: 참석 여부는 자율 선택 / 재량: 검증되지 않은 주장은 반드시 기각됨",
+      "의무: 모든 지역 리드 필수 참석 / 재량: 미검증 주장은 예고 없이 기각될 수 있음",
+      "의무: 모든 지역 리드 참석 권장 / 재량: 미검증 주장은 사전에 반드시 통보해야 함",
+      "의무: 검증된 주장만 참석 가능 / 재량: 지역 리드는 세션을 예고 없이 취소할 수 있음"
+    ],
+    "answer": 1,
+    "okMsg": "SHALL attend(필수 참석 의무) + MAY be dismissed without notice(예고 없이 기각될 수 있는 재량)!",
+    "explanationHtml": "첫 문장의 <code>SHALL</code>은 필수 참석 의무를, 둘째 문장의 <code>MAY be dismissed without notice</code>는 예고 없이 기각할 수 있는 재량(선택권)을 뜻합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

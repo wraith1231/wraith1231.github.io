@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제20화. 날카롭되 무례하지 않게 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="20">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 원문으로 쏘아 올린 패치 · EP.20</div>
+      <h1>제20화. 날카롭되 무례하지 않게</h1>
+      <p class="ep-sub">Ch.20 · 코드 리뷰 영작 ① · Nit / Could we...? / What do you think about...? / Blocking</p>
+    </div>
+
+    <article class="story-card">
+      <p>밤 여덟 시, PR #9045의 리뷰 스레드는 전 세계 지사 개발자들의 댓글로 실시간으로 불어나고 있었다. 한도윤은 도쿄 지사 시니어 엔지니어 켄지가 달아 준 첫 번째 코드 리뷰 댓글을 클릭했다. 화면에는 짧은 영문 두 줄이 떠 있었다.</p>
+      <p><em>Nit: Could we rename max_ms to MAX_LATENCY_MS to match the rest of this file?</em></p>
+      <p><em>Question: Is it possible that rawBytes could be empty when a health-check ping arrives?</em></p>
+      <p>“선배님, 저 맨 앞에 붙은 <em>Nit:</em>이 뭐예요?” 도윤이 모니터를 가리키며 물었다. “뭔가 사소한 걸 지적하는 것 같긴 한데, 이걸 안 고치면 PR 승인을 안 해 준다는 뜻인가요?”</p>
+      <p>“전혀 아니야.” 서지혜가 도윤의 화면을 보며 반갑게 웃었다. “<em>Nit</em>은 <em>nitpick</em>—‘사소한 흠을 잡다’의 줄임말이야. 글로벌 코드 리뷰에서 <em>Nit:</em>을 붙이면 ‘정말 사소한 스타일이나 변수명 제안일 뿐이니까, 안 고쳐도 머지 승인을 막지 않겠다’는 배려의 신호지.”</p>
+      <p>지혜가 화이트보드에 코드 리뷰의 황금 법칙 두 가지를 적었다.</p>
+      <p>첫째, <strong>사람(You)이 아니라 코드와 우리(We)를 주어로 삼아라.</strong></p>
+      <p>둘째, <strong>라벨(Nit / Question / Suggestion / Blocking)로 강도를 먼저 밝혀라.</strong></p>
+      <p>“토익 500점대 개발자가 영어 코드 리뷰를 쓸 때 제일 많이 실수하는 게 뭔지 알아?” 지혜가 보드에 나쁜 예문 두 줄을 적었다. <em>You wrote this wrong. Change it to a constant.</em> “한국어로는 ‘이거 잘못 쓰셨네요, 상수로 바꾸세요’ 정도로 가볍게 쓴다고 생각하지만, 영어로 <em>You</em>와 명령문을 직구로 날리면 상대방은 인격 공격으로 받아들여. 아까 정산 2팀 박 대리가 본사 리뷰에서 싸움이 붙은 것도 그 톤 때문이었지.”</p>
+      <p>지혜가 그 옆에 세련된 대안 세 줄을 나란히 적어 넣었다.</p>
+      <p><em>1. Could we extract this into a helper function?</em> — 우리 이것을 헬퍼 함수로 빼낼 수 있을까요?</p>
+      <p><em>2. What do you think about using a constant here?</em> — 여기에 상수를 쓰는 건 어떻게 생각하세요?</p>
+      <p><em>3. Would it make sense to check for null before parsing?</em> — 파싱 전에 null 체크를 넣는 게 타당할까요?</p>
+      <p>“와… <em>You</em> 대신 <em>we</em>를 쓰고, 명령 대신 질문형으로 바꾸니까 공격적인 느낌이 싹 사라지네요!” 도윤이 감탄하며 메모했다. “그리고 강도 라벨도 RFC 조동사랑 비슷하네요. <em>Nit:</em>과 <em>Non-blocking:</em>은 사소한 제안, <em>Question:</em>은 비난이 아닌 단순 확인, 그리고 진짜 치명적인 버그나 보안 결함이라 머지 전에 반드시 고쳐야 할 때만 <em>Blocking:</em>이나 <em>Must fix:</em>를 붙이는 거고요!”</p>
+      <p>바로 그때, 강민재가 자기 모니터를 가리키며 급히 외쳤다. “선배님! 도윤 씨! 본사 박성훈 수석이 우리 PR #9045를 견제하려고 맞불 PR #9048을 방금 올렸어요! 제목이 <em>perf(relay): optimize proc_x to O(n) while keeping HQ telemetry</em>랍니다!”</p>
+      <p>취리히의 엘레나 로스가 음성 채널로 차갑게 웃었다. “박 수석이 머리 꽤나 굴렸네. <em>proc_x</em> 스캐너를 없애는 대신 <em>O(n)</em>으로 속도만 살짝 빨라지게 고쳐서 ‘이제 타임아웃 안 나니까 9번 중계기 스캐너는 그대로 유지하자’고 판을 돌리려는 수작이야.”</p>
+      <p>도윤이 즉시 본사의 맞불 PR #9048의 코드 diff를 열어 한 줄씩 훑어 내렸다. 불과 3분 뒤, 도윤의 눈이 214번 줄에서 딱 멈추었다.</p>
+      <p>“선배님! 여기 보세요!” 도윤이 화면을 가리키며 목소리를 높였다. “박 수석이 서둘러 <em>O(n)</em>으로 고치느라 멀티스레드 락을 빼 버렸어요! 동시에 패킷 두 개가 들어오면 공유 섀도 버퍼가 덮어써지는 레이스 컨디션이 터집니다! 게다가 228번 줄에서는 여전히 서명된 헤더를 체크섬 검증 없이 덮어쓰고 있고요!”</p>
+      <p>“완벽한 한 방이네.” 지혜가 씩 웃으며 도윤의 어깨를 톡 쳤다. “자, 도윤아. 여기서 ‘당신 코드에 치명적 버그가 있으니 당장 취소해라’라고 흥분해서 쓰면 우리가 손해 봐. 방금 배운 프로페셔널 코드 리뷰 공식 그대로—가장 정중하고, 가장 차갑고, 누구도 반박 못 할 날카로운 리뷰 두 개를 본사 PR #9048에 직접 달아 봐.”</p>
+      <p>도윤은 심호흡을 한 뒤 박성훈 수석의 PR #9048 214번 줄과 228번 줄에 직접 영문 리뷰를 작성했다.</p>
+      <p>214번 줄: <em>Blocking: Is it possible that concurrent requests could overwrite the shared shadow buffer here without a lock? Could we add synchronization or avoid mutating shared state?</em></p>
+      <p>228번 줄: <em>Blocking: Would it make sense to enforce RFC 2119 MUST NOT header preservation here? Modifying signed bytes still breaks downstream checksum validation.</em></p>
+      <p>도윤이 <em>Submit review</em> 버튼을 누르자, 1분도 채 지나지 않아 도쿄의 켄지, 싱가포르의 리드, 그리고 취리히의 엘레나가 일제히 도윤의 리뷰 댓글에 엄지 이모지를 찍으며 동의 댓글을 달았다.</p>
+      <p>‘+1 to this blocking catch. Unsynchronized buffer mutation under high concurrency will corrupt live packets.’</p>
+      <p>박성훈 수석은 무례하다는 트집조차 잡을 수 없었다. <em>You</em>라는 단어는 단 한 번도 들어가지 않았고, 질문형(<em>Is it possible that...</em>, <em>Could we...</em>, <em>Would it make sense to...</em>)으로 코드의 결함만 외과 수술처럼 정확히 도려냈기 때문이다. 결국 박 수석의 맞불 PR #9048은 단 십 분 만에 ‘Changes Requested’ 빨간 딱지가 붙어 멈춰 서 버렸다.</p>
+      <p>강민재가 모니터를 보며 통쾌하게 웃었다. “와, 박 수석님이 맞불 PR 올려서 10분 만에 끝내려던 판을 도윤 씨 리뷰 댓글 두 개로 완전히 얼려 버렸네요! 예전에 박 대리님이 감정적으로 싸움 걸었을 때랑 비교하면, 진짜 같은 저장소 맞나 싶을 정도로 품격이 다릅니다.”</p>
+      <p>취리히의 엘레나도 음성 채널로 짧게 박수를 보냈다. “도윤 씨, 방금 그 두 줄은 취리히 시니어들도 칭찬할 만한 교과서적 리뷰였어. 특히 <em>Is it possible that concurrent requests could overwrite...</em>처럼 단정 짓지 않고 가능성을 묻는 형태는, 상대방이 체면을 구기지 않고도 결함을 인정하게 만드는 최고의 화법이거든.”</p>
+      <p>도윤의 얼굴에 살짝 열기가 올랐지만, 이내 눈빛을 가다듬었다. “감사합니다, 엘레나 씨. 그런데 기뻐하기엔 좀 이른 것 같아요. 방금 우리 PR #9045 알림 숫자가 갑자기 15개로 뛰었어요.”</p>
+      <p>아니나 다를까, 본사 쪽도 가만히 있지 않았다. 곧바로 우리 PR #9045에 본사 보안팀 리뷰어들의 날 선 반론 댓글이 줄줄이 달리기 시작했다. 심지어 아서 첸 감사관이 보는 앞에서 본사 보안팀 주니어 감사원 한 명이 ‘절차적 규정 위반’을 걸고넘어지며 긴 영문 이의 제기를 작성하고 있다는 알림이 떴다.</p>
+      <p>“선배님, 우리 PR #9045에도 반론이 쏟아지기 시작했어요!” 도윤이 화면을 보며 긴장했다. “이제는 남의 코드에 제안하는 게 아니라, 우리 코드에 들어온 칭찬에는 어떻게 답하고, 타당한 지적은 어떻게 인정하며, 부당한 트집에는 어떻게 근거를 대고 정중히 반박해야 할지—그 싸움이네요.”</p>
+      <p>“정확해.” 지혜가 <em>LGTM</em>과 <em>Good catch</em>를 보드에 적으며 말했다. “코드 리뷰의 후반전—동의, 칭찬, 그리고 근거 있는 반론의 기술이야. 본사 보안팀이 무슨 카드를 꺼내든 한 줄도 밀리지 말고 받아치자고. 이번 PR #9045만 뚫어 내면 9번 중계기의 숨통을 완전히 끊을 수 있어.”</p>
+
+      <details class="study-box">
+        <summary>📘 제20화 핵심 개념 정리 펼치기 (Ch.20 · 코드 리뷰 영작 ① · Nit / Could we...? / What do you think about...? / Blocking)</summary>
+        <ul>
+          <li><strong>코드 리뷰 톤 전환 철칙 (You 공격 → We / 코드 중심 질문)</strong>:
+            <br>• ❌ <em>You wrote this wrong. Fix it.</em> (인격 공격 + 명령조)
+            <br>• ✅ <code>Could we extract this into a helper function?</code> (우리 함께 개선 제안)
+            <br>• ✅ <code>What do you think about using a constant here?</code> (상대방 의견 존중)
+            <br>• ✅ <code>Would it make sense to validate null first?</code> (논리적 타당성 확인)
+            <br>• ✅ <code>Is it possible that rawBytes could be empty here?</code> (엣지 케이스·버그 질문형 지적)</li>
+          <li><strong>리뷰 강도 라벨 (Conventional Comments 5대장)</strong>:
+            <br>• <code>Nit:</code> (Nitpick) — 오타·스타일·변수명 등 사소한 제안 (머지 안 막음).
+            <br>• <code>Suggestion:</code> — 더 나은 구조나 방식 제안.
+            <br>• <code>Question:</code> — 비난이 아닌 단순 의문·설계 의도 확인.
+            <br>• <code>Non-blocking:</code> / <code>Optional:</code> — 지금 안 고쳐도 승인 가능.
+            <br>• <code>Blocking:</code> / <code>Must fix:</code> — 버그·보안 결함 등 머지 전 필수 수정.</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 코드 리뷰 부드럽게 고쳐 쓰기 챌린지 (EP.20)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개의 무례한 직역 리뷰를 <strong>라벨(Nit / Blocking / Question) + 협업형 질문 표현</strong>으로 세련되게 바꿔 써 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① (사소한 변수명 제안) <code>Change x to userCount right now.</code> → ?</li>
+            <li>② (널 포인터 버그 지적) <code>You forgot null check! This will crash!</code> → ?</li>
+            <li>③ (의도 확인) <code>Why did you use a sleep(5) here? Makes no sense.</code> → ?</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① <code>Nit: Could we rename x to userCount?</code>, ② <code>Blocking: Is it possible that ... could be null here?</code>, ③ <code>Question: Could you clarify why sleep(5) is needed here?</code>처럼 <code>You</code> 비난을 없앴다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+            <pre>① Nit: Could we rename `x` to `userCount` for clarity?
+② Blocking: Is it possible that this value could be null here? Could we add a null check?
+③ Question: Could you share the context behind `sleep(5)` here?</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제20화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.20 하",
+    "stemHtml": "글로벌 코드 리뷰 댓글 맨 앞에 붙는 <code>Nit:</code> 라벨의 의미로 가장 알맞은 것은?",
+    "choices": [
+      "치명적 보안 버그이므로 즉시 배포를 차단하라",
+      "사소한 스타일·변수명 제안이며 머지를 막지 않는다",
+      "테스트가 실패했으므로 PR을 완전히 삭제하라",
+      "네트워크 지연이 발생했으므로 서버를 재부팅하라"
+    ],
+    "answer": 1,
+    "okMsg": "Nit(nitpick)은 사소한 개선 제안으로, 꼭 고치지 않아도 승인을 막지 않는다는 배려의 라벨입니다!",
+    "explanationHtml": "<code>Nit:</code>은 오타·네이밍·포맷 등 사소한 의견을 표시해 리뷰 강도를 낮춰 줍니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "코드 리뷰에서 <code>You wrote this wrong. Change it.</code>보다 <code>Could we extract this into a helper?</code>가 훨씬 좋은 이유는?",
+    "choices": [
+      "사람(You) 대신 우리(We)와 코드에 초점을 맞추기 때문이다",
+      "영어 문법상 코드 리뷰 댓글에서는 주어 You를 절대 쓸 수 없기 때문이다",
+      "Could we 표현은 수정이 전혀 필요 없다는 칭찬 전용 문장이기 때문이다",
+      "질문형으로 쓰면 CI 파이프라인이 자동으로 코드를 수정해 주기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "'You'로 사람을 겨냥하지 않고 'We'와 코드 자체에 집중하는 것이 건강한 코드 리뷰의 기본입니다!",
+    "explanationHtml": "협업형 주어 <code>we</code>와 정중한 질문형(<code>Could we...?</code>)은 상대방의 반발을 줄이고 코드 품질 논의에 집중하게 합니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "코드 리뷰에서 <strong>머지(Merge) 전에 반드시 수정해야 하는 치명적 버그나 보안 결함</strong>을 표시하는 라벨은?",
+    "choices": [
+      "Nit:",
+      "Optional:",
+      "Blocking:",
+      "Non-blocking:"
+    ],
+    "answer": 2,
+    "okMsg": "Blocking:(또는 Must fix:)은 이 문제가 해결되기 전에는 PR을 병합할 수 없다는 명확한 신호입니다!",
+    "explanationHtml": "<code>Blocking:</code>은 머지를 막는 필수 수정 사항, <code>Nit: / Optional: / Non-blocking:</code>은 선택 사항입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "다음 리뷰 댓글의 의도로 가장 적절한 것은?<br><blockquote><code>Is it possible that rawBytes could be null here?</code></blockquote>",
+    "choices": [
+      "null이 들어올 수 있는 엣지 케이스를 정중히 짚고 있다",
+      "rawBytes 변수의 이름을 더 짧은 약어로 줄여 달라고 요청하고 있다",
+      "이 함수가 아주 완벽하므로 즉시 메인 브랜치에 병합하자고 칭찬하고 있다",
+      "null 체크 코드를 전부 삭제해 성능을 높이자고 강하게 제안하고 있다"
+    ],
+    "answer": 0,
+    "okMsg": "Is it possible that ~?는 단정적 비난 대신 잠재적 버그·엣지 케이스를 부드럽게 짚는 실무 패턴입니다!",
+    "explanationHtml": "<code>Is it possible that ~?</code>는 상대방이 놓쳤을 수 있는 예외 상황을 정중하게 질문형으로 환기합니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "다음 중 정중한 코드 리뷰 제안 표현과 거리가 <strong>먼</strong> 것은?",
+    "choices": [
+      "Could we simplify this loop?",
+      "What do you think about using a map here?",
+      "Would it make sense to add a retry limit?",
+      "Why on earth did you write such terrible code?"
+    ],
+    "answer": 3,
+    "okMsg": "4번은 감정적인 인격 공격으로, 글로벌 협업에서 절대 피해야 할 최악의 리뷰 표현입니다!",
+    "explanationHtml": "1~3번은 모범적인 질문형 제안이지만, 4번은 상대방을 비난하는 무례한 표현입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "다음 리뷰 상황과 가장 잘 어울리는 Conventional Comments 라벨을 순서대로 짝지은 것은?<br><blockquote>ㄱ. 동시성 레이스 컨디션으로 데이터 손상 위험 발견<br>ㄴ. 상수 이름을 대문자 스네이크 케이스로 맞추자는 사소한 의견<br>ㄷ. 특정 타임아웃 값 3000ms를 선택한 설계 배경이 궁금함</blockquote>",
+    "choices": [
+      "ㄱ-Nit, ㄴ-Blocking, ㄷ-Question",
+      "ㄱ-Blocking, ㄴ-Nit, ㄷ-Question",
+      "ㄱ-Question, ㄴ-Nit, ㄷ-Blocking",
+      "ㄱ-Blocking, ㄴ-Question, ㄷ-Nit"
+    ],
+    "answer": 1,
+    "okMsg": "데이터 손상 위험(Blocking) - 스타일 제안(Nit) - 배경 확인(Question)!",
+    "explanationHtml": "치명적 결함은 <code>Blocking:</code>, 사소한 스타일은 <code>Nit:</code>, 의도 확인은 <code>Question:</code>이 정확합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "다음 보기 중 <strong>프로페셔널한 코드 리뷰 원칙에 맞는 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>Non-blocking: We could also extract this in a follow-up PR.</code><br>ㄴ. <code>What do you think about caching the key to reduce latency?</code><br>ㄷ. <code>Fix this now. You always make this exact same mistake.</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 모범 리뷰! ㄷ은 명령조와 과거 실수 비난(You always ~)이 결합된 최악의 리뷰입니다!",
+    "explanationHtml": "ㄱ과 ㄴ은 강도를 명시하고 협업형 제안을 사용했지만, ㄷ은 인격 비난이므로 부적절합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "직역 표현 <code>Use constant instead of magic number 50.</code>을 가장 자연스럽고 정중한 리뷰 문장으로 바꾼 것은?",
+    "choices": [
+      "What do you think about replacing 50 with a named constant?",
+      "You used a magic number 50 again, so delete it immediately.",
+      "Nit: I will revert your entire PR because of number 50.",
+      "Blocking: Never write numbers anywhere in source code."
+    ],
+    "answer": 0,
+    "okMsg": "What do you think about + -ing? 구조로 매직 넘버를 상수로 바꾸자고 부드럽게 제안한 1번이 정답입니다!",
+    "explanationHtml": "<code>What do you think about + -ing?</code>는 기술적 근거와 함께 상대방의 의견을 존중하는 대표 리뷰 패턴입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "다음 리뷰 댓글을 작성한 리뷰어의 <strong>진짜 의도와 머지 승인 여부</strong>로 가장 정확한 것은?<br><blockquote><code>Nit (non-blocking): Could we sort these imports alphabetically? Everything else looks super clean!</code></blockquote>",
+    "choices": [
+      "import 정렬이 안 되어 있으므로 정렬 전까지 PR 병합을 강력히 차단하겠다",
+      "사소한 정렬 제안일 뿐 머지를 막지 않으며, 전반적 코드 품질은 매우 훌륭하다",
+      "코드 전체가 지저분하므로 import 외의 모든 함수를 처음부터 다시 작성해야 한다",
+      "질문 사항에 답변이 달릴 때까지 CI 테스트 실행을 수동으로 중단하겠다"
+    ],
+    "answer": 1,
+    "okMsg": "Nit (non-blocking)은 사소한 제안이며 머지를 안 막겠다는 뜻이고, 나머지는 매우 깔끔하다는 칭찬입니다!",
+    "explanationHtml": "<code>Nit (non-blocking)</code>과 <code>Everything else looks super clean!</code>을 통해 사소한 스타일 제안일 뿐 승인 의사가 있음을 알 수 있습니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "보안 취약점이 있는 코드를 발견했을 때, <strong>단호함과 정중함을 동시에 챙긴 최상의 리뷰 문장</strong>은?",
+    "choices": [
+      "Nit: Maybe we can stop leaking raw user passwords if you happen to have spare time.",
+      "Blocking: Could we avoid logging raw passwords to prevent leaks?",
+      "Question: Why are you deliberately leaking user passwords to external attackers right now?",
+      "Optional: Logging raw passwords is totally fine, just a minor personal style preference."
+    ],
+    "answer": 1,
+    "okMsg": "비밀번호 유출 같은 치명적 보안 결함에는 단호히 Blocking:을 붙이되, 표현은 Could we avoid ~로 정중하고 명확하게 이유를 밝힙니다!",
+    "explanationHtml": "보안 결함에 <code>Nit/Optional</code>을 붙이면 위험하고, 3번은 인격 공격입니다. 2번이 단호한 라벨(<code>Blocking</code>)과 정중한 해결 제안을 모두 갖춘 모범 답안입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

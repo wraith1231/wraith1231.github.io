@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제26화. 원문의 자유, 중립의 열쇠 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="26">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 바벨의 봉인을 풀다 · EP.26 (최종화)</div>
+      <h1>제26화. 원문의 자유, 중립의 열쇠</h1>
+      <p class="ep-sub">Ch.26 · 공학 영어 종합 실전 · 원문 스펙 해석 → PR #9045 병합 → 공식 릴리스 노트 작성</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 아홉 시 정각, 서울·취리히·싱가포르·도쿄·베를린 다섯 개 지사를 연결하는 최종 국제 감사 세션의 막이 올랐다. 대형 스크린 중앙에는 외부 감사관 아서 첸이, 왼쪽에는 마커스 베일 이사와 최현우 대리가, 오른쪽에는 취리히의 엘레나 로스와 서울의 서지혜, 강민재, 그리고 한도윤이 나란히 자리 잡았다. 며칠 전 00시 03분 보안 경보 앞에서 손끝을 떨던 주니어는 이제 차분하게 원문 문서를 펼쳐 든 채 정면을 바라보고 있었다.</p>
+      <p>“쓸데없는 인사는 생략하겠소.” 아서 첸이 헐렁한 카디건 소매를 걷어 올리며 화면에 두 개의 증빙을 동시에 띄웠다. 하나는 어젯밤 레거시 훅의 역습으로 중립 금고에 봉인된 18.4메가바이트짜리 링 버퍼 덤프 요약표였고, 다른 하나는 오늘 새벽 바벨-링크가 아서 첸 자신의 IOSF 보안 초록에서 <em>MUST NOT</em>을 ‘주의를 기울여야 합니다’로 완화해 버린 실시간 오역 캡처였다.</p>
+      <p>“마커스 베일 이사. 18.4MB 레거시 덤프 안에는 아시아·유럽 지사의 서명된 커밋 페이로드가 프로젝트 링구아 클러스터로 샘플링된 흔적이 고스란히 들어 있소. 게다가 오늘 새벽 내 눈앞에서 바벨-링크가 구속력 있는 RFC 금지 조항을 완화하는 오역까지 직접 확인했소. 이제 변명 대신 본사의 공식 입장을 듣겠소.”</p>
+      <p>화면 속 최현우 대리가 당황한 기색으로 노트북을 두드렸지만, 마커스 베일은 손짓 한 번으로 최현우를 제지했다. 그는 깊게 숨을 들이쉰 뒤, 평소와 다름없이 또렷하고 침착한 목소리로 입을 열었다.</p>
+      <p>“감사관님, 그리고 전 지사 엔지니어 여러분. 저는 처음부터 거짓말을 하지 않았습니다. 40페이지 기술 백서 초록의 <em>caveat</em>과 38페이지 <em>Limitations</em>에 이미 명시했듯, 바벨-링크는 처리량 유지를 위해 높은 동시성에서 일부 조동사를 완화했고, 익명화 샘플링을 통해 모델을 학습했습니다.”</p>
+      <p>마커스의 눈빛에는 묘한 고독함과 흔들리지 않는 원칙이 서려 있었다. “비영어권 개발자들이 원문 스펙을 오독해 장애를 내는 현실을 수없이 보았습니다. 그래서 중앙에서 통제된 번역망을 제공하는 것이 글로벌 연합을 지키는 최선이라 믿었죠. 하지만… 지난 나흘간 서울 지사의 한도윤 개발자가 보여 준 커밋, 버그 리포트, RFC-094 설계 문서, 그리고 코드 리뷰를 읽으며 제 전제가 틀렸다는 점을 인정하지 않을 수 없었습니다.”</p>
+      <p>도윤의 심장이 묵직하게 뛰었다. 마커스 베일이 화면 너머로 도윤을 똑바로 바라보며 고개를 끄덕였다.</p>
+      <p>“한도윤 씨. 신뢰는 완벽한 문법이 아니라 명확한 소통과 원문에 대한 책임에서 나온다는 걸 증명해 보이셨군요. 본사는 서울·취리히 팀의 <strong>PR #9045</strong>와 <strong>RFC-094</strong>의 병합을 공식 승인합니다.”</p>
+      <p>서울 회의실의 강민재가 짧은 탄성을 터뜨렸고, 취리히의 엘레나가 붉은 펜을 내려놓으며 미소 지었다. 아서 첸이 승인 버튼을 누르려는 바로 그 순간이었다.</p>
+      <p>마커스 베일의 모니터 옆에서 날카로운 붉은 보안 경보음이 터져 나왔다. 마커스가 직접 책상 위의 비상 격리 스위치를 눌러 버린 것이다.</p>
+      <p><em>SECURITY ALERT: Emergency Data-Leak Containment triggered by Marcus Vance (HQ Security). Freezing live Project Lingua key-ring and Babel-Link override switch during hot-swap migration.</em></p>
+      <p>“뭐야?!” 민재가 자리에서 벌떡 일어났다. “마커스 이사님이 왜 지금 갑자기 데이터 유출 보안 경고를 터뜨린 겁니까?! 설마 PR #9045 머지를 막으려는 건가요?!”</p>
+      <p>“아니오, 민재 씨. 잘 보시오.” 아서 첸이 안경 너머로 마커스 베일을 꿰뚫어 보며 낮게 웃었다. “PR #9045가 라이브로 전환되는 0.5초 사이에 9번 중계기의 구형 <em>proc_x</em> 버퍼에 남아 있던 프로젝트 링구아 암호화 키가 외부로 샐 위험이 있었지. 마커스는 그걸 막기 위해 일부러 본사 보안 경보를 발동한 거요. 그리고 IOSF 비상 감독 조항 9호에 따라, 보안 경보가 발령된 상태에서 라이브 전환이 이뤄지면—”</p>
+      <p>화면 중앙에 묵직한 보라색 국제 표준 기구 인증서가 떠올랐다.</p>
+      <p><em>IOSF Clause 9 Executed: Master Raw-Spec Verification Keys and Babel-Link Override Governance transferred to IOSF Neutral Trusteeship (Custodian: Arthur Chen).</em></p>
+      <p>서지혜가 숨을 내쉬며 탄복했다. “와… 마지막까지 마커스 베일답네. 본사가 단독으로 번역망 통제권을 잃는 대신, 서울 지사나 취리히 지사에게도 독점권을 넘기지 않고 국제 표준화 기구 중립 신탁—아서 첸 감사관 손에 마스터 키와 오버라이드 스위치를 통째로 넘겨 버렸어. 본사의 법적 파국도 막고, 어느 한쪽의 폭주도 막는 절묘한 균형 수야.”</p>
+      <p>마커스 베일이 담담하게 고개를 끄덕였다. “원문 접근권과 PR #9045의 병합은 여러분의 것입니다. 다만 글로벌 클라우드 연합의 번역망 마스터 키와 거버넌스 최종 결정권은 이제 중립 기구인 아서 첸 감사관님이 쥐게 됩니다. 다음 주부터 시작될 글로벌 임원진 협상과 SLA 계약 갱신, 그리고 공식 포스트모템 보고 회의에서 다시 마주 앉게 되겠군요.”</p>
+      <p>아서 첸이 커피 잔을 들어 올리며 피곤한 듯, 그러나 만족스럽게 말했다. “귀찮은 열쇠를 떠맡게 됐군. 좋아, 이제 <strong>PR #9045</strong>를 메인 브랜치에 정식 병합하겠소. 한도윤 개발자, 당신이 이 패치의 마지막 마침표—전 지사 개발자들에게 배포할 <strong>공식 영문 릴리스 노트 v2.5.0</strong>을 지금 작성해 올리시오.”</p>
+      <p>녹색 <em>Merged</em> 배지가 PR #9045 위에 선명하게 박혔다. 동시에 이슈 #9042가 <em>Closed</em>로 깔끔하게 닫혔다. 도윤은 키보드 위에 두 손을 올리고, 지난 나흘간 온몸으로 체득한 공학 영어의 모든 조각을 모아 단 여덟 줄의 공식 릴리스 노트를 써 내려갔다.</p>
+      <p><em>Release v2.5.0 — Read-Only Header Pass-Through &amp; Opt-In Translation</em></p>
+      <p><em>Summary: Enforces strict RFC 2119 header integrity on relay-09 and transitions Babel-Link from mandatory routing to opt-in mode.</em></p>
+      <p><em>New Features: Direct raw-spec access is now enabled by default for all regional branches.</em></p>
+      <p><em>Bug Fixes: Removed the O(n^2) proc_x scanner hook, reducing p99 latency on 64KB payloads from 3072ms to 4ms. (Closes #9042)</em></p>
+      <p><em>Breaking Changes: None. Fully backward compatible with v2.4.x clients.</em></p>
+      <p><em>Governance Note: Master verification keys are held under IOSF neutral custody pending next week's global executive review.</em></p>
+      <p>도윤이 엔터를 누르자, 서울·취리히·도쿄·싱가포르·베를린 천이백 명 개발자의 화면에 바벨-링크 번역 필터를 거치지 않은 깨끗한 영어 원문 릴리스 노트가 일제히 띄워졌다. 몇 초 뒤, 채팅창 곳곳에서 <em>LGTM!</em>, <em>Congrats Seoul &amp; Zurich!</em>, <em>Finally raw specs by default!</em>라는 축하 메시지가 폭죽처럼 쏟아져 올라왔다.</p>
+      <p>도윤은 의자 등받이에 깊이 기대어 앉았다. 서랍 맨 밑바닥에 있던 515점짜리 토익 성적표가 떠올랐지만, 이제는 더 이상 부끄럽지 않았다. 5형식 뼈대, 시제, 수동태, 전치사, RFC 조동사에서 시작해 관계절·분사구문·조건·인과·비교·부정을 뚫고, 네이밍·스택트레이스·복잡도·공학 어휘·API 명세서, 그리고 Git 커밋·버그 리포트·PR·코드 리뷰·README·RFC·기술 질문·속독까지—통제된 번역망의 벽을 스스로의 눈과 손으로 깨뜨린 것이다.</p>
+      <p>그때 취리히의 엘레나가 붉은 펜을 흔들며 화면 너머로 말을 건넸다. “축하해, 도윤 씨. 기술과 원문 싸움은 우리가 완벽하게 해냈어. 하지만 방금 마커스랑 아서 첸이 한 말 들었지? 다음 주 월요일부터는 코드가 아니라 글로벌 슬랙, 영문 비즈니스 이메일, 화상 스탠드업, 임원진 장애 보고, 그리고 중립 기구와의 계약 협상 전면전이 기다리고 있어.”</p>
+      <p>“비즈니스 영어라…” 도윤이 살짝 웃으며 지혜를 바라보았다. “코드 리뷰에서는 <em>LGTM</em>이랑 <em>Nit:</em>으로 버텼는데, 이제는 해외 임원진한테 정중하게 거절하고, 일정 조율하고, 영어로 발표하고 Q&amp;A까지 받아쳐야 하네요.”</p>
+      <p>서지혜가 따뜻한 커피 잔을 도윤에게 건네며 환하게 웃었다. “겁먹을 거 없어. 공학 영어로 뼈대를 세웠으니, 이제 그 위에 프로페셔널한 비즈니스 소통의 옷만 입히면 돼. 일단 오늘은 푹 쉬어, 한도윤 엔지니어. 바벨의 봉인을 푼 첫 번째 승리니까.”</p>
+      <p>여의도 42층의 창밖으로 맑은 아침 햇살이 쏟아져 들어왔다. 통제된 번역망이 꺼진 모니터 위에는, 그 어떤 필터도 거치지 않은 선명한 영어 원문이 고요히 빛나고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제26화 핵심 개념 정리 펼치기 (Ch.26 · 공학 영어 1부 전 범위 총정리 · 릴리스 노트 작성 공식)</summary>
+        <ul>
+          <li><strong>영문 릴리스 노트(Release Notes / Changelog) 표준 5단 구조</strong>:
+            <br>① <code>Summary</code>: 이번 릴리스의 핵심 목표 1줄 요약.
+            <br>② <code>New Features</code>: 새로 추가된 기능 (<code>feat:</code> 커밋 기반).
+            <br>③ <code>Bug Fixes</code>: 수정된 버그와 정량적 성과 + <code>(Closes #N)</code>.
+            <br>④ <code>Breaking Changes</code>: 하위 호환성 파괴 여부 (없으면 <code>None. Fully backward compatible.</code> 명시).
+            <br>⑤ <code>Known Issues / Upgrade Notes</code>: 업그레이드 시 주의할 사항이나 거버넌스 메모.</li>
+          <li><strong>공학 영어 1부 전 26화 핵심 로드맵 복습</strong>:
+            <br>• <strong>1막 (뼈대)</strong>: 5형식 S-V-O-C, 4대 시제(현재=규칙·현재완료=현재 상태·will=확정 결과), 수동태(<code>be+p.p.</code>), 전치사 지도(<code>in/on/at/via/with/by/within</code>), RFC 2119(<code>MUST=SHALL &gt; SHOULD &gt; MAY</code>).
+            <br>• <strong>2막 (긴 문장)</strong>: 관계절(<code>that/which/where</code>·목적격 생략), 분사구문(<code>Given/Assuming/Returned</code>), 조건(<code>unless=if not/provided that/otherwise</code>), 인과(<code>result in</code> vs <code>result from</code>/<code>due to</code>), 비교·한계(<code>whereas/rather than/up to/at least/exceed</code>), 부정 함정(<code>hardly/no longer/neither...nor/only if/not all</code>).
+            <br>• <strong>3막 (어휘·문서)</strong>: 네이밍(<code>fetch/compute/parse</code>·긍정 불리언), 스택트레이스(<code>Caused by/Mismatch/Deprecated</code>), 복잡도(<code>constant/logarithmic/linear/quadratic/exponential</code>), CS 어휘(<code>Latency/Throughput/Idempotent/Atomic/Persistent</code>), API 명세서(<code>Parameters/Returns/Throws/Breaking change</code>).
+            <br>• <strong>4~5막 (실전 영작·속독)</strong>: Git 커밋(명령형·50자), 버그 리포트(<code>Steps/Expected/Actual/Workaround</code>), PR(<code>Summary/Why/Changes/How to test/Out of scope</code>), 코드 리뷰(<code>Nit/Blocking/Could we/LGTM/Good catch/3단 반론</code>), <code>README</code>, <code>RFC(Non-goals/Trade-offs)</code>, 질문(<code>I've tried X, but Y/MRE/XY Problem</code>), 속독(<code>Skimming/Scanning/TL;DR/Caveat</code>).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 최종 종합 영작 챌린지 — 나만의 Release Notes v1.0.0 (EP.26)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 본인이 최근 만든 미니 프로젝트나 실습 코드를 떠올려 <strong>Summary / New Features / Bug Fixes / Breaking Changes</strong> 4칸 영문 릴리스 노트를 직접 써 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>Summary:</code> 1문장 핵심 요약 (현재시제 3형식)</li>
+            <li>② <code>New Features &amp; Bug Fixes:</code> 각각 명령형 또는 과거형으로 구체적 수치 1개 포함</li>
+            <li>③ <code>Breaking Changes:</code> 하위 호환성 여부 명시</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> 번역기 없이 4칸을 완성하고, 1막~5막에서 배운 핵심 어휘 3개 이상을 자연스럽게 녹여 냈다면 공학 영어 1부 완벽 졸업!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 모범 답안 예시</summary>
+            <pre>Release v1.0.0 — Fast Cache &amp; Strict Auth
+- Summary: Introduces an idempotent login endpoint and cuts p99 lookup latency.
+- New Features: Added opt-in Redis caching with a 60s TTL.
+- Bug Fixes: Prevented null pointer crash on empty headers (Closes #12).
+- Breaking Changes: None. Fully backward compatible with v0.9.x.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제26화 최종 종합 퀴즈 (전 26화 총정리 · 20문항)</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.26 하",
+    "stemHtml": "다음 5형식 문장에서 목적어와 목적격 보어의 관계를 올바르게 해석한 것은?<br><blockquote><code>This option keeps the audit buffer read-only.</code></blockquote>",
+    "choices": [
+      "이 옵션은 감사 버퍼를 읽기 전용 상태로 유지한다",
+      "이 옵션은 감사 버퍼에게 읽기 전용 파일을 보낸다",
+      "이 옵션은 감사 버퍼의 모든 데이터를 영구 삭제한다",
+      "이 옵션은 읽기 전용 상태에서만 오류가 발생한다"
+    ],
+    "answer": 0,
+    "okMsg": "keep + O(the audit buffer) + OC(read-only)는 '목적어를 보어 상태로 유지하다'라는 5형식입니다!",
+    "explanationHtml": "5형식 동사 <code>keeps</code>가 목적어(<code>the audit buffer</code>)를 형용사 보어(<code>read-only</code>) 상태로 유지합니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "RFC 2119 기준에서 <code>The gateway SHALL reject unsigned packets.</code>의 요구 강도는?",
+    "choices": [
+      "완전 선택(MAY와 동일)",
+      "절대 의무(MUST와 동일)",
+      "단순 미래 예측(will과 동일)",
+      "가벼운 권장(SHOULD보다 약함)"
+    ],
+    "answer": 1,
+    "okMsg": "명세서와 계약서에서 SHALL은 MUST와 완전히 동일한 절대 의무입니다!",
+    "explanationHtml": "RFC 2119에서 <code>MUST</code>, <code>SHALL</code>, <code>REQUIRED</code>는 예외 없는 1등급 절대 의무입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "네트워크 로그 <code>Traffic is routed from Seoul to Zurich via relay-09 on port 443.</code>에서 <code>via</code>의 뜻은?",
+    "choices": [
+      "~을 제외하고",
+      "~을 경유하여",
+      "~의 대가로",
+      "~의 이전에"
+    ],
+    "answer": 1,
+    "okMsg": "via는 중간 노드를 거쳐 지나가는 '~을 경유하여'를 뜻합니다!",
+    "explanationHtml": "<code>via</code>(및 <code>through</code>)는 패킷이나 데이터가 통과하는 경유지를 나타냅니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "코드 로직 <code>if (!isVerified) drop();</code>과 의미가 정확히 일치하는 영어 표현은?",
+    "choices": [
+      "Drop the packet unless it is verified.",
+      "Drop the packet provided that it is verified.",
+      "Drop the packet because it is verified.",
+      "Drop the packet due to verification."
+    ],
+    "answer": 0,
+    "okMsg": "unless A는 'if (!A)'이므로 검증되지 않는 한 버린다는 1번이 정확합니다!",
+    "explanationHtml": "<code>unless</code> = <code>if not</code>이므로 <code>if (!isVerified)</code>와 정확히 같습니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "다음 중 <code>hardly</code>가 들어간 문장의 정확한 해석은?<br><blockquote><code>The sandbox can hardly block kernel-level hooks.</code></blockquote>",
+    "choices": [
+      "샌드박스는 커널 수준 훅을 열심히 차단할 수 있다",
+      "샌드박스는 커널 수준 훅을 거의 차단할 수 없다",
+      "샌드박스는 커널 수준 훅을 반드시 차단해야 한다",
+      "샌드박스는 커널 수준 훅을 자동으로 복구한다"
+    ],
+    "answer": 1,
+    "okMsg": "hardly는 '열심히'가 아니라 '거의 ~하지 않는다'라는 준부정 부사입니다!",
+    "explanationHtml": "<code>hardly</code>, <code>rarely</code>, <code>seldom</code>은 <code>not</code> 없이 문장을 부정합니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "원격 API 서버에서 사용자 데이터를 네트워크로 가져오는 함수 이름으로 가장 알맞은 접두사는?",
+    "choices": [
+      "fetch",
+      "is",
+      "has",
+      "nit"
+    ],
+    "answer": 0,
+    "okMsg": "네트워크·DB 원격 조회에는 지연과 실패 가능성을 암시하는 fetch를 씁니다!",
+    "explanationHtml": "<code>fetch~</code>는 원격 조회, <code>get~</code>은 메모리/로컬 조회에 쓰는 것이 실무 관례입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "같은 요청을 여러 번 반복 호출해도 최초 1회 실행한 것과 동일한 결과를 보장하는 성질은?",
+    "choices": [
+      "Idempotent",
+      "Ephemeral",
+      "Quadratic",
+      "Deprecated"
+    ],
+    "answer": 0,
+    "okMsg": "Idempotent(멱등성)는 중복 재시도에도 상태가 망가지지 않는 핵심 성질입니다!",
+    "explanationHtml": "결제·주문 API의 안전한 재시도 설계에서 <code>idempotent</code>는 필수 개념입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "Git 커밋 메시지 제목 <code>fix(relay): prevent header mutation</code>이 모범적인 이유로 알맞은 것은?",
+    "choices": [
+      "과거형 동사를 쓰고 마침표로 문장을 깔끔하게 끝냈기 때문이다",
+      "접두사·명령형 동사원형·50자 이내를 지켰기 때문이다",
+      "제목 안에 수정된 파일의 모든 줄 번호를 빠짐없이 나열했기 때문이다",
+      "버그 수정 대신 새 기능(feat) 접두사를 대표로 붙였기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "접두사(fix) + 명령형(prevent) + 50자 이내 + 마침표 생략을 모두 지킨 모범 커밋입니다!",
+    "explanationHtml": "<code>If applied, this commit will prevent header mutation.</code>에 정확히 들어맞습니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "코드 리뷰 댓글에서 <code>LGTM</code>과 <code>Nit:</code>이 각각 뜻하는 조합으로 옳은 것은?",
+    "choices": [
+      "LGTM: 승인함 / Nit: 사소한 제안(머지 안 막음)",
+      "LGTM: 치명적 오류 / Nit: 즉시 병합 승인",
+      "LGTM: 재현 불가 / Nit: 임시 우회책",
+      "LGTM: 하위 호환 파괴 / Nit: 필수 보안 수정"
+    ],
+    "answer": 0,
+    "okMsg": "LGTM(Looks Good To Me = 승인) / Nit(nitpick = 사소한 제안, 비차단)!",
+    "explanationHtml": "전 세계 개발자 코드 리뷰에서 가장 많이 쓰이는 대표 약어 쌍입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "영문 릴리스 노트에서 <code>Breaking Changes: None.</code>이 사용자에게 알려 주는 사실은?",
+    "choices": [
+      "기존 코드의 하위 호환성을 깨뜨리는 변경이 없다",
+      "이번 버전에는 수정된 버그가 단 하나도 없다",
+      "기존 버전을 사용하는 모든 코드를 전면 수정해야 한다",
+      "이번 릴리스는 테스트 없이 배포된 초안 버전이다"
+    ],
+    "answer": 0,
+    "okMsg": "Breaking Changes: None은 기존 호출 코드를 깨뜨리지 않고 안전하게 업그레이드할 수 있다는 뜻입니다!",
+    "explanationHtml": "<code>Breaking Changes: None</code>은 <code>fully backward compatible</code>과 같은 의미입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "다음 문장에서 진짜 <strong>주절의 본동사</strong>와 <strong>수식어 덩어리</strong>를 올바르게 찾은 것은?<br><blockquote><code>The payload returned by the legacy node triggered a timeout.</code></blockquote>",
+    "choices": [
+      "본동사: returned / 수식어: triggered a timeout",
+      "본동사: triggered / 수식어: returned by the legacy node",
+      "본동사: legacy / 수식어: The payload returned",
+      "본동사: timeout / 수식어: by the legacy node"
+    ],
+    "answer": 1,
+    "okMsg": "returned by the legacy node는 The payload를 꾸미는 과거분사 수식어이고, 진짜 본동사는 triggered입니다!",
+    "explanationHtml": "<code>The payload [(which was) returned by the legacy node] triggered a timeout.</code> 구조입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "다음 두 문장의 <strong>인과 방향</strong>을 올바르게 구별한 것은?<br><blockquote>(A) <code>The rewrite resulted in a mismatch.</code><br>(B) <code>The mismatch resulted from the rewrite.</code></blockquote>",
+    "choices": [
+      "(A)는 재작성이 원인이고, (B)는 불일치가 원인이다",
+      "(A)와 (B) 모두 재작성이 원인이고 불일치가 결과이다",
+      "(A)와 (B) 모두 불일치가 원인이고 재작성이 결과이다",
+      "(A)는 조건문이고, (B)는 대조문이다"
+    ],
+    "answer": 1,
+    "okMsg": "result in은 [원인→결과], result from은 [결과←원인]이므로 주어·목적어 위치가 바뀐 두 문장은 결국 같은 인과(재작성 → 불일치)를 뜻합니다!",
+    "explanationHtml": "(A) 재작성 → 불일치, (B) 불일치 ← 재작성이므로 두 문장 모두 ‘재작성이 원인, 불일치가 결과’입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "다음 성능 조건 3개를 부등호로 바르게 옮긴 조합은?<br><blockquote>ㄱ. <code>up to 50ms</code> / ㄴ. <code>at least 64KB</code> / ㄷ. <code>exceed 512MB</code></blockquote>",
+    "choices": [
+      "ㄱ: ≤ 50ms, ㄴ: ≥ 64KB, ㄷ: 512MB 초과",
+      "ㄱ: ≥ 50ms, ㄴ: ≤ 64KB, ㄷ: 512MB 미만",
+      "ㄱ: 50ms 미만, ㄴ: 64KB 초과, ㄷ: ≤ 512MB",
+      "ㄱ: ≤ 50ms, ㄴ: 64KB 초과, ㄷ: ≥ 512MB"
+    ],
+    "answer": 0,
+    "okMsg": "up to(이하 ≤) / at least(이상 ≥) / exceed(초과)!",
+    "explanationHtml": "경계값 포함 여부(<code>up to / at least</code>는 포함, <code>exceed / under</code>는 불포함)를 정확히 구분해야 합니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "다음 보기 중 <strong>실무 문서·협업 용어의 뜻이 모두 옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>Workaround</code> → 정식 수정 전까지 장애를 피하는 임시 우회책<br>ㄴ. <code>Non-goals</code> → 설계 문서(RFC)에서 의도적으로 제외한 범위<br>ㄷ. <code>XY Problem</code> → 진짜 목표(X)를 숨기고 엉뚱한 우회 수단(Y)만 묻는 실수</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "Workaround, Non-goals, XY Problem 세 가지 모두 정확하게 설명되었습니다!",
+    "explanationHtml": "ㄱ, ㄴ, ㄷ 모두 실무 공학 영어의 핵심 개념을 정확히 기술하고 있습니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "시간 복잡도 설명 <code>When input size doubles, runtime quadruples.</code>에 해당하는 빅오 표기와 영어 명칭은?",
+    "choices": [
+      "O(n) — linear time",
+      "O(log n) — logarithmic time",
+      "O(n²) — quadratic time",
+      "O(1) — constant time"
+    ],
+    "answer": 2,
+    "okMsg": "입력이 2배가 될 때 실행 시간이 4배(2^2)로 뛰면 O(n^2) quadratic time입니다!",
+    "explanationHtml": "<code>doubles</code> → <code>quadruples</code>는 $n^2$에 비례하는 <code>quadratic time</code>의 대표적 특징입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "영문 논문 초록이나 기술 백서를 속독할 때 <strong>숨겨진 제약 조건이나 리스크를 가장 빨리 찾기 위해 스캐닝(Scanning)해야 할 핵심 표지판 단어</strong>는?",
+    "choices": [
+      "However / Caveat / Limitations",
+      "Acknowledgements / References / Appendix",
+      "Greeting / Title / Copyright",
+      "Installation / License / Logo"
+    ],
+    "answer": 0,
+    "okMsg": "글쓴이가 숨기고 싶거나 반드시 주의해야 할 한계점은 언제나 However, Caveat, Limitations 뒤에 나옵니다!",
+    "explanationHtml": "<code>However</code>, <code>One caveat is that</code>, <code>Limitations</code>는 기술 문서의 핵심 제약과 함정을 드러내는 표지판입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "다음 4개 영문 문장 중 <strong>문법 오류가 숨어 있는 문장</strong>은 어느 것인가?",
+    "choices": [
+      "The token the Seoul module sent failed checksum validation.",
+      "Allocated on boot, the shadow buffer stores raw tokens.",
+      "The server rejected the key, that triggered an immediate alert.",
+      "All sensitive keys must not be logged in plain text."
+    ],
+    "answer": 2,
+    "okMsg": "콤마 뒤 계속적 용법에는 that을 쓸 수 없고 which(, which triggered ~)를 써야 합니다!",
+    "explanationHtml": "1번(목적격 관계대명사 생략), 2번(수동 분사구문), 4번(조동사 수동태)은 모두 올바르며, 3번만 콤마 뒤 <code>that</code> 오류입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "다음 API 스펙과 에러 로그를 함께 분석했을 때, <strong>장애의 근본 원인과 올바른 수정 방향</strong>은?<br><blockquote>스펙: <code>parseV2(bytes, strict = true) — Throws ChecksumError by default. Breaking change in v2.0.</code><br>로그: <code>Caused by: ChecksumError: Expected 0x4F2A, got 0x4F2E at app.py:88</code></blockquote>",
+    "choices": [
+      "app.py:88 예외 처리 추가 및 4바이트 변조 원인 제거",
+      "v2.0은 하위 호환이 100% 유지되므로 app.py:88을 건드리지 말고 로그 레벨만 숨겨야 한다",
+      "strict 기본값이 false이므로 null 반환을 막기 위해 bytes 인자를 빈 문자열로 바꿔야 한다",
+      "app.py:88은 외부 표준 라이브러리이므로 운영체제 커널을 구버전으로 다운그레이드해야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "Breaking change(기본 예외 발생) 대응(try-catch) + 체크섬 불일치(Expected vs got) 근본 원인 해결이 정답입니다!",
+    "explanationHtml": "<code>strict = true</code> 기본값으로 예외가 발생하므로 <code>app.py:88</code> 예외 처리와 체크섬 불일치 원인 해결이 모두 필요합니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "코드 리뷰에서 상대방이 <em>“Keeping the cache may serve stale data for 30 seconds.”</em>라고 우려를 표했을 때, <strong>3단 쿠션 공식(인정 → 근거 → 완화책)</strong>을 가장 완벽하게 구현한 답글은?",
+    "choices": [
+      "No, your concern is completely wrong. We definitely need the cache, so please approve this PR immediately.",
+      "Fair concern. We trade 30s staleness for 10x lower latency; we added write invalidation to mitigate risk.",
+      "Good catch! I deleted the entire cache module and reverted all commits without running any unit tests.",
+      "Nit: Could you please stop leaving blocking review comments on my PR? This topic is totally out of scope."
+    ],
+    "answer": 1,
+    "okMsg": "우려 인정(fair concern) → 트레이드오프 근거(trade A for B) → 완화책(mitigate via invalidation)까지 1부 핵심이 모두 집약된 모범 답글입니다!",
+    "explanationHtml": "2번이 정중한 인정, 객관적 트레이드오프 근거, 구체적 완화 대안을 모두 갖춘 최상의 협업 응답입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "다음 영문 릴리스 노트 v2.5.0을 읽고 <strong>사실과 일치하지 않는 것</strong>을 고르면?<br><blockquote><code>Summary: Enforces RFC 2119 header integrity and switches Babel-Link to opt-in mode. Bug Fixes: Removed O(n^2) proc_x scanner, cutting p99 latency on 64KB payloads from 3072ms to 4ms (Closes #9042). Breaking Changes: None.</code></blockquote>",
+    "choices": [
+      "바벨-링크는 이제 기본 강제가 아니라 사용자가 명시적으로 선택하는 opt-in 모드로 전환되었다",
+      "64KB 페이로드의 p99 지연 시간이 3072ms에서 4ms로 대폭 감소했다",
+      "이 릴리스가 병합되면서 연결된 이슈 #9042가 함께 닫혔다",
+      "하위 호환성이 깨졌으므로 기존 v2.4 클라이언트는 전면 재작성이 필수이다"
+    ],
+    "answer": 3,
+    "okMsg": "Breaking Changes: None이라고 명시되어 있으므로 기존 v2.4 클라이언트와 하위 호환이 유지됩니다!",
+    "explanationHtml": "<code>Breaking Changes: None</code>이므로 하위 호환성이 유지되어 4번이 사실과 다릅니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

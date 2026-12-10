@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제2화. 이미 실행된 과거 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="2">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 번역기가 지운 동사들 · EP.02</div>
+      <h1>제2화. 이미 실행된 과거</h1>
+      <p class="ep-sub">Ch.02 · 개발 문서 단골 동사 30선 · 기술 영어의 시제 감각</p>
+    </div>
+
+    <article class="story-card">
+      <p>새벽 네 시 십 분, 여의도 타워 42층의 공기는 식은 커피 냄새와 서버실의 건조한 열기가 뒤섞여 있었다. 한도윤은 눈을 비비며 로컬 캐시에서 꺼낸 영문 장애 로그 파일을 화면 왼쪽에, 바벨-링크 번역본을 화면 오른쪽에 나란히 띄웠다. 아까 5형식 뼈대 세 줄을 뜯어낸 뒤부터, 빽빽한 영어 줄글이 조금은 덩어리로 보이기 시작했다.</p>
+      <p>“자, 주니어. 아홉 시 감사 면담까지 다섯 시간 남았다.” 서지혜가 새 에스프레소 두 잔을 내려놓으며 도윤의 모니터를 가리켰다. “아까는 뼈대 잡는 법을 봤고, 이제는 네 패치가 진짜 범인이 아니라는 증거를 타임라인으로 세워야 해. 그런데 로그를 읽을 때 토익 500점대가 제일 많이 낚이는 함정이 뭔지 알아?”</p>
+      <p>“어려운 전문 단어 아닌가요?” 도윤이 컵을 감싸 쥐며 물었다.</p>
+      <p>“반은 맞고 반은 틀려. 단어보다 더 치명적인 건 ‘시제’야.” 지혜가 손가락으로 화면 속 로그 네 줄을 짚었다. “한국어 번역기는 영어 시제의 미묘한 차이를 자주 뭉개 버려. 특히 과거형이랑 현재완료, 현재형이랑 미래형을 대충 ‘했다’, ‘한다’로 퉁치거든. 그런데 기술 문서와 로그에서 시제는 그냥 시간 표시가 아니라 ‘지금 시스템 상태가 어떤지’를 알려 주는 신호등이야.”</p>
+      <p>지혜가 화이트보드에 어제 적은 5형식 표 옆으로 네 개의 문장을 깔끔하게 줄 세웠다.</p>
+      <p><em>1. The gateway validates every token before routing.</em></p>
+      <p><em>2. The gateway validated the token at 00:01:40.</em></p>
+      <p><em>3. The gateway has already cached the expired key.</em></p>
+      <p><em>4. Calling reset will overwrite the audit buffer.</em></p>
+      <p>“자, 도윤아. 네 문장에 공통으로 들어간 건 다 동사지. 먼저 동사 뜻부터 짚고 가자. validate는 검증하다, cache는 임시 저장하다, overwrite는 덮어쓰다야. 개발 문서에서 숨 쉬듯 나오는 단골 동사들이지. 그럼 시제를 하나씩 비교해 볼까?”</p>
+      <p>도윤이 의자를 당겨 앉으며 눈을 가늘게 떴다. “1번 validates는 현재형이네요. ‘게이트웨이는 라우팅 전에 모든 토큰을 검증한다’… 이건 지금 이 순간만의 얘기가 아니라, 원래 그렇게 동작한다는 규칙 같아 보여요.”</p>
+      <p>“정확해!” 지혜가 마커로 1번 옆에 별표를 쳤다. “기술 문서에서 현재시제는 ‘항상 성립하는 시스템의 규칙과 스펙’이야. 반면에 2번 validated는 과거형이지. 00시 01분 40초라는 딱 정해진 과거 시점에 한 번 일어났고 끝난 사건이야. 로그 타임스탬프와 붙어 다니는 녀석이지.”</p>
+      <p>“그럼 3번 has already cached는요? 학교 다닐 때 현재완료라고 외우긴 했는데, 과거형이랑 뭐가 다른지 늘 헷갈렸거든요.”</p>
+      <p>“개발자 눈으로 보면 현재완료는 세상에서 제일 직관적인 시제야.” 지혜가 화이트보드에 과거 시점에서 현재 시점으로 이어지는 화살표를 쭉 그었다. “have 또는 has 뒤에 과거분사가 오면, ‘과거에 일어난 일이 지금까지도 현재 상태에 영향을 미치고 있다’는 뜻이야. 3번을 읽어 봐. 게이트웨이가 만료된 키를 이미 캐시해 두었다—그래서 지금 이 순간에도 그 썩은 키가 메모리에 그대로 살아 있다는 경고지!”</p>
+      <p>도윤의 손끝이 멈칫했다. “어… 잠깐만요, 선배님! 제 정산 패치가 올라간 건 00시 01분 47초였어요. 그런데 방금 아까 로컬 로그에서 본 문장이—”</p>
+      <p>도윤이 급히 터미널을 스크롤했다. 화면 중간에 회색 글씨로 묻혀 있던 한 줄이 눈에 들어왔다. <em>The core daemon has already deprecated the legacy key format since build 4.2.</em></p>
+      <p>“찾았어요!” 도윤이 목소리를 높였다. “deprecate는 ‘더 이상 사용을 권장하지 않고 폐기 예정으로 두다’잖아요! 시제가 has already deprecated예요! 제 패치가 올라가기 훨씬 전인 4.2 빌드 때부터 코어 데몬이 이미 구형 키 형식을 폐기 상태로 두고 있었고, 그 상태가 지금까지 이어져 왔다는 뜻이잖아요!”</p>
+      <p>“그런데 바벨-링크 번역본에는 뭐라고 찍혀 있었지?” 지혜가 눈썹을 치켜올렸다.</p>
+      <p>“‘4.2 빌드에서 구형 키 형식을 정리했습니다’라고 그냥 단순 과거처럼 뭉개 놨어요! 지금도 호환이 깨져 있다는 뉘앙스가 싹 빠져 있었다고요.”</p>
+      <p>“그게 바로 4번 미래형이랑 맞물리면 대형 사고가 나지.” 지혜가 네 번째 문장을 톡톡 두드렸다. “<em>Calling reset will overwrite the audit buffer.</em> 기술 문서에서 will은 막연한 추측이 아니라 ‘네가 이 버튼을 누르면 반드시 벌어질 확정적 결과’야. 리셋을 호출하면 감사 버퍼를 덮어써 버릴 것이다—즉, 증거가 통째로 날아간다는 경고지.”</p>
+      <p>그때 사내 출입문 카드 리더기가 삐익 울리며 인프라 담당 강민재가 구겨진 후드티 차림으로 뛰어 들어왔다. 민재는 숨을 고르기도 전에 도윤의 책상 앞으로 다가와 모니터를 훑었다.</p>
+      <p>“선배님, 도윤 씨, 큰일 났습니다. 최현우 대리가 아홉 시 전에 스테이징 서버 감사 버퍼를 초기화하겠다고 예약 작업을 걸어 뒀어요. 지금 바로 재현 테스트 안 돌리면, 원문 오역 때문에 터진 버그라는 걸 증명할 방법이 아예 사라집니다.”</p>
+      <p>“뭐?” 지혜의 눈빛이 차갑게 식었다. “그쪽에서 will overwrite 경고를 알면서도 일부러 초기화 스크립트를 밀어 넣겠다는 거네. 민재야, 네가 스테이징 브리지 패킷 캡처만 30초 열어 줄 수 있어?”</p>
+      <p>민재가 손톱을 깨물며 잠시 계산하는 눈치를 보였다. “원래 본사 동결 기간에 스테이징 브리지 건드리면 저도 징계 대상인데요… 하, 근데 어차피 제 인프라 로그까지 최 대리한테 넘어가면 저도 독박 쓰겠네요. 딱 30초만 열겠습니다. 절대 외부 포트로는 트래픽 새지 않게 로컬 루프백으로만 돌리세요.”</p>
+      <p>같은 시각, 취리히 18층 오피스. 엘레나 로스는 서울에서 올라온 암호화 메시지를 읽으며 눈살을 찌푸렸다. 지혜가 보낸 메시지는 짧았다. <em>Running local repro on staging bridge. Watch the audit queue.</em></p>
+      <p>“지혜, 제정신이야? 본사 보안국이 스테이징 브리지에도 감시 훅을 걸어 뒀을 텐데.” 엘레나가 붉은 펜을 내려놓고 빠르게 키보드를 두드렸다. 그녀의 모니터에는 취리히 본사 서버의 실시간 동사 로그가 폭포처럼 쏟아지고 있었다. <em>allocate, parse, resolve, flush, revoke, abort…</em></p>
+      <p>서울 사무실에서 지혜가 직접 재현 스크립트를 실행했다. “도윤아, 로그 올라오는 동사들 소리 내서 읽어. 기계 번역 보지 말고 네 눈으로 바로 해독해.”</p>
+      <p>도윤이 숨을 삼키며 터미널에 쏟아지는 영문 줄을 따라 읽었다.</p>
+      <p>“<em>Worker allocates a fresh buffer.</em> 워커가 새 버퍼를 할당한다… <em>Parser resolves the header field.</em> 파서가 헤더 필드를 해석한다… 어? 선배님, 잠깐만요!”</p>
+      <p>화면의 녹색 줄이 순식간에 노란색 경고로, 그리고 1초 만에 붉은 에러로 뒤집혔다.</p>
+      <p><em>Bridge fails to revoke the stale session. Retry loop appends duplicate packets to the global queue.</em></p>
+      <p>“젠장!” 민재가 의자에서 벌떡 일어났다. “로컬 루프백으로 묶었는데 왜 글로벌 큐로 패킷이 넘어가요?! 브리지가 오래된 세션을 revoke—취소하지 못해서 재시도 루프가 중복 패킷을 계속 append—덧붙이고 있어요!”</p>
+      <p>“내 실수야.” 지혜가 이를 악물고 즉각 중단 명령을 입력했다. “스테이징 브리지 설정 파일에 본사가 숨겨 둔 페일오버 훅이 걸려 있었어. 로컬에서 세 번 실패하면 자동으로 외부 감사 브리지로 리다이렉트되게 묶어 놨네!”</p>
+      <p><em>Aborting job… Terminating child process…</em></p>
+      <p>지혜가 프로세스를 강제 종료(terminate)하고 작업(abort)을 끊어 냈지만, 이미 열일곱 개의 중복 재현 패킷이 서울-취리히 브리지를 건너가 버린 뒤였다. 사무실에 무거운 정적이 내려앉았다. 민재의 얼굴이 하얗게 질렸고, 도윤은 키보드에서 손을 떼지 못한 채 굳어 버렸다.</p>
+      <p>“끝났네요…” 민재가 낮게 중얼거렸다. “본사 보안국 경보 울렸을 겁니다. 이제 최 대리가 아니라 마커스 베일 이사님이 직접 서울 지사 서버 내리라고 할 거예요.”</p>
+      <p>그런데 10초가 지나고, 20초가 지나도 본사 보안국의 차단 공문은 뜨지 않았다. 대신 도윤과 지혜의 화면 우측 하단에 전혀 예상치 못한 보라색 헤더의 시스템 알림이 조용히 떠올랐다.</p>
+      <p>발신처: <em>IOSF — International Open-Source Standards Foundation, External Audit Queue.</em></p>
+      <p>메시지는 딱 두 줄이었다. <em>Automated anomaly packet received from Seoul-Zurich bridge. External auditor Arthur Chen has locked the audit buffer for inspection.</em></p>
+      <p>도윤이 숨을 멈춘 채 동사와 시제를 짚어 나갔다. “External auditor Arthur Chen… 외부 감사관 아서 첸이… has locked—잠가 버렸다! 현재완료네요! 지금 이 순간 감사 버퍼를 조사 용도로 잠가 버렸다는 뜻이에요!”</p>
+      <p>지혜의 굳어 있던 입가가 서서히 풀리더니, 마침내 시원한 웃음이 터져 나왔다. “야, 세상에. 내 재현 스크립트가 터뜨린 긴급 버그가 본사 보안국을 거치지 않고 국제 오픈소스 표준화 기구 외부 감사 큐로 직통 꽂혀 버렸어!”</p>
+      <p>취리히의 엘레나에게서도 즉각 짧은 메시지가 날아왔다. <em>Nice crash, Ji-hye. Marcus cannot overwrite the buffer now. Arthur Chen hates extra paperwork, so he froze everything until he reads the raw logs himself.</em></p>
+      <p>도윤이 그 영문을 번역기 없이 끝까지 읽어 내렸다. “마커스는 이제 버퍼를 덮어쓸 수 없다. 아서 첸은 귀찮은 서류 작업을 싫어하니까, 원문 로그를 직접 읽기 전까지 모든 걸 얼려 버렸다…”</p>
+      <p>비록 지혜가 의도하지 않은 긴급 장애였고, 아군에게도 징계 위험이 남았지만—결과적으로 최현우가 아침 아홉 시에 증거를 덮어쓰려던 계획은 중립 감사관 아서 첸의 ‘잠금(has locked)’ 한 방으로 완전히 막혀 버렸다. 심지어 아서 첸이 원문 로그를 손에 쥐게 되면서, 이 사건은 더 이상 본사 내부에서 조용히 덮을 수 없는 중립 감사의 영역으로 넘어가 버린 것이다.</p>
+      <p>민재가 안도의 한숨을 길게 내쉬며 의자에 털썩 주저앉았다. “살았다… 아니, 아직 완전히 산 건 아니지만 일단 증거는 안 날아갔네요. 근데 아서 첸 그 양반, 소문으로는 어느 편도 절대 안 드는 깐깐한 사람이라던데 괜찮을까요?”</p>
+      <p>“괜찮아. 오히려 우리한테는 그게 기회야.” 지혜가 빈 에스프레소 잔을 들어 올렸다. “적어도 아서 첸은 바벨-링크 번역본이 아니라 영어 원문을 읽거든. 도윤아, 네가 아까 has already deprecated랑 has locked를 단번에 읽어 낸 것처럼, 이제 다음 관문으로 넘어가자.”</p>
+      <p>“다음 관문이요?”</p>
+      <p>지혜가 아서 첸이 보내온 감사 요청서 초안 첫 줄을 모니터에 띄웠다. 문장마다 주어가 텅 비어 있거나 사물이 주어 자리에 올라가 있었다. <em>The buffer was modified before the token was verified.</em></p>
+      <p>“기술 문서와 감사 보고서의 절반은 ‘누가 했는지’를 숨기는 수동태로 쓰여.” 지혜가 씩 웃었다. “내일 감사장에 들어가기 전에, 주어가 사라진 로그를 해부할 준비부터 하자고.”</p>
+
+      <details class="study-box">
+        <summary>📘 제2화 핵심 개념 정리 펼치기 (Ch.02 · 개발 문서 단골 동사 30선 · 기술 영어의 시제 감각)</summary>
+        <ul>
+          <li><strong>기술 영어의 4대 핵심 시제 감각</strong>:
+            <br>① <strong>현재시제</strong> (<code>validates</code>): 변하지 않는 시스템의 규칙·스펙·동작 원리.
+            <br>② <strong>과거시제</strong> (<code>validated</code>): 특정 타임스탬프에 발생해 끝난 로그·사건.
+            <br>③ <strong>현재완료</strong> (<code>has cached / has locked / has deprecated</code>): 과거에 일어난 일이 <strong>지금 이 순간의 시스템 상태</strong>까지 이어지고 있음.
+            <br>④ <strong>미래시제</strong> (<code>will overwrite</code>): 특정 동작을 실행했을 때 반드시 이어질 확정적 결과·경고.</li>
+          <li><strong>개발 문서 단골 동사 핵심 4그룹 (필수 암기)</strong>:
+            <br>• <strong>생성·할당</strong>: <code>initialize</code>(초기화하다), <code>allocate</code>(메모리를 할당하다), <code>instantiate</code>(인스턴스화하다), <code>generate</code>(생성하다).
+            <br>• <strong>검증·해석</strong>: <code>validate</code>(유효성 검증하다), <code>verify</code>(진위 확인하다), <code>parse</code>(구문 분석하다), <code>resolve</code>(주소를 해석/문제를 해결하다), <code>handle</code>(처리하다).
+            <br>• <strong>변경·저장</strong>: <code>cache</code>(임시 저장하다), <code>overwrite</code>(덮어쓰다), <code>append</code>(끝에 덧붙이다), <code>flush</code>(버퍼를 비우고 디스크/출력으로 밀어내다), <code>migrate</code>(이관하다).
+            <br>• <strong>중단·폐기</strong>: <code>terminate</code>(프로세스를 종료하다), <code>abort</code>(작업을 강제 중단하다), <code>revoke</code>(권한·토큰을 취소하다), <code>discard</code>(버리다), <code>deprecate</code>(구버전 기능을 폐기 예정 처리하다).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 독해·시제 판별 챌린지 (EP.02)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개 로그/문서 문장의 <strong>동사 뜻과 시제가 주는 상태 정보</strong>를 한 줄씩 정리해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>The auth server revokes expired tokens automatically.</code></li>
+            <li>② <code>The worker has already flushed the write buffer.</code></li>
+            <li>③ <code>Running this script will overwrite all local configs.</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ①=상시 규칙, ②=이미 비워져서 지금 버퍼가 비어 있는 상태, ③=실행 시 확정 결과(경고)로 구분했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 현재시제(규칙): 인증 서버는 만료된 토큰을 자동으로 취소(revoke)한다.
+② 현재완료(현재 상태): 워커가 이미 쓰기 버퍼를 비워(flush) 현재 버퍼가 빈 상태다.
+③ 미래시제(확정 경고): 이 스크립트를 실행하면 모든 로컬 설정을 덮어쓰게(overwrite) 된다.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제2화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.02 하",
+    "stemHtml": "기술 문서에서 <code>The gateway validates every token before routing.</code>처럼 <strong>현재시제</strong>를 쓰는 주된 이유는?",
+    "choices": [
+      "어제 발생한 일회성 장애를 기록하기 위해",
+      "항상 성립하는 시스템의 동작 규칙을 설명하기 위해",
+      "향후 업데이트에서 삭제될 기능을 예고하기 위해",
+      "사용자에게 명령을 내리는 명령문을 만들기 위해"
+    ],
+    "answer": 1,
+    "okMsg": "기술 명세서에서 현재시제는 변하지 않는 시스템의 기본 동작 규칙(스펙)을 나타냅니다!",
+    "explanationHtml": "개발 문서의 현재시제는 시점과 무관하게 항상 적용되는 시스템의 규칙·명세를 서술할 때 사용합니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "개발 로그에서 동사 <code>revoke</code>의 의미로 가장 적절한 것은?",
+    "choices": [
+      "메모리를 새로 할당하다",
+      "권한이나 토큰을 취소·회수하다",
+      "파일 끝에 내용을 덧붙이다",
+      "네트워크 주소를 변환하다"
+    ],
+    "answer": 1,
+    "okMsg": "revoke는 발급된 인증 토큰, 세션, 접근 권한 등을 취소·무효화할 때 쓰는 단골 동사입니다!",
+    "explanationHtml": "<code>revoke</code>는 ‘(토큰·권한·인증서를) 취소·철회하다’를 뜻합니다. 할당은 <code>allocate</code>, 덧붙이기는 <code>append</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "다음 중 <code>deprecate</code>의 실무적 의미로 가장 알맞은 것은?",
+    "choices": [
+      "새 기능을 정식으로 출시해 기본값으로 설정하다",
+      "구버전 기능의 사용을 권장하지 않고 향후 폐기 예정으로 표시하다",
+      "서버의 CPU 사용량을 절반 이하로 최적화하다",
+      "데이터베이스의 백업 본을 다른 리전으로 복제하다"
+    ],
+    "answer": 1,
+    "okMsg": "deprecated는 당장 에러가 안 나더라도 곧 사라질 구버전 기능이니 쓰지 말라는 경고입니다!",
+    "explanationHtml": "<code>deprecate</code>는 ‘더 이상 사용을 권장하지 않으며 향후 버전에서 제거될 예정으로 표시하다’라는 뜻입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "다음 문장의 <code>will overwrite</code>가 전달하는 뉘앙스로 가장 알맞은 것은?<br><blockquote><code>Calling reset will overwrite the audit buffer.</code></blockquote>",
+    "choices": [
+      "리셋을 호출하면 감사 버퍼가 덮어써지는 확정적 결과가 발생한다",
+      "과거에 리셋을 호출했을 때 감사 버퍼가 복구된 적이 있다",
+      "감사 버퍼가 가득 차면 리셋 기능이 자동으로 비활성화된다",
+      "리셋을 호출하더라도 감사 버퍼의 기존 데이터는 안전하다"
+    ],
+    "answer": 0,
+    "okMsg": "기술 문서의 will은 특정 동작 실행 시 반드시 뒤따르는 결과·경고를 나타냅니다!",
+    "explanationHtml": "<code>overwrite</code>는 ‘덮어쓰다’, 미래시제 <code>will</code>은 조건 실행 시 이어지는 확정적 결과를 경고합니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "다음 중 ‘작업 중단·종료·폐기’ 계열의 동사와 거리가 <strong>먼</strong> 것은?",
+    "choices": [
+      "terminate",
+      "abort",
+      "discard",
+      "allocate"
+    ],
+    "answer": 3,
+    "okMsg": "allocate는 메모리나 자원을 '할당하다'라는 생성 계열 동사입니다!",
+    "explanationHtml": "<code>terminate</code>(종료하다), <code>abort</code>(강제 중단하다), <code>discard</code>(버리다)는 중단·폐기 계열이고, <code>allocate</code>는 자원 할당 동사입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "다음 개발 동작 설명에 해당하는 영문 동사를 순서대로 짝지은 것은?<br><blockquote>ㄱ. 버퍼에 쌓인 데이터를 출력/디스크로 밀어내 비우다<br>ㄴ. 기존 파일이나 리스트의 맨 뒤에 새 항목을 덧붙이다<br>ㄷ. 문자열이나 패킷의 구조를 문법에 따라 분석하다</blockquote>",
+    "choices": [
+      "ㄱ-append, ㄴ-flush, ㄷ-parse",
+      "ㄱ-flush, ㄴ-append, ㄷ-parse",
+      "ㄱ-parse, ㄴ-append, ㄷ-flush",
+      "ㄱ-flush, ㄴ-parse, ㄷ-append"
+    ],
+    "answer": 1,
+    "okMsg": "버퍼 비우기(flush) - 뒤에 덧붙이기(append) - 구문 분석하기(parse)!",
+    "explanationHtml": "ㄱ은 <code>flush</code>, ㄴ은 <code>append</code>, ㄷ은 <code>parse</code>가 정확한 실무 동사입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "다음 두 로그 문장의 <strong>시제 차이</strong>를 올바르게 해석한 것은?<br><blockquote>(A) <code>The server cached the expired key at 00:01.</code><br>(B) <code>The server has already cached the expired key.</code></blockquote>",
+    "choices": [
+      "(A)는 현재도 캐시에 남아 있음을 강조하고, (B)는 과거 시점의 단순 기록이다",
+      "(A)는 특정 과거 시점의 사건 기록이고, (B)는 그 결과가 현재 상태까지 유지됨을 강조한다",
+      "(A)는 앞으로 캐시될 예정임을 뜻하고, (B)는 캐시 기능 자체가 삭제되었음을 뜻한다",
+      "(A)와 (B)는 시제 표기만 다를 뿐 시스템의 현재 상태를 동일하게 나타낸다"
+    ],
+    "answer": 1,
+    "okMsg": "과거시제(cached)는 과거 사건 기록, 현재완료(has cached)는 과거에 캐시되어 지금도 그 상태임을 강조합니다!",
+    "explanationHtml": "과거형은 특정 시각의 사실 기록이고, 현재완료(<code>has + p.p.</code>)는 과거 동작의 결과가 현재 시스템 상태에 여전히 남아 있음을 강조합니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "다음 보기 중 영문 로그와 해석의 짝이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>The parser resolves the host name.</code> → 파서가 호스트 이름을 해석(변환)한다.<br>ㄴ. <code>The client discards duplicate packets.</code> → 클라이언트가 중복 패킷을 영구 저장한다.<br>ㄷ. <code>The auditor has locked the buffer.</code> → 감사관이 버퍼를 잠가 지금도 잠긴 상태다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄴ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ이 참! ㄴ의 discard는 영구 저장이 아니라 '버리다/폐기하다'입니다!",
+    "explanationHtml": "ㄱ: <code>resolve</code>는 DNS/이름 해석·해결(참). ㄴ: <code>discard</code>는 버리다(거짓). ㄷ: 현재완료 <code>has locked</code>는 잠금이 현재까지 유지됨을 뜻함(참)."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "장애 대응 중 <em>“코어 데몬이 4.2 빌드부터 구형 키를 폐기 예정 처리해 지금까지 유지 중이다”</em>라는 상황을 가장 정확하게 표현한 영문 문장은?",
+    "choices": [
+      "The core daemon will deprecate the legacy key in build 4.2.",
+      "The core daemon deprecated the legacy key next week.",
+      "The core daemon has deprecated the legacy key since build 4.2.",
+      "The core daemon is overwriting the legacy key since build 4.2."
+    ],
+    "answer": 2,
+    "okMsg": "since + 과거 시점과 함께 현재까지 이어지는 상태를 나타낼 때는 현재완료(has deprecated)를 씁니다!",
+    "explanationHtml": "과거 특정 시점(<code>since build 4.2</code>)부터 현재까지 지속되는 상태는 현재완료 <code>has deprecated</code>로 표현해야 정확합니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "다음 영문 경고문에서 <strong>시제와 동사 의미의 조합</strong>으로 인해 개발자가 즉시 취해야 할 가장 적절한 조치는?<br><blockquote><code>This migration tool has already initialized the schema, and running it again will overwrite existing records.</code></blockquote>",
+    "choices": [
+      "스키마가 아직 초기화되지 않았으므로 도구를 한 번 더 실행해 초기화를 완료한다",
+      "이미 초기화가 끝난 상태이며 재실행 시 기존 레코드가 덮어써지므로 재실행을 중단한다",
+      "기존 레코드가 자동으로 백업된 뒤 새 레코드가 끝에 덧붙여지므로 안심하고 재실행한다",
+      "도구가 폐기 예정 상태이므로 스키마 초기화 자체가 무시되니 로그만 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "has already initialized(이미 초기화 완료) + will overwrite(재실행 시 덮어쓰기 경고)이므로 재실행을 멈춰야 합니다!",
+    "explanationHtml": "앞절의 현재완료는 이미 초기화가 완료된 현재 상태를, 뒷절의 <code>will overwrite</code>는 재실행 시 기존 데이터가 덮어써지는 확정적 위험을 경고합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

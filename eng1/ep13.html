@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제13화. 붉은 스택트레이스 — 원문 없는 번역망</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng1" data-page="ep" data-ep="13">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 에러와 어휘의 심연 · EP.13</div>
+      <h1>제13화. 붉은 스택트레이스</h1>
+      <p class="ep-sub">Ch.13 · 에러 메시지 &amp; 스택트레이스 독해 · Invalid / Unexpected / Mismatch / Timeout / Caused by</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 열한 시 정각, 2차 공개 기술 청문회 화면이 켜지자마자 최현우 대리는 인사말조차 생략한 채 붉은 글씨가 빼곡한 터미널 로그 화면을 메인 스크린에 띄웠다. 어제 1차 청문회에서 한 방 먹었던 굴욕을 되갚겠다는 듯, 최현우의 목소리는 한층 더 날카롭고 빨라져 있었다.</p>
+      <p>“전 지사 개발자 여러분, 그리고 아서 첸 감사관님. 어제 서울 지사는 바벨-링크 번역망의 탓만 돌리며 자신들의 무결함을 주장했습니다. 하지만 정작 서울 지사 스테이징 서버에서 뿜어져 나온 어젯밤 스택트레이스 원문을 보십시오.”</p>
+      <p>화면에는 스무 줄이 넘는 영문 에러 스택트레이스가 붉은색으로 펼쳐져 있었다. 한도윤은 화면을 보자마자 반사적으로 숨을 들이켰다. 토익 500점대였던 지난주까지만 해도 저런 붉은 영어 벽을 보면 첫 줄도 못 읽고 곧장 창을 닫아 버렸을 것이다.</p>
+      <p>“어이, 주니어. 위에서부터 읽지 마.” 마이크를 끈 상태에서 서지혜가 도윤의 귀 가까이에 낮게 속삭였다. “스택트레이스는 거꾸로 읽는 거야. 위쪽은 전부 라이브러리 내부 호출 기록이니까 무시하고, 맨 아래 <em>Caused by</em> 줄이랑 네 코드 파일명이 찍힌 줄부터 눈으로 꽂아.”</p>
+      <p>도윤의 시선이 화면 맨 아래쪽 네 줄로 단번에 내려갔다.</p>
+      <p><em>WARNING: DeprecatedMethodError — parseLegacyHeader() will be removed in v5.0.</em></p>
+      <p><em>ERROR: ConnectionTimeoutError — Upstream Zurich gateway timed out after 3000ms.</em></p>
+      <p><em>FATAL: ChecksumMismatchException — Expected 0x4F2A, got 0x4F2E at settlement.py:142.</em></p>
+      <p><em>Caused by: PermissionDeniedError — Missing write scope on /var/audit/buffer.</em></p>
+      <p>최현우가 레이저 포인터로 첫 번째 줄과 세 번째 줄을 번갈아 짚으며 목소리를 높였다. “보십시오! 첫째, 서울 지사는 <em>DeprecatedMethodError</em>—이미 폐기 예정 경고가 뜬 구형 함수를 그대로 쓰고 있었습니다. 둘째, <em>settlement.py</em> 142번 줄에서 <em>ChecksumMismatchException</em>이 터졌죠. 심지어 마지막 줄을 보면 <em>PermissionDeniedError</em>—쓰기 권한도 없는 감사 버퍼에 무단으로 접근하려다 충돌했습니다!”</p>
+      <p>채팅창이 순식간에 본사 쪽으로 기울기 시작했다. ‘어? 서울 지사가 폐기된 함수를 계속 쓰고 있었다고?’, ‘권한 없는 감사 버퍼에 왜 쓰기를 시도했지?’라는 영문 댓글이 줄줄이 올라왔다.</p>
+      <p>박성훈 수석까지 옆에서 거들었다. “게다가 서울 지사는 에러 로그 필터링도 안 해 둬서, 외부 클라이언트가 볼 수 있는 응답에 <em>Unexpected token</em>과 <em>Index out of bounds</em> 같은 내부 스택트레이스를 그대로 노출할 뻔했습니다. 영문 에러 메시지조차 제때 못 읽고 방치한 증거 아닙니까?”</p>
+      <p>도윤의 손바닥에 식은땀이 배어 나왔다. 하지만 도윤은 고개를 숙이지 않았다. 화면 맨 아래의 <em>Caused by</em>와 에러 단어 여섯 개를 하나씩 머릿속에 펼쳐 놓았다. <em>Deprecated</em>는 폐기 예정, <em>Timeout</em>은 제한 시간 초과, <em>Mismatch</em>는 기대값과 실제값 불일치, <em>Permission denied</em>는 권한 거부, <em>Missing</em>은 필수 항목 누락!</p>
+      <p>도윤이 마이크 스위치를 올렸다. “최 대리님, 스택트레이스를 읽을 때는 위에서 아래가 아니라 근본 원인인 <em>Caused by</em>부터 봐야 합니다. 먼저 세 번째 줄 <em>ChecksumMismatchException</em>을 보시죠. <em>Expected 0x4F2A, got 0x4F2E</em>—기대한 값은 4F2A인데 실제로 받은 값이 4F2E라는 불일치입니다. 그게 바로 9번 중계기가 4바이트를 바꾼 증거입니다.”</p>
+      <p>“그건 어제 이미 들은 변명입니다.” 최현우가 차갑게 말을 잘랐다. “제가 묻는 건 첫 번째 줄과 네 번째 줄입니다. 왜 서울 지사는 <em>Deprecated</em> 경고가 수십 번 찍히는데도 구형 파서 함수를 방치했고, 왜 권한도 없는 감사 버퍼에 쓰기를 시도해서 <em>PermissionDeniedError</em>와 <em>Missing write scope</em>를 일으켰습니까?”</p>
+      <p>도윤이 말문이 막히려는 찰나, 서지혜가 마이크를 넘겨받았다. “네 번째 줄 <em>PermissionDeniedError</em>는 제 스테이징 재현 테스트 중에 본사가 권한을 동결해서 찍힌 로그입니다. 본사도 알고 계시잖아요. 하지만—”</p>
+      <p>“하지만 첫 번째 줄은요?” 최현우가 기다렸다는 듯 다음 슬라이드를 띄웠다. 화면에는 한 달 전 서울 지사 빌드 로그가 떠 있었다. 거기에는 <em>WARNING: parseLegacyHeader() is deprecated. Use parseHeaderV2() instead.</em>라는 영문 경고가 무려 마흔두 번이나 찍혀 있었고, 그 옆에 도윤이 달아 둔 ‘경고 무시 처리’ 커밋 기록까지 그대로 박혀 있었다.</p>
+      <p>도윤의 심장이 쿵 내려앉았다. 한 달 전, 바벨-링크 번역기가 <em>deprecated</em>를 ‘오래된 함수입니다’라고만 번역해 주는 바람에 “오래됐지만 돌아가니까 나중에 고치지 뭐” 하고 무시 플래그를 걸어 두었던 바로 그 커밋이었다.</p>
+      <p>취리히의 엘레나가 마이크를 켜고 급히 방어에 나섰다. “잠깐, 최 대리! 그 경고는 단순한 마이너 버전 경고지, 9번 중계기의 4바이트 헤더 변조와는—”</p>
+      <p>“관련이 아주 깊습니다, 엘레나 리드님.” 박성훈 수석이 여유롭게 화면을 확대했다. “<em>parseLegacyHeader()</em>가 구형 헤더 포맷을 보냈기 때문에, 9번 중계기의 레거시 호환 훅이 작동한 겁니다. 결국 서울 지사가 영문 <em>Deprecated</em> 경고 마흔두 번을 무시한 과실이 이번 사태의 직접적 방아쇠가 된 셈이죠.”</p>
+      <p>화면 구석의 아서 첸 감사관이 처음으로 미간을 깊게 찌푸렸다. 그는 안경을 벗어 닦으며 묵직하게 입을 열었다.</p>
+      <p>“서지혜 아키텍트, 한도윤 개발자. 방금 본사가 제시한 한 달 전 빌드 로그는 사실이오?”</p>
+      <p>도윤은 거짓말을 할 수 없었다. 입술이 바짝 말랐지만 솔직하게 고개를 끄덕였다. “사실입니다, 감사관님. 한 달 전에는 제가 <em>deprecated</em>의 무게를 몰랐고, 번역기 요약만 보고 경고를 무시했습니다.”</p>
+      <p>“좋지 않군.” 아서 첸이 한숨을 내쉬며 감사 기록부에 빨간 체크 표시를 남겼다. “9번 중계기의 섀도 버퍼 의혹은 여전히 조사 대상이지만, 서울 지사가 <em>Deprecated</em> 경고를 마흔두 번이나 방치해 레거시 경로를 탄 과실도 명백히 기록하겠소. 오늘 2차 세션의 기술 평가 점수는 본사 보안국 측 주장에 손을 들어 줄 수밖에 없소.”</p>
+      <p>2차 청문회 방송이 종료되자, 채팅창에는 서울 지사의 허술한 에러 관리를 비판하는 여론이 거세게 쏟아졌다. 취리히와 싱가포르 지사의 일부 엔지니어들조차 ‘아무리 번역망에 문제가 있어도 <em>deprecated</em> 경고를 마흔두 번 무시한 건 변명하기 어렵다’는 냉정한 댓글을 남겼다. 최현우 대리는 만족스러운 미소를 지으며 화면을 닫았고, 서울 지사 회의실에는 묵직한 패배감이 내려앉았다.</p>
+      <p>강민재가 머리를 감싸 쥐며 중얼거렸다. “완전히 당했네요… 어제 1차 청문회에서 어렵게 뒤집어 놓은 판이, 한 달 전 <em>deprecated</em> 경고 한 줄 때문에 단번에 본사 쪽으로 넘어갔어요. 아서 첸 감사관 표정도 아까랑 완전히 달라졌고요.”</p>
+      <p>도윤은 주먹을 꽉 쥔 채 고개를 숙였다. “죄송합니다, 선배님. 저 때문에… 제가 그때 영어 경고만 제대로 읽었어도—”</p>
+      <p>“고개 들어, 도윤아.” 지혜가 도윤의 어깨를 꾹 눌렀다. “이미 지나간 커밋 붙잡고 자책할 시간 없어. 대신 방금 박 수석이 띄운 에러 로그 속에 아주 결정적인 빈틈이 하나 더 지나갔어. 못 봤지? <em>ConnectionTimeoutError — timed out after 3000ms</em>.”</p>
+      <p>도윤이 고개를 번쩍 들었다. “3000밀리초 타임아웃이요? 아까 9번 중계기 지연은 38밀리초였잖아요. 왜 3초나 걸려서 타임아웃이 났죠?”</p>
+      <p>“그게 바로 알고리즘 복잡도야.” 취리히의 엘레나가 음성 채널로 낮게 말했다. “9번 중계기가 패킷 크기가 커질수록 선형 시간이 아니라 제곱 시간—<em>O(n squared)</em>로 느려지는 치명적인 버그를 품고 있더군. 내일 반격하려면 영문 성능 리포트에 나오는 수식, 분수, 지수, 그리고 빅오 복잡도를 영어로 정확히 읽고 반박할 줄 알아야 해. 도윤 씨, 자책은 딱 1분만 하고 지금 바로 다음 챕터로 넘어가.”</p>
+
+      <details class="study-box">
+        <summary>📘 제13화 핵심 개념 정리 펼치기 (Ch.13 · 에러 메시지 &amp; 스택트레이스 독해 · Invalid / Unexpected / Mismatch / Timeout / Caused by)</summary>
+        <ul>
+          <li><strong>스택트레이스 읽는 황금 순서</strong>: 위에서부터 수십 줄을 다 읽지 말고, <strong>① 맨 아래 <code>Caused by:</code>(근본 원인)</strong>와 <strong>② 내가 작성한 소스 파일명·줄번호</strong>(예: <code>settlement.py:142</code>)를 먼저 찾는다.</li>
+          <li><strong>에러 메시지 필수 어휘 8대장</strong>:
+            <br>• <code>Invalid</code>: 형식·값이 유효하지 않음 (예: <code>Invalid argument</code>, <code>Invalid token</code>)
+            <br>• <code>Missing</code>: 필수 인자·필드·권한 누락 (예: <code>Missing required field</code>)
+            <br>• <code>Unexpected</code>: 문법·구조상 예상치 못한 토큰/파일 끝 (예: <code>Unexpected token</code>, <code>Unexpected EOF</code>)
+            <br>• <code>Mismatch</code>: 기대값과 실제값 불일치 (예: <code>Expected X, got Y</code>, <code>Type mismatch</code>)
+            <br>• <code>Deprecated</code>: 폐기 예정 구버전 경고 (당장 돌아가도 곧 삭제되므로 즉시 교체 필요!)
+            <br>• <code>Timeout / Timed out</code>: 제한 시간 초과
+            <br>• <code>Permission denied / Unauthorized</code>: 접근 권한 거부 / 미인증
+            <br>• <code>Out of bounds / Null / Undefined</code>: 배열 인덱스 범위 초과 / 빈 객체 참조</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 스택트레이스 해독 챌린지 (EP.13)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3줄의 에러 로그를 읽고 <strong>① 에러 유형 ② 근본 원인 ③ 해결 방향</strong>을 한 줄씩 적어 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>SyntaxError: Unexpected token '}' at config.json:18</code></li>
+            <li>② <code>TypeError: Expected string, got undefined in auth.js:42</code></li>
+            <li>③ <code>Caused by: PermissionDeniedError: Missing read scope on /etc/keys.pem</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ① 18번 줄 괄호 문법 오류, ② 문자열 대신 <code>undefined</code> 전달된 타입 불일치, ③ 키 파일 읽기 권한 누락으로 해독했다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 문법 오류: config.json 18번 줄에 예상치 못한 '}' 기호가 들어감 (쉼표 누락 등 확인)
+② 타입 불일치: auth.js 42번 줄에 문자열(string)이 와야 하는데 undefined가 넘어옴
+③ 근본 원인(권한 거부): /etc/keys.pem 파일에 읽기 권한(read scope)이 누락됨</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제13화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="6"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.13 하",
+    "stemHtml": "긴 영문 스택트레이스에서 <strong>가장 먼저 확인해야 할 근본 원인(Root Cause)</strong>을 가리키는 키워드는?",
+    "choices": [
+      "Deprecated",
+      "Caused by:",
+      "Expected",
+      "Optional"
+    ],
+    "answer": 1,
+    "okMsg": "스택트레이스 맨 아래의 Caused by: 줄에 실제 장애를 유발한 근본 원인이 찍힙니다!",
+    "explanationHtml": "예외가 여러 계층으로 감싸져 있을 때 <code>Caused by:</code>를 따라 맨 아래로 내려가면 최초 발생 원인을 찾을 수 있습니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "에러 로그 <code>Expected 0x4F2A, got 0x4F2E</code>가 나타내는 오류 유형은?",
+    "choices": [
+      "Mismatch (기대값과 실제값 불일치)",
+      "Timeout (제한 시간 초과)",
+      "Permission denied (접근 권한 거부)",
+      "Out of bounds (인덱스 범위 초과)"
+    ],
+    "answer": 0,
+    "okMsg": "Expected A, got B는 기대한 값과 실제로 받은 값이 다른 Mismatch(불일치) 오류입니다!",
+    "explanationHtml": "<code>Expected X, got Y</code>는 체크섬·타입·형식 불일치(<code>Mismatch</code>) 로그의 전형적인 문구입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 에러 메시지의 가장 정확한 해석은?<br><blockquote><code>Missing required field 'api_key' in header</code></blockquote>",
+    "choices": [
+      "헤더의 api_key 값이 만료되었다",
+      "헤더에 필수 항목인 api_key가 누락되었다",
+      "헤더의 api_key가 중복으로 두 번 들어갔다",
+      "헤더의 api_key 권한이 관리자에 의해 취소되었다"
+    ],
+    "answer": 1,
+    "okMsg": "Missing required field는 '필수 항목이 빠져 있다(누락됨)'는 뜻입니다!",
+    "explanationHtml": "<code>Missing</code>은 누락됨, <code>required field</code>는 필수 항목을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>IndexOutOfBoundsError</code>가 발생했을 때 가장 먼저 의심해야 할 원인은?",
+    "choices": [
+      "배열이나 리스트의 유효한 인덱스 범위를 벗어난 접근",
+      "외부 데이터베이스 서버의 네트워크 연결 시간 초과",
+      "운영체제 파일 시스템의 쓰기 권한 부족",
+      "구버전 폐기 예정 함수의 반복 호출"
+    ],
+    "answer": 0,
+    "okMsg": "Out of bounds는 경계(범위) 밖으로 벗어났다는 뜻으로, 배열 인덱스 초과 오류입니다!",
+    "explanationHtml": "<code>bounds</code>는 경계·범위를 뜻하며, <code>Out of bounds</code>는 허용된 인덱스 범위를 넘었을 때 발생합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 중 ‘권한 또는 인증 실패’와 직접 관련된 에러 키워드는?",
+    "choices": [
+      "Unexpected EOF",
+      "Permission denied",
+      "Null pointer",
+      "Stack overflow"
+    ],
+    "answer": 1,
+    "okMsg": "Permission denied(권한 거부)와 Unauthorized(미인증)는 접근 제어 관련 에러입니다!",
+    "explanationHtml": "<code>Permission denied</code>는 파일·리소스 접근 권한이 거부되었음을 뜻합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 에러 키워드와 의미를 순서대로 올바르게 짝지은 것은?<br><blockquote>ㄱ. <code>Unexpected EOF</code> — (가)<br>ㄴ. <code>Timed out</code> — (나)<br>ㄷ. <code>Invalid syntax</code> — (다)</blockquote>",
+    "choices": [
+      "ㄱ-문법이 유효하지 않음, ㄴ-시간 초과, ㄷ-예상치 못한 파일 끝",
+      "ㄱ-예상치 못한 파일 끝, ㄴ-시간 초과, ㄷ-유효하지 않은 문법",
+      "ㄱ-시간 초과, ㄴ-예상치 못한 파일 끝, ㄷ-유효하지 않은 문법",
+      "ㄱ-예상치 못한 파일 끝, ㄴ-유효하지 않은 문법, ㄷ-시간 초과"
+    ],
+    "answer": 1,
+    "okMsg": "Unexpected EOF(예상치 못한 파일 끝) - Timed out(시간 초과) - Invalid syntax(유효하지 않은 문법)!",
+    "explanationHtml": "<code>EOF</code>는 End of File(파일 끝)을 뜻하며, 괄호나 따옴표를 닫지 않았을 때 <code>Unexpected EOF</code>가 자주 뜹니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 보기 중 에러 로그 해석이 <strong>옳은 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. <code>Upstream gateway timed out after 3000ms.</code> → 앞단 게이트웨이가 3초 후 시간 초과되었다.<br>ㄴ. <code>DeprecatedMethodWarning</code> → 당장 실행이 실패해 서버가 중단되는 치명적 오류다.<br>ㄷ. <code>Cannot read property 'id' of undefined.</code> → 값이 비어 있는(undefined) 대상의 id 속성을 읽으려 했다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ이 참! ㄴ의 DeprecatedWarning은 당장 서버가 죽는 치명적 에러가 아니라 향후 삭제 예정이니 교체하라는 경고입니다!",
+    "explanationHtml": "<code>Deprecated</code> 경고는 당장은 동작하지만 향후 버전에서 제거될 예정임을 알리는 경고(Warning)입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 로그를 보고 개발자가 <strong>가장 먼저 열어 봐야 할 파일과 위치</strong>는?<br><blockquote><code>at java.net.Socket.connect(Socket.java:589)<br>at com.core.HttpClient.send(HttpClient.java:112)<br>at com.seoul.Settlement.verify(Settlement.java:142)<br>Caused by: ConnectionTimeoutError: Remote host unreachable</code></blockquote>",
+    "choices": [
+      "JDK 내부 표준 라이브러리인 Socket.java 589번 줄의 소스를 직접 수정한다",
+      "내 모듈인 Settlement.java 142번 줄의 호스트 연결 설정을 확인한다",
+      "HttpClient.java 파일 전체를 삭제하고 새 네트워크 프레임워크로 교체한다",
+      "에러가 발생한 시각의 운영체제 커널 이미지를 즉시 초기화하고 재부팅한다"
+    ],
+    "answer": 1,
+    "okMsg": "표준 라이브러리 내부보다 내가 작성한 코드(Settlement.java:142)와 Caused by(원격 호스트 도달 불가)를 먼저 점검해야 합니다!",
+    "explanationHtml": "스택트레이스에서는 외부 라이브러리 코드보다 <code>Caused by</code>의 근본 원인과 내 프로젝트 코드의 호출 지점(<code>Settlement.java:142</code>)을 우선 확인합니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 에러 메시지 <code>JSONParseError: Unexpected token ',' in JSON at position 48</code>이 발생했을 때, 가장 유력한 원인은?",
+    "choices": [
+      "48번째 문자 위치에 문법상 올 수 없는 쉼표가 들어갔다",
+      "JSON 파일의 전체 크기가 48바이트를 초과해 메모리 할당이 거부되었다",
+      "네트워크 지연이 48밀리초를 넘어 파서가 JSON 수신을 즉시 중단했다",
+      "JSON 파서 라이브러리가 폐기 예정 상태라 쉼표 처리를 지원하지 않는다"
+    ],
+    "answer": 0,
+    "okMsg": "Unexpected token ',' at position 48은 48번째 위치에 불필요하거나 문법에 어긋난 쉼표(예: 마지막 요소 뒤 쉼표)가 있다는 뜻입니다!",
+    "explanationHtml": "<code>Unexpected token X at position N</code>은 N번째 위치에서 문법상 허용되지 않는 문자 X를 만났다는 구문 오류입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 로그에서 <strong>겉으로 드러난 결과 에러</strong>와 <strong>실제 근본 원인</strong>을 바르게 짝지은 것은?<br><blockquote><code>ServiceUnavailableException: Payment failed<br>  at Gateway.charge(Gateway.java:88)<br>Caused by: PermissionDeniedError: Missing write scope on /var/audit/buffer</code></blockquote>",
+    "choices": [
+      "결과 에러: 권한 거부 / 근본 원인: 결제 금액 계산 오류",
+      "결과 에러: 결제 실패(서비스 불가) / 근본 원인: 감사 버퍼 쓰기 권한 누락",
+      "결과 에러: 감사 버퍼 쓰기 권한 누락 / 근본 원인: 네트워크 타임아웃",
+      "결과 에러: 게이트웨이 포트 충돌 / 근본 원인: 폐기 예정 함수 호출"
+    ],
+    "answer": 1,
+    "okMsg": "상단의 ServiceUnavailableException(결제 실패)이 표면 결과이고, 하단 Caused by의 감사 버퍼 쓰기 권한 누락이 진짜 근본 원인입니다!",
+    "explanationHtml": "예외 체인에서 상단은 호출자에게 노출된 결과 예외, <code>Caused by:</code> 이하가 실제 장애를 일으킨 근본 원인입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
