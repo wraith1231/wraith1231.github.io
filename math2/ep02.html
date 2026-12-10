@@ -129,7 +129,7 @@ length = lambda v: math.hypot(v[0], v[1])</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -279,6 +279,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "2x - y = 4, -x + 3y = 3을 연립하면 x = 3, y = 2!",
     "explanationHtml": "성분별로 세우면 <code>2x - y = 4</code>, <code>-x + 3y = 3</code>입니다. 둘째 식의 2배를 더하면 <code>5y = 10</code> → <code>y = 2, x = 3</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, 5)</code>와 <code>v = (-5, 1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(5, 6)",
+      "(5, 4)",
+      "(-5, 6)",
+      "(-5, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (0+-5, 5+1) = (-5, 6)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-5, 6)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (6, 4)</code>와 <code>v = (5, 3)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(11, 7)",
+      "(11, 1)",
+      "(1, 1)",
+      "(1, 7)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (6+5, 4+3) = (11, 7)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(11, 7)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-6, 2)</code>와 <code>v = (-6, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(0, -2)",
+      "(0, 6)",
+      "(-12, -2)",
+      "(-12, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈: (-6+-6, 2+4) = (-12, 6)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-12, 6)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (6, 6)</code>와 <code>v = (8, -6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(14, 12)",
+      "(14, 0)",
+      "(-2, 0)",
+      "(-2, 12)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (6+8, 6+-6) = (14, 0)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(14, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-3, 3)</code>와 <code>v = (5, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(2, 5)",
+      "(-8, 5)",
+      "(2, 1)",
+      "(-8, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (-3+5, 3+-2) = (2, 1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(2, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (3, 3)</code>와 <code>v = (8, 7)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-5, 10)",
+      "(11, 10)",
+      "(-5, -4)",
+      "(11, -4)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (3+8, 3+7) = (11, 10)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(11, 10)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, -6)</code>와 <code>v = (2, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-2, -1)",
+      "(2, -11)",
+      "(2, -1)",
+      "(-2, -11)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (0+2, -6+-5) = (2, -11)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(2, -11)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (7, -4)</code>와 <code>v = (0, 3)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(3, 3)",
+      "(7, -7)",
+      "(7, -1)",
+      "(7, -1) ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (7+0, -4+3) = (7, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(7, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (8, 5)</code>와 <code>v = (-1, -6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(9, -1)",
+      "(7, -1)",
+      "(9, 11)",
+      "(7, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (8+-1, 5+-6) = (7, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(7, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (2, -2)</code>와 <code>v = (4, -1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(6, -1)",
+      "(6, -3)",
+      "(-2, -3)",
+      "(-2, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (2+4, -2+-1) = (6, -3)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(6, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-1, 6)</code>와 <code>v = (4, -1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-5, 5)",
+      "(3, 5)",
+      "(-5, 7)",
+      "(3, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (-1+4, 6+-1) = (3, 5)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(3, 5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, 5)</code>와 <code>v = (0, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(5, 4)",
+      "(0, 9)",
+      "(0, 9) ± 1",
+      "(0, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (0+0, 5+4) = (0, 9)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(0, 9)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-5, 5)</code>와 <code>v = (-3, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-8, 0)",
+      "(-2, 10)",
+      "(-8, 10)",
+      "(-2, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (-5+-3, 5+-5) = (-8, 0)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-8, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (5, -3)</code>와 <code>v = (5, 2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(0, -1)",
+      "(0, -5)",
+      "(10, -1)",
+      "(10, -5)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (5+5, -3+2) = (10, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(10, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (5, -1)</code>와 <code>v = (-6, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-1, -3)",
+      "(11, -3)",
+      "(11, 1)",
+      "(-1, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (5+-6, -1+-2) = (-1, -3)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-1, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-12, 16)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "23",
+      "60",
+      "13",
+      "84"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(-12² + 16²) = 20, 따라서 |3v| = 3×20 = 60!",
+    "explanationHtml": "벡터 크기 <code>|v| = 20</code>에 스칼라 배수 <code>3</code>를 곱해 <code>60</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (7, 24)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "62",
+      "50",
+      "35",
+      "27"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(7² + 24²) = 25, 따라서 |2v| = 2×25 = 50!",
+    "explanationHtml": "벡터 크기 <code>|v| = 25</code>에 스칼라 배수 <code>2</code>를 곱해 <code>50</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (6, -8)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "42",
+      "13",
+      "30",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(6² + -8²) = 10, 따라서 |3v| = 3×10 = 30!",
+    "explanationHtml": "벡터 크기 <code>|v| = 10</code>에 스칼라 배수 <code>3</code>를 곱해 <code>30</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (3, -4)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "4",
+      "15",
+      "21",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(3² + -4²) = 5, 따라서 |3v| = 3×5 = 15!",
+    "explanationHtml": "벡터 크기 <code>|v| = 5</code>에 스칼라 배수 <code>3</code>를 곱해 <code>15</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (12, -16)</code>에 스칼라 <code>1</code>를 곱한 벡터 <code>1v</code>의 크기(길이)는?",
+    "choices": [
+      "5",
+      "21",
+      "28",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "|v| = √(12² + -16²) = 20, 따라서 |1v| = 1×20 = 20!",
+    "explanationHtml": "벡터 크기 <code>|v| = 20</code>에 스칼라 배수 <code>1</code>를 곱해 <code>20</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (5, 12)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "39",
+      "26",
+      "34",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(5² + 12²) = 13, 따라서 |2v| = 2×13 = 26!",
+    "explanationHtml": "벡터 크기 <code>|v| = 13</code>에 스칼라 배수 <code>2</code>를 곱해 <code>26</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-7, 24)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "28",
+      "93",
+      "75",
+      "52"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(-7² + 24²) = 25, 따라서 |3v| = 3×25 = 75!",
+    "explanationHtml": "벡터 크기 <code>|v| = 25</code>에 스칼라 배수 <code>3</code>를 곱해 <code>75</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (3, 4)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "4",
+      "8",
+      "15",
+      "21"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(3² + 4²) = 5, 따라서 |3v| = 3×5 = 15!",
+    "explanationHtml": "벡터 크기 <code>|v| = 5</code>에 스칼라 배수 <code>3</code>를 곱해 <code>15</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-9, 12)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "42",
+      "17",
+      "30",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(-9² + 12²) = 15, 따라서 |2v| = 2×15 = 30!",
+    "explanationHtml": "벡터 크기 <code>|v| = 15</code>에 스칼라 배수 <code>2</code>를 곱해 <code>30</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (2, -2)</code>, <code>v = (-5, 4)</code>일 때 선형결합 <code>4u - 3v</code>의 성분은?",
+    "choices": [
+      "(23, -21)",
+      "(-7, 4)",
+      "(24, -20)",
+      "(23, -20)"
+    ],
+    "answer": 3,
+    "okMsg": "(4×2 - 3×-5, 4×-2 - 3×4) = (23, -20)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(23, -20)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (4, 3)</code>, <code>v = (1, 1)</code>일 때 선형결합 <code>2u - 3v</code>의 성분은?",
+    "choices": [
+      "(11, 9)",
+      "(6, 3)",
+      "(5, 2)",
+      "(5, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "(2×4 - 3×1, 2×3 - 3×1) = (5, 3)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(5, 3)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-1, -4)</code>, <code>v = (1, 4)</code>일 때 선형결합 <code>2u - 3v</code>의 성분은?",
+    "choices": [
+      "(1, 4)",
+      "(-4, -20)",
+      "(-5, -20)",
+      "(-5, -21)"
+    ],
+    "answer": 2,
+    "okMsg": "(2×-1 - 3×1, 2×-4 - 3×4) = (-5, -20)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-5, -20)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-3, 5)</code>, <code>v = (2, 4)</code>일 때 선형결합 <code>3u - 4v</code>의 성분은?",
+    "choices": [
+      "(-17, -2)",
+      "(-16, -1)",
+      "(-17, -1)",
+      "(-1, 31)"
+    ],
+    "answer": 2,
+    "okMsg": "(3×-3 - 4×2, 3×5 - 4×4) = (-17, -1)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-17, -1)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-3, 4)</code>, <code>v = (2, -1)</code>일 때 선형결합 <code>3u - 4v</code>의 성분은?",
+    "choices": [
+      "(-16, 16)",
+      "(-17, 16)",
+      "(-17, 15)",
+      "(-1, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "(3×-3 - 4×2, 3×4 - 4×-1) = (-17, 16)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-17, 16)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-5, -1)</code>, <code>v = (3, 2)</code>일 때 선형결합 <code>2u - 2v</code>의 성분은?",
+    "choices": [
+      "(-16, -6)",
+      "(-15, -6)",
+      "(-16, -7)",
+      "(-4, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×-5 - 2×3, 2×-1 - 2×2) = (-16, -6)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-16, -6)</code>입니다."
   }
 ];
   </script>

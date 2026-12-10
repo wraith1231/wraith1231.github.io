@@ -71,7 +71,7 @@ assert np.allclose(X.T @ (y - X @ theta), 0)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제21화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -209,6 +209,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "음의 로그우도 (N/2)ln(σ²) + (1/2σ²)‖y - Φθ‖₂²를 σ²로 미분해 0으로 놓으면 σ²_ML = (1/N)‖y - Φθ_ML‖₂²!",
     "explanationHtml": "잡음 분산의 MLE는 최적 직선이 남긴 평균제곱오차(MSE)와 정확히 같습니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,4), (3,10)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 42, xᵀx = 14 → w = 3!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 42</code>이므로 <code>w = 3</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,8), (2,4), (3,18)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "6",
+      "5",
+      "10",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀy = 70, xᵀx = 14 → w = 5!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 70</code>이므로 <code>w = 5</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,5), (2,14), (3,17)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "7",
+      "12",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,6), (2,4), (3,14)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,16), (3,16)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "6",
+      "12",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,1), (2,6), (3,5)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,12), (3,10)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "5",
+      "8",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,3), (2,10), (3,11)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "8",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,0), (2,8), (3,4)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,20), (3,18)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "6",
+      "7",
+      "14"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 98, xᵀx = 14 → w = 7!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 98</code>이므로 <code>w = 7</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,0), (3,8)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,7), (2,2), (3,15)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,7), (2,10), (3,19)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "12",
+      "7",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,16), (3,12)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "5",
+      "10",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 70, xᵀx = 14 → w = 5!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 70</code>이므로 <code>w = 5</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,8), (3,8)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 42, xᵀx = 14 → w = 3!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 42</code>이므로 <code>w = 3</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 99</code>, 선형독립인 특성 수 <code>D = 5</code>인 설계행렬 <code>X (99×5)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "5 × 99",
+      "5 × 5",
+      "99 × 99",
+      "99 × 5"
+    ],
+    "answer": 1,
+    "okMsg": "(5×99) · (99×5) = 5 × 5 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>5 × 5</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 71</code>, 선형독립인 특성 수 <code>D = 5</code>인 설계행렬 <code>X (71×5)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "5 × 71",
+      "71 × 71",
+      "71 × 5",
+      "5 × 5"
+    ],
+    "answer": 3,
+    "okMsg": "(5×71) · (71×5) = 5 × 5 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>5 × 5</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 73</code>, 선형독립인 특성 수 <code>D = 4</code>인 설계행렬 <code>X (73×4)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "73 × 73",
+      "73 × 4",
+      "4 × 73",
+      "4 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "(4×73) · (73×4) = 4 × 4 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>4 × 4</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (20×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "9 × 20",
+      "20 × 20",
+      "20 × 9",
+      "9 × 9"
+    ],
+    "answer": 3,
+    "okMsg": "(9×20) · (20×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 29</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (29×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "9 × 9",
+      "29 × 29",
+      "9 × 29",
+      "29 × 9"
+    ],
+    "answer": 0,
+    "okMsg": "(9×29) · (29×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 선형독립인 특성 수 <code>D = 10</code>인 설계행렬 <code>X (20×10)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "10 × 20",
+      "10 × 10",
+      "20 × 20",
+      "20 × 10"
+    ],
+    "answer": 1,
+    "okMsg": "(10×20) · (20×10) = 10 × 10 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>10 × 10</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (80×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "80 × 80",
+      "9 × 80",
+      "9 × 9",
+      "80 × 9"
+    ],
+    "answer": 2,
+    "okMsg": "(9×80) · (80×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 66</code>, 선형독립인 특성 수 <code>D = 3</code>인 설계행렬 <code>X (66×3)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "3 × 3",
+      "66 × 66",
+      "3 × 66",
+      "66 × 3"
+    ],
+    "answer": 0,
+    "okMsg": "(3×66) · (66×3) = 3 × 3 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>3 × 3</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 67</code>, 선형독립인 특성 수 <code>D = 4</code>인 설계행렬 <code>X (67×4)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "67 × 67",
+      "4 × 4",
+      "4 × 67",
+      "67 × 4"
+    ],
+    "answer": 1,
+    "okMsg": "(4×67) · (67×4) = 4 × 4 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>4 × 4</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-3, -1, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-20",
+      "21",
+      "-4",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 5(-3) + 5(-1) + 1·k = 0 → k = 20!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 20</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (4, 3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-34",
+      "7",
+      "-35",
+      "35"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀr = 5(4) + 5(3) + 1·k = 0 → k = -35!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -35</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (4, 1, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-4, -3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "20",
+      "-19",
+      "-7",
+      "19"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 4(-4) + 1(-3) + 1·k = 0 → k = 19!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 19</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (4, 4, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (1, -4, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "12",
+      "13",
+      "-3",
+      "-12"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀr = 4(1) + 4(-4) + 1·k = 0 → k = 12!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 12</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 3, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (4, 3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-28",
+      "29",
+      "7",
+      "-29"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 5(4) + 3(3) + 1·k = 0 → k = -29!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -29</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (3, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-3, 2, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-1",
+      "-3",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀr = 3(-3) + 5(2) + 1·k = 0 → k = -1!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -1</code>입니다."
   }
 ];
   </script>

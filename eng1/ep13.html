@@ -84,7 +84,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제13화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -137,7 +137,7 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>IndexOutOfBoundsError</code>가 발생했을 때 가장 먼저 의심해야 할 원인은?",
     "choices": [
       "배열이나 리스트의 유효한 인덱스 범위를 벗어난 접근",
-      "외부 데이터베이스 서버의 네트워크 연결 시간 초과",
+      "일반적으로 외부 데이터베이스 서버의 네트워크 연결 시간 초과",
       "운영체제 파일 시스템의 쓰기 권한 부족",
       "구버전 폐기 예정 함수의 반복 호출"
     ],
@@ -149,7 +149,7 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "다음 중 ‘권한 또는 인증 실패’와 직접 관련된 에러 키워드는?",
     "choices": [
-      "Unexpected EOF",
+      "Unexpected EOF in production",
       "Permission denied",
       "Null pointer",
       "Stack overflow"
@@ -216,12 +216,272 @@ window.QUIZ_POOL = [
     "choices": [
       "결과 에러: 권한 거부 / 근본 원인: 결제 금액 계산 오류",
       "결과 에러: 결제 실패(서비스 불가) / 근본 원인: 감사 버퍼 쓰기 권한 누락",
-      "결과 에러: 감사 버퍼 쓰기 권한 누락 / 근본 원인: 네트워크 타임아웃",
+      "결과 에러: 감사 버퍼 쓰기 권한 누락 / 근본 원인: 네트워크 타임아웃 — 문맥상 부적절한 선택",
       "결과 에러: 게이트웨이 포트 충돌 / 근본 원인: 폐기 예정 함수 호출"
     ],
     "answer": 1,
     "okMsg": "상단의 ServiceUnavailableException(결제 실패)이 표면 결과이고, 하단 Caused by의 감사 버퍼 쓰기 권한 누락이 진짜 근본 원인입니다!",
     "explanationHtml": "예외 체인에서 상단은 호출자에게 노출된 결과 예외, <code>Caused by:</code> 이하가 실제 장애를 일으킨 근본 원인입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>InvalidArgumentException</code>의 원인은?",
+    "choices": [
+      "권한이 거부되었다",
+      "디스크 용량이 가득 찼다",
+      "함수에 유효하지 않은 인자값이 전달되었다",
+      "네트워크 시간이 초과되었다"
+    ],
+    "answer": 2,
+    "okMsg": "Invalid argument = 유효하지 않은 인자입니다.",
+    "explanationHtml": "Invalid argument = 유효하지 않은 인자입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>NullPointerException</code>의 원인은?",
+    "choices": [
+      "배열 인덱스가 범위를 넘었다",
+      "구버전 함수를 호출했다",
+      "파일 끝을 예상치 못하게 만났다",
+      "비어 있는(null) 객체 참조에 접근하려 했다"
+    ],
+    "answer": 3,
+    "okMsg": "null 참조 접근 오류입니다.",
+    "explanationHtml": "null 참조 접근 오류입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>UnauthorizedError (401)</code>의 뜻은?",
+    "choices": [
+      "서버 메모리가 부족하다",
+      "페이지를 찾을 수 없다",
+      "문법 오류가 발생했다",
+      "인증되지 않은 요청이다"
+    ],
+    "answer": 3,
+    "okMsg": "Unauthorized = 미인증입니다.",
+    "explanationHtml": "Unauthorized = 미인증입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>TypeMismatchError</code>의 뜻은?",
+    "choices": [
+      "포트 번호가 중복되었다",
+      "권한이 없다",
+      "기대한 자료형과 실제 전달된 자료형이 일치하지 않는다",
+      "타임아웃이 발생했다"
+    ],
+    "answer": 2,
+    "okMsg": "Type mismatch = 타입 불일치입니다.",
+    "explanationHtml": "Type mismatch = 타입 불일치입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>ConnectionRefusedError</code>의 뜻은?",
+    "choices": [
+      "디스크가 읽기 전용이다",
+      "대상 서버·포트가 연결을 거부했다",
+      "JSON 문법이 틀렸다",
+      "시스템 동작상 연결이 성공적으로 암호화되었다"
+    ],
+    "answer": 1,
+    "okMsg": "Connection refused = 연결 거부입니다.",
+    "explanationHtml": "Connection refused = 연결 거부입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>OutOfMemoryError (OOM)</code>의 뜻은?",
+    "choices": [
+      "사용 가능한 메모리가 고갈되었다",
+      "일반적으로 네트워크 대역폭이 남는다",
+      "파일 권한이 없다",
+      "토큰이 만료되었다"
+    ],
+    "answer": 0,
+    "okMsg": "Out of memory = 메모리 부족입니다.",
+    "explanationHtml": "Out of memory = 메모리 부족입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>FileNotFoundError</code>의 뜻은?",
+    "choices": [
+      "파일 쓰기 권한이 있다",
+      "파일이 이미 암호화되었다",
+      "지정한 경로에 파일이 존재하지 않는다",
+      "파일이 너무 크다"
+    ],
+    "answer": 2,
+    "okMsg": "File not found = 파일 없음입니다.",
+    "explanationHtml": "File not found = 파일 없음입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>Unexpected EOF</code>에서 <code>EOF</code>의 원어는?",
+    "choices": [
+      "Empty Object Field",
+      "Error On Function",
+      "End Of File (파일 끝)",
+      "Execute Or Fail"
+    ],
+    "answer": 2,
+    "okMsg": "EOF = End Of File입니다.",
+    "explanationHtml": "EOF = End Of File입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>ReadOnlyFileSystemError</code>의 뜻은?",
+    "choices": [
+      "네트워크가 끊겼다",
+      "파일을 읽을 수 없다",
+      "메모리가 할당됐다",
+      "읽기 전용 파일 시스템에 쓰기를 시도했다"
+    ],
+    "answer": 3,
+    "okMsg": "Read-only file system에 쓰기 시도 시 발생합니다.",
+    "explanationHtml": "Read-only file system에 쓰기 시도 시 발생합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "<code>DeprecationWarning</code>의 올바른 대응은?",
+    "choices": [
+      "무시 플래그를 걸고 영원히 방치한다",
+      "권장되는 새 대체 API로 교체 계획을 세워 수정한다",
+      "당장 서버를 영구 폐쇄한다",
+      "컴파일러를 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "폐기 예정 경고이므로 대체 API로 이전해야 합니다.",
+    "explanationHtml": "폐기 예정 경고이므로 대체 API로 이전해야 합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "스택트레이스에 30줄이 찍혔을 때 가장 먼저 봐야 할 두 곳은?",
+    "choices": [
+      "타임스탬프의 밀리초 자리",
+      "맨 위 외부 프레임워크 1~3번 줄",
+      "운영체제 커널 버전 줄",
+      "맨 아래 Caused by: 줄과 내가 작성한 파일명·줄번호"
+    ],
+    "answer": 3,
+    "okMsg": "근본 원인(Caused by)과 내 코드 위치를 먼저 봅니다.",
+    "explanationHtml": "근본 원인(Caused by)과 내 코드 위치를 먼저 봅니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>Expected int, got str at calc.py:19</code>의 해결 방향은?",
+    "choices": [
+      "정수 대신 문자열을 기대하도록 언어 스펙을 바꾼다",
+      "calc.py 19번 줄을 삭제한다",
+      "calc.py 19번 줄에 문자열 대신 정수형을 넘기도록 수정한다",
+      "네트워크 포트를 19번으로 변경한다"
+    ],
+    "answer": 2,
+    "okMsg": "Expected int, got str는 타입 불일치입니다.",
+    "explanationHtml": "Expected int, got str는 타입 불일치입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>PermissionDeniedError: Missing execute bit on run.sh</code>의 해결책은?",
+    "choices": [
+      "네트워크 타임아웃을 늘린다",
+      "run.sh 파일을 삭제한다",
+      "run.sh 파일에 실행 권한(chmod +x)을 부여한다",
+      "run.sh의 파일명을 대문자로 바꾼다"
+    ],
+    "answer": 2,
+    "okMsg": "Missing execute bit = 실행 권한 누락입니다.",
+    "explanationHtml": "Missing execute bit = 실행 권한 누락입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>KeyError: 'user_id'</code>가 파이썬에서 떴을 때의 원인은?",
+    "choices": [
+      "데이터베이스 인덱스가 손상됐다",
+      "딕셔너리에 'user_id' 키가 존재하지 않는다",
+      "키보드 입력이 끊겼다",
+      "SSH 키가 만료되었다"
+    ],
+    "answer": 1,
+    "okMsg": "KeyError는 딕셔너리 키 누락 오류입니다.",
+    "explanationHtml": "KeyError는 딕셔너리 키 누락 오류입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>Timed out after 5000ms waiting for lock</code>의 원인은?",
+    "choices": [
+      "락(잠금)을 얻기 위해 5초 기다렸으나 시간 초과되었다",
+      "락이 5000개 생성되었다",
+      "5초 동안 데이터가 성공적으로 저장되었다",
+      "파일을 5초 만에 삭제했다"
+    ],
+    "answer": 0,
+    "okMsg": "waiting for lock에서 5000ms 타임아웃입니다.",
+    "explanationHtml": "waiting for lock에서 5000ms 타임아웃입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>StackOverflowError</code>의 가장 흔한 원인은?",
+    "choices": [
+      "JSON 쉼표 누락",
+      "네트워크 패킷 손실",
+      "실무 문서 기준 디스크 읽기 권한 부족",
+      "종료 조건 없는 무한 재귀 호출"
+    ],
+    "answer": 3,
+    "okMsg": "재귀 호출이 콜 스택 한계를 넘으면 StackOverflow가 발생합니다.",
+    "explanationHtml": "재귀 호출이 콜 스택 한계를 넘으면 StackOverflow가 발생합니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>SyntaxError: Unexpected token '}' at line 12</code>가 12번 줄에 떴는데 12번 줄 자체는 정상이라면 의심할 곳은?",
+    "choices": [
+      "운영체제 메모리 부족",
+      "11번 줄 이전의 괄호 미닫힘이나 쉼표/세미콜론 누락",
+      "네트워크 방화벽 포트 차단",
+      "100번 줄의 주석 오타"
+    ],
+    "answer": 1,
+    "okMsg": "구문 오류는 직전 줄의 누락 때문에 다음 줄 토큰에서 보고되는 경우가 많습니다.",
+    "explanationHtml": "구문 오류는 직전 줄의 누락 때문에 다음 줄 토큰에서 보고되는 경우가 많습니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>RuntimeException: Order failed → Caused by: SQLTimeoutException → Caused by: SocketTimeoutException</code>의 최초 근본 원인은?",
+    "choices": [
+      "클라이언트 UI 렌더링 실패",
+      "주문 로직의 할인율 계산 오류",
+      "SQL 문법 오타",
+      "네트워크 소켓 타임아웃(SocketTimeoutException)"
+    ],
+    "answer": 3,
+    "okMsg": "가장 아래쪽 Caused by가 최초 근본 원인입니다.",
+    "explanationHtml": "가장 아래쪽 Caused by가 최초 근본 원인입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "운영 환경 API 응답에 내부 스택트레이스를 그대로 노출하면 안 되는 이유는?",
+    "choices": [
+      "스택트레이스는 JSON으로 직렬화할 수 없기 때문이다",
+      "HTTP 스펙상 500 응답은 본문을 가질 수 없기 때문이다",
+      "스택트레이스를 숨기면 CPU 속도가 10배 빨라지기 때문이다",
+      "내부 파일 경로·라이브러리 버전·SQL 구조가 공격자에게 노출되기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "내부 구현 정보 노출은 대표적 보안 취약점입니다.",
+    "explanationHtml": "내부 구현 정보 노출은 대표적 보안 취약점입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>AssertionError: Expected length >= 1, got 0</code>이 테스트에서 실패했을 때 의미하는 바는?",
+    "choices": [
+      "테스트 프레임워크가 설치되지 않았다",
+      "길이가 0이어야 하는데 1이 반환되었다",
+      "길이가 1을 초과해 오버플로가 났다",
+      "길이가 1 이상이어야 하는데 실제로는 빈 결과(길이 0)가 반환되었다"
+    ],
+    "answer": 3,
+    "okMsg": "Expected >= 1, got 0은 빈 결과가 나왔다는 뜻입니다.",
+    "explanationHtml": "Expected >= 1, got 0은 빈 결과가 나왔다는 뜻입니다."
   }
 ];
   </script>

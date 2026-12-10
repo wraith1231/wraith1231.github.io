@@ -123,7 +123,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -273,6 +273,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "부분분수 1/(x-1) - 1/(x+1) 적분 → ln(2/4) - ln(1/3) = ln(3/2)!",
     "explanationHtml": "<code>2/(x² - 1) = 1/(x - 1) - 1/(x + 1)</code>을 적분하면 <code>[ln|(x - 1)/(x + 1)|]<sub>2</sub><sup>3</sup> = ln(1/2) - ln(1/3) = ln(3/2)</code>입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "삼각치환(반원 넓이)으로 <code>∫<sub>-3</sub><sup>3</sup> √(9 - x²) dx</code>를 구하면?",
+    "choices": [
+      "3π",
+      "9π",
+      "9π/2",
+      "9π/4"
+    ],
+    "answer": 2,
+    "okMsg": "반지름 3인 반원의 넓이 πr²/2 = 9π/2입니다.",
+    "explanationHtml": "반지름 3인 반원의 넓이 πr²/2 = 9π/2입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "삼각치환(반원 넓이)으로 <code>∫<sub>-7</sub><sup>7</sup> √(49 - x²) dx</code>를 구하면?",
+    "choices": [
+      "7π",
+      "49π/2",
+      "49π",
+      "49π/4"
+    ],
+    "answer": 1,
+    "okMsg": "반지름 7인 반원의 넓이 πr²/2 = 49π/2입니다.",
+    "explanationHtml": "반지름 7인 반원의 넓이 πr²/2 = 49π/2입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 10x² + 8xy + 5y²</code>의 점 <code>(3, 2)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "76",
+      "84",
+      "44",
+      "60"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 20x + 8y = 76입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 20x + 8y = 76입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "삼각치환(반원 넓이)으로 <code>∫<sub>-2</sub><sup>2</sup> √(4 - x²) dx</code>를 구하면?",
+    "choices": [
+      "4π/4",
+      "4π",
+      "2π (+1)",
+      "2π"
+    ],
+    "answer": 3,
+    "okMsg": "반지름 2인 반원의 넓이 πr²/2 = 2π입니다.",
+    "explanationHtml": "반지름 2인 반원의 넓이 πr²/2 = 2π입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 4x² + 6xy + 5y²</code>의 점 <code>(9, 5)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "108",
+      "102",
+      "104",
+      "72"
+    ],
+    "answer": 1,
+    "okMsg": "y를 상수로 보고 미분하면 8x + 6y = 102입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 8x + 6y = 102입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 5x² + 4xy + 5y²</code>의 점 <code>(2, 3)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "20",
+      "38",
+      "32",
+      "36"
+    ],
+    "answer": 2,
+    "okMsg": "y를 상수로 보고 미분하면 10x + 4y = 32입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 10x + 4y = 32입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "삼각치환(반원 넓이)으로 <code>∫<sub>-6</sub><sup>6</sup> √(36 - x²) dx</code>를 구하면?",
+    "choices": [
+      "36π/4",
+      "18π",
+      "6π",
+      "36π"
+    ],
+    "answer": 1,
+    "okMsg": "반지름 6인 반원의 넓이 πr²/2 = 18π입니다.",
+    "explanationHtml": "반지름 6인 반원의 넓이 πr²/2 = 18π입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 9x² + 3xy + 5y²</code>의 점 <code>(6, 2)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "114",
+      "38",
+      "117",
+      "108"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 18x + 3y = 114입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 18x + 3y = 114입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "삼각치환(반원 넓이)으로 <code>∫<sub>-4</sub><sup>4</sup> √(16 - x²) dx</code>를 구하면?",
+    "choices": [
+      "16π",
+      "8π",
+      "4π",
+      "16π/4"
+    ],
+    "answer": 1,
+    "okMsg": "반지름 4인 반원의 넓이 πr²/2 = 8π입니다.",
+    "explanationHtml": "반지름 4인 반원의 넓이 πr²/2 = 8π입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 5x² + 3xy + 5y²</code>의 점 <code>(2, 8)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "44",
+      "47",
+      "86",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 10x + 3y = 44입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 10x + 3y = 44입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 8x² + 4xy + 5y²</code>의 점 <code>(8, 6)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "152",
+      "92",
+      "156",
+      "128"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 16x + 4y = 152입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 16x + 4y = 152입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 7x² + 2xy + 5y²</code>의 점 <code>(5, 7)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "70",
+      "86",
+      "80",
+      "84"
+    ],
+    "answer": 3,
+    "okMsg": "y를 상수로 보고 미분하면 14x + 2y = 84입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 14x + 2y = 84입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 8x² + 4xy + 5y²</code>의 점 <code>(1, 4)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "36",
+      "16",
+      "32",
+      "44"
+    ],
+    "answer": 2,
+    "okMsg": "y를 상수로 보고 미분하면 16x + 4y = 32입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 16x + 4y = 32입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 6x² + 3xy + 5y²</code>의 점 <code>(5, 7)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "84",
+      "85",
+      "81",
+      "60"
+    ],
+    "answer": 2,
+    "okMsg": "y를 상수로 보고 미분하면 12x + 3y = 81입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 12x + 3y = 81입니다."
+  },
+  {
+    "source": "EP.34 하",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 5x² + 9xy + 5y²</code>의 점 <code>(7, 4)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "103",
+      "115",
+      "106",
+      "70"
+    ],
+    "answer": 2,
+    "okMsg": "y를 상수로 보고 미분하면 10x + 9y = 106입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 10x + 9y = 106입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "<code>x = 4tan θ</code> 치환으로 <code>∫<sub>0</sub><sup>4</sup> 1/(x² + 16) dx</code>를 구하면?",
+    "choices": [
+      "π/8",
+      "π/16",
+      "π/4",
+      "4π/4"
+    ],
+    "answer": 1,
+    "okMsg": "(1/4)[arctan(x/4)]_0^4 = π/(4·4) = π/16입니다.",
+    "explanationHtml": "(1/4)[arctan(x/4)]_0^4 = π/(4·4) = π/16입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "<code>x = 5tan θ</code> 치환으로 <code>∫<sub>0</sub><sup>5</sup> 1/(x² + 25) dx</code>를 구하면?",
+    "choices": [
+      "π/10",
+      "π/20",
+      "π/4",
+      "5π/4"
+    ],
+    "answer": 1,
+    "okMsg": "(1/5)[arctan(x/5)]_0^5 = π/(4·5) = π/20입니다.",
+    "explanationHtml": "(1/5)[arctan(x/5)]_0^5 = π/(4·5) = π/20입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 5x² + 10xy + 5y²</code>의 점 <code>(2, 1)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "31",
+      "20",
+      "40",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "y를 상수로 보고 미분하면 10x + 10y = 30입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 10x + 10y = 30입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 10x² + 7xy + 5y²</code>의 점 <code>(7, 8)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "129",
+      "140",
+      "203",
+      "196"
+    ],
+    "answer": 3,
+    "okMsg": "y를 상수로 보고 미분하면 20x + 7y = 196입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 20x + 7y = 196입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 10x² + 10xy + 5y²</code>의 점 <code>(7, 2)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "160",
+      "170",
+      "90",
+      "140"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 20x + 10y = 160입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 20x + 10y = 160입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "<code>x = 3tan θ</code> 치환으로 <code>∫<sub>0</sub><sup>3</sup> 1/(x² + 9) dx</code>를 구하면?",
+    "choices": [
+      "3π/4",
+      "π/6",
+      "π/4",
+      "π/12"
+    ],
+    "answer": 3,
+    "okMsg": "(1/3)[arctan(x/3)]_0^3 = π/(4·3) = π/12입니다.",
+    "explanationHtml": "(1/3)[arctan(x/3)]_0^3 = π/(4·3) = π/12입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 9x² + 3xy + 5y²</code>의 점 <code>(4, 9)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "99",
+      "72",
+      "102",
+      "100"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 18x + 3y = 99입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 18x + 3y = 99입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "<code>x = 2tan θ</code> 치환으로 <code>∫<sub>0</sub><sup>2</sup> 1/(x² + 4) dx</code>를 구하면?",
+    "choices": [
+      "π/4",
+      "2π/4",
+      "π/8 (+1)",
+      "π/8"
+    ],
+    "answer": 3,
+    "okMsg": "(1/2)[arctan(x/2)]_0^2 = π/(4·2) = π/8입니다.",
+    "explanationHtml": "(1/2)[arctan(x/2)]_0^2 = π/(4·2) = π/8입니다."
+  },
+  {
+    "source": "EP.34 중",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 5x² + 2xy + 5y²</code>의 점 <code>(2, 5)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "54",
+      "32",
+      "20",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "y를 상수로 보고 미분하면 10x + 2y = 30입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 10x + 2y = 30입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "부분분수 적분으로 <code>∫<sub>1</sub><sup>2</sup> 5/(x(x+1)) dx</code>를 계산하면?",
+    "choices": [
+      "ln(4/3)",
+      "5 ln(2)",
+      "5 ln(4/3)",
+      "5 ln(3/2)"
+    ],
+    "answer": 2,
+    "okMsg": "k[ln(x/(x+1))]_1^2 = 5(ln(2/3) - ln(1/2)) = 5 ln(4/3)입니다.",
+    "explanationHtml": "k[ln(x/(x+1))]_1^2 = 5(ln(2/3) - ln(1/2)) = 5 ln(4/3)입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "부분분수 적분으로 <code>∫<sub>1</sub><sup>2</sup> 6/(x(x+1)) dx</code>를 계산하면?",
+    "choices": [
+      "6 ln(2)",
+      "6 ln(4/3)",
+      "ln(4/3)",
+      "6 ln(3/2)"
+    ],
+    "answer": 1,
+    "okMsg": "k[ln(x/(x+1))]_1^2 = 6(ln(2/3) - ln(1/2)) = 6 ln(4/3)입니다.",
+    "explanationHtml": "k[ln(x/(x+1))]_1^2 = 6(ln(2/3) - ln(1/2)) = 6 ln(4/3)입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "부분분수 적분으로 <code>∫<sub>1</sub><sup>2</sup> 4/(x(x+1)) dx</code>를 계산하면?",
+    "choices": [
+      "ln(4/3)",
+      "4 ln(4/3)",
+      "4 ln(3/2)",
+      "4 ln(2)"
+    ],
+    "answer": 1,
+    "okMsg": "k[ln(x/(x+1))]_1^2 = 4(ln(2/3) - ln(1/2)) = 4 ln(4/3)입니다.",
+    "explanationHtml": "k[ln(x/(x+1))]_1^2 = 4(ln(2/3) - ln(1/2)) = 4 ln(4/3)입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 9x² + 7xy + 5y²</code>의 점 <code>(9, 3)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "183",
+      "93",
+      "190",
+      "162"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 18x + 7y = 183입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 18x + 7y = 183입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 9x² + 5xy + 5y²</code>의 점 <code>(2, 5)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "61",
+      "36",
+      "60",
+      "66"
+    ],
+    "answer": 0,
+    "okMsg": "y를 상수로 보고 미분하면 18x + 5y = 61입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 18x + 5y = 61입니다."
+  },
+  {
+    "source": "EP.34 상",
+    "stemHtml": "이변수 함수 <code>f(x, y) = 4x² + 8xy + 5y²</code>의 점 <code>(8, 7)</code>에서 편미분계수 <code>∂f/∂x</code>는?",
+    "choices": [
+      "64",
+      "134",
+      "120",
+      "128"
+    ],
+    "answer": 2,
+    "okMsg": "y를 상수로 보고 미분하면 8x + 8y = 120입니다.",
+    "explanationHtml": "y를 상수로 보고 미분하면 8x + 8y = 120입니다."
   }
 ];
   </script>

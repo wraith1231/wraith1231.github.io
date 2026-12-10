@@ -72,7 +72,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제18화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -210,6 +210,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "볼록 함수는 평균의 함숫값이 함숫값의 평균 이하: f(E[X]) ≤ E[f(X)]! (오목 함수 ln x에서는 반대)",
     "explanationHtml": "옌센 부등식은 EM 알고리즘의 증거 하한(ELBO) 유도와 정보이론(KL 발산 ≥ 0)의 핵심 토대입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 10</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "50",
+      "25",
+      "100",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 5에서 최솟값 50!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 5</code>를 대입하면 최솟값은 <code>5² + 5² = 50</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 14</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "14",
+      "196",
+      "98",
+      "49"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 7에서 최솟값 98!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 7</code>를 대입하면 최솟값은 <code>7² + 7² = 98</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 4</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "4",
+      "8",
+      "10",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 2에서 최솟값 8!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 2</code>를 대입하면 최솟값은 <code>2² + 2² = 8</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 22</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "121",
+      "484",
+      "22",
+      "242"
+    ],
+    "answer": 3,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 11에서 최솟값 242!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 11</code>를 대입하면 최솟값은 <code>11² + 11² = 242</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 48</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "576",
+      "48",
+      "1152",
+      "2304"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 24에서 최솟값 1152!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 24</code>를 대입하면 최솟값은 <code>24² + 24² = 1152</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 18</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "324",
+      "18",
+      "162",
+      "81"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 9에서 최솟값 162!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 9</code>를 대입하면 최솟값은 <code>9² + 9² = 162</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 38</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "722",
+      "38",
+      "361",
+      "1444"
+    ],
+    "answer": 0,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 19에서 최솟값 722!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 19</code>를 대입하면 최솟값은 <code>19² + 19² = 722</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 28</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "784",
+      "392",
+      "28",
+      "196"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 14에서 최솟값 392!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 14</code>를 대입하면 최솟값은 <code>14² + 14² = 392</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 6</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "36",
+      "18",
+      "6",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 3에서 최솟값 18!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 3</code>를 대입하면 최솟값은 <code>3² + 3² = 18</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 2</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 1에서 최솟값 2!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 1</code>를 대입하면 최솟값은 <code>1² + 1² = 2</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 12</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "36",
+      "144",
+      "72",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 6에서 최솟값 72!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 6</code>를 대입하면 최솟값은 <code>6² + 6² = 72</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 30</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "225",
+      "30",
+      "450",
+      "900"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 15에서 최솟값 450!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 15</code>를 대입하면 최솟값은 <code>15² + 15² = 450</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 8</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "8",
+      "64",
+      "32",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 4에서 최솟값 32!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 4</code>를 대입하면 최솟값은 <code>4² + 4² = 32</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 26</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "26",
+      "338",
+      "169",
+      "676"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 13에서 최솟값 338!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 13</code>를 대입하면 최솟값은 <code>13² + 13² = 338</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 46</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "529",
+      "46",
+      "2116",
+      "1058"
+    ],
+    "answer": 3,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 23에서 최솟값 1058!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 23</code>를 대입하면 최솟값은 <code>23² + 23² = 1058</code>입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 6x² + (5)x + (0)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 17, 판별 불가",
+      "f''(x) = 12 > 0, 볼록(Convex)",
+      "f''(x) = 6 > 0, 볼록(Convex)",
+      "f''(x) = 12 > 0, 오목(Concave)"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 12 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>12 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (3)x + (-3)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)",
+      "f''(x) = 19, 판별 불가"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (-2)x + (-3)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14, 판별 불가",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 3x² + (-1)x + (-4)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 6 > 0, 오목(Concave)",
+      "f''(x) = 6 > 0, 볼록(Convex)",
+      "f''(x) = 3 > 0, 볼록(Convex)",
+      "f''(x) = 5, 판별 불가"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 6 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>6 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 7x² + (-1)x + (-1)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14 > 0, 볼록(Convex)",
+      "f''(x) = 7 > 0, 볼록(Convex)",
+      "f''(x) = 14 > 0, 오목(Concave)",
+      "f''(x) = 13, 판별 불가"
+    ],
+    "answer": 0,
+    "okMsg": "f''(x) = 14 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>14 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (-1)x + (-2)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 7, 판별 불가",
+      "f''(x) = 8 > 0, 오목(Concave)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 3,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (-6)x + (-4)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 10, 판별 불가",
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)"
+    ],
+    "answer": 2,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (3)x + (1)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 11, 판별 불가",
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 오목(Concave)"
+    ],
+    "answer": 2,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (6)x + (-2)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14, 판별 불가",
+      "f''(x) = 8 > 0, 오목(Concave)",
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 3,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -20 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "20",
+      "-20"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -20 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -17 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "17",
+      "0",
+      "1",
+      "-17"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -17 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -14 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "14",
+      "0",
+      "-14"
+    ],
+    "answer": 2,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -14 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -19 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "0",
+      "-19",
+      "1",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -19 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -5 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "-5",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -5 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -10 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "10",
+      "-10"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -10 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
   }
 ];
   </script>

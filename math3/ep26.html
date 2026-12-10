@@ -73,7 +73,7 @@ mu = (r * x[:, None]).sum(axis=0) / Nk</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제26화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -211,6 +211,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "GMM은 생성 밀도 추정 모델이므로 어느 봉우리에도 속하지 않는 이상치는 전체 밀도 p(x_new | θ)가 극도로 낮게 나옵니다!",
     "explanationHtml": "실전에서는 수치 안정성을 위해 로그 밀도 <code>ln p(x<sub>new</sub> | θ) &lt; τ'</code> 기준으로 이상치를 탐지합니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 28</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "28",
+      "14/25",
+      "1/28",
+      "11/25"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 28 / 50 = 14/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>14/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 40</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 33</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/33",
+      "7/40",
+      "33",
+      "33/40"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 33 / 40 = 33/40!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>33/40</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 2</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "1/2",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "π_k^new = N_k / N = 2 / 10 = 1/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 70</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "1/70",
+      "3/10",
+      "70"
+    ],
+    "answer": 0,
+    "okMsg": "π_k^new = N_k / N = 70 / 100 = 7/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>7/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 19</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/19",
+      "1/20",
+      "19/20",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "π_k^new = N_k / N = 19 / 20 = 19/20!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>19/20</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 16</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "16",
+      "4/5",
+      "1/16",
+      "1/5"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 16 / 20 = 4/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>4/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 6</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/6",
+      "2/5",
+      "3/5",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "π_k^new = N_k / N = 6 / 10 = 3/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 4</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/4",
+      "2/25",
+      "4",
+      "23/25"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 4 / 50 = 2/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>2/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 3</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "3",
+      "1/3",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 3 / 10 = 3/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 6</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "6",
+      "1/6",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 6 / 20 = 3/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 91</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/91",
+      "91/100",
+      "91",
+      "9/100"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 91 / 100 = 91/100!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>91/100</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 18</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "18",
+      "9/10",
+      "1/18",
+      "1/10"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 18 / 20 = 9/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>9/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 28</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "18/25",
+      "28",
+      "1/28",
+      "7/25"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 28 / 100 = 7/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>7/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 40</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 32</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "32",
+      "1/32"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 32 / 40 = 4/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>4/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 21</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/21",
+      "21/50",
+      "21",
+      "29/50"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 21 / 50 = 21/50!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>21/50</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=2, x₂=4</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "3",
+      "16/5",
+      "14/5",
+      "19/5"
+    ],
+    "answer": 2,
+    "okMsg": "(0.6×2 + 0.4×4) / (1.0) = 14/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>14/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=2, x₂=1</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.2</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "3/2",
+      "7/5",
+      "7/4",
+      "11/4"
+    ],
+    "answer": 2,
+    "okMsg": "(0.6×2 + 0.2×1) / (0.8) = 7/4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>7/4</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=0, x₂=9</code>의 클러스터 1 책임도가 각각 <code>r₁=0.8, r₂=0.8</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "36/5",
+      "9/2",
+      "7/2",
+      "11/2"
+    ],
+    "answer": 1,
+    "okMsg": "(0.8×0 + 0.8×9) / (1.6) = 9/2!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=1, x₂=8</code>의 클러스터 1 책임도가 각각 <code>r₁=0.8, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "9/2",
+      "4",
+      "28/5",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "(0.8×1 + 0.6×8) / (1.4) = 4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>4</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=7, x₂=9</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "39/5",
+      "41/5",
+      "8",
+      "44/5"
+    ],
+    "answer": 0,
+    "okMsg": "(0.6×7 + 0.4×9) / (1.0) = 39/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>39/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=4, x₂=2</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.2</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "9/2",
+      "7/2",
+      "14/5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "(0.6×4 + 0.2×2) / (0.8) = 7/2!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>7/2</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=10, x₂=8</code>의 클러스터 1 책임도가 각각 <code>r₁=0.2, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "26/5",
+      "26/3",
+      "9",
+      "29/3"
+    ],
+    "answer": 1,
+    "okMsg": "(0.2×10 + 0.4×8) / (0.6) = 26/3!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>26/3</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=4, x₂=3</code>의 클러스터 1 책임도가 각각 <code>r₁=0.4, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "18/5",
+      "7/2",
+      "22/5",
+      "17/5"
+    ],
+    "answer": 3,
+    "okMsg": "(0.4×4 + 0.6×3) / (1.0) = 17/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>17/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=5, x₂=6</code>의 클러스터 1 책임도가 각각 <code>r₁=0.2, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "11/2",
+      "27/4",
+      "23/4",
+      "23/5"
+    ],
+    "answer": 2,
+    "okMsg": "(0.2×5 + 0.6×6) / (0.8) = 23/4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>23/4</code>입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 80</code>개 데이터에 대해 <code>N₁ = 39, N₂ = 28</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 67, π₃ = 67/80",
+      "N₃ = 13, π₃ = 39/80",
+      "N₃ = 13, π₃ = 13/80",
+      "N₃ = 14, π₃ = 13/80"
+    ],
+    "answer": 2,
+    "okMsg": "N₁+N₂+N₃ = 80 → N₃ = 13, π₃ = 13/80 = 13/80!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 80</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 100</code>개 데이터에 대해 <code>N₁ = 10, N₂ = 87</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 3, π₃ = 3/100",
+      "N₃ = 97, π₃ = 97/100",
+      "N₃ = 3, π₃ = 1/10",
+      "N₃ = 4, π₃ = 3/100"
+    ],
+    "answer": 0,
+    "okMsg": "N₁+N₂+N₃ = 100 → N₃ = 3, π₃ = 3/100 = 3/100!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 100</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 100</code>개 데이터에 대해 <code>N₁ = 25, N₂ = 30</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 55, π₃ = 11/20",
+      "N₃ = 45, π₃ = 9/20",
+      "N₃ = 46, π₃ = 9/20",
+      "N₃ = 45, π₃ = 1/4"
+    ],
+    "answer": 1,
+    "okMsg": "N₁+N₂+N₃ = 100 → N₃ = 45, π₃ = 45/100 = 9/20!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 100</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 50</code>개 데이터에 대해 <code>N₁ = 15, N₂ = 13</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 28, π₃ = 14/25",
+      "N₃ = 22, π₃ = 11/25",
+      "N₃ = 23, π₃ = 11/25",
+      "N₃ = 22, π₃ = 3/10"
+    ],
+    "answer": 1,
+    "okMsg": "N₁+N₂+N₃ = 50 → N₃ = 22, π₃ = 22/50 = 11/25!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 50</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 60</code>개 데이터에 대해 <code>N₁ = 13, N₂ = 12</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 35, π₃ = 7/12",
+      "N₃ = 36, π₃ = 7/12",
+      "N₃ = 35, π₃ = 13/60",
+      "N₃ = 25, π₃ = 5/12"
+    ],
+    "answer": 0,
+    "okMsg": "N₁+N₂+N₃ = 60 → N₃ = 35, π₃ = 35/60 = 7/12!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 60</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 40</code>개 데이터에 대해 <code>N₁ = 13, N₂ = 21</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 34, π₃ = 17/20",
+      "N₃ = 7, π₃ = 3/20",
+      "N₃ = 6, π₃ = 3/20",
+      "N₃ = 6, π₃ = 13/40"
+    ],
+    "answer": 2,
+    "okMsg": "N₁+N₂+N₃ = 40 → N₃ = 6, π₃ = 6/40 = 3/20!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 40</code>과 같습니다."
   }
 ];
   </script>

@@ -92,7 +92,7 @@ Actual behavior: The server crashes with 500 Internal Server Error.</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제18화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -107,7 +107,7 @@ window.QUIZ_POOL = [
     "choices": [
       "버그를 처음 발견한 개발자의 입사 연도",
       "정식 패치 전까지 장애를 피하는 임시 우회책",
-      "이슈를 자동으로 닫기 위한 관리자 비밀번호",
+      "이슈를 자동으로 닫기 위한 관리자 비밀번호 — 문맥상 부적절한 선택",
       "전체 프로젝트의 연간 서버 유지 비용 표"
     ],
     "answer": 1,
@@ -144,7 +144,7 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "다음 중 GitHub Issue의 <strong>버그 제목(Title)</strong>으로 가장 구체적이고 우수한 것은?",
     "choices": [
-      "Help! Server not working!",
+      "Help! Server not working! (not applicable here)",
       "Bug in relay",
       "[Bug] relay-09 times out on payloads ≥ 64KB",
       "Something is weird today"
@@ -222,7 +222,7 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "다음 이슈 댓글의 의도를 가장 정확하게 파악한 것은?<br><blockquote><code>This looks like a regression introduced in v2.4.1; it worked fine in v2.4.0, and the bug is reproducible 100% of the time.</code></blockquote>",
     "choices": [
-      "v2.4.0부터 있던 간헐적 버그라 재현이 거의 불가능하므로 이슈를 닫아야 한다",
+      "v2.4.0부터 있던 간헐적 버그라 재현이 거의 불가능하므로 이슈를 닫아야 한고 잘못 해석하는 경우다",
       "v2.4.0에선 정상이었고 v2.4.1에서 새로 유입된 100% 재현 가능한 퇴행 버그다",
       "v2.4.1에서 문제가 완전히 해결되어 임시 우회책이 더 이상 필요하지 않다",
       "v2.4.0으로 롤백해도 버그가 동일하게 재현되므로 환경 설정 오류로 보인다"
@@ -230,6 +230,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "regression introduced in v2.4.1(v2.4.1에서 유입된 퇴행 버그) + reproducible 100% of the time(100% 재현 가능)!",
     "explanationHtml": "<code>worked fine in v2.4.0</code>이었고 <code>introduced in v2.4.1</code>이며 <code>reproducible 100%</code>이므로 2번이 정확합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "버그 리포트에서 버그를 똑같이 발생시키는 절차 섹션 이름은?",
+    "choices": [
+      "Changelog",
+      "License",
+      "Workaround in production",
+      "Steps to reproduce"
+    ],
+    "answer": 3,
+    "okMsg": "Steps to reproduce = 재현 절차입니다.",
+    "explanationHtml": "Steps to reproduce = 재현 절차입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "정상 스펙대로라면 일어나야 할 동작을 적는 섹션은?",
+    "choices": [
+      "Expected behavior",
+      "Actual behavior by default",
+      "Environment",
+      "Workaround"
+    ],
+    "answer": 0,
+    "okMsg": "Expected behavior = 기대 동작입니다.",
+    "explanationHtml": "Expected behavior = 기대 동작입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실제로 터진 오류 현상을 적는 섹션은?",
+    "choices": [
+      "Expected behavior",
+      "Actual behavior",
+      "Non-goals",
+      "Prerequisites"
+    ],
+    "answer": 1,
+    "okMsg": "Actual behavior = 실제 동작입니다.",
+    "explanationHtml": "Actual behavior = 실제 동작입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "운영체제, 브라우저, 런타임 버전을 적는 섹션은?",
+    "choices": [
+      "Expected behavior",
+      "Environment",
+      "Checklist",
+      "Workaround"
+    ],
+    "answer": 1,
+    "okMsg": "Environment = 실행 환경입니다.",
+    "explanationHtml": "Environment = 실행 환경입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "임시 우회책을 뜻하는 영어 단어는?",
+    "choices": [
+      "Sanitize",
+      "Workaround",
+      "Intermittent",
+      "Regression"
+    ],
+    "answer": 1,
+    "okMsg": "Workaround = 임시 우회책입니다.",
+    "explanationHtml": "Workaround = 임시 우회책입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "매번이 아니라 가끔씩만 터지는 간헐적 버그를 뜻하는 형용사는?",
+    "choices": [
+      "persistent on every request",
+      "idempotent",
+      "intermittent",
+      "atomic"
+    ],
+    "answer": 2,
+    "okMsg": "intermittent = 간헐적인입니다.",
+    "explanationHtml": "intermittent = 간헐적인입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "이전 버전에서 되던 기능이 새 배포 후 깨진 버그는?",
+    "choices": [
+      "feature",
+      "regression",
+      "workaround",
+      "milestone"
+    ],
+    "answer": 1,
+    "okMsg": "regression = 퇴행 버그입니다.",
+    "explanationHtml": "regression = 퇴행 버그입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "<code>reproducible 100% of the time</code>의 뜻은?",
+    "choices": [
+      "100초 뒤에 재현된다",
+      "절대 재현되지 않는다",
+      "실무 문서 기준 100명 중 1명만 겪는다",
+      "시도할 때마다 100% 항상 재현된다"
+    ],
+    "answer": 3,
+    "okMsg": "항상 재현 가능한 결정적 버그입니다.",
+    "explanationHtml": "항상 재현 가능한 결정적 버그입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "이슈 제목으로 가장 부적절한 것은?",
+    "choices": [
+      "[Bug] 500 error on DELETE /users/0",
+      "It is broken, please fix ASAP",
+      "[Bug] Memory leak when parsing >10MB XML",
+      "[Bug] NullPointerError on empty email login"
+    ],
+    "answer": 1,
+    "okMsg": "증상·위치·조건 없는 제목은 최악입니다.",
+    "explanationHtml": "증상·위치·조건 없는 제목은 최악입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "<code>Cannot reproduce</code>의 뜻은?",
+    "choices": [
+      "재현할 수 없다",
+      "수정 완료했다",
+      "성능이 향상되었다",
+      "임시 우회책이 있다"
+    ],
+    "answer": 0,
+    "okMsg": "reproduce = 재현하다입니다.",
+    "explanationHtml": "reproduce = 재현하다입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "<code>Steps to reproduce</code>에 가장 알맞은 문장은?",
+    "choices": [
+      "Yesterday I tried logging in and it felt really slow by default.",
+      "Please fix the login server right away.",
+      "Expected 400 but got 500.",
+      "1. Send POST /login with empty email. 2. Check status code."
+    ],
+    "answer": 3,
+    "okMsg": "번호 매긴 명령형 동사원형이 정석입니다.",
+    "explanationHtml": "번호 매긴 명령형 동사원형이 정석입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "버그 리포트에 <code>Workaround</code>를 함께 적어 주면 좋은 이유는?",
+    "choices": [
+      "정식 패치가 나오기 전까지 다른 사용자와 운영팀이 당장 장애를 피할 수 있기 때문이다",
+      "에러 로그를 첨부하지 않아도 되기 때문이다",
+      "정식 패치를 영원히 안 만들어도 되기 때문이다",
+      "이슈가 자동으로 닫히기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "운영 대응력과 협업 신뢰도를 높입니다.",
+    "explanationHtml": "운영 대응력과 협업 신뢰도를 높입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "<code>This bug is intermittent and occurs only under high concurrency.</code>의 뜻은?",
+    "choices": [
+      "간헐적이며 높은 동시성 상황에서만 발생한다",
+      "시스템 동작상 이미 해결되어 더 이상 발생하지 않는다",
+      "동시성이 낮을 때만 발생한다",
+      "단일 요청에서도 매번 100% 발생한다"
+    ],
+    "answer": 0,
+    "okMsg": "intermittent + under high concurrency입니다.",
+    "explanationHtml": "intermittent + under high concurrency입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "<code>Expected: 400 Bad Request / Actual: 500 Internal Server Error</code>가 보여 주는 문제는?",
+    "choices": [
+      "서버가 정상적으로 400을 반환했다",
+      "클라이언트 네트워크가 끊겼다",
+      "클라이언트 입력 오류를 검증하지 못해 서버 내부 크래시(500)로 번졌다",
+      "500이 기대 동작이고 400이 버그다"
+    ],
+    "answer": 2,
+    "okMsg": "Expected(400)와 Actual(500)의 대조입니다.",
+    "explanationHtml": "Expected(400)와 Actual(500)의 대조입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "버그 리포트에 로그를 첨부할 때 반드시 지켜야 할 보안 원칙은?",
+    "choices": [
+      "원본 비밀번호를 그대로 올려 재현성을 높인다",
+      "에러 줄을 임의로 지워서 짧게 만든다",
+      "로그는 절대 첨부하지 않고 말로만 설명한다",
+      "토큰·비밀번호·개인정보 등 민감 정보를 마스킹(sanitize)한 뒤 올린다"
+    ],
+    "answer": 3,
+    "okMsg": "민감 정보 제거(sanitize)는 필수입니다.",
+    "explanationHtml": "민감 정보 제거(sanitize)는 필수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "<code>Duplicate of #812</code> 라벨이 이슈에 붙었을 때의 의미는?",
+    "choices": [
+      "이미 #812 이슈에 똑같은 버그가 등록되어 있는 중복 이슈다",
+      "이슈가 두 개의 PR로 나뉘었다",
+      "#812 이슈를 두 배로 빠르게 고친다",
+      "#812 이슈가 거짓 보고다"
+    ],
+    "answer": 0,
+    "okMsg": "Duplicate of #N = 중복 이슈입니다.",
+    "explanationHtml": "Duplicate of #N = 중복 이슈입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "<code>Works on my machine</code> 상황을 막기 위해 버그 리포트에서 가장 중요한 섹션은?",
+    "choices": [
+      "감정적인 심각도 호소문",
+      "작성자의 희망 마감일",
+      "Environment (OS·버전·커밋 해시)와 정확한 Steps to reproduce",
+      "라이선스 전문"
+    ],
+    "answer": 2,
+    "okMsg": "환경과 정확한 재현 단계가 있어야 타인 머신에서도 재현됩니다.",
+    "explanationHtml": "환경과 정확한 재현 단계가 있어야 타인 머신에서도 재현됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "<code>Regression introduced in commit 9f2a1</code>이라는 정보가 디버깅에 결정적인 이유는?",
+    "choices": [
+      "성능이 9배 빨라졌다는 증거이기 때문이다",
+      "이슈를 재현 불가로 닫을 수 있기 때문이다",
+      "문제가 처음 유입된 정확한 커밋을 특정해 diff 비교나 revert가 즉시 가능하기 때문이다",
+      "그 커밋 이후의 모든 코드를 삭제해야 하기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "유입 커밋이 특정되면 원인 파악과 복구가 몇 분 안에 끝납니다.",
+    "explanationHtml": "유입 커밋이 특정되면 원인 파악과 복구가 몇 분 안에 끝납니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 중 <strong>가장 완성도 높은 버그 리포트 요약</strong>은?",
+    "choices": [
+      "v2.4.1 on Ubuntu 24.04: Sending 64KB payload returns 504 after 3000ms (expected 200 within 50ms). Workaround: keep payloads under 32KB.",
+      "Expected 504, got 200. No steps available.",
+      "I think the relay has a bug somewhere in Python.",
+      "Server is slow today. Please check."
+    ],
+    "answer": 0,
+    "okMsg": "환경, 조건, 실제/기대 결과, 우회책이 모두 들어 있습니다.",
+    "explanationHtml": "환경, 조건, 실제/기대 결과, 우회책이 모두 들어 있습니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "<code>Minimal reproduction repo</code>를 이슈에 함께 링크하는 이유는?",
+    "choices": [
+      "메인테이너가 1분 만에 클론·실행해 버그를 즉시 확인하고 수정할 수 있게 하기 위해",
+      "테스트 코드를 생략하기 위해",
+      "회사 전체 소스코드를 공개하기 위해",
+      "이슈 댓글 수를 늘리기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "최소 재현 저장소는 버그 해결 속도를 극적으로 높입니다.",
+    "explanationHtml": "최소 재현 저장소는 버그 해결 속도를 극적으로 높입니다."
   }
 ];
   </script>

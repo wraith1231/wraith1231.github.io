@@ -110,7 +110,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -260,6 +260,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "A² = [[1, 2], [0, 1]] → A³ = [[1, 3], [0, 1]]!",
     "explanationHtml": "<code>A² = [[1, 2], [0, 1]]</code>이고 한 번 더 곱하면 <code>A³ = [[1, 3], [0, 1]]</code>입니다. 기하학적으로 전단 이동이 3번 누적됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 2</code> 행렬 <code>A</code>와 <code>2 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 2",
+      "2 × 2",
+      "4 × 5",
+      "5 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 5 × 4이 남습니다!",
+    "explanationHtml": "<code>(5×2)(2×4) → (5×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 6</code> 행렬 <code>A</code>와 <code>6 × 3</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 5",
+      "5 × 6",
+      "6 × 6",
+      "5 × 3"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 5 × 3이 남습니다!",
+    "explanationHtml": "<code>(5×6)(6×3) → (5×3)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>와 <code>6 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 6 ± 1",
+      "6 × 3",
+      "3 × 6",
+      "6 × 6"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 3 × 6이 남습니다!",
+    "explanationHtml": "<code>(3×6)(6×6) → (3×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 2",
+      "2 × 5",
+      "2 × 5 ± 1",
+      "5 × 2"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 5이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×5) → (2×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 4</code> 행렬 <code>A</code>와 <code>4 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 4",
+      "5 × 2",
+      "2 × 5",
+      "4 × 4"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 2 × 5이 남습니다!",
+    "explanationHtml": "<code>(2×4)(4×5) → (2×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 5</code> 행렬 <code>A</code>와 <code>5 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 3",
+      "3 × 5",
+      "5 × 5",
+      "3 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 5가 소거되고 바깥쪽 차원 3 × 4이 남습니다!",
+    "explanationHtml": "<code>(3×5)(5×4) → (3×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 3</code> 행렬 <code>A</code>와 <code>3 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 5 ± 1",
+      "5 × 3",
+      "3 × 5",
+      "3 × 3"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 3가 소거되고 바깥쪽 차원 3 × 5이 남습니다!",
+    "explanationHtml": "<code>(3×3)(3×5) → (3×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 4</code> 행렬 <code>A</code>와 <code>4 × 2</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 4",
+      "2 × 3",
+      "3 × 4",
+      "3 × 2"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 3 × 2이 남습니다!",
+    "explanationHtml": "<code>(3×4)(4×2) → (3×2)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>와 <code>6 × 2</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 2",
+      "6 × 6",
+      "2 × 3",
+      "3 × 6"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 3 × 2이 남습니다!",
+    "explanationHtml": "<code>(3×6)(6×2) → (3×2)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 3</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 3 ± 1",
+      "2 × 2",
+      "2 × 3",
+      "3 × 2"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 3이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×3) → (2×3)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 2</code> 행렬 <code>A</code>와 <code>2 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 2",
+      "4 × 3",
+      "2 × 2",
+      "3 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 3 × 4이 남습니다!",
+    "explanationHtml": "<code>(3×2)(2×4) → (3×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>4 × 3</code> 행렬 <code>A</code>와 <code>3 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 3",
+      "3 × 3",
+      "5 × 4",
+      "4 × 5"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 3가 소거되고 바깥쪽 차원 4 × 5이 남습니다!",
+    "explanationHtml": "<code>(4×3)(3×5) → (4×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "6 × 2",
+      "2 × 2",
+      "2 × 6",
+      "2 × 6 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 6이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×6) → (2×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 4</code> 행렬 <code>A</code>와 <code>4 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 6",
+      "6 × 5",
+      "4 × 4",
+      "5 × 4"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 5 × 6이 남습니다!",
+    "explanationHtml": "<code>(5×4)(4×6) → (5×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 5</code> 행렬 <code>A</code>와 <code>5 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 5",
+      "4 × 2",
+      "2 × 5",
+      "2 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 5가 소거되고 바깥쪽 차원 2 × 4이 남습니다!",
+    "explanationHtml": "<code>(2×5)(5×4) → (2×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-2, 1], [1, 3]]</code>, <code>B = [[-1, -3], [-2, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "0",
+      "7",
+      "-7",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [-2, 1]와 B의 2열 [-3, 1]의 내적 = 7!",
+    "explanationHtml": "<code>-2×-3 + 1×1 = 7</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-2, 3], [-3, -2]]</code>, <code>B = [[2, 0], [3, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "1",
+      "5",
+      "-12",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "A의 1행 [-2, 3]와 B의 2열 [0, 1]의 내적 = 3!",
+    "explanationHtml": "<code>-2×0 + 3×1 = 3</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -2], [4, 0]]</code>, <code>B = [[3, 2], [-2, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "16",
+      "12",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "A의 1행 [4, -2]와 B의 2열 [2, 4]의 내적 = 0!",
+    "explanationHtml": "<code>4×2 + -2×4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -3], [3, 0]]</code>, <code>B = [[4, -2], [-2, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-9",
+      "22",
+      "-11",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [4, -3]와 B의 2열 [-2, 1]의 내적 = -11!",
+    "explanationHtml": "<code>4×-2 + -3×1 = -11</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[0, 3], [2, 4]]</code>, <code>B = [[4, -3], [0, 2]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "0",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [0, 3]와 B의 2열 [-3, 2]의 내적 = 6!",
+    "explanationHtml": "<code>0×-3 + 3×2 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -1], [-3, -1]]</code>, <code>B = [[2, 0], [4, 0]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "2",
+      "4",
+      "0",
+      "-10"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [4, -1]와 B의 2열 [0, 0]의 내적 = 0!",
+    "explanationHtml": "<code>4×0 + -1×0 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-3, 2], [-3, -1]]</code>, <code>B = [[1, -2], [1, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-1",
+      "16",
+      "14",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [-3, 2]와 B의 2열 [-2, 4]의 내적 = 14!",
+    "explanationHtml": "<code>-3×-2 + 2×4 = 14</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[0, 0], [0, 2]]</code>, <code>B = [[1, 3], [3, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "2",
+      "6",
+      "0",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [0, 0]와 B의 2열 [3, 4]의 내적 = 0!",
+    "explanationHtml": "<code>0×3 + 0×4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, 3], [-2, -3]]</code>, <code>B = [[-3, 3], [-2, -2]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-18",
+      "6",
+      "12",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [4, 3]와 B의 2열 [3, -2]의 내적 = 6!",
+    "explanationHtml": "<code>4×3 + 3×-2 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[3, 1], [0, 2]]</code>, <code>B = [[4, 0], [2, 4]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "2",
+      "14",
+      "-2",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(AB)₁₁ = 14, (BA)₁₁ = 12이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>14 - 12 = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 4]]</code>, <code>B = [[3, 0], [1, 3]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "14",
+      "-2",
+      "2",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 14, (BA)₁₁ = 12이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>14 - 12 = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[1, 2], [0, 3]]</code>, <code>B = [[1, 0], [2, 3]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "1",
+      "4",
+      "5",
+      "-4"
+    ],
+    "answer": 1,
+    "okMsg": "(AB)₁₁ = 5, (BA)₁₁ = 1이므로 차이는 4!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>5 - 1 = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 3]]</code>, <code>B = [[3, 0], [3, 1]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "18",
+      "-6",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 18, (BA)₁₁ = 12이므로 차이는 6!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>18 - 12 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 2]]</code>, <code>B = [[3, 0], [3, 4]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "6",
+      "-6",
+      "12",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "(AB)₁₁ = 18, (BA)₁₁ = 12이므로 차이는 6!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>18 - 12 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[3, 2], [0, 3]]</code>, <code>B = [[2, 0], [1, 2]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "-2",
+      "8",
+      "2",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 8, (BA)₁₁ = 6이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>8 - 6 = 2</code>입니다."
   }
 ];
   </script>

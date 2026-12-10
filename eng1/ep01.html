@@ -96,7 +96,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제1화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -234,6 +234,266 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "4형식은 'IO ≠ DO'(전달), 5형식은 'O = OC'(상태/자격 변화)로 구별합니다!",
     "explanationHtml": "(A)는 <code>proxy ≠ alert</code>(프록시에게 경고를 보냄: 4형식)이고, (B)는 <code>proxy = alert monitor</code>(프록시를 경고 모니터로 만듦: 5형식)입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>This middleware filters malformed requests before routing.</code></blockquote>",
+    "choices": [
+      "동사: filters / 목적어: malformed requests",
+      "동사: before / 목적어: malformed requests",
+      "동사: filters / 목적어: before routing",
+      "동사: malformed / 목적어: before routing"
+    ],
+    "answer": 0,
+    "okMsg": "핵심 뼈대는 filters + malformed requests입니다!",
+    "explanationHtml": "before routing은 시간 전치사구이고 핵심 뼈대는 filters + malformed requests입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The parser extracts JSON fields from the body.</code></blockquote>",
+    "choices": [
+      "동사: from / 목적어: JSON fields",
+      "동사: extracts / 목적어: JSON fields",
+      "동사: JSON / 목적어: from the body",
+      "동사: extracts / 목적어: from the body"
+    ],
+    "answer": 1,
+    "okMsg": "핵심 뼈대는 extracts + JSON fields입니다!",
+    "explanationHtml": "from the body는 전치사구이며 동사 extracts의 목적어는 JSON fields입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The load balancer distributes incoming traffic across nodes.</code></blockquote>",
+    "choices": [
+      "동사: distributes / 목적어: incoming traffic",
+      "동사: incoming / 목적어: across nodes",
+      "동사: distributes / 목적어: across nodes on every request",
+      "동사: across / 목적어: incoming traffic"
+    ],
+    "answer": 0,
+    "okMsg": "핵심 뼈대는 distributes + incoming traffic입니다!",
+    "explanationHtml": "across nodes는 위치 수식어이고 3형식 뼈대는 distributes + incoming traffic입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The daemon monitors disk usage every five seconds.</code></blockquote>",
+    "choices": [
+      "동사: disk / 목적어: every five seconds",
+      "동사: every / 목적어: disk usage",
+      "동사: monitors / 목적어: every five seconds",
+      "동사: monitors / 목적어: disk usage"
+    ],
+    "answer": 3,
+    "okMsg": "핵심 뼈대는 monitors + disk usage입니다!",
+    "explanationHtml": "every five seconds는 빈도 부사구이고 목적어는 disk usage입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The CLI tool generates a signed token for testing.</code></blockquote>",
+    "choices": [
+      "동사: a / 목적어: for testing",
+      "동사: generates / 목적어: a signed token",
+      "동사: for / 목적어: a signed token",
+      "동사: generates / 목적어: for testing by default"
+    ],
+    "answer": 1,
+    "okMsg": "핵심 뼈대는 generates + a signed token입니다!",
+    "explanationHtml": "for testing은 목적 전치사구이며 동사 generates의 목적어는 a signed token입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The flag keeps the connection alive.</code></blockquote>",
+    "choices": [
+      "연결에게 새 플래그를 보낸다",
+      "연결을 즉시 강제 종료한다",
+      "연결의 지연 시간을 두 배로 늘린다",
+      "연결을 활성 상태로 유지한다"
+    ],
+    "answer": 3,
+    "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
+    "explanationHtml": "<code>The flag keeps the connection alive.</code>는 5형식 구문으로 ‘연결을 활성 상태로 유지한다’를 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The policy forces every node to encrypt logs.</code></blockquote>",
+    "choices": [
+      "정책이 로그 파일의 크기를 측정한다",
+      "표준 스펙상 모든 노드가 로그를 선택적으로 남긴다",
+      "모든 노드의 로그 암호화를 해제한다",
+      "모든 노드가 로그를 암호화하게 강제한다"
+    ],
+    "answer": 3,
+    "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
+    "explanationHtml": "<code>The policy forces every node to encrypt logs.</code>는 5형식 구문으로 ‘모든 노드가 로그를 암호화하게 강제한다’를 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>This patch makes the endpoint idempotent.</code></blockquote>",
+    "choices": [
+      "실무 문서 기준 이 패치는 엔드포인트의 포트를 바꾼다",
+      "이 패치는 엔드포인트를 삭제한다",
+      "이 패치는 엔드포인트를 멱등하게 만든다",
+      "이 패치는 엔드포인트에 키를 전달한다"
+    ],
+    "answer": 2,
+    "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
+    "explanationHtml": "<code>This patch makes the endpoint idempotent.</code>는 5형식 구문으로 ‘이 패치는 엔드포인트를 멱등하게 만든다’를 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The wrapper leaves the original buffer intact.</code></blockquote>",
+    "choices": [
+      "래퍼는 원본 버퍼를 손대지 않고 그대로 둔다",
+      "래퍼는 원본 버퍼를 디스크로 내보낸다",
+      "래퍼는 원본 버퍼를 즉시 덮어쓴다",
+      "시스템 동작상 래퍼는 원본 버퍼의 크기를 절반으로 줄인다"
+    ],
+    "answer": 0,
+    "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
+    "explanationHtml": "<code>The wrapper leaves the original buffer intact.</code>는 5형식 구문으로 ‘래퍼는 원본 버퍼를 손대지 않고 그대로 둔다’를 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The config allows clients to skip local caching.</code></blockquote>",
+    "choices": [
+      "이 설정은 클라이언트가 로컬 캐싱을 생략하게 허용한다",
+      "이 설정은 로컬 캐시를 자동으로 암호화한다",
+      "이 설정은 클라이언트의 캐싱을 강제한다",
+      "이 설정은 클라이언트의 연결을 차단한다"
+    ],
+    "answer": 0,
+    "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
+    "explanationHtml": "<code>The config allows clients to skip local caching.</code>는 5형식 구문으로 ‘이 설정은 클라이언트가 로컬 캐싱을 생략하게 허용한다’를 뜻합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 중 <strong>4형식(S + V + IO + DO: ~에게 ~을 전달)</strong> 문장은?",
+    "choices": [
+      "The auth service keeps the session active.",
+      "The auth service makes the worker read-only.",
+      "The auth service grants the worker temporary access.",
+      "The auth service forces the worker to restart by default."
+    ],
+    "answer": 2,
+    "okMsg": "grants + the worker(~에게) + temporary access(~을)가 4형식입니다!",
+    "explanationHtml": "<code>grant + IO + DO</code>는 4형식, 나머지는 모두 5형식입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 중 <strong>5형식(S + V + O + OC)</strong>이 <strong>아닌</strong> 문장은?",
+    "choices": [
+      "The gateway makes the header immutable on every request.",
+      "The gateway passes the backend a verified token.",
+      "The gateway keeps the socket open.",
+      "The gateway allows the proxy to retry."
+    ],
+    "answer": 1,
+    "okMsg": "passes + the backend(~에게) + a verified token(~을)는 4형식입니다!",
+    "explanationHtml": "<code>pass + IO + DO</code>는 전달을 나타내는 4형식입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "빈칸 ㄱ, ㄴ에 들어갈 동사 짝으로 알맞은 것은?<br><blockquote>ㄱ. <code>The option ( ㄱ ) the client to retry.</code><br>ㄴ. <code>The server ( ㄴ ) the user a receipt.</code></blockquote>",
+    "choices": [
+      "ㄱ-occurs, ㄴ-makes",
+      "ㄱ-keeps, ㄴ-requires",
+      "ㄱ-forces, ㄴ-sends",
+      "ㄱ-sends, ㄴ-forces"
+    ],
+    "answer": 2,
+    "okMsg": "forces O to V(5형식) / sends IO DO(4형식)!",
+    "explanationHtml": "<code>force</code>는 <code>to</code>부정사 보어를 취하고, <code>send</code>는 4형식으로 쓰입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 문장에서 <strong>수식어 껍질을 모두 제거한 핵심 뼈대</strong>는?<br><blockquote><code>During peak load, the cache server returns stale entries for five seconds.</code></blockquote>",
+    "choices": [
+      "the cache server during peak load",
+      "the cache server returns stale entries",
+      "During peak load returns for five seconds",
+      "stale entries for five seconds"
+    ],
+    "answer": 1,
+    "okMsg": "전치사구(During peak load, for five seconds)를 걷어내면 3형식 뼈대만 남습니다!",
+    "explanationHtml": "주어 <code>the cache server</code> + 동사 <code>returns</code> + 목적어 <code>stale entries</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 문장에서 목적격 보어 자리에 올 수 있는 형태로 바른 것은?<br><blockquote><code>This flag enables the daemon ___ automatically.</code></blockquote>",
+    "choices": [
+      "for recover",
+      "recovers",
+      "to recover",
+      "recovered"
+    ],
+    "answer": 2,
+    "okMsg": "enable + 목적어 + to부정사(to recover)가 5형식 표준 구문입니다!",
+    "explanationHtml": "<code>enable / allow / force + O + to V</code> 패턴을 기억하세요."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 문장 <code>The hook renders the signature invalid.</code>에서 <code>render</code>의 실무적 의미는?",
+    "choices": [
+      "실무 문서 기준 서명을 데이터베이스에서 조회하다",
+      "서명을 네트워크로 전송하다",
+      "화면에 3D 그래픽을 출력하다",
+      "~한 상태로 만들다(make와 유사)"
+    ],
+    "answer": 3,
+    "okMsg": "5형식 render + O + 형용사는 '~한 상태로 만들다(make)'라는 뜻의 단골 격식 동사입니다!",
+    "explanationHtml": "기술·보안 문서의 <code>render X invalid</code>는 ‘X를 무효하게 만들다’입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The strict rule makes the proxy drops unsigned packets.</code></blockquote>",
+    "choices": [
+      "drops를 drop으로 고쳐 사역동사 make 뒤 동사원형을 맞춘다",
+      "the proxy 앞에 전치사 to를 넣어 4형식으로 바꾼다",
+      "makes를 requires로 고치고 drops를 그대로 유지한다",
+      "unsigned packets를 주어 자리로 이동시켜 수동태로 만든다"
+    ],
+    "answer": 0,
+    "okMsg": "사역동사 make + 목적어 + 동사원형(drop)이 올바른 5형식입니다!",
+    "explanationHtml": "<code>make + O + 동사원형</code>이므로 <code>drops</code>를 <code>drop</code>으로 고쳐야 합니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The config allows the worker thread skips validation.</code></blockquote>",
+    "choices": [
+      "the worker thread를 생략해 3형식으로 만든다",
+      "skips를 skipping으로 고쳐 진행형으로 바꾼다",
+      "skips를 to skip으로 고쳐 allow의 목적격 보어 형태를 맞춘다",
+      "allows를 makes로 바꾸고 skips를 그대로 둔다"
+    ],
+    "answer": 2,
+    "okMsg": "allow + 목적어 + to부정사(to skip)가 올바른 5형식입니다!",
+    "explanationHtml": "<code>allow</code>는 사역동사가 아니므로 목적격 보어로 <code>to skip</code>을 취합니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 두 문장의 구조 차이로 옳은 것은?<br><blockquote>(A) <code>The API gives the app a warning.</code><br>(B) <code>The API considers the app untrusted.</code></blockquote>",
+    "choices": [
+      "(A)와 (B) 모두 4형식 전달 동사 문장이다",
+      "(A)는 4형식(전달)이고, (B)는 5형식(앱=신뢰불가 상태)이다",
+      "(A)와 (B) 모두 목적어가 1개인 3형식이다",
+      "(A)는 5형식이고, (B)는 4형식이다"
+    ],
+    "answer": 1,
+    "okMsg": "gives는 4형식(app ≠ warning), considers는 5형식(app = untrusted)입니다!",
+    "explanationHtml": "4형식은 <code>IO ≠ DO</code>, 5형식은 <code>O = OC</code> 관계로 구별합니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "번역기가 <code>The debug mode leaves sensitive tokens exposed in plain logs.</code>를 ‘디버그 모드가 로그를 남깁니다’라고 번역했다. 누락된 핵심 보안 위협은?",
+    "choices": [
+      "실무 문서 기준 디버그 모드가 5초 후 로그를 자동 삭제한다는 점",
+      "민감한 토큰이 평문 로그에 노출된 상태로 방치된다는 점",
+      "디버그 모드가 로그 파일을 자동 암호화한다는 점",
+      "민감한 토큰이 메모리에서만 임시 보관된다는 점"
+    ],
+    "answer": 1,
+    "okMsg": "leave + O(sensitive tokens) + OC(exposed) = 노출된 상태로 방치하다!",
+    "explanationHtml": "5형식 <code>leaves tokens exposed</code>가 핵심 보안 리스크입니다."
   }
 ];
   </script>

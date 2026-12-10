@@ -70,7 +70,7 @@ map_est = (k + alpha - 1) / (n + alpha + beta - 2)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제20화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -208,6 +208,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "충돌기(V-structure)에서는 결과 C를 알기 전엔 A, B가 독립이지만, 결과 C를 보고 나면 한 원인이 설명될 때 다른 원인 확률이 바뀌는 종속이 생깁니다!",
     "explanationHtml": "예를 들어 <code>잔디가 젖음(C)</code>을 관측하면 <code>비가 옴(A)</code>과 <code>스프링클러(B)</code>가 서로 경쟁적으로 설명(Explaining Away)하게 됩니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>20</code>번 중 성공이 <code>8</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/5",
+      "2/5",
+      "9/22",
+      "8/21"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 8/20 = 2/5!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>13</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "2/5",
+      "8/13",
+      "5/13",
+      "5/14"
+    ],
+    "answer": 2,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/13 = 5/13!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/13</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>3</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "2/7",
+      "1/4",
+      "3/13",
+      "3/4"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 3/12 = 1/4!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>10</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "5/6",
+      "10/13",
+      "1/6",
+      "11/14"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 10/12 = 5/6!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/6</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>25</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "2/9",
+      "5/26"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/25 = 1/5!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>7</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7/12",
+      "4/7",
+      "7/13",
+      "5/12"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 7/12 = 7/12!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>7/12</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>16</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "6/17",
+      "5/8",
+      "7/18",
+      "3/8"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/16 = 3/8!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>3/8</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>11</code>번 중 성공이 <code>7</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7/12",
+      "4/11",
+      "8/13",
+      "7/11"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 7/11 = 7/11!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>7/11</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>17</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "11/17",
+      "7/19",
+      "1/3",
+      "6/17"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/17 = 6/17!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>6/17</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>14</code>번 중 성공이 <code>8</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/7",
+      "4/7",
+      "9/16",
+      "8/15"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 8/14 = 4/7!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>4/7</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>23</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "18/23",
+      "5/24",
+      "6/25",
+      "5/23"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/23 = 5/23!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/23</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/3",
+      "3/10",
+      "13/19",
+      "6/19"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/19 = 6/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>6/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>10</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/2",
+      "10/19",
+      "9/19",
+      "11/21"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 10/19 = 10/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>10/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>3</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/19",
+      "16/19",
+      "4/21",
+      "3/20"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 3/19 = 3/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>3/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>4</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "5/14",
+      "4/13",
+      "2/3",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 4/12 = 1/3!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[14, 14, 6, 6]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "14",
+      "6",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (40/4) = 10!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[6, 10, 10, 14]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "10",
+      "14",
+      "11",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (40/4) = 10!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[16, 10, 2, 8]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "16",
+      "9",
+      "2",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (36/4) = 9!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[18, 7, 3, 4]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "8",
+      "18",
+      "3",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (32/4) = 8!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[2, 5, 7, 2]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "4",
+      "2",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (16/4) = 4!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>4</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[9, 4, 7, 12]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "12",
+      "4",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (32/4) = 8!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[12, 13, 7, 16]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7",
+      "16",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (48/4) = 12!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[4, 14, 4, 2]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7",
+      "14",
+      "2",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (24/4) = 6!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[16, 16, 12, 4]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "13",
+      "12",
+      "16",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (48/4) = 12!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(3, 4)</code> 하에서 <code>13</code>회 중 <code>11</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "13/18",
+      "7/10",
+      "11/13",
+      "5/18"
+    ],
+    "answer": 0,
+    "okMsg": "(11+3-1) / (13+3+4-2) = 13/18!",
+    "explanationHtml": "사후분포 <code>Beta(14, 6)</code>의 최빈값(Mode)이 MAP 추정치 <code>13/18</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(3, 4)</code> 하에서 <code>10</code>회 중 <code>7</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "10/17",
+      "2/5",
+      "7/10",
+      "3/5"
+    ],
+    "answer": 3,
+    "okMsg": "(7+3-1) / (10+3+4-2) = 3/5!",
+    "explanationHtml": "사후분포 <code>Beta(10, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>3/5</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(5, 3)</code> 하에서 <code>12</code>회 중 <code>3</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "7/18",
+      "2/5",
+      "1/4",
+      "11/18"
+    ],
+    "answer": 0,
+    "okMsg": "(3+5-1) / (12+5+3-2) = 7/18!",
+    "explanationHtml": "사후분포 <code>Beta(8, 12)</code>의 최빈값(Mode)이 MAP 추정치 <code>7/18</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(2, 3)</code> 하에서 <code>6</code>회 중 <code>2</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "2/3",
+      "4/11",
+      "1/3",
+      "1/3 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "(2+2-1) / (6+2+3-2) = 1/3!",
+    "explanationHtml": "사후분포 <code>Beta(4, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(4, 3)</code> 하에서 <code>9</code>회 중 <code>5</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "5/9",
+      "4/7",
+      "9/16",
+      "3/7"
+    ],
+    "answer": 1,
+    "okMsg": "(5+4-1) / (9+4+3-2) = 4/7!",
+    "explanationHtml": "사후분포 <code>Beta(9, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>4/7</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(4, 4)</code> 하에서 <code>12</code>회 중 <code>8</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "11/18",
+      "3/5",
+      "7/18",
+      "2/3"
+    ],
+    "answer": 0,
+    "okMsg": "(8+4-1) / (12+4+4-2) = 11/18!",
+    "explanationHtml": "사후분포 <code>Beta(12, 8)</code>의 최빈값(Mode)이 MAP 추정치 <code>11/18</code>입니다."
   }
 ];
   </script>

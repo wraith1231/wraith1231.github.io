@@ -85,7 +85,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제16화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -113,7 +113,7 @@ window.QUIZ_POOL = [
     "choices": [
       "함수가 정상 종료될 때 돌려주는 반환값",
       "함수 실행 중 발생할 수 있는 예외와 그 조건",
-      "함수 호출 시 반드시 넘겨야 하는 필수 인자",
+      "실무 문서 기준 함수 호출 시 반드시 넘겨야 하는 필수 인자",
       "함수 설치에 필요한 운영체제 최소 사양"
     ],
     "answer": 1,
@@ -126,7 +126,7 @@ window.QUIZ_POOL = [
     "choices": [
       "반드시 전달해야 하며 생략 시 문법 오류가 난다",
       "생략 가능하며 생략하면 자동으로 true가 적용된다",
-      "문자열만 전달할 수 있으며 기본값은 false이다",
+      "시스템 동작상 문자열만 전달할 수 있으며 기본값은 false이다",
       "구버전 전용 인자이므로 현재 버전에서는 무시된다"
     ],
     "answer": 1,
@@ -223,6 +223,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "mutates in place(제자리에서 원본 수정 = 부수 효과 있음) + not thread-safe(스레드 안전하지 않음)이므로 동기화나 복사가 필수입니다!",
     "explanationHtml": "<code>mutate in place</code>는 입력 버퍼를 직접 덮어쓰는 부수 효과를 뜻하며, <code>not thread-safe</code>이므로 멀티스레드 공유 시 락(동기화) 또는 복사본 전달이 필요합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "API 문서의 <code>Parameters</code> 섹션이 설명하는 것은?",
+    "choices": [
+      "시스템 동작상 발생 가능한 예외 목록",
+      "함수·엔드포인트의 입력 인자 목록",
+      "하위 호환성 경고",
+      "라이선스 정보"
+    ],
+    "answer": 1,
+    "okMsg": "Parameters = 입력 인자입니다.",
+    "explanationHtml": "Parameters = 입력 인자입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "API 문서의 <code>Returns</code> 섹션이 설명하는 것은?",
+    "choices": [
+      "깃 커밋 규칙",
+      "정상 실행 시 반환되는 값과 타입",
+      "설치 전 사전 요구사항",
+      "에러 스택트레이스"
+    ],
+    "answer": 1,
+    "okMsg": "Returns = 반환값입니다.",
+    "explanationHtml": "Returns = 반환값입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "파이썬 API 문서에서 Java의 <code>Throws</code>에 해당하는 섹션 이름은?",
+    "choices": [
+      "Raises",
+      "Skips",
+      "Drops",
+      "Pushes"
+    ],
+    "answer": 0,
+    "okMsg": "파이썬은 Raises, Java/JS는 Throws를 씁니다.",
+    "explanationHtml": "파이썬은 Raises, Java/JS는 Throws를 씁니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>optional, default: 30</code>의 뜻은?",
+    "choices": [
+      "30초 후 삭제된다",
+      "최대 30번만 호출 가능하다",
+      "실무 문서 기준 필수 입력이며 30은 입력 불가다",
+      "생략 가능하며 생략 시 기본값 30이 적용된다"
+    ],
+    "answer": 3,
+    "okMsg": "optional + default 값의 의미입니다.",
+    "explanationHtml": "optional + default 값의 의미입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>required</code> 인자를 생략하고 호출하면?",
+    "choices": [
+      "경고 없이 무시된다",
+      "함수가 조용히 성공한다",
+      "에러(예외)가 발생하거나 호출이 거절된다",
+      "시스템 동작상 기본값 0이 자동으로 들어간다"
+    ],
+    "answer": 2,
+    "okMsg": "required는 필수 인자입니다.",
+    "explanationHtml": "required는 필수 인자입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>pure function</code>의 특징은?",
+    "choices": [
+      "호출할 때마다 전역 변수를 바꾼다",
+      "항상 랜덤 값을 반환한다",
+      "부수 효과(side effects)가 없고 같은 입력에 항상 같은 출력",
+      "파일을 디스크에 덮어쓴다"
+    ],
+    "answer": 2,
+    "okMsg": "순수 함수는 no side effects입니다.",
+    "explanationHtml": "순수 함수는 no side effects입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>silently ignores invalid keys</code>의 뜻은?",
+    "choices": [
+      "무효 키를 자동으로 수정해 저장한다",
+      "예외를 던지지 않고 조용히 무효 키를 무시한다",
+      "표준 스펙상 즉시 치명적 에러를 던져 서버를 끈다",
+      "경고음을 울리며 관리자 메일을 보낸다"
+    ],
+    "answer": 1,
+    "okMsg": "silently = 에러/경고 없이 조용히입니다.",
+    "explanationHtml": "silently = 에러/경고 없이 조용히입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>by default</code>의 뜻은?",
+    "choices": [
+      "실무 문서 기준 관리자 권한이 있을 때만",
+      "오류가 났을 때만",
+      "구버전에서만",
+      "별도 지정이 없을 때 기본 설정으로"
+    ],
+    "answer": 3,
+    "okMsg": "by default = 기본적으로입니다.",
+    "explanationHtml": "by default = 기본적으로입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>deprecated; use fetchV2() instead</code>의 뜻은?",
+    "choices": [
+      "두 함수를 동시에 호출해야 한다",
+      "최신 권장 함수이다",
+      "폐기 예정이니 대신 fetchV2()를 사용하라",
+      "fetchV2()가 삭제되었으니 이 함수를 쓰라"
+    ],
+    "answer": 2,
+    "okMsg": "deprecated + use X instead 패턴입니다.",
+    "explanationHtml": "deprecated + use X instead 패턴입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "<code>backward compatible</code>의 뜻은?",
+    "choices": [
+      "이전 버전 코드와 호환이 유지된다",
+      "호환성 검사를 생략한다",
+      "일반적으로 이전 버전 코드가 모두 깨진다",
+      "미래 버전에서만 실행된다"
+    ],
+    "answer": 0,
+    "okMsg": "backward compatible = 하위 호환 유지입니다.",
+    "explanationHtml": "backward compatible = 하위 호환 유지입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "Semantic Versioning(<code>MAJOR.MINOR.PATCH</code>)에서 <code>Breaking change</code>가 있으면 올라가는 자리는?",
+    "choices": [
+      "MAJOR (예: 1.4.2 → 2.0.0)",
+      "MINOR (예: 1.4.2 → 1.5.0)",
+      "버전이 올라가지 않는다",
+      "PATCH (예: 1.4.2 → 1.4.3)"
+    ],
+    "answer": 0,
+    "okMsg": "하위 호환이 깨지면 MAJOR 버전을 올립니다.",
+    "explanationHtml": "하위 호환이 깨지면 MAJOR 버전을 올립니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>Mutates the input array in place.</code>가 뜻하는 부수 효과는?",
+    "choices": [
+      "원본 배열을 건드리지 않고 복사본을 만든다",
+      "새 배열을 반환하지 않고 전달받은 원본 배열 자체를 직접 수정한다",
+      "배열의 길이를 읽기 전용으로 잠근다",
+      "배열을 JSON 문자열로 바꾼다"
+    ],
+    "answer": 1,
+    "okMsg": "mutate in place = 제자리에서 원본 직접 수정입니다.",
+    "explanationHtml": "mutate in place = 제자리에서 원본 직접 수정입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>Returns null if not found; never throws.</code>를 호출하는 올바른 코드는?",
+    "choices": [
+      "try-catch만 쓰고 null 체크는 안 한다",
+      "무조건 객체가 있다고 가정하고 바로 접근한다",
+      "예외가 날 때까지 무한 루프를 돈다",
+      "반환값이 null인지 if문으로 확인한다"
+    ],
+    "answer": 3,
+    "okMsg": "never throws이고 null을 반환하므로 null 체크가 필수입니다.",
+    "explanationHtml": "never throws이고 null을 반환하므로 null 체크가 필수입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>Throws RateLimitError when exceeding 100 req/min.</code>에서 분당 120건 호출 시 결과는?",
+    "choices": [
+      "일반적으로 100건만 처리하고 나머지는 내일 보낸다",
+      "조용히 null을 반환한다",
+      "RateLimitError 예외가 발생한다",
+      "기본값이 120으로 자동 증가한다"
+    ],
+    "answer": 2,
+    "okMsg": "exceeding 100 시 RateLimitError를 던집니다.",
+    "explanationHtml": "exceeding 100 시 RateLimitError를 던집니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "API 문서의 <code>Note</code>와 <code>Warning</code>의 차이로 옳은 것은?",
+    "choices": [
+      "Warning은 단순 오타 안내다",
+      "Note가 Warning보다 훨씬 치명적이다",
+      "둘 다 선택 인자 목록이다",
+      "Note는 일반 참고·세부 특성, Warning은 데이터 손실·호환성 파괴 등 위험 경고"
+    ],
+    "answer": 3,
+    "okMsg": "Warning은 반드시 주의해야 할 위험 경고입니다.",
+    "explanationHtml": "Warning은 반드시 주의해야 할 위험 경고입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>Thread-safe: No</code>라고 적힌 API 객체를 멀티스레드에서 쓸 때 필요한 조치는?",
+    "choices": [
+      "단일 변수명을 복수형으로 바꾼다",
+      "락(동기화)으로 보호하거나 스레드마다 별도 인스턴스를 만든다",
+      "타임아웃을 0으로 설정한다",
+      "아무 조치 없이 모든 스레드가 공유한다"
+    ],
+    "answer": 1,
+    "okMsg": "not thread-safe 객체는 동기화나 격리가 필수입니다.",
+    "explanationHtml": "not thread-safe 객체는 동기화나 격리가 필수입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>Breaking change in v3: timeout is now in milliseconds (was seconds in v2).</code>를 안 읽고 <code>timeout=5</code>를 그대로 두면?",
+    "choices": [
+      "5000초로 동작해 무한 대기한다",
+      "하위 호환이 자동 적용되어 5초로 동작한다",
+      "5초가 아니라 5밀리초로 동작해 모든 요청이 즉시 타임아웃된다",
+      "컴파일 에러로 빌드가 중단된다"
+    ],
+    "answer": 2,
+    "okMsg": "단위가 초에서 밀리초로 바뀐 대표적 Breaking change입니다.",
+    "explanationHtml": "단위가 초에서 밀리초로 바뀐 대표적 Breaking change입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>This method is idempotent, pure, and thread-safe.</code>가 보장하는 성질이 <strong>아닌</strong> 것은?",
+    "choices": [
+      "여러 스레드가 동시에 호출해도 안전하다",
+      "외부 상태를 변경하지 않는다",
+      "호출할 때마다 전역 카운터를 1씩 영구 증가시킨다",
+      "여러 번 호출해도 결과가 같다"
+    ],
+    "answer": 2,
+    "okMsg": "pure function은 전역 상태를 변경하지 않습니다.",
+    "explanationHtml": "pure function은 전역 상태를 변경하지 않습니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>Parameters: limit (int, optional, default: 20, max: 100). Throws ValueError if limit > 100.</code>에서 <code>limit=150</code>을 넘기면?",
+    "choices": [
+      "150개가 모두 정상 반환된다",
+      "ValueError 예외가 발생한다",
+      "자동으로 100으로 잘려서 실행된다",
+      "기본값 20이 대신 적용된다"
+    ],
+    "answer": 1,
+    "okMsg": "Throws ValueError if limit > 100 명세 때문입니다.",
+    "explanationHtml": "Throws ValueError if limit > 100 명세 때문입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>Deprecated in v2.1; will be removed in v3.0.</code>를 본 팀의 가장 올바른 대응은?",
+    "choices": [
+      "경고 로그만 필터링해 숨긴다",
+      "v3.0 업그레이드 전에 대체 API로 마이그레이션하고 테스트한다",
+      "실무 문서 기준 v2.1에서 이미 삭제되었으므로 즉시 서버를 내린다",
+      "v3.0에서도 계속 지원되므로 무시한다"
+    ],
+    "answer": 1,
+    "okMsg": "v3.0 삭제 예정이므로 사전에 마이그레이션해야 합니다.",
+    "explanationHtml": "v3.0 삭제 예정이므로 사전에 마이그레이션해야 합니다."
   }
 ];
   </script>

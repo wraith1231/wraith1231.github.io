@@ -106,7 +106,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -256,6 +256,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "∂L/∂w = (0.2 - 1)×2 = -1.6 → Δw = -0.5×(-1.6) = +0.8!",
     "explanationHtml": "기울기는 <code>(0.2 - 1) × 2 = -1.6</code>이고 경사 하강법 갱신량 <code>Δw = -η·(∂L/∂w) = -0.5 × (-1.6) = +0.8</code>입니다. 예측이 정답보다 작았으므로 가중치를 키웁니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 3x + (-12)</code>에 <code>x = 4</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "1",
+      "0.25",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "z = 3(4) + (-12) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 9x + (-18)</code>에 <code>x = 2</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "0.25",
+      "0.5",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "z = 9(2) + (-18) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -28</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "정확히 -1",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 2,
+    "okMsg": "z = -28이면 e^(-z) → ∞이므로 σ(-28) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -17</code>일 때 출력값은?",
+    "choices": [
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 -1",
+      "정확히 0.5"
+    ],
+    "answer": 1,
+    "okMsg": "z = -17이면 e^(-z) → ∞이므로 σ(-17) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -14</code>일 때 출력값은?",
+    "choices": [
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 -1",
+      "정확히 0.5"
+    ],
+    "answer": 0,
+    "okMsg": "z = -14이면 e^(-z) → ∞이므로 σ(-14) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 8x + (-64)</code>에 <code>x = 8</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "1",
+      "0.5",
+      "0",
+      "0.25"
+    ],
+    "answer": 1,
+    "okMsg": "z = 8(8) + (-64) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 11</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "11보다 큰 값",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 11이면 e^(-11) ≈ 0이므로 σ(11) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 38</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "1에 매우 가까운 값",
+      "38보다 큰 값",
+      "0에 매우 가까운 값"
+    ],
+    "answer": 1,
+    "okMsg": "z = 38이면 e^(-38) ≈ 0이므로 σ(38) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -26</code>일 때 출력값은?",
+    "choices": [
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 0.5",
+      "정확히 -1"
+    ],
+    "answer": 0,
+    "okMsg": "z = -26이면 e^(-z) → ∞이므로 σ(-26) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -30</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 -1"
+    ],
+    "answer": 2,
+    "okMsg": "z = -30이면 e^(-z) → ∞이므로 σ(-30) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 5x + (-15)</code>에 <code>x = 3</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "1",
+      "0.25",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "z = 5(3) + (-15) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 35</code>일 때 출력값은?",
+    "choices": [
+      "35보다 큰 값",
+      "0에 매우 가까운 값",
+      "정확히 0.5",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 35이면 e^(-35) ≈ 0이므로 σ(35) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -24</code>일 때 출력값은?",
+    "choices": [
+      "정확히 -1",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 0.5"
+    ],
+    "answer": 1,
+    "okMsg": "z = -24이면 e^(-z) → ∞이므로 σ(-24) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 23</code>일 때 출력값은?",
+    "choices": [
+      "23보다 큰 값",
+      "정확히 0.5",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 23이면 e^(-23) ≈ 0이므로 σ(23) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -38</code>일 때 출력값은?",
+    "choices": [
+      "정확히 -1",
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 0.5"
+    ],
+    "answer": 2,
+    "okMsg": "z = -38이면 e^(-z) → ∞이므로 σ(-38) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.3</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.09",
+      "0.3",
+      "0.21",
+      "0.7"
+    ],
+    "answer": 2,
+    "okMsg": "0.3 × (1 - 0.3) = 0.21!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.25</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.75",
+      "0.188",
+      "0.062",
+      "0.25"
+    ],
+    "answer": 1,
+    "okMsg": "0.25 × (1 - 0.25) = 0.188!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.188</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.75</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.25",
+      "0.75",
+      "0.188",
+      "0.562"
+    ],
+    "answer": 2,
+    "okMsg": "0.75 × (1 - 0.75) = 0.188!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.188</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.6</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.36",
+      "0.4",
+      "0.24",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "0.6 × (1 - 0.6) = 0.24!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.24</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.7</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.3",
+      "0.21",
+      "0.7",
+      "0.49"
+    ],
+    "answer": 1,
+    "okMsg": "0.7 × (1 - 0.7) = 0.21!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.5</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.75",
+      "0.25",
+      "0.5",
+      "1.25"
+    ],
+    "answer": 1,
+    "okMsg": "0.5 × (1 - 0.5) = 0.25!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.25</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.38</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.625",
+      "0.375",
+      "0.234",
+      "0.141"
+    ],
+    "answer": 2,
+    "okMsg": "0.38 × (1 - 0.38) = 0.234!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.234</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.4</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.16",
+      "0.4",
+      "0.24",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "0.4 × (1 - 0.4) = 0.24!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.24</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.9</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.09",
+      "0.81",
+      "0.9",
+      "0.1"
+    ],
+    "answer": 0,
+    "okMsg": "0.9 × (1 - 0.9) = 0.09!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.09</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 0</code>인데 모델이 양성 확률 <code>p = 127/128</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "7",
+      "128",
+      "6",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/128에 -log₂를 취하면 7!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>7</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/128</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "128",
+      "7",
+      "6",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/128에 -log₂를 취하면 7!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>7</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/512</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "9",
+      "512",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/512에 -log₂를 취하면 9!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>9</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/2</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/2에 -log₂를 취하면 1!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>1</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/1024</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "10",
+      "11",
+      "1024",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/1024에 -log₂를 취하면 10!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>10</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 0</code>인데 모델이 양성 확률 <code>p = 3/4</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/4에 -log₂를 취하면 2!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>2</code>가 됩니다."
   }
 ];
   </script>

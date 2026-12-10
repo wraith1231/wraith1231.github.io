@@ -130,6 +130,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>f(g(x)) = 3((x - 2)/3) + 2 = x</code>이고 <code>g(f(x)) = ((3x + 2) - 2)/3 = x</code>이므로 둘 다 항등함수 <code>x</code>입니다."
   },
   {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 4</code>에 대해 <code>f(10)</code>의 반환값은?",
+    "choices": [
+      "56",
+      "64",
+      "50",
+      "62"
+    ],
+    "answer": 0,
+    "okMsg": "6×10 - 4 = 56!",
+    "explanationHtml": "<code>x = 10</code>를 대입하면 <code>6×10 - 4 = 56</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 7</code>에 대해 <code>f(2)</code>의 반환값은?",
+    "choices": [
+      "11",
+      "5",
+      "-1",
+      "19"
+    ],
+    "answer": 1,
+    "okMsg": "6×2 - 7 = 5!",
+    "explanationHtml": "<code>x = 2</code>를 대입하면 <code>6×2 - 7 = 5</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 9 * x - 15</code>에 대해 <code>f(7)</code>의 반환값은?",
+    "choices": [
+      "78",
+      "39",
+      "57",
+      "48"
+    ],
+    "answer": 3,
+    "okMsg": "9×7 - 15 = 48!",
+    "explanationHtml": "<code>x = 7</code>를 대입하면 <code>9×7 - 15 = 48</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 2</code>에 대해 <code>f(6)</code>의 반환값은?",
+    "choices": [
+      "34",
+      "40",
+      "38",
+      "28"
+    ],
+    "answer": 0,
+    "okMsg": "6×6 - 2 = 34!",
+    "explanationHtml": "<code>x = 6</code>를 대입하면 <code>6×6 - 2 = 34</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 3 * x - 6</code>에 대해 <code>f(4)</code>의 반환값은?",
+    "choices": [
+      "18",
+      "9",
+      "6",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "3×4 - 6 = 6!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>3×4 - 6 = 6</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 5 * x - 13</code>에 대해 <code>f(7)</code>의 반환값은?",
+    "choices": [
+      "22",
+      "17",
+      "27",
+      "48"
+    ],
+    "answer": 0,
+    "okMsg": "5×7 - 13 = 22!",
+    "explanationHtml": "<code>x = 7</code>를 대입하면 <code>5×7 - 13 = 22</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 13</code>에 대해 <code>f(4)</code>의 반환값은?",
+    "choices": [
+      "17",
+      "11",
+      "37",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "6×4 - 13 = 11!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>6×4 - 13 = 11</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 2 * x - 4</code>에 대해 <code>f(2)</code>의 반환값은?",
+    "choices": [
+      "8",
+      "2",
+      "-2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "2×2 - 4 = 0!",
+    "explanationHtml": "<code>x = 2</code>를 대입하면 <code>2×2 - 4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 12</code>에 대해 <code>f(12)</code>의 반환값은?",
+    "choices": [
+      "66",
+      "54",
+      "60",
+      "84"
+    ],
+    "answer": 2,
+    "okMsg": "6×12 - 12 = 60!",
+    "explanationHtml": "<code>x = 12</code>를 대입하면 <code>6×12 - 12 = 60</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 6 * x - 7</code>에 대해 <code>f(11)</code>의 반환값은?",
+    "choices": [
+      "59",
+      "73",
+      "53",
+      "65"
+    ],
+    "answer": 0,
+    "okMsg": "6×11 - 7 = 59!",
+    "explanationHtml": "<code>x = 11</code>를 대입하면 <code>6×11 - 7 = 59</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 9 * x - 2</code>에 대해 <code>f(5)</code>의 반환값은?",
+    "choices": [
+      "34",
+      "52",
+      "43",
+      "47"
+    ],
+    "answer": 2,
+    "okMsg": "9×5 - 2 = 43!",
+    "explanationHtml": "<code>x = 5</code>를 대입하면 <code>9×5 - 2 = 43</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 7 * x - 15</code>에 대해 <code>f(7)</code>의 반환값은?",
+    "choices": [
+      "34",
+      "27",
+      "41",
+      "64"
+    ],
+    "answer": 0,
+    "okMsg": "7×7 - 15 = 34!",
+    "explanationHtml": "<code>x = 7</code>를 대입하면 <code>7×7 - 15 = 34</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 5 * x - 9</code>에 대해 <code>f(4)</code>의 반환값은?",
+    "choices": [
+      "6",
+      "11",
+      "16",
+      "29"
+    ],
+    "answer": 1,
+    "okMsg": "5×4 - 9 = 11!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>5×4 - 9 = 11</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 4 * x - 1</code>에 대해 <code>f(8)</code>의 반환값은?",
+    "choices": [
+      "27",
+      "35",
+      "31",
+      "33"
+    ],
+    "answer": 2,
+    "okMsg": "4×8 - 1 = 31!",
+    "explanationHtml": "<code>x = 8</code>를 대입하면 <code>4×8 - 1 = 31</code>입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "파이썬 함수 <code>def f(x): return 3 * x - 10</code>에 대해 <code>f(9)</code>의 반환값은?",
+    "choices": [
+      "37",
+      "14",
+      "20",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "3×9 - 10 = 17!",
+    "explanationHtml": "<code>x = 9</code>를 대입하면 <code>3×9 - 10 = 17</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 3x + 5</code>, <code>g(x) = x - 6</code>일 때 합성함수 <code>f(g(3))</code>의 값은?",
+    "choices": [
+      "32",
+      "-1",
+      "-4",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "g(3) = -3 → f(-3) = 3×-3 + 5 = -4!",
+    "explanationHtml": "안쪽 함수 <code>g(3) = -3</code>를 먼저 계산한 뒤 <code>f(-3) = -4</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 2x + 1</code>, <code>g(x) = x - 5</code>일 때 합성함수 <code>f(g(2))</code>의 값은?",
+    "choices": [
+      "0",
+      "-3",
+      "15",
+      "-5"
+    ],
+    "answer": 3,
+    "okMsg": "g(2) = -3 → f(-3) = 2×-3 + 1 = -5!",
+    "explanationHtml": "안쪽 함수 <code>g(2) = -3</code>를 먼저 계산한 뒤 <code>f(-3) = -5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 5x + 7</code>, <code>g(x) = x - 1</code>일 때 합성함수 <code>f(g(5))</code>의 값은?",
+    "choices": [
+      "32",
+      "37",
+      "27",
+      "31"
+    ],
+    "answer": 2,
+    "okMsg": "g(5) = 4 → f(4) = 5×4 + 7 = 27!",
+    "explanationHtml": "안쪽 함수 <code>g(5) = 4</code>를 먼저 계산한 뒤 <code>f(4) = 27</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 4x + 1</code>, <code>g(x) = x - 2</code>일 때 합성함수 <code>f(g(6))</code>의 값은?",
+    "choices": [
+      "21",
+      "23",
+      "33",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "g(6) = 4 → f(4) = 4×4 + 1 = 17!",
+    "explanationHtml": "안쪽 함수 <code>g(6) = 4</code>를 먼저 계산한 뒤 <code>f(4) = 17</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 2x + 7</code>, <code>g(x) = x - 5</code>일 때 합성함수 <code>f(g(7))</code>의 값은?",
+    "choices": [
+      "31",
+      "13",
+      "11",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "g(7) = 2 → f(2) = 2×2 + 7 = 11!",
+    "explanationHtml": "안쪽 함수 <code>g(7) = 2</code>를 먼저 계산한 뒤 <code>f(2) = 11</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 2x + 2</code>, <code>g(x) = x - 6</code>일 때 합성함수 <code>f(g(4))</code>의 값은?",
+    "choices": [
+      "0",
+      "22",
+      "4",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "g(4) = -2 → f(-2) = 2×-2 + 2 = -2!",
+    "explanationHtml": "안쪽 함수 <code>g(4) = -2</code>를 먼저 계산한 뒤 <code>f(-2) = -2</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 4x + 1</code>, <code>g(x) = x - 1</code>일 때 합성함수 <code>f(g(4))</code>의 값은?",
+    "choices": [
+      "17",
+      "21",
+      "16",
+      "13"
+    ],
+    "answer": 3,
+    "okMsg": "g(4) = 3 → f(3) = 4×3 + 1 = 13!",
+    "explanationHtml": "안쪽 함수 <code>g(4) = 3</code>를 먼저 계산한 뒤 <code>f(3) = 13</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 5x + 1</code>, <code>g(x) = x - 4</code>일 때 합성함수 <code>f(g(5))</code>의 값은?",
+    "choices": [
+      "46",
+      "22",
+      "6",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "g(5) = 1 → f(1) = 5×1 + 1 = 6!",
+    "explanationHtml": "안쪽 함수 <code>g(5) = 1</code>를 먼저 계산한 뒤 <code>f(1) = 6</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>f(x) = 3x + 5</code>, <code>g(x) = x - 6</code>일 때 합성함수 <code>f(g(6))</code>의 값은?",
+    "choices": [
+      "41",
+      "8",
+      "5",
+      "17"
+    ],
+    "answer": 2,
+    "okMsg": "g(6) = 0 → f(0) = 3×0 + 5 = 5!",
+    "explanationHtml": "안쪽 함수 <code>g(6) = 0</code>를 먼저 계산한 뒤 <code>f(0) = 5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (4x + 3, 4y - 3)</code>의 출력이 <code>(27, 9)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(6, 3)",
+      "(6, 4)",
+      "(9, 0)",
+      "(7, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "역변환 ((tx-3)/4, (ty+3)/4) = (6, 3)!",
+    "explanationHtml": "<code>4x + 3 = 27</code>에서 <code>x = 6</code>, <code>4y - 3 = 9</code>에서 <code>y = 3</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (2x + 4, 2y - 7)</code>의 출력이 <code>(10, 3)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(4, 5)",
+      "(7, -2)",
+      "(3, 5)",
+      "(3, 6)"
+    ],
+    "answer": 2,
+    "okMsg": "역변환 ((tx-4)/2, (ty+7)/2) = (3, 5)!",
+    "explanationHtml": "<code>2x + 4 = 10</code>에서 <code>x = 3</code>, <code>2y - 7 = 3</code>에서 <code>y = 5</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (3x + 3, 3y - 5)</code>의 출력이 <code>(21, -2)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(7, 1)",
+      "(6, 1)",
+      "(9, -4)",
+      "(6, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "역변환 ((tx-3)/3, (ty+5)/3) = (6, 1)!",
+    "explanationHtml": "<code>3x + 3 = 21</code>에서 <code>x = 6</code>, <code>3y - 5 = -2</code>에서 <code>y = 1</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (4x + 9, 4y - 3)</code>의 출력이 <code>(21, 13)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(3, 4)",
+      "(4, 4)",
+      "(3, 5)",
+      "(12, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "역변환 ((tx-9)/4, (ty+3)/4) = (3, 4)!",
+    "explanationHtml": "<code>4x + 9 = 21</code>에서 <code>x = 3</code>, <code>4y - 3 = 13</code>에서 <code>y = 4</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (3x + 8, 3y - 2)</code>의 출력이 <code>(14, 16)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(10, 4)",
+      "(2, 6)",
+      "(3, 6)",
+      "(2, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "역변환 ((tx-8)/3, (ty+2)/3) = (2, 6)!",
+    "explanationHtml": "<code>3x + 8 = 14</code>에서 <code>x = 2</code>, <code>3y - 2 = 16</code>에서 <code>y = 6</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "변환 <code>T(x, y) = (4x + 3, 4y - 8)</code>의 출력이 <code>(27, 16)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(7, 6)",
+      "(6, 7)",
+      "(6, 6)",
+      "(9, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "역변환 ((tx-3)/4, (ty+8)/4) = (6, 6)!",
+    "explanationHtml": "<code>4x + 3 = 27</code>에서 <code>x = 6</code>, <code>4y - 8 = 16</code>에서 <code>y = 6</code>입니다."
+  },
+  {
     "source": "EP.02 하",
     "stemHtml": "2차원 벡터 <code>u = (2, 6)</code>와 <code>v = (4, -2)</code>의 합 <code>u + v</code>는?",
     "choices": [
@@ -258,6 +648,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "2x - y = 4, -x + 3y = 3을 연립하면 x = 3, y = 2!",
     "explanationHtml": "성분별로 세우면 <code>2x - y = 4</code>, <code>-x + 3y = 3</code>입니다. 둘째 식의 2배를 더하면 <code>5y = 10</code> → <code>y = 2, x = 3</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, 5)</code>와 <code>v = (-5, 1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(5, 6)",
+      "(5, 4)",
+      "(-5, 6)",
+      "(-5, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (0+-5, 5+1) = (-5, 6)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-5, 6)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (6, 4)</code>와 <code>v = (5, 3)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(11, 7)",
+      "(11, 1)",
+      "(1, 1)",
+      "(1, 7)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (6+5, 4+3) = (11, 7)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(11, 7)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-6, 2)</code>와 <code>v = (-6, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(0, -2)",
+      "(0, 6)",
+      "(-12, -2)",
+      "(-12, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈: (-6+-6, 2+4) = (-12, 6)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-12, 6)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (6, 6)</code>와 <code>v = (8, -6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(14, 12)",
+      "(14, 0)",
+      "(-2, 0)",
+      "(-2, 12)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (6+8, 6+-6) = (14, 0)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(14, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-3, 3)</code>와 <code>v = (5, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(2, 5)",
+      "(-8, 5)",
+      "(2, 1)",
+      "(-8, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (-3+5, 3+-2) = (2, 1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(2, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (3, 3)</code>와 <code>v = (8, 7)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-5, 10)",
+      "(11, 10)",
+      "(-5, -4)",
+      "(11, -4)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (3+8, 3+7) = (11, 10)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(11, 10)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, -6)</code>와 <code>v = (2, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-2, -1)",
+      "(2, -11)",
+      "(2, -1)",
+      "(-2, -11)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (0+2, -6+-5) = (2, -11)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(2, -11)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (7, -4)</code>와 <code>v = (0, 3)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(3, 3)",
+      "(7, -7)",
+      "(7, -1)",
+      "(7, -1) ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (7+0, -4+3) = (7, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(7, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (8, 5)</code>와 <code>v = (-1, -6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(9, -1)",
+      "(7, -1)",
+      "(9, 11)",
+      "(7, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (8+-1, 5+-6) = (7, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(7, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (2, -2)</code>와 <code>v = (4, -1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(6, -1)",
+      "(6, -3)",
+      "(-2, -3)",
+      "(-2, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (2+4, -2+-1) = (6, -3)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(6, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-1, 6)</code>와 <code>v = (4, -1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-5, 5)",
+      "(3, 5)",
+      "(-5, 7)",
+      "(3, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (-1+4, 6+-1) = (3, 5)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(3, 5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (0, 5)</code>와 <code>v = (0, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(5, 4)",
+      "(0, 9)",
+      "(0, 9) ± 1",
+      "(0, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (0+0, 5+4) = (0, 9)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(0, 9)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (-5, 5)</code>와 <code>v = (-3, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-8, 0)",
+      "(-2, 10)",
+      "(-8, 10)",
+      "(-2, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (-5+-3, 5+-5) = (-8, 0)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-8, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (5, -3)</code>와 <code>v = (5, 2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(0, -1)",
+      "(0, -5)",
+      "(10, -1)",
+      "(10, -5)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈: (5+5, -3+2) = (10, -1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(10, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2D 벡터 <code>u = (5, -1)</code>와 <code>v = (-6, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-1, -3)",
+      "(11, -3)",
+      "(11, 1)",
+      "(-1, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈: (5+-6, -1+-2) = (-1, -3)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(-1, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-12, 16)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "23",
+      "60",
+      "13",
+      "84"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(-12² + 16²) = 20, 따라서 |3v| = 3×20 = 60!",
+    "explanationHtml": "벡터 크기 <code>|v| = 20</code>에 스칼라 배수 <code>3</code>를 곱해 <code>60</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (7, 24)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "62",
+      "50",
+      "35",
+      "27"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(7² + 24²) = 25, 따라서 |2v| = 2×25 = 50!",
+    "explanationHtml": "벡터 크기 <code>|v| = 25</code>에 스칼라 배수 <code>2</code>를 곱해 <code>50</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (6, -8)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "42",
+      "13",
+      "30",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(6² + -8²) = 10, 따라서 |3v| = 3×10 = 30!",
+    "explanationHtml": "벡터 크기 <code>|v| = 10</code>에 스칼라 배수 <code>3</code>를 곱해 <code>30</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (3, -4)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "4",
+      "15",
+      "21",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(3² + -4²) = 5, 따라서 |3v| = 3×5 = 15!",
+    "explanationHtml": "벡터 크기 <code>|v| = 5</code>에 스칼라 배수 <code>3</code>를 곱해 <code>15</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (12, -16)</code>에 스칼라 <code>1</code>를 곱한 벡터 <code>1v</code>의 크기(길이)는?",
+    "choices": [
+      "5",
+      "21",
+      "28",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "|v| = √(12² + -16²) = 20, 따라서 |1v| = 1×20 = 20!",
+    "explanationHtml": "벡터 크기 <code>|v| = 20</code>에 스칼라 배수 <code>1</code>를 곱해 <code>20</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (5, 12)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "39",
+      "26",
+      "34",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "|v| = √(5² + 12²) = 13, 따라서 |2v| = 2×13 = 26!",
+    "explanationHtml": "벡터 크기 <code>|v| = 13</code>에 스칼라 배수 <code>2</code>를 곱해 <code>26</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-7, 24)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "28",
+      "93",
+      "75",
+      "52"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(-7² + 24²) = 25, 따라서 |3v| = 3×25 = 75!",
+    "explanationHtml": "벡터 크기 <code>|v| = 25</code>에 스칼라 배수 <code>3</code>를 곱해 <code>75</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (3, 4)</code>에 스칼라 <code>3</code>를 곱한 벡터 <code>3v</code>의 크기(길이)는?",
+    "choices": [
+      "4",
+      "8",
+      "15",
+      "21"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(3² + 4²) = 5, 따라서 |3v| = 3×5 = 15!",
+    "explanationHtml": "벡터 크기 <code>|v| = 5</code>에 스칼라 배수 <code>3</code>를 곱해 <code>15</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "2D 벡터 <code>v = (-9, 12)</code>에 스칼라 <code>2</code>를 곱한 벡터 <code>2v</code>의 크기(길이)는?",
+    "choices": [
+      "42",
+      "17",
+      "30",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "|v| = √(-9² + 12²) = 15, 따라서 |2v| = 2×15 = 30!",
+    "explanationHtml": "벡터 크기 <code>|v| = 15</code>에 스칼라 배수 <code>2</code>를 곱해 <code>30</code>가 됩니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (2, -2)</code>, <code>v = (-5, 4)</code>일 때 선형결합 <code>4u - 3v</code>의 성분은?",
+    "choices": [
+      "(23, -21)",
+      "(-7, 4)",
+      "(24, -20)",
+      "(23, -20)"
+    ],
+    "answer": 3,
+    "okMsg": "(4×2 - 3×-5, 4×-2 - 3×4) = (23, -20)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(23, -20)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (4, 3)</code>, <code>v = (1, 1)</code>일 때 선형결합 <code>2u - 3v</code>의 성분은?",
+    "choices": [
+      "(11, 9)",
+      "(6, 3)",
+      "(5, 2)",
+      "(5, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "(2×4 - 3×1, 2×3 - 3×1) = (5, 3)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(5, 3)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-1, -4)</code>, <code>v = (1, 4)</code>일 때 선형결합 <code>2u - 3v</code>의 성분은?",
+    "choices": [
+      "(1, 4)",
+      "(-4, -20)",
+      "(-5, -20)",
+      "(-5, -21)"
+    ],
+    "answer": 2,
+    "okMsg": "(2×-1 - 3×1, 2×-4 - 3×4) = (-5, -20)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-5, -20)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-3, 5)</code>, <code>v = (2, 4)</code>일 때 선형결합 <code>3u - 4v</code>의 성분은?",
+    "choices": [
+      "(-17, -2)",
+      "(-16, -1)",
+      "(-17, -1)",
+      "(-1, 31)"
+    ],
+    "answer": 2,
+    "okMsg": "(3×-3 - 4×2, 3×5 - 4×4) = (-17, -1)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-17, -1)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-3, 4)</code>, <code>v = (2, -1)</code>일 때 선형결합 <code>3u - 4v</code>의 성분은?",
+    "choices": [
+      "(-16, 16)",
+      "(-17, 16)",
+      "(-17, 15)",
+      "(-1, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "(3×-3 - 4×2, 3×4 - 4×-1) = (-17, 16)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-17, 16)</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "<code>u = (-5, -1)</code>, <code>v = (3, 2)</code>일 때 선형결합 <code>2u - 2v</code>의 성분은?",
+    "choices": [
+      "(-16, -6)",
+      "(-15, -6)",
+      "(-16, -7)",
+      "(-4, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×-5 - 2×3, 2×-1 - 2×2) = (-16, -6)!",
+    "explanationHtml": "각 벡터를 스칼라배한 뒤 성분별로 빼면 <code>(-16, -6)</code>입니다."
   },
   {
     "source": "EP.03 하",
@@ -390,6 +1170,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>atan2(y, x)</code>는 3·4사분면 각도를 음수로 반환합니다. <code>(-1, -1)</code>은 <code>-135°</code>이므로 <code>-3π/4</code>입니다."
   },
   {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (4, 90°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(4, 4)",
+      "(0, 4)",
+      "(0, -4)",
+      "(4, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "x = r cos θ = 0, y = r sin θ = 4!",
+    "explanationHtml": "<code>(4·cos 90°, 4·sin 90°) = (0, 4)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (4, 180°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(0, -4)",
+      "(4, 0)",
+      "(4, 4)",
+      "(-4, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "x = r cos θ = -4, y = r sin θ = 0!",
+    "explanationHtml": "<code>(4·cos 180°, 4·sin 180°) = (-4, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (2, 270°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(0, -2)",
+      "(0, 2)",
+      "(2, 2)",
+      "(-2, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "x = r cos θ = 0, y = r sin θ = -2!",
+    "explanationHtml": "<code>(2·cos 270°, 2·sin 270°) = (0, -2)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (8, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(-8, 0)",
+      "(8, 0)",
+      "(0, 8)",
+      "(8, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "x = r cos θ = 8, y = r sin θ = 0!",
+    "explanationHtml": "<code>(8·cos 0°, 8·sin 0°) = (8, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (5, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(5, 0)",
+      "(-5, 0)",
+      "(5, 5)",
+      "(0, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "x = r cos θ = 5, y = r sin θ = 0!",
+    "explanationHtml": "<code>(5·cos 0°, 5·sin 0°) = (5, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (9, 180°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(9, 0)",
+      "(0, -9)",
+      "(-9, 0)",
+      "(9, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "x = r cos θ = -9, y = r sin θ = 0!",
+    "explanationHtml": "<code>(9·cos 180°, 9·sin 180°) = (-9, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (12, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(0, 12)",
+      "(12, 0)",
+      "(-12, 0)",
+      "(12, 12)"
+    ],
+    "answer": 1,
+    "okMsg": "x = r cos θ = 12, y = r sin θ = 0!",
+    "explanationHtml": "<code>(12·cos 0°, 12·sin 0°) = (12, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (11, 180°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(11, 11)",
+      "(11, 0)",
+      "(0, -11)",
+      "(-11, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "x = r cos θ = -11, y = r sin θ = 0!",
+    "explanationHtml": "<code>(11·cos 180°, 11·sin 180°) = (-11, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (7, 90°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(7, 7)",
+      "(0, -7)",
+      "(7, 0)",
+      "(0, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "x = r cos θ = 0, y = r sin θ = 7!",
+    "explanationHtml": "<code>(7·cos 90°, 7·sin 90°) = (0, 7)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (4, 270°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(-4, 0)",
+      "(0, -4)",
+      "(4, 4)",
+      "(0, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "x = r cos θ = 0, y = r sin θ = -4!",
+    "explanationHtml": "<code>(4·cos 270°, 4·sin 270°) = (0, -4)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (11, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(11, 11)",
+      "(0, 11)",
+      "(-11, 0)",
+      "(11, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "x = r cos θ = 11, y = r sin θ = 0!",
+    "explanationHtml": "<code>(11·cos 0°, 11·sin 0°) = (11, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (6, 90°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(0, 6)",
+      "(6, 0)",
+      "(0, -6)",
+      "(6, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "x = r cos θ = 0, y = r sin θ = 6!",
+    "explanationHtml": "<code>(6·cos 90°, 6·sin 90°) = (0, 6)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (5, 180°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(5, 5)",
+      "(-5, 0)",
+      "(5, 0)",
+      "(0, -5)"
+    ],
+    "answer": 1,
+    "okMsg": "x = r cos θ = -5, y = r sin θ = 0!",
+    "explanationHtml": "<code>(5·cos 180°, 5·sin 180°) = (-5, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (2, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(2, 2)",
+      "(0, 2)",
+      "(-2, 0)",
+      "(2, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "x = r cos θ = 2, y = r sin θ = 0!",
+    "explanationHtml": "<code>(2·cos 0°, 2·sin 0°) = (2, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "극좌표 <code>(r, θ) = (6, 0°)</code>를 직교좌표 <code>(x, y)</code>로 변환한 값은?",
+    "choices": [
+      "(6, 0)",
+      "(0, 6)",
+      "(-6, 0)",
+      "(6, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "x = r cos θ = 6, y = r sin θ = 0!",
+    "explanationHtml": "<code>(6·cos 0°, 6·sin 0°) = (6, 0)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = -1, x = 1</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "-135° (-3π/4)",
+      "-45° (-π/4)",
+      "0° (0)",
+      "180° (π)"
+    ],
+    "answer": 1,
+    "okMsg": "점 (1, -1)의 사분면과 기울기를 반영하면 -45° (-π/4)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>-45° (-π/4)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = -8, x = 0</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "45° (π/4)",
+      "-90° (-π/2)",
+      "0° (0)",
+      "-45° (-π/4)"
+    ],
+    "answer": 1,
+    "okMsg": "점 (0, -8)의 사분면과 기울기를 반영하면 -90° (-π/2)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>-90° (-π/2)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = 1, x = 1</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "135° (3π/4)",
+      "-45° (-π/4)",
+      "90° (π/2)",
+      "45° (π/4)"
+    ],
+    "answer": 3,
+    "okMsg": "점 (1, 1)의 사분면과 기울기를 반영하면 45° (π/4)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>45° (π/4)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = 0, x = 4</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "-90° (-π/2)",
+      "0° (0)",
+      "-45° (-π/4)",
+      "45° (π/4)"
+    ],
+    "answer": 1,
+    "okMsg": "점 (4, 0)의 사분면과 기울기를 반영하면 0° (0)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>0° (0)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = 0, x = 12</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "90° (π/2)",
+      "180° (π)",
+      "0° (0)",
+      "45° (π/4)"
+    ],
+    "answer": 2,
+    "okMsg": "점 (12, 0)의 사분면과 기울기를 반영하면 0° (0)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>0° (0)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = 5, x = -5</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "0° (0)",
+      "-135° (-3π/4)",
+      "135° (3π/4)",
+      "45° (π/4)"
+    ],
+    "answer": 2,
+    "okMsg": "점 (-5, 5)의 사분면과 기울기를 반영하면 135° (3π/4)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>135° (3π/4)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = -20, x = 0</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "180° (π)",
+      "-135° (-3π/4)",
+      "135° (3π/4)",
+      "-90° (-π/2)"
+    ],
+    "answer": 3,
+    "okMsg": "점 (0, -20)의 사분면과 기울기를 반영하면 -90° (-π/2)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>-90° (-π/2)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = 2, x = -2</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "-90° (-π/2)",
+      "180° (π)",
+      "-45° (-π/4)",
+      "135° (3π/4)"
+    ],
+    "answer": 3,
+    "okMsg": "점 (-2, 2)의 사분면과 기울기를 반영하면 135° (3π/4)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>135° (3π/4)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "파이썬 <code>math.atan2(y, x)</code>에 <code>y = -4, x = 0</code>를 넣었을 때 반환되는 각도는?",
+    "choices": [
+      "-90° (-π/2)",
+      "-135° (-3π/4)",
+      "135° (3π/4)",
+      "-45° (-π/4)"
+    ],
+    "answer": 0,
+    "okMsg": "점 (0, -4)의 사분면과 기울기를 반영하면 -90° (-π/2)!",
+    "explanationHtml": "<code>atan2(y, x)</code>는 두 부호를 모두 고려해 <code>(-π, π]</code> 범위에서 정확한 각도 <code>-90° (-π/2)</code>를 반환합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(-2, -7)</code>를 원점 중심으로 <strong>180°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(-2, 7)",
+      "(-7, -2)",
+      "(2, -7)",
+      "(2, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "180° 회전 공식 (-x, -y)을 적용하면 (2, 7)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(-2, -7) → (2, 7)</code>가 됩니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(6, 7)</code>를 원점 중심으로 <strong>반시계 방향 90°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(7, 6)",
+      "(-7, 6)",
+      "(-6, 7)",
+      "(6, -7)"
+    ],
+    "answer": 1,
+    "okMsg": "반시계 방향 90° 회전 공식 (-y, x)을 적용하면 (-7, 6)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(6, 7) → (-7, 6)</code>가 됩니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(0, -5)</code>를 원점 중심으로 <strong>시계 방향 90°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(0, 5)",
+      "(0, -5)",
+      "(5, 0)",
+      "(-5, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "시계 방향 90° 회전 공식 (y, -x)을 적용하면 (-5, 0)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(0, -5) → (-5, 0)</code>가 됩니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(-2, -4)</code>를 원점 중심으로 <strong>반시계 방향 90°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(-4, -2)",
+      "(4, -2)",
+      "(2, -4)",
+      "(-2, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "반시계 방향 90° 회전 공식 (-y, x)을 적용하면 (4, -2)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(-2, -4) → (4, -2)</code>가 됩니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(1, 7)</code>를 원점 중심으로 <strong>반시계 방향 90°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(-7, 1)",
+      "(7, 1)",
+      "(-1, 7)",
+      "(1, -7)"
+    ],
+    "answer": 0,
+    "okMsg": "반시계 방향 90° 회전 공식 (-y, x)을 적용하면 (-7, 1)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(1, 7) → (-7, 1)</code>가 됩니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "점 <code>(5, 3)</code>를 원점 중심으로 <strong>180°</strong> 회전시킨 좌표는?",
+    "choices": [
+      "(5, -3)",
+      "(-5, -3)",
+      "(3, 5)",
+      "(-5, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "180° 회전 공식 (-x, -y)을 적용하면 (-5, -3)!",
+    "explanationHtml": "회전 행렬을 적용하면 <code>(5, 3) → (-5, -3)</code>가 됩니다."
+  },
+  {
     "source": "EP.04 하",
     "stemHtml": "오른손 좌표계에서 엄지가 <code>+x</code>, 검지가 <code>+y</code>를 가리킬 때 중지가 가리키는 방향은?",
     "choices": [
@@ -518,6 +1688,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "4 + 1 + k² = 9 → k² = 4 → k = ±2 → 곱은 -4!",
     "explanationHtml": "<code>|v|² = 2² + (-1)² + k² = 5 + k² = 9</code>에서 <code>k² = 4</code>이므로 <code>k = -2, 2</code>, 두 값의 곱은 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (5, -5, -5)</code>와 <code>v = (5, 0, 6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(9, -5, 1)",
+      "(0, -5, -11)",
+      "(10, -5, 2)",
+      "(10, -5, 1)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈 결과 (10, -5, 1)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(10, -5, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (4, -4, -3)</code>와 <code>v = (4, 0, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(8, -4, 2)",
+      "(8, -4, 1)",
+      "(7, -4, 1)",
+      "(0, -4, -7)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈 결과 (8, -4, 1)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(8, -4, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, -1, -5)</code>와 <code>v = (6, 5, 2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(4, 4, -3)",
+      "(5, 4, -3)",
+      "(5, 4, -2)",
+      "(-7, -6, -7)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈 결과 (5, 4, -3)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(5, 4, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (2, -3, 2)</code>와 <code>v = (-4, 5, -4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(6, -8, 6)",
+      "(-2, 2, -1)",
+      "(-2, 2, -2)",
+      "(-3, 2, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈 결과 (-2, 2, -2)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-2, 2, -2)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-5, -4, -2)</code>와 <code>v = (3, 3, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-2, -1, -6)",
+      "(-3, -1, -7)",
+      "(-2, -1, -7)",
+      "(-8, -7, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈 결과 (-2, -1, -7)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-2, -1, -7)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-4, 6, -5)</code>와 <code>v = (-5, -2, 6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-9, 4, 2)",
+      "(1, 8, -11)",
+      "(-10, 4, 1)",
+      "(-9, 4, 1)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈 결과 (-9, 4, 1)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-9, 4, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-4, -5, 5)</code>와 <code>v = (0, 2, 1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-4, -3, 6)",
+      "(-4, -3, 7)",
+      "(-5, -3, 6)",
+      "(-4, -7, 4)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈 결과 (-4, -3, 6)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-4, -3, 6)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, 5, 1)</code>와 <code>v = (-2, 0, 2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-3, 5, 4)",
+      "(1, 5, -1)",
+      "(-4, 5, 3)",
+      "(-3, 5, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈 결과 (-3, 5, 3)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-3, 5, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-4, -2, 0)</code>와 <code>v = (1, 0, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-5, -2, -4)",
+      "(-4, -2, 4)",
+      "(-3, -2, 5)",
+      "(-3, -2, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈 결과 (-3, -2, 4)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(-3, -2, 4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (4, -4, -3)</code>와 <code>v = (2, 4, 1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(2, -8, -4)",
+      "(6, 0, -1)",
+      "(6, 0, -2)",
+      "(5, 0, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈 결과 (6, 0, -2)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(6, 0, -2)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (3, 6, -1)</code>와 <code>v = (2, 0, 5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(1, 6, -6)",
+      "(4, 6, 4)",
+      "(5, 6, 5)",
+      "(5, 6, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "성분별 덧셈 결과 (5, 6, 4)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(5, 6, 4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-3, -4, 0)</code>와 <code>v = (6, 3, -1)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(-9, -7, 1)",
+      "(3, -1, -1)",
+      "(2, -1, -1)",
+      "(3, -1, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈 결과 (3, -1, -1)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(3, -1, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (1, 5, 1)</code>와 <code>v = (-1, 6, 6)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(0, 11, 7)",
+      "(0, 11, 8)",
+      "(2, -1, -5)",
+      "(-1, 11, 7)"
+    ],
+    "answer": 0,
+    "okMsg": "성분별 덧셈 결과 (0, 11, 7)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(0, 11, 7)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (-3, -5, -4)</code>와 <code>v = (5, 0, 4)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(1, -5, 0)",
+      "(-8, -5, -8)",
+      "(2, -5, 0)",
+      "(2, -5, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈 결과 (2, -5, 0)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(2, -5, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "3D 벡터 <code>u = (1, 5, -2)</code>와 <code>v = (4, 2, 5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(4, 7, 3)",
+      "(-3, 3, -7)",
+      "(5, 7, 3)",
+      "(5, 7, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "성분별 덧셈 결과 (5, 7, 3)!",
+    "explanationHtml": "x, y, z 성분을 각각 더해 <code>(5, 7, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (6, -2, 3)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "11",
+      "8",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "√(6² + -2² + 3²) = √49 = 7!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>49</code>이므로 크기는 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (-3, 12, 4)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "13",
+      "14",
+      "19",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "√(-3² + 12² + 4²) = √169 = 13!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>169</code>이므로 크기는 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (-14, 5, 2)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "21",
+      "16",
+      "15",
+      "14"
+    ],
+    "answer": 2,
+    "okMsg": "√(-14² + 5² + 2²) = √225 = 15!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>225</code>이므로 크기는 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (-2, -2, -1)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "√(-2² + -2² + -1²) = √9 = 3!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>9</code>이므로 크기는 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (3, 2, -6)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "11",
+      "8",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "√(3² + 2² + -6²) = √49 = 7!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>49</code>이므로 크기는 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (-4, 1, 8)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "9",
+      "13",
+      "10",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "√(-4² + 1² + 8²) = √81 = 9!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>81</code>이므로 크기는 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (5, 2, -14)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "14",
+      "16",
+      "21",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "√(5² + 2² + -14²) = √225 = 15!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>225</code>이므로 크기는 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (-1, -2, -2)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "√(-1² + -2² + -2²) = √9 = 3!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>9</code>이므로 크기는 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "3D 벡터 <code>v = (6, 2, -3)</code>의 유클리드 크기 <code>|v|</code>는?",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "√(6² + 2² + -3²) = √49 = 7!",
+    "explanationHtml": "세 성분 제곱의 합이 <code>49</code>이므로 크기는 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(0, -2, 0)</code>와 <code>B(1, -4, 2)</code> 사이의 직선 거리는?",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "|B - A| = √(1² + (-2)² + 2²) = 3!",
+    "explanationHtml": "차이 벡터 <code>B - A = (1, -2, 2)</code>의 크기는 <code>√9 = 3</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(2, 3, 0)</code>와 <code>B(3, 1, 2)</code> 사이의 직선 거리는?",
+    "choices": [
+      "2",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "|B - A| = √(1² + (-2)² + 2²) = 3!",
+    "explanationHtml": "차이 벡터 <code>B - A = (1, -2, 2)</code>의 크기는 <code>√9 = 3</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(3, 0, 1)</code>와 <code>B(5, -3, 7)</code> 사이의 직선 거리는?",
+    "choices": [
+      "9",
+      "6",
+      "11",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "|B - A| = √(2² + (-3)² + 6²) = 7!",
+    "explanationHtml": "차이 벡터 <code>B - A = (2, -3, 6)</code>의 크기는 <code>√49 = 7</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(0, -4, -3)</code>와 <code>B(1, -6, -1)</code> 사이의 직선 거리는?",
+    "choices": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "|B - A| = √(1² + (-2)² + 2²) = 3!",
+    "explanationHtml": "차이 벡터 <code>B - A = (1, -2, 2)</code>의 크기는 <code>√9 = 3</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(2, 1, 3)</code>와 <code>B(5, -3, 15)</code> 사이의 직선 거리는?",
+    "choices": [
+      "19",
+      "15",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "|B - A| = √(3² + (-4)² + 12²) = 13!",
+    "explanationHtml": "차이 벡터 <code>B - A = (3, -4, 12)</code>의 크기는 <code>√169 = 13</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "3차원 공간의 두 점 <code>A(0, -4, 0)</code>와 <code>B(2, -7, 6)</code> 사이의 직선 거리는?",
+    "choices": [
+      "9",
+      "6",
+      "11",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "|B - A| = √(2² + (-3)² + 6²) = 7!",
+    "explanationHtml": "차이 벡터 <code>B - A = (2, -3, 6)</code>의 크기는 <code>√49 = 7</code>입니다."
   },
   {
     "source": "EP.05 하",
@@ -650,6 +2210,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "벡터 <code>v</code>의 <code>d</code> 방향 성분 길이는 <code>|v · d| / |d| = |4×3 + 3×4| / √(3² + 4²) = 24 / 5 = 4.8</code>입니다."
   },
   {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (6, 3, -4)</code>, <code>v = (-1, 6, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-8",
+      "-10",
+      "8",
+      "-6"
+    ],
+    "answer": 0,
+    "okMsg": "6×-1 + 3×6 + -4×5 = -8!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-8</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, 1, -2)</code>, <code>v = (-3, 6, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "20",
+      "16",
+      "-18",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "-4×-3 + 1×6 + -2×0 = 18!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>18</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-3, 6, 4)</code>, <code>v = (-2, -5, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-2",
+      "-6",
+      "-4",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "-3×-2 + 6×-5 + 4×5 = -4!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (5, 3, -3)</code>, <code>v = (2, -2, 3)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "5",
+      "-5",
+      "-7",
+      "-3"
+    ],
+    "answer": 1,
+    "okMsg": "5×2 + 3×-2 + -3×3 = -5!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-5</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (2, 4, 2)</code>, <code>v = (3, -1, -3)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-6",
+      "-4",
+      "4",
+      "-2"
+    ],
+    "answer": 1,
+    "okMsg": "2×3 + 4×-1 + 2×-3 = -4!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, -3, -3)</code>, <code>v = (-4, 0, 6)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-4",
+      "2",
+      "0",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "-4×-4 + -3×0 + -3×6 = -2!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-2</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (0, 4, -3)</code>, <code>v = (-4, 6, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "22",
+      "26",
+      "24",
+      "-24"
+    ],
+    "answer": 2,
+    "okMsg": "0×-4 + 4×6 + -3×0 = 24!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>24</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-2, 4, -5)</code>, <code>v = (-4, -3, -1)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "3",
+      "6",
+      "-1",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "-2×-4 + 4×-3 + -5×-1 = 1!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (3, 2, -3)</code>, <code>v = (0, 1, -5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "15",
+      "17",
+      "-17",
+      "19"
+    ],
+    "answer": 1,
+    "okMsg": "3×0 + 2×1 + -3×-5 = 17!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (1, -5, 1)</code>, <code>v = (-1, -1, 4)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "6",
+      "8",
+      "-8",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "1×-1 + -5×-1 + 1×4 = 8!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (2, 2, 5)</code>, <code>v = (6, 1, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-14",
+      "16",
+      "14",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "2×6 + 2×1 + 5×0 = 14!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-5, -3, 6)</code>, <code>v = (4, -2, 6)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-22",
+      "22",
+      "24",
+      "20"
+    ],
+    "answer": 1,
+    "okMsg": "-5×4 + -3×-2 + 6×6 = 22!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>22</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-1, -4, 1)</code>, <code>v = (-2, -2, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-15",
+      "15",
+      "13",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "-1×-2 + -4×-2 + 1×5 = 15!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, 1, 0)</code>, <code>v = (1, 1, -2)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-3",
+      "3",
+      "-1",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "-4×1 + 1×1 + 0×-2 = -3!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-3</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (0, 0, 0)</code>, <code>v = (1, 5, 4)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "0×1 + 0×5 + 0×4 = 0!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>0</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (2, 2)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "4",
+      "-6",
+      "-4"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 2×4 + 2k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>8 + 2k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (12, 4)</code>와 <code>v = (3, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-9",
+      "9",
+      "-8",
+      "-11"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 12×3 + 4k = 0 → k = -9!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>36 + 4k = 0</code>이므로 <code>k = -9</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (10, 5)</code>와 <code>v = (3, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-6",
+      "6",
+      "-8",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 10×3 + 5k = 0 → k = -6!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>30 + 5k = 0</code>이므로 <code>k = -6</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (9, 3)</code>와 <code>v = (5, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-17",
+      "15",
+      "-14",
+      "-15"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 9×5 + 3k = 0 → k = -15!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>45 + 3k = 0</code>이므로 <code>k = -15</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (1, 1)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "-6",
+      "4",
+      "-4"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 1×4 + 1k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 1k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (15, 5)</code>와 <code>v = (5, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "15",
+      "-15",
+      "-17",
+      "-14"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 15×5 + 5k = 0 → k = -15!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>75 + 5k = 0</code>이므로 <code>k = -15</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (6, 3)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "8",
+      "-8",
+      "-10",
+      "-7"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 6×4 + 3k = 0 → k = -8!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>24 + 3k = 0</code>이므로 <code>k = -8</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (4, 4)</code>와 <code>v = (1, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-1",
+      "0",
+      "1",
+      "-3"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 4×1 + 4k = 0 → k = -1!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 4k = 0</code>이므로 <code>k = -1</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (2, 1)</code>와 <code>v = (2, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "-4",
+      "4",
+      "-6"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 2×2 + 1k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 1k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 5</code>, <code>|v| = 5</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "-20",
+      "25",
+      "-25",
+      "-30"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(180°) = 5×5×(-1) = -25!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -25</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 2</code>, <code>|v| = 3</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "-6",
+      "-4",
+      "-9",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "|u||v|cos(180°) = 2×3×(-1) = -6!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -6</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 3</code>, <code>|v| = 6</code>이고 두 벡터가 이루는 각이 <code>90°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "18",
+      "3",
+      "0",
+      "-6"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(90°) = 3×6×(0) = 0!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = 0</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 5</code>, <code>|v| = 2</code>이고 두 벡터가 이루는 각이 <code>120°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "5",
+      "0",
+      "-5",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(120°) = 5×2×(-1/2) = -5!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -5</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 6</code>, <code>|v| = 4</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "24",
+      "-18",
+      "-28",
+      "-24"
+    ],
+    "answer": 3,
+    "okMsg": "|u||v|cos(180°) = 6×4×(-1) = -24!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -24</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 3</code>, <code>|v| = 2</code>이고 두 벡터가 이루는 각이 <code>120°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "6",
+      "3",
+      "0",
+      "-3"
+    ],
+    "answer": 3,
+    "okMsg": "|u||v|cos(120°) = 3×2×(-1/2) = -3!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -3</code>을 사용합니다."
+  },
+  {
     "source": "EP.06 하",
     "stemHtml": "두 3D 벡터 <code>u</code>와 <code>v</code>의 외적 <code>u × v</code>의 결과는 무엇인가?",
     "choices": [
@@ -778,6 +2728,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "(2·2 - 0·1, 0·0 - 1·2, 1·1 - 2·0) = (4, -2, 1)!",
     "explanationHtml": "외적 공식 <code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x)</code>에 대입하면 <code>(4, -2, 1)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, -2, 3)</code>와 <code>v = (-1, -3, 0)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(9, 3, 1)",
+      "(-3, 9, 1)",
+      "(9, -3, 1)",
+      "(-9, 3, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "외적 성분 공식으로 (9, -3, 1)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (9, -3, 1)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (3, 2, -3)</code>와 <code>v = (-2, -3, -2)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(-13, -12, -5)",
+      "(-13, 12, -5)",
+      "(13, -12, 5)",
+      "(12, -13, -5)"
+    ],
+    "answer": 1,
+    "okMsg": "외적 성분 공식으로 (-13, 12, -5)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-13, 12, -5)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (4, -2, 4)</code>와 <code>v = (4, 1, -3)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(2, 28, 12)",
+      "(-2, -28, -12)",
+      "(2, -28, 12)",
+      "(28, 2, 12)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (2, 28, 12)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (2, 28, 12)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (1, 1, 0)</code>와 <code>v = (2, 0, 3)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(-3, 3, 2)",
+      "(3, 3, -2)",
+      "(3, -3, -2)",
+      "(-3, 3, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "외적 성분 공식으로 (3, -3, -2)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (3, -3, -2)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, -1, 1)</code>와 <code>v = (3, -2, 1)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(4, 1, 5)",
+      "(1, 4, 5)",
+      "(1, -4, 5)",
+      "(-1, -4, -5)"
+    ],
+    "answer": 1,
+    "okMsg": "외적 성분 공식으로 (1, 4, 5)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (1, 4, 5)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (2, -1, 3)</code>와 <code>v = (2, 4, 2)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(-14, 2, 10)",
+      "(14, -2, -10)",
+      "(-14, -2, 10)",
+      "(2, -14, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (-14, 2, 10)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-14, 2, 10)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (0, 2, 2)</code>와 <code>v = (4, 1, -1)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(4, -8, 8)",
+      "(-4, -8, -8)",
+      "(8, -4, -8)",
+      "(-4, 8, -8)"
+    ],
+    "answer": 3,
+    "okMsg": "외적 성분 공식으로 (-4, 8, -8)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-4, 8, -8)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-2, 2, 3)</code>와 <code>v = (1, 3, 0)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(-9, 3, -8)",
+      "(9, -3, 8)",
+      "(-9, -3, -8)",
+      "(3, -9, -8)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (-9, 3, -8)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-9, 3, -8)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-3, -2, -3)</code>와 <code>v = (-1, 0, -3)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(6, -6, -2)",
+      "(6, 6, -2)",
+      "(-6, 6, 2)",
+      "(-6, 6, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (6, -6, -2)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (6, -6, -2)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-3, -1, 0)</code>와 <code>v = (2, 3, -2)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(2, -6, -7)",
+      "(-6, 2, -7)",
+      "(2, 6, -7)",
+      "(-2, 6, 7)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (2, -6, -7)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (2, -6, -7)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, -2, 2)</code>와 <code>v = (-1, 3, 4)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(2, -14, -5)",
+      "(-14, 2, -5)",
+      "(-14, -2, -5)",
+      "(14, -2, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "외적 성분 공식으로 (-14, 2, -5)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-14, 2, -5)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (3, -2, 1)</code>와 <code>v = (-1, 4, 2)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(-8, -7, 10)",
+      "(8, 7, -10)",
+      "(-7, -8, 10)",
+      "(-8, 7, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "외적 성분 공식으로 (-8, -7, 10)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (-8, -7, 10)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (4, 0, 2)</code>와 <code>v = (2, 0, -1)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(0, -8, 0)",
+      "(8, 0, 0)",
+      "(1, 8, -1)",
+      "(0, 8, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "외적 성분 공식으로 (0, 8, 0)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (0, 8, 0)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (3, 1, 2)</code>와 <code>v = (-1, -1, -1)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(1, -1, -2)",
+      "(2, 1, -3)",
+      "(-1, -1, 2)",
+      "(1, 1, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "외적 성분 공식으로 (1, 1, -2)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (1, 1, -2)</code>입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "3D 벡터 <code>u = (-1, -3, -3)</code>와 <code>v = (0, -2, -2)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(0, 2, 2)",
+      "(0, -2, 2)",
+      "(0, 2, -2)",
+      "(-2, 0, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "외적 성분 공식으로 (0, -2, 2)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (0, -2, 2)</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (7, 0, 0)</code>, <code>v = (0, 7, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "49",
+      "98",
+      "50",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "u × v = (0, 0, 49)이므로 평행사변형 넓이는 49!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>49</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (3, 0, 0)</code>, <code>v = (0, 7, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "42",
+      "22",
+      "10",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "u × v = (0, 0, 21)이므로 평행사변형 넓이는 21!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>21</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (5, 0, 0)</code>, <code>v = (0, 6, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "15",
+      "30",
+      "11",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "u × v = (0, 0, 30)이므로 평행사변형 넓이는 30!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>30</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 4, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "8",
+      "4",
+      "6",
+      "16"
+    ],
+    "answer": 0,
+    "okMsg": "u × v = (0, 0, 8)이므로 평행사변형 넓이는 8!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>8</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (5, 0, 0)</code>, <code>v = (0, 7, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "36",
+      "12",
+      "35",
+      "70"
+    ],
+    "answer": 2,
+    "okMsg": "u × v = (0, 0, 35)이므로 평행사변형 넓이는 35!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>35</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (4, 0, 0)</code>, <code>v = (0, 4, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "16",
+      "0",
+      "32",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "u × v = (0, 0, 16)이므로 평행사변형 넓이는 16!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>16</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (7, 0, 0)</code>, <code>v = (0, 3, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "21",
+      "42",
+      "10",
+      "22"
+    ],
+    "answer": 0,
+    "okMsg": "u × v = (0, 0, 21)이므로 평행사변형 넓이는 21!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>21</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (6, 0, 0)</code>, <code>v = (0, 2, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "8",
+      "24",
+      "6",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "u × v = (0, 0, 12)이므로 평행사변형 넓이는 12!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>12</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>u = (2, 0, 0)</code>, <code>v = (0, 2, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "8",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "u × v = (0, 0, 4)이므로 평행사변형 넓이는 4!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>4</code>와 같습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(12, 0, 0)</code>, <code>B(0, 7, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "42",
+      "44",
+      "84",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×84 = 42!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 84</code>의 절반인 <code>42</code>가 삼각형 넓이입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(4, 0, 0)</code>, <code>B(0, 6, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "12",
+      "10",
+      "24",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×24 = 12!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 24</code>의 절반인 <code>12</code>가 삼각형 넓이입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(6, 0, 0)</code>, <code>B(0, 6, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "36",
+      "12",
+      "18",
+      "20"
+    ],
+    "answer": 2,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×36 = 18!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 36</code>의 절반인 <code>18</code>가 삼각형 넓이입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(12, 0, 0)</code>, <code>B(0, 6, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "72",
+      "36",
+      "18",
+      "38"
+    ],
+    "answer": 1,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×72 = 36!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 72</code>의 절반인 <code>36</code>가 삼각형 넓이입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(12, 0, 0)</code>, <code>B(0, 5, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "17",
+      "30",
+      "32",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×60 = 30!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 60</code>의 절반인 <code>30</code>가 삼각형 넓이입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "원점과 두 점 <code>A(4, 0, 0)</code>, <code>B(0, 4, 0)</code>를 꼭짓점으로 하는 삼각형의 넓이는?",
+    "choices": [
+      "10",
+      "16",
+      "24",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "삼각형 넓이 = (1/2)|OA × OB| = (1/2)×16 = 8!",
+    "explanationHtml": "평행사변형 넓이 <code>|OA × OB| = 16</code>의 절반인 <code>8</code>가 삼각형 넓이입니다."
   },
   {
     "source": "EP.07 하",
@@ -910,6 +3250,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "선형변환의 넓이 배율은 행렬식의 절댓값 <code>|3×2 - 1×0| = 6</code>입니다. 따라서 변환 후 넓이는 <code>5 × 6 = 30</code>입니다."
   },
   {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-2,4)</code>, <code>T(0,1) = (-3,2)</code>일 때 <code>T(-1, 1)</code>는?",
+    "choices": [
+      "(0, -2)",
+      "(6, 5)",
+      "(-1, -2)",
+      "(-1, -3)"
+    ],
+    "answer": 2,
+    "okMsg": "-1·(-2,4) + 1·(-3,2) = (-1, -2)!",
+    "explanationHtml": "선형성에 의해 <code>T(-1,1) = -1T(1,0) + 1T(0,1) = (-1, -2)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (0,4)</code>, <code>T(0,1) = (-3,2)</code>일 때 <code>T(-1, 3)</code>는?",
+    "choices": [
+      "(-8, 2)",
+      "(-9, 2)",
+      "(12, 9)",
+      "(-9, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "-1·(0,4) + 3·(-3,2) = (-9, 2)!",
+    "explanationHtml": "선형성에 의해 <code>T(-1,3) = -1T(1,0) + 3T(0,1) = (-9, 2)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-1,-1)</code>, <code>T(0,1) = (4,2)</code>일 때 <code>T(-2, 0)</code>는?",
+    "choices": [
+      "(2, -8)",
+      "(2, 1)",
+      "(2, 2)",
+      "(3, 2)"
+    ],
+    "answer": 2,
+    "okMsg": "-2·(-1,-1) + 0·(4,2) = (2, 2)!",
+    "explanationHtml": "선형성에 의해 <code>T(-2,0) = -2T(1,0) + 0T(0,1) = (2, 2)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (1,4)</code>, <code>T(0,1) = (2,4)</code>일 때 <code>T(2, 3)</code>는?",
+    "choices": [
+      "(8, 20)",
+      "(14, 16)",
+      "(8, 19)",
+      "(9, 20)"
+    ],
+    "answer": 0,
+    "okMsg": "2·(1,4) + 3·(2,4) = (8, 20)!",
+    "explanationHtml": "선형성에 의해 <code>T(2,3) = 2T(1,0) + 3T(0,1) = (8, 20)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (4,5)</code>, <code>T(0,1) = (2,-3)</code>일 때 <code>T(-2, 3)</code>는?",
+    "choices": [
+      "(-2, -20)",
+      "(-1, -19)",
+      "(7, -13)",
+      "(-2, -19)"
+    ],
+    "answer": 3,
+    "okMsg": "-2·(4,5) + 3·(2,-3) = (-2, -19)!",
+    "explanationHtml": "선형성에 의해 <code>T(-2,3) = -2T(1,0) + 3T(0,1) = (-2, -19)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-2,4)</code>, <code>T(0,1) = (-1,1)</code>일 때 <code>T(-1, 2)</code>는?",
+    "choices": [
+      "(10, 3)",
+      "(0, -3)",
+      "(1, -2)",
+      "(0, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "-1·(-2,4) + 2·(-1,1) = (0, -2)!",
+    "explanationHtml": "선형성에 의해 <code>T(-1,2) = -1T(1,0) + 2T(0,1) = (0, -2)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (0,2)</code>, <code>T(0,1) = (-4,4)</code>일 때 <code>T(1, 2)</code>는?",
+    "choices": [
+      "(-7, 10)",
+      "(-8, 10)",
+      "(-8, 9)",
+      "(4, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "1·(0,2) + 2·(-4,4) = (-8, 10)!",
+    "explanationHtml": "선형성에 의해 <code>T(1,2) = 1T(1,0) + 2T(0,1) = (-8, 10)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (0,3)</code>, <code>T(0,1) = (2,-4)</code>일 때 <code>T(-1, 4)</code>는?",
+    "choices": [
+      "(9, -19)",
+      "(8, -19)",
+      "(8, -20)",
+      "(12, -18)"
+    ],
+    "answer": 1,
+    "okMsg": "-1·(0,3) + 4·(2,-4) = (8, -19)!",
+    "explanationHtml": "선형성에 의해 <code>T(-1,4) = -1T(1,0) + 4T(0,1) = (8, -19)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-4,0)</code>, <code>T(0,1) = (0,3)</code>일 때 <code>T(-3, 3)</code>는?",
+    "choices": [
+      "(13, 9)",
+      "(-4, 3)",
+      "(12, 9)",
+      "(12, 8)"
+    ],
+    "answer": 2,
+    "okMsg": "-3·(-4,0) + 3·(0,3) = (12, 9)!",
+    "explanationHtml": "선형성에 의해 <code>T(-3,3) = -3T(1,0) + 3T(0,1) = (12, 9)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (3,5)</code>, <code>T(0,1) = (0,3)</code>일 때 <code>T(0, -1)</code>는?",
+    "choices": [
+      "(0, -4)",
+      "(0, -3)",
+      "(1, -3)",
+      "(-5, -3)"
+    ],
+    "answer": 1,
+    "okMsg": "0·(3,5) + -1·(0,3) = (0, -3)!",
+    "explanationHtml": "선형성에 의해 <code>T(0,-1) = 0T(1,0) + -1T(0,1) = (0, -3)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (5,4)</code>, <code>T(0,1) = (3,0)</code>일 때 <code>T(2, -1)</code>는?",
+    "choices": [
+      "(7, 8)",
+      "(7, 7)",
+      "(6, 6)",
+      "(8, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "2·(5,4) + -1·(3,0) = (7, 8)!",
+    "explanationHtml": "선형성에 의해 <code>T(2,-1) = 2T(1,0) + -1T(0,1) = (7, 8)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-3,1)</code>, <code>T(0,1) = (5,-2)</code>일 때 <code>T(1, -2)</code>는?",
+    "choices": [
+      "(-13, 5)",
+      "(-12, 5)",
+      "(-5, 9)",
+      "(-13, 4)"
+    ],
+    "answer": 0,
+    "okMsg": "1·(-3,1) + -2·(5,-2) = (-13, 5)!",
+    "explanationHtml": "선형성에 의해 <code>T(1,-2) = 1T(1,0) + -2T(0,1) = (-13, 5)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (5,-4)</code>, <code>T(0,1) = (3,-3)</code>일 때 <code>T(-2, 1)</code>는?",
+    "choices": [
+      "(-7, 4)",
+      "(-14, -9)",
+      "(-7, 5)",
+      "(-6, 5)"
+    ],
+    "answer": 2,
+    "okMsg": "-2·(5,-4) + 1·(3,-3) = (-7, 5)!",
+    "explanationHtml": "선형성에 의해 <code>T(-2,1) = -2T(1,0) + 1T(0,1) = (-7, 5)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-2,4)</code>, <code>T(0,1) = (5,1)</code>일 때 <code>T(1, 4)</code>는?",
+    "choices": [
+      "(19, 8)",
+      "(14, 9)",
+      "(18, 7)",
+      "(18, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "1·(-2,4) + 4·(5,1) = (18, 8)!",
+    "explanationHtml": "선형성에 의해 <code>T(1,4) = 1T(1,0) + 4T(0,1) = (18, 8)</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "선형변환 <code>T</code>가 <code>T(1,0) = (-3,4)</code>, <code>T(0,1) = (5,3)</code>일 때 <code>T(-3, -1)</code>는?",
+    "choices": [
+      "(5, -18)",
+      "(4, -16)",
+      "(4, -15)",
+      "(5, -15)"
+    ],
+    "answer": 2,
+    "okMsg": "-3·(-3,4) + -1·(5,3) = (4, -15)!",
+    "explanationHtml": "선형성에 의해 <code>T(-3,-1) = -3T(1,0) + -1T(0,1) = (4, -15)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 변환 중 스칼라배 보존(<code>T(cv) = cT(v)</code>)이 깨져 <strong>선형변환이 아닌</strong> 것은?",
+    "choices": [
+      "T(x, y) = (0, 2x)",
+      "T(x, y) = (x + 4y, -y)",
+      "T(x, y) = (x², 2y)",
+      "T(x, y) = (4x, 2y)"
+    ],
+    "answer": 2,
+    "okMsg": "x² 항은 2배 입력 시 4배가 되어 선형성(1차 동차성)을 위반합니다!",
+    "explanationHtml": "제곱항 <code>x²</code>이 포함되면 직선이 곡선으로 휘어져 선형변환이 아닙니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 중 <code>T(0, 0) = (0, 0)</code> 조건을 위반하여 <strong>선형변환이 아닌</strong> 것은?",
+    "choices": [
+      "T(x, y) = (4x + 4, 2y)",
+      "T(x, y) = (4x - y, x + 2y)",
+      "T(x, y) = (y, -4x)",
+      "T(x, y) = (4x, 2y)"
+    ],
+    "answer": 0,
+    "okMsg": "T(0, 0) = (4, 0) ≠ (0, 0)이므로 원점이 이동해 선형변환이 아닙니다!",
+    "explanationHtml": "선형변환은 반드시 원점을 원점으로 보내야 합니다(<code>T(0) = 0</code>)."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (3, 4)</code>, <code>T(v) = (4, -3)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(7, 1)",
+      "(10, 5)",
+      "(11, -2)",
+      "(2, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "2T(u) + T(v) = (10, 5)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (10, 5)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (5, 2)</code>, <code>T(v) = (5, -5)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(15, -1)",
+      "(10, -3)",
+      "(5, 9)",
+      "(15, -8)"
+    ],
+    "answer": 0,
+    "okMsg": "2T(u) + T(v) = (15, -1)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (15, -1)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (4, 3)</code>, <code>T(v) = (4, -4)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(4, 10)",
+      "(12, -5)",
+      "(8, -1)",
+      "(12, 2)"
+    ],
+    "answer": 3,
+    "okMsg": "2T(u) + T(v) = (12, 2)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (12, 2)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (4, 2)</code>, <code>T(v) = (5, -4)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(13, 0)",
+      "(14, -6)",
+      "(9, -2)",
+      "(3, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "2T(u) + T(v) = (13, 0)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (13, 0)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (5, 4)</code>, <code>T(v) = (1, -5)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(7, -6)",
+      "(6, -1)",
+      "(9, 13)",
+      "(11, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "2T(u) + T(v) = (11, 3)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (11, 3)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (3, 2)</code>, <code>T(v) = (3, -3)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(9, -4)",
+      "(9, 1)",
+      "(6, -1)",
+      "(3, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "2T(u) + T(v) = (9, 1)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (9, 1)</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "선형변환 <code>T(u) = (2, 5)</code>, <code>T(v) = (4, -2)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(6, 3)",
+      "(8, 8)",
+      "(0, 12)",
+      "(10, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "2T(u) + T(v) = (8, 8)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (8, 8)</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(4, 3)</code>에 x축 전단 <code>(x+3y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(2x, 3y)</code>을 적용한 결과는?",
+    "choices": [
+      "(26, 45)",
+      "(35, 9)",
+      "(17, 9)",
+      "(26, 9)"
+    ],
+    "answer": 3,
+    "okMsg": "전단 (13, 3) → 스케일 (26, 9)!",
+    "explanationHtml": "1단계 전단으로 <code>(13, 3)</code>, 2단계 스케일링으로 <code>(26, 9)</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(5, 1)</code>에 x축 전단 <code>(x+2y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(3x, 3y)</code>을 적용한 결과는?",
+    "choices": [
+      "(21, 33)",
+      "(21, 3)",
+      "(24, 3)",
+      "(17, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "전단 (7, 1) → 스케일 (21, 3)!",
+    "explanationHtml": "1단계 전단으로 <code>(7, 1)</code>, 2단계 스케일링으로 <code>(21, 3)</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(2, 2)</code>에 x축 전단 <code>(x+1y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(4x, 2y)</code>을 적용한 결과는?",
+    "choices": [
+      "(12, 4)",
+      "(10, 4)",
+      "(16, 8)",
+      "(16, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "전단 (4, 2) → 스케일 (16, 4)!",
+    "explanationHtml": "1단계 전단으로 <code>(4, 2)</code>, 2단계 스케일링으로 <code>(16, 4)</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(1, 5)</code>에 x축 전단 <code>(x+3y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(4x, 3y)</code>을 적용한 결과는?",
+    "choices": [
+      "(64, 24)",
+      "(64, 15)",
+      "(49, 15)",
+      "(19, 15)"
+    ],
+    "answer": 1,
+    "okMsg": "전단 (16, 5) → 스케일 (64, 15)!",
+    "explanationHtml": "1단계 전단으로 <code>(16, 5)</code>, 2단계 스케일링으로 <code>(64, 15)</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(5, 3)</code>에 x축 전단 <code>(x+1y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(4x, 3y)</code>을 적용한 결과는?",
+    "choices": [
+      "(29, 9)",
+      "(32, 9)",
+      "(32, 24)",
+      "(23, 9)"
+    ],
+    "answer": 1,
+    "okMsg": "전단 (8, 3) → 스케일 (32, 9)!",
+    "explanationHtml": "1단계 전단으로 <code>(8, 3)</code>, 2단계 스케일링으로 <code>(32, 9)</code>가 됩니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "점 <code>(2, 3)</code>에 x축 전단 <code>(x+3y, y)</code>을 먼저 적용한 뒤 스케일링 <code>(2x, 3y)</code>을 적용한 결과는?",
+    "choices": [
+      "(31, 9)",
+      "(22, 9)",
+      "(22, 27)",
+      "(13, 9)"
+    ],
+    "answer": 1,
+    "okMsg": "전단 (11, 3) → 스케일 (22, 9)!",
+    "explanationHtml": "1단계 전단으로 <code>(11, 3)</code>, 2단계 스케일링으로 <code>(22, 9)</code>가 됩니다."
+  },
+  {
     "source": "EP.08 하",
     "stemHtml": "선형변환 <code>T</code>를 행렬 <code>M</code>으로 적을 때, 행렬의 각 <strong>세로 열(Column)</strong>에 들어가는 것은?",
     "choices": [
@@ -1038,6 +3768,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "x + 2y = 0을 만족하는 v = (2, -1)!",
     "explanationHtml": "<code>A · (x, y) = (x + 2y, 3x + 6y) = (0, 0)</code>이 되려면 <code>x = -2y</code>여야 하므로 <code>(2, -1)</code>이 해입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-1, 3], [3, -4]]</code>와 벡터 <code>(4, -2)ᵀ</code>의 곱은?",
+    "choices": [
+      "(-9, 20)ᵀ",
+      "(-10, 19)ᵀ",
+      "(20, -10)ᵀ",
+      "(-10, 20)ᵀ"
+    ],
+    "answer": 3,
+    "okMsg": "(-1·4+3·-2, 3·4+-4·-2) = (-10, 20)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-10, 20)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-2, 5], [-2, 0]]</code>와 벡터 <code>(-3, 2)ᵀ</code>의 곱은?",
+    "choices": [
+      "(17, 6)ᵀ",
+      "(16, 6)ᵀ",
+      "(2, -15)ᵀ",
+      "(16, 5)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "(-2·-3+5·2, -2·-3+0·2) = (16, 6)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(16, 6)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-2, -2], [-1, 1]]</code>와 벡터 <code>(0, 0)ᵀ</code>의 곱은?",
+    "choices": [
+      "(0, 0)ᵀ",
+      "(1, 0)ᵀ",
+      "(0, 0)ᵀ ± 1",
+      "(0, -1)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(-2·0+-2·0, -1·0+1·0) = (0, 0)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(0, 0)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-3, 4], [-1, -4]]</code>와 벡터 <code>(5, -4)ᵀ</code>의 곱은?",
+    "choices": [
+      "(-31, 10)ᵀ",
+      "(-30, 11)ᵀ",
+      "(-11, 36)ᵀ",
+      "(-31, 11)ᵀ"
+    ],
+    "answer": 3,
+    "okMsg": "(-3·5+4·-4, -1·5+-4·-4) = (-31, 11)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-31, 11)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[3, -3], [0, -4]]</code>와 벡터 <code>(1, 1)ᵀ</code>의 곱은?",
+    "choices": [
+      "(0, -4)ᵀ",
+      "(3, -7)ᵀ",
+      "(0, -5)ᵀ",
+      "(1, -4)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(3·1+-3·1, 0·1+-4·1) = (0, -4)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(0, -4)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[4, 3], [4, 4]]</code>와 벡터 <code>(-4, -3)ᵀ</code>의 곱은?",
+    "choices": [
+      "(-24, -28)ᵀ",
+      "(-25, -28)ᵀ",
+      "(-28, -24)ᵀ",
+      "(-25, -29)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "(4·-4+3·-3, 4·-4+4·-3) = (-25, -28)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-25, -28)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-1, -3], [1, 3]]</code>와 벡터 <code>(-1, -3)ᵀ</code>의 곱은?",
+    "choices": [
+      "(10, -10)ᵀ",
+      "(-2, -6)ᵀ",
+      "(11, -10)ᵀ",
+      "(10, -11)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(-1·-1+-3·-3, 1·-1+3·-3) = (10, -10)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(10, -10)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[4, -3], [5, -2]]</code>와 벡터 <code>(1, -3)ᵀ</code>의 곱은?",
+    "choices": [
+      "(13, 11)ᵀ",
+      "(-11, 3)ᵀ",
+      "(14, 11)ᵀ",
+      "(13, 10)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(4·1+-3·-3, 5·1+-2·-3) = (13, 11)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(13, 11)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-2, -2], [2, 0]]</code>와 벡터 <code>(3, -4)ᵀ</code>의 곱은?",
+    "choices": [
+      "(3, 6)ᵀ",
+      "(2, 5)ᵀ",
+      "(2, 6)ᵀ",
+      "(-14, -6)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "(-2·3+-2·-4, 2·3+0·-4) = (2, 6)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(2, 6)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-2, 0], [5, -1]]</code>와 벡터 <code>(4, 1)ᵀ</code>의 곱은?",
+    "choices": [
+      "(-8, 18)ᵀ",
+      "(-7, 19)ᵀ",
+      "(-8, 19)ᵀ",
+      "(-3, -1)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "(-2·4+0·1, 5·4+-1·1) = (-8, 19)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-8, 19)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[3, -4], [-3, 4]]</code>와 벡터 <code>(4, 0)ᵀ</code>의 곱은?",
+    "choices": [
+      "(12, -16)ᵀ",
+      "(12, -12)ᵀ",
+      "(13, -12)ᵀ",
+      "(12, -13)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "(3·4+-4·0, -3·4+4·0) = (12, -12)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(12, -12)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-1, -4], [1, -4]]</code>와 벡터 <code>(-4, -4)ᵀ</code>의 곱은?",
+    "choices": [
+      "(21, 12)ᵀ",
+      "(20, 11)ᵀ",
+      "(20, 12)ᵀ",
+      "(0, 32)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "(-1·-4+-4·-4, 1·-4+-4·-4) = (20, 12)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(20, 12)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[3, 4], [3, -1]]</code>와 벡터 <code>(4, 1)ᵀ</code>의 곱은?",
+    "choices": [
+      "(15, 15)ᵀ",
+      "(16, 11)ᵀ",
+      "(17, 11)ᵀ",
+      "(16, 10)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "(3·4+4·1, 3·4+-1·1) = (16, 11)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(16, 11)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-1, 3], [-3, 5]]</code>와 벡터 <code>(2, 1)ᵀ</code>의 곱은?",
+    "choices": [
+      "(1, -1)ᵀ",
+      "(-5, 11)ᵀ",
+      "(1, -2)ᵀ",
+      "(2, -1)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(-1·2+3·1, -3·2+5·1) = (1, -1)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(1, -1)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "행렬 <code>[[-3, 4], [-4, 3]]</code>와 벡터 <code>(0, -4)ᵀ</code>의 곱은?",
+    "choices": [
+      "(16, -12)ᵀ",
+      "(-15, -12)ᵀ",
+      "(-16, -12)ᵀ",
+      "(-16, -13)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "(-3·0+4·-4, -4·0+3·-4) = (-16, -12)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-16, -12)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>5 × 4</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 5차원, 출력 4차원",
+      "입력 5차원, 출력 5차원",
+      "입력 4차원, 출력 5차원",
+      "입력 4차원, 출력 4차원"
+    ],
+    "answer": 2,
+    "okMsg": "(5×4) · (4×1) = (5×1)이므로 입력 4차원, 출력 5차원!",
+    "explanationHtml": "행렬의 열 개수(<code>4</code>)가 입력 차원, 행 개수(<code>5</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>3 × 3</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 3차원, 출력 3차원 ± 2",
+      "입력 3차원, 출력 3차원 ± 1",
+      "입력 3차원, 출력 3차원",
+      "입력 3차원, 출력 3차원 ± 3"
+    ],
+    "answer": 2,
+    "okMsg": "(3×3) · (3×1) = (3×1)이므로 입력 3차원, 출력 3차원!",
+    "explanationHtml": "행렬의 열 개수(<code>3</code>)가 입력 차원, 행 개수(<code>3</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>3 × 2</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 3차원, 출력 3차원",
+      "입력 2차원, 출력 3차원",
+      "입력 2차원, 출력 2차원",
+      "입력 3차원, 출력 2차원"
+    ],
+    "answer": 1,
+    "okMsg": "(3×2) · (2×1) = (3×1)이므로 입력 2차원, 출력 3차원!",
+    "explanationHtml": "행렬의 열 개수(<code>2</code>)가 입력 차원, 행 개수(<code>3</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>2 × 6</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 2차원, 출력 6차원",
+      "입력 2차원, 출력 2차원",
+      "입력 6차원, 출력 6차원",
+      "입력 6차원, 출력 2차원"
+    ],
+    "answer": 3,
+    "okMsg": "(2×6) · (6×1) = (2×1)이므로 입력 6차원, 출력 2차원!",
+    "explanationHtml": "행렬의 열 개수(<code>6</code>)가 입력 차원, 행 개수(<code>2</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>4 × 5</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 4차원, 출력 5차원",
+      "입력 5차원, 출력 5차원",
+      "입력 5차원, 출력 4차원",
+      "입력 4차원, 출력 4차원"
+    ],
+    "answer": 2,
+    "okMsg": "(4×5) · (5×1) = (4×1)이므로 입력 5차원, 출력 4차원!",
+    "explanationHtml": "행렬의 열 개수(<code>5</code>)가 입력 차원, 행 개수(<code>4</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>3 × 5</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 3차원, 출력 5차원",
+      "입력 5차원, 출력 3차원",
+      "입력 5차원, 출력 5차원",
+      "입력 3차원, 출력 3차원"
+    ],
+    "answer": 1,
+    "okMsg": "(3×5) · (5×1) = (3×1)이므로 입력 5차원, 출력 3차원!",
+    "explanationHtml": "행렬의 열 개수(<code>5</code>)가 입력 차원, 행 개수(<code>3</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>6 × 6</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 6차원, 출력 6차원 ± 1",
+      "입력 6차원, 출력 6차원",
+      "입력 6차원, 출력 6차원 ± 3",
+      "입력 6차원, 출력 6차원 ± 2"
+    ],
+    "answer": 1,
+    "okMsg": "(6×6) · (6×1) = (6×1)이므로 입력 6차원, 출력 6차원!",
+    "explanationHtml": "행렬의 열 개수(<code>6</code>)가 입력 차원, 행 개수(<code>6</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>6 × 4</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 6차원, 출력 6차원",
+      "입력 4차원, 출력 6차원",
+      "입력 4차원, 출력 4차원",
+      "입력 6차원, 출력 4차원"
+    ],
+    "answer": 1,
+    "okMsg": "(6×4) · (4×1) = (6×1)이므로 입력 4차원, 출력 6차원!",
+    "explanationHtml": "행렬의 열 개수(<code>4</code>)가 입력 차원, 행 개수(<code>6</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "크기가 <code>5 × 5</code>인 행렬 <code>A</code>에 벡터 <code>v</code>를 곱해 <code>Av</code>가 정의될 때, 입력 벡터 <code>v</code>와 출력 벡터 <code>Av</code>의 차원은 각각?",
+    "choices": [
+      "입력 5차원, 출력 5차원 ± 2",
+      "입력 5차원, 출력 5차원 ± 3",
+      "입력 5차원, 출력 5차원",
+      "입력 5차원, 출력 5차원 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "(5×5) · (5×1) = (5×1)이므로 입력 5차원, 출력 5차원!",
+    "explanationHtml": "행렬의 열 개수(<code>5</code>)가 입력 차원, 행 개수(<code>5</code>)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[3, 2, 1], [2, 2, -1], [0, 0, 1]]</code>과 벡터 <code>(3, 0, -2)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(7, 8, -2)ᵀ",
+      "(7, 7, -2)ᵀ",
+      "(7, 8, 0)ᵀ",
+      "(8, 8, -2)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "세 행과 벡터의 내적 결과 (7, 8, -2)ᵀ!",
+    "explanationHtml": "각 행과 <code>(3, 0, -2)</code>의 내적을 구하면 <code>(7, 8, -2)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[1, -2, 2], [-2, 2, -1], [2, 3, 3]]</code>과 벡터 <code>(2, 3, 1)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(-2, 1, 18)ᵀ",
+      "(-1, 1, 16)ᵀ",
+      "(-2, 1, 16)ᵀ",
+      "(-2, 0, 16)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "세 행과 벡터의 내적 결과 (-2, 1, 16)ᵀ!",
+    "explanationHtml": "각 행과 <code>(2, 3, 1)</code>의 내적을 구하면 <code>(-2, 1, 16)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[-1, -1, -1], [-1, 2, 3], [-1, -1, 2]]</code>과 벡터 <code>(2, 1, -1)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(-2, -3, -3)ᵀ",
+      "(-1, -3, -5)ᵀ",
+      "(-2, -4, -5)ᵀ",
+      "(-2, -3, -5)ᵀ"
+    ],
+    "answer": 3,
+    "okMsg": "세 행과 벡터의 내적 결과 (-2, -3, -5)ᵀ!",
+    "explanationHtml": "각 행과 <code>(2, 1, -1)</code>의 내적을 구하면 <code>(-2, -3, -5)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[-2, 2, -1], [3, -2, 2], [-2, -1, 0]]</code>과 벡터 <code>(2, 3, 1)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(2, 2, -7)ᵀ",
+      "(1, 2, -7)ᵀ",
+      "(1, 1, -7)ᵀ",
+      "(1, 2, -5)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "세 행과 벡터의 내적 결과 (1, 2, -7)ᵀ!",
+    "explanationHtml": "각 행과 <code>(2, 3, 1)</code>의 내적을 구하면 <code>(1, 2, -7)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[2, 0, -1], [-2, 3, 3], [-2, 0, 2]]</code>과 벡터 <code>(0, 3, 0)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(0, 8, 0)ᵀ",
+      "(0, 9, 2)ᵀ",
+      "(1, 9, 0)ᵀ",
+      "(0, 9, 0)ᵀ"
+    ],
+    "answer": 3,
+    "okMsg": "세 행과 벡터의 내적 결과 (0, 9, 0)ᵀ!",
+    "explanationHtml": "각 행과 <code>(0, 3, 0)</code>의 내적을 구하면 <code>(0, 9, 0)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "3×3 행렬 <code>[[-2, 0, -1], [-2, 3, 3], [2, -1, 1]]</code>과 벡터 <code>(0, -2, 2)ᵀ</code>의 곱의 결과는?",
+    "choices": [
+      "(-1, 0, 4)ᵀ",
+      "(-2, 0, 6)ᵀ",
+      "(-2, 0, 4)ᵀ",
+      "(-2, -1, 4)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "세 행과 벡터의 내적 결과 (-2, 0, 4)ᵀ!",
+    "explanationHtml": "각 행과 <code>(0, -2, 2)</code>의 내적을 구하면 <code>(-2, 0, 4)ᵀ</code>입니다."
   },
   {
     "source": "EP.09 하",
@@ -1170,6 +4290,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>A² = [[1, 2], [0, 1]]</code>이고 한 번 더 곱하면 <code>A³ = [[1, 3], [0, 1]]</code>입니다. 기하학적으로 전단 이동이 3번 누적됩니다."
   },
   {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 2</code> 행렬 <code>A</code>와 <code>2 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 2",
+      "2 × 2",
+      "4 × 5",
+      "5 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 5 × 4이 남습니다!",
+    "explanationHtml": "<code>(5×2)(2×4) → (5×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 6</code> 행렬 <code>A</code>와 <code>6 × 3</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 5",
+      "5 × 6",
+      "6 × 6",
+      "5 × 3"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 5 × 3이 남습니다!",
+    "explanationHtml": "<code>(5×6)(6×3) → (5×3)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>와 <code>6 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 6 ± 1",
+      "6 × 3",
+      "3 × 6",
+      "6 × 6"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 3 × 6이 남습니다!",
+    "explanationHtml": "<code>(3×6)(6×6) → (3×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 2",
+      "2 × 5",
+      "2 × 5 ± 1",
+      "5 × 2"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 5이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×5) → (2×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 4</code> 행렬 <code>A</code>와 <code>4 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 4",
+      "5 × 2",
+      "2 × 5",
+      "4 × 4"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 2 × 5이 남습니다!",
+    "explanationHtml": "<code>(2×4)(4×5) → (2×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 5</code> 행렬 <code>A</code>와 <code>5 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 3",
+      "3 × 5",
+      "5 × 5",
+      "3 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 5가 소거되고 바깥쪽 차원 3 × 4이 남습니다!",
+    "explanationHtml": "<code>(3×5)(5×4) → (3×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 3</code> 행렬 <code>A</code>와 <code>3 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 5 ± 1",
+      "5 × 3",
+      "3 × 5",
+      "3 × 3"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 3가 소거되고 바깥쪽 차원 3 × 5이 남습니다!",
+    "explanationHtml": "<code>(3×3)(3×5) → (3×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 4</code> 행렬 <code>A</code>와 <code>4 × 2</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 4",
+      "2 × 3",
+      "3 × 4",
+      "3 × 2"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 3 × 2이 남습니다!",
+    "explanationHtml": "<code>(3×4)(4×2) → (3×2)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>와 <code>6 × 2</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 2",
+      "6 × 6",
+      "2 × 3",
+      "3 × 6"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 차원 6가 소거되고 바깥쪽 차원 3 × 2이 남습니다!",
+    "explanationHtml": "<code>(3×6)(6×2) → (3×2)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 3</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 3 ± 1",
+      "2 × 2",
+      "2 × 3",
+      "3 × 2"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 3이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×3) → (2×3)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>3 × 2</code> 행렬 <code>A</code>와 <code>2 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "3 × 2",
+      "4 × 3",
+      "2 × 2",
+      "3 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 3 × 4이 남습니다!",
+    "explanationHtml": "<code>(3×2)(2×4) → (3×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>4 × 3</code> 행렬 <code>A</code>와 <code>3 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 3",
+      "3 × 3",
+      "5 × 4",
+      "4 × 5"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 3가 소거되고 바깥쪽 차원 4 × 5이 남습니다!",
+    "explanationHtml": "<code>(4×3)(3×5) → (4×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>와 <code>2 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "6 × 2",
+      "2 × 2",
+      "2 × 6",
+      "2 × 6 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "안쪽 차원 2가 소거되고 바깥쪽 차원 2 × 6이 남습니다!",
+    "explanationHtml": "<code>(2×2)(2×6) → (2×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>5 × 4</code> 행렬 <code>A</code>와 <code>4 × 6</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 6",
+      "6 × 5",
+      "4 × 4",
+      "5 × 4"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 5 × 6이 남습니다!",
+    "explanationHtml": "<code>(5×4)(4×6) → (5×6)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>2 × 5</code> 행렬 <code>A</code>와 <code>5 × 4</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "5 × 5",
+      "4 × 2",
+      "2 × 5",
+      "2 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 차원 5가 소거되고 바깥쪽 차원 2 × 4이 남습니다!",
+    "explanationHtml": "<code>(2×5)(5×4) → (2×4)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-2, 1], [1, 3]]</code>, <code>B = [[-1, -3], [-2, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "0",
+      "7",
+      "-7",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [-2, 1]와 B의 2열 [-3, 1]의 내적 = 7!",
+    "explanationHtml": "<code>-2×-3 + 1×1 = 7</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-2, 3], [-3, -2]]</code>, <code>B = [[2, 0], [3, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "1",
+      "5",
+      "-12",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "A의 1행 [-2, 3]와 B의 2열 [0, 1]의 내적 = 3!",
+    "explanationHtml": "<code>-2×0 + 3×1 = 3</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -2], [4, 0]]</code>, <code>B = [[3, 2], [-2, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "16",
+      "12",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "A의 1행 [4, -2]와 B의 2열 [2, 4]의 내적 = 0!",
+    "explanationHtml": "<code>4×2 + -2×4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -3], [3, 0]]</code>, <code>B = [[4, -2], [-2, 1]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-9",
+      "22",
+      "-11",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [4, -3]와 B의 2열 [-2, 1]의 내적 = -11!",
+    "explanationHtml": "<code>4×-2 + -3×1 = -11</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[0, 3], [2, 4]]</code>, <code>B = [[4, -3], [0, 2]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "0",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [0, 3]와 B의 2열 [-3, 2]의 내적 = 6!",
+    "explanationHtml": "<code>0×-3 + 3×2 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, -1], [-3, -1]]</code>, <code>B = [[2, 0], [4, 0]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "2",
+      "4",
+      "0",
+      "-10"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [4, -1]와 B의 2열 [0, 0]의 내적 = 0!",
+    "explanationHtml": "<code>4×0 + -1×0 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[-3, 2], [-3, -1]]</code>, <code>B = [[1, -2], [1, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-1",
+      "16",
+      "14",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [-3, 2]와 B의 2열 [-2, 4]의 내적 = 14!",
+    "explanationHtml": "<code>-3×-2 + 2×4 = 14</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[0, 0], [0, 2]]</code>, <code>B = [[1, 3], [3, 4]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "2",
+      "6",
+      "0",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "A의 1행 [0, 0]와 B의 2열 [3, 4]의 내적 = 0!",
+    "explanationHtml": "<code>0×3 + 0×4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[4, 3], [-2, -3]]</code>, <code>B = [[-3, 3], [-2, -2]]</code>일 때 곱행렬 <code>AB</code>의 (1행 2열) 성분은?",
+    "choices": [
+      "-18",
+      "6",
+      "12",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "A의 1행 [4, 3]와 B의 2열 [3, -2]의 내적 = 6!",
+    "explanationHtml": "<code>4×3 + 3×-2 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[3, 1], [0, 2]]</code>, <code>B = [[4, 0], [2, 4]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "2",
+      "14",
+      "-2",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(AB)₁₁ = 14, (BA)₁₁ = 12이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>14 - 12 = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 4]]</code>, <code>B = [[3, 0], [1, 3]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "14",
+      "-2",
+      "2",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 14, (BA)₁₁ = 12이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>14 - 12 = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[1, 2], [0, 3]]</code>, <code>B = [[1, 0], [2, 3]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "1",
+      "4",
+      "5",
+      "-4"
+    ],
+    "answer": 1,
+    "okMsg": "(AB)₁₁ = 5, (BA)₁₁ = 1이므로 차이는 4!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>5 - 1 = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 3]]</code>, <code>B = [[3, 0], [3, 1]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "18",
+      "-6",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 18, (BA)₁₁ = 12이므로 차이는 6!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>18 - 12 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[4, 2], [0, 2]]</code>, <code>B = [[3, 0], [3, 4]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "6",
+      "-6",
+      "12",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "(AB)₁₁ = 18, (BA)₁₁ = 12이므로 차이는 6!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>18 - 12 = 6</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>A = [[3, 2], [0, 3]]</code>, <code>B = [[2, 0], [1, 2]]</code>일 때 <code>(AB)₁₁ - (BA)₁₁</code>의 값은?",
+    "choices": [
+      "-2",
+      "8",
+      "2",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "(AB)₁₁ = 8, (BA)₁₁ = 6이므로 차이는 2!",
+    "explanationHtml": "행렬 곱은 비가환이므로 <code>AB</code>와 <code>BA</code>의 (1,1) 성분 차이는 <code>8 - 6 = 2</code>입니다."
+  },
+  {
     "source": "EP.10 하",
     "stemHtml": "<code>2 × 3</code> 행렬이 나타내는 선형변환은 몇 차원 입력을 받아 몇 차원 출력을 뱉는가?",
     "choices": [
@@ -1298,6 +4808,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "T·S는 확대(2배) 후 평행이동(+3, -1)이므로 [[2, 0, 3], [0, 1, -1], [0, 0, 1]]!",
     "explanationHtml": "<code>T = [[1, 0, 3], [0, 1, -1], [0, 0, 1]]</code>과 <code>S = [[2, 0, 0], [0, 1, 0], [0, 0, 1]]</code>을 곱하면 <code>[[2, 0, 3], [0, 1, -1], [0, 0, 1]]</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(8, 8)</code>를 동차좌표 <code>(8, 8, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=6, t_y=0)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(14, 8)",
+      "(2, 8)",
+      "(8, 14)",
+      "(48, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (14, 8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(14, 8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-2, -1)</code>를 동차좌표 <code>(-2, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=4, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-8, 2)",
+      "(2, -3)",
+      "(-4, 3)",
+      "(-6, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (2, -3)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, -3, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -6)</code>를 동차좌표 <code>(-1, -6, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-2, -4)",
+      "(0, -8)",
+      "(1, -12)",
+      "(1, -7)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -4)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -4, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-6, 2)</code>를 동차좌표 <code>(-6, 2, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=0)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-1, 2)",
+      "(-6, -3)",
+      "(-11, 2)",
+      "(30, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (-11, 2)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-11, 2, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, 6)</code>를 동차좌표 <code>(7, 6, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=3)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(12, 3)",
+      "(2, 9)",
+      "(10, 1)",
+      "(-35, 18)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (2, 9)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, 9, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -5)</code>를 동차좌표 <code>(-1, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-3, -6)",
+      "(-2, -7)",
+      "(0, -3)",
+      "(1, 10)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -7)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -7, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-2, -1)</code>를 동차좌표 <code>(-2, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=2, t_y=5)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-4, -5)",
+      "(0, 4)",
+      "(3, 1)",
+      "(-4, -6)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (0, 4)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(0, 4, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, -2)</code>를 동차좌표 <code>(7, -2, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-3, t_y=-1)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(10, -1)",
+      "(6, -5)",
+      "(-21, 2)",
+      "(4, -3)"
+    ],
+    "answer": 3,
+    "okMsg": "동차좌표 평행이동 결과 (4, -3)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(4, -3, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, -5)</code>를 동차좌표 <code>(7, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=3, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(21, 10)",
+      "(4, -3)",
+      "(10, -7)",
+      "(5, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (10, -7)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(10, -7, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(8, -5)</code>를 동차좌표 <code>(8, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=0, t_y=-3)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(0, 15)",
+      "(8, -2)",
+      "(8, -8)",
+      "(5, -5)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (8, -8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(8, -8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(5, 3)</code>를 동차좌표 <code>(5, 3, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=6)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(10, -3)",
+      "(0, 9)",
+      "(-25, 18)",
+      "(11, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (0, 9)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(0, 9, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -1)</code>를 동차좌표 <code>(-1, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-1)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-2, -2)",
+      "(1, 1)",
+      "(-1, -2)",
+      "(0, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -2)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -2, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-5, 7)</code>를 동차좌표 <code>(-5, 7, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=6)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(1, 6)",
+      "(-4, 1)",
+      "(5, 42)",
+      "(-6, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "동차좌표 평행이동 결과 (-6, 13)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-6, 13, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(3, -4)</code>를 동차좌표 <code>(3, -4, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-4)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(2, -8)",
+      "(-1, -5)",
+      "(4, 0)",
+      "(-3, 16)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (2, -8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, -8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-5, 8)</code>를 동차좌표 <code>(-5, 8, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-2, t_y=4)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-1, 6)",
+      "(10, 32)",
+      "(-7, 12)",
+      "(-3, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (-7, 12)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-7, 12, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 1)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(4, -1)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(11, 3)",
+      "(10, 2)",
+      "(10, 3)",
+      "(18, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (6, 4) 후 평행이동 → (10, 3)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(10, 3)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(3, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(-1, 3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(5, 9)",
+      "(4, 12)",
+      "(6, 9)",
+      "(5, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "스케일링 (6, 6) 후 평행이동 → (5, 9)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(5, 9)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(5, 4)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(3, 3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(14, 11)",
+      "(13, 11)",
+      "(13, 10)",
+      "(16, 14)"
+    ],
+    "answer": 1,
+    "okMsg": "스케일링 (10, 8) 후 평행이동 → (13, 11)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(13, 11)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(1, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(-4, 2)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(-6, 10)",
+      "(-2, 7)",
+      "(-1, 8)",
+      "(-2, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "스케일링 (2, 6) 후 평행이동 → (-2, 8)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(-2, 8)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 5)</code>를 <code>(4, 3)</code>배 스케일링한 뒤 <code>(1, -2)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(10, 13)",
+      "(12, 9)",
+      "(9, 12)",
+      "(9, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "스케일링 (8, 15) 후 평행이동 → (9, 13)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(9, 13)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 4)</code>를 <code>(4, 4)</code>배 스케일링한 뒤 <code>(5, 0)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(28, 16)",
+      "(13, 15)",
+      "(13, 16)",
+      "(14, 16)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (8, 16) 후 평행이동 → (13, 16)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(13, 16)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(0, -3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(5, 3)",
+      "(4, 3)",
+      "(4, 2)",
+      "(4, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "스케일링 (4, 6) 후 평행이동 → (4, 3)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(4, 3)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(5, 4)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(-1, 4)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(15, 20)",
+      "(12, 32)",
+      "(14, 20)",
+      "(14, 19)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (15, 16) 후 평행이동 → (14, 20)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(14, 20)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(4, 4)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(-1, 4)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(12, 20)",
+      "(9, 32)",
+      "(11, 20)",
+      "(11, 19)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (12, 16) 후 평행이동 → (11, 20)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(11, 20)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 3</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(9, 3, 3)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(27, 3)",
+      "(27, 9)",
+      "(3, 1)",
+      "(9, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "(3×9/3, 3×3/3) = (9, 3)!",
+    "explanationHtml": "깊이 <code>z = 3</code>로 나누어 원근감을 반영하면 <code>(9, 3)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(6, -3, 3)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(12, -2)",
+      "(12, -6)",
+      "(4, -2)",
+      "(2, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "(2×6/3, 2×-3/3) = (4, -2)!",
+    "explanationHtml": "깊이 <code>z = 3</code>로 나누어 원근감을 반영하면 <code>(4, -2)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(0, 12, 4)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(0, 6)",
+      "(0, 24)",
+      "(0, 3)",
+      "(6, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×0/4, 2×12/4) = (0, 6)!",
+    "explanationHtml": "깊이 <code>z = 4</code>로 나누어 원근감을 반영하면 <code>(0, 6)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(6, -18, 6)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(1, -3)",
+      "(2, -6)",
+      "(12, -6)",
+      "(12, -36)"
+    ],
+    "answer": 1,
+    "okMsg": "(2×6/6, 2×-18/6) = (2, -6)!",
+    "explanationHtml": "깊이 <code>z = 6</code>로 나누어 원근감을 반영하면 <code>(2, -6)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 3</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(2, 6, 2)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(3, 9)",
+      "(1, 3)",
+      "(6, 18)",
+      "(6, 9)"
+    ],
+    "answer": 0,
+    "okMsg": "(3×2/2, 3×6/2) = (3, 9)!",
+    "explanationHtml": "깊이 <code>z = 2</code>로 나누어 원근감을 반영하면 <code>(3, 9)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(0, 18, 6)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(0, 6)",
+      "(0, 36)",
+      "(6, 0)",
+      "(0, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×0/6, 2×18/6) = (0, 6)!",
+    "explanationHtml": "깊이 <code>z = 6</code>로 나누어 원근감을 반영하면 <code>(0, 6)</code>입니다."
   },
   {
     "source": "EP.11 하",
@@ -1430,6 +5330,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "두 번째 벡터가 첫 번째 벡터의 2배이므로 중복됩니다. 남은 두 벡터 <code>(1, 2, 0)</code>과 <code>(0, 1, 1)</code>은 서로 평행하지 않아 선형 독립이므로 생성 공간의 차원은 <code>2차원</code>입니다."
   },
   {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (5)x + (-4)</code>와 <code>q(x) = 5x² + (-2)x + (4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, 3, -8)",
+      "(-1, 7, -8)",
+      "(9, 3, 0)",
+      "(20, -10, -16)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (9, 3, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (2)x + (1)</code>와 <code>q(x) = 2x² + (3)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, -1, -4)",
+      "(6, 5, 6)",
+      "(6, 5, -4)",
+      "(8, 6, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (6, 5, 6)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (5)x + (5)</code>와 <code>q(x) = 1x² + (4)x + (-1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(6, 9, 6)",
+      "(5, 20, -5)",
+      "(4, 1, 6)",
+      "(6, 9, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (6, 9, 4)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 2x² + (1)x + (-3)</code>와 <code>q(x) = 3x² + (5)x + (3)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(6, 5, -9)",
+      "(-1, -4, -6)",
+      "(5, 6, 0)",
+      "(5, 6, -6)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (5, 6, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-4)x + (5)</code>와 <code>q(x) = 1x² + (5)x + (-4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(3, -9, 9)",
+      "(5, 1, 1)",
+      "(5, 1, 9)",
+      "(4, -20, -20)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (5, 1, 1)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (-4)x + (3)</code>와 <code>q(x) = 4x² + (1)x + (2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, -3, 5)",
+      "(1, -5, 1)",
+      "(20, -4, 6)",
+      "(9, -3, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "동차항 계수끼리 더해 (9, -3, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (2)x + (1)</code>와 <code>q(x) = 2x² + (1)x + (-1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, 2, -1)",
+      "(3, 3, 0)",
+      "(3, 3, 2)",
+      "(-1, 1, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (3, 3, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-1)x + (-2)</code>와 <code>q(x) = 4x² + (-3)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(8, -4, -7)",
+      "(8, -4, 3)",
+      "(0, 2, -7)",
+      "(16, 3, -10)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (8, -4, 3)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (-3)x + (0)</code>와 <code>q(x) = 2x² + (-3)x + (-2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, 9, 0)",
+      "(3, -6, 2)",
+      "(-1, 0, 2)",
+      "(3, -6, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (3, -6, -2)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (4)x + (3)</code>와 <code>q(x) = 1x² + (-3)x + (2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(4, -12, 6)",
+      "(3, 7, 1)",
+      "(5, 1, 5)",
+      "(5, 1, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (5, 1, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (5)x + (2)</code>와 <code>q(x) = 2x² + (1)x + (3)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(7, 6, 5)",
+      "(3, 4, -1)",
+      "(7, 6, -1)",
+      "(10, 5, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "동차항 계수끼리 더해 (7, 6, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 3x² + (5)x + (2)</code>와 <code>q(x) = 3x² + (1)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, 5, 10)",
+      "(0, 4, -3)",
+      "(6, 6, 7)",
+      "(6, 6, -3)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (6, 6, 7)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-1)x + (4)</code>와 <code>q(x) = 3x² + (2)x + (1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(1, -3, 3)",
+      "(7, 1, 5)",
+      "(7, 1, 3)",
+      "(12, -2, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (7, 1, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (3)x + (-3)</code>와 <code>q(x) = 3x² + (3)x + (-4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(-2, 0, 1)",
+      "(3, 9, 12)",
+      "(4, 6, 1)",
+      "(4, 6, -7)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (4, 6, -7)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-4)x + (1)</code>와 <code>q(x) = 3x² + (1)x + (4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(7, -3, -3)",
+      "(1, -5, -3)",
+      "(12, -4, 4)",
+      "(7, -3, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (7, -3, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>20</code>, 세로 <code>32</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "56차원",
+      "5120차원",
+      "2560차원",
+      "640차원"
+    ],
+    "answer": 2,
+    "okMsg": "20 × 32 × 4 = 2560차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>2560</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>48</code>, 세로 <code>24</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "76차원",
+      "1152차원",
+      "9216차원",
+      "4608차원"
+    ],
+    "answer": 3,
+    "okMsg": "48 × 24 × 4 = 4608차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>4608</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>12</code>, 세로 <code>28</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "336차원",
+      "1008차원",
+      "41차원",
+      "672차원"
+    ],
+    "answer": 0,
+    "okMsg": "12 × 28 × 1 = 336차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>336</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>8</code>, 세로 <code>10</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "640차원",
+      "320차원",
+      "80차원",
+      "22차원"
+    ],
+    "answer": 1,
+    "okMsg": "8 × 10 × 4 = 320차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>320</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>10</code>, 세로 <code>16</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "27차원",
+      "320차원",
+      "480차원",
+      "160차원"
+    ],
+    "answer": 3,
+    "okMsg": "10 × 16 × 1 = 160차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>160</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>48</code>, 세로 <code>8</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "384차원",
+      "768차원",
+      "1152차원",
+      "57차원"
+    ],
+    "answer": 0,
+    "okMsg": "48 × 8 × 1 = 384차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>384</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>64</code>, 세로 <code>20</code>, 채널 수 <code>3</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "3840차원",
+      "1280차원",
+      "7680차원",
+      "87차원"
+    ],
+    "answer": 0,
+    "okMsg": "64 × 20 × 3 = 3840차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>3840</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>20</code>, 세로 <code>12</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "33차원",
+      "720차원",
+      "480차원",
+      "240차원"
+    ],
+    "answer": 3,
+    "okMsg": "20 × 12 × 1 = 240차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>240</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>28</code>, 세로 <code>20</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "560차원",
+      "2240차원",
+      "52차원",
+      "4480차원"
+    ],
+    "answer": 1,
+    "okMsg": "28 × 20 × 4 = 2240차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>2240</code>차원입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>5</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_5</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "7차원",
+      "10차원",
+      "6차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^5}의 개수는 상수항 1을 포함해 6개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^5</code>까지 총 <code>6</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>7</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_7</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "8차원",
+      "14차원",
+      "7차원",
+      "9차원"
+    ],
+    "answer": 0,
+    "okMsg": "기저 {1, x, x², ..., x^7}의 개수는 상수항 1을 포함해 8개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^7</code>까지 총 <code>8</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>3</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_3</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "6차원",
+      "3차원",
+      "4차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^3}의 개수는 상수항 1을 포함해 4개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^3</code>까지 총 <code>4</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>4</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_4</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "4차원",
+      "6차원",
+      "8차원"
+    ],
+    "answer": 0,
+    "okMsg": "기저 {1, x, x², ..., x^4}의 개수는 상수항 1을 포함해 5개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^4</code>까지 총 <code>5</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>6</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_6</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "8차원",
+      "6차원",
+      "7차원",
+      "12차원"
+    ],
+    "answer": 2,
+    "okMsg": "기저 {1, x, x², ..., x^6}의 개수는 상수항 1을 포함해 7개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^6</code>까지 총 <code>7</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>8</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_8</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "16차원",
+      "10차원",
+      "8차원",
+      "9차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^8}의 개수는 상수항 1을 포함해 9개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^8</code>까지 총 <code>9</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
     "source": "EP.12 하",
     "stemHtml": "연립일차방정식 <code>2x + y = 7</code>, <code>x - y = 2</code>의 해 <code>(x, y)</code>는?",
     "choices": [
@@ -1558,6 +5848,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "det(A) = 1, A⁻¹ = [[1, -1], [-1, 2]] → x = (5 - 3, -5 + 6) = (2, 1)!",
     "explanationHtml": "<code>det(A) = 2·1 - 1·1 = 1</code>이므로 <code>A⁻¹ = [[1, -1], [-1, 2]]</code>입니다. 따라서 <code>x = A⁻¹ · (5, 3) = (2, 1)</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>2x + 3y = -12</code>, <code>1x + (-2)y = 1</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-3, -2)",
+      "(-2, -3)",
+      "(-3, -3)",
+      "(-2, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "대입 검증: 2(-3)+3(-2)=-12, 1(-3)+(-2)(-2)=1!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-3, -2)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 2y = -20</code>, <code>4x + (-4)y = 0</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-3, -4)",
+      "(4, -3)",
+      "(-4, -5)",
+      "(-4, -4)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 3(-4)+2(-4)=-20, 4(-4)+(-4)(-4)=0!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-4, -4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>1x + 3y = -14</code>, <code>2x + (-4)y = 2</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-3, -5)",
+      "(-5, -4)",
+      "(-4, -3)",
+      "(-5, -3)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 1(-5)+3(-3)=-14, 2(-5)+(-4)(-3)=2!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-5, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>4x + 2y = 30</code>, <code>3x + (-3)y = 0</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-5, 6)",
+      "(5, 4)",
+      "(5, 5)",
+      "(6, 5)"
+    ],
+    "answer": 2,
+    "okMsg": "대입 검증: 4(5)+2(5)=30, 3(5)+(-3)(5)=0!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (5, 5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>4x + 1y = -12</code>, <code>1x + (-1)y = 2</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-2, -4)",
+      "(-2, -5)",
+      "(-4, -2)",
+      "(-1, -4)"
+    ],
+    "answer": 0,
+    "okMsg": "대입 검증: 4(-2)+1(-4)=-12, 1(-2)+(-1)(-4)=2!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-2, -4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>2x + 4y = 12</code>, <code>3x + (-1)y = -3</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(0, 2)",
+      "(3, 0)",
+      "(1, 3)",
+      "(0, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 2(0)+4(3)=12, 3(0)+(-1)(3)=-3!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (0, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>1x + 3y = 21</code>, <code>3x + (-4)y = -2</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(6, 5)",
+      "(6, 4)",
+      "(5, 6)",
+      "(7, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "대입 검증: 1(6)+3(5)=21, 3(6)+(-4)(5)=-2!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (6, 5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>2x + 4y = 12</code>, <code>2x + (-1)y = -13</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-4, 4)",
+      "(5, -4)",
+      "(-3, 5)",
+      "(-4, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 2(-4)+4(5)=12, 2(-4)+(-1)(5)=-13!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-4, 5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 1y = 15</code>, <code>4x + (-2)y = 20</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(5, -1)",
+      "(0, 5)",
+      "(5, 0)",
+      "(6, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "대입 검증: 3(5)+1(0)=15, 4(5)+(-2)(0)=20!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (5, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>1x + 2y = -13</code>, <code>1x + (-3)y = 12</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-2, -5)",
+      "(-3, -5)",
+      "(-3, -6)",
+      "(-5, -3)"
+    ],
+    "answer": 1,
+    "okMsg": "대입 검증: 1(-3)+2(-5)=-13, 1(-3)+(-3)(-5)=12!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-3, -5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 3y = 0</code>, <code>2x + (-2)y = 0</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(0, 1)",
+      "(1, 0)",
+      "(0, -1)",
+      "(0, 0)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 3(0)+3(0)=0, 2(0)+(-2)(0)=0!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (0, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 2y = -11</code>, <code>1x + (-1)y = 3</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(-1, -5)",
+      "(0, -4)",
+      "(-4, -1)",
+      "(-1, -4)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 3(-1)+2(-4)=-11, 1(-1)+(-1)(-4)=3!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (-1, -4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 4y = -4</code>, <code>1x + (-1)y = 1</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(0, -2)",
+      "(-1, 0)",
+      "(0, -1)",
+      "(1, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "대입 검증: 3(0)+4(-1)=-4, 1(0)+(-1)(-1)=1!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (0, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>4x + 3y = 16</code>, <code>2x + (-3)y = -10</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(1, 3)",
+      "(4, 1)",
+      "(2, 4)",
+      "(1, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "대입 검증: 4(1)+3(4)=16, 2(1)+(-3)(4)=-10!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (1, 4)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "연립일차방정식 <code>3x + 3y = 18</code>, <code>4x + (-2)y = 6</code>의 해 <code>(x, y)</code>는?",
+    "choices": [
+      "(3, 2)",
+      "(3, 3)",
+      "(-3, 4)",
+      "(4, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "대입 검증: 3(3)+3(3)=18, 4(3)+(-2)(3)=6!",
+    "explanationHtml": "소거법으로 풀면 유일해 <code>(x, y) = (3, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[4, 3], [16, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "11",
+      "13",
+      "12",
+      "-12"
+    ],
+    "answer": 2,
+    "okMsg": "행렬식 4k - 3×16 = 0 → k = 12!",
+    "explanationHtml": "<code>det(A) = 4k - 48 = 0</code>을 풀면 <code>k = 12</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[5, 3], [10, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "6",
+      "-6",
+      "7",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "행렬식 5k - 3×10 = 0 → k = 6!",
+    "explanationHtml": "<code>det(A) = 5k - 30 = 0</code>을 풀면 <code>k = 6</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[6, 6], [12, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "12",
+      "-12",
+      "11",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "행렬식 6k - 6×12 = 0 → k = 12!",
+    "explanationHtml": "<code>det(A) = 6k - 72 = 0</code>을 풀면 <code>k = 12</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[6, 2], [24, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "9",
+      "8",
+      "7",
+      "-8"
+    ],
+    "answer": 1,
+    "okMsg": "행렬식 6k - 2×24 = 0 → k = 8!",
+    "explanationHtml": "<code>det(A) = 6k - 48 = 0</code>을 풀면 <code>k = 8</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[5, 3], [15, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "8",
+      "-9",
+      "9",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "행렬식 5k - 3×15 = 0 → k = 9!",
+    "explanationHtml": "<code>det(A) = 5k - 45 = 0</code>을 풀면 <code>k = 9</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[6, 6], [18, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "19",
+      "-18",
+      "17",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "행렬식 6k - 6×18 = 0 → k = 18!",
+    "explanationHtml": "<code>det(A) = 6k - 108 = 0</code>을 풀면 <code>k = 18</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[5, 6], [15, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "18",
+      "19",
+      "17",
+      "-18"
+    ],
+    "answer": 0,
+    "okMsg": "행렬식 5k - 6×15 = 0 → k = 18!",
+    "explanationHtml": "<code>det(A) = 5k - 90 = 0</code>을 풀면 <code>k = 18</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[3, 6], [6, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "13",
+      "11",
+      "-12",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "행렬식 3k - 6×6 = 0 → k = 12!",
+    "explanationHtml": "<code>det(A) = 3k - 36 = 0</code>을 풀면 <code>k = 12</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "2×2 행렬 <code>[[6, 4], [24, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "15",
+      "16",
+      "-16",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "행렬식 6k - 4×24 = 0 → k = 16!",
+    "explanationHtml": "<code>det(A) = 6k - 96 = 0</code>을 풀면 <code>k = 16</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[2, 1], [1, 1]] · (x, y)ᵀ = (-10, -7)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "-9",
+      "-7",
+      "-6",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "해 (x, y) = (-3, -4)이므로 x + y = -7!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (-3, -4)</code>를 구하면 합은 <code>-7</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[3, 1], [2, 1]] · (x, y)ᵀ = (11, 7)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "4",
+      "3",
+      "1",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "해 (x, y) = (4, -1)이므로 x + y = 3!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (4, -1)</code>를 구하면 합은 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[3, 2], [1, 1]] · (x, y)ᵀ = (-20, -8)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "-8",
+      "0",
+      "-10",
+      "-7"
+    ],
+    "answer": 0,
+    "okMsg": "해 (x, y) = (-4, -4)이므로 x + y = -8!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (-4, -4)</code>를 구하면 합은 <code>-8</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[3, 2], [1, 1]] · (x, y)ᵀ = (8, 3)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "해 (x, y) = (2, 1)이므로 x + y = 3!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (2, 1)</code>를 구하면 합은 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[2, 3], [1, 2]] · (x, y)ᵀ = (2, 1)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "-1",
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "해 (x, y) = (1, 0)이므로 x + y = 1!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (1, 0)</code>를 구하면 합은 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "행렬방정식 <code>[[2, 1], [1, 1]] · (x, y)ᵀ = (-8, -4)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "0",
+      "-4",
+      "-6",
+      "-3"
+    ],
+    "answer": 1,
+    "okMsg": "해 (x, y) = (-4, 0)이므로 x + y = -4!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (-4, 0)</code>를 구하면 합은 <code>-4</code>입니다."
   },
   {
     "source": "EP.13 하",
@@ -1690,6 +6370,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>[a(t+h)² + b(t+h) - a(t-h)² - b(t-h)] / (2h) = (4ath + 2bh) / (2h) = 2at + b = f'(t)</code>이므로 이차함수에 대해서는 중심 차분의 절단 오차가 정확히 <code>0</code>입니다."
   },
   {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[2, 7]</code>의 평균변화율은?",
+    "choices": [
+      "20",
+      "8",
+      "16",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "(98 - 8) / (7 - 2) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(2)) / (7 - 2) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[5, 9]</code>의 평균변화율은?",
+    "choices": [
+      "30",
+      "28",
+      "20",
+      "26"
+    ],
+    "answer": 1,
+    "okMsg": "(162 - 50) / (9 - 5) = 28!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(5)) / (9 - 5) = 28</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[1, 4]</code>의 평균변화율은?",
+    "choices": [
+      "24",
+      "8",
+      "20",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(64 - 4) / (4 - 1) = 20!",
+    "explanationHtml": "평균변화율 <code>(V(4) - V(1)) / (4 - 1) = 20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[1, 5]</code>의 평균변화율은?",
+    "choices": [
+      "8",
+      "28",
+      "20",
+      "24"
+    ],
+    "answer": 3,
+    "okMsg": "(100 - 4) / (5 - 1) = 24!",
+    "explanationHtml": "평균변화율 <code>(V(5) - V(1)) / (5 - 1) = 24</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[2, 4]</code>의 평균변화율은?",
+    "choices": [
+      "21",
+      "15",
+      "12",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "(48 - 12) / (4 - 2) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(4) - V(2)) / (4 - 2) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 6]</code>의 평균변화율은?",
+    "choices": [
+      "18",
+      "24",
+      "21",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "(108 - 3) / (6 - 1) = 21!",
+    "explanationHtml": "평균변화율 <code>(V(6) - V(1)) / (6 - 1) = 21</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[4, 10]</code>의 평균변화율은?",
+    "choices": [
+      "52",
+      "56",
+      "32",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "(400 - 64) / (10 - 4) = 56!",
+    "explanationHtml": "평균변화율 <code>(V(10) - V(4)) / (10 - 4) = 56</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 7]</code>의 평균변화율은?",
+    "choices": [
+      "24",
+      "21",
+      "27",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "(147 - 3) / (7 - 1) = 24!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(1)) / (7 - 1) = 24</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[4, 7]</code>의 평균변화율은?",
+    "choices": [
+      "48",
+      "32",
+      "44",
+      "40"
+    ],
+    "answer": 2,
+    "okMsg": "(196 - 64) / (7 - 4) = 44!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(4)) / (7 - 4) = 44</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 5]</code>의 평균변화율은?",
+    "choices": [
+      "15",
+      "18",
+      "6",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "(75 - 3) / (5 - 1) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(5) - V(1)) / (5 - 1) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 1t²</code>에서 구간 <code>[4, 9]</code>의 평균변화율은?",
+    "choices": [
+      "13",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(81 - 16) / (9 - 4) = 13!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(4)) / (9 - 4) = 13</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[4, 9]</code>의 평균변화율은?",
+    "choices": [
+      "36",
+      "24",
+      "42",
+      "39"
+    ],
+    "answer": 3,
+    "okMsg": "(243 - 48) / (9 - 4) = 39!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(4)) / (9 - 4) = 39</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[4, 6]</code>의 평균변화율은?",
+    "choices": [
+      "27",
+      "30",
+      "33",
+      "24"
+    ],
+    "answer": 1,
+    "okMsg": "(108 - 48) / (6 - 4) = 30!",
+    "explanationHtml": "평균변화율 <code>(V(6) - V(4)) / (6 - 4) = 30</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[1, 7]</code>의 평균변화율은?",
+    "choices": [
+      "16",
+      "18",
+      "14",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "(98 - 2) / (7 - 1) = 16!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(1)) / (7 - 1) = 16</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 1t²</code>에서 구간 <code>[2, 7]</code>의 평균변화율은?",
+    "choices": [
+      "8",
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "(49 - 4) / (7 - 2) = 9!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(2)) / (7 - 2) = 9</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 3x²</code>의 <code>x = 2</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "12",
+      "18",
+      "15",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "(27 - 12) / 1 = 15!",
+    "explanationHtml": "전진차분은 참 미분값 <code>12</code>보다 <code>3</code>만큼 큰 <code>15</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 2x²</code>의 <code>x = 2</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "4",
+      "8",
+      "14",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "(32 - 8) / 2 = 12!",
+    "explanationHtml": "전진차분은 참 미분값 <code>8</code>보다 <code>4</code>만큼 큰 <code>12</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 1x²</code>의 <code>x = 1</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "2",
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "(9 - 1) / 2 = 4!",
+    "explanationHtml": "전진차분은 참 미분값 <code>2</code>보다 <code>2</code>만큼 큰 <code>4</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 2x²</code>의 <code>x = 1</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "8",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "(8 - 2) / 1 = 6!",
+    "explanationHtml": "전진차분은 참 미분값 <code>4</code>보다 <code>2</code>만큼 큰 <code>6</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 4x²</code>의 <code>x = 3</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "12",
+      "24",
+      "36",
+      "32"
+    ],
+    "answer": 3,
+    "okMsg": "(100 - 36) / 2 = 32!",
+    "explanationHtml": "전진차분은 참 미분값 <code>24</code>보다 <code>8</code>만큼 큰 <code>32</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 4</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "20",
+      "55",
+      "40",
+      "50"
+    ],
+    "answer": 3,
+    "okMsg": "(180 - 80) / 2 = 50!",
+    "explanationHtml": "전진차분은 참 미분값 <code>40</code>보다 <code>10</code>만큼 큰 <code>50</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 2</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "35",
+      "10",
+      "20",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "(80 - 20) / 2 = 30!",
+    "explanationHtml": "전진차분은 참 미분값 <code>20</code>보다 <code>10</code>만큼 큰 <code>30</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 5</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "50",
+      "25",
+      "60",
+      "65"
+    ],
+    "answer": 2,
+    "okMsg": "(245 - 125) / 2 = 60!",
+    "explanationHtml": "전진차분은 참 미분값 <code>50</code>보다 <code>10</code>만큼 큰 <code>60</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 1x²</code>의 <code>x = 6</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "13",
+      "11",
+      "14",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(49 - 36) / 1 = 13!",
+    "explanationHtml": "전진차분은 참 미분값 <code>12</code>보다 <code>1</code>만큼 큰 <code>13</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 5x² + (-3)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "64",
+      "67",
+      "77",
+      "57"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(5)(7)+(-3) = 67와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 67</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 3x² + (5)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "41",
+      "52",
+      "53",
+      "47"
+    ],
+    "answer": 3,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(3)(7)+(5) = 47와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 47</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 2x² + (2)x</code>의 <code>x = 3</code>에서 <strong>중앙차분</strong> <code>(f(x+3)-f(x-3))/(2·3)</code>의 값은?",
+    "choices": [
+      "20",
+      "14",
+      "8",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(2)(3)+(2) = 14와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(3) = 14</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 2x² + (-2)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+1)-f(x-1))/(2·1)</code>의 값은?",
+    "choices": [
+      "28",
+      "24",
+      "26",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(2)(7)+(-2) = 26와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 26</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 3x² + (1)x</code>의 <code>x = 1</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "13",
+      "8",
+      "1",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(3)(1)+(1) = 7와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(1) = 7</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 4x² + (-2)x</code>의 <code>x = 4</code>에서 <strong>중앙차분</strong> <code>(f(x+3)-f(x-3))/(2·3)</code>의 값은?",
+    "choices": [
+      "42",
+      "30",
+      "18",
+      "28"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(4)(4)+(-2) = 30와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(4) = 30</code>가 됩니다."
+  },
+  {
     "source": "EP.14 하",
     "stemHtml": "유속 함수 <code>r(t)</code>를 아주 작은 시간 간격 <code>dt</code>로 쪼개 <code>∑ r(t)·dt</code>로 총 부피 변화량을 구하는 기법은?",
     "choices": [
@@ -1818,6 +6888,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "아래로 볼록한 곡선에서는 두 끝점을 이은 직선(할선)이 항상 곡선 위에 놓이므로 과대평가됩니다!",
     "explanationHtml": "<code>r''(t) &gt; 0</code>이면 사다리꼴의 윗변(할선)이 원래 곡선보다 위쪽을 지나므로 사다리꼴 넓이 합이 실제 넓이보다 항상 큽니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[7, 2, 7, 3]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "22",
+      "19",
+      "20",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "(7 + 2 + 7 + 3) × 1 = 19!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>19</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[5, 5, 4, 5]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "20",
+      "14",
+      "19",
+      "24"
+    ],
+    "answer": 2,
+    "okMsg": "(5 + 5 + 4 + 5) × 1 = 19!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>19</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 2</code>마다 측정된 유량이 <code>[3, 7, 5, 5]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "20",
+      "42",
+      "40",
+      "34"
+    ],
+    "answer": 2,
+    "okMsg": "(3 + 7 + 5 + 5) × 2 = 40!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>40</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[3, 9, 3, 4]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "20",
+      "19",
+      "23",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "(3 + 9 + 3 + 4) × 1 = 19!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>19</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[2, 10, 2, 2]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "14",
+      "16",
+      "18",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "(2 + 10 + 2 + 2) × 1 = 16!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 3</code>마다 측정된 유량이 <code>[4, 10, 7, 8]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "29",
+      "90",
+      "75",
+      "87"
+    ],
+    "answer": 3,
+    "okMsg": "(4 + 10 + 7 + 8) × 3 = 87!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>87</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 3</code>마다 측정된 유량이 <code>[5, 7, 4, 4]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "45",
+      "20",
+      "60",
+      "63"
+    ],
+    "answer": 2,
+    "okMsg": "(5 + 7 + 4 + 4) × 3 = 60!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>60</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 2</code>마다 측정된 유량이 <code>[6, 2, 8, 6]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "32",
+      "22",
+      "44",
+      "46"
+    ],
+    "answer": 2,
+    "okMsg": "(6 + 2 + 8 + 6) × 2 = 44!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>44</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 2</code>마다 측정된 유량이 <code>[2, 3, 6, 10]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "38",
+      "42",
+      "21",
+      "44"
+    ],
+    "answer": 1,
+    "okMsg": "(2 + 3 + 6 + 10) × 2 = 42!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>42</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 3</code>마다 측정된 유량이 <code>[6, 3, 3, 3]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "48",
+      "15",
+      "45",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "(6 + 3 + 3 + 3) × 3 = 45!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>45</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[8, 4, 10, 3]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "28",
+      "25",
+      "26",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "(8 + 4 + 10 + 3) × 1 = 25!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>25</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 2</code>마다 측정된 유량이 <code>[4, 10, 5, 4]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "38",
+      "23",
+      "46",
+      "48"
+    ],
+    "answer": 2,
+    "okMsg": "(4 + 10 + 5 + 4) × 2 = 46!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>46</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 2</code>마다 측정된 유량이 <code>[7, 7, 6, 2]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "46",
+      "44",
+      "30",
+      "22"
+    ],
+    "answer": 1,
+    "okMsg": "(7 + 7 + 6 + 2) × 2 = 44!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>44</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 3</code>마다 측정된 유량이 <code>[8, 8, 9, 6]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "93",
+      "69",
+      "31",
+      "96"
+    ],
+    "answer": 0,
+    "okMsg": "(8 + 8 + 9 + 6) × 3 = 93!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>93</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[4, 9, 8, 10]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "27",
+      "32",
+      "31",
+      "41"
+    ],
+    "answer": 2,
+    "okMsg": "(4 + 9 + 8 + 10) × 1 = 31!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>31</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 5x</code>를 구간 <code>[0, 2]</code>에서 <code>2</code>등분(<code>Δx=1</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "5",
+      "6",
+      "15",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "좌측 높이 합 × Δx = 5 (참 적분값 10보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 1, ..., 1</code>의 함숫값 합에 <code>Δx=1</code>를 곱하면 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 2x</code>를 구간 <code>[0, 10]</code>에서 <code>5</code>등분(<code>Δx=2</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "84",
+      "120",
+      "80",
+      "100"
+    ],
+    "answer": 2,
+    "okMsg": "좌측 높이 합 × Δx = 80 (참 적분값 100보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 2, ..., 8</code>의 함숫값 합에 <code>Δx=2</code>를 곱하면 <code>80</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 6x</code>를 구간 <code>[0, 4]</code>에서 <code>2</code>등분(<code>Δx=2</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "48",
+      "24",
+      "36",
+      "72"
+    ],
+    "answer": 1,
+    "okMsg": "좌측 높이 합 × Δx = 24 (참 적분값 48보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 2, ..., 2</code>의 함숫값 합에 <code>Δx=2</code>를 곱하면 <code>24</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 5x</code>를 구간 <code>[0, 4]</code>에서 <code>4</code>등분(<code>Δx=1</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "30",
+      "50",
+      "40",
+      "35"
+    ],
+    "answer": 0,
+    "okMsg": "좌측 높이 합 × Δx = 30 (참 적분값 40보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 1, ..., 3</code>의 함숫값 합에 <code>Δx=1</code>를 곱하면 <code>30</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 5x</code>를 구간 <code>[0, 12]</code>에서 <code>4</code>등분(<code>Δx=3</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "450",
+      "360",
+      "270",
+      "285"
+    ],
+    "answer": 2,
+    "okMsg": "좌측 높이 합 × Δx = 270 (참 적분값 360보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 3, ..., 9</code>의 함숫값 합에 <code>Δx=3</code>를 곱하면 <code>270</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 3x</code>를 구간 <code>[0, 10]</code>에서 <code>5</code>등분(<code>Δx=2</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "120",
+      "126",
+      "180",
+      "150"
+    ],
+    "answer": 0,
+    "okMsg": "좌측 높이 합 × Δx = 120 (참 적분값 150보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 2, ..., 8</code>의 함숫값 합에 <code>Δx=2</code>를 곱하면 <code>120</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 3x</code>를 구간 <code>[0, 15]</code>에서 <code>5</code>등분(<code>Δx=3</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "337",
+      "279",
+      "405",
+      "270"
+    ],
+    "answer": 3,
+    "okMsg": "좌측 높이 합 × Δx = 270 (참 적분값 337보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 3, ..., 12</code>의 함숫값 합에 <code>Δx=3</code>를 곱하면 <code>270</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 2x</code>를 구간 <code>[0, 12]</code>에서 <code>4</code>등분(<code>Δx=3</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "144",
+      "180",
+      "114",
+      "108"
+    ],
+    "answer": 3,
+    "okMsg": "좌측 높이 합 × Δx = 108 (참 적분값 144보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 3, ..., 9</code>의 함숫값 합에 <code>Δx=3</code>를 곱하면 <code>108</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>f(x) = 5x</code>를 구간 <code>[0, 4]</code>에서 <code>2</code>등분(<code>Δx=2</code>)했을 때 <strong>좌측 직사각형 합</strong>은?",
+    "choices": [
+      "40",
+      "60",
+      "20",
+      "30"
+    ],
+    "answer": 2,
+    "okMsg": "좌측 높이 합 × Δx = 20 (참 적분값 40보다 작음)!",
+    "explanationHtml": "좌측 끝점 <code>x = 0, 2, ..., 2</code>의 함숫값 합에 <code>Δx=2</code>를 곱하면 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 2</code>인 세 점의 함숫값이 <code>y₀=10, y₁=12, y₂=2</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "44",
+      "36",
+      "48",
+      "38"
+    ],
+    "answer": 1,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 2/2 · (10 + 24 + 2) = 36!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(10+12)·2/2 + (12+2)·2/2 = 36</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 4</code>인 세 점의 함숫값이 <code>y₀=10, y₁=4, y₂=6</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "56",
+      "80",
+      "48",
+      "52"
+    ],
+    "answer": 2,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 4/2 · (10 + 8 + 6) = 48!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(10+4)·4/2 + (4+6)·4/2 = 48</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 4</code>인 세 점의 함숫값이 <code>y₀=10, y₁=2, y₂=12</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "96",
+      "52",
+      "56",
+      "48"
+    ],
+    "answer": 1,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 4/2 · (10 + 4 + 12) = 52!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(10+2)·4/2 + (2+12)·4/2 = 52</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 3</code>인 세 점의 함숫값이 <code>y₀=8, y₁=16, y₂=4</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "69",
+      "84",
+      "72",
+      "66"
+    ],
+    "answer": 3,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 3/2 · (8 + 32 + 4) = 66!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(8+16)·3/2 + (16+4)·3/2 = 66</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 1</code>인 세 점의 함숫값이 <code>y₀=2, y₁=12, y₂=12</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "20",
+      "26",
+      "19",
+      "14"
+    ],
+    "answer": 2,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 1/2 · (2 + 24 + 12) = 19!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(2+12)·1/2 + (12+12)·1/2 = 19</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "간격 <code>Δx = 3</code>인 세 점의 함숫값이 <code>y₀=8, y₁=16, y₂=2</code>일 때 <strong>사다리꼴 공식</strong> 적분 근삿값은?",
+    "choices": [
+      "63",
+      "72",
+      "66",
+      "78"
+    ],
+    "answer": 0,
+    "okMsg": "Δx/2 · (y₀ + 2y₁ + y₂) = 3/2 · (8 + 32 + 2) = 63!",
+    "explanationHtml": "두 사다리꼴 넓이 합 <code>(8+16)·3/2 + (16+2)·3/2 = 63</code>입니다."
   },
   {
     "source": "EP.15 하",
@@ -1950,6 +7410,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>y(t) = 6t + (1/2)(-2)t² = t(6 - t) = 0</code>에서 체공 시간은 <code>t = 6</code>초입니다. 수평 등속 운동으로 <code>x(6) = 4 × 6 = 24</code>입니다."
   },
   {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 4 m/s</code>, 일정 가속도 <code>a = 6 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "30 m/s",
+      "46 m/s",
+      "10 m/s",
+      "40 m/s"
+    ],
+    "answer": 3,
+    "okMsg": "v(t) = v₀ + at = 4 + 6×6 = 40 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 40</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 9 m/s</code>, 일정 가속도 <code>a = 6 m/s²</code>로 <code>t = 7</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "69 m/s",
+      "15 m/s",
+      "51 m/s",
+      "57 m/s"
+    ],
+    "answer": 2,
+    "okMsg": "v(t) = v₀ + at = 9 + 6×7 = 51 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 51</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 10 m/s</code>, 일정 가속도 <code>a = 2 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "12 m/s",
+      "22 m/s",
+      "62 m/s",
+      "24 m/s"
+    ],
+    "answer": 1,
+    "okMsg": "v(t) = v₀ + at = 10 + 2×6 = 22 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 22</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 6 m/s</code>, 일정 가속도 <code>a = 1 m/s²</code>로 <code>t = 5</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "11 m/s",
+      "31 m/s",
+      "7 m/s",
+      "12 m/s"
+    ],
+    "answer": 0,
+    "okMsg": "v(t) = v₀ + at = 6 + 1×5 = 11 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 11</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 10 m/s</code>, 일정 가속도 <code>a = 6 m/s²</code>로 <code>t = 7</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "76 m/s",
+      "58 m/s",
+      "16 m/s",
+      "52 m/s"
+    ],
+    "answer": 3,
+    "okMsg": "v(t) = v₀ + at = 10 + 6×7 = 52 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 52</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 8 m/s</code>, 일정 가속도 <code>a = 2 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "50 m/s",
+      "10 m/s",
+      "22 m/s",
+      "20 m/s"
+    ],
+    "answer": 3,
+    "okMsg": "v(t) = v₀ + at = 8 + 2×6 = 20 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 2 m/s</code>, 일정 가속도 <code>a = 3 m/s²</code>로 <code>t = 5</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "13 m/s",
+      "17 m/s",
+      "5 m/s",
+      "20 m/s"
+    ],
+    "answer": 1,
+    "okMsg": "v(t) = v₀ + at = 2 + 3×5 = 17 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 17</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 7 m/s</code>, 일정 가속도 <code>a = 2 m/s²</code>로 <code>t = 3</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "15 m/s",
+      "23 m/s",
+      "9 m/s",
+      "13 m/s"
+    ],
+    "answer": 3,
+    "okMsg": "v(t) = v₀ + at = 7 + 2×3 = 13 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 13</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 8 m/s</code>, 일정 가속도 <code>a = 2 m/s²</code>로 <code>t = 4</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "16 m/s",
+      "18 m/s",
+      "10 m/s",
+      "34 m/s"
+    ],
+    "answer": 0,
+    "okMsg": "v(t) = v₀ + at = 8 + 2×4 = 16 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 16</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 4 m/s</code>, 일정 가속도 <code>a = 4 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "24 m/s",
+      "8 m/s",
+      "28 m/s",
+      "32 m/s"
+    ],
+    "answer": 2,
+    "okMsg": "v(t) = v₀ + at = 4 + 4×6 = 28 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 28</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 5 m/s</code>, 일정 가속도 <code>a = 2 m/s²</code>로 <code>t = 3</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "13 m/s",
+      "11 m/s",
+      "7 m/s",
+      "17 m/s"
+    ],
+    "answer": 1,
+    "okMsg": "v(t) = v₀ + at = 5 + 2×3 = 11 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 11</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 8 m/s</code>, 일정 가속도 <code>a = 1 m/s²</code>로 <code>t = 8</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "17 m/s",
+      "9 m/s",
+      "16 m/s",
+      "65 m/s"
+    ],
+    "answer": 2,
+    "okMsg": "v(t) = v₀ + at = 8 + 1×8 = 16 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 16</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 2 m/s</code>, 일정 가속도 <code>a = 6 m/s²</code>로 <code>t = 5</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "32 m/s",
+      "16 m/s",
+      "38 m/s",
+      "8 m/s"
+    ],
+    "answer": 0,
+    "okMsg": "v(t) = v₀ + at = 2 + 6×5 = 32 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 32</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 10 m/s</code>, 일정 가속도 <code>a = 5 m/s²</code>로 <code>t = 5</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "40 m/s",
+      "55 m/s",
+      "35 m/s",
+      "15 m/s"
+    ],
+    "answer": 2,
+    "okMsg": "v(t) = v₀ + at = 10 + 5×5 = 35 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 35</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "초기 속도 <code>v₀ = 11 m/s</code>, 일정 가속도 <code>a = 3 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "32 m/s",
+      "14 m/s",
+      "69 m/s",
+      "29 m/s"
+    ],
+    "answer": 3,
+    "okMsg": "v(t) = v₀ + at = 11 + 3×6 = 29 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 29</code>입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 4</code>, 가속도 <code>a = 4</code>일 때 <code>t = 7</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "130",
+      "224",
+      "126",
+      "56"
+    ],
+    "answer": 2,
+    "okMsg": "4×7 + ½×4×7² = 126!",
+    "explanationHtml": "<code>28 + 98 = 126</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 6</code>, 가속도 <code>a = 8</code>일 때 <code>t = 3</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "42",
+      "54",
+      "90",
+      "62"
+    ],
+    "answer": 1,
+    "okMsg": "6×3 + ½×8×3² = 54!",
+    "explanationHtml": "<code>18 + 36 = 54</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 2</code>, 가속도 <code>a = 2</code>일 때 <code>t = 3</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "15",
+      "17",
+      "24",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "2×3 + ½×2×3² = 15!",
+    "explanationHtml": "<code>6 + 9 = 15</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 3</code>, 가속도 <code>a = 6</code>일 때 <code>t = 7</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "168",
+      "174",
+      "63",
+      "315"
+    ],
+    "answer": 0,
+    "okMsg": "3×7 + ½×6×7² = 168!",
+    "explanationHtml": "<code>21 + 147 = 168</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 2</code>, 가속도 <code>a = 6</code>일 때 <code>t = 6</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "228",
+      "48",
+      "126",
+      "120"
+    ],
+    "answer": 3,
+    "okMsg": "2×6 + ½×6×6² = 120!",
+    "explanationHtml": "<code>12 + 108 = 120</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 6</code>, 가속도 <code>a = 8</code>일 때 <code>t = 6</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "324",
+      "188",
+      "180",
+      "84"
+    ],
+    "answer": 2,
+    "okMsg": "6×6 + ½×8×6² = 180!",
+    "explanationHtml": "<code>36 + 144 = 180</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 10</code>, 가속도 <code>a = 8</code>일 때 <code>t = 3</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "54",
+      "102",
+      "66",
+      "74"
+    ],
+    "answer": 2,
+    "okMsg": "10×3 + ½×8×3² = 66!",
+    "explanationHtml": "<code>30 + 36 = 66</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 5</code>, 가속도 <code>a = 6</code>일 때 <code>t = 7</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "188",
+      "77",
+      "329",
+      "182"
+    ],
+    "answer": 3,
+    "okMsg": "5×7 + ½×6×7² = 182!",
+    "explanationHtml": "<code>35 + 147 = 182</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "초기 속도 <code>v₀ = 4</code>, 가속도 <code>a = 8</code>일 때 <code>t = 3</code>초 동안의 이동 거리 <code>s = v₀t + ½at²</code>는?",
+    "choices": [
+      "48",
+      "56",
+      "84",
+      "36"
+    ],
+    "answer": 0,
+    "okMsg": "4×3 + ½×8×3² = 48!",
+    "explanationHtml": "<code>12 + 36 = 48</code>만큼 이동합니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(3, 5)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 3</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(3, -30)",
+      "(9, -30)",
+      "(9, 60)",
+      "(9, -15)"
+    ],
+    "answer": 1,
+    "okMsg": "x = 3·3 = 9, y = 5·3 - 5·3² = -30!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(9, -30)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(4, 6)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 1</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(8, 1)",
+      "(4, -4)",
+      "(4, 1)",
+      "(4, 11)"
+    ],
+    "answer": 2,
+    "okMsg": "x = 4·1 = 4, y = 6·1 - 5·1² = 1!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(4, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(3, 5)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 2</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(6, 30)",
+      "(3, -10)",
+      "(6, -10)",
+      "(9, -10)"
+    ],
+    "answer": 2,
+    "okMsg": "x = 3·2 = 6, y = 5·2 - 5·2² = -10!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(6, -10)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(1, 7)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 3</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(3, -24)",
+      "(1, -24)",
+      "(3, 66)",
+      "(3, -9)"
+    ],
+    "answer": 0,
+    "okMsg": "x = 1·3 = 3, y = 7·3 - 5·3² = -24!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(3, -24)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(5, 2)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 4</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(5, -72)",
+      "(20, 88)",
+      "(20, -32)",
+      "(20, -72)"
+    ],
+    "answer": 3,
+    "okMsg": "x = 5·4 = 20, y = 2·4 - 5·4² = -72!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(20, -72)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "원점에서 초기 속도 <code>(1, 3)</code>로 발사되어 가속도 <code>(0, -10)</code>를 받을 때 <code>t = 2</code>초 후 위치 <code>(x, y)</code>는?",
+    "choices": [
+      "(2, -14)",
+      "(2, 26)",
+      "(3, -14)",
+      "(1, -14)"
+    ],
+    "answer": 0,
+    "okMsg": "x = 1·2 = 2, y = 3·2 - 5·2² = -14!",
+    "explanationHtml": "x축은 등속, y축은 등가속도 공식을 각각 적용해 <code>(2, -14)</code>를 얻습니다."
+  },
+  {
     "source": "EP.16 하",
     "stemHtml": "오일러 방법(Euler's Method)의 한 걸음(<code>dt</code>) 갱신 절차로 올바른 것은?",
     "choices": [
@@ -2078,6 +7928,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "|1 - 2·dt| < 1을 풀면 0 < dt < 1! dt ≥ 1이면 진동·발산합니다.",
     "explanationHtml": "매 스텝 곱해지는 계수의 절댓값 <code>|1 - 2·dt| &lt; 1</code>이어야 수렴하므로 <code>-1 &lt; 1 - 2·dt &lt; 1</code> → <code>0 &lt; dt &lt; 1</code>입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 3, v = 7, a = 4</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(7, 11)",
+      "(14, 11)",
+      "(10, 11)",
+      "(10, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 3 + 7·1 = 10, v₁ = 7 + 4·1 = 11!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 5, v = 7, a = 4</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(23, 15)",
+      "(35, 15)",
+      "(19, 15)",
+      "(19, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 5 + 7·2 = 19, v₁ = 7 + 4·2 = 15!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 7, v = 2, a = 3</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 5)",
+      "(9, 5)",
+      "(12, 5)",
+      "(9, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "x₁ = 7 + 2·1 = 9, v₁ = 2 + 3·1 = 5!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 7, a = 2</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(18, 9)",
+      "(16, 7)",
+      "(11, 9)",
+      "(16, 9)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 9 + 7·1 = 16, v₁ = 7 + 2·1 = 9!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 4, a = 5</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(12, 4)",
+      "(13, 9)",
+      "(12, 9)",
+      "(17, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 4·1 = 12, v₁ = 4 + 5·1 = 9!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 5, a = 4</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(23, 13)",
+      "(35, 13)",
+      "(19, 5)",
+      "(19, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 9 + 5·2 = 19, v₁ = 5 + 4·2 = 13!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 5, a = 5</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(13, 10) ± 1",
+      "(13, 5)",
+      "(13, 10)",
+      "(18, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 5·1 = 13, v₁ = 5 + 5·1 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 0, v = 2, a = 1</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(3, 3)",
+      "(2, 3)",
+      "(2, 2)",
+      "(1, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "x₁ = 0 + 2·1 = 2, v₁ = 2 + 1·1 = 3!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 2, v = 7, a = 3</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(16, 13)",
+      "(16, 7)",
+      "(28, 13)",
+      "(19, 13)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 2 + 7·2 = 16, v₁ = 7 + 3·2 = 13!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 3, a = 1</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(11, 3)",
+      "(9, 4)",
+      "(11, 4)",
+      "(12, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 3·1 = 11, v₁ = 3 + 1·1 = 4!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 8, a = 2</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 10)",
+      "(16, 8)",
+      "(16, 10)",
+      "(18, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 8·1 = 16, v₁ = 8 + 2·1 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 2, v = 2, a = 5</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(11, 12)",
+      "(6, 2)",
+      "(26, 12)",
+      "(6, 12)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 2 + 2·2 = 6, v₁ = 2 + 5·2 = 12!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 6, a = 2</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(21, 10)",
+      "(29, 10)",
+      "(21, 6)",
+      "(23, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 9 + 6·2 = 21, v₁ = 6 + 2·2 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 2, a = 3</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 5)",
+      "(10, 2)",
+      "(13, 5)",
+      "(11, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 8 + 2·1 = 10, v₁ = 2 + 3·1 = 5!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 7, v = 6, a = 1</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(19, 6)",
+      "(20, 8)",
+      "(23, 8)",
+      "(19, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 7 + 6·2 = 19, v₁ = 6 + 1·2 = 8!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=3, a=6</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "12",
+      "3",
+      "24",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=3, v₁=9 → 2스텝: x₂=3+9=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>18</code>보다 <code>6</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=4, a=3</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "11",
+      "4",
+      "17",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=4, v₁=7 → 2스텝: x₂=4+7=11!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 11</code>는 참값 <code>14</code>보다 <code>3</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=4, a=4</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "4",
+      "20",
+      "16",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "1스텝: x₁=4, v₁=8 → 2스텝: x₂=4+8=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>16</code>보다 <code>4</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=3, a=2</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "8",
+      "10",
+      "3",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=3, v₁=5 → 2스텝: x₂=3+5=8!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 8</code>는 참값 <code>10</code>보다 <code>2</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=4</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "22",
+      "18",
+      "14",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "1스텝: x₁=5, v₁=9 → 2스텝: x₂=5+9=14!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 14</code>는 참값 <code>18</code>보다 <code>4</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=2, a=5</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "9",
+      "14",
+      "2",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=2, v₁=7 → 2스텝: x₂=2+7=9!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 9</code>는 참값 <code>14</code>보다 <code>5</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=5</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "20",
+      "25",
+      "5",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "1스텝: x₁=5, v₁=10 → 2스텝: x₂=5+10=15!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 15</code>는 참값 <code>20</code>보다 <code>5</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=2, a=3</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "2",
+      "13",
+      "7",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "1스텝: x₁=2, v₁=5 → 2스텝: x₂=2+5=7!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 7</code>는 참값 <code>10</code>보다 <code>3</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=2</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "14",
+      "12",
+      "5",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "1스텝: x₁=5, v₁=7 → 2스텝: x₂=5+7=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>14</code>보다 <code>2</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 16</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "4",
+      "8",
+      "16",
+      "24"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 16 × 1² = 8!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 8</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 10</code> 운동에서 <code>Δt = 2</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "30",
+      "20",
+      "40",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 10 × 2² = 20!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 20</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 8</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "8",
+      "4",
+      "12",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 8 × 1² = 4!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 4</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 10</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "6",
+      "10",
+      "15",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "½·a·Δt² = ½ × 10 × 1² = 5!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 12</code> 운동에서 <code>Δt = 3</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "27",
+      "54",
+      "108",
+      "36"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 12 × 3² = 54!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 54</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 4</code> 운동에서 <code>Δt = 3</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "18",
+      "36",
+      "9",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "½·a·Δt² = ½ × 4 × 3² = 18!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 18</code>입니다."
   },
   {
     "source": "EP.17 하",
@@ -2210,6 +8450,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>Sum(Product(2, x), Product(3, Difference(x, 1)))</code>로 조립되므로 내부 연산자 노드 <code>4개</code> + 잎사귀 노드 <code>5개</code> = 총 <code>9개</code>입니다."
   },
   {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(2), Num(5)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "12",
+      "10",
+      "14",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "(2 × 5) + 2 = 12!",
+    "explanationHtml": "안쪽 <code>Mul(2, 5) = 10</code>를 먼저 평가하고 <code>2</code>를 더해 <code>12</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(5)), Num(1))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "25",
+      "9",
+      "24",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "(4 × 5) + 1 = 21!",
+    "explanationHtml": "안쪽 <code>Mul(4, 5) = 20</code>를 먼저 평가하고 <code>1</code>를 더해 <code>21</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(4)), Num(3))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "12",
+      "18",
+      "21",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "(3 × 4) + 3 = 15!",
+    "explanationHtml": "안쪽 <code>Mul(3, 4) = 12</code>를 먼저 평가하고 <code>3</code>를 더해 <code>15</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(7), Num(5)), Num(6))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "41",
+      "37",
+      "77",
+      "48"
+    ],
+    "answer": 0,
+    "okMsg": "(7 × 5) + 6 = 41!",
+    "explanationHtml": "안쪽 <code>Mul(7, 5) = 35</code>를 먼저 평가하고 <code>6</code>를 더해 <code>41</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(2)), Num(5))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "42",
+      "23",
+      "17",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(6 × 2) + 5 = 17!",
+    "explanationHtml": "안쪽 <code>Mul(6, 2) = 12</code>를 먼저 평가하고 <code>5</code>를 더해 <code>17</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(5), Num(6)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "40",
+      "17",
+      "32",
+      "37"
+    ],
+    "answer": 2,
+    "okMsg": "(5 × 6) + 2 = 32!",
+    "explanationHtml": "안쪽 <code>Mul(5, 6) = 30</code>를 먼저 평가하고 <code>2</code>를 더해 <code>32</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(2)), Num(5))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "11",
+      "14",
+      "13",
+      "21"
+    ],
+    "answer": 0,
+    "okMsg": "(3 × 2) + 5 = 11!",
+    "explanationHtml": "안쪽 <code>Mul(3, 2) = 6</code>를 먼저 평가하고 <code>5</code>를 더해 <code>11</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(7)), Num(1))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "43",
+      "48",
+      "49",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "(6 × 7) + 1 = 43!",
+    "explanationHtml": "안쪽 <code>Mul(6, 7) = 42</code>를 먼저 평가하고 <code>1</code>를 더해 <code>43</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(5), Num(2)), Num(4))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "30",
+      "14",
+      "13",
+      "19"
+    ],
+    "answer": 1,
+    "okMsg": "(5 × 2) + 4 = 14!",
+    "explanationHtml": "안쪽 <code>Mul(5, 2) = 10</code>를 먼저 평가하고 <code>4</code>를 더해 <code>14</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(2), Num(3)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "8",
+      "9",
+      "6",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "(2 × 3) + 2 = 8!",
+    "explanationHtml": "안쪽 <code>Mul(2, 3) = 6</code>를 먼저 평가하고 <code>2</code>를 더해 <code>8</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(5)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "14",
+      "22",
+      "26",
+      "28"
+    ],
+    "answer": 1,
+    "okMsg": "(4 × 5) + 2 = 22!",
+    "explanationHtml": "안쪽 <code>Mul(4, 5) = 20</code>를 먼저 평가하고 <code>2</code>를 더해 <code>22</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(6)), Num(8))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "26",
+      "29",
+      "51",
+      "42"
+    ],
+    "answer": 0,
+    "okMsg": "(3 × 6) + 8 = 26!",
+    "explanationHtml": "안쪽 <code>Mul(3, 6) = 18</code>를 먼저 평가하고 <code>8</code>를 더해 <code>26</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(5)), Num(9))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "39",
+      "84",
+      "45",
+      "51"
+    ],
+    "answer": 0,
+    "okMsg": "(6 × 5) + 9 = 39!",
+    "explanationHtml": "안쪽 <code>Mul(6, 5) = 30</code>를 먼저 평가하고 <code>9</code>를 더해 <code>39</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(4)), Num(4))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "32",
+      "16",
+      "24",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "(4 × 4) + 4 = 20!",
+    "explanationHtml": "안쪽 <code>Mul(4, 4) = 16</code>를 먼저 평가하고 <code>4</code>를 더해 <code>20</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(4)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "18",
+      "22",
+      "12",
+      "24"
+    ],
+    "answer": 0,
+    "okMsg": "(4 × 4) + 2 = 18!",
+    "explanationHtml": "안쪽 <code>Mul(4, 4) = 16</code>를 먼저 평가하고 <code>2</code>를 더해 <code>18</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "60",
+      "900",
+      "180",
+      "100"
+    ],
+    "answer": 2,
+    "okMsg": "5 × (4 + 2)² = 5 × 36 = 180!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×36 = 180</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 3</code>를 대입한 평가값은?",
+    "choices": [
+      "75",
+      "30",
+      "225",
+      "39"
+    ],
+    "answer": 0,
+    "okMsg": "3 × (3 + 2)² = 3 × 25 = 75!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×25 = 75</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(2), Pow(Add(Var('x'), Num(3)), Num(2)))</code>에 <code>x = 5</code>를 대입한 평가값은?",
+    "choices": [
+      "32",
+      "128",
+      "68",
+      "256"
+    ],
+    "answer": 1,
+    "okMsg": "2 × (5 + 3)² = 2 × 64 = 128!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>2×64 = 128</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(1)), Num(2)))</code>에 <code>x = 3</code>를 대입한 평가값은?",
+    "choices": [
+      "144",
+      "30",
+      "24",
+      "48"
+    ],
+    "answer": 3,
+    "okMsg": "3 × (3 + 1)² = 3 × 16 = 48!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×16 = 48</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(4)), Num(2)))</code>에 <code>x = 2</code>를 대입한 평가값은?",
+    "choices": [
+      "180",
+      "60",
+      "900",
+      "100"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (2 + 4)² = 5 × 36 = 180!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×36 = 180</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "60",
+      "36",
+      "324",
+      "108"
+    ],
+    "answer": 3,
+    "okMsg": "3 × (4 + 2)² = 3 × 36 = 108!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×36 = 108</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 5</code>를 대입한 평가값은?",
+    "choices": [
+      "441",
+      "147",
+      "87",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "3 × (5 + 2)² = 3 × 49 = 147!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×49 = 147</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(5)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "405",
+      "2025",
+      "90",
+      "205"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (4 + 5)² = 5 × 81 = 405!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×81 = 405</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(5)), Num(2)))</code>에 <code>x = 2</code>를 대입한 평가값은?",
+    "choices": [
+      "245",
+      "70",
+      "145",
+      "1225"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (2 + 5)² = 5 × 49 = 245!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×49 = 245</code>입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>5</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "9개",
+      "11개",
+      "10개",
+      "13개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 5개 + 피연산자(잎) 6개 = 총 11개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>5</code>개면 잎 노드는 <code>6</code>개이므로 총 <code>11</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>1 * x + 7</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "7개",
+      "3개",
+      "4개",
+      "5개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 2개 + 피연산자(잎) 3개 = 총 5개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>2</code>개면 잎 노드는 <code>3</code>개이므로 총 <code>5</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>6 * x + 7</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "4개",
+      "7개",
+      "3개",
+      "5개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 2개 + 피연산자(잎) 3개 = 총 5개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>2</code>개면 잎 노드는 <code>3</code>개이므로 총 <code>5</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>12</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "23개",
+      "25개",
+      "27개",
+      "24개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 12개 + 피연산자(잎) 13개 = 총 25개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>12</code>개면 잎 노드는 <code>13</code>개이므로 총 <code>25</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>10</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "23개",
+      "21개",
+      "19개",
+      "20개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 10개 + 피연산자(잎) 11개 = 총 21개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>10</code>개면 잎 노드는 <code>11</code>개이므로 총 <code>21</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>(8 * x + 8) * (x - 8)</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "11개",
+      "8개",
+      "7개",
+      "9개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 4개 + 피연산자(잎) 5개 = 총 9개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>4</code>개면 잎 노드는 <code>5</code>개이므로 총 <code>9</code>개입니다."
+  },
+  {
     "source": "EP.18 하",
     "stemHtml": "AST 기호 미분에서 <code>Product(a, b).derivative('x')</code>가 반환해야 하는 새 트리는?",
     "choices": [
@@ -2338,6 +8968,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "겉미분 n·u^(n-1)에 속미분 u.derivative('x')까지 곱해야 연쇄법칙이 완성됩니다!",
     "explanationHtml": "<code>(u<sup>n</sup>)' = n · u<sup>n-1</sup> · u'</code>이므로 <code>Product(Product(Number(n), Power(u, Number(n - 1))), u.derivative('x'))</code>를 반환해야 합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 6x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 4</code>을 대입한 값은?",
+    "choices": [
+      "288",
+      "384",
+      "48",
+      "1152"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 18x^2 → f'(4) = 288!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(6x^3)' = 18x^2</code>에 <code>x=4</code>을 대입하면 <code>288</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 3x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "24",
+      "72",
+      "36",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 9x^2 → f'(2) = 36!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(3x^3)' = 9x^2</code>에 <code>x=2</code>을 대입하면 <code>36</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 6x^5</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "480",
+      "192",
+      "960",
+      "80"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 30x^4 → f'(2) = 480!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(6x^5)' = 30x^4</code>에 <code>x=2</code>을 대입하면 <code>480</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 5x^4</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 1</code>을 대입한 값은?",
+    "choices": [
+      "20",
+      "25",
+      "4",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 20x^3 → f'(1) = 20!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(5x^4)' = 20x^3</code>에 <code>x=1</code>을 대입하면 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 6x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "12",
+      "144",
+      "72",
+      "48"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 18x^2 → f'(2) = 72!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(6x^3)' = 18x^2</code>에 <code>x=2</code>을 대입하면 <code>72</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 3x^2</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "24",
+      "15",
+      "4",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 6x^1 → f'(2) = 12!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(3x^2)' = 6x^1</code>에 <code>x=2</code>을 대입하면 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 2x^4</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "64",
+      "128",
+      "32",
+      "66"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 8x^3 → f'(2) = 64!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(2x^4)' = 8x^3</code>에 <code>x=2</code>을 대입하면 <code>64</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 2x^5</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 2</code>을 대입한 값은?",
+    "choices": [
+      "64",
+      "160",
+      "320",
+      "80"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 10x^4 → f'(2) = 160!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(2x^5)' = 10x^4</code>에 <code>x=2</code>을 대입하면 <code>160</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 5x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 4</code>을 대입한 값은?",
+    "choices": [
+      "320",
+      "240",
+      "960",
+      "48"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 15x^2 → f'(4) = 240!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(5x^3)' = 15x^2</code>에 <code>x=4</code>을 대입하면 <code>240</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 3x^4</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 1</code>을 대입한 값은?",
+    "choices": [
+      "15",
+      "3",
+      "4",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 12x^3 → f'(1) = 12!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(3x^4)' = 12x^3</code>에 <code>x=1</code>을 대입하면 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 4x^2</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 3</code>을 대입한 값은?",
+    "choices": [
+      "72",
+      "36",
+      "24",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 8x^1 → f'(3) = 24!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(4x^2)' = 8x^1</code>에 <code>x=3</code>을 대입하면 <code>24</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 5x^4</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 4</code>을 대입한 값은?",
+    "choices": [
+      "1280",
+      "256",
+      "5120",
+      "1285"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 20x^3 → f'(4) = 1280!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(5x^4)' = 20x^3</code>에 <code>x=4</code>을 대입하면 <code>1280</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 4x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 1</code>을 대입한 값은?",
+    "choices": [
+      "16",
+      "4",
+      "3",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 12x^2 → f'(1) = 12!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(4x^3)' = 12x^2</code>에 <code>x=1</code>을 대입하면 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 2x^2</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 3</code>을 대입한 값은?",
+    "choices": [
+      "36",
+      "18",
+      "6",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 4x^1 → f'(3) = 12!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(2x^2)' = 4x^1</code>에 <code>x=3</code>을 대입하면 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "기호 미분 규칙으로 <code>f(x) = 3x^3</code>의 도함수 <code>f'(x)</code>를 구한 뒤 <code>x = 3</code>을 대입한 값은?",
+    "choices": [
+      "27",
+      "84",
+      "243",
+      "81"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 9x^2 → f'(3) = 81!",
+    "explanationHtml": "거듭제곱 미분 규칙 <code>(3x^3)' = 9x^2</code>에 <code>x=3</code>을 대입하면 <code>81</code>입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (3x + 3)²</code>을 연쇄법칙으로 미분한 <code>f'(2)</code>의 값은?",
+    "choices": [
+      "27",
+      "57",
+      "54",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "2(3x+3)·3에 x=2을 대입 → 2(9)·3 = 54!",
+    "explanationHtml": "바깥 미분 <code>2(3x+3)</code>와 안쪽 미분 <code>3</code>를 곱해 <code>54</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (2x + 5)²</code>을 연쇄법칙으로 미분한 <code>f'(3)</code>의 값은?",
+    "choices": [
+      "46",
+      "22",
+      "44",
+      "121"
+    ],
+    "answer": 2,
+    "okMsg": "2(2x+5)·2에 x=3을 대입 → 2(11)·2 = 44!",
+    "explanationHtml": "바깥 미분 <code>2(2x+5)</code>와 안쪽 미분 <code>2</code>를 곱해 <code>44</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (5x + 3)²</code>을 연쇄법칙으로 미분한 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "16",
+      "80",
+      "40",
+      "85"
+    ],
+    "answer": 1,
+    "okMsg": "2(5x+3)·5에 x=1을 대입 → 2(8)·5 = 80!",
+    "explanationHtml": "바깥 미분 <code>2(5x+3)</code>와 안쪽 미분 <code>5</code>를 곱해 <code>80</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (2x + 2)²</code>을 연쇄법칙으로 미분한 <code>f'(4)</code>의 값은?",
+    "choices": [
+      "100",
+      "40",
+      "20",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "2(2x+2)·2에 x=4을 대입 → 2(10)·2 = 40!",
+    "explanationHtml": "바깥 미분 <code>2(2x+2)</code>와 안쪽 미분 <code>2</code>를 곱해 <code>40</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (2x + 4)²</code>을 연쇄법칙으로 미분한 <code>f'(4)</code>의 값은?",
+    "choices": [
+      "48",
+      "50",
+      "144",
+      "24"
+    ],
+    "answer": 0,
+    "okMsg": "2(2x+4)·2에 x=4을 대입 → 2(12)·2 = 48!",
+    "explanationHtml": "바깥 미분 <code>2(2x+4)</code>와 안쪽 미분 <code>2</code>를 곱해 <code>48</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (5x + 5)²</code>을 연쇄법칙으로 미분한 <code>f'(3)</code>의 값은?",
+    "choices": [
+      "205",
+      "100",
+      "200",
+      "40"
+    ],
+    "answer": 2,
+    "okMsg": "2(5x+5)·5에 x=3을 대입 → 2(20)·5 = 200!",
+    "explanationHtml": "바깥 미분 <code>2(5x+5)</code>와 안쪽 미분 <code>5</code>를 곱해 <code>200</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (5x + 3)²</code>을 연쇄법칙으로 미분한 <code>f'(2)</code>의 값은?",
+    "choices": [
+      "26",
+      "130",
+      "65",
+      "135"
+    ],
+    "answer": 1,
+    "okMsg": "2(5x+3)·5에 x=2을 대입 → 2(13)·5 = 130!",
+    "explanationHtml": "바깥 미분 <code>2(5x+3)</code>와 안쪽 미분 <code>5</code>를 곱해 <code>130</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (4x + 3)²</code>을 연쇄법칙으로 미분한 <code>f'(4)</code>의 값은?",
+    "choices": [
+      "38",
+      "156",
+      "152",
+      "76"
+    ],
+    "answer": 2,
+    "okMsg": "2(4x+3)·4에 x=4을 대입 → 2(19)·4 = 152!",
+    "explanationHtml": "바깥 미분 <code>2(4x+3)</code>와 안쪽 미분 <code>4</code>를 곱해 <code>152</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "합성함수 <code>f(x) = (3x + 5)²</code>을 연쇄법칙으로 미분한 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "51",
+      "48",
+      "24",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "2(3x+5)·3에 x=1을 대입 → 2(8)·3 = 48!",
+    "explanationHtml": "바깥 미분 <code>2(3x+5)</code>와 안쪽 미분 <code>3</code>를 곱해 <code>48</code>를 얻습니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 2, y = 4</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "8",
+      "4",
+      "10",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 10!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>2 + 2(4) = 10</code>가 됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 5, y = 5</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "5",
+      "10",
+      "15",
+      "25"
+    ],
+    "answer": 2,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 15!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>5 + 2(5) = 15</code>가 됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 7, y = 3</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "13",
+      "10",
+      "17",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 13!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>7 + 2(3) = 13</code>가 됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 2, y = 5</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "9",
+      "12",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 12!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>2 + 2(5) = 12</code>가 됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 6, y = 4</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "4",
+      "14",
+      "10",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 14!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>6 + 2(4) = 14</code>가 됩니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 4, y = 3</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "3",
+      "11",
+      "7",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 10!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>4 + 2(3) = 10</code>가 됩니다."
   },
   {
     "source": "EP.19 하",
@@ -2470,6 +9490,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "두 코어 사이(<code>0 &lt; x &lt; 3</code>)에서 양쪽 중력 크기가 같으려면 <code>1 / x² = 4 / (3 - x)²</code> → <code>3 - x = 2x</code> → <code>x = 1.0</code>입니다."
   },
   {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (-2x + y, x + (0)y)</code>가 점 <code>(-3, -2)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(6, 0)",
+      "(5, -4)",
+      "(4, -3)",
+      "(-3, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "x=-3, y=-2를 대입하면 (4, -3)!",
+    "explanationHtml": "각 좌표에 <code>(-3, -2)</code>를 대입하면 <code>(4, -3)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (3x + y, x + (4)y)</code>가 점 <code>(3, 4)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(14, 18)",
+      "(19, 13)",
+      "(9, 16)",
+      "(13, 19)"
+    ],
+    "answer": 3,
+    "okMsg": "x=3, y=4를 대입하면 (13, 19)!",
+    "explanationHtml": "각 좌표에 <code>(3, 4)</code>를 대입하면 <code>(13, 19)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (-3x + y, x + (4)y)</code>가 점 <code>(0, 2)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(2, 8)",
+      "(3, 7)",
+      "(8, 2)",
+      "(0, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "x=0, y=2를 대입하면 (2, 8)!",
+    "explanationHtml": "각 좌표에 <code>(0, 2)</code>를 대입하면 <code>(2, 8)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (4x + y, x + (4)y)</code>가 점 <code>(3, 4)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(19, 16)",
+      "(16, 19)",
+      "(17, 18)",
+      "(12, 16)"
+    ],
+    "answer": 1,
+    "okMsg": "x=3, y=4를 대입하면 (16, 19)!",
+    "explanationHtml": "각 좌표에 <code>(3, 4)</code>를 대입하면 <code>(16, 19)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (2x + y, x + (1)y)</code>가 점 <code>(-4, 5)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(1, -3)",
+      "(-3, 1)",
+      "(-2, 0)",
+      "(-8, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "x=-4, y=5를 대입하면 (-3, 1)!",
+    "explanationHtml": "각 좌표에 <code>(-4, 5)</code>를 대입하면 <code>(-3, 1)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (-2x + y, x + (-1)y)</code>가 점 <code>(2, -4)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-8, 6)",
+      "(6, -8)",
+      "(-7, 5)",
+      "(-4, 4)"
+    ],
+    "answer": 0,
+    "okMsg": "x=2, y=-4를 대입하면 (-8, 6)!",
+    "explanationHtml": "각 좌표에 <code>(2, -4)</code>를 대입하면 <code>(-8, 6)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (2x + y, x + (0)y)</code>가 점 <code>(3, 3)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(3, 9)",
+      "(6, 0)",
+      "(10, 2)",
+      "(9, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "x=3, y=3를 대입하면 (9, 3)!",
+    "explanationHtml": "각 좌표에 <code>(3, 3)</code>를 대입하면 <code>(9, 3)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (1x + y, x + (4)y)</code>가 점 <code>(-3, 0)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-2, -4)",
+      "(-3, -3)",
+      "(-2, -3)",
+      "(-3, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "x=-3, y=0를 대입하면 (-3, -3)!",
+    "explanationHtml": "각 좌표에 <code>(-3, 0)</code>를 대입하면 <code>(-3, -3)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (3x + y, x + (-3)y)</code>가 점 <code>(-1, 1)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-4, -2)",
+      "(-2, -4)",
+      "(-3, -3)",
+      "(-1, -5)"
+    ],
+    "answer": 1,
+    "okMsg": "x=-1, y=1를 대입하면 (-2, -4)!",
+    "explanationHtml": "각 좌표에 <code>(-1, 1)</code>를 대입하면 <code>(-2, -4)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (1x + y, x + (3)y)</code>가 점 <code>(3, -2)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-3, 1)",
+      "(2, -4)",
+      "(3, -6)",
+      "(1, -3)"
+    ],
+    "answer": 3,
+    "okMsg": "x=3, y=-2를 대입하면 (1, -3)!",
+    "explanationHtml": "각 좌표에 <code>(3, -2)</code>를 대입하면 <code>(1, -3)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (1x + y, x + (-3)y)</code>가 점 <code>(1, -1)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(0, 4)",
+      "(4, 0)",
+      "(1, 3)",
+      "(0, -4)"
+    ],
+    "answer": 0,
+    "okMsg": "x=1, y=-1를 대입하면 (0, 4)!",
+    "explanationHtml": "각 좌표에 <code>(1, -1)</code>를 대입하면 <code>(0, 4)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (4x + y, x + (-2)y)</code>가 점 <code>(-3, -4)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(5, -16)",
+      "(-16, 5)",
+      "(-15, 4)",
+      "(-12, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "x=-3, y=-4를 대입하면 (-16, 5)!",
+    "explanationHtml": "각 좌표에 <code>(-3, -4)</code>를 대입하면 <code>(-16, 5)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (3x + y, x + (-1)y)</code>가 점 <code>(2, -1)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(6, 1)",
+      "(3, 5)",
+      "(5, 3)",
+      "(6, 2)"
+    ],
+    "answer": 2,
+    "okMsg": "x=2, y=-1를 대입하면 (5, 3)!",
+    "explanationHtml": "각 좌표에 <code>(2, -1)</code>를 대입하면 <code>(5, 3)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (2x + y, x + (4)y)</code>가 점 <code>(2, -1)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-2, 3)",
+      "(4, -4)",
+      "(3, -2)",
+      "(4, -3)"
+    ],
+    "answer": 2,
+    "okMsg": "x=2, y=-1를 대입하면 (3, -2)!",
+    "explanationHtml": "각 좌표에 <code>(2, -1)</code>를 대입하면 <code>(3, -2)</code>입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (0x + y, x + (1)y)</code>가 점 <code>(-3, -1)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-4, -1)",
+      "(-1, -4)",
+      "(0, -5)",
+      "(0, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "x=-3, y=-1를 대입하면 (-1, -4)!",
+    "explanationHtml": "각 좌표에 <code>(-3, -1)</code>를 대입하면 <code>(-1, -4)</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>144 N</code>일 때, 거리가 <code>3r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "16 N",
+      "432 N",
+      "48 N",
+      "32 N"
+    ],
+    "answer": 0,
+    "okMsg": "역제곱 법칙(1/r²): 144 / 3² = 16 N!",
+    "explanationHtml": "거리가 <code>3</code>배가 되면 중력은 <code>1/3²</code>배인 <code>16 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>180 N</code>일 때, 거리가 <code>3r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "60 N",
+      "540 N",
+      "20 N",
+      "40 N"
+    ],
+    "answer": 2,
+    "okMsg": "역제곱 법칙(1/r²): 180 / 3² = 20 N!",
+    "explanationHtml": "거리가 <code>3</code>배가 되면 중력은 <code>1/3²</code>배인 <code>20 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>180 N</code>일 때, 거리가 <code>6r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "10 N",
+      "1080 N",
+      "5 N",
+      "30 N"
+    ],
+    "answer": 2,
+    "okMsg": "역제곱 법칙(1/r²): 180 / 6² = 5 N!",
+    "explanationHtml": "거리가 <code>6</code>배가 되면 중력은 <code>1/6²</code>배인 <code>5 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>72 N</code>일 때, 거리가 <code>3r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "216 N",
+      "8 N",
+      "16 N",
+      "24 N"
+    ],
+    "answer": 1,
+    "okMsg": "역제곱 법칙(1/r²): 72 / 3² = 8 N!",
+    "explanationHtml": "거리가 <code>3</code>배가 되면 중력은 <code>1/3²</code>배인 <code>8 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>180 N</code>일 때, 거리가 <code>2r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "90 N",
+      "45 N ± 1",
+      "360 N",
+      "45 N"
+    ],
+    "answer": 3,
+    "okMsg": "역제곱 법칙(1/r²): 180 / 2² = 45 N!",
+    "explanationHtml": "거리가 <code>2</code>배가 되면 중력은 <code>1/2²</code>배인 <code>45 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>36 N</code>일 때, 거리가 <code>3r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "108 N",
+      "8 N",
+      "12 N",
+      "4 N"
+    ],
+    "answer": 3,
+    "okMsg": "역제곱 법칙(1/r²): 36 / 3² = 4 N!",
+    "explanationHtml": "거리가 <code>3</code>배가 되면 중력은 <code>1/3²</code>배인 <code>4 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>36 N</code>일 때, 거리가 <code>2r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "9 N ± 1",
+      "18 N",
+      "72 N",
+      "9 N"
+    ],
+    "answer": 3,
+    "okMsg": "역제곱 법칙(1/r²): 36 / 2² = 9 N!",
+    "explanationHtml": "거리가 <code>2</code>배가 되면 중력은 <code>1/2²</code>배인 <code>9 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>108 N</code>일 때, 거리가 <code>2r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "54 N",
+      "216 N",
+      "27 N",
+      "27 N ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "역제곱 법칙(1/r²): 108 / 2² = 27 N!",
+    "explanationHtml": "거리가 <code>2</code>배가 되면 중력은 <code>1/2²</code>배인 <code>27 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>108 N</code>일 때, 거리가 <code>6r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "648 N",
+      "3 N",
+      "6 N",
+      "18 N"
+    ],
+    "answer": 1,
+    "okMsg": "역제곱 법칙(1/r²): 108 / 6² = 3 N!",
+    "explanationHtml": "거리가 <code>6</code>배가 되면 중력은 <code>1/6²</code>배인 <code>3 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (5, 6)</code>의 내적 <code>F(5,6) · r</code>은?",
+    "choices": [
+      "61",
+      "60",
+      "-61",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "(-6)(5) + (5)(6) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (6, 5)</code>의 내적 <code>F(6,5) · r</code>은?",
+    "choices": [
+      "60",
+      "0",
+      "-61",
+      "61"
+    ],
+    "answer": 1,
+    "okMsg": "(-5)(6) + (6)(5) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (3, 5)</code>의 내적 <code>F(3,5) · r</code>은?",
+    "choices": [
+      "34",
+      "30",
+      "-34",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "(-5)(3) + (3)(5) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (4, 6)</code>의 내적 <code>F(4,6) · r</code>은?",
+    "choices": [
+      "0",
+      "52",
+      "-52",
+      "48"
+    ],
+    "answer": 0,
+    "okMsg": "(-6)(4) + (4)(6) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (4, 3)</code>의 내적 <code>F(4,3) · r</code>은?",
+    "choices": [
+      "0",
+      "25",
+      "24",
+      "-25"
+    ],
+    "answer": 0,
+    "okMsg": "(-3)(4) + (4)(3) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (6, 3)</code>의 내적 <code>F(6,3) · r</code>은?",
+    "choices": [
+      "45",
+      "36",
+      "0",
+      "-45"
+    ],
+    "answer": 2,
+    "okMsg": "(-3)(6) + (6)(3) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
     "source": "EP.20 하",
     "stemHtml": "위치에너지 함수 <code>U(x, y)</code>의 그래디언트 <code>∇U = (∂U/∂x, ∂U/∂y)</code>가 가리키는 방향은?",
     "choices": [
@@ -2598,6 +10008,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "∂U/∂x = 2(x - 1) = 0, ∂U/∂y = 8(y + 2) = 0 → (1, -2)!",
     "explanationHtml": "힘이 <code>0</code>이 되려면 <code>∇U = (2(x - 1), 8(y + 2)) = (0, 0)</code>이어야 하므로 안정 평형점은 <code>(1, -2)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² + 4y²</code>의 점 <code>(2, -3)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(8, -24)",
+      "(8, 24)",
+      "(4, 8)",
+      "(4, -12)"
+    ],
+    "answer": 0,
+    "okMsg": "∂U/∂x = 4x = 8, ∂U/∂y = 8y = -24!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(8, -24)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 1x² + 1y²</code>의 점 <code>(1, 4)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(2, 2)",
+      "(1, 4)",
+      "(2, -8)",
+      "(2, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "∂U/∂x = 2x = 2, ∂U/∂y = 2y = 8!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(2, 8)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² + 5y²</code>의 점 <code>(-4, 2)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(-16, -20)",
+      "(-8, 10)",
+      "(-16, 20)",
+      "(4, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "∂U/∂x = 4x = -16, ∂U/∂y = 10y = 20!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-16, 20)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² + 3y²</code>의 점 <code>(1, -1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(4, 6)",
+      "(2, -3)",
+      "(-6, 4)",
+      "(4, -6)"
+    ],
+    "answer": 3,
+    "okMsg": "∂U/∂x = 4x = 4, ∂U/∂y = 6y = -6!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(4, -6)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 5x² + 1y²</code>의 점 <code>(2, 1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(20, 2)",
+      "(20, -2)",
+      "(10, 1)",
+      "(10, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "∂U/∂x = 10x = 20, ∂U/∂y = 2y = 2!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(20, 2)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 1x² + 1y²</code>의 점 <code>(0, -4)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(2, 2)",
+      "(0, -8)",
+      "(0, -4)",
+      "(0, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 2x = 0, ∂U/∂y = 2y = -8!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(0, -8)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² + 1y²</code>의 점 <code>(4, 1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(8, 1)",
+      "(16, -2)",
+      "(16, 2)",
+      "(4, 2)"
+    ],
+    "answer": 2,
+    "okMsg": "∂U/∂x = 4x = 16, ∂U/∂y = 2y = 2!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(16, 2)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 3x² + 5y²</code>의 점 <code>(2, 2)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(20, 12)",
+      "(12, 20)",
+      "(6, 10)",
+      "(12, -20)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 6x = 12, ∂U/∂y = 10y = 20!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(12, 20)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 5x² + 3y²</code>의 점 <code>(-2, 5)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(-10, 15)",
+      "(-20, -30)",
+      "(-20, 30)",
+      "(10, 6)"
+    ],
+    "answer": 2,
+    "okMsg": "∂U/∂x = 10x = -20, ∂U/∂y = 6y = 30!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-20, 30)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 1x² + 2y²</code>의 점 <code>(5, -3)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(5, -6)",
+      "(2, 4)",
+      "(10, 12)",
+      "(10, -12)"
+    ],
+    "answer": 3,
+    "okMsg": "∂U/∂x = 2x = 10, ∂U/∂y = 4y = -12!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(10, -12)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 4x² + 1y²</code>의 점 <code>(0, 0)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(8, 2)",
+      "(0, 0)",
+      "(2, 0)",
+      "(0, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 8x = 0, ∂U/∂y = 2y = 0!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(0, 0)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 5x² + 2y²</code>의 점 <code>(-1, 1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(-5, 2)",
+      "(10, 4)",
+      "(-10, -4)",
+      "(-10, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "∂U/∂x = 10x = -10, ∂U/∂y = 4y = 4!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-10, 4)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 2x² + 2y²</code>의 점 <code>(-3, 1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(-12, 4)",
+      "(4, 4)",
+      "(-6, 2)",
+      "(-12, -4)"
+    ],
+    "answer": 0,
+    "okMsg": "∂U/∂x = 4x = -12, ∂U/∂y = 4y = 4!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-12, 4)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 4x² + 5y²</code>의 점 <code>(5, 1)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(20, 5)",
+      "(40, -10)",
+      "(40, 10)",
+      "(8, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "∂U/∂x = 8x = 40, ∂U/∂y = 10y = 10!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(40, 10)</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 3x² + 4y²</code>의 점 <code>(-3, -4)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(-18, 32)",
+      "(6, 8)",
+      "(-18, -32)",
+      "(-9, -16)"
+    ],
+    "answer": 2,
+    "okMsg": "∂U/∂x = 6x = -18, ∂U/∂y = 8y = -32!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-18, -32)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 4x² + 4xy + 3y²</code>일 때 점 <code>(4, 1)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-36, -22)",
+      "(-37, -22)",
+      "(36, 22)",
+      "(-32, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-36, -22)!",
+    "explanationHtml": "<code>∇U = (36, 22)</code>에 음수를 취하면 <code>F = (-36, -22)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 1x² + 4xy + 3y²</code>일 때 점 <code>(2, 1)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-8, -14)",
+      "(-9, -14)",
+      "(-4, -6)",
+      "(8, 14)"
+    ],
+    "answer": 0,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-8, -14)!",
+    "explanationHtml": "<code>∇U = (8, 14)</code>에 음수를 취하면 <code>F = (-8, -14)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 3x² + 3xy + 4y²</code>일 때 점 <code>(3, 2)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-18, -16)",
+      "(-25, -25)",
+      "(-24, -25)",
+      "(24, 25)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-24, -25)!",
+    "explanationHtml": "<code>∇U = (24, 25)</code>에 음수를 취하면 <code>F = (-24, -25)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 4x² + 2xy + 4y²</code>일 때 점 <code>(2, 4)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-25, -36)",
+      "(24, 36)",
+      "(-24, -36)",
+      "(-16, -32)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-24, -36)!",
+    "explanationHtml": "<code>∇U = (24, 36)</code>에 음수를 취하면 <code>F = (-24, -36)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 1x² + 4xy + 2y²</code>일 때 점 <code>(2, 3)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-17, -20)",
+      "(-4, -12)",
+      "(-16, -20)",
+      "(16, 20)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-16, -20)!",
+    "explanationHtml": "<code>∇U = (16, 20)</code>에 음수를 취하면 <code>F = (-16, -20)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 1x² + 4xy + 2y²</code>일 때 점 <code>(1, 1)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-2, -4)",
+      "(6, 8)",
+      "(-6, -8)",
+      "(-7, -8)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-6, -8)!",
+    "explanationHtml": "<code>∇U = (6, 8)</code>에 음수를 취하면 <code>F = (-6, -8)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 2x² + 1xy + 2y²</code>일 때 점 <code>(3, 2)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-12, -8)",
+      "(-14, -11)",
+      "(-15, -11)",
+      "(14, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-14, -11)!",
+    "explanationHtml": "<code>∇U = (14, 11)</code>에 음수를 취하면 <code>F = (-14, -11)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 3x² + 4xy + 2y²</code>일 때 점 <code>(2, 3)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(-12, -12)",
+      "(24, 20)",
+      "(-24, -20)",
+      "(-25, -20)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-24, -20)!",
+    "explanationHtml": "<code>∇U = (24, 20)</code>에 음수를 취하면 <code>F = (-24, -20)</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지 <code>U(x, y) = 4x² + 3xy + 3y²</code>일 때 점 <code>(4, 4)</code>에 작용하는 힘 <code>F = -∇U</code>는?",
+    "choices": [
+      "(44, 36)",
+      "(-45, -36)",
+      "(-44, -36)",
+      "(-32, -24)"
+    ],
+    "answer": 2,
+    "okMsg": "힘은 위치에너지의 음의 그래디언트 F = -∇U = (-44, -36)!",
+    "explanationHtml": "<code>∇U = (44, 36)</code>에 음수를 취하면 <code>F = (-44, -36)</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (5, 5)</code>일 때 단위벡터 <code>u = (4/5, 3/5)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "36/5",
+      "7",
+      "8",
+      "13/2"
+    ],
+    "answer": 1,
+    "okMsg": "(5)(4/5) + (5)(3/5) = 7!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (4, 6)</code>일 때 단위벡터 <code>u = (0, 1)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "11/2",
+      "7",
+      "21/5",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "(4)(0) + (6)(1) = 6!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (1, 4)</code>일 때 단위벡터 <code>u = (4/5, 3/5)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "27/10",
+      "16/5",
+      "21/5",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "(1)(4/5) + (4)(3/5) = 16/5!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>16/5</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (1, 3)</code>일 때 단위벡터 <code>u = (3/5, 4/5)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "3",
+      "5/2",
+      "4",
+      "14/5"
+    ],
+    "answer": 0,
+    "okMsg": "(1)(3/5) + (3)(4/5) = 3!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (4, 1)</code>일 때 단위벡터 <code>u = (3/5, 4/5)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "27/10",
+      "4",
+      "21/5",
+      "16/5"
+    ],
+    "answer": 3,
+    "okMsg": "(4)(3/5) + (1)(4/5) = 16/5!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>16/5</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "어떤 점에서 <code>∇f = (1, 1)</code>일 때 단위벡터 <code>u = (3/5, 4/5)</code> 방향의 방향도함수 <code>∇f · u</code>는?",
+    "choices": [
+      "12/5",
+      "8/5",
+      "7/5",
+      "9/10"
+    ],
+    "answer": 2,
+    "okMsg": "(1)(3/5) + (1)(4/5) = 7/5!",
+    "explanationHtml": "방향도함수는 그래디언트와 단위 방향벡터의 내적 <code>7/5</code>입니다."
   },
   {
     "source": "EP.21 하",
@@ -2730,6 +10530,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "수직 자유낙하 <code>(1/2)gt² = 5t² = 20</code>에서 <code>t = 2</code>초가 걸립니다. 그동안 수평으로 등속 이동하므로 <code>15 × 2 = 30 m</code>입니다."
   },
   {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 180 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "1620 m",
+      "6480 m",
+      "1800 m",
+      "3240 m"
+    ],
+    "answer": 3,
+    "okMsg": "180² × sin(90°) / 10 = 3240 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>180² / 10 = 3240 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 40 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "160 m",
+      "320 m",
+      "80 m",
+      "400 m"
+    ],
+    "answer": 0,
+    "okMsg": "40² × sin(90°) / 10 = 160 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>40² / 10 = 160 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 220 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "4840 m",
+      "2420 m",
+      "2200 m",
+      "9680 m"
+    ],
+    "answer": 0,
+    "okMsg": "220² × sin(90°) / 10 = 4840 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>220² / 10 = 4840 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 250 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "3125 m",
+      "6250 m",
+      "2500 m",
+      "12500 m"
+    ],
+    "answer": 1,
+    "okMsg": "250² × sin(90°) / 10 = 6250 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>250² / 10 = 6250 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 20 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "80 m",
+      "20 m",
+      "40 m",
+      "200 m"
+    ],
+    "answer": 2,
+    "okMsg": "20² × sin(90°) / 10 = 40 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>20² / 10 = 40 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 240 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "2880 m",
+      "11520 m",
+      "2400 m",
+      "5760 m"
+    ],
+    "answer": 3,
+    "okMsg": "240² × sin(90°) / 10 = 5760 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>240² / 10 = 5760 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 80 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "320 m",
+      "1280 m",
+      "640 m",
+      "800 m"
+    ],
+    "answer": 2,
+    "okMsg": "80² × sin(90°) / 10 = 640 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>80² / 10 = 640 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 60 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "180 m",
+      "720 m",
+      "360 m",
+      "600 m"
+    ],
+    "answer": 2,
+    "okMsg": "60² × sin(90°) / 10 = 360 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>60² / 10 = 360 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 90 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "810 m",
+      "1620 m",
+      "900 m",
+      "405 m"
+    ],
+    "answer": 0,
+    "okMsg": "90² × sin(90°) / 10 = 810 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>90² / 10 = 810 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 200 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "8000 m",
+      "4010 m",
+      "2000 m",
+      "4000 m"
+    ],
+    "answer": 3,
+    "okMsg": "200² × sin(90°) / 10 = 4000 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>200² / 10 = 4000 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 70 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "490 m",
+      "245 m",
+      "700 m",
+      "980 m"
+    ],
+    "answer": 0,
+    "okMsg": "70² × sin(90°) / 10 = 490 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>70² / 10 = 490 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 140 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "3920 m",
+      "980 m",
+      "1400 m",
+      "1960 m"
+    ],
+    "answer": 3,
+    "okMsg": "140² × sin(90°) / 10 = 1960 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>140² / 10 = 1960 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 160 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "1600 m",
+      "2560 m",
+      "5120 m",
+      "1280 m"
+    ],
+    "answer": 1,
+    "okMsg": "160² × sin(90°) / 10 = 2560 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>160² / 10 = 2560 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 300 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "3000 m",
+      "18000 m",
+      "4500 m",
+      "9000 m"
+    ],
+    "answer": 3,
+    "okMsg": "300² × sin(90°) / 10 = 9000 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>300² / 10 = 9000 m</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 50 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "250 m",
+      "500 m",
+      "125 m",
+      "260 m"
+    ],
+    "answer": 0,
+    "okMsg": "50² × sin(90°) / 10 = 250 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>50² / 10 = 250 m</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 50 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "10초",
+      "11초",
+      "5초",
+      "20초"
+    ],
+    "answer": 0,
+    "okMsg": "T = 2v_y / g = 2×50 / 10 = 10초!",
+    "explanationHtml": "최고점까지 <code>5</code>초, 낙하에 <code>5</code>초로 총 <code>10</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 40 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "8초",
+      "4초",
+      "16초",
+      "9초"
+    ],
+    "answer": 0,
+    "okMsg": "T = 2v_y / g = 2×40 / 10 = 8초!",
+    "explanationHtml": "최고점까지 <code>4</code>초, 낙하에 <code>4</code>초로 총 <code>8</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 60 m/s</code>로 발사된 포탄의 <strong>최고 높이</strong>는?",
+    "choices": [
+      "12 m",
+      "90 m",
+      "360 m",
+      "180 m"
+    ],
+    "answer": 3,
+    "okMsg": "H = v_y² / (2g) = 60² / 20 = 180 m!",
+    "explanationHtml": "수직 속도가 0이 되는 시점의 높이는 <code>60² / 20 = 180 m</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 30 m/s</code>로 발사된 포탄의 <strong>최고 높이</strong>는?",
+    "choices": [
+      "22 m",
+      "6 m",
+      "90 m",
+      "45 m"
+    ],
+    "answer": 3,
+    "okMsg": "H = v_y² / (2g) = 30² / 20 = 45 m!",
+    "explanationHtml": "수직 속도가 0이 되는 시점의 높이는 <code>30² / 20 = 45 m</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 20 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "4초",
+      "2초",
+      "5초",
+      "8초"
+    ],
+    "answer": 0,
+    "okMsg": "T = 2v_y / g = 2×20 / 10 = 4초!",
+    "explanationHtml": "최고점까지 <code>2</code>초, 낙하에 <code>2</code>초로 총 <code>4</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 70 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "14초",
+      "7초",
+      "15초",
+      "28초"
+    ],
+    "answer": 0,
+    "okMsg": "T = 2v_y / g = 2×70 / 10 = 14초!",
+    "explanationHtml": "최고점까지 <code>7</code>초, 낙하에 <code>7</code>초로 총 <code>14</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 90 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "9초",
+      "18초",
+      "36초",
+      "19초"
+    ],
+    "answer": 1,
+    "okMsg": "T = 2v_y / g = 2×90 / 10 = 18초!",
+    "explanationHtml": "최고점까지 <code>9</code>초, 낙하에 <code>9</code>초로 총 <code>18</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 20 m/s</code>로 발사된 포탄의 <strong>최고 높이</strong>는?",
+    "choices": [
+      "40 m",
+      "10 m",
+      "4 m",
+      "20 m"
+    ],
+    "answer": 3,
+    "okMsg": "H = v_y² / (2g) = 20² / 20 = 20 m!",
+    "explanationHtml": "수직 속도가 0이 되는 시점의 높이는 <code>20² / 20 = 20 m</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>g = 10 m/s²</code>에서 초기 수직 속도 <code>v_y = 80 m/s</code>로 발사된 포탄이 다시 지면에 닿을 때까지의 <strong>체공 시간</strong>은?",
+    "choices": [
+      "32초",
+      "16초",
+      "8초",
+      "17초"
+    ],
+    "answer": 1,
+    "okMsg": "T = 2v_y / g = 2×80 / 10 = 16초!",
+    "explanationHtml": "최고점까지 <code>8</code>초, 낙하에 <code>8</code>초로 총 <code>16</code>초 걸립니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>28°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "62°",
+      "152°",
+      "73°",
+      "56°"
+    ],
+    "answer": 0,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 28° = 62°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>25°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "65°",
+      "155°",
+      "70°",
+      "50°"
+    ],
+    "answer": 0,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 25° = 65°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>22°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "67°",
+      "68°",
+      "44°",
+      "158°"
+    ],
+    "answer": 1,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 22° = 68°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>30°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "75°",
+      "60°",
+      "150°",
+      "55°"
+    ],
+    "answer": 1,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 30° = 60°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>12°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "168°",
+      "78°",
+      "57°",
+      "24°"
+    ],
+    "answer": 1,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 12° = 78°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "공기저항이 없는 평지에서 발사각 <code>38°</code>로 쏘았을 때와 <strong>정확히 같은 수평 사거리</strong>를 갖는 다른 발사각은?",
+    "choices": [
+      "83°",
+      "52°",
+      "142°",
+      "76°"
+    ],
+    "answer": 1,
+    "okMsg": "sin(2θ) = sin(180° - 2θ) → 90° - 38° = 52°!",
+    "explanationHtml": "두 각의 합이 <code>90°</code>(여각)이면 <code>sin(2θ)</code> 값이 같아 사거리가 동일합니다."
+  },
+  {
     "source": "EP.22 하",
     "stemHtml": "함수 <code>R(θ, φ)</code>의 최댓값을 찾는 <strong>경사 상승법(Gradient Ascent)</strong>의 갱신 공식은?",
     "choices": [
@@ -2858,6 +11048,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "1걸음: (1,0)+0.25(4,4)=(2,1) → 2걸음: (2,1)+0.25(2,0)=(2.5, 1.0)!",
     "explanationHtml": "<code>∇f = (-2(x - 3), -4(y - 1))</code>입니다. 1걸음: <code>(1, 0) + 0.25(4, 4) = (2, 1)</code>. 2걸음: <code>(2, 1) + 0.25(2, 0) = (2.5, 1.0)</code>입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -3</code>에서 기울기 <code>f'(x) = -4</code>, 학습률 <code>η = 0.5</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-4",
+      "-1",
+      "-5",
+      "-7"
+    ],
+    "answer": 2,
+    "okMsg": "x_new = -3 + 0.5×(-4) = -5!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -2</code>에서 기울기 <code>f'(x) = 5</code>, 학습률 <code>η = 0.2</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "0",
+      "3",
+      "-1",
+      "-3"
+    ],
+    "answer": 2,
+    "okMsg": "x_new = -2 + 0.2×(5) = -1!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 1</code>에서 기울기 <code>f'(x) = -1</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "0.9",
+      "1.9",
+      "1.1",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "x_new = 1 + 0.1×(-1) = 0.9!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -2</code>에서 기울기 <code>f'(x) = 1</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-1",
+      "-2.1",
+      "-0.9",
+      "-1.9"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = -2 + 0.1×(1) = -1.9!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 5</code>에서 기울기 <code>f'(x) = -3</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "5.7",
+      "2",
+      "5.3",
+      "4.7"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = 5 + 0.1×(-3) = 4.7!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 3</code>에서 기울기 <code>f'(x) = -3</code>, 학습률 <code>η = 0.2</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "3.4",
+      "0",
+      "3.6",
+      "2.4"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = 3 + 0.2×(-3) = 2.4!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -3</code>에서 기울기 <code>f'(x) = 3</code>, 학습률 <code>η = 0.2</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-1.4",
+      "0",
+      "-2.4",
+      "-3.6"
+    ],
+    "answer": 2,
+    "okMsg": "x_new = -3 + 0.2×(3) = -2.4!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 1</code>에서 기울기 <code>f'(x) = 1</code>, 학습률 <code>η = 0.2</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "0.8",
+      "1.2",
+      "2.2",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "x_new = 1 + 0.2×(1) = 1.2!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -2</code>에서 기울기 <code>f'(x) = 1</code>, 학습률 <code>η = 0.2</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-1",
+      "-1.8",
+      "-0.8",
+      "-2.2"
+    ],
+    "answer": 1,
+    "okMsg": "x_new = -2 + 0.2×(1) = -1.8!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -1</code>에서 기울기 <code>f'(x) = -3</code>, 학습률 <code>η = 0.5</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "0.5",
+      "-4",
+      "-2.5",
+      "-1.5"
+    ],
+    "answer": 2,
+    "okMsg": "x_new = -1 + 0.5×(-3) = -2.5!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -2</code>에서 기울기 <code>f'(x) = -3</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-5",
+      "-1.7",
+      "-1.3",
+      "-2.3"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = -2 + 0.1×(-3) = -2.3!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 1</code>에서 기울기 <code>f'(x) = 4</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "5",
+      "1.4",
+      "2.4",
+      "0.6"
+    ],
+    "answer": 1,
+    "okMsg": "x_new = 1 + 0.1×(4) = 1.4!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -4</code>에서 기울기 <code>f'(x) = -6</code>, 학습률 <code>η = 0.5</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-7",
+      "-6",
+      "-1",
+      "-10"
+    ],
+    "answer": 0,
+    "okMsg": "x_new = -4 + 0.5×(-6) = -7!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = 0</code>에서 기울기 <code>f'(x) = 4</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "1.4",
+      "-0.4",
+      "0.4",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "x_new = 0 + 0.1×(4) = 0.4!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "현재 위치 <code>x = -3</code>에서 기울기 <code>f'(x) = 3</code>, 학습률 <code>η = 0.1</code>일 때 <strong>경사 상승법</strong> 1스텝 후 새 위치는?",
+    "choices": [
+      "-3.3",
+      "-2.7",
+      "-1.7",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "x_new = -3 + 0.1×(3) = -2.7!",
+    "explanationHtml": "최댓값을 찾는 경사 상승법은 <code>x + η·f'(x)</code> 방향으로 이동합니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (-4))² - (y - (-4))² + 14</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(-3, -4), 최대 높이 14",
+      "(-4, -4), 최대 높이 0",
+      "(-4, -4), 최대 높이 14",
+      "(4, 4), 최대 높이 14"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (-4, -4)에서 최대 높이 14!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(-4, -4)</code>에서 최댓값 <code>14</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (-2))² - (y - (-5))² + 20</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(-2, -5), 최대 높이 0",
+      "(-5, -2), 최대 높이 21",
+      "(-2, -5), 최대 높이 20",
+      "(2, 5), 최대 높이 20"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (-2, -5)에서 최대 높이 20!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(-2, -5)</code>에서 최댓값 <code>20</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (1))² - (y - (-1))² + 8</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(1, -1), 최대 높이 8",
+      "(-1, 1), 최대 높이 9",
+      "(1, -1), 최대 높이 0",
+      "(-1, 1), 최대 높이 8"
+    ],
+    "answer": 0,
+    "okMsg": "∇h = 0인 점 (1, -1)에서 최대 높이 8!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(1, -1)</code>에서 최댓값 <code>8</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (0))² - (y - (4))² + 19</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(4, 0), 최대 높이 20",
+      "(0, 4), 최대 높이 0",
+      "(0, 4), 최대 높이 19",
+      "(0, -4), 최대 높이 19"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (0, 4)에서 최대 높이 19!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(0, 4)</code>에서 최댓값 <code>19</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (4))² - (y - (3))² + 10</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(3, 4), 최대 높이 11",
+      "(-4, -3), 최대 높이 10",
+      "(4, 3), 최대 높이 10",
+      "(4, 3), 최대 높이 0"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (4, 3)에서 최대 높이 10!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(4, 3)</code>에서 최댓값 <code>10</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (0))² - (y - (0))² + 18</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(0, 0), 최대 높이 0",
+      "(0, 0), 최대 높이 18 ± 1",
+      "(0, 0), 최대 높이 18",
+      "(1, 0), 최대 높이 18"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (0, 0)에서 최대 높이 18!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(0, 0)</code>에서 최댓값 <code>18</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (1))² - (y - (1))² + 10</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(-1, -1), 최대 높이 10",
+      "(2, 1), 최대 높이 10",
+      "(1, 1), 최대 높이 0",
+      "(1, 1), 최대 높이 10"
+    ],
+    "answer": 3,
+    "okMsg": "∇h = 0인 점 (1, 1)에서 최대 높이 10!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(1, 1)</code>에서 최댓값 <code>10</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (-2))² - (y - (5))² + 20</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(5, -2), 최대 높이 21",
+      "(2, -5), 최대 높이 20",
+      "(-2, 5), 최대 높이 20",
+      "(-2, 5), 최대 높이 0"
+    ],
+    "answer": 2,
+    "okMsg": "∇h = 0인 점 (-2, 5)에서 최대 높이 20!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(-2, 5)</code>에서 최댓값 <code>20</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (4))² - (y - (4))² + 8</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(4, 4), 최대 높이 8",
+      "(5, 4), 최대 높이 8",
+      "(-4, -4), 최대 높이 8",
+      "(4, 4), 최대 높이 0"
+    ],
+    "answer": 0,
+    "okMsg": "∇h = 0인 점 (4, 4)에서 최대 높이 8!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(4, 4)</code>에서 최댓값 <code>8</code>를 갖습니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -2x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 1",
+      "η > 1/2",
+      "0 < η < 1/4",
+      "0 < η < 1/2"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = (1 - 4η)x이므로 |1 - 4η| < 1 → 0 < η < 1/2!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/2</code>입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -12x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 1/12",
+      "η > 1/12",
+      "0 < η < 1/6",
+      "0 < η < 1/24"
+    ],
+    "answer": 0,
+    "okMsg": "x_new = (1 - 24η)x이므로 |1 - 24η| < 1 → 0 < η < 1/12!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/12</code>입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -1x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 1",
+      "0 < η < 2",
+      "η > 1",
+      "0 < η < 1/2"
+    ],
+    "answer": 0,
+    "okMsg": "x_new = (1 - 2η)x이므로 |1 - 2η| < 1 → 0 < η < 1!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/1</code>입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -11x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "η > 1/11",
+      "0 < η < 1/11",
+      "0 < η < 2/11",
+      "0 < η < 1/22"
+    ],
+    "answer": 1,
+    "okMsg": "x_new = (1 - 22η)x이므로 |1 - 22η| < 1 → 0 < η < 1/11!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/11</code>입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -14x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 1/28",
+      "η > 1/14",
+      "0 < η < 1/7",
+      "0 < η < 1/14"
+    ],
+    "answer": 3,
+    "okMsg": "x_new = (1 - 28η)x이므로 |1 - 28η| < 1 → 0 < η < 1/14!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/14</code>입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "함수 <code>f(x) = -10x²</code>에 경사 상승법 <code>x ← x + η·f'(x)</code>를 적용할 때 <code>x=0</code>으로 수렴하기 위한 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 1/10",
+      "0 < η < 1/20",
+      "η > 1/10",
+      "0 < η < 1/5"
+    ],
+    "answer": 0,
+    "okMsg": "x_new = (1 - 20η)x이므로 |1 - 20η| < 1 → 0 < η < 1/10!",
+    "explanationHtml": "수렴 조건 <code>|1 - 2aη| < 1</code>을 풀면 <code>0 < η < 1/10</code>입니다."
   },
   {
     "source": "EP.23 하",
@@ -2990,6 +11570,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "삼각함수 합-곱 공식에 의해 포락선 진동수는 두 주파수의 차이 <code>|f₂ - f₁| = |104 - 100| = 4 Hz</code>입니다."
   },
   {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·5·t)</code>의 주파수가 <code>5 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.1초",
+      "0.2초",
+      "0.4초",
+      "5초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/5 = 0.2초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·100·t)</code>의 주파수가 <code>100 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.02초",
+      "0.005초",
+      "0.01초",
+      "100초"
+    ],
+    "answer": 2,
+    "okMsg": "주기 T = 1/f = 1/100 = 0.01초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·20·t)</code>의 주파수가 <code>20 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.025초",
+      "0.1초",
+      "20초",
+      "0.05초"
+    ],
+    "answer": 3,
+    "okMsg": "주기 T = 1/f = 1/20 = 0.05초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·16·t)</code>의 주파수가 <code>16 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "16초",
+      "0.062초",
+      "0.125초",
+      "0.0312초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/16 = 0.062초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·2·t)</code>의 주파수가 <code>2 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "2초",
+      "0.5초",
+      "1초",
+      "0.25초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/2 = 0.5초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·125·t)</code>의 주파수가 <code>125 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.004초",
+      "0.016초",
+      "0.008초",
+      "125초"
+    ],
+    "answer": 2,
+    "okMsg": "주기 T = 1/f = 1/125 = 0.008초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·2000·t)</code>의 주파수가 <code>2000 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.001초",
+      "0.005초",
+      "2000초",
+      "0.0003초"
+    ],
+    "answer": 0,
+    "okMsg": "주기 T = 1/f = 1/2000 = 0.001초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·8·t)</code>의 주파수가 <code>8 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.25초",
+      "0.125초",
+      "8초",
+      "0.0625초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/8 = 0.125초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·400·t)</code>의 주파수가 <code>400 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.0013초",
+      "400초",
+      "0.005초",
+      "0.003초"
+    ],
+    "answer": 3,
+    "okMsg": "주기 T = 1/f = 1/400 = 0.003초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·50·t)</code>의 주파수가 <code>50 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.02초",
+      "0.01초",
+      "0.04초",
+      "50초"
+    ],
+    "answer": 0,
+    "okMsg": "주기 T = 1/f = 1/50 = 0.02초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·80·t)</code>의 주파수가 <code>80 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.025초",
+      "0.0063초",
+      "0.013초",
+      "80초"
+    ],
+    "answer": 2,
+    "okMsg": "주기 T = 1/f = 1/80 = 0.013초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·4·t)</code>의 주파수가 <code>4 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.125초",
+      "0.25초",
+      "4초",
+      "0.5초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/4 = 0.25초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·1000·t)</code>의 주파수가 <code>1000 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.002초",
+      "0.001초",
+      "1000초",
+      "0.0005초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/1000 = 0.001초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·250·t)</code>의 주파수가 <code>250 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.002초",
+      "0.004초",
+      "250초",
+      "0.008초"
+    ],
+    "answer": 1,
+    "okMsg": "주기 T = 1/f = 1/250 = 0.004초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "정현파 <code>y(t) = A sin(2π·10·t)</code>의 주파수가 <code>10 Hz</code>일 때 주기 <code>T</code>는?",
+    "choices": [
+      "0.05초",
+      "10초",
+      "0.1초",
+      "0.2초"
+    ],
+    "answer": 2,
+    "okMsg": "주기 T = 1/f = 1/10 = 0.1초!",
+    "explanationHtml": "주파수와 주기는 역수 관계(<code>T = 1/f</code>)입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>250 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "500 Hz",
+      "125 Hz",
+      "1000 Hz",
+      "250 Hz"
+    ],
+    "answer": 0,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 250 = 500 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>500 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "250 Hz",
+      "1000 Hz",
+      "500 Hz",
+      "2000 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 500 = 1000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>10000 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "20000 Hz",
+      "40000 Hz",
+      "5000 Hz",
+      "10000 Hz"
+    ],
+    "answer": 0,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 10000 = 20000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>440 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "220 Hz",
+      "1760 Hz",
+      "440 Hz",
+      "880 Hz"
+    ],
+    "answer": 3,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 440 = 880 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>8000 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "32000 Hz",
+      "4000 Hz",
+      "8000 Hz",
+      "16000 Hz"
+    ],
+    "answer": 3,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 8000 = 16000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>200 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "400 Hz",
+      "100 Hz",
+      "800 Hz",
+      "200 Hz"
+    ],
+    "answer": 0,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 200 = 400 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>12000 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "24000 Hz",
+      "6000 Hz",
+      "48000 Hz",
+      "12000 Hz"
+    ],
+    "answer": 0,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 12000 = 24000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>800 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "1600 Hz",
+      "800 Hz",
+      "400 Hz",
+      "3200 Hz"
+    ],
+    "answer": 0,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 800 = 1600 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>1500 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "6000 Hz",
+      "3000 Hz",
+      "1500 Hz",
+      "750 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 1500 = 3000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>6sin(2π·4t) + 8cos(2π·4t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "8",
+      "10",
+      "14",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "√(6² + 8²) = √100 = 10!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 10</code>입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>9sin(2π·6t) + 12cos(2π·6t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "3",
+      "15",
+      "12",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "√(9² + 12²) = √225 = 15!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 15</code>입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>5sin(2π·5t) + 12cos(2π·5t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "12",
+      "13",
+      "17",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "√(5² + 12²) = √169 = 13!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 13</code>입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>5sin(2π·8t) + 12cos(2π·8t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "17",
+      "13",
+      "12",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "√(5² + 12²) = √169 = 13!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 13</code>입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>6sin(2π·5t) + 8cos(2π·5t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "10",
+      "2",
+      "8",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "√(6² + 8²) = √100 = 10!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 10</code>입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "같은 주파수의 두 파동 <code>9sin(2π·5t) + 12cos(2π·5t)</code>를 합성했을 때 최대 진폭은?",
+    "choices": [
+      "21",
+      "3",
+      "12",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "√(9² + 12²) = √225 = 15!",
+    "explanationHtml": "동일 주파수의 <code>a·sin + b·cos</code> 합성 진폭은 <code>√(a² + b²) = 15</code>입니다."
+  },
+  {
     "source": "EP.24 하",
     "stemHtml": "1초 주기 함수 공간에서 두 함수 <code>f(t)</code>와 <code>g(t)</code>의 <strong>함수 내적</strong> 정의는?",
     "choices": [
@@ -3118,6 +12088,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "교차항은 직교해 0, 제곱항 적분은 각각 1/2이므로 (3² + 4²) × 1/2 = 12.5!",
     "explanationHtml": "<code>sin(2πt)</code>와 <code>cos(4πt)</code>는 직교하므로 교차항 적분은 <code>0</code>입니다. 따라서 <code>9(1/2) + 16(1/2) = 25/2 = 12.5</code>입니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>1</code>과 <code>7</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·1t)·sin(2π·7t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "7",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>2</code>과 <code>7</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·2t)·sin(2π·7t) dt</code>의 값은?",
+    "choices": [
+      "0",
+      "14",
+      "1",
+      "1/2"
+    ],
+    "answer": 0,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>7</code>과 <code>3</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·7t)·sin(2π·3t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "21",
+      "1",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>1</code>과 <code>4</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·1t)·sin(2π·4t) dt</code>의 값은?",
+    "choices": [
+      "1",
+      "1/2",
+      "4",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>3</code>과 <code>5</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·3t)·sin(2π·5t) dt</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "1/2",
+      "15"
+    ],
+    "answer": 0,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>5</code>과 <code>8</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·5t)·sin(2π·8t) dt</code>의 값은?",
+    "choices": [
+      "40",
+      "1",
+      "0",
+      "1/2"
+    ],
+    "answer": 2,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>3</code>과 <code>6</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·3t)·sin(2π·6t) dt</code>의 값은?",
+    "choices": [
+      "0",
+      "1/2",
+      "18",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>4</code>과 <code>6</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·4t)·sin(2π·6t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "1",
+      "0",
+      "24"
+    ],
+    "answer": 2,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>7</code>과 <code>5</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·7t)·sin(2π·5t) dt</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "1/2",
+      "35"
+    ],
+    "answer": 1,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>1</code>과 <code>6</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·1t)·sin(2π·6t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "1",
+      "6",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>5</code>과 <code>3</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·5t)·sin(2π·3t) dt</code>의 값은?",
+    "choices": [
+      "15",
+      "0",
+      "1",
+      "1/2"
+    ],
+    "answer": 1,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>1</code>과 <code>3</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·1t)·sin(2π·3t) dt</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "1/2",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>7</code>과 <code>1</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·7t)·sin(2π·1t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "0",
+      "7",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>5</code>과 <code>7</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·5t)·sin(2π·7t) dt</code>의 값은?",
+    "choices": [
+      "35",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>2</code>과 <code>6</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·2t)·sin(2π·6t) dt</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "1/2",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 5sin(2π·2t) + 4cos(2π·3t)</code>와 <code>sin(2π·2t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "4",
+      "5/2",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "자기 주파수 항만 살아남아 5 × (1/2) = 5/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 6sin(2π·4t) + 6cos(2π·5t)</code>와 <code>sin(2π·4t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "4",
+      "0",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "자기 주파수 항만 살아남아 6 × (1/2) = 3!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 7sin(2π·2t) + 6cos(2π·3t)</code>와 <code>sin(2π·2t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "6",
+      "3",
+      "7/2",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "자기 주파수 항만 살아남아 7 × (1/2) = 7/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>7/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 9sin(2π·3t) + 5cos(2π·4t)</code>와 <code>sin(2π·3t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "9/2",
+      "5/2",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "자기 주파수 항만 살아남아 9 × (1/2) = 9/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 5sin(2π·5t) + 7cos(2π·6t)</code>와 <code>sin(2π·5t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "7",
+      "5",
+      "7/2",
+      "5/2"
+    ],
+    "answer": 3,
+    "okMsg": "자기 주파수 항만 살아남아 5 × (1/2) = 5/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 5sin(2π·4t) + 4cos(2π·5t)</code>와 <code>sin(2π·4t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "5",
+      "5/2",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "자기 주파수 항만 살아남아 5 × (1/2) = 5/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 5sin(2π·2t) + 7cos(2π·3t)</code>와 <code>sin(2π·2t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "7/2",
+      "5/2",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "자기 주파수 항만 살아남아 5 × (1/2) = 5/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 4sin(2π·4t) + 3cos(2π·5t)</code>와 <code>sin(2π·4t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "3/2",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "자기 주파수 항만 살아남아 4 × (1/2) = 2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "신호 <code>f(t) = 5sin(2π·6t) + 4cos(2π·7t)</code>와 <code>sin(2π·6t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "5/2",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "자기 주파수 항만 살아남아 5 × (1/2) = 5/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 3 + 3cos(2πt) + 1sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "3",
+      "7",
+      "6",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 3!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>3</code>만 남습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 10 + 4cos(2πt) + 2sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "0",
+      "16",
+      "14",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 10!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>10</code>만 남습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 10 + 4cos(2πt) + 6sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "20",
+      "14",
+      "10",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 10!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>10</code>만 남습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 9 + 3cos(2πt) + 3sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "15",
+      "12",
+      "0",
+      "9"
+    ],
+    "answer": 3,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 9!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>9</code>만 남습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 4 + 2cos(2πt) + 6sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "4",
+      "0",
+      "12",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 4!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>4</code>만 남습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "주기 신호 <code>f(t) = 4 + 3cos(2πt) + 4sin(4πt)</code>의 한 주기 <code>[0, 1]</code> 평균값(푸리에 상수항 <code>a₀</code>)은?",
+    "choices": [
+      "4",
+      "11",
+      "7",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "cos·sin 항의 한 주기 적분은 모두 0이므로 평균값은 상수항 4!",
+    "explanationHtml": "정현파 성분은 한 주기 동안 양과 음이 상쇄되어 평균은 <code>4</code>만 남습니다."
   },
   {
     "source": "EP.25 하",
@@ -3250,6 +12610,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "비용함수를 절편 <code>b</code>로 편미분해 <code>0</code>으로 놓으면 <code>∑(a·x<sub>i</sub> + b - y<sub>i</sub>) = 0</code> → <code>a·x̄ + b = ȳ</code>이므로 최적 직선은 반드시 <code>(x̄, ȳ)</code>를 지납니다."
   },
   {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, -4, -1, -1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "19",
+      "19/4",
+      "23/4",
+      "7/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((1)² + (-4)² + (-1)² + (-1)²) / 4 = 19/4 = 19/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>19</code>를 샘플 수 4로 나누면 <code>19/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[0, -1, 1, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "3/2",
+      "18",
+      "9/2",
+      "11/2"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((0)² + (-1)² + (1)² + (4)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[0, 4, 0, 3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "25",
+      "25/4",
+      "7/4",
+      "29/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((0)² + (4)² + (0)² + (3)²) / 4 = 25/4 = 25/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>25</code>를 샘플 수 4로 나누면 <code>25/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[2, -3, 1, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "17/2",
+      "15/2",
+      "5/2",
+      "30"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((2)² + (-3)² + (1)² + (4)²) / 4 = 30/4 = 15/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>30</code>를 샘플 수 4로 나누면 <code>15/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, -2, 0, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "13/4",
+      "5/4",
+      "9/4",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((-1)² + (-2)² + (0)² + (-2)²) / 4 = 9/4 = 9/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>9</code>를 샘플 수 4로 나누면 <code>9/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, -1, -1, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "5/4",
+      "7/4",
+      "7",
+      "11/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((-1)² + (-1)² + (-1)² + (-2)²) / 4 = 7/4 = 7/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>7</code>를 샘플 수 4로 나누면 <code>7/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, 4, 3, -3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "35/4",
+      "11/4",
+      "35",
+      "39/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-1)² + (4)² + (3)² + (-3)²) / 4 = 35/4 = 35/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>35</code>를 샘플 수 4로 나누면 <code>35/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-4, 3, 0, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "9/4",
+      "33/4",
+      "29/4",
+      "29"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((-4)² + (3)² + (0)² + (-2)²) / 4 = 29/4 = 29/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>29</code>를 샘플 수 4로 나누면 <code>29/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, 2, 2, -1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "3/2",
+      "10",
+      "5/2",
+      "7/2"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((1)² + (2)² + (2)² + (-1)²) / 4 = 10/4 = 5/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>10</code>를 샘플 수 4로 나누면 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[4, -2, 2, 1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "25/4",
+      "29/4",
+      "25",
+      "9/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((4)² + (-2)² + (2)² + (1)²) / 4 = 25/4 = 25/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>25</code>를 샘플 수 4로 나누면 <code>25/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-3, -2, 2, 1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "9/2",
+      "2",
+      "18",
+      "11/2"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-3)² + (-2)² + (2)² + (1)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-3, -1, -4, -3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "35",
+      "35/4",
+      "39/4",
+      "11/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((-3)² + (-1)² + (-4)² + (-3)²) / 4 = 35/4 = 35/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>35</code>를 샘플 수 4로 나누면 <code>35/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-2, 4, 3, 0]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "29/4",
+      "29",
+      "9/4",
+      "33/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-2)² + (4)² + (3)² + (0)²) / 4 = 29/4 = 29/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>29</code>를 샘플 수 4로 나누면 <code>29/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, 2, -2, 3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "2",
+      "11/2",
+      "18",
+      "9/2"
+    ],
+    "answer": 3,
+    "okMsg": "MSE = ((1)² + (2)² + (-2)² + (3)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-4, -4, 4, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "64",
+      "4",
+      "17",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "MSE = ((-4)² + (-4)² + (4)² + (4)²) / 4 = 64/4 = 16!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>64</code>를 샘플 수 4로 나누면 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=9)</code>와 모델 <code>ŷ = 3x + (2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "6",
+      "-6",
+      "2",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (11 - 9)×3 = 6!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 2×3 = 6</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=14)</code>와 모델 <code>ŷ = 4x + (5)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "3",
+      "9",
+      "-9",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (17 - 14)×3 = 9!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 3×3 = 9</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=8)</code>와 모델 <code>ŷ = 4x + (1)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "-24",
+      "-6",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (5 - 8)×1 = -3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -3×1 = -3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=5)</code>와 모델 <code>ŷ = 4x + (3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-2",
+      "2",
+      "10",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (7 - 5)×1 = 2!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 2×1 = 2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=2)</code>와 모델 <code>ŷ = 2x + (-3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "-2",
+      "-6",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (-1 - 2)×1 = -3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -3×1 = -3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=17)</code>와 모델 <code>ŷ = 4x + (3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-6",
+      "6",
+      "-34",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (15 - 17)×3 = -6!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×3 = -6</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=-3)</code>와 모델 <code>ŷ = 2x + (-2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "3",
+      "6",
+      "-9"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (0 - -3)×1 = 3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 3×1 = 3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=4, y=16)</code>와 모델 <code>ŷ = 4x + (-2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-8",
+      "-2",
+      "8",
+      "-32"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (14 - 16)×4 = -8!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×4 = -8</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=2, y=4)</code>와 모델 <code>ŷ = 1x + (0)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-8",
+      "4",
+      "-4",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (2 - 4)×2 = -4!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×2 = -4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 5, 3]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 5!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 11, 9]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "7",
+      "10",
+      "9",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 9!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 9, 14]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "14",
+      "10",
+      "11",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 10!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [6, 12, 6]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "9",
+      "12",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 8!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [15, 5, 13]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "12",
+      "15",
+      "11",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 11!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>11</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [10, 13, 7]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "11",
+      "10",
+      "13",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 10!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>10</code>입니다."
+  },
+  {
     "source": "EP.26 하",
     "stemHtml": "중고 비행선 가격이나 고공 풍속처럼 값이 점점 줄어 0에 가까워지지만 음수는 되지 않는 데이터에 가장 적합한 모델은?",
     "choices": [
@@ -3378,6 +13128,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "계수 5개인 4차 다항식은 5개 점을 완벽 통과하지만, 잡음까지 외워 과적합 위험이 큽니다!",
     "explanationHtml": "<code>n</code>개의 점을 완벽히 보간하는 최소 다항식은 <code>n - 1</code>차(여기서는 <code>4차</code>)입니다. 하지만 훈련 오차가 <code>0</code>이 되더라도 새 데이터 예측이 크게 흔들리는 과적합 위험이 커집니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 4x² + (3)x + (-1)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "72",
+      "79",
+      "75",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "4(4)² + (3)(4) + (-1) = 75!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>64 + 12 + -1 = 75</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 4x² + (-1)x + (-3)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "61",
+      "58",
+      "57",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "4(4)² + (-1)(4) + (-3) = 57!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>64 + -4 + -3 = 57</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 1x² + (-3)x + (-4)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "1",
+      "-12",
+      "3",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1(4)² + (-3)(4) + (-4) = 0!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>16 + -12 + -4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 2x² + (0)x + (-1)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "31",
+      "33",
+      "7",
+      "32"
+    ],
+    "answer": 0,
+    "okMsg": "2(4)² + (0)(4) + (-1) = 31!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>32 + 0 + -1 = 31</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 1x² + (4)x + (-1)</code>의 <code>x = 2</code>에서의 예측값은?",
+    "choices": [
+      "12",
+      "9",
+      "11",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "1(2)² + (4)(2) + (-1) = 11!",
+    "explanationHtml": "<code>x = 2</code>를 대입하면 <code>4 + 8 + -1 = 11</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 1x² + (1)x + (-4)</code>의 <code>x = 2</code>에서의 예측값은?",
+    "choices": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "1(2)² + (1)(2) + (-4) = 2!",
+    "explanationHtml": "<code>x = 2</code>를 대입하면 <code>4 + 2 + -4 = 2</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 3x² + (1)x + (-5)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "11",
+      "47",
+      "46",
+      "50"
+    ],
+    "answer": 1,
+    "okMsg": "3(4)² + (1)(4) + (-5) = 47!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>48 + 4 + -5 = 47</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 3x² + (4)x + (-3)</code>의 <code>x = 2</code>에서의 예측값은?",
+    "choices": [
+      "17",
+      "20",
+      "11",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "3(2)² + (4)(2) + (-3) = 17!",
+    "explanationHtml": "<code>x = 2</code>를 대입하면 <code>12 + 8 + -3 = 17</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 3x² + (4)x + (-5)</code>의 <code>x = 1</code>에서의 예측값은?",
+    "choices": [
+      "-6",
+      "2",
+      "-2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "3(1)² + (4)(1) + (-5) = 2!",
+    "explanationHtml": "<code>x = 1</code>를 대입하면 <code>3 + 4 + -5 = 2</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 2x² + (-2)x + (-1)</code>의 <code>x = 1</code>에서의 예측값은?",
+    "choices": [
+      "0",
+      "1",
+      "3",
+      "-1"
+    ],
+    "answer": 3,
+    "okMsg": "2(1)² + (-2)(1) + (-1) = -1!",
+    "explanationHtml": "<code>x = 1</code>를 대입하면 <code>2 + -2 + -1 = -1</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 3x² + (-1)x + (-1)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "46",
+      "7",
+      "44",
+      "43"
+    ],
+    "answer": 3,
+    "okMsg": "3(4)² + (-1)(4) + (-1) = 43!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>48 + -4 + -1 = 43</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 4x² + (4)x + (4)</code>의 <code>x = 3</code>에서의 예측값은?",
+    "choices": [
+      "48",
+      "56",
+      "52",
+      "28"
+    ],
+    "answer": 2,
+    "okMsg": "4(3)² + (4)(3) + (4) = 52!",
+    "explanationHtml": "<code>x = 3</code>를 대입하면 <code>36 + 12 + 4 = 52</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 2x² + (-3)x + (-3)</code>의 <code>x = 1</code>에서의 예측값은?",
+    "choices": [
+      "-1",
+      "-2",
+      "2",
+      "-4"
+    ],
+    "answer": 3,
+    "okMsg": "2(1)² + (-3)(1) + (-3) = -4!",
+    "explanationHtml": "<code>x = 1</code>를 대입하면 <code>2 + -3 + -3 = -4</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 1x² + (-3)x + (4)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "11",
+      "9",
+      "-4",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "1(4)² + (-3)(4) + (4) = 8!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>16 + -12 + 4 = 8</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 2x² + (1)x + (-3)</code>의 <code>x = 4</code>에서의 예측값은?",
+    "choices": [
+      "33",
+      "9",
+      "32",
+      "35"
+    ],
+    "answer": 0,
+    "okMsg": "2(4)² + (1)(4) + (-3) = 33!",
+    "explanationHtml": "<code>x = 4</code>를 대입하면 <code>32 + 4 + -3 = 33</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 2 · 2^(2x)</code>에서 <code>x = 3</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "64",
+      "128",
+      "24",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "2 × 2^6 = 2 × 64 = 128!",
+    "explanationHtml": "지수항 <code>2^6 = 64</code>에 계수 <code>2</code>를 곱하면 <code>128</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 4 · 2^(2x)</code>에서 <code>x = 3</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "256",
+      "32",
+      "48",
+      "128"
+    ],
+    "answer": 0,
+    "okMsg": "4 × 2^6 = 4 × 64 = 256!",
+    "explanationHtml": "지수항 <code>2^6 = 64</code>에 계수 <code>4</code>를 곱하면 <code>256</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 6 · 2^(2x)</code>에서 <code>x = 1</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "24",
+      "12",
+      "25",
+      "48"
+    ],
+    "answer": 0,
+    "okMsg": "6 × 2^2 = 6 × 4 = 24!",
+    "explanationHtml": "지수항 <code>2^2 = 4</code>에 계수 <code>6</code>를 곱하면 <code>24</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 2 · 2^(3x)</code>에서 <code>x = 2</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "24",
+      "8",
+      "64",
+      "128"
+    ],
+    "answer": 3,
+    "okMsg": "2 × 2^6 = 2 × 64 = 128!",
+    "explanationHtml": "지수항 <code>2^6 = 64</code>에 계수 <code>2</code>를 곱하면 <code>128</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 3 · 2^(2x)</code>에서 <code>x = 3</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "96",
+      "24",
+      "192",
+      "36"
+    ],
+    "answer": 2,
+    "okMsg": "3 × 2^6 = 3 × 64 = 192!",
+    "explanationHtml": "지수항 <code>2^6 = 64</code>에 계수 <code>3</code>를 곱하면 <code>192</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 4 · 2^(1x)</code>에서 <code>x = 3</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "24",
+      "32",
+      "16",
+      "64"
+    ],
+    "answer": 1,
+    "okMsg": "4 × 2^3 = 4 × 8 = 32!",
+    "explanationHtml": "지수항 <code>2^3 = 8</code>에 계수 <code>4</code>를 곱하면 <code>32</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 9 · 2^(2x)</code>에서 <code>x = 2</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "144",
+      "288",
+      "72",
+      "36"
+    ],
+    "answer": 0,
+    "okMsg": "9 × 2^4 = 9 × 16 = 144!",
+    "explanationHtml": "지수항 <code>2^4 = 16</code>에 계수 <code>9</code>를 곱하면 <code>144</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 8 · 2^(1x)</code>에서 <code>x = 3</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "64",
+      "128",
+      "48",
+      "32"
+    ],
+    "answer": 0,
+    "okMsg": "8 × 2^3 = 8 × 8 = 64!",
+    "explanationHtml": "지수항 <code>2^3 = 8</code>에 계수 <code>8</code>를 곱하면 <code>64</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "지수 회귀 모델 <code>y = 9 · 2^(3x)</code>에서 <code>x = 2</code>일 때 예측값 <code>y</code>는?",
+    "choices": [
+      "108",
+      "576",
+      "36",
+      "288"
+    ],
+    "answer": 1,
+    "okMsg": "9 × 2^6 = 9 × 64 = 576!",
+    "explanationHtml": "지수항 <code>2^6 = 64</code>에 계수 <code>9</code>를 곱하면 <code>576</code>입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 3 + 4x</code>를 얻었다. <code>x = 5</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "12",
+      "23",
+      "27",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "ln y = 3 + 4×5 = 23 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>3 + 4x</code>로 바꿔 <code>23</code>를 얻습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 4 + 3x</code>를 얻었다. <code>x = 3</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "13",
+      "36",
+      "10",
+      "16"
+    ],
+    "answer": 0,
+    "okMsg": "ln y = 4 + 3×3 = 13 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>4 + 3x</code>로 바꿔 <code>13</code>를 얻습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 5 + 6x</code>를 얻었다. <code>x = 5</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "35",
+      "150",
+      "16",
+      "41"
+    ],
+    "answer": 0,
+    "okMsg": "ln y = 5 + 6×5 = 35 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>5 + 6x</code>로 바꿔 <code>35</code>를 얻습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 3 + 6x</code>를 얻었다. <code>x = 3</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "27",
+      "21",
+      "12",
+      "54"
+    ],
+    "answer": 1,
+    "okMsg": "ln y = 3 + 6×3 = 21 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>3 + 6x</code>로 바꿔 <code>21</code>를 얻습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 4 + 5x</code>를 얻었다. <code>x = 5</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "34",
+      "29",
+      "14",
+      "100"
+    ],
+    "answer": 1,
+    "okMsg": "ln y = 4 + 5×5 = 29 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>4 + 5x</code>로 바꿔 <code>29</code>를 얻습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "지수 곡선 <code>y = a·e^(bx)</code>의 양변에 자연로그를 취해 <code>ln y = 6 + 3x</code>를 얻었다. <code>x = 5</code>일 때 <code>ln y</code>의 값은?",
+    "choices": [
+      "24",
+      "14",
+      "90",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "ln y = 6 + 3×5 = 21 (직선 회귀로 변환 성공)!",
+    "explanationHtml": "로그 변환을 통해 비선형 지수 모델을 선형 직선 <code>6 + 3x</code>로 바꿔 <code>21</code>를 얻습니다."
   },
   {
     "source": "EP.27 하",
@@ -3510,6 +13650,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>σ(z) = 0.5</code>는 <code>z = 0</code>일 때이므로 결정 경계는 <code>2x - y - 2 = 0</code>입니다. 점 <code>(3, 2)</code>를 대입하면 <code>2(3) - 2 - 2 = 2 &gt; 0</code>이므로 <code>p &gt; 0.5</code>, 즉 클래스 <code>1</code>입니다."
   },
   {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 2x + (2)y + (5)</code>에 점 <code>(-3, 2)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = 4, 양성(+1)",
+      "z = 3, 양성(+1)",
+      "z = -2, 양성(+1)",
+      "z = -3, 음성(0 또는 -1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 2(-3) + (2)(2) + (5) = 3 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 3</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 4x + (1)y + (-5)</code>에 점 <code>(-3, 1)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -15, 음성(0 또는 -1)",
+      "z = 16, 양성(+1)",
+      "z = -16, 음성(0 또는 -1)",
+      "z = -11, 음성(0 또는 -1)"
+    ],
+    "answer": 2,
+    "okMsg": "z = 4(-3) + (1)(1) + (-5) = -16 → 음성(0 또는 -1)!",
+    "explanationHtml": "점수 <code>z = -16</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 1x + (1)y + (2)</code>에 점 <code>(3, -1)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -4, 음성(0 또는 -1)",
+      "z = 4, 양성(+1)",
+      "z = 5, 양성(+1)",
+      "z = 2, 양성(+1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 1(3) + (1)(-1) + (2) = 4 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 4</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 3x + (-4)y + (3)</code>에 점 <code>(3, -1)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -16, 음성(0 또는 -1)",
+      "z = 16, 양성(+1)",
+      "z = 13, 양성(+1)",
+      "z = 17, 양성(+1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 3(3) + (-4)(-1) + (3) = 16 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 16</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 4x + (-2)y + (-2)</code>에 점 <code>(3, -3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -16, 음성(0 또는 -1)",
+      "z = 16, 양성(+1)",
+      "z = 17, 양성(+1)",
+      "z = 18, 양성(+1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 4(3) + (-2)(-3) + (-2) = 16 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 16</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 3x + (-1)y + (-1)</code>에 점 <code>(3, 1)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = 7, 양성(+1) ± 1",
+      "z = 8, 양성(+1)",
+      "z = 7, 양성(+1)",
+      "z = -7, 음성(0 또는 -1)"
+    ],
+    "answer": 2,
+    "okMsg": "z = 3(3) + (-1)(1) + (-1) = 7 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 7</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 2x + (-3)y + (-4)</code>에 점 <code>(2, -2)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -6, 음성(0 또는 -1)",
+      "z = 7, 양성(+1)",
+      "z = 10, 양성(+1)",
+      "z = 6, 양성(+1)"
+    ],
+    "answer": 3,
+    "okMsg": "z = 2(2) + (-3)(-2) + (-4) = 6 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 6</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 3x + (-3)y + (3)</code>에 점 <code>(-1, 3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -8, 음성(0 또는 -1)",
+      "z = -12, 음성(0 또는 -1)",
+      "z = 9, 양성(+1)",
+      "z = -9, 음성(0 또는 -1)"
+    ],
+    "answer": 3,
+    "okMsg": "z = 3(-1) + (-3)(3) + (3) = -9 → 음성(0 또는 -1)!",
+    "explanationHtml": "점수 <code>z = -9</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 4x + (3)y + (4)</code>에 점 <code>(4, 3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -29, 음성(0 또는 -1)",
+      "z = 29, 양성(+1)",
+      "z = 25, 양성(+1)",
+      "z = 30, 양성(+1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 4(4) + (3)(3) + (4) = 29 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 29</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 2x + (2)y + (3)</code>에 점 <code>(-1, 0)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -2, 양성(+1)",
+      "z = -1, 음성(0 또는 -1)",
+      "z = 1, 양성(+1)",
+      "z = 2, 양성(+1)"
+    ],
+    "answer": 2,
+    "okMsg": "z = 2(-1) + (2)(0) + (3) = 1 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 1</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 1x + (-2)y + (-4)</code>에 점 <code>(1, 4)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -11, 음성(0 또는 -1)",
+      "z = 11, 양성(+1)",
+      "z = -10, 음성(0 또는 -1)",
+      "z = -7, 음성(0 또는 -1)"
+    ],
+    "answer": 0,
+    "okMsg": "z = 1(1) + (-2)(4) + (-4) = -11 → 음성(0 또는 -1)!",
+    "explanationHtml": "점수 <code>z = -11</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 1x + (-4)y + (5)</code>에 점 <code>(1, -3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = 18, 양성(+1)",
+      "z = 19, 양성(+1)",
+      "z = 13, 양성(+1)",
+      "z = -18, 음성(0 또는 -1)"
+    ],
+    "answer": 0,
+    "okMsg": "z = 1(1) + (-4)(-3) + (5) = 18 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 18</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 2x + (1)y + (4)</code>에 점 <code>(-3, -3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -9, 음성(0 또는 -1)",
+      "z = -5, 음성(0 또는 -1)",
+      "z = -4, 음성(0 또는 -1)",
+      "z = 5, 양성(+1)"
+    ],
+    "answer": 1,
+    "okMsg": "z = 2(-3) + (1)(-3) + (4) = -5 → 음성(0 또는 -1)!",
+    "explanationHtml": "점수 <code>z = -5</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 1x + (-1)y + (-2)</code>에 점 <code>(2, -3)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = 3, 양성(+1)",
+      "z = -3, 음성(0 또는 -1)",
+      "z = 4, 양성(+1)",
+      "z = 5, 양성(+1)"
+    ],
+    "answer": 0,
+    "okMsg": "z = 1(2) + (-1)(-3) + (-2) = 3 → 양성(+1)!",
+    "explanationHtml": "점수 <code>z = 3</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "선형 분류기 <code>z = 3x + (3)y + (-2)</code>에 점 <code>(1, -2)</code>를 입력했을 때 선형 점수 <code>z</code>의 값과 분류는?",
+    "choices": [
+      "z = -5, 음성(0 또는 -1)",
+      "z = 5, 양성(+1)",
+      "z = -4, 음성(0 또는 -1)",
+      "z = -3, 음성(0 또는 -1)"
+    ],
+    "answer": 0,
+    "okMsg": "z = 3(1) + (3)(-2) + (-2) = -5 → 음성(0 또는 -1)!",
+    "explanationHtml": "점수 <code>z = -5</code>의 부호에 따라 결정 경계의 어느 쪽인지 판별합니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>1x + 1y + (-3) = 0</code>의 기울기는?",
+    "choices": [
+      "0",
+      "-1",
+      "1",
+      "-3"
+    ],
+    "answer": 1,
+    "okMsg": "y = (-1)x + (3)이므로 기울기는 -1!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = -1</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>12x + 3y + (-4) = 0</code>의 기울기는?",
+    "choices": [
+      "-4",
+      "12",
+      "-3",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "y = (-4)x + (4/3)이므로 기울기는 -4!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = -4</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>1x + 1y + (0) = 0</code>의 기울기는?",
+    "choices": [
+      "0",
+      "-1",
+      "1",
+      "-3"
+    ],
+    "answer": 1,
+    "okMsg": "y = (-1)x + (0)이므로 기울기는 -1!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = -1</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>-6x + 2y + (-6) = 0</code>의 기울기는?",
+    "choices": [
+      "-6",
+      "-3",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "y = (3)x + (3)이므로 기울기는 3!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = 3</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>6x + 2y + (-2) = 0</code>의 기울기는?",
+    "choices": [
+      "-2",
+      "-3",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "y = (-3)x + (1)이므로 기울기는 -3!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = -3</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>-3x + 1y + (4) = 0</code>의 기울기는?",
+    "choices": [
+      "1",
+      "-3",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "y = (3)x + (-4)이므로 기울기는 3!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = 3</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>4x + 1y + (-3) = 0</code>의 기울기는?",
+    "choices": [
+      "-4",
+      "-3",
+      "4",
+      "-6"
+    ],
+    "answer": 0,
+    "okMsg": "y = (-4)x + (3)이므로 기울기는 -4!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = -4</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>-8x + 4y + (-5) = 0</code>의 기울기는?",
+    "choices": [
+      "2",
+      "-5",
+      "-8",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "y = (2)x + (5/4)이므로 기울기는 2!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = 2</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "결정 경계 직선 <code>-16x + 4y + (3) = 0</code>의 기울기는?",
+    "choices": [
+      "-4",
+      "4",
+      "3",
+      "-16"
+    ],
+    "answer": 1,
+    "okMsg": "y = (4)x + (-3/4)이므로 기울기는 4!",
+    "explanationHtml": "<code>y</code>에 대해 정리하면 기울기는 <code>-w₁/w₂ = 4</code>입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>2x + 5y + 3 = 0</code>에서 가중치 벡터 <code>w = (2, 5)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(5, 2)",
+      "(-5, 2)",
+      "(2, 5)",
+      "(2, -5)"
+    ],
+    "answer": 1,
+    "okMsg": "내적 (2)(-5) + (5)(2) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(2, 5)</code>와 내적이 0인 <code>(-5, 2)</code>가 경계선 방향입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>4x + 2y + 3 = 0</code>에서 가중치 벡터 <code>w = (4, 2)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(2, 4)",
+      "(4, 2)",
+      "(-2, 4)",
+      "(4, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "내적 (4)(-2) + (2)(4) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(4, 2)</code>와 내적이 0인 <code>(-2, 4)</code>가 경계선 방향입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>5x + 1y + 3 = 0</code>에서 가중치 벡터 <code>w = (5, 1)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(-1, 5)",
+      "(5, -1)",
+      "(5, 1)",
+      "(1, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "내적 (5)(-1) + (1)(5) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(5, 1)</code>와 내적이 0인 <code>(-1, 5)</code>가 경계선 방향입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>4x + 6y + 3 = 0</code>에서 가중치 벡터 <code>w = (4, 6)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(4, 6)",
+      "(-6, 4)",
+      "(4, -6)",
+      "(6, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "내적 (4)(-6) + (6)(4) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(4, 6)</code>와 내적이 0인 <code>(-6, 4)</code>가 경계선 방향입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>6x + 5y + 3 = 0</code>에서 가중치 벡터 <code>w = (6, 5)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(6, -5)",
+      "(6, 5)",
+      "(5, 6)",
+      "(-5, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "내적 (6)(-5) + (5)(6) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(6, 5)</code>와 내적이 0인 <code>(-5, 6)</code>가 경계선 방향입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "결정 경계 <code>5x + 2y + 3 = 0</code>에서 가중치 벡터 <code>w = (5, 2)</code>와 수직인 경계선 방향 벡터는?",
+    "choices": [
+      "(2, 5)",
+      "(5, 2)",
+      "(5, -2)",
+      "(-2, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "내적 (5)(-2) + (2)(5) = 0 → 가중치 벡터 w는 결정 경계에 항상 수직!",
+    "explanationHtml": "가중치 벡터 <code>(5, 2)</code>와 내적이 0인 <code>(-2, 5)</code>가 경계선 방향입니다."
+  },
+  {
     "source": "EP.28 하",
     "stemHtml": "로지스틱 회귀에서 사용하는 <strong>이진 교차 엔트로피(로그 손실)</strong> 공식은?",
     "choices": [
@@ -3638,6 +14168,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "∂L/∂w = (0.2 - 1)×2 = -1.6 → Δw = -0.5×(-1.6) = +0.8!",
     "explanationHtml": "기울기는 <code>(0.2 - 1) × 2 = -1.6</code>이고 경사 하강법 갱신량 <code>Δw = -η·(∂L/∂w) = -0.5 × (-1.6) = +0.8</code>입니다. 예측이 정답보다 작았으므로 가중치를 키웁니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 3x + (-12)</code>에 <code>x = 4</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "1",
+      "0.25",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "z = 3(4) + (-12) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 9x + (-18)</code>에 <code>x = 2</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "0.25",
+      "0.5",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "z = 9(2) + (-18) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -28</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "정확히 -1",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 2,
+    "okMsg": "z = -28이면 e^(-z) → ∞이므로 σ(-28) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -17</code>일 때 출력값은?",
+    "choices": [
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 -1",
+      "정확히 0.5"
+    ],
+    "answer": 1,
+    "okMsg": "z = -17이면 e^(-z) → ∞이므로 σ(-17) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -14</code>일 때 출력값은?",
+    "choices": [
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 -1",
+      "정확히 0.5"
+    ],
+    "answer": 0,
+    "okMsg": "z = -14이면 e^(-z) → ∞이므로 σ(-14) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 8x + (-64)</code>에 <code>x = 8</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "1",
+      "0.5",
+      "0",
+      "0.25"
+    ],
+    "answer": 1,
+    "okMsg": "z = 8(8) + (-64) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 11</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "11보다 큰 값",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 11이면 e^(-11) ≈ 0이므로 σ(11) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 38</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "1에 매우 가까운 값",
+      "38보다 큰 값",
+      "0에 매우 가까운 값"
+    ],
+    "answer": 1,
+    "okMsg": "z = 38이면 e^(-38) ≈ 0이므로 σ(38) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -26</code>일 때 출력값은?",
+    "choices": [
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 0.5",
+      "정확히 -1"
+    ],
+    "answer": 0,
+    "okMsg": "z = -26이면 e^(-z) → ∞이므로 σ(-26) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -30</code>일 때 출력값은?",
+    "choices": [
+      "정확히 0.5",
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 -1"
+    ],
+    "answer": 2,
+    "okMsg": "z = -30이면 e^(-z) → ∞이므로 σ(-30) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "선형 결합 <code>z = 5x + (-15)</code>에 <code>x = 3</code>을 대입한 뒤 시그모이드 <code>σ(z)</code>를 통과시킨 출력값은?",
+    "choices": [
+      "0",
+      "1",
+      "0.25",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "z = 5(3) + (-15) = 0 → σ(0) = 0.5!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 35</code>일 때 출력값은?",
+    "choices": [
+      "35보다 큰 값",
+      "0에 매우 가까운 값",
+      "정확히 0.5",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 35이면 e^(-35) ≈ 0이므로 σ(35) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -24</code>일 때 출력값은?",
+    "choices": [
+      "정확히 -1",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값",
+      "정확히 0.5"
+    ],
+    "answer": 1,
+    "okMsg": "z = -24이면 e^(-z) → ∞이므로 σ(-24) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = 23</code>일 때 출력값은?",
+    "choices": [
+      "23보다 큰 값",
+      "정확히 0.5",
+      "0에 매우 가까운 값",
+      "1에 매우 가까운 값"
+    ],
+    "answer": 3,
+    "okMsg": "z = 23이면 e^(-23) ≈ 0이므로 σ(23) → 1!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "시그모이드 함수 <code>σ(z) = 1 / (1 + e⁻ᶻ)</code>에서 <code>z = -38</code>일 때 출력값은?",
+    "choices": [
+      "정확히 -1",
+      "1에 매우 가까운 값",
+      "0에 매우 가까운 값",
+      "정확히 0.5"
+    ],
+    "answer": 2,
+    "okMsg": "z = -38이면 e^(-z) → ∞이므로 σ(-38) → 0!",
+    "explanationHtml": "시그모이드는 모든 실수를 <code>(0, 1)</code> 확률 구간으로 압축하며 <code>σ(0)=0.5</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.3</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.09",
+      "0.3",
+      "0.21",
+      "0.7"
+    ],
+    "answer": 2,
+    "okMsg": "0.3 × (1 - 0.3) = 0.21!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.25</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.75",
+      "0.188",
+      "0.062",
+      "0.25"
+    ],
+    "answer": 1,
+    "okMsg": "0.25 × (1 - 0.25) = 0.188!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.188</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.75</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.25",
+      "0.75",
+      "0.188",
+      "0.562"
+    ],
+    "answer": 2,
+    "okMsg": "0.75 × (1 - 0.75) = 0.188!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.188</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.6</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.36",
+      "0.4",
+      "0.24",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "0.6 × (1 - 0.6) = 0.24!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.24</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.7</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.3",
+      "0.21",
+      "0.7",
+      "0.49"
+    ],
+    "answer": 1,
+    "okMsg": "0.7 × (1 - 0.7) = 0.21!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.5</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.75",
+      "0.25",
+      "0.5",
+      "1.25"
+    ],
+    "answer": 1,
+    "okMsg": "0.5 × (1 - 0.5) = 0.25!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.25</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.38</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.625",
+      "0.375",
+      "0.234",
+      "0.141"
+    ],
+    "answer": 2,
+    "okMsg": "0.38 × (1 - 0.38) = 0.234!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.234</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.4</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.16",
+      "0.4",
+      "0.24",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "0.4 × (1 - 0.4) = 0.24!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.24</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "어떤 입력에서 시그모이드 출력이 <code>σ(z) = 0.9</code>일 때, 도함수 <code>σ'(z) = σ(z)(1 - σ(z))</code>의 값은?",
+    "choices": [
+      "0.09",
+      "0.81",
+      "0.9",
+      "0.1"
+    ],
+    "answer": 0,
+    "okMsg": "0.9 × (1 - 0.9) = 0.09!",
+    "explanationHtml": "시그모이드 미분 공식 <code>σ(z)(1-σ(z))</code>에 대입하면 <code>0.09</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 0</code>인데 모델이 양성 확률 <code>p = 127/128</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "7",
+      "128",
+      "6",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/128에 -log₂를 취하면 7!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>7</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/128</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "128",
+      "7",
+      "6",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/128에 -log₂를 취하면 7!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>7</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/512</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "9",
+      "512",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/512에 -log₂를 취하면 9!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>9</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/2</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/2에 -log₂를 취하면 1!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>1</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 1</code>인데 모델이 양성 확률 <code>p = 1/1024</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "10",
+      "11",
+      "1024",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "정답 클래스 확률 1/1024에 -log₂를 취하면 10!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>10</code>가 됩니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "실제 정답이 <code>y = 0</code>인데 모델이 양성 확률 <code>p = 3/4</code>로 예측했을 때 이진 교차 엔트로피(밑이 2인 로그) 손실은?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "정답 클래스 확률 1/4에 -log₂를 취하면 2!",
+    "explanationHtml": "정답에 낮은 확률을 줄수록 <code>-log p</code> 벌점이 커져 <code>2</code>가 됩니다."
   },
   {
     "source": "EP.29 하",
@@ -3770,6 +14690,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "행렬 곱의 결합법칙에 의해 <code>W² · W¹ = [[2, 3]]</code> 하나로 합쳐지므로, 비선형 활성화 함수 없이는 층을 여러 개 쌓아도 표현력이 1층 선형 모델과 같습니다."
   },
   {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>4</code>개에서 은닉 뉴런 <code>16</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "64",
+      "68",
+      "80",
+      "20"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 4×16 + 편향 16 = 80개!",
+    "explanationHtml": "가중치 행렬 <code>(16×4)</code>과 편향 <code>16</code>개를 합쳐 <code>80</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>8</code>개에서 은닉 뉴런 <code>8</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "16",
+      "80",
+      "72",
+      "64"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 8×8 + 편향 8 = 72개!",
+    "explanationHtml": "가중치 행렬 <code>(8×8)</code>과 편향 <code>8</code>개를 합쳐 <code>72</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>4</code>개에서 은닉 뉴런 <code>4</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "16",
+      "8",
+      "24",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "가중치 4×4 + 편향 4 = 20개!",
+    "explanationHtml": "가중치 행렬 <code>(4×4)</code>과 편향 <code>4</code>개를 합쳐 <code>20</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>4</code>개에서 은닉 뉴런 <code>8</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "12",
+      "40",
+      "36",
+      "32"
+    ],
+    "answer": 1,
+    "okMsg": "가중치 4×8 + 편향 8 = 40개!",
+    "explanationHtml": "가중치 행렬 <code>(8×4)</code>과 편향 <code>8</code>개를 합쳐 <code>40</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>16</code>개에서 은닉 뉴런 <code>16</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "256",
+      "272",
+      "32",
+      "288"
+    ],
+    "answer": 1,
+    "okMsg": "가중치 16×16 + 편향 16 = 272개!",
+    "explanationHtml": "가중치 행렬 <code>(16×16)</code>과 편향 <code>16</code>개를 합쳐 <code>272</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>16</code>개에서 은닉 뉴런 <code>8</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "136",
+      "24",
+      "128",
+      "144"
+    ],
+    "answer": 0,
+    "okMsg": "가중치 16×8 + 편향 8 = 136개!",
+    "explanationHtml": "가중치 행렬 <code>(8×16)</code>과 편향 <code>8</code>개를 합쳐 <code>136</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>64</code>개에서 은닉 뉴런 <code>4</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "260",
+      "256",
+      "68",
+      "320"
+    ],
+    "answer": 0,
+    "okMsg": "가중치 64×4 + 편향 4 = 260개!",
+    "explanationHtml": "가중치 행렬 <code>(4×64)</code>과 편향 <code>4</code>개를 합쳐 <code>260</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>64</code>개에서 은닉 뉴런 <code>10</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "74",
+      "704",
+      "650",
+      "640"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 64×10 + 편향 10 = 650개!",
+    "explanationHtml": "가중치 행렬 <code>(10×64)</code>과 편향 <code>10</code>개를 합쳐 <code>650</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>32</code>개에서 은닉 뉴런 <code>10</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "320",
+      "42",
+      "330",
+      "352"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 32×10 + 편향 10 = 330개!",
+    "explanationHtml": "가중치 행렬 <code>(10×32)</code>과 편향 <code>10</code>개를 합쳐 <code>330</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>64</code>개에서 은닉 뉴런 <code>8</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "576",
+      "520",
+      "72",
+      "512"
+    ],
+    "answer": 1,
+    "okMsg": "가중치 64×8 + 편향 8 = 520개!",
+    "explanationHtml": "가중치 행렬 <code>(8×64)</code>과 편향 <code>8</code>개를 합쳐 <code>520</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>8</code>개에서 은닉 뉴런 <code>16</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "128",
+      "24",
+      "144",
+      "136"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 8×16 + 편향 16 = 144개!",
+    "explanationHtml": "가중치 행렬 <code>(16×8)</code>과 편향 <code>16</code>개를 합쳐 <code>144</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>32</code>개에서 은닉 뉴런 <code>16</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "544",
+      "48",
+      "528",
+      "512"
+    ],
+    "answer": 2,
+    "okMsg": "가중치 32×16 + 편향 16 = 528개!",
+    "explanationHtml": "가중치 행렬 <code>(16×32)</code>과 편향 <code>16</code>개를 합쳐 <code>528</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>64</code>개에서 은닉 뉴런 <code>16</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "1088",
+      "1040",
+      "80",
+      "1024"
+    ],
+    "answer": 1,
+    "okMsg": "가중치 64×16 + 편향 16 = 1040개!",
+    "explanationHtml": "가중치 행렬 <code>(16×64)</code>과 편향 <code>16</code>개를 합쳐 <code>1040</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>32</code>개에서 은닉 뉴런 <code>8</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "40",
+      "288",
+      "256",
+      "264"
+    ],
+    "answer": 3,
+    "okMsg": "가중치 32×8 + 편향 8 = 264개!",
+    "explanationHtml": "가중치 행렬 <code>(8×32)</code>과 편향 <code>8</code>개를 합쳐 <code>264</code>개입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "입력 뉴런 <code>16</code>개에서 은닉 뉴런 <code>10</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "170",
+      "26",
+      "160",
+      "176"
+    ],
+    "answer": 0,
+    "okMsg": "가중치 16×10 + 편향 10 = 170개!",
+    "explanationHtml": "가중치 행렬 <code>(10×16)</code>과 편향 <code>10</code>개를 합쳐 <code>170</code>개입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (4, -1)</code>, 가중치 <code>w = (4, 2)</code>, 편향 <code>b = 4</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "18",
+      "20",
+      "17",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "z = 4(4)+2(-1)+(4) = 18 → ReLU(18) = 18!",
+    "explanationHtml": "선형 결합 <code>z = 18</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>18</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (-2, -2)</code>, 가중치 <code>w = (0, -2)</code>, 편향 <code>b = -1</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "z = 0(-2)+-2(-2)+(-1) = 3 → ReLU(3) = 3!",
+    "explanationHtml": "선형 결합 <code>z = 3</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>3</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (3, 3)</code>, 가중치 <code>w = (-2, -2)</code>, 편향 <code>b = 1</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "0",
+      "2",
+      "-11",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "z = -2(3)+-2(3)+(1) = -11 → ReLU(-11) = 0!",
+    "explanationHtml": "선형 결합 <code>z = -11</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>0</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (-3, -1)</code>, 가중치 <code>w = (2, 1)</code>, 편향 <code>b = 4</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "0",
+      "2",
+      "-3",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "z = 2(-3)+1(-1)+(4) = -3 → ReLU(-3) = 0!",
+    "explanationHtml": "선형 결합 <code>z = -3</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>0</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (1, 2)</code>, 가중치 <code>w = (-3, -1)</code>, 편향 <code>b = 1</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "-4",
+      "2",
+      "4",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "z = -3(1)+-1(2)+(1) = -4 → ReLU(-4) = 0!",
+    "explanationHtml": "선형 결합 <code>z = -4</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>0</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (3, 0)</code>, 가중치 <code>w = (-2, -2)</code>, 편향 <code>b = -4</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "2",
+      "-10",
+      "0",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "z = -2(3)+-2(0)+(-4) = -10 → ReLU(-10) = 0!",
+    "explanationHtml": "선형 결합 <code>z = -10</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>0</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (1, 1)</code>, 가중치 <code>w = (-3, 3)</code>, 편향 <code>b = -2</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "z = -3(1)+3(1)+(-2) = -2 → ReLU(-2) = 0!",
+    "explanationHtml": "선형 결합 <code>z = -2</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>0</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (-1, 4)</code>, 가중치 <code>w = (0, 2)</code>, 편향 <code>b = -4</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "z = 0(-1)+2(4)+(-4) = 4 → ReLU(4) = 4!",
+    "explanationHtml": "선형 결합 <code>z = 4</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>4</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "뉴런 입력 <code>x = (1, 3)</code>, 가중치 <code>w = (2, 1)</code>, 편향 <code>b = 1</code>이고 활성화 함수가 <code>ReLU(z) = max(0, z)</code>일 때 출력은?",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "z = 2(1)+1(3)+(1) = 6 → ReLU(6) = 6!",
+    "explanationHtml": "선형 결합 <code>z = 6</code>에 ReLU를 적용해 음수면 0, 양수면 그대로 <code>6</code>을 출력합니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>10</code> → 은닉 <code>4</code> → 출력 <code>3</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "44",
+      "59",
+      "69",
+      "52"
+    ],
+    "answer": 1,
+    "okMsg": "1층 (10×4+4=44) + 2층 (4×3+3=15) = 총 59개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>59</code>개입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>10</code> → 은닉 <code>4</code> → 출력 <code>2</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "64",
+      "54",
+      "48",
+      "44"
+    ],
+    "answer": 1,
+    "okMsg": "1층 (10×4+4=44) + 2층 (4×2+2=10) = 총 54개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>54</code>개입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>8</code> → 은닉 <code>6</code> → 출력 <code>3</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "66",
+      "75",
+      "83",
+      "54"
+    ],
+    "answer": 1,
+    "okMsg": "1층 (8×6+6=54) + 2층 (6×3+3=21) = 총 75개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>75</code>개입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>8</code> → 은닉 <code>6</code> → 출력 <code>5</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "89",
+      "97",
+      "78",
+      "54"
+    ],
+    "answer": 0,
+    "okMsg": "1층 (8×6+6=54) + 2층 (6×5+5=35) = 총 89개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>89</code>개입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>10</code> → 은닉 <code>8</code> → 출력 <code>5</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "133",
+      "88",
+      "120",
+      "143"
+    ],
+    "answer": 0,
+    "okMsg": "1층 (10×8+8=88) + 2층 (8×5+5=45) = 총 133개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>133</code>개입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력 <code>16</code> → 은닉 <code>6</code> → 출력 <code>5</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "137",
+      "153",
+      "126",
+      "102"
+    ],
+    "answer": 0,
+    "okMsg": "1층 (16×6+6=102) + 2층 (6×5+5=35) = 총 137개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>137</code>개입니다."
+  },
+  {
     "source": "EP.30 하",
     "stemHtml": "역전파(Backpropagation) 알고리즘이 기반으로 하는 가장 핵심적인 미적분 법칙은?",
     "choices": [
@@ -3898,5 +15208,915 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "(3×2) · (2×1) = (3×1) 벡터! 은닉층 뉴런 3개 각각이 출력 오차에 기여한 가중 책임 합입니다.",
     "explanationHtml": "전치행렬 <code>W<sup>T</sup></code>(<code>3 × 2</code>)에 <code>δ<sub>out</sub></code>(<code>2 × 1</code>)을 곱하면 <code>3 × 1</code> 벡터가 되며, 은닉층 각 뉴런으로 되돌려 보내는 오차 기여도의 가중합을 뜻합니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "2차원 벡터 <code>u = (2, 6)</code>와 <code>v = (4, -2)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(6, 4)",
+      "(6, 8)",
+      "(-2, 8)",
+      "(8, -12)"
+    ],
+    "answer": 0,
+    "okMsg": "(2 + 4, 6 + (-2)) = (6, 4)!",
+    "explanationHtml": "벡터 덧셈은 같은 자리 성분끼리 더합니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "두 3D 벡터 <code>u</code>와 <code>v</code>의 외적 <code>u × v</code>의 결과는 무엇인가?",
+    "choices": [
+      "스칼라 숫자 하나",
+      "u와 v 모두에 수직인 새로운 3D 벡터(법선 벡터)",
+      "2D 벡터",
+      "항상 영벡터"
+    ],
+    "answer": 1,
+    "okMsg": "내적은 스칼라, 외적은 두 벡터에 동시에 수직인 새 3D 벡터!",
+    "explanationHtml": "외적 <code>u × v</code>는 <code>u, v</code>가 만드는 평면에 수직인 법선 벡터를 생성합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>2 × 3</code> 행렬이 나타내는 선형변환은 몇 차원 입력을 받아 몇 차원 출력을 뱉는가?",
+    "choices": [
+      "2차원 입력 → 3차원 출력",
+      "3차원 입력 → 2차원 출력",
+      "2차원 입력 → 2차원 출력",
+      "3차원 입력 → 3차원 출력"
+    ],
+    "answer": 1,
+    "okMsg": "m × n 행렬은 n차원 입력 → m차원 출력!",
+    "explanationHtml": "열의 개수(3)가 입력 차원, 행의 개수(2)가 출력 차원입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "오일러 방법(Euler's Method)의 한 걸음(<code>dt</code>) 갱신 절차로 올바른 것은?",
+    "choices": [
+      "현재 속도로 dt만큼 위치 이동 후, 현재 가속도로 속도 갱신",
+      "현재 가속도를 dt로 나눈 뒤 위치와 속도에 동시에 더한다",
+      "이전 위치를 시간 dt로 수치 미분하여 다음 단계의 속도를 구한다",
+      "가속도를 적분한 해석 공식을 이용해 10초 간격으로 위치를 점프한다"
+    ],
+    "answer": 0,
+    "okMsg": "s ← s + v·dt, v ← v + a·dt를 반복해 궤적을 수치 시뮬레이션합니다!",
+    "explanationHtml": "매 스텝 동안 속도와 가속도가 일정하다고 근사하며 한 걸음씩 전진합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "흩어진 데이터 <code>(x_i, y_i)</code>에 가장 잘 맞는 직선 <code>f(x) = a·x + b</code>를 찾는 기법은?",
+    "choices": [
+      "선형 회귀 (Linear Regression)",
+      "푸리에 분해",
+      "외적",
+      "오일러 방법"
+    ],
+    "answer": 0,
+    "okMsg": "데이터 추세를 가장 잘 설명하는 직선을 찾는 선형 회귀!",
+    "explanationHtml": "연속적인 수치 값을 예측하는 대표적인 지도학습 회귀 모델입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A = [[1, 2], [0, 1]]</code>, <code>B = [[0, -1], [1, 0]]</code>일 때 <code>A · B</code>는?",
+    "choices": [
+      "[[2, -1], [1, 0]]",
+      "[[0, -1], [1, 2]]",
+      "[[0, -2], [0, 0]]",
+      "[[1, -1], [1, 1]]"
+    ],
+    "answer": 0,
+    "okMsg": "1행·1열=2, 1행·2열=-1, 2행·1열=1, 2행·2열=0 → [[2, -1], [1, 0]]!",
+    "explanationHtml": "반면 <code>B · A = [[0, -1], [1, 2]]</code>로 완전히 다릅니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "위치에너지가 <code>U(x, y) = x² + 2y²</code>일 때 점 <code>(3, 1)</code>에서의 그래디언트 <code>∇U(3, 1)</code>은?",
+    "choices": [
+      "(6, 4)",
+      "(-6, -4)",
+      "(3, 2)",
+      "(9, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "∂U/∂x = 2x = 6, ∂U/∂y = 4y = 4 → ∇U(3, 1) = (6, 4)!",
+    "explanationHtml": "따라서 이 지점에서 작용하는 힘은 <code>F = -∇U = (-6, -4)</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "분류 문제에서 제곱 오차 <code>(p - y)²</code> 대신 교차 엔트로피 <code>-ln(p)</code>를 쓰는 가장 큰 이유는?",
+    "choices": [
+      "틀린 확신에 큰 벌점과 강한 기울기를 주어 학습이 빠르기 때문",
+      "제곱 연산이 자연로그 계산보다 CPU 연산 비용이 훨씬 커서 느리기 때문",
+      "손실 함수의 값을 음수 영역으로 보내 경사 상승법을 적용하기 위해서",
+      "출력층의 시그모이드 활성화 함수를 제거하고 선형 출력을 쓰기 위해서"
+    ],
+    "answer": 0,
+    "okMsg": "제곱 오차는 최대 1이고 시그모이드 끝에서 기울기가 죽지만, 교차 엔트로피는 강하게 교정합니다!",
+    "explanationHtml": "또한 교차 엔트로피 + 시그모이드 조합은 볼록(Convex) 손실 지형을 만들어 전역 최솟값 수렴을 보장합니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>f(x) = -2(x - 5)² + 10</code>에 경사 상승법 <code>x<sub>n+1</sub> = x<sub>n</sub> + η·f'(x<sub>n</sub>)</code>을 적용하면 <code>x<sub>n+1</sub> - 5 = (1 - 4η)(x<sub>n</sub> - 5)</code>가 된다. 발산하지 않고 정상 <code>x = 5</code>로 수렴하기 위한 양수 학습률 <code>η</code>의 범위는?",
+    "choices": [
+      "0 < η < 0.25",
+      "0 < η < 0.5",
+      "0 < η < 1.0",
+      "0 < η < 2.0"
+    ],
+    "answer": 1,
+    "okMsg": "|1 - 4η| < 1을 풀면 0 < η < 0.5! (η = 0.25이면 단 1걸음에 도착)",
+    "explanationHtml": "오차가 매 스텝 줄어들려면 <code>|1 - 4η| &lt; 1</code>이어야 하므로 <code>0 &lt; η &lt; 0.5</code>입니다. <code>η ≥ 0.5</code>이면 정상을 뛰어넘어 진동·발산합니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "입력층 <code>4</code>개 → 은닉층1 <code>8</code>개 → 은닉층2 <code>6</code>개 → 출력층 <code>3</code>개인 완전연결 신경망(MLP)의 총 학습 매개변수(가중치 + 편향) 개수는?",
+    "choices": [
+      "98개",
+      "115개",
+      "121개",
+      "132개"
+    ],
+    "answer": 1,
+    "okMsg": "(4×8+8) + (8×6+6) + (6×3+3) = 40 + 54 + 21 = 115개!",
+    "explanationHtml": "가중치 수는 <code>4×8 + 8×6 + 6×3 = 32 + 48 + 18 = 98</code>개, 편향 수는 <code>8 + 6 + 3 = 17</code>개이므로 총 <code>115개</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 2</code>, 역전파 기울기 <code>∂L/∂w = -1</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "2.3",
+      "3",
+      "2.1",
+      "1.9"
+    ],
+    "answer": 2,
+    "okMsg": "w_new = 2 - 0.1×(-1) = 2.1!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>2.1</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[2, -2, 4, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "28",
+      "5/2",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((2)² + (-2)² + (4)² + (-2)²) / 4 = 28/4 = 7!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>28</code>를 샘플 수 4로 나누면 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "<code>3 × 4</code> 행렬 <code>A</code>와 <code>4 × 2</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "4 × 4",
+      "3 × 2",
+      "2 × 3",
+      "3 × 4"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 3 × 2이 남습니다!",
+    "explanationHtml": "<code>(3×4)(4×2) → (3×2)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 2</code>, 역전파 기울기 <code>∂L/∂w = -2</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "4",
+      "1.8",
+      "2.2",
+      "2.4"
+    ],
+    "answer": 2,
+    "okMsg": "w_new = 2 - 0.1×(-2) = 2.2!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>2.2</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(2), Num(6)), Num(9))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "56",
+      "23",
+      "21",
+      "30"
+    ],
+    "answer": 2,
+    "okMsg": "(2 × 6) + 9 = 21!",
+    "explanationHtml": "안쪽 <code>Mul(2, 6) = 12</code>를 먼저 평가하고 <code>9</code>를 더해 <code>21</code>을 얻습니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "<code>2 × 4</code> 행렬 <code>A</code>와 <code>4 × 5</code> 행렬 <code>B</code>의 곱 <code>AB</code>의 크기는?",
+    "choices": [
+      "2 × 5",
+      "4 × 4",
+      "5 × 2",
+      "2 × 4"
+    ],
+    "answer": 0,
+    "okMsg": "안쪽 차원 4가 소거되고 바깥쪽 차원 2 × 5이 남습니다!",
+    "explanationHtml": "<code>(2×4)(4×5) → (2×5)</code> 크기의 행렬이 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "행렬 <code>[[-4, 5], [5, 1]]</code>와 벡터 <code>(2, -1)ᵀ</code>의 곱은?",
+    "choices": [
+      "(-13, 9)ᵀ",
+      "(9, -13)ᵀ",
+      "(-12, 9)ᵀ",
+      "(-13, 8)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "(-4·2+5·-1, 5·2+1·-1) = (-13, 9)ᵀ!",
+    "explanationHtml": "각 행과 입력 벡터의 내적으로 <code>(-13, 9)ᵀ</code>를 계산합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "3D 벡터 <code>u = (1, 0, 0)</code>와 <code>v = (3, 1, -1)</code>의 외적 <code>u × v</code>는?",
+    "choices": [
+      "(1, 0, 1)",
+      "(0, 1, 1)",
+      "(0, -1, 1)",
+      "(0, -1, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "외적 성분 공식으로 (0, 1, 1)!",
+    "explanationHtml": "<code>(u_y v_z - u_z v_y, u_z v_x - u_x v_z, u_x v_y - u_y v_x) = (0, 1, 1)</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "2차 다항식 회귀 모델 <code>f(x) = 2x² + (4)x + (-3)</code>의 <code>x = 3</code>에서의 예측값은?",
+    "choices": [
+      "29",
+      "23",
+      "15",
+      "27"
+    ],
+    "answer": 3,
+    "okMsg": "2(3)² + (4)(3) + (-3) = 27!",
+    "explanationHtml": "<code>x = 3</code>를 대입하면 <code>18 + 12 + -3 = 27</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "서로 다른 정수 주파수 <code>7</code>과 <code>1</code>에 대해 한 주기 구간 <code>[0, 1]</code>에서 내적 <code>∫₀¹ sin(2π·7t)·sin(2π·1t) dt</code>의 값은?",
+    "choices": [
+      "1/2",
+      "0",
+      "1",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "서로 다른 주파수의 정현파는 직교하므로 한 주기 내적은 정확히 0!",
+    "explanationHtml": "푸리에 기저 함수들의 직교성 때문에 다른 주파수 성분은 내적 시 <code>0</code>으로 사라집니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "초기 속도 <code>v₀ = 7 m/s</code>, 일정 가속도 <code>a = 4 m/s²</code>로 <code>t = 6</code>초 동안 가속했을 때 나중 속도 <code>v(t)</code>는?",
+    "choices": [
+      "11 m/s",
+      "31 m/s",
+      "46 m/s",
+      "35 m/s"
+    ],
+    "answer": 1,
+    "okMsg": "v(t) = v₀ + at = 7 + 4×6 = 31 m/s!",
+    "explanationHtml": "등가속도 속도 공식 <code>v = v₀ + at = 31</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "2D 벡터 <code>u = (7, 6)</code>와 <code>v = (-3, -5)</code>의 합 <code>u + v</code>는?",
+    "choices": [
+      "(4, 11)",
+      "(4, 1)",
+      "(10, 1)",
+      "(10, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "성분별 덧셈: (7+-3, 6+-5) = (4, 1)!",
+    "explanationHtml": "x성분과 y성분을 각각 더해 <code>(4, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 5</code>, 역전파 기울기 <code>∂L/∂w = 2</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "4.8",
+      "5.2",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "w_new = 5 - 0.1×(2) = 4.8!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>4.8</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-3, 1, -3, -1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "2",
+      "5",
+      "20",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((-3)² + (1)² + (-3)² + (-1)²) / 4 = 20/4 = 5!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>20</code>를 샘플 수 4로 나누면 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 4</code>, 역전파 기울기 <code>∂L/∂w = -3</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "4.5",
+      "3.7",
+      "7",
+      "4.3"
+    ],
+    "answer": 3,
+    "okMsg": "w_new = 4 - 0.1×(-3) = 4.3!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>4.3</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "두 3D 벡터 <code>u = (1, 0, 0)</code>, <code>v = (-2, 5, 4)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-2",
+      "0",
+      "-4",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "1×-2 + 0×5 + 0×4 = -2!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-2</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 4</code>, 역전파 기울기 <code>∂L/∂w = 5</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "4.5",
+      "3.7",
+      "3.5",
+      "-1"
+    ],
+    "answer": 2,
+    "okMsg": "w_new = 4 - 0.1×(5) = 3.5!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>3.5</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (4)x + (2)</code>와 <code>q(x) = 3x² + (5)x + (4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(8, 9, 6)",
+      "(2, -1, -2)",
+      "(15, 20, 8)",
+      "(8, 9, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "동차항 계수끼리 더해 (8, 9, 6)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "시간 간격 <code>Δt = 1</code>마다 측정된 유량이 <code>[5, 2, 7, 7]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "21",
+      "28",
+      "16",
+      "22"
+    ],
+    "answer": 0,
+    "okMsg": "(5 + 2 + 7 + 7) × 1 = 21!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>21</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "중력가속도 <code>g = 10 m/s²</code>, 공기저항이 없을 때 초속 <code>v₀ = 10 m/s</code>, 발사각 <code>45°</code>의 수평 사거리 <code>R = v₀² sin(2θ) / g</code>는?",
+    "choices": [
+      "100 m",
+      "20 m",
+      "10 m",
+      "5 m"
+    ],
+    "answer": 2,
+    "okMsg": "10² × sin(90°) / 10 = 10 m!",
+    "explanationHtml": "<code>sin(90°) = 1</code>이므로 최대 사거리는 <code>10² / 10 = 10 m</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[4, 3, -3, 1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "35",
+      "35/4",
+      "39/4",
+      "11/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((4)² + (3)² + (-3)² + (1)²) / 4 = 35/4 = 35/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>35</code>를 샘플 수 4로 나누면 <code>35/4</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "스칼라장 <code>U(x, y) = 4x² + 5y²</code>의 점 <code>(-3, 4)</code>에서의 그래디언트 <code>∇U</code>는?",
+    "choices": [
+      "(8, 10)",
+      "(-24, 40)",
+      "(-12, 20)",
+      "(-24, -40)"
+    ],
+    "answer": 1,
+    "okMsg": "∂U/∂x = 8x = -24, ∂U/∂y = 10y = 40!",
+    "explanationHtml": "각 변수에 대한 편미분을 모은 벡터가 그래디언트 <code>(-24, 40)</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "입력 뉴런 <code>8</code>개에서 은닉 뉴런 <code>10</code>개로 가는 완전연결층(가중치 행렬 + 편향 벡터)의 총 파라미터 수는?",
+    "choices": [
+      "80",
+      "88",
+      "18",
+      "90"
+    ],
+    "answer": 3,
+    "okMsg": "가중치 8×10 + 편향 10 = 90개!",
+    "explanationHtml": "가중치 행렬 <code>(10×8)</code>과 편향 <code>10</code>개를 합쳐 <code>90</code>개입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "시간 간격 <code>Δt = 3</code>마다 측정된 유량이 <code>[3, 7, 9, 3]</code>일 때, 직사각형 합(리만합)으로 근사한 총 누적량은?",
+    "choices": [
+      "69",
+      "66",
+      "22",
+      "57"
+    ],
+    "answer": 1,
+    "okMsg": "(3 + 7 + 9 + 3) × 3 = 66!",
+    "explanationHtml": "각 구간의 넓이 <code>f(t_i)·Δt</code>를 모두 더하면 <code>66</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "초기 상태 <code>x = 4, v = 2, a = 3</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(9, 5)",
+      "(7, 5)",
+      "(6, 5)",
+      "(6, 2)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 4 + 2·1 = 6, v₁ = 2 + 3·1 = 5!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (5)x + (5)</code>와 <code>q(x) = 4x² + (-3)x + (-2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(20, -15, -10)",
+      "(1, 8, 7)",
+      "(9, 2, 3)",
+      "(9, 2, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (9, 2, 3)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (-2x + y, x + (0)y)</code>가 점 <code>(0, -2)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(-2, 0)",
+      "(0, 0)",
+      "(-1, -1)",
+      "(0, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "x=0, y=-2를 대입하면 (-2, 0)!",
+    "explanationHtml": "각 좌표에 <code>(0, -2)</code>를 대입하면 <code>(-2, 0)</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 4</code>, 역전파 기울기 <code>∂L/∂w = -4</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "3.6",
+      "4.6",
+      "4.4",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "w_new = 4 - 0.1×(-4) = 4.4!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>4.4</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터장 <code>F(x, y) = (4x + y, x + (3)y)</code>가 점 <code>(3, 5)</code>에 부여하는 화살표(벡터)는?",
+    "choices": [
+      "(18, 17)",
+      "(17, -18)",
+      "(12, 15)",
+      "(17, 18)"
+    ],
+    "answer": 3,
+    "okMsg": "x=3, y=5를 대입하면 (17, 18)!",
+    "explanationHtml": "각 좌표에 <code>(3, 5)</code>를 대입하면 <code>(17, 18)</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "현재 가중치 <code>w = 5</code>, 역전파 기울기 <code>∂L/∂w = 4</code>, 학습률 <code>η = 0.1</code>일 때 경사하강법 갱신 후 <code>w</code>는?",
+    "choices": [
+      "4.6",
+      "4.8",
+      "5.4",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "w_new = 5 - 0.1×(4) = 4.6!",
+    "explanationHtml": "역전파로 구한 기울기의 반대 방향으로 <code>η·(∂L/∂w)</code>만큼 이동해 <code>4.6</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "2×2 행렬 <code>[[3, 3], [6, k]]</code>가 역행렬을 갖지 않는(특이행렬, 해가 유일하지 않은) 상수 <code>k</code>는?",
+    "choices": [
+      "7",
+      "6",
+      "5",
+      "-6"
+    ],
+    "answer": 1,
+    "okMsg": "행렬식 3k - 3×6 = 0 → k = 6!",
+    "explanationHtml": "<code>det(A) = 3k - 18 = 0</code>을 풀면 <code>k = 6</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (0))² - (y - (-1))² + 17</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(0, 1), 최대 높이 17",
+      "(0, -1), 최대 높이 17",
+      "(-1, 0), 최대 높이 18",
+      "(0, -1), 최대 높이 0"
+    ],
+    "answer": 1,
+    "okMsg": "∇h = 0인 점 (0, -1)에서 최대 높이 17!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(0, -1)</code>에서 최댓값 <code>17</code>를 갖습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "지형 높이 함수 <code>h(x, y) = -(x - (-1))² - (y - (2))² + 19</code>에서 경사 상승법이 수렴하는 정상 좌표와 최대 높이는?",
+    "choices": [
+      "(-1, 2), 최대 높이 0",
+      "(1, -2), 최대 높이 19",
+      "(2, -1), 최대 높이 20",
+      "(-1, 2), 최대 높이 19"
+    ],
+    "answer": 3,
+    "okMsg": "∇h = 0인 점 (-1, 2)에서 최대 높이 19!",
+    "explanationHtml": "두 제곱항이 모두 0이 되는 <code>(-1, 2)</code>에서 최댓값 <code>19</code>를 갖습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = -1</code>, <code>∂y/∂z = -3</code>, <code>∂z/∂w = 3</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "3",
+      "-1",
+      "-9",
+      "9"
+    ],
+    "answer": 3,
+    "okMsg": "(-1) × (-3) × (3) = 9!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>9</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "선형변환 <code>T(u) = (3, 3)</code>, <code>T(v) = (4, -3)</code>일 때 <code>T(2u + v)</code>는?",
+    "choices": [
+      "(7, 0)",
+      "(11, -3)",
+      "(10, 3)",
+      "(2, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "2T(u) + T(v) = (10, 3)!",
+    "explanationHtml": "선형성으로 <code>T(2u+v) = 2T(u) + T(v) = (10, 3)</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>u = (3, 0, 0)</code>, <code>v = (0, 7, 0)</code>가 이루는 평행사변형의 넓이 <code>|u × v|</code>는?",
+    "choices": [
+      "10",
+      "21",
+      "42",
+      "22"
+    ],
+    "answer": 1,
+    "okMsg": "u × v = (0, 0, 21)이므로 평행사변형 넓이는 21!",
+    "explanationHtml": "외적 벡터의 크기 <code>|u × v|</code>는 두 벡터가 만드는 평행사변형의 넓이 <code>21</code>와 같습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "점 <code>(2, 1)</code>를 <code>(3, 2)</code>배 스케일링한 뒤 <code>(-1, 5)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(6, 7)",
+      "(3, 12)",
+      "(5, 6)",
+      "(5, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "스케일링 (6, 2) 후 평행이동 → (5, 7)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(5, 7)</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "가로 <code>10</code>, 세로 <code>10</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "24차원",
+      "100차원",
+      "400차원",
+      "800차원"
+    ],
+    "answer": 2,
+    "okMsg": "10 × 10 × 4 = 400차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>400</code>차원입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = -2</code>, <code>∂y/∂z = -2</code>, <code>∂z/∂w = -1</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "-5",
+      "-4",
+      "-2",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "(-2) × (-2) × (-1) = -4!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>-4</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>10000 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "5000 Hz",
+      "20000 Hz",
+      "10000 Hz",
+      "40000 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 10000 = 20000 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "거리 <code>r</code>에서 중력장의 세기가 <code>72 N</code>일 때, 거리가 <code>2r</code>로 멀어지면 중력장의 세기는?",
+    "choices": [
+      "36 N",
+      "144 N",
+      "18 N ± 1",
+      "18 N"
+    ],
+    "answer": 3,
+    "okMsg": "역제곱 법칙(1/r²): 72 / 2² = 18 N!",
+    "explanationHtml": "거리가 <code>2</code>배가 되면 중력은 <code>1/2²</code>배인 <code>18 N</code>으로 줄어듭니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "신호에 포함된 최대 주파수가 <code>800 Hz</code>일 때, 에일리어싱 없이 원신호를 복원하기 위한 최소 샘플링 주파수(나이퀴스트율)는?",
+    "choices": [
+      "800 Hz",
+      "1600 Hz",
+      "3200 Hz",
+      "400 Hz"
+    ],
+    "answer": 1,
+    "okMsg": "나이퀴스트 정리: 최소 샘플링 주파수 = 2 × 800 = 1600 Hz!",
+    "explanationHtml": "최대 주파수의 2배 이상으로 샘플링해야 고주파가 저주파로 왜곡되지 않습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = 3</code>, <code>∂y/∂z = 1</code>, <code>∂z/∂w = -1</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "-1",
+      "-2",
+      "3",
+      "-3"
+    ],
+    "answer": 3,
+    "okMsg": "(3) × (1) × (-1) = -3!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>-3</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = -3</code>, <code>∂y/∂z = -2</code>, <code>∂z/∂w = -1</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "-6",
+      "6",
+      "-4",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "(-3) × (-2) × (-1) = -6!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>-6</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "신호 <code>f(t) = 3sin(2π·5t) + 6cos(2π·6t)</code>와 <code>sin(2π·5t)</code>의 <code>[0, 1]</code> 구간 내적값은?",
+    "choices": [
+      "0",
+      "6",
+      "3",
+      "3/2"
+    ],
+    "answer": 3,
+    "okMsg": "자기 주파수 항만 살아남아 3 × (1/2) = 3/2!",
+    "explanationHtml": "<code>∫₀¹ sin²(2πkt)dt = 1/2</code>이고 다른 주파수 항은 0이므로 <code>3/2</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = -2</code>, <code>∂y/∂z = -3</code>, <code>∂z/∂w = 3</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "18",
+      "-18",
+      "-2",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "(-2) × (-3) × (3) = 18!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>18</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "역전파 연쇄법칙에서 <code>∂L/∂y = -1</code>, <code>∂y/∂z = 1</code>, <code>∂z/∂w = -2</code>일 때 가중치 기울기 <code>∂L/∂w</code>는?",
+    "choices": [
+      "4",
+      "2",
+      "-2",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "(-1) × (1) × (-2) = 2!",
+    "explanationHtml": "역전파는 출력층에서 입력층 방향으로 국소 기울기를 연쇄적으로 곱해 <code>2</code>를 구합니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "가로 <code>20</code>, 세로 <code>10</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "1600차원",
+      "200차원",
+      "800차원",
+      "34차원"
+    ],
+    "answer": 2,
+    "okMsg": "20 × 10 × 4 = 800차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>800</code>차원입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "계산 그래프 <code>a = x + y</code>, <code>z = a · y</code>에서 <code>x = 5, y = 7</code>일 때 역방향 자동미분 <code>∂z/∂y</code>는?",
+    "choices": [
+      "12",
+      "17",
+      "7",
+      "19"
+    ],
+    "answer": 3,
+    "okMsg": "∂z/∂y = (∂z/∂a)(∂a/∂y) + a = y·1 + (x+y) = x + 2y = 19!",
+    "explanationHtml": "<code>y</code>가 두 경로로 분기하므로 두 국소 기울기를 합산해 <code>5 + 2(7) = 19</code>가 됩니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "입력 <code>4</code> → 은닉 <code>6</code> → 출력 <code>2</code> 구조의 2층 MLP(각 층 편향 포함)의 총 학습 파라미터 수는?",
+    "choices": [
+      "48",
+      "36",
+      "44",
+      "30"
+    ],
+    "answer": 2,
+    "okMsg": "1층 (4×6+6=30) + 2층 (6×2+2=14) = 총 44개!",
+    "explanationHtml": "각 완전연결층의 가중치와 편향 개수를 모두 합산하면 <code>44</code>개입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "변환 <code>T(x, y) = (4x + 7, 4y - 7)</code>의 출력이 <code>(23, 5)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(11, -4)",
+      "(5, 3)",
+      "(4, 4)",
+      "(4, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "역변환 ((tx-7)/4, (ty+7)/4) = (4, 3)!",
+    "explanationHtml": "<code>4x + 7 = 23</code>에서 <code>x = 4</code>, <code>4y - 7 = 5</code>에서 <code>y = 3</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "회전 벡터장 <code>F(x, y) = (-y, x)</code>와 위치 벡터 <code>r = (3, 3)</code>의 내적 <code>F(3,3) · r</code>은?",
+    "choices": [
+      "18",
+      "-18",
+      "1",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "(-3)(3) + (3)(3) = 0 → 항상 위치 벡터에 수직(접선 방향)!",
+    "explanationHtml": "<code>F·r = -xy + xy = 0</code>이므로 회전 벡터장은 모든 점에서 원에 접합니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "2층 선형망 <code>h = w₁x</code>, <code>y = w₂h</code>, 손실 <code>L = ½(y - t)²</code>에서 <code>x=1, w₁=3, w₂=3, t=10</code>일 때 <code>∂L/∂w₁</code>은?",
+    "choices": [
+      "3",
+      "-2",
+      "-3",
+      "-1"
+    ],
+    "answer": 2,
+    "okMsg": "y = 9, y - t = -1 → ∂L/∂w₁ = (y-t)·w₂·x = (-1)·3·1 = -3!",
+    "explanationHtml": "연쇄법칙 <code>(∂L/∂y)(∂y/∂h)(∂h/∂w₁) = (-1)×3×1 = -3</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "2층 선형망 <code>h = w₁x</code>, <code>y = w₂h</code>, 손실 <code>L = ½(y - t)²</code>에서 <code>x=3, w₁=1, w₂=2, t=3</code>일 때 <code>∂L/∂w₁</code>은?",
+    "choices": [
+      "-18",
+      "18",
+      "6",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "y = 6, y - t = 3 → ∂L/∂w₁ = (y-t)·w₂·x = (3)·2·3 = 18!",
+    "explanationHtml": "연쇄법칙 <code>(∂L/∂y)(∂y/∂h)(∂h/∂w₁) = (3)×2×3 = 18</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "2층 선형망 <code>h = w₁x</code>, <code>y = w₂h</code>, 손실 <code>L = ½(y - t)²</code>에서 <code>x=4, w₁=2, w₂=2, t=14</code>일 때 <code>∂L/∂w₁</code>은?",
+    "choices": [
+      "16",
+      "4",
+      "-16",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "y = 16, y - t = 2 → ∂L/∂w₁ = (y-t)·w₂·x = (2)·2·4 = 16!",
+    "explanationHtml": "연쇄법칙 <code>(∂L/∂y)(∂y/∂h)(∂h/∂w₁) = (2)×2×4 = 16</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "변환 <code>T(x, y) = (2x + 3, 2y - 4)</code>의 출력이 <code>(9, 8)</code>일 때 원래 입력 좌표 <code>(x, y)</code>는?",
+    "choices": [
+      "(4, 6)",
+      "(3, 7)",
+      "(6, 2)",
+      "(3, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "역변환 ((tx-3)/2, (ty+4)/2) = (3, 6)!",
+    "explanationHtml": "<code>2x + 3 = 9</code>에서 <code>x = 3</code>, <code>2y - 4 = 8</code>에서 <code>y = 6</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "2층 선형망 <code>h = w₁x</code>, <code>y = w₂h</code>, 손실 <code>L = ½(y - t)²</code>에서 <code>x=4, w₁=3, w₂=1, t=10</code>일 때 <code>∂L/∂w₁</code>은?",
+    "choices": [
+      "8",
+      "24",
+      "2",
+      "-8"
+    ],
+    "answer": 0,
+    "okMsg": "y = 12, y - t = 2 → ∂L/∂w₁ = (y-t)·w₂·x = (2)·1·4 = 8!",
+    "explanationHtml": "연쇄법칙 <code>(∂L/∂y)(∂y/∂h)(∂h/∂w₁) = (2)×1×4 = 8</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "행렬방정식 <code>[[4, 3], [1, 1]] · (x, y)ᵀ = (-20, -6)ᵀ</code>에서 <code>x + y</code>의 값은?",
+    "choices": [
+      "-8",
+      "-6",
+      "2",
+      "-5"
+    ],
+    "answer": 1,
+    "okMsg": "해 (x, y) = (-2, -4)이므로 x + y = -6!",
+    "explanationHtml": "역행렬을 곱해 <code>(x, y) = (-2, -4)</code>를 구하면 합은 <code>-6</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "일정 가속도 <code>a = 6</code> 운동에서 <code>Δt = 3</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "27",
+      "28",
+      "54",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "½·a·Δt² = ½ × 6 × 3² = 27!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 27</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "초점거리 <code>f = 1</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(6, 6, 3)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(3, 2)",
+      "(6, 2)",
+      "(2, 2)",
+      "(6, 6)"
+    ],
+    "answer": 2,
+    "okMsg": "(1×6/3, 1×6/3) = (2, 2)!",
+    "explanationHtml": "깊이 <code>z = 3</code>로 나누어 원근감을 반영하면 <code>(2, 2)</code>입니다."
   }
 ];

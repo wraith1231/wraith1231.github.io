@@ -69,7 +69,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제27화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -207,6 +207,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "스케일 자유도를 고정하지 않으면 w → 0으로 무한히 작아져 버리므로, 가장 가까운 점의 함수값 크기를 1로 고정해 유일한 최적화 문제로 만듭니다!",
     "explanationHtml": "이 스케일 정규화 덕분에 반쪽 마진이 깔끔하게 <code>1 / ‖w‖₂</code>로 표현됩니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (8, -15)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/17",
+      "17",
+      "2/17",
+      "-2/7"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 17 → 전체 마진 폭 = 2/17 = 2/17!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/17</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (4, -3)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/5",
+      "2",
+      "5",
+      "2/5"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 5 → 전체 마진 폭 = 2/5 = 2/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (8, -6)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1",
+      "10",
+      "1/5",
+      "1/10"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (6, 8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/10",
+      "1/5",
+      "10",
+      "1/7"
+    ],
+    "answer": 1,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, -16)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "20",
+      "-1/14",
+      "1/10",
+      "1/20"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 20 → 전체 마진 폭 = 2/20 = 1/10!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/10</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (3, 4)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/7",
+      "5",
+      "2/5",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 5 → 전체 마진 폭 = 2/5 = 2/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, 9)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "-2/3",
+      "15",
+      "2/15",
+      "1/15"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 15 → 전체 마진 폭 = 2/15 = 2/15!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/15</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (15, -20)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/25",
+      "1/25",
+      "25",
+      "-2/5"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 25 → 전체 마진 폭 = 2/25 = 2/25!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/25</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-15, -8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "17",
+      "1/17",
+      "-2/23",
+      "2/17"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 17 → 전체 마진 폭 = 2/17 = 2/17!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/17</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (5, 12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/13",
+      "1/13",
+      "13",
+      "2/17"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (12, -16)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "20",
+      "1/10",
+      "1/20",
+      "-1/2"
+    ],
+    "answer": 1,
+    "okMsg": "||w||₂ = 20 → 전체 마진 폭 = 2/20 = 1/10!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/10</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (6, -8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "10",
+      "1/10",
+      "-1",
+      "1/5"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, -5)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "-2/17",
+      "13",
+      "1/13",
+      "2/13"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-5, 12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/13",
+      "1/13",
+      "2/7",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-9, -12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/15",
+      "15",
+      "-2/21",
+      "1/15"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 15 → 전체 마진 폭 = 2/15 = 2/15!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/15</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>3x₁ + 4x₂ + (-3) = 0</code>에서 점 <code>(-2, 2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "1/25",
+      "1/5",
+      "1",
+      "1/7"
+    ],
+    "answer": 1,
+    "okMsg": "|3(-2)+4(2)+(-3)| / 5 = 1/5 = 1/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>1</code>을 법선 노름 <code>5</code>로 나눈 <code>1/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (4) = 0</code>에서 점 <code>(-1, 2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "23",
+      "23/169",
+      "23/17",
+      "23/13"
+    ],
+    "answer": 3,
+    "okMsg": "|5(-1)+12(2)+(4)| / 13 = 23/13 = 23/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>23</code>을 법선 노름 <code>13</code>로 나눈 <code>23/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (-5) = 0</code>에서 점 <code>(-2, -1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "27/13",
+      "27/17",
+      "27",
+      "27/169"
+    ],
+    "answer": 0,
+    "okMsg": "|5(-2)+12(-1)+(-5)| / 13 = 27/13 = 27/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>27</code>을 법선 노름 <code>13</code>로 나눈 <code>27/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (5) = 0</code>에서 점 <code>(4, 1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "37",
+      "37/14",
+      "37/10",
+      "37/100"
+    ],
+    "answer": 2,
+    "okMsg": "|6(4)+8(1)+(5)| / 10 = 37/10 = 37/10!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>37</code>을 법선 노름 <code>10</code>로 나눈 <code>37/10</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (6) = 0</code>에서 점 <code>(2, -2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "1/5",
+      "1/50",
+      "2",
+      "1/7"
+    ],
+    "answer": 0,
+    "okMsg": "|6(2)+8(-2)+(6)| / 10 = 2/10 = 1/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>2</code>을 법선 노름 <code>10</code>로 나눈 <code>1/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (2) = 0</code>에서 점 <code>(-3, 3)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "8",
+      "2/25",
+      "4/5",
+      "4/7"
+    ],
+    "answer": 2,
+    "okMsg": "|6(-3)+8(3)+(2)| / 10 = 8/10 = 4/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>8</code>을 법선 노름 <code>10</code>로 나눈 <code>4/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (4) = 0</code>에서 점 <code>(-1, -1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "10",
+      "1",
+      "5/7",
+      "1/10"
+    ],
+    "answer": 1,
+    "okMsg": "|6(-1)+8(-1)+(4)| / 10 = 10/10 = 1!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>10</code>을 법선 노름 <code>10</code>로 나눈 <code>1</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (2) = 0</code>에서 점 <code>(3, -2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "7/13",
+      "7/17",
+      "7/169",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "|5(3)+12(-2)+(2)| / 13 = 7/13 = 7/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>7</code>을 법선 노름 <code>13</code>로 나눈 <code>7/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (-1) = 0</code>에서 점 <code>(3, 1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "25/14",
+      "5/2",
+      "1/4",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "|6(3)+8(1)+(-1)| / 10 = 25/10 = 5/2!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>25</code>을 법선 노름 <code>10</code>로 나눈 <code>5/2</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (1, 3)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "2",
+      "6",
+      "10",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "½(1² + 3²) = 5!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (6, 1)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "39/2",
+      "7/2",
+      "37",
+      "37/2"
+    ],
+    "answer": 3,
+    "okMsg": "½(6² + 1²) = 37/2!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (5, 5)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "5",
+      "26",
+      "50",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "½(5² + 5²) = 25!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (2, 6)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "40",
+      "4",
+      "20",
+      "21"
+    ],
+    "answer": 2,
+    "okMsg": "½(2² + 6²) = 20!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (3, 3)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "9",
+      "10",
+      "18",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "½(3² + 3²) = 9!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (5, 2)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "29",
+      "7/2",
+      "31/2",
+      "29/2"
+    ],
+    "answer": 3,
+    "okMsg": "½(5² + 2²) = 29/2!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
   }
 ];
   </script>

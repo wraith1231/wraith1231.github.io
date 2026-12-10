@@ -73,7 +73,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제9화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -211,6 +211,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "l₁₁ = √9 = 3, l₂₁ = 3/3 = 1, l₃₁ = -6/3 = -2 → (3, 1, -2)ᵀ!",
     "explanationHtml": "<code>L Lᵀ</code>의 첫째 열은 <code>l₁₁·(l₁₁, l₂₁, l₃₁)ᵀ = (9, 3, -6)ᵀ</code>이므로 <code>l₁₁ = 3</code>으로 나누면 <code>(3, 1, -2)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "1",
+      "16",
+      "17",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "D^4 = diag(16, 1) → 트레이스 = 17!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 2)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "256",
+      "32",
+      "33",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "D^4 = diag(16, 16) → 트레이스 = 32!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>32</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "256",
+      "16",
+      "81",
+      "82"
+    ],
+    "answer": 3,
+    "okMsg": "D^4 = diag(81, 1) → 트레이스 = 82!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>82</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "25",
+      "13",
+      "36",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "D^2 = diag(9, 4) → 트레이스 = 13!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "9",
+      "0",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "D^2 = diag(4, 4) → 트레이스 = 8!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "8",
+      "-9",
+      "-27",
+      "-7"
+    ],
+    "answer": 1,
+    "okMsg": "D^3 = diag(-8, -1) → 트레이스 = -9!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>-9</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, -1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "4",
+      "17",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "D^4 = diag(16, 1) → 트레이스 = 17!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 2)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "1296",
+      "97",
+      "20",
+      "625"
+    ],
+    "answer": 1,
+    "okMsg": "D^4 = diag(81, 16) → 트레이스 = 97!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>97</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "6",
+      "-27",
+      "26",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "D^3 = diag(27, -1) → 트레이스 = 26!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>26</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "8",
+      "0",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "D^2 = diag(4, 4) → 트레이스 = 8!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, 2)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "0",
+      "12",
+      "64"
+    ],
+    "answer": 0,
+    "okMsg": "D^3 = diag(8, 8) → 트레이스 = 16!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "-1",
+      "-7",
+      "-3",
+      "-8"
+    ],
+    "answer": 1,
+    "okMsg": "D^3 = diag(-8, 1) → 트레이스 = -7!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>-7</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "64",
+      "27",
+      "28",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "D^3 = diag(27, 1) → 트레이스 = 28!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "3",
+      "-8",
+      "1",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "D^3 = diag(8, -1) → 트레이스 = 7!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, -1)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "5",
+      "9",
+      "4",
+      "-6"
+    ],
+    "answer": 0,
+    "okMsg": "D^2 = diag(4, 1) → 트레이스 = 5!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[25, 10], [10, 5]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "2",
+      "5",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 5, L₂₁ = 2 → L₂₂ = √(5 - 2²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √25 = 5</code>, <code>L₂₁ = 10/5 = 2</code>, <code>L₂₂ = √(5-4) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, 16], [16, 17]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "-1",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 4, L₂₁ = 4 → L₂₂ = √(17 - 4²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = 16/4 = 4</code>, <code>L₂₂ = √(17-16) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[25, -10], [-10, 29]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "6",
+      "2",
+      "25",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "L₁₁ = 5, L₂₁ = -2 → L₂₂ = √(29 - -2²) = 5!",
+    "explanationHtml": "<code>L₁₁ = √25 = 5</code>, <code>L₂₁ = -10/5 = -2</code>, <code>L₂₂ = √(29-4) = 5</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[9, -9], [-9, 10]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "2",
+      "1",
+      "3",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "L₁₁ = 3, L₂₁ = -3 → L₂₂ = √(10 - -3²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √9 = 3</code>, <code>L₂₁ = -9/3 = -3</code>, <code>L₂₂ = √(10-9) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -4], [-4, 2]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 4, L₂₁ = -1 → L₂₂ = √(2 - -1²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -4/4 = -1</code>, <code>L₂₂ = √(2-1) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -12], [-12, 13]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 4, L₂₁ = -3 → L₂₂ = √(13 - -3²) = 2!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -12/4 = -3</code>, <code>L₂₂ = √(13-9) = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[1, 4], [4, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 1, L₂₁ = 4 → L₂₂ = √(20 - 4²) = 2!",
+    "explanationHtml": "<code>L₁₁ = √1 = 1</code>, <code>L₂₁ = 4/1 = 4</code>, <code>L₂₂ = √(20-16) = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[1, -2], [-2, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "4",
+      "16",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 1, L₂₁ = -2 → L₂₂ = √(20 - -2²) = 4!",
+    "explanationHtml": "<code>L₁₁ = √1 = 1</code>, <code>L₂₁ = -2/1 = -2</code>, <code>L₂₂ = √(20-4) = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -8], [-8, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "16",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "L₁₁ = 4, L₂₁ = -2 → L₂₂ = √(20 - -2²) = 4!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -8/4 = -2</code>, <code>L₂₂ = √(20-4) = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 2</code>을 가질 때, 행렬 다항식 <code>A^3 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "9",
+      "27",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(A^3 + I)v = (λ^3 + 1)v = (9)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^3v + Iv = (λ^3 + 1)v</code>이므로 고윳값은 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 3</code>을 가질 때, 행렬 다항식 <code>A^3 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "28",
+      "64",
+      "27",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "(A^3 + I)v = (λ^3 + 1)v = (28)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^3v + Iv = (λ^3 + 1)v</code>이므로 고윳값은 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = -3</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "-5",
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (10)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 3</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "9",
+      "7",
+      "10",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (10)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = -2</code>을 가질 때, 행렬 다항식 <code>A^4 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "-7",
+      "16",
+      "1",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "(A^4 + I)v = (λ^4 + 1)v = (17)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^4v + Iv = (λ^4 + 1)v</code>이므로 고윳값은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 2</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "5",
+      "4",
+      "9",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (5)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>5</code>입니다."
   }
 ];
   </script>

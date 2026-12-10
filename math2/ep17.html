@@ -104,7 +104,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -254,6 +254,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "연산자 4개(+, *, *, -) + 잎사귀 5개(2, x, 3, x, 1) = 총 9개!",
     "explanationHtml": "<code>Sum(Product(2, x), Product(3, Difference(x, 1)))</code>로 조립되므로 내부 연산자 노드 <code>4개</code> + 잎사귀 노드 <code>5개</code> = 총 <code>9개</code>입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(2), Num(5)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "12",
+      "10",
+      "14",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "(2 × 5) + 2 = 12!",
+    "explanationHtml": "안쪽 <code>Mul(2, 5) = 10</code>를 먼저 평가하고 <code>2</code>를 더해 <code>12</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(5)), Num(1))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "25",
+      "9",
+      "24",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "(4 × 5) + 1 = 21!",
+    "explanationHtml": "안쪽 <code>Mul(4, 5) = 20</code>를 먼저 평가하고 <code>1</code>를 더해 <code>21</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(4)), Num(3))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "12",
+      "18",
+      "21",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "(3 × 4) + 3 = 15!",
+    "explanationHtml": "안쪽 <code>Mul(3, 4) = 12</code>를 먼저 평가하고 <code>3</code>를 더해 <code>15</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(7), Num(5)), Num(6))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "41",
+      "37",
+      "77",
+      "48"
+    ],
+    "answer": 0,
+    "okMsg": "(7 × 5) + 6 = 41!",
+    "explanationHtml": "안쪽 <code>Mul(7, 5) = 35</code>를 먼저 평가하고 <code>6</code>를 더해 <code>41</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(2)), Num(5))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "42",
+      "23",
+      "17",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(6 × 2) + 5 = 17!",
+    "explanationHtml": "안쪽 <code>Mul(6, 2) = 12</code>를 먼저 평가하고 <code>5</code>를 더해 <code>17</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(5), Num(6)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "40",
+      "17",
+      "32",
+      "37"
+    ],
+    "answer": 2,
+    "okMsg": "(5 × 6) + 2 = 32!",
+    "explanationHtml": "안쪽 <code>Mul(5, 6) = 30</code>를 먼저 평가하고 <code>2</code>를 더해 <code>32</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(2)), Num(5))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "11",
+      "14",
+      "13",
+      "21"
+    ],
+    "answer": 0,
+    "okMsg": "(3 × 2) + 5 = 11!",
+    "explanationHtml": "안쪽 <code>Mul(3, 2) = 6</code>를 먼저 평가하고 <code>5</code>를 더해 <code>11</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(7)), Num(1))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "43",
+      "48",
+      "49",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "(6 × 7) + 1 = 43!",
+    "explanationHtml": "안쪽 <code>Mul(6, 7) = 42</code>를 먼저 평가하고 <code>1</code>를 더해 <code>43</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(5), Num(2)), Num(4))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "30",
+      "14",
+      "13",
+      "19"
+    ],
+    "answer": 1,
+    "okMsg": "(5 × 2) + 4 = 14!",
+    "explanationHtml": "안쪽 <code>Mul(5, 2) = 10</code>를 먼저 평가하고 <code>4</code>를 더해 <code>14</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(2), Num(3)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "8",
+      "9",
+      "6",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "(2 × 3) + 2 = 8!",
+    "explanationHtml": "안쪽 <code>Mul(2, 3) = 6</code>를 먼저 평가하고 <code>2</code>를 더해 <code>8</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(5)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "14",
+      "22",
+      "26",
+      "28"
+    ],
+    "answer": 1,
+    "okMsg": "(4 × 5) + 2 = 22!",
+    "explanationHtml": "안쪽 <code>Mul(4, 5) = 20</code>를 먼저 평가하고 <code>2</code>를 더해 <code>22</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(3), Num(6)), Num(8))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "26",
+      "29",
+      "51",
+      "42"
+    ],
+    "answer": 0,
+    "okMsg": "(3 × 6) + 8 = 26!",
+    "explanationHtml": "안쪽 <code>Mul(3, 6) = 18</code>를 먼저 평가하고 <code>8</code>를 더해 <code>26</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(6), Num(5)), Num(9))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "39",
+      "84",
+      "45",
+      "51"
+    ],
+    "answer": 0,
+    "okMsg": "(6 × 5) + 9 = 39!",
+    "explanationHtml": "안쪽 <code>Mul(6, 5) = 30</code>를 먼저 평가하고 <code>9</code>를 더해 <code>39</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(4)), Num(4))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "32",
+      "16",
+      "24",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "(4 × 4) + 4 = 20!",
+    "explanationHtml": "안쪽 <code>Mul(4, 4) = 16</code>를 먼저 평가하고 <code>4</code>를 더해 <code>20</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "AST 노드 <code>Add(Mul(Num(4), Num(4)), Num(2))</code>를 평가(<code>evaluate</code>)한 결과는?",
+    "choices": [
+      "18",
+      "22",
+      "12",
+      "24"
+    ],
+    "answer": 0,
+    "okMsg": "(4 × 4) + 2 = 18!",
+    "explanationHtml": "안쪽 <code>Mul(4, 4) = 16</code>를 먼저 평가하고 <code>2</code>를 더해 <code>18</code>을 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "60",
+      "900",
+      "180",
+      "100"
+    ],
+    "answer": 2,
+    "okMsg": "5 × (4 + 2)² = 5 × 36 = 180!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×36 = 180</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 3</code>를 대입한 평가값은?",
+    "choices": [
+      "75",
+      "30",
+      "225",
+      "39"
+    ],
+    "answer": 0,
+    "okMsg": "3 × (3 + 2)² = 3 × 25 = 75!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×25 = 75</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(2), Pow(Add(Var('x'), Num(3)), Num(2)))</code>에 <code>x = 5</code>를 대입한 평가값은?",
+    "choices": [
+      "32",
+      "128",
+      "68",
+      "256"
+    ],
+    "answer": 1,
+    "okMsg": "2 × (5 + 3)² = 2 × 64 = 128!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>2×64 = 128</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(1)), Num(2)))</code>에 <code>x = 3</code>를 대입한 평가값은?",
+    "choices": [
+      "144",
+      "30",
+      "24",
+      "48"
+    ],
+    "answer": 3,
+    "okMsg": "3 × (3 + 1)² = 3 × 16 = 48!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×16 = 48</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(4)), Num(2)))</code>에 <code>x = 2</code>를 대입한 평가값은?",
+    "choices": [
+      "180",
+      "60",
+      "900",
+      "100"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (2 + 4)² = 5 × 36 = 180!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×36 = 180</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "60",
+      "36",
+      "324",
+      "108"
+    ],
+    "answer": 3,
+    "okMsg": "3 × (4 + 2)² = 3 × 36 = 108!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×36 = 108</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(3), Pow(Add(Var('x'), Num(2)), Num(2)))</code>에 <code>x = 5</code>를 대입한 평가값은?",
+    "choices": [
+      "441",
+      "147",
+      "87",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "3 × (5 + 2)² = 3 × 49 = 147!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>3×49 = 147</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(5)), Num(2)))</code>에 <code>x = 4</code>를 대입한 평가값은?",
+    "choices": [
+      "405",
+      "2025",
+      "90",
+      "205"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (4 + 5)² = 5 × 81 = 405!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×81 = 405</code>입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "AST <code>Mul(Num(5), Pow(Add(Var('x'), Num(5)), Num(2)))</code>에 <code>x = 2</code>를 대입한 평가값은?",
+    "choices": [
+      "245",
+      "70",
+      "145",
+      "1225"
+    ],
+    "answer": 0,
+    "okMsg": "5 × (2 + 5)² = 5 × 49 = 245!",
+    "explanationHtml": "트리의 잎 노드부터 위로 재귀 평가하면 <code>5×49 = 245</code>입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>5</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "9개",
+      "11개",
+      "10개",
+      "13개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 5개 + 피연산자(잎) 6개 = 총 11개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>5</code>개면 잎 노드는 <code>6</code>개이므로 총 <code>11</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>1 * x + 7</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "7개",
+      "3개",
+      "4개",
+      "5개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 2개 + 피연산자(잎) 3개 = 총 5개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>2</code>개면 잎 노드는 <code>3</code>개이므로 총 <code>5</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>6 * x + 7</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "4개",
+      "7개",
+      "3개",
+      "5개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 2개 + 피연산자(잎) 3개 = 총 5개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>2</code>개면 잎 노드는 <code>3</code>개이므로 총 <code>5</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>12</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "23개",
+      "25개",
+      "27개",
+      "24개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 12개 + 피연산자(잎) 13개 = 총 25개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>12</code>개면 잎 노드는 <code>13</code>개이므로 총 <code>25</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "이진 연산자 노드(덧셈·곱셈 등)가 총 <code>10</code>개 포함된 수식 트리(AST)에서 연산자와 피연산자(잎)를 합친 전체 노드 개수는?",
+    "choices": [
+      "23개",
+      "21개",
+      "19개",
+      "20개"
+    ],
+    "answer": 1,
+    "okMsg": "이진 연산자 10개 + 피연산자(잎) 11개 = 총 21개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>10</code>개면 잎 노드는 <code>11</code>개이므로 총 <code>21</code>개입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "수식 <code>(8 * x + 8) * (x - 8)</code>을 이진 연산자 노드와 피연산자(변수·상수) 잎 노드로 구성된 AST로 만들 때 총 노드 개수는?",
+    "choices": [
+      "11개",
+      "8개",
+      "7개",
+      "9개"
+    ],
+    "answer": 3,
+    "okMsg": "이진 연산자 4개 + 피연산자(잎) 5개 = 총 9개!",
+    "explanationHtml": "이진 트리에서 내부(연산자) 노드가 <code>4</code>개면 잎 노드는 <code>5</code>개이므로 총 <code>9</code>개입니다."
   }
 ];
   </script>

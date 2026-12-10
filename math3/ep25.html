@@ -68,7 +68,7 @@ r = num / num.sum(axis=1, keepdims=True)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제25화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -206,6 +206,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "전체 평균 = 0.5(0) + 0.5(4) = 2! 전체 분산 = 평균 내 분산(1) + 평균 간 분산(0.5·(-2)² + 0.5·2² = 4) = 1 + 4 = 5!",
     "explanationHtml": "전체 분산 법칙 <code>Var(X) = E[Var(X|Z)] + Var(E[X|Z]) = 1 + 4 = 5</code>로 두 봉우리가 떨어져 있을수록 전체 분산이 커집니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.8",
+      "0.2",
+      "0.9",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.1 = 0.8!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.2",
+      "0.5",
+      "0.4",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.2 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "1",
+      "0.5",
+      "0.6",
+      "0.1"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.3 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.8",
+      "0.3",
+      "0.1",
+      "0.7"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.1 = 0.7!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.5",
+      "0.6",
+      "0.4",
+      "0.2"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.4 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "1",
+      "0.6",
+      "0.5",
+      "0.3"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.1 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.4",
+      "0.2",
+      "0.7",
+      "0.6"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.1 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.1",
+      "1",
+      "0.6",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.2 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0",
+      "0.5",
+      "0.4",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.3 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.6",
+      "1",
+      "0.5",
+      "0.3"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.4 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.1",
+      "0.7",
+      "0.8",
+      "0.3"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.2 = 0.7!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.4",
+      "0.6",
+      "0.7",
+      "0.2"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.3 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0",
+      "0.6",
+      "0.4",
+      "0.7"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.2 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.3",
+      "0.4",
+      "0.7",
+      "0.1"
+    ],
+    "answer": 0,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.4 = 0.3!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.3",
+      "0",
+      "0.2",
+      "0.8"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.4 = 0.2!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 5</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "3/8",
+      "8",
+      "5/8",
+      "3/5"
+    ],
+    "answer": 0,
+    "okMsg": "r_(n1) = 3 / (3 + 5) = 3/8!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>3/8</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 2</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "7",
+      "5/2",
+      "2/7",
+      "5/7"
+    ],
+    "answer": 3,
+    "okMsg": "r_(n1) = 5 / (5 + 2) = 5/7!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>5/7</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 8</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "8/11",
+      "3/11",
+      "3/8",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 3 / (3 + 8) = 3/11!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>3/11</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 8</code>, <code>π₂N₂(x_n) = 4</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "2",
+      "2/3",
+      "12",
+      "1/3"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 8 / (8 + 4) = 2/3!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>2/3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 5</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1/3",
+      "1/2",
+      "1",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 5 / (5 + 5) = 1/2!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 9</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "3/4",
+      "1/3",
+      "1/4",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "r_(n1) = 3 / (3 + 9) = 1/4!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 4</code>, <code>π₂N₂(x_n) = 4</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1",
+      "8",
+      "1/2",
+      "1/3"
+    ],
+    "answer": 2,
+    "okMsg": "r_(n1) = 4 / (4 + 4) = 1/2!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 4</code>, <code>π₂N₂(x_n) = 8</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1/3",
+      "1/2",
+      "12",
+      "2/3"
+    ],
+    "answer": 0,
+    "okMsg": "r_(n1) = 4 / (4 + 8) = 1/3!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 9</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "9/14",
+      "5/9",
+      "14",
+      "5/14"
+    ],
+    "answer": 3,
+    "okMsg": "r_(n1) = 5 / (5 + 9) = 5/14!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>5/14</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.4·N(x|-8, 1) + 0.6·N(x|-4, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-5.6",
+      "-6",
+      "-12",
+      "-6.4"
+    ],
+    "answer": 0,
+    "okMsg": "E[X] = 0.4(-8) + 0.6(-4) = -5.6!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-5.6</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.6·N(x|-2, 1) + 0.4·N(x|2, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "1.6",
+      "0",
+      "-0.4",
+      "0.4"
+    ],
+    "answer": 2,
+    "okMsg": "E[X] = 0.6(-2) + 0.4(2) = -0.4!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-0.4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.6·N(x|-6, 1) + 0.4·N(x|-10, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-7.6",
+      "-16",
+      "-8",
+      "-8.4"
+    ],
+    "answer": 0,
+    "okMsg": "E[X] = 0.6(-6) + 0.4(-10) = -7.6!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-7.6</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.4·N(x|10, 1) + 0.6·N(x|-6, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "4",
+      "3.6",
+      "0.4",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "E[X] = 0.4(10) + 0.6(-6) = 0.4!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>0.4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.3·N(x|-4, 1) + 0.7·N(x|0, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-2",
+      "-4",
+      "-2.8",
+      "-1.2"
+    ],
+    "answer": 3,
+    "okMsg": "E[X] = 0.3(-4) + 0.7(0) = -1.2!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-1.2</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.5·N(x|0, 1) + 0.5·N(x|-4, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-1",
+      "-4",
+      "0",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "E[X] = 0.5(0) + 0.5(-4) = -2!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-2</code>입니다."
   }
 ];
   </script>

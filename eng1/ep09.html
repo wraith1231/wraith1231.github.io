@@ -88,7 +88,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제9화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -226,6 +226,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "retry storm(최초 촉발) → queue overflow(중간) → service outage(발생) → 503 errors(최종 결과)!",
     "explanationHtml": "<code>triggered by a retry storm</code>이 최초 원인, 그로 인해 <code>queue overflow</code>가 발생했고, 그로부터 <code>service outage</code>가 비롯되었으며(<code>stemmed from</code>), 따라서(<code>thus</code>) 클라이언트가 503 에러를 받았습니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>Latency spiked due to a slow query.</code>에서 원인은?",
+    "choices": [
+      "spiked",
+      "due to",
+      "a slow query",
+      "Latency spiked"
+    ],
+    "answer": 2,
+    "okMsg": "due to 뒤가 원인입니다.",
+    "explanationHtml": "due to 뒤가 원인입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>The bug led to a crash.</code>에서 결과는?",
+    "choices": [
+      "The bug",
+      "a crash",
+      "bug",
+      "led to"
+    ],
+    "answer": 1,
+    "okMsg": "lead to 뒤가 결과입니다.",
+    "explanationHtml": "lead to 뒤가 결과입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>The crash resulted from a null pointer.</code>에서 원인은?",
+    "choices": [
+      "resulted from",
+      "The crash",
+      "a null pointer",
+      "crash"
+    ],
+    "answer": 2,
+    "okMsg": "result from 뒤가 원인입니다.",
+    "explanationHtml": "result from 뒤가 원인입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>A null pointer resulted in a crash.</code>에서 결과는?",
+    "choices": [
+      "null",
+      "A null pointer",
+      "a crash",
+      "resulted in"
+    ],
+    "answer": 2,
+    "okMsg": "result in 뒤가 결과입니다.",
+    "explanationHtml": "result in 뒤가 결과입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>The key expired; therefore, login failed.</code>에서 <code>therefore</code>의 뜻은?",
+    "choices": [
+      "시스템 동작상 ~하지 않는 한",
+      "~에도 불구하고",
+      "그러므로(따라서)",
+      "반면에"
+    ],
+    "answer": 2,
+    "okMsg": "therefore는 결과를 이끕니다.",
+    "explanationHtml": "therefore는 결과를 이끕니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>The outage stemmed from a bad config.</code>에서 <code>stem from</code>의 뜻은?",
+    "choices": [
+      "~로 이어지다",
+      "~을 건너뛰다",
+      "~에서 비롯되다(result from과 동일)",
+      "~을 덮어쓰다"
+    ],
+    "answer": 2,
+    "okMsg": "stem from = result from(결과 ← 원인)입니다.",
+    "explanationHtml": "stem from = result from(결과 ← 원인)입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "빈칸에 알맞은 것은?<br><blockquote><code>The build failed ___ a syntax error.</code></blockquote>",
+    "choices": [
+      "thus",
+      "therefore",
+      "due to",
+      "because"
+    ],
+    "answer": 2,
+    "okMsg": "명사구 앞에는 due to를 씁니다.",
+    "explanationHtml": "명사구 앞에는 due to를 씁니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "빈칸에 알맞은 것은?<br><blockquote><code>The build failed ___ a semicolon was missing.</code></blockquote>",
+    "choices": [
+      "therefore",
+      "due to",
+      "because of",
+      "because"
+    ],
+    "answer": 3,
+    "okMsg": "주어+동사 절 앞에는 because를 씁니다.",
+    "explanationHtml": "주어+동사 절 앞에는 because를 씁니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>Traffic surged; consequently, CPU hit 100%.</code>에서 <code>consequently</code>는?",
+    "choices": [
+      "반면에",
+      "예를 들어",
+      "그 결과(따라서)",
+      "그렇지 않으면"
+    ],
+    "answer": 2,
+    "okMsg": "consequently = therefore/thus입니다.",
+    "explanationHtml": "consequently = therefore/thus입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 중 <strong>[결과 ← 원인]</strong> 방향인 동사는?",
+    "choices": [
+      "result in in production",
+      "trigger",
+      "result from",
+      "lead to"
+    ],
+    "answer": 2,
+    "okMsg": "result from만 결과 ← 원인 방향입니다.",
+    "explanationHtml": "result from만 결과 ← 원인 방향입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "빈칸 ㄱ, ㄴ에 알맞은 전치사는?<br><blockquote>ㄱ. <code>Memory leak resulted ( ㄱ ) an OOM kill.</code><br>ㄴ. <code>OOM kill resulted ( ㄴ ) a memory leak.</code></blockquote>",
+    "choices": [
+      "ㄱ-from, ㄴ-in",
+      "ㄱ-by, ㄴ-in",
+      "ㄱ-in, ㄴ-from",
+      "ㄱ-to, ㄴ-by"
+    ],
+    "answer": 2,
+    "okMsg": "원인→결과는 in, 결과←원인은 from입니다.",
+    "explanationHtml": "원인→결과는 in, 결과←원인은 from입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 중 문법적으로 <strong>틀린</strong> 문장은?",
+    "choices": [
+      "Due to the disk was full, writes failed.",
+      "The disk was full; thus, writes failed.",
+      "Due to a full disk, writes failed.",
+      "Because the disk was full, writes failed."
+    ],
+    "answer": 0,
+    "okMsg": "Due to 뒤에 주어+동사 절을 쓸 수 없습니다.",
+    "explanationHtml": "Due to 뒤에 주어+동사 절을 쓸 수 없습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>A caused B.</code>를 <code>result from</code>을 써서 같은 뜻으로 바꾼 것은?",
+    "choices": [
+      "B resulted from A.",
+      "B resulted in A.",
+      "A stemmed from B.",
+      "A resulted from B."
+    ],
+    "answer": 0,
+    "okMsg": "원인 A가 결과 B를 유발 = B가 A로부터 비롯됨입니다.",
+    "explanationHtml": "원인 A가 결과 B를 유발 = B가 A로부터 비롯됨입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>The missing lock triggered a race condition; thus, data was corrupted.</code>의 인과 순서는?",
+    "choices": [
+      "데이터 손상 → 레이스 컨디션 → 락 누락",
+      "데이터 손상 → 락 누락 → 레이스 컨디션",
+      "락 누락 → 레이스 컨디션 → 데이터 손상",
+      "레이스 컨디션 → 락 누락 → 데이터 손상"
+    ],
+    "answer": 2,
+    "okMsg": "triggered(→)와 thus(→)를 순서대로 따라갑니다.",
+    "explanationHtml": "triggered(→)와 thus(→)를 순서대로 따라갑니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 중 <code>because of</code>와 문법적으로 완전히 교체 가능한 표현은?",
+    "choices": [
+      "due to",
+      "consequently",
+      "therefore",
+      "because"
+    ],
+    "answer": 0,
+    "okMsg": "둘 다 명사구를 받는 전치사구입니다.",
+    "explanationHtml": "둘 다 명사구를 받는 전치사구입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>The timeout stemmed from high latency due to packet loss.</code>의 최초 원인은?",
+    "choices": [
+      "high latency",
+      "The timeout",
+      "stemmed",
+      "packet loss"
+    ],
+    "answer": 3,
+    "okMsg": "패킷 손실 → 높은 지연 → 타임아웃 순입니다.",
+    "explanationHtml": "패킷 손실 → 높은 지연 → 타임아웃 순입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "오류를 바르게 고친 것은?<br><blockquote><code>Because of the token was expired, the server returned 401.</code></blockquote>",
+    "choices": [
+      "Because of를 Therefore로 고친다",
+      "Because of를 Because(또는 Since)로 고친다",
+      "was expired를 expiring으로 고친다 by default",
+      "returned를 returning으로 고친다"
+    ],
+    "answer": 1,
+    "okMsg": "절 앞에는 of 없는 Because를 씁니다.",
+    "explanationHtml": "절 앞에는 of 없는 Because를 씁니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "두 문장이 <strong>서로 반대 인과관계</strong>를 말하는 짝은?",
+    "choices": [
+      "(A) Y occurred due to X. / (B) X triggered Y.",
+      "(A) X led to Y. / (B) Y stemmed from X.",
+      "(A) X resulted in Y. / (B) X resulted from Y.",
+      "(A) X happened; thus, Y. / (B) Y resulted from X."
+    ],
+    "answer": 2,
+    "okMsg": "X resulted in Y(X→Y) vs X resulted from Y(Y→X)는 정반대입니다.",
+    "explanationHtml": "X resulted in Y(X→Y) vs X resulted from Y(Y→X)는 정반대입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>The crash resulted from a bug triggered by an update; consequently, we reverted v2.</code>의 시간 순서는?",
+    "choices": [
+      "업데이트 → 버그 촉발 → 충돌 → v2 롤백",
+      "표준 스펙상 충돌 → 업데이트 → 버그 → 롤백",
+      "롤백 → 업데이트 → 버그 → 충돌",
+      "버그 → 롤백 → 업데이트 → 충돌"
+    ],
+    "answer": 0,
+    "okMsg": "triggered by(최초) → bug → crash → reverted v2 순입니다.",
+    "explanationHtml": "triggered by(최초) → bug → crash → reverted v2 순입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "보고서 문장 <code>The rewrite resulted from the mismatch.</code>를 <code>resulted in</code>으로 오독하면 생기는 오류는?",
+    "choices": [
+      "부정문으로 바뀐다",
+      "시제가 미래로 바뀐다",
+      "아무런 의미 차이가 없다",
+      "원인과 결과가 뒤바뀌어 재작성이 불일치의 원인이라고 거꾸로 이해한다"
+    ],
+    "answer": 3,
+    "okMsg": "in과 from의 방향이 180도 반대입니다.",
+    "explanationHtml": "in과 from의 방향이 180도 반대입니다."
   }
 ];
   </script>

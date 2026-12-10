@@ -69,7 +69,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제17화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -207,6 +207,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "각 인덱스가 1/N 확률로 뽑히므로 기댓값이 정확히 전체 평균 기울기 ∇L(θ)와 일치합니다!",
     "explanationHtml": "개별 스텝의 기울기는 잡음이 있지만 평균 방향이 정확히 진짜 하강 방향과 일치하므로 SGD가 수렴합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "16회",
+      "512회",
+      "32회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 32 = 16회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>16</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 256</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "256회",
+      "64회",
+      "8회",
+      "32회"
+    ],
+    "answer": 3,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 256 / 8 = 32회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>32</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "2회",
+      "32회",
+      "4회",
+      "64회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 32 = 2회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>2</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "512회",
+      "64회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 16 = 32회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>32</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 256</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "8회",
+      "256회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 256 / 32 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 1024</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "128회",
+      "256회",
+      "1024회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 1024 / 8 = 128회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>128</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "128회",
+      "4회",
+      "16회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 16 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "8회",
+      "128회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 8 = 16회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>16</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "4회",
+      "8회",
+      "64회",
+      "16회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 8 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 64</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "16회",
+      "512회",
+      "8회",
+      "64회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 64 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>64</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 2048</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "256회",
+      "2048회",
+      "16회",
+      "128회"
+    ],
+    "answer": 3,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 2048 / 16 = 128회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>128</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 2048</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "128회",
+      "2048회",
+      "32회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 2048 / 32 = 64회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>64</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "16회",
+      "4회",
+      "8회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 16 = 4회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>4</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "4회",
+      "128회",
+      "32회",
+      "8회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 32 = 4회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>4</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 64</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "4회",
+      "2회",
+      "128회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 64 = 2회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>64</code>로 나눈 <code>2</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.5, v_(t-1)=3, η=0.1, g_t=6</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.6",
+      "0.9",
+      "7.5",
+      "2.1"
+    ],
+    "answer": 3,
+    "okMsg": "0.5×3 + 0.1×6 = 2.1!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.1</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=6, η=0.1, g_t=7</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.7",
+      "5.5",
+      "11.8",
+      "4.1"
+    ],
+    "answer": 1,
+    "okMsg": "0.8×6 + 0.1×7 = 5.5!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>5.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=8, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.7",
+      "8.5",
+      "7.7",
+      "12.2"
+    ],
+    "answer": 2,
+    "okMsg": "0.9×8 + 0.1×5 = 7.7!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>7.7</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=8, η=0.1, g_t=4</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.8",
+      "7.6",
+      "8.4",
+      "11.2"
+    ],
+    "answer": 1,
+    "okMsg": "0.9×8 + 0.1×4 = 7.6!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>7.6</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.5, v_(t-1)=6, η=0.1, g_t=8</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.8",
+      "6.8",
+      "2.2",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "0.5×6 + 0.1×8 = 3.8!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>3.8</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=3, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "2.9",
+      "1.9",
+      "7.4",
+      "3.5"
+    ],
+    "answer": 0,
+    "okMsg": "0.8×3 + 0.1×5 = 2.9!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.9</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=2, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "2.5",
+      "2.1",
+      "1.1",
+      "6.6"
+    ],
+    "answer": 1,
+    "okMsg": "0.8×2 + 0.1×5 = 2.1!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.1</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=6, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "5.9",
+      "4.9",
+      "10.4",
+      "6.5"
+    ],
+    "answer": 0,
+    "okMsg": "0.9×6 + 0.1×5 = 5.9!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>5.9</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=4, η=0.1, g_t=3</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.5",
+      "4.3",
+      "6.2",
+      "2.9"
+    ],
+    "answer": 0,
+    "okMsg": "0.8×4 + 0.1×3 = 3.5!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>3.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 2x²</code>에 초기점 <code>x₀ = 4</code>, 학습률 <code>η = 0.1</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "2.44",
+      "1.44",
+      "2.56",
+      "2.4"
+    ],
+    "answer": 1,
+    "okMsg": "매 스텝 (1 - 4×0.1)배 축소 → x₂ = 1.44!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>1.44</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 20</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "6",
+      "11.25",
+      "5",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 5!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>5</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 8</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "4",
+      "2",
+      "4.5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 2!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>2</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 16</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "8",
+      "9",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 4!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>4</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 2x²</code>에 초기점 <code>x₀ = 20</code>, 학습률 <code>η = 0.1</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "7.2",
+      "8.2",
+      "12",
+      "12.8"
+    ],
+    "answer": 0,
+    "okMsg": "매 스텝 (1 - 4×0.1)배 축소 → x₂ = 7.2!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>7.2</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 10</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "5.625",
+      "3.5",
+      "5",
+      "2.5"
+    ],
+    "answer": 3,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 2.5!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>2.5</code>가 됩니다."
   }
 ];
   </script>

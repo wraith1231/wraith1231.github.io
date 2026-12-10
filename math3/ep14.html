@@ -70,7 +70,7 @@ cov = (Xc.T @ Xc) / (len(X) - 1)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제14화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -208,6 +208,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "E[Ax + b] = Aμ + b, Cov(Ax + b) = E[A(x-μ)(x-μ)ᵀAᵀ] = A Σ Aᵀ!",
     "explanationHtml": "선형변환 <code>A</code>는 공분산 행렬의 양쪽에 <code>A</code>와 <code>Aᵀ</code>로 곱해지며 평행이동 <code>b</code>는 공분산을 바꾸지 않습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 4</code>일 때, 선형 변환 <code>E[4X + (-8)]</code>의 값은?",
+    "choices": [
+      "8",
+      "-4",
+      "16",
+      "-16"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (-8) = 4(4) + (-8) = 8!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×4 + (-8) = 8</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 6</code>일 때, 선형 변환 <code>E[2X + (-6)]</code>의 값은?",
+    "choices": [
+      "8",
+      "0",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-6) = 2(6) + (-6) = 6!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×6 + (-6) = 6</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[2X + (-7)]</code>의 값은?",
+    "choices": [
+      "20",
+      "13",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-7) = 2(10) + (-7) = 13!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×10 + (-7) = 13</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[5X + (-1)]</code>의 값은?",
+    "choices": [
+      "49",
+      "50",
+      "9",
+      "45"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (-1) = 5(10) + (-1) = 49!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×10 + (-1) = 49</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[4X + (6)]</code>의 값은?",
+    "choices": [
+      "14",
+      "56",
+      "32",
+      "38"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (6) = 4(8) + (6) = 38!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×8 + (6) = 38</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 4</code>일 때, 선형 변환 <code>E[5X + (7)]</code>의 값은?",
+    "choices": [
+      "27",
+      "55",
+      "11",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (7) = 5(4) + (7) = 27!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×4 + (7) = 27</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 5</code>일 때, 선형 변환 <code>E[4X + (-8)]</code>의 값은?",
+    "choices": [
+      "12",
+      "-12",
+      "-3",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (-8) = 4(5) + (-8) = 12!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×5 + (-8) = 12</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 3</code>일 때, 선형 변환 <code>E[2X + (2)]</code>의 값은?",
+    "choices": [
+      "5",
+      "10",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (2) = 2(3) + (2) = 8!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×3 + (2) = 8</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[3X + (-8)]</code>의 값은?",
+    "choices": [
+      "2",
+      "6",
+      "30",
+      "22"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 3·E[X] + (-8) = 3(10) + (-8) = 22!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>3×10 + (-8) = 22</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[2X + (8)]</code>의 값은?",
+    "choices": [
+      "32",
+      "26",
+      "24",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (8) = 2(8) + (8) = 24!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×8 + (8) = 24</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 2</code>일 때, 선형 변환 <code>E[5X + (6)]</code>의 값은?",
+    "choices": [
+      "8",
+      "40",
+      "16",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (6) = 5(2) + (6) = 16!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×2 + (6) = 16</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[2X + (-4)]</code>의 값은?",
+    "choices": [
+      "16",
+      "12",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-4) = 2(8) + (-4) = 12!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×8 + (-4) = 12</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 5</code>일 때, 선형 변환 <code>E[5X + (4)]</code>의 값은?",
+    "choices": [
+      "25",
+      "45",
+      "29",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (4) = 5(5) + (4) = 29!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×5 + (4) = 29</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[3X + (-7)]</code>의 값은?",
+    "choices": [
+      "3",
+      "24",
+      "1",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 3·E[X] + (-7) = 3(8) + (-7) = 17!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>3×8 + (-7) = 17</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[4X + (3)]</code>의 값은?",
+    "choices": [
+      "35",
+      "11",
+      "32",
+      "44"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (3) = 4(8) + (3) = 35!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×8 + (3) = 35</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 6</code>일 때 <code>Var(4X + 10)</code>의 값은?",
+    "choices": [
+      "106",
+      "96",
+      "24",
+      "34"
+    ],
+    "answer": 1,
+    "okMsg": "상수 +10는 분산에 영향 없음, 계수 4는 제곱 → 4²×6 = 96!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 96</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 3</code>일 때 <code>Var(4X + 2)</code>의 값은?",
+    "choices": [
+      "14",
+      "48",
+      "12",
+      "50"
+    ],
+    "answer": 1,
+    "okMsg": "상수 +2는 분산에 영향 없음, 계수 4는 제곱 → 4²×3 = 48!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 48</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 3</code>일 때 <code>Var(3X + 8)</code>의 값은?",
+    "choices": [
+      "35",
+      "9",
+      "27",
+      "17"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 3는 제곱 → 3²×3 = 27!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 27</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 4</code>일 때 <code>Var(4X + 1)</code>의 값은?",
+    "choices": [
+      "64",
+      "65",
+      "17",
+      "16"
+    ],
+    "answer": 0,
+    "okMsg": "상수 +1는 분산에 영향 없음, 계수 4는 제곱 → 4²×4 = 64!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 64</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 9</code>일 때 <code>Var(5X + 6)</code>의 값은?",
+    "choices": [
+      "51",
+      "45",
+      "225",
+      "231"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +6는 분산에 영향 없음, 계수 5는 제곱 → 5²×9 = 225!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 225</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 7</code>일 때 <code>Var(2X + 8)</code>의 값은?",
+    "choices": [
+      "14",
+      "36",
+      "28",
+      "22"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 2는 제곱 → 2²×7 = 28!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 28</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 9</code>일 때 <code>Var(4X + 4)</code>의 값은?",
+    "choices": [
+      "36",
+      "148",
+      "40",
+      "144"
+    ],
+    "answer": 3,
+    "okMsg": "상수 +4는 분산에 영향 없음, 계수 4는 제곱 → 4²×9 = 144!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 144</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 2</code>일 때 <code>Var(3X + 5)</code>의 값은?",
+    "choices": [
+      "6",
+      "23",
+      "18",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +5는 분산에 영향 없음, 계수 3는 제곱 → 3²×2 = 18!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 18</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 2</code>일 때 <code>Var(3X + 8)</code>의 값은?",
+    "choices": [
+      "26",
+      "14",
+      "6",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 3는 제곱 → 3²×2 = 18!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 18</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.8</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "2/25",
+      "17/100",
+      "9/17",
+      "8/17"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = (0.8×0.1) / 17/100 = 8/17!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 8/17</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.6</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "2/11",
+      "3/50",
+      "33/100",
+      "9/11"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = (0.6×0.1) / 33/100 = 2/11!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 2/11</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.7</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "17/50",
+      "27/34",
+      "7/34",
+      "7/100"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = (0.7×0.1) / 17/50 = 7/34!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 7/34</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.4</code>, 우도 <code>P(B|A)=0.6</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "6/25",
+      "4/5",
+      "1/5",
+      "3/10"
+    ],
+    "answer": 1,
+    "okMsg": "P(A|B) = (0.6×0.4) / 3/10 = 4/5!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 4/5</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.7</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "9/16",
+      "7/100",
+      "4/25",
+      "7/16"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = (0.7×0.1) / 4/25 = 7/16!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 7/16</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.8</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "8/35",
+      "27/35",
+      "7/20",
+      "2/25"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = (0.8×0.1) / 7/20 = 8/35!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 8/35</code>입니다."
   }
 ];
   </script>

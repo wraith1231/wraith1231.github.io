@@ -124,7 +124,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -274,6 +274,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "[(x²/2) ln x]₁ᵉ - ∫₁ᵉ (x/2) dx = e²/2 - (e²/4 - 1/4) = (e² + 1)/4!",
     "explanationHtml": "<code>u = ln x, dv = x dx</code>로 부분적분하면 <code>[(x²/2) ln x]<sub>1</sub><sup>e</sup> - [x²/4]<sub>1</sub><sup>e</sup> = e²/2 - (e²/4 - 1/4) = (e² + 1)/4</code>입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "부분적분으로 <code>∫<sub>1</sub><sup>e</sup> 5 ln x dx</code>를 계산하면?",
+    "choices": [
+      "10",
+      "5",
+      "0",
+      "5e"
+    ],
+    "answer": 1,
+    "okMsg": "[x ln x - x]_1^e = 1이므로 5배하면 5입니다.",
+    "explanationHtml": "[x ln x - x]_1^e = 1이므로 5배하면 5입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "부분적분으로 <code>∫<sub>1</sub><sup>e</sup> 1 ln x dx</code>를 계산하면?",
+    "choices": [
+      "1",
+      "1e",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "[x ln x - x]_1^e = 1이므로 1배하면 1입니다.",
+    "explanationHtml": "[x ln x - x]_1^e = 1이므로 1배하면 1입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "부분적분으로 <code>∫<sub>1</sub><sup>e</sup> 6 ln x dx</code>를 계산하면?",
+    "choices": [
+      "12",
+      "6",
+      "0",
+      "6e"
+    ],
+    "answer": 1,
+    "okMsg": "[x ln x - x]_1^e = 1이므로 6배하면 6입니다.",
+    "explanationHtml": "[x ln x - x]_1^e = 1이므로 6배하면 6입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 6x² dx</code>의 값은?",
+    "choices": [
+      "6",
+      "2",
+      "8",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "[2x³]₀^1 = 2입니다.",
+    "explanationHtml": "[2x³]₀^1 = 2입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "부분적분으로 <code>∫<sub>1</sub><sup>e</sup> 3 ln x dx</code>를 계산하면?",
+    "choices": [
+      "0",
+      "3e",
+      "6",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "[x ln x - x]_1^e = 1이므로 3배하면 3입니다.",
+    "explanationHtml": "[x ln x - x]_1^e = 1이므로 3배하면 3입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>6</sup> 27x² dx</code>의 값은?",
+    "choices": [
+      "972",
+      "1944",
+      "324",
+      "1971"
+    ],
+    "answer": 1,
+    "okMsg": "[9x³]₀^6 = 1944입니다.",
+    "explanationHtml": "[9x³]₀^6 = 1944입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>4</sup> 21x² dx</code>의 값은?",
+    "choices": [
+      "336",
+      "112",
+      "469",
+      "448"
+    ],
+    "answer": 3,
+    "okMsg": "[7x³]₀^4 = 448입니다.",
+    "explanationHtml": "[7x³]₀^4 = 448입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>7</sup> 21x² dx</code>의 값은?",
+    "choices": [
+      "343",
+      "2422",
+      "1029",
+      "2401"
+    ],
+    "answer": 3,
+    "okMsg": "[7x³]₀^7 = 2401입니다.",
+    "explanationHtml": "[7x³]₀^7 = 2401입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>7</sup> 12x² dx</code>의 값은?",
+    "choices": [
+      "588",
+      "1384",
+      "196",
+      "1372"
+    ],
+    "answer": 3,
+    "okMsg": "[4x³]₀^7 = 1372입니다.",
+    "explanationHtml": "[4x³]₀^7 = 1372입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 12x² dx</code>의 값은?",
+    "choices": [
+      "5",
+      "4",
+      "12",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "[4x³]₀^1 = 4입니다.",
+    "explanationHtml": "[4x³]₀^1 = 4입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>5</sup> 27x² dx</code>의 값은?",
+    "choices": [
+      "225",
+      "1152",
+      "675",
+      "1125"
+    ],
+    "answer": 3,
+    "okMsg": "[9x³]₀^5 = 1125입니다.",
+    "explanationHtml": "[9x³]₀^5 = 1125입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 30x² dx</code>의 값은?",
+    "choices": [
+      "40",
+      "30",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "[10x³]₀^1 = 10입니다.",
+    "explanationHtml": "[10x³]₀^1 = 10입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>1</sup> 15x² dx</code>의 값은?",
+    "choices": [
+      "5",
+      "6",
+      "20",
+      "15"
+    ],
+    "answer": 0,
+    "okMsg": "[5x³]₀^1 = 5입니다.",
+    "explanationHtml": "[5x³]₀^1 = 5입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>2</sup> 3x² dx</code>의 값은?",
+    "choices": [
+      "11",
+      "8",
+      "12",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "[1x³]₀^2 = 8입니다.",
+    "explanationHtml": "[1x³]₀^2 = 8입니다."
+  },
+  {
+    "source": "EP.33 하",
+    "stemHtml": "부분적분으로 <code>∫<sub>1</sub><sup>e</sup> 4 ln x dx</code>를 계산하면?",
+    "choices": [
+      "4e",
+      "4",
+      "0",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "[x ln x - x]_1^e = 1이므로 4배하면 4입니다.",
+    "explanationHtml": "[x ln x - x]_1^e = 1이므로 4배하면 4입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>1</sup> 1x e<sup>x</sup> dx</code>를 계산하면?",
+    "choices": [
+      "1e",
+      "0",
+      "1(e-1)",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 1배하면 1입니다.",
+    "explanationHtml": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 1배하면 1입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>1</sup> 5x e<sup>x</sup> dx</code>를 계산하면?",
+    "choices": [
+      "5(e-1)",
+      "5e",
+      "0",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 5배하면 5입니다.",
+    "explanationHtml": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 5배하면 5입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>1</sup> 2x e<sup>x</sup> dx</code>를 계산하면?",
+    "choices": [
+      "0",
+      "2e",
+      "2",
+      "2(e-1)"
+    ],
+    "answer": 2,
+    "okMsg": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 2배하면 2입니다.",
+    "explanationHtml": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 2배하면 2입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>1</sup> 3x e<sup>x</sup> dx</code>를 계산하면?",
+    "choices": [
+      "3",
+      "3e",
+      "3(e-1)",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 3배하면 3입니다.",
+    "explanationHtml": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 3배하면 3입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>1</sup> 4x e<sup>x</sup> dx</code>를 계산하면?",
+    "choices": [
+      "0",
+      "4e",
+      "4(e-1)",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 4배하면 4입니다.",
+    "explanationHtml": "[(x-1)e^x]_0^1 = 0 - (-1) = 1이므로 4배하면 4입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>4</sup> 12x² dx</code>의 값은?",
+    "choices": [
+      "64",
+      "192",
+      "268",
+      "256"
+    ],
+    "answer": 3,
+    "okMsg": "[4x³]₀^4 = 256입니다.",
+    "explanationHtml": "[4x³]₀^4 = 256입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>7</sup> 15x² dx</code>의 값은?",
+    "choices": [
+      "1730",
+      "1715",
+      "245",
+      "735"
+    ],
+    "answer": 1,
+    "okMsg": "[5x³]₀^7 = 1715입니다.",
+    "explanationHtml": "[5x³]₀^7 = 1715입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>8</sup> 24x² dx</code>의 값은?",
+    "choices": [
+      "512",
+      "4096",
+      "4120",
+      "1536"
+    ],
+    "answer": 1,
+    "okMsg": "[8x³]₀^8 = 4096입니다.",
+    "explanationHtml": "[8x³]₀^8 = 4096입니다."
+  },
+  {
+    "source": "EP.33 중",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>2</sup> 24x² dx</code>의 값은?",
+    "choices": [
+      "32",
+      "88",
+      "96",
+      "64"
+    ],
+    "answer": 3,
+    "okMsg": "[8x³]₀^2 = 64입니다.",
+    "explanationHtml": "[8x³]₀^2 = 64입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>π/2</sup> 6x cos x dx</code>를 계산하면?",
+    "choices": [
+      "6π/2",
+      "6(π/2 + 1)",
+      "6",
+      "6(π/2 - 1)"
+    ],
+    "answer": 3,
+    "okMsg": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 6(π/2 - 1)입니다.",
+    "explanationHtml": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 6(π/2 - 1)입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>π/2</sup> 4x cos x dx</code>를 계산하면?",
+    "choices": [
+      "4π/2",
+      "4",
+      "4(π/2 + 1)",
+      "4(π/2 - 1)"
+    ],
+    "answer": 3,
+    "okMsg": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 4(π/2 - 1)입니다.",
+    "explanationHtml": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 4(π/2 - 1)입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>3</sup> 30x² dx</code>의 값은?",
+    "choices": [
+      "90",
+      "270",
+      "271",
+      "300"
+    ],
+    "answer": 1,
+    "okMsg": "[10x³]₀^3 = 270입니다.",
+    "explanationHtml": "[10x³]₀^3 = 270입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>π/2</sup> 5x cos x dx</code>를 계산하면?",
+    "choices": [
+      "5",
+      "5(π/2 + 1)",
+      "5π/2",
+      "5(π/2 - 1)"
+    ],
+    "answer": 3,
+    "okMsg": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 5(π/2 - 1)입니다.",
+    "explanationHtml": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 5(π/2 - 1)입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "부분적분으로 <code>∫<sub>0</sub><sup>π/2</sup> 3x cos x dx</code>를 계산하면?",
+    "choices": [
+      "3π/2",
+      "3(π/2 + 1)",
+      "3(π/2 - 1)",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 3(π/2 - 1)입니다.",
+    "explanationHtml": "[x sin x + cos x]_0^(π/2) = π/2 - 1이므로 3(π/2 - 1)입니다."
+  },
+  {
+    "source": "EP.33 상",
+    "stemHtml": "정적분 <code>∫<sub>0</sub><sup>6</sup> 3x² dx</code>의 값은?",
+    "choices": [
+      "36",
+      "108",
+      "219",
+      "216"
+    ],
+    "answer": 3,
+    "okMsg": "[1x³]₀^6 = 216입니다.",
+    "explanationHtml": "[1x³]₀^6 = 216입니다."
   }
 ];
   </script>

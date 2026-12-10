@@ -88,7 +88,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제5화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -226,6 +226,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "SHALL attend(필수 참석 의무) + MAY be dismissed without notice(예고 없이 기각될 수 있는 재량)!",
     "explanationHtml": "첫 문장의 <code>SHALL</code>은 필수 참석 의무를, 둘째 문장의 <code>MAY be dismissed without notice</code>는 예고 없이 기각할 수 있는 재량(선택권)을 뜻합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "RFC 2119에서 <code>MUST NOT</code>과 완전히 같은 강도의 절대 금지 표현은?",
+    "choices": [
+      "MIGHT NOT",
+      "SHALL NOT",
+      "SHOULD NOT",
+      "MAY NOT"
+    ],
+    "answer": 1,
+    "okMsg": "MUST NOT = SHALL NOT이 1등급 절대 금지입니다.",
+    "explanationHtml": "MUST NOT = SHALL NOT이 1등급 절대 금지입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "RFC 2119에서 <code>OPTIONAL</code>과 동의어인 조동사는?",
+    "choices": [
+      "SHALL",
+      "MUST",
+      "SHOULD",
+      "MAY"
+    ],
+    "answer": 3,
+    "okMsg": "MAY = OPTIONAL(선택 허용)입니다.",
+    "explanationHtml": "MAY = OPTIONAL(선택 허용)입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "RFC 2119에서 <code>RECOMMENDED</code>와 동의어인 조동사는?",
+    "choices": [
+      "SHALL",
+      "MUST NOT",
+      "SHOULD",
+      "MAY"
+    ],
+    "answer": 2,
+    "okMsg": "SHOULD = RECOMMENDED(강력 권고)입니다.",
+    "explanationHtml": "SHOULD = RECOMMENDED(강력 권고)입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "<code>The client MUST verify the signature.</code>의 강도는?",
+    "choices": [
+      "절대 금지",
+      "가벼운 권고",
+      "단순 선택 사항",
+      "예외 없는 절대 의무"
+    ],
+    "answer": 3,
+    "okMsg": "MUST는 절대 의무입니다.",
+    "explanationHtml": "MUST는 절대 의무입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "<code>Logs SHOULD NOT contain user emails.</code>의 강도는?",
+    "choices": [
+      "비권장(특별한 사유 없으면 금지)",
+      "완전 자유 선택",
+      "절대 의무",
+      "미래 예측"
+    ],
+    "answer": 0,
+    "okMsg": "SHOULD NOT = NOT RECOMMENDED입니다.",
+    "explanationHtml": "SHOULD NOT = NOT RECOMMENDED입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "<code>Servers MAY support compression.</code>의 해석은?",
+    "choices": [
+      "서버는 압축을 절대 지원하면 안 된다",
+      "서버는 압축을 선택적으로 지원할 수 있다",
+      "서버는 압축을 지원하지 않을 것이다",
+      "서버는 압축을 반드시 지원해야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "MAY는 구현자 재량의 선택 허용입니다.",
+    "explanationHtml": "MAY는 구현자 재량의 선택 허용입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "계약서·명세서에서 <code>The vendor SHALL deliver source code.</code>의 뜻은?",
+    "choices": [
+      "공급사가 소스코드를 인도할지도 모른다",
+      "공급사는 소스코드를 반드시 인도해야 한다",
+      "공급사는 소스코드를 인도하지 않아도 된다",
+      "공급사가 과거에 소스코드를 인도했다"
+    ],
+    "answer": 1,
+    "okMsg": "명세서·계약서의 SHALL은 MUST와 같은 의무입니다.",
+    "explanationHtml": "명세서·계약서의 SHALL은 MUST와 같은 의무입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "다음 중 요구 강도가 가장 강한 키워드는?",
+    "choices": [
+      "MAY",
+      "REQUIRED",
+      "OPTIONAL",
+      "RECOMMENDED"
+    ],
+    "answer": 1,
+    "okMsg": "REQUIRED = MUST = SHALL이 최상위 1등급입니다.",
+    "explanationHtml": "REQUIRED = MUST = SHALL이 최상위 1등급입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "<code>MUST NOT</code>을 ‘가급적 하지 않는 것이 좋습니다’로 번역하면 생기는 문제는?",
+    "choices": [
+      "문법이 더 정확해진다",
+      "아무런 의미 차이가 없다",
+      "절대 의무로 강도가 올라간다",
+      "1등급 절대 금지를 2등급 비권장으로 강등시키는 치명적 오역이다"
+    ],
+    "answer": 3,
+    "okMsg": "MUST NOT(절대 금지) ≠ SHOULD NOT(비권장)입니다.",
+    "explanationHtml": "MUST NOT(절대 금지) ≠ SHOULD NOT(비권장)입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "다음 중 RFC 2119 표준 강도 키워드가 <strong>아닌</strong> 것은?",
+    "choices": [
+      "OPTIONAL",
+      "SHOULD",
+      "PROBABLY",
+      "SHALL"
+    ],
+    "answer": 2,
+    "okMsg": "PROBABLY는 RFC 2119 공식 키워드가 아닙니다.",
+    "explanationHtml": "PROBABLY는 RFC 2119 공식 키워드가 아닙니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "강도 순서를 강한 것부터 약한 순으로 바르게 배열한 것은?",
+    "choices": [
+      "SHOULD → SHALL → MAY",
+      "MAY → SHOULD → SHALL",
+      "SHALL → MAY → SHOULD",
+      "SHALL → SHOULD → MAY"
+    ],
+    "answer": 3,
+    "okMsg": "절대 의무(SHALL) > 강력 권고(SHOULD) > 선택(MAY)입니다.",
+    "explanationHtml": "절대 의무(SHALL) > 강력 권고(SHOULD) > 선택(MAY)입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 중 <code>SHOULD</code> 조항을 따르지 않아도 스펙 위반이 되지 않는 경우는?",
+    "choices": [
+      "어떤 예외도 절대 허용되지 않는다",
+      "타당한 기술적 사유와 영향 분석이 충분히 검토된 예외 상황일 때",
+      "실무 문서 기준 SHOULD는 MAY와 완전히 같은 뜻이라 무시해도 될 때",
+      "개발자가 귀찮아서 문서를 안 읽었을 때"
+    ],
+    "answer": 1,
+    "okMsg": "SHOULD는 타당한 이유와 영향 이해가 전제된 예외만 허용합니다.",
+    "explanationHtml": "SHOULD는 타당한 이유와 영향 이해가 전제된 예외만 허용합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 보기 중 해석이 <strong>옳은 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>SHALL NOT</code> = 절대 금지<br>ㄴ. <code>REQUIRED</code> = 절대 의무<br>ㄷ. <code>MAY</code> = 강력 권고</blockquote>",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 0,
+    "okMsg": "MAY는 강력 권고가 아니라 완전 선택입니다.",
+    "explanationHtml": "MAY는 강력 권고가 아니라 완전 선택입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "<code>Clients MUST send UTF-8 and MAY omit optional headers.</code>를 준수한 클라이언트는?",
+    "choices": [
+      "UTF-16으로 보내고 선택 헤더를 포함했다",
+      "UTF-8로 보내고 선택 헤더를 생략했다",
+      "인코딩 없이 빈 요청만 보냈다",
+      "UTF-8을 생략하고 선택 헤더만 보냈다"
+    ],
+    "answer": 1,
+    "okMsg": "MUST는 필수, MAY는 생략 가능합니다.",
+    "explanationHtml": "MUST는 필수, MAY는 생략 가능합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "<code>Proxies SHOULD preserve timestamps.</code>의 가장 정확한 번역은?",
+    "choices": [
+      "프록시는 타임스탬프를 삭제해야 한다",
+      "프록시는 타임스탬프를 보존하는 것이 강력히 권장된다",
+      "프록시는 타임스탬프를 절대 보존해서는 안 된다",
+      "프록시는 타임스탬프를 보존할 수도 있고 안 할 수도 있다(완전 자유)"
+    ],
+    "answer": 1,
+    "okMsg": "SHOULD는 강력 권고입니다.",
+    "explanationHtml": "SHOULD는 강력 권고입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "영문 보안 가이드 <code>Debug endpoints MUST NOT be exposed in production.</code>의 의미는?",
+    "choices": [
+      "실무 문서 기준 운영 환경에서 디버그 엔드포인트를 노출하는 것이 권장된다",
+      "운영 환경에서 디버그 엔드포인트 노출은 선택 사항이다",
+      "운영 환경에서 디버그 엔드포인트를 절대 노출해서는 안 된다",
+      "운영 환경에서 디버그 엔드포인트가 자동으로 꺼질 것이다"
+    ],
+    "answer": 2,
+    "okMsg": "MUST NOT + 수동태 = 절대 금지입니다.",
+    "explanationHtml": "MUST NOT + 수동태 = 절대 금지입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 명세를 모두 준수한 서버 구현체는?<br><blockquote><code>Servers SHALL reject expired tokens, MUST NOT log raw keys, SHOULD enable TLS 1.3, and MAY cache metadata.</code></blockquote>",
+    "choices": [
+      "만료 토큰을 허용하고 원본 키를 로깅하지 않으며 TLS 1.3을 켰다",
+      "메타데이터를 캐시했으나 만료 토큰 검사를 생략했다",
+      "만료 토큰을 거절하고 원본 키를 로깅하지 않으며, TLS 1.3을 켜고 메타데이터는 캐시하지 않았다",
+      "만료 토큰을 거절했으나 디버깅을 위해 원본 키를 평문 로깅했다"
+    ],
+    "answer": 2,
+    "okMsg": "SHALL과 MUST NOT은 필수, MAY(캐시)는 생략 가능합니다.",
+    "explanationHtml": "SHALL과 MUST NOT은 필수, MAY(캐시)는 생략 가능합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "번역기가 <code>The relay SHALL NOT modify signed bytes.</code>를 ‘중계기가 서명 바이트를 수정하지 않을 것입니다’로 번역했을 때의 치명적 문제는?",
+    "choices": [
+      "과거 시제로 바꾸어 타임라인을 왜곡했다",
+      "수동태를 능동태로 바꾸어 행위자를 숨겼다",
+      "절대 금지 규정을 단순 미래 예측으로 오역해 구현자의 준수 의무를 지워 버렸다",
+      "강도를 오히려 지나치게 높여 개발자를 위축시켰다"
+    ],
+    "answer": 2,
+    "okMsg": "SHALL NOT은 미래 예측이 아니라 절대 금지입니다.",
+    "explanationHtml": "SHALL NOT은 미래 예측이 아니라 절대 금지입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 중 <strong>스펙 위반(불합격)</strong>에 해당하는 구현은?<br><blockquote><code>A client MUST retry on 503, SHOULD use jitter, and MUST NOT retry on 400.</code></blockquote>",
+    "choices": [
+      "503에서 지터와 함께 3회 재시도하고, 400에서는 재시도하지 않았다",
+      "503에서 지터와 함께 재시도하고, 400에서는 즉시 중단했다",
+      "503에서 지터 없이 재시도하고, 400에서는 재시도하지 않았다",
+      "503에서 지터와 함께 재시도하고, 400에서도 1회 재시도했다"
+    ],
+    "answer": 3,
+    "okMsg": "MUST NOT retry on 400을 어겼으므로 1번이 명백한 위반입니다.",
+    "explanationHtml": "MUST NOT retry on 400을 어겼으므로 1번이 명백한 위반입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "RFC 문서에서 <code>MAY</code>와 <code>SHOULD</code>를 구분해 설계해야 하는 가장 큰 이유는?",
+    "choices": [
+      "SHOULD는 구버전 폐기 예정 표현이기 때문",
+      "타당한 근거 없이 생략 가능한 선택 기능(MAY)과 예외 시 리스크 검토가 필요한 권고(SHOULD)를 구분하기 위해",
+      "MAY는 보안에만, SHOULD는 성능에만 쓰는 문법 규칙이 있기 때문",
+      "MAY가 SHOULD보다 더 강한 법적 구속력을 갖기 때문"
+    ],
+    "answer": 1,
+    "okMsg": "두 등급의 예외 허용 기준이 명확히 다릅니다.",
+    "explanationHtml": "두 등급의 예외 허용 기준이 명확히 다릅니다."
   }
 ];
   </script>

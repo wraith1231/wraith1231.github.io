@@ -84,7 +84,7 @@ Trade-off: We trade strong real-time consistency (up to 30s stale reads) for a 1
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제23화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -188,7 +188,7 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "성능 목표 <code>Keep p99 latency under 10ms</code>의 정확한 의미는?",
     "choices": [
-      "전체 요청 중 가장 빠른 1%만 10ms 미만으로 처리한다",
+      "전체 요청 중 가장 빠른 1%만 10ms 미만으로 처리한고 잘못 해석하는 경우다",
       "전체 요청의 99%가 10ms 미만 안에 응답되도록 유지한다",
       "초당 99개의 요청이 10ms마다 실패하도록 제한한다",
       "전체 요청의 평균 지연 시간이 정확히 99ms가 되게 한다"
@@ -214,7 +214,7 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "아키텍처 리뷰에서 <code>Alternatives Considered</code> 섹션이 설득력을 얻기 위해 <strong>반드시 포함해야 할 핵심 요소</strong>는?",
     "choices": [
-      "내가 제안한 방안은 단점이 전혀 없고 대안들은 장점조차 없다는 단정적 주장",
+      "내가 제안한 방안은 단점이 전혀 없고 대안들은 장점조차 없다는 단정적 주장 — 문맥상 부적절한 선택",
       "기각된 대안들의 장단점(Pros/Cons)과 그럼에도 기각한 객관적 근거(Decision)",
       "모든 대안을 실제 운영 서버에 한 달씩 배포해 본 뒤 작성한 비용 영수증",
       "대안을 제안한 동료의 실명과 개인적인 코딩 성향에 대한 평가"
@@ -222,6 +222,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "대안의 장점(Pros)과 단점(Cons)을 공정하게 비교한 뒤 객관적 기각 근거(Decision)를 밝혀야 리뷰어가 신뢰합니다!",
     "explanationHtml": "공정한 장단점 비교와 객관적 기각 사유(<code>Decision: Rejected because ...</code>)가 설계 문서의 핵심 설득력입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "설계 문서 약어 <code>RFC</code>의 뜻은?",
+    "choices": [
+      "Rollback Failed Commit",
+      "Read File Config",
+      "Request For Comments",
+      "Run Fast Code"
+    ],
+    "answer": 2,
+    "okMsg": "Request For Comments입니다.",
+    "explanationHtml": "Request For Comments입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "이번 설계에서 의도적으로 제외하는 범위를 적는 섹션은?",
+    "choices": [
+      "Goals",
+      "Rollback Plan",
+      "Context",
+      "Non-goals"
+    ],
+    "answer": 3,
+    "okMsg": "Non-goals = 비목표입니다.",
+    "explanationHtml": "Non-goals = 비목표입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "검토했으나 기각한 다른 설계안들을 기록하는 섹션은?",
+    "choices": [
+      "Quick Start",
+      "FAQ",
+      "Troubleshooting on every request",
+      "Alternatives Considered"
+    ],
+    "answer": 3,
+    "okMsg": "Alternatives Considered = 검토한 대안들입니다.",
+    "explanationHtml": "Alternatives Considered = 검토한 대안들입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "장점과 단점을 뜻하는 영문 쌍은?",
+    "choices": [
+      "Before / After",
+      "Goals / Non-goals",
+      "Pros / Cons",
+      "Req / Res"
+    ],
+    "answer": 2,
+    "okMsg": "Pros(장점) / Cons(단점)입니다.",
+    "explanationHtml": "Pros(장점) / Cons(단점)입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>trade A for B</code>의 뜻은?",
+    "choices": [
+      "B를 얻기 위해 A를 포기(감수)하다",
+      "시스템 동작상 A를 얻기 위해 B를 포기하다",
+      "A와 B를 동시에 공짜로 얻다",
+      "A와 B를 둘 다 버리다"
+    ],
+    "answer": 0,
+    "okMsg": "trade A for B = B를 위해 A를 내주다입니다.",
+    "explanationHtml": "trade A for B = B를 위해 A를 내주다입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>zero downtime</code>의 뜻은?",
+    "choices": [
+      "복구 계획 없음",
+      "서버 완전 정지",
+      "일반적으로 0초 동안만 서비스",
+      "서비스 중단 없이 무중단으로"
+    ],
+    "answer": 3,
+    "okMsg": "zero downtime = 무중단입니다.",
+    "explanationHtml": "zero downtime = 무중단입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>feature flag</code>의 역할은?",
+    "choices": [
+      "깃 브랜치 삭제",
+      "코드 재배포 없이 기능을 켜고 끌 수 있는 스위치",
+      "비밀번호 암호화",
+      "에러 로그 색깔 변경"
+    ],
+    "answer": 1,
+    "okMsg": "feature flag = 기능 토글 스위치입니다.",
+    "explanationHtml": "feature flag = 기능 토글 스위치입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>p99 latency</code>가 의미하는 지표는?",
+    "choices": [
+      "전체 요청의 99%가 완료되는 꼬리 지연 기준",
+      "초당 에러 건수",
+      "가장 빠른 1%의 속도",
+      "전체 요청의 평균값"
+    ],
+    "answer": 0,
+    "okMsg": "p99 = 99백분위 꼬리 지연입니다.",
+    "explanationHtml": "p99 = 99백분위 꼬리 지연입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>explicitly out of scope</code>의 뜻은?",
+    "choices": [
+      "이미 완료되었다",
+      "시스템 동작상 암묵적으로 포함된다",
+      "명시적으로 이번 범위 밖이다",
+      "최우선 목표다"
+    ],
+    "answer": 2,
+    "okMsg": "explicitly = 명시적으로입니다.",
+    "explanationHtml": "explicitly = 명시적으로입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<code>X comes at the cost of Y</code>의 뜻은?",
+    "choices": [
+      "Y를 버리면 X도 사라진다",
+      "X와 Y는 무관하다",
+      "X는 Y라는 비용을 대가로 얻어진다",
+      "일반적으로 X 덕분에 Y 비용이 0이 된다"
+    ],
+    "answer": 2,
+    "okMsg": "at the cost of Y = Y를 대가로입니다.",
+    "explanationHtml": "at the cost of Y = Y를 대가로입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "설계 문서에 <code>Rollback Plan</code>을 미리 적어 두는 이유는?",
+    "choices": [
+      "문서 페이지 수를 채우기 위해",
+      "배포가 절대 실패하지 않음을 보장하기 위해",
+      "테스트 코드를 안 짜기 위해",
+      "배포 후 예상치 못한 장애가 터졌을 때 당황하지 않고 빠르게 안전 복구하기 위해"
+    ],
+    "answer": 3,
+    "okMsg": "안전한 복구 절차를 사전에 합의해 둡니다.",
+    "explanationHtml": "안전한 복구 절차를 사전에 합의해 둡니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<code>We trade write speed for faster read queries.</code>의 설계 선택은?",
+    "choices": [
+      "쓰기 속도를 높이기 위해 읽기를 포기한다",
+      "읽기 쿼리 속도를 높이기 위해 쓰기 속도 저하를 감수한다(예: 인덱스 추가)",
+      "읽기와 쓰기 모두 느려진다",
+      "인덱스를 전부 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "A(쓰기 속도)를 내주고 B(빠른 읽기)를 얻습니다.",
+    "explanationHtml": "A(쓰기 속도)를 내주고 B(빠른 읽기)를 얻습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<code>Option B — Decision: Rejected due to high maintenance overhead.</code>의 뜻은?",
+    "choices": [
+      "옵션 B가 최종 채택되었다",
+      "옵션 B는 유지보수 비용이 0이다",
+      "옵션 B는 높은 유지보수 부가 비용 때문에 기각되었다",
+      "옵션 B는 검토하지 않았다"
+    ],
+    "answer": 2,
+    "okMsg": "Rejected due to ~ = ~때문에 기각됨입니다.",
+    "explanationHtml": "Rejected due to ~ = ~때문에 기각됨입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<code>Scope creep</code>을 막아 주는 RFC 핵심 섹션은?",
+    "choices": [
+      "License",
+      "Changelog",
+      "Overview",
+      "Non-goals"
+    ],
+    "answer": 3,
+    "okMsg": "Non-goals가 범위 팽창(scope creep)을 차단합니다.",
+    "explanationHtml": "Non-goals가 범위 팽창(scope creep)을 차단합니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<code>Context & Problem Statement</code>에 들어가야 할 내용은?",
+    "choices": [
+      "최종 코드 전체 붙여넣기",
+      "오픈소스 라이선스 전문",
+      "변수명 변경 이력",
+      "현재 시스템의 한계와 왜 지금 이 설계가 필요한지 배경 설명"
+    ],
+    "answer": 3,
+    "okMsg": "배경과 문제 정의가 RFC의 출발점입니다.",
+    "explanationHtml": "배경과 문제 정의가 RFC의 출발점입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<code>Feature flag rollback</code>이 코드 <code>git revert</code> 재배포보다 빠른 이유는?",
+    "choices": [
+      "서버를 재부팅하기 때문이다",
+      "빌드·배포 대기 없이 설정 토글 하나로 몇 초 만에 즉시 원복되기 때문이다",
+      "테스트를 건너뛰기 때문이다",
+      "깃 히스토리를 삭제하기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "무중단 초단위 원복이 가능합니다.",
+    "explanationHtml": "무중단 초단위 원복이 가능합니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "<code>Adding a cache improves p99 latency from 200ms to 8ms, at the cost of eventual consistency.</code>에서 포기하는 것은?",
+    "choices": [
+      "즉각적인 강한 일관성(약간의 데이터 지연·최종 일관성을 감수)",
+      "p99 지표 측정",
+      "캐시 메모리 자체",
+      "8ms의 낮은 지연 시간"
+    ],
+    "answer": 0,
+    "okMsg": "at the cost of eventual consistency가 트레이드오프 비용입니다.",
+    "explanationHtml": "at the cost of eventual consistency가 트레이드오프 비용입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "RFC 리뷰에서 <code>Alternatives Considered</code>에 오직 내가 선택한 안 1개만 적으면 생기는 문제는?",
+    "choices": [
+      "리뷰어가 다른 대안도 검토했는지 의심하며 같은 질문을 반복하게 된다",
+      "트레이드오프가 사라진다",
+      "구현 속도가 두 배 빨라진다",
+      "문서가 자동으로 승인된다"
+    ],
+    "answer": 0,
+    "okMsg": "대안 비교와 기각 사유가 있어야 합의가 빠릅니다.",
+    "explanationHtml": "대안 비교와 기각 사유가 있어야 합의가 빠릅니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "<code>Goals: Keep p99 < 10ms / Non-goals: Multi-region active-active sync</code>를 보고 리뷰어가 다중 리전 동기화를 요구할 때 대응은?",
+    "choices": [
+      "즉시 이번 RFC에 다중 리전 동기화를 억지로 끼워 넣는다",
+      "다중 리전 동기화는 이번 RFC의 Non-goal로 명시되어 있으니 차기 RFC로 분리하자고 답한다",
+      "p99 목표를 삭제한다",
+      "RFC를 폐기한다"
+    ],
+    "answer": 1,
+    "okMsg": "Non-goals는 범위 논쟁을 깔끔히 정리하는 기준입니다.",
+    "explanationHtml": "Non-goals는 범위 논쟁을 깔끔히 정리하는 기준입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "<code>Rollback trigger: error rate > 0.5% for 2 consecutive minutes</code>의 정확한 발동 조건은?",
+    "choices": [
+      "1초라도 0.5%가 되면 즉시 롤백",
+      "에러율이 0.5%를 초과하는 상태가 2분 연속 지속될 때 롤백 발동",
+      "에러율이 0.5% 이하일 때 롤백",
+      "2분 동안 에러가 0%일 때 롤백"
+    ],
+    "answer": 1,
+    "okMsg": "exceeds 0.5% + 2 consecutive minutes(2분 연속)입니다.",
+    "explanationHtml": "exceeds 0.5% + 2 consecutive minutes(2분 연속)입니다."
   }
 ];
   </script>

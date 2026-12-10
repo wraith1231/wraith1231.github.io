@@ -87,7 +87,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제10화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -225,6 +225,266 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "latency is at least 40ms(>= 40ms, 경계값 40 포함!) 조건에 정확히 걸려 3번에서 알람이 울립니다!",
     "explanationHtml": "512MB는 <code>exceeds 512MB</code>(<code>> 512</code>)에 안 걸리고, 워커 4개는 <code>under 4</code>(<code>< 4</code>)에 안 걸리지만, 지연 40ms는 <code>at least 40ms</code>(<code>>= 40</code>)에 해당해 알람이 울립니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>at most 10 retries</code>의 수치 범위는?",
+    "choices": [
+      "최소 10회 이상",
+      "10회 미만",
+      "최대 10회 이하 (10 포함)",
+      "10회 초과"
+    ],
+    "answer": 2,
+    "okMsg": "at most N = up to N = ≤ N입니다.",
+    "explanationHtml": "at most N = up to N = ≤ N입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>at least 3 replicas</code>의 수치 범위는?",
+    "choices": [
+      "정확히 2개",
+      "최대 3개 이하",
+      "3개 미만",
+      "최소 3개 이상 (3 포함)"
+    ],
+    "answer": 3,
+    "okMsg": "at least N = ≥ N입니다.",
+    "explanationHtml": "at least N = ≥ N입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>exceed 100ms</code>의 수치 범위는?",
+    "choices": [
+      "100ms 미만",
+      "100ms 이상",
+      "100ms 이하",
+      "100ms 초과 (100 불포함)"
+    ],
+    "answer": 3,
+    "okMsg": "exceed N = > N입니다.",
+    "explanationHtml": "exceed N = > N입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>under 8 threads</code>를 만족하는 최대 정수는?",
+    "choices": [
+      "9",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "under 8은 8 미만(< 8)입니다.",
+    "explanationHtml": "under 8은 8 미만(< 8)입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>Redis is fast, whereas disk IO is slow.</code>에서 <code>whereas</code>는?",
+    "choices": [
+      "~하지 않는 한(조건)",
+      "그러므로(결과)",
+      "반면에(대조)",
+      "왜냐하면(원인)"
+    ],
+    "answer": 2,
+    "okMsg": "whereas는 대조 접속사입니다.",
+    "explanationHtml": "whereas는 대조 접속사입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>Use JSON rather than XML.</code>의 뜻은?",
+    "choices": [
+      "JSON과 XML을 둘 다 버려라",
+      "XML보다는 JSON을 사용하라",
+      "JSON 대신 XML만 사용하라",
+      "JSON을 XML로 변환하라"
+    ],
+    "answer": 1,
+    "okMsg": "A rather than B = B보다 A입니다.",
+    "explanationHtml": "A rather than B = B보다 A입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>Instead of polling, use WebSockets.</code>의 뜻은?",
+    "choices": [
+      "폴링과 웹소켓을 동시에 끄라",
+      "웹소켓 대신 폴링을 사용하라",
+      "폴링하는 대신 웹소켓을 사용하라",
+      "폴링이 끝나면 웹소켓을 삭제하라"
+    ],
+    "answer": 2,
+    "okMsg": "Instead of A, B = A 대신 B입니다.",
+    "explanationHtml": "Instead of A, B = A 대신 B입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>up to 500 users</code>에 500명 접속은 허용되는가?",
+    "choices": [
+      "접속이 차단된다",
+      "허용되지 않는다 (499명까지)",
+      "허용된다 (최대 500명 포함)",
+      "501명부터 허용된다"
+    ],
+    "answer": 2,
+    "okMsg": "up to N은 N을 포함합니다.",
+    "explanationHtml": "up to N은 N을 포함합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>While TCP guarantees order, UDP does not.</code>에서 <code>While</code>의 뜻은?",
+    "choices": [
+      "~인 반면에(대조)",
+      "~할 때까지(기한)",
+      "~하는 동안에(시간)",
+      "~이기 때문에(원인)"
+    ],
+    "answer": 0,
+    "okMsg": "두 프로토콜 대조 시 While은 '반면에'입니다.",
+    "explanationHtml": "두 프로토콜 대조 시 While은 '반면에'입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>less than 1% error</code>에 정확히 1% 에러는 포함되는가?",
+    "choices": [
+      "1% 초과만 포함된다",
+      "포함되지 않는다 (1% 미만)",
+      "항상 포함된다",
+      "일반적으로 포함된다 (1% 이하)"
+    ],
+    "answer": 1,
+    "okMsg": "less than N은 N 불포함(< N)입니다.",
+    "explanationHtml": "less than N은 N 불포함(< N)입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<code>Memory must not exceed 256MB.</code>에서 256MB 사용은?",
+    "choices": [
+      "메모리를 0으로 비워야 한다",
+      "허용된다 (256MB 초과만 금지)",
+      "256MB 이상이어야 한다",
+      "표준 스펙상 위반이다 (255MB까지만 허용)"
+    ],
+    "answer": 1,
+    "okMsg": "not exceed 256 = ≤ 256입니다.",
+    "explanationHtml": "not exceed 256 = ≤ 256입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "문법적으로 <strong>올바른</strong> 문장은?",
+    "choices": [
+      "Whereas copy the buffer, pass a pointer.",
+      "Instead of copying the buffer, pass a pointer.",
+      "Instead of copy the buffer, pass a pointer on every request.",
+      "At least copy the buffer, pass a pointer."
+    ],
+    "answer": 1,
+    "okMsg": "instead of 뒤에는 동명사(-ing)나 명사가 와야 합니다.",
+    "explanationHtml": "instead of 뒤에는 동명사(-ing)나 명사가 와야 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<code>more than 10</code>과 <code>at least 10</code>의 차이는?",
+    "choices": [
+      "차이가 없다",
+      "둘 다 10 이하를 뜻한다",
+      "전자는 10 불포함(11부터), 후자는 10 포함(10부터)",
+      "전자는 10 포함, 후자는 10 불포함"
+    ],
+    "answer": 2,
+    "okMsg": "more than(>10) vs at least(≥10)입니다.",
+    "explanationHtml": "more than(>10) vs at least(≥10)입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<code>The parser skips comments rather than failing.</code>의 해석은?",
+    "choices": [
+      "주석이 없으면 파서가 멈춘다",
+      "파서가 주석을 코드로 실행한다",
+      "파서는 실패하기보다는 주석을 건너뛴다",
+      "일반적으로 파서가 주석을 만나면 즉시 실패한다"
+    ],
+    "answer": 2,
+    "okMsg": "A rather than B 구조입니다.",
+    "explanationHtml": "A rather than B 구조입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "빈칸 ㄱ, ㄴ에 알맞은 것은?<br><blockquote><code>Latency stays ( ㄱ ) 20ms, ( ㄴ ) CPU stays under 50%.</code></blockquote>",
+    "choices": [
+      "ㄱ-whereas, ㄴ-up to",
+      "ㄱ-rather than, ㄴ-at least",
+      "ㄱ-up to, ㄴ-while",
+      "ㄱ-exceed, ㄴ-instead of"
+    ],
+    "answer": 2,
+    "okMsg": "상한 up to + 대조/병렬 while입니다.",
+    "explanationHtml": "상한 up to + 대조/병렬 while입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<code>Over 1000 requests failed.</code>가 뜻하는 최소 실패 정수 건수는?",
+    "choices": [
+      "1000건",
+      "1001건",
+      "999건",
+      "500건"
+    ],
+    "answer": 1,
+    "okMsg": "over 1000은 1000 초과(> 1000)입니다.",
+    "explanationHtml": "over 1000은 1000 초과(> 1000)입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "오류를 바르게 고친 것은?<br><blockquote><code>Instead of write to disk, buffer events in memory.</code></blockquote>",
+    "choices": [
+      "write를 writing으로 고친다",
+      "in memory를 on memory로 고친다",
+      "buffer를 buffering으로 고친다",
+      "Instead of를 Whereas로 고친다"
+    ],
+    "answer": 0,
+    "okMsg": "전치사 of 뒤에는 동명사 writing이 와야 합니다.",
+    "explanationHtml": "전치사 of 뒤에는 동명사 writing이 와야 합니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "규칙 <code>Reject if size exceeds 10MB, items are under 1, or retries are at least 5.</code>에 걸려 <strong>거절되는</strong> 요청은?",
+    "choices": [
+      "크기 10MB, 항목 1개, 재시도 4회",
+      "크기 10MB, 항목 10개, 재시도 4회",
+      "크기 10MB, 항목 2개, 재시도 5회",
+      "크기 9MB, 항목 5개, 재시도 0회"
+    ],
+    "answer": 2,
+    "okMsg": "retries are at least 5(≥5) 조건에 정확히 걸립니다.",
+    "explanationHtml": "retries are at least 5(≥5) 조건에 정확히 걸립니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "규칙 <code>Allow up to 60 req/min; block if over 60.</code>에서 분당 60건 요청은?",
+    "choices": [
+      "차단된다",
+      "허용된다 (up to 60 포함, over 60 불포함)",
+      "59건까지만 허용된다",
+      "무조건 503 에러가 난다"
+    ],
+    "answer": 1,
+    "okMsg": "up to 60(≤60)은 허용, over 60(>60)부터 차단입니다.",
+    "explanationHtml": "up to 60(≤60)은 허용, over 60(>60)부터 차단입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>While v1 buffered up to 4KB, v2 streams chunks rather than buffering.</code>의 핵심 변화는?",
+    "choices": [
+      "v1과 v2 모두 버퍼링을 금지한다",
+      "v2는 버퍼 크기를 4KB에서 8KB로 늘렸다",
+      "v2는 스트리밍 대신 4KB 버퍼링을 강제한다",
+      "v1은 최대 4KB까지 버퍼링했지만 v2는 버퍼링 대신 청크 스트리밍을 쓴다"
+    ],
+    "answer": 3,
+    "okMsg": "While 대조 + rather than 대체를 정확히 읽어야 합니다.",
+    "explanationHtml": "While 대조 + rather than 대체를 정확히 읽어야 합니다."
   }
 ];
   </script>

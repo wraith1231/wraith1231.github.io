@@ -75,7 +75,7 @@ assert np.isclose(np.linalg.norm(A - Ak, &#x27;fro&#x27;), np.sqrt(np.sum(s[k:]*
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제10화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -213,6 +213,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "Σ를 전치(n × m)하고 0이 아닌 특잇값 σᵢ만 1/σᵢ로 뒤집으며, 0은 0으로 유지합니다!",
     "explanationHtml": "이 유사역행렬 <code>A⁺</code>는 정방행렬이 아니거나 랭크가 부족한 선형시스템에서도 최소제곱 최적해를 제공합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>11 × 6</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(11×11), (11×6), (6×6)",
+      "(6×6), (11×6), (11×11)",
+      "(11×11), (6×11), (6×6)",
+      "(11×6), (6×6), (6×11)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 11×11, Σ는 11×6, Vᵀ는 6×6!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>6 × 11</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(6×6), (11×6), (11×11)",
+      "(6×11), (11×11), (11×6)",
+      "(6×6), (6×11), (11×11)",
+      "(11×11), (6×11), (6×6)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 6×6, Σ는 6×11, Vᵀ는 11×11!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>7 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(9×9), (7×9), (7×7)",
+      "(7×9), (9×9), (9×7)",
+      "(7×7), (7×9), (9×9)",
+      "(7×7), (9×7), (9×9)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 7×7, Σ는 7×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>12 × 5</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(12×12), (5×12), (5×5)",
+      "(12×12), (12×5), (5×5)",
+      "(12×5), (5×5), (5×12)",
+      "(5×5), (12×5), (12×12)"
+    ],
+    "answer": 1,
+    "okMsg": "U는 12×12, Σ는 12×5, Vᵀ는 5×5!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>3 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(3×9), (9×9), (9×3)",
+      "(3×3), (9×3), (9×9)",
+      "(9×9), (3×9), (3×3)",
+      "(3×3), (3×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 3×3, Σ는 3×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>9 × 4</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(9×9), (9×4), (4×4)",
+      "(9×9), (4×9), (4×4)",
+      "(9×4), (4×4), (4×9)",
+      "(4×4), (9×4), (9×9)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 9×9, Σ는 9×4, Vᵀ는 4×4!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>10 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(10×9), (9×9), (9×10)",
+      "(10×10), (9×10), (9×9)",
+      "(9×9), (10×9), (10×10)",
+      "(10×10), (10×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 10×10, Σ는 10×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>4 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(4×4), (4×9), (9×9)",
+      "(9×9), (4×9), (4×4)",
+      "(4×4), (9×4), (9×9)",
+      "(4×9), (9×9), (9×4)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 4×4, Σ는 4×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>7 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(7×7), (7×8), (8×8)",
+      "(7×8), (8×8), (8×7)",
+      "(7×7), (8×7), (8×8)",
+      "(8×8), (7×8), (7×7)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 7×7, Σ는 7×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(6×6), (3×6), (3×3)",
+      "(3×3), (6×3), (6×6)",
+      "(3×6), (6×6), (6×3)",
+      "(3×3), (3×6), (6×6)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 3×3, Σ는 3×6, Vᵀ는 6×6!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>4 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(8×8), (4×8), (4×4)",
+      "(4×8), (8×8), (8×4)",
+      "(4×4), (8×4), (8×8)",
+      "(4×4), (4×8), (8×8)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 4×4, Σ는 4×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>5 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(5×5), (9×5), (9×9)",
+      "(5×9), (9×9), (9×5)",
+      "(9×9), (5×9), (5×5)",
+      "(5×5), (5×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 5×5, Σ는 5×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>8 × 4</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(4×4), (8×4), (8×8)",
+      "(8×4), (4×4), (4×8)",
+      "(8×8), (8×4), (4×4)",
+      "(8×8), (4×8), (4×4)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 8×8, Σ는 8×4, Vᵀ는 4×4!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>11 × 7</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(11×7), (7×7), (7×11)",
+      "(7×7), (11×7), (11×11)",
+      "(11×11), (11×7), (7×7)",
+      "(11×11), (7×11), (7×7)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 11×11, Σ는 11×7, Vᵀ는 7×7!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>5 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(8×8), (5×8), (5×5)",
+      "(5×8), (8×8), (8×5)",
+      "(5×5), (5×8), (8×8)",
+      "(5×5), (8×5), (8×8)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 5×5, Σ는 5×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 3</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "10",
+      "9",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "AᵀA의 고윳값 = σ² = 3² = 9!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 9</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 9</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "81",
+      "82",
+      "18",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "AᵀA의 고윳값 = σ² = 9² = 81!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 81</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 10</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "20",
+      "10",
+      "100",
+      "101"
+    ],
+    "answer": 2,
+    "okMsg": "AᵀA의 고윳값 = σ² = 10² = 100!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 100</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 8</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "65",
+      "8",
+      "64"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 8² = 64!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 64</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 12</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "24",
+      "12",
+      "144",
+      "145"
+    ],
+    "answer": 2,
+    "okMsg": "AᵀA의 고윳값 = σ² = 12² = 144!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 144</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 4</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "4",
+      "17",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "AᵀA의 고윳값 = σ² = 4² = 16!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 16</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 7</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "7",
+      "50",
+      "14",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 7² = 49!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 49</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 6</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "6",
+      "36",
+      "37",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "AᵀA의 고윳값 = σ² = 6² = 36!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 36</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 11</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "11",
+      "22",
+      "122",
+      "121"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 11² = 121!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 121</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 5</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "20000",
+      "700",
+      "4000",
+      "705"
+    ],
+    "answer": 3,
+    "okMsg": "k(m + n + 1) = 5×(100 + 40 + 1) = 705개!",
+    "explanationHtml": "<code>U_k(100×5)</code>, <code>Σ_k(5개)</code>, <code>V_kᵀ(5×40)</code>를 합쳐 <code>705</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>50 × 80</code> 이미지 행렬을 상위 <code>k = 5</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "655",
+      "20000",
+      "650",
+      "4000"
+    ],
+    "answer": 0,
+    "okMsg": "k(m + n + 1) = 5×(50 + 80 + 1) = 655개!",
+    "explanationHtml": "<code>U_k(50×5)</code>, <code>Σ_k(5개)</code>, <code>V_kᵀ(5×80)</code>를 합쳐 <code>655</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>200 × 80</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "2810",
+      "2800",
+      "16000",
+      "160000"
+    ],
+    "answer": 0,
+    "okMsg": "k(m + n + 1) = 10×(200 + 80 + 1) = 2810개!",
+    "explanationHtml": "<code>U_k(200×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×80)</code>를 합쳐 <code>2810</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 2</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "4000",
+      "280",
+      "8000",
+      "282"
+    ],
+    "answer": 3,
+    "okMsg": "k(m + n + 1) = 2×(100 + 40 + 1) = 282개!",
+    "explanationHtml": "<code>U_k(100×2)</code>, <code>Σ_k(2개)</code>, <code>V_kᵀ(2×40)</code>를 합쳐 <code>282</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "40000",
+      "1410",
+      "1400",
+      "4000"
+    ],
+    "answer": 1,
+    "okMsg": "k(m + n + 1) = 10×(100 + 40 + 1) = 1410개!",
+    "explanationHtml": "<code>U_k(100×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×40)</code>를 합쳐 <code>1410</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>200 × 40</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "2400",
+      "80000",
+      "2410",
+      "8000"
+    ],
+    "answer": 2,
+    "okMsg": "k(m + n + 1) = 10×(200 + 40 + 1) = 2410개!",
+    "explanationHtml": "<code>U_k(200×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×40)</code>를 합쳐 <code>2410</code>개입니다."
   }
 ];
   </script>

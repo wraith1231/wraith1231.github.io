@@ -81,7 +81,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제12화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -134,7 +134,7 @@ window.QUIZ_POOL = [
     "stemHtml": "문자열로 들어온 HTTP 헤더를 분석해 키-값 구조로 변환하는 함수명으로 가장 자연스러운 것은?",
     "choices": [
       "parseHeader()",
-      "headerWork()",
+      "headerWork() (not applicable here)",
       "isHeader()",
       "headers()"
     ],
@@ -212,13 +212,273 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 네 가지 식별자 중 <strong>동료 개발자가 내부 구현을 열어 보지 않고도 의도와 반환 타입을 가장 정확히 예측할 수 있는</strong> 것은?",
     "choices": [
       "doCheck(a, b)",
-      "processData2(list)",
+      "processData2(list) (not applicable here)",
       "hasValidSignature(header)",
       "flag_tmp(x)"
     ],
     "answer": 2,
     "okMsg": "hasValidSignature(header)는 '헤더가 유효한 서명을 가졌는지(Boolean)'를 이름만으로 완벽히 드러냅니다!",
     "explanationHtml": "<code>has + 형용사 + 명사</code> 구조의 <code>hasValidSignature(header)</code>는 입력과 불리언 반환 의도가 명확히 드러나는 모범 네이밍입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "메모리에서 이미 로드된 사용자 ID를 바로 꺼내는 함수명으로 가장 알맞은 것은?",
+    "choices": [
+      "getUserId()",
+      "parseUserId()",
+      "fetchUserId()",
+      "isUserId()"
+    ],
+    "answer": 0,
+    "okMsg": "로컬 메모리 조회는 get~이 관례입니다.",
+    "explanationHtml": "로컬 메모리 조회는 get~이 관례입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "불리언(Boolean) 변수 접두사로 알맞지 않은 것은?",
+    "choices": [
+      "is",
+      "compute",
+      "has",
+      "should"
+    ],
+    "answer": 1,
+    "okMsg": "is/has/can/should가 불리언 접두사입니다.",
+    "explanationHtml": "is/has/can/should가 불리언 접두사입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "표준 약어 <code>req / res</code>의 원어 쌍은?",
+    "choices": [
+      "resolve / restore on every request",
+      "require / reset",
+      "request / response",
+      "read / return"
+    ],
+    "answer": 2,
+    "okMsg": "req=request, res=response입니다.",
+    "explanationHtml": "req=request, res=response입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "표준 약어 <code>cfg</code>의 원어는?",
+    "choices": [
+      "cache flag",
+      "code file",
+      "control graph in production",
+      "config (configuration)"
+    ],
+    "answer": 3,
+    "okMsg": "cfg는 config의 표준 약어입니다.",
+    "explanationHtml": "cfg는 config의 표준 약어입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "표준 약어 <code>prev / curr</code>의 원어 쌍은?",
+    "choices": [
+      "private / core",
+      "preview / curve",
+      "prevent / cursor by default",
+      "previous / current"
+    ],
+    "answer": 3,
+    "okMsg": "연결리스트·루프에서 prev=previous, curr=current입니다.",
+    "explanationHtml": "연결리스트·루프에서 prev=previous, curr=current입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "여러 개의 노드를 담는 배열 변수명으로 가장 알맞은 것은?",
+    "choices": [
+      "getNode",
+      "nodes",
+      "node",
+      "isNode"
+    ],
+    "answer": 1,
+    "okMsg": "컬렉션은 복수형(nodes)을 씁니다.",
+    "explanationHtml": "컬렉션은 복수형(nodes)을 씁니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "밀리초 단위 타임아웃 변수명으로 가장 명확한 것은?",
+    "choices": [
+      "t",
+      "flag_t",
+      "timeoutMs",
+      "time1"
+    ],
+    "answer": 2,
+    "okMsg": "단위(Ms)를 변수명 끝에 붙이면 단위 혼동을 막습니다.",
+    "explanationHtml": "단위(Ms)를 변수명 끝에 붙이면 단위 혼동을 막습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "해시값을 수학적으로 새로 계산하는 함수명으로 가장 자연스러운 것은?",
+    "choices": [
+      "hashList()",
+      "isHash()",
+      "getRemoteHash()",
+      "computeHash()"
+    ],
+    "answer": 3,
+    "okMsg": "연산 계산은 compute~ 또는 calculate~를 씁니다.",
+    "explanationHtml": "연산 계산은 compute~ 또는 calculate~를 씁니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "불리언 변수 <code>isNotEmpty</code>보다 권장되는 긍정형 이름은?",
+    "choices": [
+      "isNotBlank on every request",
+      "isEmpty (또는 hasItems)",
+      "notNoItems",
+      "flagEmpty2"
+    ],
+    "answer": 1,
+    "okMsg": "이중 부정을 막기 위해 긍정형을 씁니다.",
+    "explanationHtml": "이중 부정을 막기 위해 긍정형을 씁니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "표준 약어 <code>idx</code>의 원어는?",
+    "choices": [
+      "index",
+      "include",
+      "identity",
+      "identifier"
+    ],
+    "answer": 0,
+    "okMsg": "idx는 index의 표준 약어입니다.",
+    "explanationHtml": "idx는 index의 표준 약어입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>validateAndSaveAndEmail()</code> 같은 함수명이 나쁜 신호인 이유는?",
+    "choices": [
+      "함수명이 20자를 넘으면 컴파일 에러가 나기 때문이다",
+      "영어 문법상 And를 두 번 쓸 수 없기 때문이다",
+      "동사 원형으로 시작하지 않았기 때문이다",
+      "한 함수가 세 가지 책임을 떠안아 단일 책임 원칙을 어겼음을 드러낸다"
+    ],
+    "answer": 3,
+    "okMsg": "And가 반복되면 함수 분리가 필요하다는 신호입니다.",
+    "explanationHtml": "And가 반복되면 함수 분리가 필요하다는 신호입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>fetchConfig()</code>와 <code>getConfig()</code>의 실무 뉘앙스 차이는?",
+    "choices": [
+      "아무 차이가 없다",
+      "fetch는 네트워크/DB 원격 조회, get은 메모리 로컬 조회",
+      "fetch는 로컬, get은 원격",
+      "fetch는 삭제, get은 생성"
+    ],
+    "answer": 1,
+    "okMsg": "fetch는 지연·실패 가능성이 있는 원격 조회를 암시합니다.",
+    "explanationHtml": "fetch는 지연·실패 가능성이 있는 원격 조회를 암시합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 중 <strong>의도를 숨기는 나쁜 네이밍</strong>은?",
+    "choices": [
+      "proc_x(a, f1, f2)",
+      "parseHeader(rawBytes)",
+      "validateToken(token)",
+      "hasWriteScope(user)"
+    ],
+    "answer": 0,
+    "okMsg": "proc_x, f1, f2는 내부를 열기 전엔 전혀 알 수 없습니다.",
+    "explanationHtml": "proc_x, f1, f2는 내부를 열기 전엔 전혀 알 수 없습니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>if (!isNotValid)</code>를 긍정형 변수로 깔끔히 고친 것은?",
+    "choices": [
+      "if (isValid)",
+      "if (!flag1)",
+      "if (!isValid)",
+      "if (isInvalid)"
+    ],
+    "answer": 0,
+    "okMsg": "!isNotValid = isValid입니다.",
+    "explanationHtml": "!isNotValid = isValid입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "함수 <code>canRetry(attemptCount)</code>의 예상 반환 타입은?",
+    "choices": [
+      "boolean (참/거짓)",
+      "string",
+      "list",
+      "integer"
+    ],
+    "answer": 0,
+    "okMsg": "can~ 접두사는 불리언 반환을 암시합니다.",
+    "explanationHtml": "can~ 접두사는 불리언 반환을 암시합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "표준 약어 <code>auth / err / msg</code>의 원어 조합은?",
+    "choices": [
+      "author / erase / merge in production",
+      "audit / exit / memory",
+      "auto / early / mask",
+      "authentication / error / message"
+    ],
+    "answer": 3,
+    "okMsg": "auth, err, msg는 대표 표준 약어입니다.",
+    "explanationHtml": "auth, err, msg는 대표 표준 약어입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "시그니처 <code>User fetchUsers(id)</code>의 네이밍 모순은?",
+    "choices": [
+      "단일 User를 반환하면서 함수명은 복수 fetchUsers로 지어 오해를 부른다",
+      "fetch는 DB 조회에 쓸 수 없다",
+      "id는 예약어라 매개변수로 못 쓴다",
+      "User는 소문자로 써야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "단수 반환이면 fetchUser(id)로 맞춰야 합니다.",
+    "explanationHtml": "단수 반환이면 fetchUser(id)로 맞춰야 합니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "변수명 <code>delay = 5000</code>에서 발생할 수 있는 실무 버그와 해결 네이밍은?",
+    "choices": [
+      "delay는 불리언이므로 isDelay로 고친다",
+      "5000은 상수이므로 delayList로 고친다",
+      "초인지 밀리초인지 헷갈려 5000초 대기할 수 있으므로 delayMs로 단위를 명시한다",
+      "단어를 줄여 d로 고쳐야 안전하다"
+    ],
+    "answer": 2,
+    "okMsg": "단위를 변수명에 포함(delayMs)하면 단위 착각 버그를 막습니다.",
+    "explanationHtml": "단위를 변수명에 포함(delayMs)하면 단위 착각 버그를 막습니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 중 동료가 코드 내부를 보지 않고도 <strong>부수 효과·비용·반환형</strong>을 가장 잘 예측하는 함수명은?",
+    "choices": [
+      "fetchActiveUsersFromDb()",
+      "handleData() in production",
+      "doUsers()",
+      "get_u2()"
+    ],
+    "answer": 0,
+    "okMsg": "원격 조회(fetch), 대상(ActiveUsers), 출처(FromDb)가 명확합니다.",
+    "explanationHtml": "원격 조회(fetch), 대상(ActiveUsers), 출처(FromDb)가 명확합니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "<code>shouldEncryptPayload</code>와 <code>encryptPayload()</code>의 역할 구분은?",
+    "choices": [
+      "전자는 함수, 후자는 상수",
+      "둘 다 문자열을 반환하는 변수",
+      "전자는 암호화 여부를 뜻하는 불리언, 후자는 실제 암호화를 실행하는 함수",
+      "차이가 없다"
+    ],
+    "answer": 2,
+    "okMsg": "should~는 불리언 상태, 동사+명사는 실행 함수입니다.",
+    "explanationHtml": "should~는 불리언 상태, 동사+명사는 실행 함수입니다."
   }
 ];
   </script>

@@ -166,7 +166,7 @@ for p in (True, False):
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -316,6 +316,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "p는 x = y = 0, q는 x = y이므로 P ⊂ Q(진부분집합) → 충분조건!",
     "explanationHtml": "<code>p ⇔ x = 0 그리고 y = 0</code>이고 <code>q ⇔ (x - y)² = 0 ⇔ x = y</code>입니다. <code>p ⇒ q</code>는 참이지만 역은 반례 <code>(1, 1)</code>로 거짓이므로 충분조건이지만 필요조건은 아닙니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x = 2이면 x² = 4이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x² = 4이면 x = 2이다",
+      "p가 아니면 q도 아니다",
+      "q가 아니면 p도 아니다",
+      "x = 2이면 x² = 4이다"
+    ],
+    "answer": 0,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x² = 4이면 x = 2이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x² = 4이면 x = 2이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x = 3이면 x² = 9이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x = 3이면 x² = 9이다",
+      "q가 아니면 p도 아니다",
+      "p가 아니면 q도 아니다",
+      "x² = 9이면 x = 3이다"
+    ],
+    "answer": 3,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x² = 9이면 x = 3이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x² = 9이면 x = 3이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x > 5이면 x > 2이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "p가 아니면 q도 아니다",
+      "x > 5이면 x > 2이다",
+      "x > 2이면 x > 5이다",
+      "q가 아니면 p도 아니다"
+    ],
+    "answer": 2,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x > 2이면 x > 5이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x > 2이면 x > 5이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x가 6의 배수이면 x는 3의 배수이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x가 6의 배수이면 x는 3의 배수이다",
+      "x가 3의 배수이면 x는 6의 배수이다",
+      "p가 아니면 q도 아니다",
+      "q가 아니면 p도 아니다"
+    ],
+    "answer": 1,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 3의 배수이면 x는 6의 배수이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 3의 배수이면 x는 6의 배수이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x가 4의 배수이면 x는 짝수이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "q가 아니면 p도 아니다",
+      "x가 짝수이면 x는 4의 배수이다",
+      "p가 아니면 q도 아니다",
+      "x가 4의 배수이면 x는 짝수이다"
+    ],
+    "answer": 1,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 짝수이면 x는 4의 배수이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 짝수이면 x는 4의 배수이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x가 정사각형이면 x는 직사각형이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x가 직사각형이면 x는 정사각형이다",
+      "q가 아니면 p도 아니다",
+      "x가 정사각형이면 x는 직사각형이다",
+      "p가 아니면 q도 아니다"
+    ],
+    "answer": 0,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 직사각형이면 x는 정사각형이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x가 직사각형이면 x는 정사각형이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x < -3이면 x < 0이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x < 0이면 x < -3이다",
+      "q가 아니면 p도 아니다",
+      "x < -3이면 x < 0이다",
+      "p가 아니면 q도 아니다"
+    ],
+    "answer": 0,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x < 0이면 x < -3이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(x < 0이면 x < -3이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <em>“x = 0이면 xy = 0이다”</em>의 <strong>역(converse)</strong>으로 올바른 것은?",
+    "choices": [
+      "x = 0이면 xy = 0이다",
+      "p가 아니면 q도 아니다",
+      "xy = 0이면 x = 0이다",
+      "q가 아니면 p도 아니다"
+    ],
+    "answer": 2,
+    "okMsg": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(xy = 0이면 x = 0이다)입니다.",
+    "explanationHtml": "명제 p → q의 역은 가정과 결론을 바꾼 q → p(xy = 0이면 x = 0이다)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 9 → x² = 81</code>의 <strong>대우(contrapositive)</strong>는?",
+    "choices": [
+      "x ≠ 9 → x² ≠ 81",
+      "x² = 81 → x = 9",
+      "x = 9 → x² ≠ 81",
+      "x² ≠ 81 → x ≠ 9"
+    ],
+    "answer": 3,
+    "okMsg": "p → q의 대우는 ~q → ~p이므로 x² ≠ 81 → x ≠ 9입니다.",
+    "explanationHtml": "p → q의 대우는 ~q → ~p이므로 x² ≠ 81 → x ≠ 9입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 3 → x² = 9</code>의 <strong>대우(contrapositive)</strong>는?",
+    "choices": [
+      "x² = 9 → x = 3",
+      "x² ≠ 9 → x ≠ 3",
+      "x = 3 → x² ≠ 9",
+      "x ≠ 3 → x² ≠ 9"
+    ],
+    "answer": 1,
+    "okMsg": "p → q의 대우는 ~q → ~p이므로 x² ≠ 9 → x ≠ 3입니다.",
+    "explanationHtml": "p → q의 대우는 ~q → ~p이므로 x² ≠ 9 → x ≠ 3입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 12 → x² = 144</code>의 대우(contrapositive)로 옳은 것은?",
+    "choices": [
+      "x² = 144 → x = 12",
+      "x ≠ 12 → x² ≠ 144",
+      "x² ≠ 144 → x ≠ 12",
+      "x = 12 → x² ≠ 144"
+    ],
+    "answer": 2,
+    "okMsg": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 144 → x ≠ 12입니다.",
+    "explanationHtml": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 144 → x ≠ 12입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 6 → x² = 36</code>의 <strong>대우(contrapositive)</strong>는?",
+    "choices": [
+      "x ≠ 6 → x² ≠ 36",
+      "x = 6 → x² ≠ 36",
+      "x² ≠ 36 → x ≠ 6",
+      "x² = 36 → x = 6"
+    ],
+    "answer": 2,
+    "okMsg": "p → q의 대우는 ~q → ~p이므로 x² ≠ 36 → x ≠ 6입니다.",
+    "explanationHtml": "p → q의 대우는 ~q → ~p이므로 x² ≠ 36 → x ≠ 6입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 8 → x² = 64</code>의 대우(contrapositive)로 옳은 것은?",
+    "choices": [
+      "x = 8 → x² ≠ 64",
+      "x² ≠ 64 → x ≠ 8",
+      "x² = 64 → x = 8",
+      "x ≠ 8 → x² ≠ 64"
+    ],
+    "answer": 1,
+    "okMsg": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 64 → x ≠ 8입니다.",
+    "explanationHtml": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 64 → x ≠ 8입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 22 → x² = 484</code>의 대우(contrapositive)로 옳은 것은?",
+    "choices": [
+      "x² ≠ 484 → x ≠ 22",
+      "x² = 484 → x = 22",
+      "x ≠ 22 → x² ≠ 484",
+      "x = 22 → x² ≠ 484"
+    ],
+    "answer": 0,
+    "okMsg": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 484 → x ≠ 22입니다.",
+    "explanationHtml": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 484 → x ≠ 22입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "명제 <code>x = 7 → x² = 49</code>의 대우(contrapositive)로 옳은 것은?",
+    "choices": [
+      "x ≠ 7 → x² ≠ 49",
+      "x² ≠ 49 → x ≠ 7",
+      "x = 7 → x² ≠ 49",
+      "x² = 49 → x = 7"
+    ],
+    "answer": 1,
+    "okMsg": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 49 → x ≠ 7입니다.",
+    "explanationHtml": "대우는 결론과 가정을 모두 부정하고 바꾼 x² ≠ 49 → x ≠ 7입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 3</code>는 <code>x² = 9</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "필요조건 (충분조건은 아님)",
+      "필요충분조건",
+      "아무 조건도 아님",
+      "충분조건 (필요조건은 아님)"
+    ],
+    "answer": 3,
+    "okMsg": "x=3 ⇒ x²=9는 참이지만 역은 x=-3 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=3 ⇒ x²=9는 참이지만 역은 x=-3 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 5</code>는 <code>x² = 25</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "아무 조건도 아님",
+      "충분조건 (필요조건은 아님)",
+      "필요충분조건",
+      "필요조건 (충분조건은 아님)"
+    ],
+    "answer": 1,
+    "okMsg": "x=5 ⇒ x²=25는 참이지만 역은 x=-5 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=5 ⇒ x²=25는 참이지만 역은 x=-5 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 4</code>는 <code>x² = 16</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "필요조건 (충분조건은 아님)",
+      "충분조건 (필요조건은 아님)",
+      "아무 조건도 아님",
+      "필요충분조건"
+    ],
+    "answer": 1,
+    "okMsg": "x=4 ⇒ x²=16는 참이지만 역은 x=-4 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=4 ⇒ x²=16는 참이지만 역은 x=-4 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 7</code>는 <code>x² = 49</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "아무 조건도 아님",
+      "충분조건 (필요조건은 아님)",
+      "필요조건 (충분조건은 아님)",
+      "필요충분조건"
+    ],
+    "answer": 1,
+    "okMsg": "x=7 ⇒ x²=49는 참이지만 역은 x=-7 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=7 ⇒ x²=49는 참이지만 역은 x=-7 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "자연수 <code>x</code>에 대해 <code>x가 104의 배수</code>는 <code>x가 26의 배수</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "필요충분조건",
+      "충분조건 (필요조건은 아님)",
+      "아무 조건도 아님",
+      "필요조건 (충분조건은 아님)"
+    ],
+    "answer": 1,
+    "okMsg": "104의 배수는 항상 26의 배수이지만 역은 성립하지 않으므로 충분조건입니다.",
+    "explanationHtml": "104의 배수는 항상 26의 배수이지만 역은 성립하지 않으므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 8</code>는 <code>x² = 64</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "아무 조건도 아님",
+      "필요충분조건",
+      "충분조건 (필요조건은 아님)",
+      "필요조건 (충분조건은 아님)"
+    ],
+    "answer": 2,
+    "okMsg": "x=8 ⇒ x²=64는 참이지만 역은 x=-8 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=8 ⇒ x²=64는 참이지만 역은 x=-8 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "자연수 <code>x</code>에 대해 <code>x가 15의 배수</code>는 <code>x가 3의 배수</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "아무 조건도 아님",
+      "충분조건 (필요조건은 아님)",
+      "필요조건 (충분조건은 아님)",
+      "필요충분조건"
+    ],
+    "answer": 1,
+    "okMsg": "15의 배수는 항상 3의 배수이지만 역은 성립하지 않으므로 충분조건입니다.",
+    "explanationHtml": "15의 배수는 항상 3의 배수이지만 역은 성립하지 않으므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "자연수 <code>x</code>에 대해 <code>x가 130의 배수</code>는 <code>x가 26의 배수</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "충분조건 (필요조건은 아님)",
+      "필요충분조건",
+      "필요조건 (충분조건은 아님)",
+      "아무 조건도 아님"
+    ],
+    "answer": 0,
+    "okMsg": "130의 배수는 항상 26의 배수이지만 역은 성립하지 않으므로 충분조건입니다.",
+    "explanationHtml": "130의 배수는 항상 26의 배수이지만 역은 성립하지 않으므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>x = 9</code>는 <code>x² = 81</code>이기 위한 무슨 조건인가?",
+    "choices": [
+      "필요충분조건",
+      "아무 조건도 아님",
+      "필요조건 (충분조건은 아님)",
+      "충분조건 (필요조건은 아님)"
+    ],
+    "answer": 3,
+    "okMsg": "x=9 ⇒ x²=81는 참이지만 역은 x=-9 반례로 거짓이므로 충분조건입니다.",
+    "explanationHtml": "x=9 ⇒ x²=81는 참이지만 역은 x=-9 반례로 거짓이므로 충분조건입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 명제 <em>“|x - 3| &lt; k이면 0 &lt; x &lt; 6이다”</em>가 참이 되도록 하는 양의 정수 <code>k</code>의 최댓값은?",
+    "choices": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "a-k ≥ 0이고 a+k ≤ 6이므로 k ≤ 3, 최댓값은 3입니다.",
+    "explanationHtml": "a-k ≥ 0이고 a+k ≤ 6이므로 k ≤ 3, 최댓값은 3입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>|x - 2| ≤ 12</code>를 만족하는 정수 <code>x</code>의 개수는?",
+    "choices": [
+      "13",
+      "24",
+      "25",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "-10부터 14까지 정수는 2(12)+1 = 25개입니다.",
+    "explanationHtml": "-10부터 14까지 정수는 2(12)+1 = 25개입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 명제 <em>“|x - 6| &lt; k이면 0 &lt; x &lt; 12이다”</em>가 참이 되도록 하는 양의 정수 <code>k</code>의 최댓값은?",
+    "choices": [
+      "7",
+      "12",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "a-k ≥ 0이고 a+k ≤ 12이므로 k ≤ 6, 최댓값은 6입니다.",
+    "explanationHtml": "a-k ≥ 0이고 a+k ≤ 12이므로 k ≤ 6, 최댓값은 6입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 명제 <em>“|x - 5| &lt; k이면 0 &lt; x &lt; 10이다”</em>가 참이 되도록 하는 양의 정수 <code>k</code>의 최댓값은?",
+    "choices": [
+      "6",
+      "5",
+      "4",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "a-k ≥ 0이고 a+k ≤ 10이므로 k ≤ 5, 최댓값은 5입니다.",
+    "explanationHtml": "a-k ≥ 0이고 a+k ≤ 10이므로 k ≤ 5, 최댓값은 5입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 명제 <em>“|x - 2| &lt; k이면 0 &lt; x &lt; 4이다”</em>가 참이 되도록 하는 양의 정수 <code>k</code>의 최댓값은?",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "a-k ≥ 0이고 a+k ≤ 4이므로 k ≤ 2, 최댓값은 2입니다.",
+    "explanationHtml": "a-k ≥ 0이고 a+k ≤ 4이므로 k ≤ 2, 최댓값은 2입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "실수 <code>x</code>에 대해 <code>|x - 19| ≤ 12</code>를 만족하는 정수 <code>x</code>의 개수는?",
+    "choices": [
+      "26",
+      "13",
+      "24",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "7부터 31까지 정수는 2(12)+1 = 25개입니다.",
+    "explanationHtml": "7부터 31까지 정수는 2(12)+1 = 25개입니다."
   }
 ];
   </script>

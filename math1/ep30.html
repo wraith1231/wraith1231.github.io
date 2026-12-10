@@ -120,7 +120,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -270,6 +270,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "f(1) = 4이고 f'(1) = 5이므로 g'(4) = 1 / f'(1) = 1/5!",
     "explanationHtml": "<code>f(1) = 1 + 2 + 1 = 4</code>이므로 <code>g(4) = 1</code>입니다. 역함수 미분법으로 <code>g'(4) = 1 / f'(1) = 1 / (3·1² + 2) = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>4x² + 5y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-4/5",
+      "-(4x)/(5y)",
+      "-(5y)/(4x)",
+      "(4x)/(5y)"
+    ],
+    "answer": 1,
+    "okMsg": "24x + 25y(dy/dx) = 0이므로 dy/dx = -(4x)/(5y)입니다.",
+    "explanationHtml": "24x + 25y(dy/dx) = 0이므로 dy/dx = -(4x)/(5y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>4x² + 2y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(2y)/(4x)",
+      "-(4x)/(2y)",
+      "-4/2",
+      "(4x)/(2y)"
+    ],
+    "answer": 1,
+    "okMsg": "24x + 22y(dy/dx) = 0이므로 dy/dx = -(4x)/(2y)입니다.",
+    "explanationHtml": "24x + 22y(dy/dx) = 0이므로 dy/dx = -(4x)/(2y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>2x² + 3y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(2x)/(3y)",
+      "-2/3",
+      "-(3y)/(2x)",
+      "(2x)/(3y)"
+    ],
+    "answer": 0,
+    "okMsg": "22x + 23y(dy/dx) = 0이므로 dy/dx = -(2x)/(3y)입니다.",
+    "explanationHtml": "22x + 23y(dy/dx) = 0이므로 dy/dx = -(2x)/(3y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>5x² + 5y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(5y)/(5x)",
+      "-(5x)/(5y)",
+      "-5/5",
+      "(5x)/(5y)"
+    ],
+    "answer": 1,
+    "okMsg": "25x + 25y(dy/dx) = 0이므로 dy/dx = -(5x)/(5y)입니다.",
+    "explanationHtml": "25x + 25y(dy/dx) = 0이므로 dy/dx = -(5x)/(5y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>5x² + 1y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(1y)/(5x)",
+      "(5x)/(1y)",
+      "-(5x)/(1y)",
+      "-5/1"
+    ],
+    "answer": 2,
+    "okMsg": "25x + 21y(dy/dx) = 0이므로 dy/dx = -(5x)/(1y)입니다.",
+    "explanationHtml": "25x + 21y(dy/dx) = 0이므로 dy/dx = -(5x)/(1y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>3x² + 5y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-3/5",
+      "-(5y)/(3x)",
+      "-(3x)/(5y)",
+      "(3x)/(5y)"
+    ],
+    "answer": 2,
+    "okMsg": "23x + 25y(dy/dx) = 0이므로 dy/dx = -(3x)/(5y)입니다.",
+    "explanationHtml": "23x + 25y(dy/dx) = 0이므로 dy/dx = -(3x)/(5y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>1x² + 4y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-1/4",
+      "-(4y)/(1x)",
+      "-(1x)/(4y)",
+      "(1x)/(4y)"
+    ],
+    "answer": 2,
+    "okMsg": "21x + 24y(dy/dx) = 0이므로 dy/dx = -(1x)/(4y)입니다.",
+    "explanationHtml": "21x + 24y(dy/dx) = 0이므로 dy/dx = -(1x)/(4y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>5x² + 2y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(5x)/(2y)",
+      "-5/2",
+      "(5x)/(2y)",
+      "-(2y)/(5x)"
+    ],
+    "answer": 0,
+    "okMsg": "25x + 22y(dy/dx) = 0이므로 dy/dx = -(5x)/(2y)입니다.",
+    "explanationHtml": "25x + 22y(dy/dx) = 0이므로 dy/dx = -(5x)/(2y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "함수 <code>f(x) = 8x² + (-10)x + 3</code>의 <code>x = 6</code>에서의 미분계수 <code>f'(6)</code>는?",
+    "choices": [
+      "86",
+      "96",
+      "38",
+      "94"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 16x + (-10) → f'(6) = 86입니다.",
+    "explanationHtml": "f'(x) = 16x + (-10) → f'(6) = 86입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>2x² + 1y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(1y)/(2x)",
+      "(2x)/(1y)",
+      "-(2x)/(1y)",
+      "-2/1"
+    ],
+    "answer": 2,
+    "okMsg": "22x + 21y(dy/dx) = 0이므로 dy/dx = -(2x)/(1y)입니다.",
+    "explanationHtml": "22x + 21y(dy/dx) = 0이므로 dy/dx = -(2x)/(1y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "함수 <code>f(x) = 12x² + (12)x + 3</code>의 <code>x = 2</code>에서의 미분계수 <code>f'(2)</code>는?",
+    "choices": [
+      "36",
+      "48",
+      "60",
+      "72"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 24x + (12) → f'(2) = 60입니다.",
+    "explanationHtml": "f'(x) = 24x + (12) → f'(2) = 60입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "함수 <code>f(x) = 5x² + (-12)x + 3</code>의 <code>x = 8</code>에서의 미분계수 <code>f'(8)</code>는?",
+    "choices": [
+      "28",
+      "68",
+      "80",
+      "73"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 10x + (-12) → f'(8) = 68입니다.",
+    "explanationHtml": "f'(x) = 10x + (-12) → f'(8) = 68입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>2x² + 4y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(2x)/(4y)",
+      "-2/4",
+      "(2x)/(4y)",
+      "-(4y)/(2x)"
+    ],
+    "answer": 0,
+    "okMsg": "22x + 24y(dy/dx) = 0이므로 dy/dx = -(2x)/(4y)입니다.",
+    "explanationHtml": "22x + 24y(dy/dx) = 0이므로 dy/dx = -(2x)/(4y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "음함수 <code>1x² + 1y² = 10</code>에서 <code>dy/dx</code>는?",
+    "choices": [
+      "-(1y)/(1x)",
+      "(1x)/(1y)",
+      "-(1x)/(1y)",
+      "-1/1"
+    ],
+    "answer": 2,
+    "okMsg": "21x + 21y(dy/dx) = 0이므로 dy/dx = -(1x)/(1y)입니다.",
+    "explanationHtml": "21x + 21y(dy/dx) = 0이므로 dy/dx = -(1x)/(1y)입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "함수 <code>f(x) = 2x² + (4)x + 3</code>의 <code>x = 8</code>에서의 미분계수 <code>f'(8)</code>는?",
+    "choices": [
+      "38",
+      "20",
+      "32",
+      "36"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 4x + (4) → f'(8) = 36입니다.",
+    "explanationHtml": "f'(x) = 4x + (4) → f'(8) = 36입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 5</code> 위의 점 <code>(2, 1)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "1/2",
+      "-2",
+      "-1/2",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -2/1 = -2입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -2/1 = -2입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 13</code> 위의 점 <code>(3, 2)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "2/3",
+      "3/2",
+      "-3/2",
+      "-2/3"
+    ],
+    "answer": 2,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/2 = -3/2입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/2 = -3/2입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 8</code> 위의 점 <code>(2, 2)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-1",
+      "1",
+      "0",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -2/2 = -1입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -2/2 = -1입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 17</code> 위의 점 <code>(4, 1)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-1/4",
+      "-4",
+      "1/4",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/1 = -4입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/1 = -4입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>f(x) = 7x<sup>3</sup></code>의 도함수에 <code>x = 1</code>을 대입한 <code>f'(1)</code>는?",
+    "choices": [
+      "28",
+      "7",
+      "22",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 21x^2 → f'(1) = 21입니다.",
+    "explanationHtml": "f'(x) = 21x^2 → f'(1) = 21입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 20</code> 위의 점 <code>(4, 2)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-1/2",
+      "1/2",
+      "-2",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/2 = -2입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/2 = -2입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 25</code> 위의 점 <code>(4, 3)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-3/4",
+      "3/4",
+      "4/3",
+      "-4/3"
+    ],
+    "answer": 3,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/3 = -4/3입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -4/3 = -4/3입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 18</code> 위의 점 <code>(3, 3)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-1",
+      "0",
+      "-2",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/3 = -1입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/3 = -1입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "원 <code>x² + y² = 10</code> 위의 점 <code>(3, 1)</code>에서 접선의 기울기 <code>dy/dx</code>는?",
+    "choices": [
+      "-3",
+      "-1/3",
+      "1/3",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/1 = -3입니다.",
+    "explanationHtml": "2x + 2y(dy/dx) = 0이므로 dy/dx = -3/1 = -3입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "로그 미분법을 이용해 <code>y = x<sup>2x</sup></code>의 <code>x = 1</code>에서의 미분계수 <code>y'(1)</code>을 구하면?",
+    "choices": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "ln y = 2x ln x를 미분하면 y'/y = 2(ln x + 1), x=1에서 y=1이므로 y'(1) = 2입니다.",
+    "explanationHtml": "ln y = 2x ln x를 미분하면 y'/y = 2(ln x + 1), x=1에서 y=1이므로 y'(1) = 2입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "로그 미분법을 이용해 <code>y = x<sup>5x</sup></code>의 <code>x = 1</code>에서의 미분계수 <code>y'(1)</code>을 구하면?",
+    "choices": [
+      "0",
+      "5",
+      "1",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "ln y = 5x ln x를 미분하면 y'/y = 5(ln x + 1), x=1에서 y=1이므로 y'(1) = 5입니다.",
+    "explanationHtml": "ln y = 5x ln x를 미분하면 y'/y = 5(ln x + 1), x=1에서 y=1이므로 y'(1) = 5입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "로그 미분법을 이용해 <code>y = x<sup>4x</sup></code>의 <code>x = 1</code>에서의 미분계수 <code>y'(1)</code>을 구하면?",
+    "choices": [
+      "0",
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "ln y = 4x ln x를 미분하면 y'/y = 4(ln x + 1), x=1에서 y=1이므로 y'(1) = 4입니다.",
+    "explanationHtml": "ln y = 4x ln x를 미분하면 y'/y = 4(ln x + 1), x=1에서 y=1이므로 y'(1) = 4입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "로그 미분법을 이용해 <code>y = x<sup>3x</sup></code>의 <code>x = 1</code>에서의 미분계수 <code>y'(1)</code>을 구하면?",
+    "choices": [
+      "3",
+      "4",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "ln y = 3x ln x를 미분하면 y'/y = 3(ln x + 1), x=1에서 y=1이므로 y'(1) = 3입니다.",
+    "explanationHtml": "ln y = 3x ln x를 미분하면 y'/y = 3(ln x + 1), x=1에서 y=1이므로 y'(1) = 3입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "합성함수 <code>f(x) = (8x + 7)²</code>의 미분계수 <code>f'(6)</code>는?",
+    "choices": [
+      "110",
+      "440",
+      "880",
+      "888"
+    ],
+    "answer": 2,
+    "okMsg": "연쇄법칙 2(8x+7)·8에 x=6 대입 → 880입니다.",
+    "explanationHtml": "연쇄법칙 2(8x+7)·8에 x=6 대입 → 880입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "합성함수 <code>f(x) = (6x + 8)²</code>의 미분계수 <code>f'(5)</code>는?",
+    "choices": [
+      "462",
+      "456",
+      "76",
+      "228"
+    ],
+    "answer": 1,
+    "okMsg": "연쇄법칙 2(6x+8)·6에 x=5 대입 → 456입니다.",
+    "explanationHtml": "연쇄법칙 2(6x+8)·6에 x=5 대입 → 456입니다."
   }
 ];
   </script>

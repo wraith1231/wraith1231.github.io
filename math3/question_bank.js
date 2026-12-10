@@ -130,6 +130,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>3 × 5</code> 행렬의 피벗 개수는 최대 3개이므로 자유 변수가 최소 <code>5 - 3 = 2</code>개 존재합니다. 따라서 0이 아닌 해가 무한히 많이 존재합니다."
   },
   {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>6</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>4</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "2개",
+      "4개",
+      "6개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 6 - 피벗 4 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>4</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>6</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "2개",
+      "6개",
+      "5개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 6 - 피벗 2 = 4개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>4</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>10</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "10개",
+      "12개",
+      "2개"
+    ],
+    "answer": 3,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 10 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>10</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>4</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "1개",
+      "3개",
+      "2개"
+    ],
+    "answer": 3,
+    "okMsg": "자유 변수 = 전체 미지수 4 - 피벗 2 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>15</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>13</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "15개",
+      "2개",
+      "13개",
+      "3개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 15 - 피벗 13 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>13</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>13</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "11개",
+      "13개",
+      "2개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 13 - 피벗 2 = 11개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>11</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>15</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>10</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "5개",
+      "15개",
+      "10개",
+      "6개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 15 - 피벗 10 = 5개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>10</code>개), 나머지 <code>5</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>13</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>11</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "2개",
+      "11개",
+      "3개",
+      "13개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 13 - 피벗 11 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>11</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>9</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>8</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "8개",
+      "9개",
+      "1개",
+      "2개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 9 - 피벗 8 = 1개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>8</code>개), 나머지 <code>1</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>5</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "7개",
+      "8개",
+      "5개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 5 = 7개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>5</code>개), 나머지 <code>7</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "10개",
+      "2개",
+      "11개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 2 = 10개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>10</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>5</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>3</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "5개",
+      "2개",
+      "1개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 5 - 피벗 3 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>3</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>5</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>4</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "1개",
+      "2개",
+      "5개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 5 - 피벗 4 = 1개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>4</code>개), 나머지 <code>1</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>6</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "7개",
+      "6개",
+      "5개",
+      "12개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 6 = 6개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>6</code>개), 나머지 <code>6</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>8</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "5개",
+      "12개",
+      "4개",
+      "8개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 8 = 4개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>8</code>개), 나머지 <code>4</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-2, 5)</code>이고 동차해가 <code>λ(1, -4)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(2, -7)",
+      "(1, -7)",
+      "(-5, 17)",
+      "(-5, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "x_p + 3x_h = (-2, 5) + 3(1, -4) = (1, -7)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(1, -7)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (0, 1)</code>이고 동차해가 <code>λ(1, -2)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(4, -5)",
+      "(3, -5)",
+      "(-3, 7)",
+      "(1, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "x_p + 3x_h = (0, 1) + 3(1, -2) = (3, -5)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(3, -5)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (3, 3)</code>이고 동차해가 <code>λ(3, 2)</code>일 때, <code>λ = 2</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(9, 8)",
+      "(10, 7)",
+      "(9, 7)",
+      "(-3, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 2x_h = (3, 3) + 2(3, 2) = (9, 7)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 2</code>을 대입하면 <code>(9, 7)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-3, -3)</code>이고 동차해가 <code>λ(3, 1)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-12, -6)",
+      "(7, 0)",
+      "(6, 0)",
+      "(-6, -8)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-3, -3) + 3(3, 1) = (6, 0)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(6, 0)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-4, 2)</code>이고 동차해가 <code>λ(3, 3)</code>일 때, <code>λ = 2</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-10, -4)",
+      "(3, 8)",
+      "(2, 8)",
+      "(-5, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 2x_h = (-4, 2) + 2(3, 3) = (2, 8)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 2</code>을 대입하면 <code>(2, 8)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-3, 5)</code>이고 동차해가 <code>λ(3, -2)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(7, -1)",
+      "(-6, 13)",
+      "(6, -1)",
+      "(-12, 11)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-3, 5) + 3(3, -2) = (6, -1)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(6, -1)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (0, 3)</code>이고 동차해가 <code>λ(4, 3)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-12, -6)",
+      "(4, 12)",
+      "(12, 12)",
+      "(13, 12)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (0, 3) + 3(4, 3) = (12, 12)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(12, 12)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (5, 1)</code>이고 동차해가 <code>λ(5, 5)</code>일 때, <code>λ = 4</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(25, 9)",
+      "(-15, -19)",
+      "(26, 21)",
+      "(25, 21)"
+    ],
+    "answer": 3,
+    "okMsg": "x_p + 4x_h = (5, 1) + 4(5, 5) = (25, 21)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 4</code>을 대입하면 <code>(25, 21)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-1, 4)</code>이고 동차해가 <code>λ(2, -3)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-1, 9)",
+      "(6, -5)",
+      "(5, -5)",
+      "(-7, 13)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-1, 4) + 3(2, -3) = (5, -5)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(5, -5)</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>5x + 2y = 9</code>, <code>15x + ky = 27</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "6",
+      "-6",
+      "7",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "둘째 식이 첫째 식의 3배가 되어야 하므로 k = 2×3 = 6!",
+    "explanationHtml": "소거 시 <code>(k - 6)y = 0</code>이 되어 <code>k = 6</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>5x + 1y = 8</code>, <code>25x + ky = 40</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "6",
+      "-5",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "둘째 식이 첫째 식의 5배가 되어야 하므로 k = 1×5 = 5!",
+    "explanationHtml": "소거 시 <code>(k - 5)y = 0</code>이 되어 <code>k = 5</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>3x + 6y = 4</code>, <code>12x + ky = 16</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "23",
+      "24",
+      "-24",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 4배가 되어야 하므로 k = 6×4 = 24!",
+    "explanationHtml": "소거 시 <code>(k - 24)y = 0</code>이 되어 <code>k = 24</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>6x + 3y = 6</code>, <code>18x + ky = 18</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "9",
+      "8",
+      "-9"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 3배가 되어야 하므로 k = 3×3 = 9!",
+    "explanationHtml": "소거 시 <code>(k - 9)y = 0</code>이 되어 <code>k = 9</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>6x + 6y = 9</code>, <code>30x + ky = 45</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "31",
+      "29",
+      "-30",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "둘째 식이 첫째 식의 5배가 되어야 하므로 k = 6×5 = 30!",
+    "explanationHtml": "소거 시 <code>(k - 30)y = 0</code>이 되어 <code>k = 30</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>3x + 6y = 9</code>, <code>6x + ky = 18</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "11",
+      "12",
+      "-12",
+      "13"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 2배가 되어야 하므로 k = 6×2 = 12!",
+    "explanationHtml": "소거 시 <code>(k - 12)y = 0</code>이 되어 <code>k = 12</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
     "source": "EP.02 하",
     "stemHtml": "벡터 집합 <code>{v₁, v₂, …, vₖ}</code>가 <strong>선형독립(Linearly Independent)</strong>이기 위한 정확한 정의는?",
     "choices": [
@@ -258,6 +648,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "rank(A·B) ≤ min(rank(A), rank(B)) = min(2, 1) = 1!",
     "explanationHtml": "행렬 곱 <code>A·B</code>의 열공간은 <code>A</code>에 의해 변환된 <code>B</code>의 열공간이므로 차원이 <code>rank(B)</code>보다 커질 수 없고 <code>rank(A)</code>보다도 커질 수 없습니다. 따라서 최댓값은 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>6 × 10</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 5</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "5",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 10 → nullity = 10 - 5 = 5!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>10 - 5 = 5</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>10 × 6</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 4</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 6 → nullity = 6 - 4 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>6 - 4 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>9 × 4</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 4</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "5",
+      "2",
+      "0",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 4 → nullity = 4 - 4 = 0!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>4 - 4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 13</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "3",
+      "13",
+      "0",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 13 → nullity = 13 - 3 = 10!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>13 - 3 = 10</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 4</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "0",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 4 → nullity = 4 - 3 = 1!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>4 - 3 = 1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>9 × 7</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 6</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "6",
+      "7",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 7 → nullity = 7 - 6 = 1!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>7 - 6 = 1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>6 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 5</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 5 = 0!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 5 = 0</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 10</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "7",
+      "2",
+      "3",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 10 → nullity = 10 - 3 = 7!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>10 - 3 = 7</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>12 × 13</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 11</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "13",
+      "1",
+      "2",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 13 → nullity = 13 - 11 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>13 - 11 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 3 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 3 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "2",
+      "5",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 3 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 3 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>7 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 1</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "6",
+      "1",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 1 = 4!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 1 = 4</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>11 × 11</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 8</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "4",
+      "3",
+      "11",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 11 → nullity = 11 - 8 = 3!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>11 - 8 = 3</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 14</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 2</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "14",
+      "3",
+      "2",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 14 → nullity = 14 - 2 = 12!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>14 - 2 = 12</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 7</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 2</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "5",
+      "1",
+      "7",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 7 → nullity = 7 - 2 = 5!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>7 - 2 = 5</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(3, 1)</code>와 <code>(12, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "4",
+      "-4",
+      "5",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(12, k) = 4·(3, 1)이므로 k = 4!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 1×4 = 4</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(6, 2)</code>와 <code>(30, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "30",
+      "-10",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "(30, k) = 5·(6, 2)이므로 k = 10!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 2×5 = 10</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(1, 6)</code>와 <code>(3, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "19",
+      "18",
+      "-18",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "(3, k) = 3·(1, 6)이므로 k = 18!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×3 = 18</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(1, 5)</code>와 <code>(5, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "25",
+      "-25",
+      "26",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "(5, k) = 5·(1, 5)이므로 k = 25!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 5×5 = 25</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(2, 2)</code>와 <code>(6, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "7",
+      "5",
+      "-6",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "(6, k) = 3·(2, 2)이므로 k = 6!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 2×3 = 6</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(5, 4)</code>와 <code>(15, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "-12",
+      "15",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "(15, k) = 3·(5, 4)이므로 k = 12!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 4×3 = 12</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(2, 3)</code>와 <code>(6, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "6",
+      "9",
+      "-9"
+    ],
+    "answer": 2,
+    "okMsg": "(6, k) = 3·(2, 3)이므로 k = 9!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 3×3 = 9</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(3, 6)</code>와 <code>(12, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "24",
+      "-24",
+      "12",
+      "25"
+    ],
+    "answer": 0,
+    "okMsg": "(12, k) = 4·(3, 6)이므로 k = 24!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×4 = 24</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(6, 6)</code>와 <code>(18, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "18",
+      "-18",
+      "19",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "(18, k) = 3·(6, 6)이므로 k = 18!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×3 = 18</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[3, 2, 1], [0, 5, 2], [0, 0, 7]]</code>에서 대각성분이 <code>(3, 5, 7)</code>이고 행 소거 후 영행이 <code>0</code>개일 때 랭크는?",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "영이 아닌 피벗 행 개수 = 3!",
+    "explanationHtml": "영행이 <code>0</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[2, 1, 2], [0, 3, 1], [0, 0, 0]]</code>에서 대각성분이 <code>(2, 3, 0)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "3",
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[1, 1, 4], [0, 0, 1], [0, 0, 0]]</code>에서 대각성분이 <code>(1, 0, 0)</code>이고 행 소거 후 영행이 <code>2</code>개일 때 랭크는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "영이 아닌 피벗 행 개수 = 1!",
+    "explanationHtml": "영행이 <code>2</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[0, 5, 2], [0, 4, 5], [0, 0, 5]]</code>에서 대각성분이 <code>(0, 4, 5)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[2, 4, 4], [0, 3, 4], [0, 0, 0]]</code>에서 대각성분이 <code>(2, 3, 0)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "0",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[1, 4, 3], [0, 0, 4], [0, 0, 0]]</code>에서 대각성분이 <code>(1, 0, 0)</code>이고 행 소거 후 영행이 <code>2</code>개일 때 랭크는?",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "영이 아닌 피벗 행 개수 = 1!",
+    "explanationHtml": "영행이 <code>2</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>1</code>입니다."
   },
   {
     "source": "EP.03 하",
@@ -390,6 +1170,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "동차방정식 <code>x + y + z = 0</code>의 해 공간 <code>U</code>는 2차원 평면이고, 특수해 <code>x₀ = (3, 0, 0)</code>만큼 평행이동한 2차원 아핀공간(평면)입니다."
   },
   {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-1, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 0)",
+      "(0, -2)",
+      "(-1, -1) ± 1",
+      "(-1, -1)"
+    ],
+    "answer": 3,
+    "okMsg": "-1(1,1) + 0(1,-1) = (-1, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-1(1,1) + 0(1,-1) = (-1, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, -2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-2, -6)",
+      "(-6, -2)",
+      "(-4, -2)",
+      "(-5, -3)"
+    ],
+    "answer": 1,
+    "okMsg": "-4(1,1) + -2(1,-1) = (-6, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + -2(1,-1) = (-6, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(3, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(3, 4)",
+      "(4, 2)",
+      "(3, 0)",
+      "(3, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "3(1,1) + 0(1,-1) = (3, 3)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>3(1,1) + 0(1,-1) = (3, 3)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(3, 4)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(8, -2)",
+      "(-1, 7)",
+      "(3, 4)",
+      "(7, -1)"
+    ],
+    "answer": 3,
+    "okMsg": "3(1,1) + 4(1,-1) = (7, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>3(1,1) + 4(1,-1) = (7, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-3, -2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, -5)",
+      "(-5, -1)",
+      "(-3, -2)",
+      "(-4, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "-3(1,1) + -2(1,-1) = (-5, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-3(1,1) + -2(1,-1) = (-5, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-2, 1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(0, -4)",
+      "(-1, -3)",
+      "(-2, 1)",
+      "(-3, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "-2(1,1) + 1(1,-1) = (-1, -3)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-2(1,1) + 1(1,-1) = (-1, -3)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 3)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(5, -3)",
+      "(-2, 4)",
+      "(1, 3)",
+      "(4, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "1(1,1) + 3(1,-1) = (4, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 3(1,-1) = (4, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-1, 1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-2, 0)",
+      "(1, -3)",
+      "(0, -2)",
+      "(-1, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "-1(1,1) + 1(1,-1) = (0, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-1(1,1) + 1(1,-1) = (0, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(4, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(4, 0)",
+      "(4, 4)",
+      "(5, 3)",
+      "(4, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "4(1,1) + 0(1,-1) = (4, 4)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>4(1,1) + 0(1,-1) = (4, 4)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(1, 2)",
+      "(1, 0)",
+      "(1, 1)",
+      "(2, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "1(1,1) + 0(1,-1) = (1, 1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 0(1,-1) = (1, 1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 3)",
+      "(1, 2)",
+      "(3, -1)",
+      "(4, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "1(1,1) + 2(1,-1) = (3, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 2(1,-1) = (3, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, 2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-4, 2)",
+      "(-2, -6)",
+      "(-6, -2)",
+      "(-1, -7)"
+    ],
+    "answer": 1,
+    "okMsg": "-4(1,1) + 2(1,-1) = (-2, -6)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + 2(1,-1) = (-2, -6)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(0, -4)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(4, -4)",
+      "(-3, 3)",
+      "(-4, 4)",
+      "(0, -4)"
+    ],
+    "answer": 2,
+    "okMsg": "0(1,1) + -4(1,-1) = (-4, 4)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>0(1,1) + -4(1,-1) = (-4, 4)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(0, -1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 1)",
+      "(0, 0)",
+      "(0, -1)",
+      "(1, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "0(1,1) + -1(1,-1) = (-1, 1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>0(1,1) + -1(1,-1) = (-1, 1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, -3)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-4, -3)",
+      "(-1, -7)",
+      "(-7, -1)",
+      "(-6, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "-4(1,1) + -3(1,-1) = (-7, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + -3(1,-1) = (-7, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (6, -2)</code>, <code>y = (8, 0)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(7, -1)",
+      "(14, -2)",
+      "(-2, -2)",
+      "(8, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "((6+8)/2, (-2+0)/2) = (7, -1)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(7, -1)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-4, -2)</code>, <code>y = (8, -6)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-12, 4)",
+      "(3, -4)",
+      "(4, -8)",
+      "(2, -4)"
+    ],
+    "answer": 3,
+    "okMsg": "((-4+8)/2, (-2+-6)/2) = (2, -4)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(2, -4)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (4, 6)</code>, <code>y = (-4, -2)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(0, 4)",
+      "(1, 2)",
+      "(8, 8)",
+      "(0, 2)"
+    ],
+    "answer": 3,
+    "okMsg": "((4+-4)/2, (6+-2)/2) = (0, 2)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(0, 2)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (2, 4)</code>, <code>y = (-6, -8)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-2, -2)",
+      "(-4, -4)",
+      "(8, 12)",
+      "(-1, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "((2+-6)/2, (4+-8)/2) = (-2, -2)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-2, -2)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (8, 2)</code>, <code>y = (-2, 4)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(10, -2)",
+      "(3, 3)",
+      "(4, 3)",
+      "(6, 6)"
+    ],
+    "answer": 1,
+    "okMsg": "((8+-2)/2, (2+4)/2) = (3, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(3, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-6, -4)</code>, <code>y = (-8, -8)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-14, -12)",
+      "(2, 4)",
+      "(-6, -6)",
+      "(-7, -6)"
+    ],
+    "answer": 3,
+    "okMsg": "((-6+-8)/2, (-4+-8)/2) = (-7, -6)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-7, -6)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (8, 8)</code>, <code>y = (6, -2)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(7, 3)",
+      "(14, 6)",
+      "(8, 3)",
+      "(2, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "((8+6)/2, (8+-2)/2) = (7, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(7, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (0, -6)</code>, <code>y = (2, -6)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(1, -6)",
+      "(2, -6)",
+      "(-2, 0)",
+      "(2, -12)"
+    ],
+    "answer": 0,
+    "okMsg": "((0+2)/2, (-6+-6)/2) = (1, -6)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(1, -6)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-4, 2)</code>, <code>y = (2, 4)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-1, 3)",
+      "(-6, -2)",
+      "(0, 3)",
+      "(-2, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "((-4+2)/2, (2+4)/2) = (-1, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-1, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[8, 1], [0, 7]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "16",
+      "15",
+      "1",
+      "56"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 8 + (7) = 15!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 15</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[-3, 0], [1, 1]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-3",
+      "-4",
+      "-1",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = -3 + (1) = -2!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = -2</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[2, 0], [3, 8]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "11",
+      "10",
+      "16",
+      "-6"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 2 + (8) = 10!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 10</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[-3, 4], [-4, 8]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-11",
+      "6",
+      "5",
+      "-8"
+    ],
+    "answer": 2,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = -3 + (8) = 5!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 5</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[4, -3], [-4, -5]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-32",
+      "-1",
+      "0",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 4 + (-5) = -1!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = -1</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[7, -4], [1, 4]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "32",
+      "11",
+      "12",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 7 + (4) = 11!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 11</code>입니다."
+  },
+  {
     "source": "EP.04 하",
     "stemHtml": "벡터 <code>x = (3, -4)</code>의 맨해튼 노름(<code>L₁</code> 노름) <code>‖x‖₁</code>과 유클리드 노름(<code>L₂</code> 노름) <code>‖x‖₂</code>는 각각?",
     "choices": [
@@ -518,6 +1688,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "xᵀAx = (x₁ + kx₂)² + (4 - k²)x₂² > 0이려면 4 - k² > 0 → -2 < k < 2!",
     "explanationHtml": "실베스터 판정법(또는 완전제곱)에 의해 <code>a₁₁ = 1 &gt; 0</code>이고 행렬식 <code>det(A) = 4 - k² &gt; 0</code>이어야 하므로 <code>-2 &lt; k &lt; 2</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-5, -1, -2)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "8",
+      "5",
+      "-8",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "|-5| + |-1| + |-2| = 8!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-4, 8, 4)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "8",
+      "15",
+      "17",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "|-4| + |8| + |4| = 16!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (7, 0, -5)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "7",
+      "13",
+      "2",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "|7| + |0| + |-5| = 12!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (5, -1, -5)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "5",
+      "12",
+      "11",
+      "-1"
+    ],
+    "answer": 2,
+    "okMsg": "|5| + |-1| + |-5| = 11!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>11</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (3, 6, 3)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "14",
+      "13",
+      "6",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "|3| + |6| + |3| = 12!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-5, -3, 8)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "8",
+      "16",
+      "0",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "|-5| + |-3| + |8| = 16!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (4, -4, 2)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "10",
+      "4",
+      "11",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "|4| + |-4| + |2| = 10!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-1, 4, 8)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "8",
+      "14",
+      "11",
+      "13"
+    ],
+    "answer": 3,
+    "okMsg": "|-1| + |4| + |8| = 13!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-6, 3, 4)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "13",
+      "14",
+      "6",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "|-6| + |3| + |4| = 13!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-4, -1, -1)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "-6",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "|-4| + |-1| + |-1| = 6!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-4, 2, -5)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "11",
+      "5",
+      "12",
+      "-7"
+    ],
+    "answer": 0,
+    "okMsg": "|-4| + |2| + |-5| = 11!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>11</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (3, 5, -5)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "5",
+      "3",
+      "14",
+      "13"
+    ],
+    "answer": 3,
+    "okMsg": "|3| + |5| + |-5| = 13!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (0, -6, -5)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "-11",
+      "12",
+      "11",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "|0| + |-6| + |-5| = 11!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>11</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (-1, 7, 4)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "12",
+      "7",
+      "13",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "|-1| + |7| + |4| = 12!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "벡터 <code>v = (6, 2, 8)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "8",
+      "18",
+      "17",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "|6| + |2| + |8| = 16!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(3, 2)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-1, -2)ᵀ</code>, <code>y = (0, -3)ᵀ</code>의 값은?",
+    "choices": [
+      "10",
+      "12",
+      "6",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "3·(-1)(0) + 2·(-2)(-3) = 12!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>0 + 12 = 12</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(5, 5)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (2, 1)ᵀ</code>, <code>y = (5, 1)ᵀ</code>의 값은?",
+    "choices": [
+      "11",
+      "55",
+      "50",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "5·(2)(5) + 5·(1)(1) = 55!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>50 + 5 = 55</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(4, 5)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-3, 4)ᵀ</code>, <code>y = (1, -4)ᵀ</code>의 값은?",
+    "choices": [
+      "-92",
+      "-19",
+      "-88",
+      "-97"
+    ],
+    "answer": 0,
+    "okMsg": "4·(-3)(1) + 5·(4)(-4) = -92!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>-12 + -80 = -92</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(4, 4)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-1, 5)ᵀ</code>, <code>y = (-3, -3)ᵀ</code>의 값은?",
+    "choices": [
+      "-52",
+      "-48",
+      "-12",
+      "-44"
+    ],
+    "answer": 1,
+    "okMsg": "4·(-1)(-3) + 4·(5)(-3) = -48!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>12 + -60 = -48</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(4, 2)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (2, -2)ᵀ</code>, <code>y = (4, -3)ᵀ</code>의 값은?",
+    "choices": [
+      "42",
+      "14",
+      "48",
+      "44"
+    ],
+    "answer": 3,
+    "okMsg": "4·(2)(4) + 2·(-2)(-3) = 44!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>32 + 12 = 44</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(1, 1)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (5, 3)ᵀ</code>, <code>y = (2, -4)ᵀ</code>의 값은?",
+    "choices": [
+      "-2",
+      "0",
+      "-1",
+      "-3"
+    ],
+    "answer": 0,
+    "okMsg": "1·(5)(2) + 1·(3)(-4) = -2!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>10 + -12 = -2</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(3, 3)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-4, 4)ᵀ</code>, <code>y = (3, -2)ᵀ</code>의 값은?",
+    "choices": [
+      "-63",
+      "-57",
+      "-60",
+      "-20"
+    ],
+    "answer": 2,
+    "okMsg": "3·(-4)(3) + 3·(4)(-2) = -60!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>-36 + -24 = -60</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(3, 4)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (3, 2)ᵀ</code>, <code>y = (5, -1)ᵀ</code>의 값은?",
+    "choices": [
+      "13",
+      "33",
+      "40",
+      "37"
+    ],
+    "answer": 3,
+    "okMsg": "3·(3)(5) + 4·(2)(-1) = 37!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>45 + -8 = 37</code>입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(4, 5)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-1, -1)ᵀ</code>, <code>y = (4, 1)ᵀ</code>의 값은?",
+    "choices": [
+      "-17",
+      "-26",
+      "-21",
+      "-5"
+    ],
+    "answer": 2,
+    "okMsg": "4·(-1)(4) + 5·(-1)(1) = -21!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>-16 + -5 = -21</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 5</code>, <code>||y||₂ = 5</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "10",
+      "24",
+      "50",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 5×5 = 25 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>25</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 4</code>, <code>||y||₂ = 9</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "36",
+      "35",
+      "72",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 4×9 = 36 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>36</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 2</code>, <code>||y||₂ = 6</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "24",
+      "8",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 2×6 = 12 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 2</code>, <code>||y||₂ = 7</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "14",
+      "13",
+      "9",
+      "28"
+    ],
+    "answer": 0,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 2×7 = 14 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 3</code>, <code>||y||₂ = 7</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "42",
+      "10",
+      "21",
+      "20"
+    ],
+    "answer": 2,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 3×7 = 21 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>21</code>입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>||x||₂ = 9</code>, <code>||y||₂ = 4</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "13",
+      "72",
+      "35",
+      "36"
+    ],
+    "answer": 3,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 9×4 = 36 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>36</code>입니다."
   },
   {
     "source": "EP.05 하",
@@ -650,6 +2210,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "직교행렬의 역행렬은 전치행렬이므로 <code>x = (1/√2)[[1, 1], [-1, 1]]·(√2, 0)ᵀ = (1, -1)ᵀ</code>입니다."
   },
   {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (8, -15)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(8/17, -15/17)",
+      "(-15/17, 8/17)",
+      "(8/23, -15/23)",
+      "(8, -15)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 17이므로 (8/17, -15/17)!",
+    "explanationHtml": "유클리드 노름 <code>17</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-8, 15)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-8, 15)",
+      "(-8/23, 15/23)",
+      "(15/17, -8/17)",
+      "(-8/17, 15/17)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 17이므로 (-8/17, 15/17)!",
+    "explanationHtml": "유클리드 노름 <code>17</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (3, -4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, -4/7)",
+      "(3, -4)",
+      "(3/5, -4/5)",
+      "(-4/5, 3/5)"
+    ],
+    "answer": 2,
+    "okMsg": "||v||₂ = 5이므로 (3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-9, -12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-9, -12)",
+      "(-3/7, -4/7)",
+      "(-3/5, -4/5)",
+      "(-4/5, -3/5)"
+    ],
+    "answer": 2,
+    "okMsg": "||v||₂ = 15이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>15</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (6, 8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, 4/7)",
+      "(4/5, 3/5)",
+      "(6, 8)",
+      "(3/5, 4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 10이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-12, -16)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/7, -4/7)",
+      "(-12, -16)",
+      "(-4/5, -3/5)",
+      "(-3/5, -4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 20이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>20</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (5, -12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(5/17, -12/17)",
+      "(5, -12)",
+      "(-12/13, 5/13)",
+      "(5/13, -12/13)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 13이므로 (5/13, -12/13)!",
+    "explanationHtml": "유클리드 노름 <code>13</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (6, -8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/5, -4/5)",
+      "(3/7, -4/7)",
+      "(6, -8)",
+      "(-4/5, 3/5)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 10이므로 (3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-7, 24)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-7, 24)",
+      "(-7/25, 24/25)",
+      "(-7/31, 24/31)",
+      "(24/25, -7/25)"
+    ],
+    "answer": 1,
+    "okMsg": "||v||₂ = 25이므로 (-7/25, 24/25)!",
+    "explanationHtml": "유클리드 노름 <code>25</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-6, -8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/7, -4/7)",
+      "(-4/5, -3/5)",
+      "(-6, -8)",
+      "(-3/5, -4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 10이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (9, 12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, 4/7)",
+      "(9, 12)",
+      "(4/5, 3/5)",
+      "(3/5, 4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 15이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>15</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-3, -4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/5, -4/5)",
+      "(-4/5, -3/5)",
+      "(-3, -4)",
+      "(-3/7, -4/7)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 5이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (3, 4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3, 4)",
+      "(3/5, 4/5)",
+      "(4/5, 3/5)",
+      "(3/7, 4/7)"
+    ],
+    "answer": 1,
+    "okMsg": "||v||₂ = 5이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-5, 12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-5/17, 12/17)",
+      "(-5, 12)",
+      "(12/13, -5/13)",
+      "(-5/13, 12/13)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 13이므로 (-5/13, 12/13)!",
+    "explanationHtml": "유클리드 노름 <code>13</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-12, 16)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/5, 4/5)",
+      "(-12, 16)",
+      "(-3/7, 4/7)",
+      "(4/5, -3/5)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 20이므로 (-3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>20</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (4, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 6)",
+      "(4, 0)",
+      "(4, 6)",
+      "(0, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (4, 6) - 4·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(4, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (-5, 7)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(-5, 0)",
+      "(0, 7)",
+      "(0, -7)",
+      "(-5, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "u₂ = (-5, 7) - -5·(1, 0) = (0, 7)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(-5, 0)</code>을 빼면 직교 성분 <code>(0, 7)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (4, 7)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(4, 7)",
+      "(0, -7)",
+      "(4, 0)",
+      "(0, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "u₂ = (4, 7) - 4·(1, 0) = (0, 7)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(4, 0)</code>을 빼면 직교 성분 <code>(0, 7)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (5, 3)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(5, 0)",
+      "(0, -3)",
+      "(5, 3)",
+      "(0, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "u₂ = (5, 3) - 5·(1, 0) = (0, 3)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(5, 0)</code>을 빼면 직교 성분 <code>(0, 3)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (5, -6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, -6)",
+      "(0, 6)",
+      "(5, 0)",
+      "(5, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (5, -6) - 5·(1, 0) = (0, -6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(5, 0)</code>을 빼면 직교 성분 <code>(0, -6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (1, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 6)",
+      "(1, 0)",
+      "(1, 6)",
+      "(0, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (1, 6) - 1·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(1, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (-7, 2)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 2)",
+      "(0, -2)",
+      "(-7, 2)",
+      "(-7, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (-7, 2) - -7·(1, 0) = (0, 2)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(-7, 0)</code>을 빼면 직교 성분 <code>(0, 2)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (3, -3)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, -3)",
+      "(3, -3)",
+      "(3, 0)",
+      "(0, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (3, -3) - 3·(1, 0) = (0, -3)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(3, 0)</code>을 빼면 직교 성분 <code>(0, -3)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (6, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(6, 0)",
+      "(6, 6)",
+      "(0, 6)",
+      "(0, -6)"
+    ],
+    "answer": 2,
+    "okMsg": "u₂ = (6, 6) - 6·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(6, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^10</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 9</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "10",
+      "9",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 10 → dim(U⊥) = 10 - 9 = 1!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>1</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^14</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 1</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "14",
+      "1",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 14 → dim(U⊥) = 14 - 1 = 13!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>13</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^14</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 9</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "5",
+      "6",
+      "9",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "dim(U) + dim(U⊥) = 14 → dim(U⊥) = 14 - 9 = 5!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>5</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^9</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 1</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "9",
+      "1",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 9 → dim(U⊥) = 9 - 1 = 8!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>8</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^6</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 2</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "dim(U) + dim(U⊥) = 6 → dim(U⊥) = 6 - 2 = 4!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>4</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^16</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 10</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "16",
+      "10",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 16 → dim(U⊥) = 16 - 10 = 6!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>6</code>가 직교보공간의 차원입니다."
+  },
+  {
     "source": "EP.06 하",
     "stemHtml": "벡터 <code>x</code>를 0이 아닌 벡터 <code>b</code>가 생성하는 1차원 직선 위로 직교정사영한 벡터 <code>π(x)</code>의 공식은?",
     "choices": [
@@ -778,6 +2728,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "P = [[9/25, 12/25], [12/25, 16/25]] → tr(P) = (9 + 16)/25 = 1 (항상 정사영 공간의 차원과 같다)!",
     "explanationHtml": "정사영 행렬 <code>P</code>의 트레이스는 항상 정사영 대상 부분공간의 차원(<code>rank(P) = 1</code>)과 같습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (5, -3)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-3, -3)",
+      "(5, 5)",
+      "(1, -1)",
+      "(1, 1)"
+    ],
+    "answer": 3,
+    "okMsg": "((x·b)/(b·b))b = ((5+-3)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (5+-3)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (1, -3)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-1, -1)",
+      "(-3, -3)",
+      "(-1, 1)",
+      "(1, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "((x·b)/(b·b))b = ((1+-3)/2)·(1, 1) = (-1, -1)!",
+    "explanationHtml": "계수 <code>λ = (1+-3)/2 = -1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(-1, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (0, 2)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(2, 2)",
+      "(0, 0)",
+      "(1, 1)",
+      "(1, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "((x·b)/(b·b))b = ((0+2)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (0+2)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-5, -5)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-5, 5)",
+      "(-5, -5)",
+      "(-10, -10)",
+      "(-5, -5) ± 1"
+    ],
+    "answer": 1,
+    "okMsg": "((x·b)/(b·b))b = ((-5+-5)/2)·(1, 1) = (-5, -5)!",
+    "explanationHtml": "계수 <code>λ = (-5+-5)/2 = -5</code>를 기저 <code>(1,1)</code>에 곱해 <code>(-5, -5)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (3, 3)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(3, 3) ± 1",
+      "(6, 6)",
+      "(3, -3)",
+      "(3, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "((x·b)/(b·b))b = ((3+3)/2)·(1, 1) = (3, 3)!",
+    "explanationHtml": "계수 <code>λ = (3+3)/2 = 3</code>를 기저 <code>(1,1)</code>에 곱해 <code>(3, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (5, 1)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(3, 3)",
+      "(3, -3)",
+      "(1, 1)",
+      "(5, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "((x·b)/(b·b))b = ((5+1)/2)·(1, 1) = (3, 3)!",
+    "explanationHtml": "계수 <code>λ = (5+1)/2 = 3</code>를 기저 <code>(1,1)</code>에 곱해 <code>(3, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-4, 6)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(1, 1)",
+      "(-4, -4)",
+      "(1, -1)",
+      "(6, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "((x·b)/(b·b))b = ((-4+6)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (-4+6)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (6, 0)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(3, -3)",
+      "(6, 6)",
+      "(0, 0)",
+      "(3, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "((x·b)/(b·b))b = ((6+0)/2)·(1, 1) = (3, 3)!",
+    "explanationHtml": "계수 <code>λ = (6+0)/2 = 3</code>를 기저 <code>(1,1)</code>에 곱해 <code>(3, 3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (0, -6)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-6, -6)",
+      "(0, 0)",
+      "(-3, -3)",
+      "(-3, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "((x·b)/(b·b))b = ((0+-6)/2)·(1, 1) = (-3, -3)!",
+    "explanationHtml": "계수 <code>λ = (0+-6)/2 = -3</code>를 기저 <code>(1,1)</code>에 곱해 <code>(-3, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-1, -1)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-2, -2)",
+      "(-1, -1)",
+      "(-1, -1) ± 1",
+      "(-1, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "((x·b)/(b·b))b = ((-1+-1)/2)·(1, 1) = (-1, -1)!",
+    "explanationHtml": "계수 <code>λ = (-1+-1)/2 = -1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(-1, -1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-2, 6)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-2, -2)",
+      "(2, 2)",
+      "(2, -2)",
+      "(6, 6)"
+    ],
+    "answer": 1,
+    "okMsg": "((x·b)/(b·b))b = ((-2+6)/2)·(1, 1) = (2, 2)!",
+    "explanationHtml": "계수 <code>λ = (-2+6)/2 = 2</code>를 기저 <code>(1,1)</code>에 곱해 <code>(2, 2)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (4, -4)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(4, 4)",
+      "(0, 0) ± 1",
+      "(0, 0)",
+      "(-4, -4)"
+    ],
+    "answer": 2,
+    "okMsg": "((x·b)/(b·b))b = ((4+-4)/2)·(1, 1) = (0, 0)!",
+    "explanationHtml": "계수 <code>λ = (4+-4)/2 = 0</code>를 기저 <code>(1,1)</code>에 곱해 <code>(0, 0)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-2, 4)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(1, 1)",
+      "(-2, -2)",
+      "(4, 4)",
+      "(1, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "((x·b)/(b·b))b = ((-2+4)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (-2+4)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (2, 0)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(2, 2)",
+      "(1, -1)",
+      "(0, 0)",
+      "(1, 1)"
+    ],
+    "answer": 3,
+    "okMsg": "((x·b)/(b·b))b = ((2+0)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (2+0)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "벡터 <code>x = (-5, -1)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(-3, 3)",
+      "(-5, -5)",
+      "(-1, -1)",
+      "(-3, -3)"
+    ],
+    "answer": 3,
+    "okMsg": "((x·b)/(b·b))b = ((-5+-1)/2)·(1, 1) = (-3, -3)!",
+    "explanationHtml": "계수 <code>λ = (-5+-1)/2 = -3</code>를 기저 <code>(1,1)</code>에 곱해 <code>(-3, -3)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (-5, 9, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "16",
+      "21",
+      "15",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "정사영 (-5,0,0)과의 차 (0,9,12)의 크기 = √(9²+12²) = 15!",
+    "explanationHtml": "오차 벡터 <code>(0, 9, 12)</code>의 노름이 최소 거리 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (3, 5, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "3",
+      "13",
+      "14",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "정사영 (3,0,0)과의 차 (0,5,12)의 크기 = √(5²+12²) = 13!",
+    "explanationHtml": "오차 벡터 <code>(0, 5, 12)</code>의 노름이 최소 거리 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (8, 5, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "13",
+      "14",
+      "8",
+      "17"
+    ],
+    "answer": 0,
+    "okMsg": "정사영 (8,0,0)과의 차 (0,5,12)의 크기 = √(5²+12²) = 13!",
+    "explanationHtml": "오차 벡터 <code>(0, 5, 12)</code>의 노름이 최소 거리 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (8, 3, 4)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "6",
+      "8",
+      "7",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "정사영 (8,0,0)과의 차 (0,3,4)의 크기 = √(3²+4²) = 5!",
+    "explanationHtml": "오차 벡터 <code>(0, 3, 4)</code>의 노름이 최소 거리 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (6, 6, 8)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "10",
+      "11",
+      "6",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "정사영 (6,0,0)과의 차 (0,6,8)의 크기 = √(6²+8²) = 10!",
+    "explanationHtml": "오차 벡터 <code>(0, 6, 8)</code>의 노름이 최소 거리 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (-2, 9, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "16",
+      "21",
+      "2",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "정사영 (-2,0,0)과의 차 (0,9,12)의 크기 = √(9²+12²) = 15!",
+    "explanationHtml": "오차 벡터 <code>(0, 9, 12)</code>의 노름이 최소 거리 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (-6, 3, 4)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "정사영 (-6,0,0)과의 차 (0,3,4)의 크기 = √(3²+4²) = 5!",
+    "explanationHtml": "오차 벡터 <code>(0, 3, 4)</code>의 노름이 최소 거리 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (5, 6, 8)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "14",
+      "11",
+      "5",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "정사영 (5,0,0)과의 차 (0,6,8)의 크기 = √(6²+8²) = 10!",
+    "explanationHtml": "오차 벡터 <code>(0, 6, 8)</code>의 노름이 최소 거리 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "3D 점 <code>x = (8, 9, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "21",
+      "16",
+      "8",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "정사영 (8,0,0)과의 차 (0,9,12)의 크기 = √(9²+12²) = 15!",
+    "explanationHtml": "오차 벡터 <code>(0, 9, 12)</code>의 노름이 최소 거리 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (32, 60, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "92",
+      "85",
+      "68",
+      "17"
+    ],
+    "answer": 2,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 68!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>68</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (18, 24, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "40",
+      "10",
+      "30",
+      "42"
+    ],
+    "answer": 2,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 30!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>30</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (9, 12, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "20",
+      "21",
+      "15",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 15!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>15</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (6, 8, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "15",
+      "14",
+      "5",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 10!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>10</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (12, 16, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "28",
+      "20",
+      "5",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 20!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>20</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (7, 24, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "25",
+      "50",
+      "31",
+      "26"
+    ],
+    "answer": 0,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 25!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>25</code>로 변하지 않습니다."
   },
   {
     "source": "EP.07 하",
@@ -910,6 +3250,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "프로베니우스 노름 <code>‖X‖<sub>F</sub>² = tr(XᵀX) = ∑<sub>i,j</sub> X<sub>ij</sub>²</code>은 머신러닝 행렬 정규화에서 핵심으로 쓰입니다."
   },
   {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[5, 6], [-4, 6]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "55",
+      "54",
+      "-54",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = (5)(6) - (6)(-4) = 54!",
+    "explanationHtml": "<code>ad - bc = 30 - -24 = 54</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-1, 6], [3, -2]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "0",
+      "-16",
+      "20",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = (-1)(-2) - (6)(3) = -16!",
+    "explanationHtml": "<code>ad - bc = 2 - 18 = -16</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-1, -4], [-2, -5]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "3",
+      "-6",
+      "13",
+      "-3"
+    ],
+    "answer": 3,
+    "okMsg": "det(A) = (-1)(-5) - (-4)(-2) = -3!",
+    "explanationHtml": "<code>ad - bc = 5 - 8 = -3</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[6, 3], [4, -5]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-18",
+      "-42",
+      "38",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = (6)(-5) - (3)(4) = -42!",
+    "explanationHtml": "<code>ad - bc = -30 - 12 = -42</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-5, -2], [-1, -2]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "12",
+      "-8",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "det(A) = (-5)(-2) - (-2)(-1) = 8!",
+    "explanationHtml": "<code>ad - bc = 10 - 2 = 8</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-2, 1], [2, -1]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "4",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "det(A) = (-2)(-1) - (1)(2) = 0!",
+    "explanationHtml": "<code>ad - bc = 2 - 2 = 0</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[1, 3], [-4, -1]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "11",
+      "-1",
+      "-11",
+      "-13"
+    ],
+    "answer": 0,
+    "okMsg": "det(A) = (1)(-1) - (3)(-4) = 11!",
+    "explanationHtml": "<code>ad - bc = -1 - -12 = 11</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[2, -2], [0, -1]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "0",
+      "-2",
+      "2",
+      "-4"
+    ],
+    "answer": 1,
+    "okMsg": "det(A) = (2)(-1) - (-2)(0) = -2!",
+    "explanationHtml": "<code>ad - bc = -2 - 0 = -2</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-2, -4], [1, 0]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "5",
+      "8",
+      "4",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "det(A) = (-2)(0) - (-4)(1) = 4!",
+    "explanationHtml": "<code>ad - bc = 0 - -4 = 4</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[1, -2], [2, 4]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-8",
+      "0",
+      "-10",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "det(A) = (1)(4) - (-2)(2) = 8!",
+    "explanationHtml": "<code>ad - bc = 4 - -4 = 8</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[3, -2], [1, -1]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "0",
+      "-5",
+      "1",
+      "-1"
+    ],
+    "answer": 3,
+    "okMsg": "det(A) = (3)(-1) - (-2)(1) = -1!",
+    "explanationHtml": "<code>ad - bc = -3 - -2 = -1</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[0, 2], [5, 3]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-10",
+      "-9",
+      "10",
+      "-15"
+    ],
+    "answer": 0,
+    "okMsg": "det(A) = (0)(3) - (2)(5) = -10!",
+    "explanationHtml": "<code>ad - bc = 0 - 10 = -10</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-5, 3], [5, 4]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-35",
+      "-34",
+      "35",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "det(A) = (-5)(4) - (3)(5) = -35!",
+    "explanationHtml": "<code>ad - bc = -20 - 15 = -35</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[-3, 2], [1, 3]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "-7",
+      "-9",
+      "11",
+      "-11"
+    ],
+    "answer": 3,
+    "okMsg": "det(A) = (-3)(3) - (2)(1) = -11!",
+    "explanationHtml": "<code>ad - bc = -9 - 2 = -11</code>입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "2×2 행렬 <code>A = [[2, -4], [2, -2]]</code>의 행렬식 <code>det(A)</code>는?",
+    "choices": [
+      "5",
+      "-4",
+      "-12",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "det(A) = (2)(-2) - (-4)(2) = 4!",
+    "explanationHtml": "<code>ad - bc = -4 - -8 = 4</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>3 × 3</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 5</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "-10",
+      "20",
+      "-40",
+      "40"
+    ],
+    "answer": 2,
+    "okMsg": "det(-2A) = (-2)^3 · det(A) = -8 × (5) = -40!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^3·det(A) = -40</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 6</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "-24",
+      "24",
+      "30",
+      "-12"
+    ],
+    "answer": 1,
+    "okMsg": "det(-2A) = (-2)^2 · det(A) = 4 × (6) = 24!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^2·det(A) = 24</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>4 × 4</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = -7</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "112",
+      "14",
+      "-112",
+      "56"
+    ],
+    "answer": 2,
+    "okMsg": "det(-2A) = (-2)^4 · det(A) = 16 × (-7) = -112!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^4·det(A) = -112</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>4 × 4</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = -6</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "12",
+      "-96",
+      "96",
+      "48"
+    ],
+    "answer": 1,
+    "okMsg": "det(-2A) = (-2)^4 · det(A) = 16 × (-6) = -96!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^4·det(A) = -96</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 4</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "20",
+      "-16",
+      "16",
+      "-8"
+    ],
+    "answer": 2,
+    "okMsg": "det(-2A) = (-2)^2 · det(A) = 4 × (4) = 16!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^2·det(A) = 16</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 5</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "20",
+      "-20",
+      "25",
+      "-10"
+    ],
+    "answer": 0,
+    "okMsg": "det(-2A) = (-2)^2 · det(A) = 4 × (5) = 20!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^2·det(A) = 20</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>4 × 4</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 4</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "-8",
+      "-32",
+      "64",
+      "-64"
+    ],
+    "answer": 2,
+    "okMsg": "det(-2A) = (-2)^4 · det(A) = 16 × (4) = 64!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^4·det(A) = 64</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>3 × 3</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 2</code>일 때, <code>det(-2A)</code>의 값은?",
+    "choices": [
+      "16",
+      "-16",
+      "-4",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "det(-2A) = (-2)^3 · det(A) = -8 × (2) = -16!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^3·det(A) = -16</code>입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>2 × 2</code> 행렬 <code>A</code>의 행렬식이 <code>det(A) = 4</code>일 때, <code>det(2A)</code>의 값은?",
+    "choices": [
+      "20",
+      "-16",
+      "16",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "det(2A) = (2)^2 · det(A) = 4 × (4) = 16!",
+    "explanationHtml": "스칼라배는 <code>n</code>개의 행 모두에 곱해지므로 <code>c^2·det(A) = 16</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 4</code>, <code>det(B) = 12</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "48",
+      "36",
+      "144",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "det(B)² / det(A) = 12² / 4 = 36!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 36</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 4</code>, <code>det(B) = 4</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "1",
+      "4",
+      "2",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "det(B)² / det(A) = 4² / 4 = 4!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 4</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 3</code>, <code>det(B) = 9</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "27",
+      "6",
+      "81",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "det(B)² / det(A) = 9² / 3 = 27!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 27</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 3</code>, <code>det(B) = 3</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "9",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "det(B)² / det(A) = 3² / 3 = 3!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 3</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 5</code>, <code>det(B) = 10</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "20",
+      "100",
+      "2",
+      "50"
+    ],
+    "answer": 0,
+    "okMsg": "det(B)² / det(A) = 10² / 5 = 20!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 20</code>입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "같은 크기의 정방행렬 <code>A, B</code>에 대해 <code>det(A) = 4</code>, <code>det(B) = 8</code>일 때 <code>det(A⁻¹ B²)</code>의 값은?",
+    "choices": [
+      "64",
+      "32",
+      "16",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "det(B)² / det(A) = 8² / 4 = 16!",
+    "explanationHtml": "행렬식의 곱셈 성질로 <code>det(A⁻¹B²) = det(B)² / det(A) = 16</code>입니다."
+  },
+  {
     "source": "EP.08 하",
     "stemHtml": "정방행렬 <code>A</code>의 고윳값 <code>λ</code>와 고유벡터 <code>x</code>(<code>x ≠ 0</code>)의 정확한 정의식은?",
     "choices": [
@@ -1038,6 +3768,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "(2 - λ)² = 0이므로 AM = 2이지만, (A - 2I) = [[0, 1], [0, 0]]의 영공간은 (1, 0) 1차원뿐이므로 GM = 1!",
     "explanationHtml": "<code>GM(1) &lt; AM(2)</code>인 결손 행렬(Defective Matrix)로, 고유벡터만으로 2차원 기저를 채울 수 없어 대각화가 불가능합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[0, 3], [0, 6]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 0, 곱 6",
+      "합 -6, 곱 0",
+      "합 6, 곱 0",
+      "합 9, 곱 0"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 0, 6 → 합 6, 곱 0!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>6</code>), 곱은 행렬식(<code>0</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[0, -5], [0, -3]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -3, 곱 0",
+      "합 3, 곱 0",
+      "합 0, 곱 -3",
+      "합 -8, 곱 0"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 0, -3 → 합 -3, 곱 0!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-3</code>), 곱은 행렬식(<code>0</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[1, -4], [0, -2]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -2, 곱 -1",
+      "합 -5, 곱 -2",
+      "합 -1, 곱 -2",
+      "합 3, 곱 -2"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 1, -2 → 합 -1, 곱 -2!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-1</code>), 곱은 행렬식(<code>-2</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[5, 5], [0, -1]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 4, 곱 -5",
+      "합 -5, 곱 4",
+      "합 9, 곱 -5",
+      "합 6, 곱 -5"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 5, -1 → 합 4, 곱 -5!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>4</code>), 곱은 행렬식(<code>-5</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[-2, -5], [0, 1]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -3, 곱 -2",
+      "합 -1, 곱 -2",
+      "합 -6, 곱 -2",
+      "합 -2, 곱 -1"
+    ],
+    "answer": 1,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 -2, 1 → 합 -1, 곱 -2!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-1</code>), 곱은 행렬식(<code>-2</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[7, 3], [0, -4]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 3, 곱 -28",
+      "합 -28, 곱 3",
+      "합 11, 곱 -28",
+      "합 6, 곱 -28"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 7, -4 → 합 3, 곱 -28!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>3</code>), 곱은 행렬식(<code>-28</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[3, -3], [0, 6]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 6, 곱 18",
+      "합 -3, 곱 18",
+      "합 18, 곱 9",
+      "합 9, 곱 18"
+    ],
+    "answer": 3,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 3, 6 → 합 9, 곱 18!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>9</code>), 곱은 행렬식(<code>18</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[-2, 2], [0, 1]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -3, 곱 -2",
+      "합 -2, 곱 -1",
+      "합 -1, 곱 -2",
+      "합 1, 곱 -2"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 -2, 1 → 합 -1, 곱 -2!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-1</code>), 곱은 행렬식(<code>-2</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[-2, 3], [0, 1]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -1, 곱 -2",
+      "합 -3, 곱 -2",
+      "합 2, 곱 -2",
+      "합 -2, 곱 -1"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 -2, 1 → 합 -1, 곱 -2!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-1</code>), 곱은 행렬식(<code>-2</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[1, -5], [0, 3]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 4, 곱 3",
+      "합 3, 곱 4",
+      "합 -2, 곱 3",
+      "합 -1, 곱 3"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 1, 3 → 합 4, 곱 3!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>4</code>), 곱은 행렬식(<code>3</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[5, -6], [0, 3]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 8, 곱 15",
+      "합 8, 곱 15 ± 1",
+      "합 15, 곱 8",
+      "합 2, 곱 15"
+    ],
+    "answer": 0,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 5, 3 → 합 8, 곱 15!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>8</code>), 곱은 행렬식(<code>15</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[3, -5], [0, 0]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 3, 곱 0 ± 1",
+      "합 -2, 곱 0",
+      "합 3, 곱 0",
+      "합 0, 곱 3"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 3, 0 → 합 3, 곱 0!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>3</code>), 곱은 행렬식(<code>0</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[0, 2], [0, 1]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 0, 곱 1",
+      "합 -1, 곱 0",
+      "합 1, 곱 0",
+      "합 3, 곱 0"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 0, 1 → 합 1, 곱 0!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>1</code>), 곱은 행렬식(<code>0</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[3, 3], [0, 3]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 9, 곱 6",
+      "합 0, 곱 9",
+      "합 9, 곱 9",
+      "합 6, 곱 9"
+    ],
+    "answer": 3,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 3, 3 → 합 6, 곱 9!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>6</code>), 곱은 행렬식(<code>9</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "상삼각 행렬 <code>A = [[-4, 0], [0, 2]]</code>의 두 고윳값의 합(트레이스)과 곱(행렬식)을 순서대로 쓰면?",
+    "choices": [
+      "합 -8, 곱 -2",
+      "합 -6, 곱 -8",
+      "합 -2, 곱 -8",
+      "합 -2, 곱 -8 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "삼각행렬의 고윳값은 대각성분 -4, 2 → 합 -2, 곱 -8!",
+    "explanationHtml": "고윳값의 합은 트레이스(<code>-2</code>), 곱은 행렬식(<code>-8</code>)과 같습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (3, 4)ᵀ</code>를 곱했더니 <code>Av = (-6, -8)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "-1",
+      "2",
+      "7",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "Av = -2·v이므로 고윳값 λ = -2!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>-2</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (1, 5)ᵀ</code>를 곱했더니 <code>Av = (-3, -15)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "-2",
+      "3",
+      "6",
+      "-3"
+    ],
+    "answer": 3,
+    "okMsg": "Av = -3·v이므로 고윳값 λ = -3!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>-3</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (5, 1)ᵀ</code>를 곱했더니 <code>Av = (30, 6)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "12",
+      "7",
+      "-6",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "Av = 6·v이므로 고윳값 λ = 6!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>6</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (4, 2)ᵀ</code>를 곱했더니 <code>Av = (12, 6)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "6",
+      "3",
+      "-3",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "Av = 3·v이므로 고윳값 λ = 3!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>3</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (3, 4)ᵀ</code>를 곱했더니 <code>Av = (-3, -4)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "7",
+      "1",
+      "0",
+      "-1"
+    ],
+    "answer": 3,
+    "okMsg": "Av = -1·v이므로 고윳값 λ = -1!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>-1</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (2, 2)ᵀ</code>를 곱했더니 <code>Av = (8, 8)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "-4",
+      "8",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "Av = 4·v이므로 고윳값 λ = 4!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>4</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (3, 3)ᵀ</code>를 곱했더니 <code>Av = (12, 12)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "-4"
+    ],
+    "answer": 0,
+    "okMsg": "Av = 4·v이므로 고윳값 λ = 4!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>4</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (5, 5)ᵀ</code>를 곱했더니 <code>Av = (-15, -15)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "10",
+      "-3",
+      "-2",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "Av = -3·v이므로 고윳값 λ = -3!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>-3</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "행렬 <code>A</code>에 벡터 <code>v = (1, 5)ᵀ</code>를 곱했더니 <code>Av = (5, 25)ᵀ</code>가 되었다. 이 고유벡터에 대응하는 고윳값 <code>λ</code>는?",
+    "choices": [
+      "5",
+      "-5",
+      "10",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "Av = 5·v이므로 고윳값 λ = 5!",
+    "explanationHtml": "고유방정식 <code>Av = λv</code>에서 방향은 그대로이고 <code>5</code>배 스케일되었습니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[2, 1], [-5, -4]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "1",
+      "-3",
+      "-2",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "λ² - (-2)λ + (-3) = (λ - 1)(λ - -3) = 0 → 더 큰 고윳값은 1!",
+    "explanationHtml": "트레이스 <code>-2</code>와 행렬식 <code>-3</code>로 인수분해하면 고윳값은 <code>1, -3</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[5, 1], [-8, -4]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "-3",
+      "-12",
+      "1",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "λ² - (1)λ + (-12) = (λ - 4)(λ - -3) = 0 → 더 큰 고윳값은 4!",
+    "explanationHtml": "트레이스 <code>1</code>와 행렬식 <code>-12</code>로 인수분해하면 고윳값은 <code>4, -3</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[3, 1], [3, 5]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "6",
+      "8",
+      "12",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "λ² - (8)λ + (12) = (λ - 2)(λ - 6) = 0 → 더 큰 고윳값은 6!",
+    "explanationHtml": "트레이스 <code>8</code>와 행렬식 <code>12</code>로 인수분해하면 고윳값은 <code>2, 6</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[2, 1], [1, 2]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "4",
+      "3",
+      "1",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "λ² - (4)λ + (3) = (λ - 1)(λ - 3) = 0 → 더 큰 고윳값은 3!",
+    "explanationHtml": "트레이스 <code>4</code>와 행렬식 <code>3</code>로 인수분해하면 고윳값은 <code>1, 3</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[2, 1], [4, 5]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "1",
+      "4",
+      "7",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "λ² - (7)λ + (6) = (λ - 1)(λ - 6) = 0 → 더 큰 고윳값은 6!",
+    "explanationHtml": "트레이스 <code>7</code>와 행렬식 <code>6</code>로 인수분해하면 고윳값은 <code>1, 6</code>입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "2×2 행렬 <code>A = [[4, 1], [0, 3]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "4",
+      "3",
+      "12",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "λ² - (7)λ + (12) = (λ - 3)(λ - 4) = 0 → 더 큰 고윳값은 4!",
+    "explanationHtml": "트레이스 <code>7</code>와 행렬식 <code>12</code>로 인수분해하면 고윳값은 <code>3, 4</code>입니다."
   },
   {
     "source": "EP.09 하",
@@ -1170,6 +4290,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "<code>L Lᵀ</code>의 첫째 열은 <code>l₁₁·(l₁₁, l₂₁, l₃₁)ᵀ = (9, 3, -6)ᵀ</code>이므로 <code>l₁₁ = 3</code>으로 나누면 <code>(3, 1, -2)ᵀ</code>입니다."
   },
   {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "1",
+      "16",
+      "17",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "D^4 = diag(16, 1) → 트레이스 = 17!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 2)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "256",
+      "32",
+      "33",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "D^4 = diag(16, 16) → 트레이스 = 32!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>32</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "256",
+      "16",
+      "81",
+      "82"
+    ],
+    "answer": 3,
+    "okMsg": "D^4 = diag(81, 1) → 트레이스 = 82!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>82</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "25",
+      "13",
+      "36",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "D^2 = diag(9, 4) → 트레이스 = 13!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "9",
+      "0",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "D^2 = diag(4, 4) → 트레이스 = 8!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "8",
+      "-9",
+      "-27",
+      "-7"
+    ],
+    "answer": 1,
+    "okMsg": "D^3 = diag(-8, -1) → 트레이스 = -9!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>-9</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, -1)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "4",
+      "17",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "D^4 = diag(16, 1) → 트레이스 = 17!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 2)</code>를 <code>4</code>제곱한 <code>D^4</code>의 트레이스(대각합)는?",
+    "choices": [
+      "1296",
+      "97",
+      "20",
+      "625"
+    ],
+    "answer": 1,
+    "okMsg": "D^4 = diag(81, 16) → 트레이스 = 97!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>4</code>제곱하면 되므로 합은 <code>97</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "6",
+      "-27",
+      "26",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "D^3 = diag(27, -1) → 트레이스 = 26!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>26</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "8",
+      "0",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "D^2 = diag(4, 4) → 트레이스 = 8!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, 2)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "16",
+      "0",
+      "12",
+      "64"
+    ],
+    "answer": 0,
+    "okMsg": "D^3 = diag(8, 8) → 트레이스 = 16!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "-1",
+      "-7",
+      "-3",
+      "-8"
+    ],
+    "answer": 1,
+    "okMsg": "D^3 = diag(-8, 1) → 트레이스 = -7!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>-7</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(3, 1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "64",
+      "27",
+      "28",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "D^3 = diag(27, 1) → 트레이스 = 28!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(2, -1)</code>를 <code>3</code>제곱한 <code>D^3</code>의 트레이스(대각합)는?",
+    "choices": [
+      "3",
+      "-8",
+      "1",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "D^3 = diag(8, -1) → 트레이스 = 7!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>3</code>제곱하면 되므로 합은 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, -1)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "5",
+      "9",
+      "4",
+      "-6"
+    ],
+    "answer": 0,
+    "okMsg": "D^2 = diag(4, 1) → 트레이스 = 5!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[25, 10], [10, 5]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "2",
+      "5",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 5, L₂₁ = 2 → L₂₂ = √(5 - 2²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √25 = 5</code>, <code>L₂₁ = 10/5 = 2</code>, <code>L₂₂ = √(5-4) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, 16], [16, 17]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "-1",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 4, L₂₁ = 4 → L₂₂ = √(17 - 4²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = 16/4 = 4</code>, <code>L₂₂ = √(17-16) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[25, -10], [-10, 29]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "6",
+      "2",
+      "25",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "L₁₁ = 5, L₂₁ = -2 → L₂₂ = √(29 - -2²) = 5!",
+    "explanationHtml": "<code>L₁₁ = √25 = 5</code>, <code>L₂₁ = -10/5 = -2</code>, <code>L₂₂ = √(29-4) = 5</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[9, -9], [-9, 10]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "2",
+      "1",
+      "3",
+      "-1"
+    ],
+    "answer": 1,
+    "okMsg": "L₁₁ = 3, L₂₁ = -3 → L₂₂ = √(10 - -3²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √9 = 3</code>, <code>L₂₁ = -9/3 = -3</code>, <code>L₂₂ = √(10-9) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -4], [-4, 2]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 4, L₂₁ = -1 → L₂₂ = √(2 - -1²) = 1!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -4/4 = -1</code>, <code>L₂₂ = √(2-1) = 1</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -12], [-12, 13]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 4, L₂₁ = -3 → L₂₂ = √(13 - -3²) = 2!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -12/4 = -3</code>, <code>L₂₂ = √(13-9) = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[1, 4], [4, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 1, L₂₁ = 4 → L₂₂ = √(20 - 4²) = 2!",
+    "explanationHtml": "<code>L₁₁ = √1 = 1</code>, <code>L₂₁ = 4/1 = 4</code>, <code>L₂₂ = √(20-16) = 2</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[1, -2], [-2, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "4",
+      "16",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "L₁₁ = 1, L₂₁ = -2 → L₂₂ = √(20 - -2²) = 4!",
+    "explanationHtml": "<code>L₁₁ = √1 = 1</code>, <code>L₂₁ = -2/1 = -2</code>, <code>L₂₂ = √(20-4) = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[16, -8], [-8, 20]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "16",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "L₁₁ = 4, L₂₁ = -2 → L₂₂ = √(20 - -2²) = 4!",
+    "explanationHtml": "<code>L₁₁ = √16 = 4</code>, <code>L₂₁ = -8/4 = -2</code>, <code>L₂₂ = √(20-4) = 4</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 2</code>을 가질 때, 행렬 다항식 <code>A^3 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "9",
+      "27",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(A^3 + I)v = (λ^3 + 1)v = (9)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^3v + Iv = (λ^3 + 1)v</code>이므로 고윳값은 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 3</code>을 가질 때, 행렬 다항식 <code>A^3 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "28",
+      "64",
+      "27",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "(A^3 + I)v = (λ^3 + 1)v = (28)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^3v + Iv = (λ^3 + 1)v</code>이므로 고윳값은 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = -3</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "-5",
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (10)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 3</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "9",
+      "7",
+      "10",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (10)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = -2</code>을 가질 때, 행렬 다항식 <code>A^4 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "-7",
+      "16",
+      "1",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "(A^4 + I)v = (λ^4 + 1)v = (17)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^4v + Iv = (λ^4 + 1)v</code>이므로 고윳값은 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 2</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "5",
+      "4",
+      "9",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (5)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>5</code>입니다."
+  },
+  {
     "source": "EP.10 하",
     "stemHtml": "특잇값 분해(SVD) <code>A = U Σ Vᵀ</code>가 적용 가능한 행렬 <code>A</code>의 범위로 올바른 것은?",
     "choices": [
@@ -1298,6 +4808,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "Σ를 전치(n × m)하고 0이 아닌 특잇값 σᵢ만 1/σᵢ로 뒤집으며, 0은 0으로 유지합니다!",
     "explanationHtml": "이 유사역행렬 <code>A⁺</code>는 정방행렬이 아니거나 랭크가 부족한 선형시스템에서도 최소제곱 최적해를 제공합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>11 × 6</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(11×11), (11×6), (6×6)",
+      "(6×6), (11×6), (11×11)",
+      "(11×11), (6×11), (6×6)",
+      "(11×6), (6×6), (6×11)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 11×11, Σ는 11×6, Vᵀ는 6×6!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>6 × 11</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(6×6), (11×6), (11×11)",
+      "(6×11), (11×11), (11×6)",
+      "(6×6), (6×11), (11×11)",
+      "(11×11), (6×11), (6×6)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 6×6, Σ는 6×11, Vᵀ는 11×11!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>7 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(9×9), (7×9), (7×7)",
+      "(7×9), (9×9), (9×7)",
+      "(7×7), (7×9), (9×9)",
+      "(7×7), (9×7), (9×9)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 7×7, Σ는 7×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>12 × 5</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(12×12), (5×12), (5×5)",
+      "(12×12), (12×5), (5×5)",
+      "(12×5), (5×5), (5×12)",
+      "(5×5), (12×5), (12×12)"
+    ],
+    "answer": 1,
+    "okMsg": "U는 12×12, Σ는 12×5, Vᵀ는 5×5!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>3 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(3×9), (9×9), (9×3)",
+      "(3×3), (9×3), (9×9)",
+      "(9×9), (3×9), (3×3)",
+      "(3×3), (3×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 3×3, Σ는 3×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>9 × 4</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(9×9), (9×4), (4×4)",
+      "(9×9), (4×9), (4×4)",
+      "(9×4), (4×4), (4×9)",
+      "(4×4), (9×4), (9×9)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 9×9, Σ는 9×4, Vᵀ는 4×4!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>10 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(10×9), (9×9), (9×10)",
+      "(10×10), (9×10), (9×9)",
+      "(9×9), (10×9), (10×10)",
+      "(10×10), (10×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 10×10, Σ는 10×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>4 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(4×4), (4×9), (9×9)",
+      "(9×9), (4×9), (4×4)",
+      "(4×4), (9×4), (9×9)",
+      "(4×9), (9×9), (9×4)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 4×4, Σ는 4×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>7 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(7×7), (7×8), (8×8)",
+      "(7×8), (8×8), (8×7)",
+      "(7×7), (8×7), (8×8)",
+      "(8×8), (7×8), (7×7)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 7×7, Σ는 7×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>3 × 6</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(6×6), (3×6), (3×3)",
+      "(3×3), (6×3), (6×6)",
+      "(3×6), (6×6), (6×3)",
+      "(3×3), (3×6), (6×6)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 3×3, Σ는 3×6, Vᵀ는 6×6!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>4 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(8×8), (4×8), (4×4)",
+      "(4×8), (8×8), (8×4)",
+      "(4×4), (8×4), (8×8)",
+      "(4×4), (4×8), (8×8)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 4×4, Σ는 4×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>5 × 9</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(5×5), (9×5), (9×9)",
+      "(5×9), (9×9), (9×5)",
+      "(9×9), (5×9), (5×5)",
+      "(5×5), (5×9), (9×9)"
+    ],
+    "answer": 3,
+    "okMsg": "U는 5×5, Σ는 5×9, Vᵀ는 9×9!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>8 × 4</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(4×4), (8×4), (8×8)",
+      "(8×4), (4×4), (4×8)",
+      "(8×8), (8×4), (4×4)",
+      "(8×8), (4×8), (4×4)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 8×8, Σ는 8×4, Vᵀ는 4×4!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>11 × 7</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(11×7), (7×7), (7×11)",
+      "(7×7), (11×7), (11×11)",
+      "(11×11), (11×7), (7×7)",
+      "(11×11), (7×11), (7×7)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 11×11, Σ는 11×7, Vᵀ는 7×7!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>5 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(8×8), (5×8), (5×5)",
+      "(5×8), (8×8), (8×5)",
+      "(5×5), (5×8), (8×8)",
+      "(5×5), (8×5), (8×8)"
+    ],
+    "answer": 2,
+    "okMsg": "U는 5×5, Σ는 5×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 3</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "10",
+      "9",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "AᵀA의 고윳값 = σ² = 3² = 9!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 9</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 9</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "81",
+      "82",
+      "18",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "AᵀA의 고윳값 = σ² = 9² = 81!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 81</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 10</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "20",
+      "10",
+      "100",
+      "101"
+    ],
+    "answer": 2,
+    "okMsg": "AᵀA의 고윳값 = σ² = 10² = 100!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 100</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 8</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "65",
+      "8",
+      "64"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 8² = 64!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 64</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 12</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "24",
+      "12",
+      "144",
+      "145"
+    ],
+    "answer": 2,
+    "okMsg": "AᵀA의 고윳값 = σ² = 12² = 144!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 144</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 4</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "4",
+      "17",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "AᵀA의 고윳값 = σ² = 4² = 16!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 16</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 7</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "7",
+      "50",
+      "14",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 7² = 49!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 49</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 6</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "6",
+      "36",
+      "37",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "AᵀA의 고윳값 = σ² = 6² = 36!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 36</code>입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "행렬 <code>A</code>의 가장 큰 특잇값이 <code>σ₁ = 11</code>일 때, 대칭행렬 <code>AᵀA</code>의 가장 큰 고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "11",
+      "22",
+      "122",
+      "121"
+    ],
+    "answer": 3,
+    "okMsg": "AᵀA의 고윳값 = σ² = 11² = 121!",
+    "explanationHtml": "특잇값은 <code>AᵀA</code> 고윳값의 제곱근이므로 <code>λ₁ = σ₁² = 121</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 5</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "20000",
+      "700",
+      "4000",
+      "705"
+    ],
+    "answer": 3,
+    "okMsg": "k(m + n + 1) = 5×(100 + 40 + 1) = 705개!",
+    "explanationHtml": "<code>U_k(100×5)</code>, <code>Σ_k(5개)</code>, <code>V_kᵀ(5×40)</code>를 합쳐 <code>705</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>50 × 80</code> 이미지 행렬을 상위 <code>k = 5</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "655",
+      "20000",
+      "650",
+      "4000"
+    ],
+    "answer": 0,
+    "okMsg": "k(m + n + 1) = 5×(50 + 80 + 1) = 655개!",
+    "explanationHtml": "<code>U_k(50×5)</code>, <code>Σ_k(5개)</code>, <code>V_kᵀ(5×80)</code>를 합쳐 <code>655</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>200 × 80</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "2810",
+      "2800",
+      "16000",
+      "160000"
+    ],
+    "answer": 0,
+    "okMsg": "k(m + n + 1) = 10×(200 + 80 + 1) = 2810개!",
+    "explanationHtml": "<code>U_k(200×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×80)</code>를 합쳐 <code>2810</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 2</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "4000",
+      "280",
+      "8000",
+      "282"
+    ],
+    "answer": 3,
+    "okMsg": "k(m + n + 1) = 2×(100 + 40 + 1) = 282개!",
+    "explanationHtml": "<code>U_k(100×2)</code>, <code>Σ_k(2개)</code>, <code>V_kᵀ(2×40)</code>를 합쳐 <code>282</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>100 × 40</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "40000",
+      "1410",
+      "1400",
+      "4000"
+    ],
+    "answer": 1,
+    "okMsg": "k(m + n + 1) = 10×(100 + 40 + 1) = 1410개!",
+    "explanationHtml": "<code>U_k(100×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×40)</code>를 합쳐 <code>1410</code>개입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>200 × 40</code> 이미지 행렬을 상위 <code>k = 10</code>개 특잇값으로 저랭크 근사(<code>U_k, Σ_k, V_kᵀ</code>)할 때 저장해야 할 실수 개수는?",
+    "choices": [
+      "2400",
+      "80000",
+      "2410",
+      "8000"
+    ],
+    "answer": 2,
+    "okMsg": "k(m + n + 1) = 10×(200 + 40 + 1) = 2410개!",
+    "explanationHtml": "<code>U_k(200×10)</code>, <code>Σ_k(10개)</code>, <code>V_kᵀ(10×40)</code>를 합쳐 <code>2410</code>개입니다."
   },
   {
     "source": "EP.11 하",
@@ -1430,6 +5330,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 식을 <code>0</code>으로 놓으면 선형회귀의 정규방정식 <code>Xᵀ X θ = Xᵀ y</code>가 단번에 유도됩니다."
   },
   {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^3 → ℝ^4</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "3 × 4",
+      "4 × 4",
+      "3 × 3",
+      "4 × 3"
+    ],
+    "answer": 3,
+    "okMsg": "출력 차원(4) × 입력 차원(3) = 4 × 3!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>4 × 3</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^7 → ℝ^2</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "7 × 2",
+      "2 × 2",
+      "7 × 7",
+      "2 × 7"
+    ],
+    "answer": 3,
+    "okMsg": "출력 차원(2) × 입력 차원(7) = 2 × 7!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>2 × 7</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^5 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "7 × 7",
+      "5 × 5",
+      "7 × 5",
+      "5 × 7"
+    ],
+    "answer": 2,
+    "okMsg": "출력 차원(7) × 입력 차원(5) = 7 × 5!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 5</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^2 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "2 × 7",
+      "7 × 7",
+      "2 × 2",
+      "7 × 2"
+    ],
+    "answer": 3,
+    "okMsg": "출력 차원(7) × 입력 차원(2) = 7 × 2!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 2</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^4 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "4 × 4",
+      "7 × 4",
+      "7 × 7",
+      "4 × 7"
+    ],
+    "answer": 1,
+    "okMsg": "출력 차원(7) × 입력 차원(4) = 7 × 4!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 4</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^3 → ℝ^6</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "3 × 3",
+      "6 × 6",
+      "6 × 3",
+      "3 × 6"
+    ],
+    "answer": 2,
+    "okMsg": "출력 차원(6) × 입력 차원(3) = 6 × 3!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>6 × 3</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^3 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "3 × 3",
+      "7 × 7",
+      "7 × 3",
+      "3 × 7"
+    ],
+    "answer": 2,
+    "okMsg": "출력 차원(7) × 입력 차원(3) = 7 × 3!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 3</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^7 → ℝ^8</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "7 × 8",
+      "7 × 7",
+      "8 × 8",
+      "8 × 7"
+    ],
+    "answer": 3,
+    "okMsg": "출력 차원(8) × 입력 차원(7) = 8 × 7!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>8 × 7</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^4 → ℝ^6</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "6 × 4",
+      "4 × 4",
+      "4 × 6",
+      "6 × 6"
+    ],
+    "answer": 0,
+    "okMsg": "출력 차원(6) × 입력 차원(4) = 6 × 4!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>6 × 4</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^3 → ℝ^8</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "8 × 3",
+      "3 × 3",
+      "8 × 8",
+      "3 × 8"
+    ],
+    "answer": 0,
+    "okMsg": "출력 차원(8) × 입력 차원(3) = 8 × 3!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>8 × 3</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^6 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "6 × 7",
+      "7 × 6",
+      "6 × 6",
+      "7 × 7"
+    ],
+    "answer": 1,
+    "okMsg": "출력 차원(7) × 입력 차원(6) = 7 × 6!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 6</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^4 → ℝ^2</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "2 × 4",
+      "4 × 2",
+      "2 × 2",
+      "4 × 4"
+    ],
+    "answer": 0,
+    "okMsg": "출력 차원(2) × 입력 차원(4) = 2 × 4!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>2 × 4</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^7 → ℝ^6</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "6 × 7",
+      "7 × 7",
+      "6 × 6",
+      "7 × 6"
+    ],
+    "answer": 0,
+    "okMsg": "출력 차원(6) × 입력 차원(7) = 6 × 7!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>6 × 7</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^6 → ℝ^4</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "6 × 6",
+      "4 × 4",
+      "4 × 6",
+      "6 × 4"
+    ],
+    "answer": 2,
+    "okMsg": "출력 차원(4) × 입력 차원(6) = 4 × 6!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>4 × 6</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^8 → ℝ^7</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "7 × 8",
+      "8 × 8",
+      "7 × 7",
+      "8 × 7"
+    ],
+    "answer": 0,
+    "okMsg": "출력 차원(7) × 입력 차원(8) = 7 × 8!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>7 × 8</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 5x² + 1y</code>, <code>f₂(x,y) = 3xy + 5y²</code>의 점 <code>(2, 4)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "26",
+      "46",
+      "20",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "∂f₂/∂y = 3x + 10y = 3(2) + 10(4) = 46!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(2, 4)</code>를 대입하면 <code>46</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 5x² + 5y</code>, <code>f₂(x,y) = 5xy + 5y²</code>의 점 <code>(4, 4)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "60",
+      "20",
+      "65",
+      "40"
+    ],
+    "answer": 0,
+    "okMsg": "∂f₂/∂y = 5x + 10y = 5(4) + 10(4) = 60!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(4, 4)</code>를 대입하면 <code>60</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 2x² + 3y</code>, <code>f₂(x,y) = 5xy + 1y²</code>의 점 <code>(3, 4)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "12",
+      "23",
+      "19",
+      "20"
+    ],
+    "answer": 1,
+    "okMsg": "∂f₂/∂y = 5x + 2y = 5(3) + 2(4) = 23!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(3, 4)</code>를 대입하면 <code>23</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 2x² + 2y</code>, <code>f₂(x,y) = 4xy + 5y²</code>의 점 <code>(3, 2)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "22",
+      "12",
+      "8",
+      "32"
+    ],
+    "answer": 3,
+    "okMsg": "∂f₂/∂y = 4x + 10y = 4(3) + 10(2) = 32!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(3, 2)</code>를 대입하면 <code>32</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 1x² + 3y</code>, <code>f₂(x,y) = 1xy + 4y²</code>의 점 <code>(1, 2)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "21",
+      "9",
+      "17",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "∂f₂/∂y = 1x + 8y = 1(1) + 8(2) = 17!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(1, 2)</code>를 대입하면 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 3x² + 3y</code>, <code>f₂(x,y) = 2xy + 1y²</code>의 점 <code>(2, 4)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "12",
+      "13",
+      "10",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "∂f₂/∂y = 2x + 2y = 2(2) + 2(4) = 12!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(2, 4)</code>를 대입하면 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 4x² + 1y</code>, <code>f₂(x,y) = 5xy + 4y²</code>의 점 <code>(1, 3)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "17",
+      "29",
+      "8",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "∂f₂/∂y = 5x + 8y = 5(1) + 8(3) = 29!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(1, 3)</code>를 대입하면 <code>29</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 5x² + 2y</code>, <code>f₂(x,y) = 3xy + 2y²</code>의 점 <code>(3, 3)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "15",
+      "9",
+      "30",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "∂f₂/∂y = 3x + 4y = 3(3) + 4(3) = 21!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(3, 3)</code>를 대입하면 <code>21</code>입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<code>f₁(x,y) = 5x² + 1y</code>, <code>f₂(x,y) = 3xy + 4y²</code>의 점 <code>(3, 2)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "30",
+      "6",
+      "17",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "∂f₂/∂y = 3x + 8y = 3(3) + 8(2) = 25!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(3, 2)</code>를 대입하면 <code>25</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[3, -1], [-1, 4]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (-1, -3)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(0, -22)ᵀ",
+      "(2, -24)ᵀ",
+      "(-22, 0)ᵀ",
+      "(0, -11)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "2Ax = 2(0, -11)ᵀ = (0, -22)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(0, -22)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[3, -3], [-3, 3]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (4, 4)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(2, 0)ᵀ",
+      "(24, 24)ᵀ",
+      "(0, 0)ᵀ",
+      "(2, -2)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "2Ax = 2(0, 0)ᵀ = (0, 0)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(0, 0)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[4, -2], [-2, 3]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (2, 0)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(18, -10)ᵀ",
+      "(8, -4)ᵀ",
+      "(16, -8)ᵀ",
+      "(-8, 16)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "2Ax = 2(8, -4)ᵀ = (16, -8)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(16, -8)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[1, -2], [-2, 3]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (2, 3)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(-4, 5)ᵀ",
+      "(10, -8)ᵀ",
+      "(-6, 8)ᵀ",
+      "(-8, 10)ᵀ"
+    ],
+    "answer": 3,
+    "okMsg": "2Ax = 2(-4, 5)ᵀ = (-8, 10)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(-8, 10)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[4, 1], [1, 3]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (3, 3)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(15, 12)ᵀ",
+      "(32, 22)ᵀ",
+      "(30, 24)ᵀ",
+      "(24, 30)ᵀ"
+    ],
+    "answer": 2,
+    "okMsg": "2Ax = 2(15, 12)ᵀ = (30, 24)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(30, 24)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "대칭행렬 <code>A = [[4, -3], [-3, 1]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (-2, 0)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(-16, 12)ᵀ",
+      "(-14, 10)ᵀ",
+      "(12, -16)ᵀ",
+      "(-8, 6)ᵀ"
+    ],
+    "answer": 0,
+    "okMsg": "2Ax = 2(-8, 6)ᵀ = (-16, 12)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(-16, 12)ᵀ</code>입니다."
+  },
+  {
     "source": "EP.12 하",
     "stemHtml": "스칼라 함수 <code>f(x₁, …, xₙ)</code>의 모든 2차 편미분을 모아 만든 <code>n × n</code> 행렬 <code>H<sub>ij</sub> = ∂²f / (∂xᵢ ∂xⱼ)</code>의 이름은?",
     "choices": [
@@ -1558,6 +5848,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "근사식을 δ로 미분해 ∇f + H·δ = 0을 풀면 δ* = -H⁻¹ ∇f!",
     "explanationHtml": "1차 경사하강법이 <code>-η∇f</code>로 이동하는 반면, 2차 뉴턴 방법은 곡률 <code>H⁻¹</code>까지 반영해 훨씬 빠르게 수렴합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 1x² + 4xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "2, 8",
+      "2, 4",
+      "1, 4",
+      "4, 4"
+    ],
+    "answer": 1,
+    "okMsg": "∂²f/∂x² = 2, ∂²f/∂x∂y = 4!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[2, 4], [4, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 5x² + 1xy + 5y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "5, 1",
+      "10, 2",
+      "5, 5",
+      "10, 1"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 10, ∂²f/∂x∂y = 1!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[10, 1], [1, 10]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 6x² + -2xy + 4y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "12, -2",
+      "12, -4",
+      "6, -2",
+      "8, -2"
+    ],
+    "answer": 0,
+    "okMsg": "∂²f/∂x² = 12, ∂²f/∂x∂y = -2!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[12, -2], [-2, 8]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 6x² + 5xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "12, 5",
+      "12, 10",
+      "6, 5",
+      "4, 5"
+    ],
+    "answer": 0,
+    "okMsg": "∂²f/∂x² = 12, ∂²f/∂x∂y = 5!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[12, 5], [5, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 4x² + -4xy + 4y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "8, -3",
+      "4, -4",
+      "8, -8",
+      "8, -4"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 8, ∂²f/∂x∂y = -4!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[8, -4], [-4, 8]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 2x² + 3xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "4, 3",
+      "4, 6",
+      "2, 3",
+      "4, 4"
+    ],
+    "answer": 0,
+    "okMsg": "∂²f/∂x² = 4, ∂²f/∂x∂y = 3!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[4, 3], [3, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 2x² + 0xy + 6y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "2, 0",
+      "2, 6",
+      "12, 0",
+      "4, 0"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 4, ∂²f/∂x∂y = 0!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[4, 0], [0, 12]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 4x² + 5xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "8, 5",
+      "8, 10",
+      "4, 5",
+      "4, 2"
+    ],
+    "answer": 0,
+    "okMsg": "∂²f/∂x² = 8, ∂²f/∂x∂y = 5!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[8, 5], [5, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 4x² + -2xy + 1y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "8, -4",
+      "4, -2",
+      "2, -2",
+      "8, -2"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 8, ∂²f/∂x∂y = -2!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[8, -2], [-2, 2]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 5x² + 1xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "5, 1",
+      "4, 1",
+      "10, 2",
+      "10, 1"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 10, ∂²f/∂x∂y = 1!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[10, 1], [1, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 6x² + -3xy + 6y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "6, -3",
+      "12, -3",
+      "12, -6",
+      "12, -2"
+    ],
+    "answer": 1,
+    "okMsg": "∂²f/∂x² = 12, ∂²f/∂x∂y = -3!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[12, -3], [-3, 12]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 4x² + -1xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "4, -1",
+      "8, -1",
+      "4, 2",
+      "8, -2"
+    ],
+    "answer": 1,
+    "okMsg": "∂²f/∂x² = 8, ∂²f/∂x∂y = -1!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[8, -1], [-1, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 6x² + 2xy + 4y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "12, 2",
+      "8, 2",
+      "6, 2",
+      "12, 4"
+    ],
+    "answer": 0,
+    "okMsg": "∂²f/∂x² = 12, ∂²f/∂x∂y = 2!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[12, 2], [2, 8]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 3x² + -1xy + 5y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "10, -1",
+      "6, -2",
+      "3, -1",
+      "6, -1"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 6, ∂²f/∂x∂y = -1!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[6, -1], [-1, 10]]</code>입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 6x² + 0xy + 2y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "6, 0",
+      "4, 0",
+      "12, 0",
+      "6, 2"
+    ],
+    "answer": 2,
+    "okMsg": "∂²f/∂x² = 12, ∂²f/∂x∂y = 0!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[12, 0], [0, 4]]</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=0, f'(0)=5, f''(0)=8</code>일 때 2차 테일러 근사로 추정한 <code>f(-1)</code>의 값은?",
+    "choices": [
+      "-5",
+      "1",
+      "-1",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "0 + (5)(-1) + ½(8)(-1)² = -1!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = -1</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=1, f'(0)=-4, f''(0)=-4</code>일 때 2차 테일러 근사로 추정한 <code>f(2)</code>의 값은?",
+    "choices": [
+      "-23",
+      "-15",
+      "-13",
+      "-7"
+    ],
+    "answer": 1,
+    "okMsg": "1 + (-4)(2) + ½(-4)(2)² = -15!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = -15</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=9, f'(0)=6, f''(0)=8</code>일 때 2차 테일러 근사로 추정한 <code>f(2)</code>의 값은?",
+    "choices": [
+      "37",
+      "53",
+      "39",
+      "21"
+    ],
+    "answer": 0,
+    "okMsg": "9 + (6)(2) + ½(8)(2)² = 37!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 37</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=9, f'(0)=2, f''(0)=6</code>일 때 2차 테일러 근사로 추정한 <code>f(2)</code>의 값은?",
+    "choices": [
+      "25",
+      "37",
+      "27",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "9 + (2)(2) + ½(6)(2)² = 25!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 25</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=2, f'(0)=2, f''(0)=0</code>일 때 2차 테일러 근사로 추정한 <code>f(-1)</code>의 값은?",
+    "choices": [
+      "-2",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "2 + (2)(-1) + ½(0)(-1)² = 0!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 0</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=9, f'(0)=4, f''(0)=8</code>일 때 2차 테일러 근사로 추정한 <code>f(2)</code>의 값은?",
+    "choices": [
+      "33",
+      "17",
+      "49",
+      "35"
+    ],
+    "answer": 0,
+    "okMsg": "9 + (4)(2) + ½(8)(2)² = 33!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 33</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=3, f'(0)=2, f''(0)=-4</code>일 때 2차 테일러 근사로 추정한 <code>f(2)</code>의 값은?",
+    "choices": [
+      "1",
+      "7",
+      "-1",
+      "-9"
+    ],
+    "answer": 2,
+    "okMsg": "3 + (2)(2) + ½(-4)(2)² = -1!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = -1</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=-2, f'(0)=2, f''(0)=0</code>일 때 2차 테일러 근사로 추정한 <code>f(1)</code>의 값은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "-2 + (2)(1) + ½(0)(1)² = 0!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 0</code>입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "<code>f(0)=-2, f'(0)=3, f''(0)=-8</code>일 때 2차 테일러 근사로 추정한 <code>f(-1)</code>의 값은?",
+    "choices": [
+      "-5",
+      "-13",
+      "-7",
+      "-9"
+    ],
+    "answer": 3,
+    "okMsg": "-2 + (3)(-1) + ½(-8)(-1)² = -9!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = -9</code>입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 3x² + 2xy + 3y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = 32, 극솟값(양의 정부호)",
+      "det(H) = 32, 안장점(부정호)",
+      "det(H) = 32, 극댓값(음의 정부호)",
+      "det(H) = 5, 극솟값(양의 정부호)"
+    ],
+    "answer": 0,
+    "okMsg": "det(H) = 36 - 4 = 32 → 극솟값(양의 정부호)!",
+    "explanationHtml": "<code>H₁₁ = 6 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 2x² + 3xy + 5y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = 31, 극댓값(음의 정부호)",
+      "det(H) = 31, 극솟값(양의 정부호)",
+      "det(H) = 1, 극솟값(양의 정부호)",
+      "det(H) = 31, 안장점(부정호)"
+    ],
+    "answer": 1,
+    "okMsg": "det(H) = 40 - 9 = 31 → 극솟값(양의 정부호)!",
+    "explanationHtml": "<code>H₁₁ = 4 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 4x² + 5xy + 1y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = -9, 안장점(부정호)",
+      "det(H) = -9, 극댓값(음의 정부호)",
+      "det(H) = -21, 안장점(부정호)",
+      "det(H) = -9, 극솟값(양의 정부호)"
+    ],
+    "answer": 0,
+    "okMsg": "det(H) = 16 - 25 = -9 → 안장점(부정호)!",
+    "explanationHtml": "<code>H₁₁ = 8 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 2x² + 6xy + 4y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = -4, 극솟값(양의 정부호)",
+      "det(H) = -4, 안장점(부정호)",
+      "det(H) = -28, 안장점(부정호)",
+      "det(H) = -4, 극댓값(음의 정부호)"
+    ],
+    "answer": 1,
+    "okMsg": "det(H) = 32 - 36 = -4 → 안장점(부정호)!",
+    "explanationHtml": "<code>H₁₁ = 4 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 4x² + 2xy + 3y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = 8, 극솟값(양의 정부호)",
+      "det(H) = 44, 극댓값(음의 정부호)",
+      "det(H) = 44, 극솟값(양의 정부호)",
+      "det(H) = 44, 안장점(부정호)"
+    ],
+    "answer": 2,
+    "okMsg": "det(H) = 48 - 4 = 44 → 극솟값(양의 정부호)!",
+    "explanationHtml": "<code>H₁₁ = 8 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "원점이 임계점인 <code>f(x, y) = 5x² + 5xy + 4y²</code>의 헤시안 행렬식 <code>det(H)</code>와 원점의 성격은?",
+    "choices": [
+      "det(H) = -5, 극솟값(양의 정부호)",
+      "det(H) = 55, 극댓값(음의 정부호)",
+      "det(H) = 55, 극솟값(양의 정부호)",
+      "det(H) = 55, 안장점(부정호)"
+    ],
+    "answer": 2,
+    "okMsg": "det(H) = 80 - 25 = 55 → 극솟값(양의 정부호)!",
+    "explanationHtml": "<code>H₁₁ = 10 > 0</code>이므로 <code>det(H) > 0</code>이면 극소, <code>det(H) < 0</code>이면 안장점입니다."
   },
   {
     "source": "EP.13 하",
@@ -1690,6 +6370,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "독립성 조건 <code>p(x, y) = p(x)p(y)</code>은 모든 <code>x, y</code> 조합에 대해 성립해야 합니다."
   },
   {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=4/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/10",
+      "17/20",
+      "3/20",
+      "1/10"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=1/20, P(1,0)=1/20, P(1,1)=17/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/10 ± 1",
+      "9/10",
+      "1/20"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+1)/20 = 1/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=2/20, P(1,1)=15/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/20",
+      "1/10",
+      "1/5",
+      "17/20"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=1/20, P(1,0)=4/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/20",
+      "1/4",
+      "9/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+1)/20 = 1/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=2/20, P(1,0)=2/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "1/5 ± 1",
+      "1/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+2)/20 = 1/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=2/20, P(1,0)=1/20, P(1,1)=16/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/20",
+      "1/20",
+      "17/20",
+      "1/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+2)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=2/20, P(1,0)=2/20, P(1,1)=12/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "7/10",
+      "3/10 ± 1",
+      "1/5",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+2)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=4/20, P(1,0)=3/20, P(1,1)=9/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "3/5",
+      "2/5",
+      "7/20"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+4)/20 = 2/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/20",
+      "1/10",
+      "1/4",
+      "3/4"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+4)/20 = 1/4!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/10",
+      "3/20",
+      "1/10",
+      "7/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+4)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=4/20, P(1,0)=3/20, P(1,1)=11/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "3/10",
+      "1/10",
+      "7/10"
+    ],
+    "answer": 1,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+4)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=3/20, P(1,0)=1/20, P(1,1)=12/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "1/4",
+      "13/20",
+      "7/20"
+    ],
+    "answer": 3,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+3)/20 = 7/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>7/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=11/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "2/5",
+      "3/5",
+      "1/5"
+    ],
+    "answer": 1,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+4)/20 = 2/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=1/20, P(1,0)=2/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "1/5",
+      "3/10",
+      "3/4"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+1)/20 = 1/4!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=3/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/4",
+      "3/20",
+      "17/20"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 4/5</code>, <code>P(A ∩ B) = 7/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "14/25",
+      "39/40",
+      "1/10",
+      "7/8"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 7/10 / 4/5 = 7/8!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 7/8</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 3/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "7/10",
+      "3/20",
+      "3/5",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 3/10 / 1/2 = 3/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 3/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 1/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "1/5",
+      "1/20",
+      "3/10",
+      "2/5"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/10 / 1/2 = 1/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 7/10</code>, <code>P(A ∩ B) = 3/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "37/70",
+      "3/7",
+      "21/100",
+      "2/5"
+    ],
+    "answer": 1,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 3/10 / 7/10 = 3/7!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 3/7</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 4/5</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "1/4",
+      "3/5",
+      "4/25",
+      "7/20"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 4/5 = 1/4!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 2/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "4/5",
+      "9/10",
+      "1/10",
+      "1/5"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 2/5 / 1/2 = 4/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 4/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "2/5",
+      "3/10",
+      "1/10",
+      "1/2"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 1/2 = 2/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 3/5</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "13/30",
+      "3/25",
+      "1/3",
+      "2/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 3/5 = 1/3!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 3/10</code>, <code>P(A ∩ B) = 1/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "3/100",
+      "13/30",
+      "1/3",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/10 / 3/10 = 1/3!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[-4, 8]</code> 위의 연속 균등분포 <code>U(-4, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "12",
+      "1/12",
+      "1/13",
+      "1/6"
+    ],
+    "answer": 1,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(-4)) = 1/12!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>12</code>의 역수 <code>1/12</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[3, 5]</code> 위의 연속 균등분포 <code>U(3, 5)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "2",
+      "1",
+      "1/3",
+      "1/2"
+    ],
+    "answer": 3,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(5-(3)) = 1/2!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>2</code>의 역수 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[0, 3]</code> 위의 연속 균등분포 <code>U(0, 3)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "2/3",
+      "3",
+      "1/4",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(3-(0)) = 1/3!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>3</code>의 역수 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[3, 8]</code> 위의 연속 균등분포 <code>U(3, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/6",
+      "5",
+      "1/5",
+      "2/5"
+    ],
+    "answer": 2,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(3)) = 1/5!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>5</code>의 역수 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[1, 8]</code> 위의 연속 균등분포 <code>U(1, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/7",
+      "7",
+      "2/7",
+      "1/8"
+    ],
+    "answer": 0,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(1)) = 1/7!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>7</code>의 역수 <code>1/7</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[2, 8]</code> 위의 연속 균등분포 <code>U(2, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/7",
+      "1/3",
+      "1/6",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(2)) = 1/6!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>6</code>의 역수 <code>1/6</code>입니다."
+  },
+  {
     "source": "EP.14 하",
     "stemHtml": "베이즈 정리 <code>p(x | y) = [p(y | x) · p(x)] / p(y)</code>에서 각 항의 명칭이 바르게 짝지어진 것은?",
     "choices": [
@@ -1818,6 +6888,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "E[Ax + b] = Aμ + b, Cov(Ax + b) = E[A(x-μ)(x-μ)ᵀAᵀ] = A Σ Aᵀ!",
     "explanationHtml": "선형변환 <code>A</code>는 공분산 행렬의 양쪽에 <code>A</code>와 <code>Aᵀ</code>로 곱해지며 평행이동 <code>b</code>는 공분산을 바꾸지 않습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 4</code>일 때, 선형 변환 <code>E[4X + (-8)]</code>의 값은?",
+    "choices": [
+      "8",
+      "-4",
+      "16",
+      "-16"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (-8) = 4(4) + (-8) = 8!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×4 + (-8) = 8</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 6</code>일 때, 선형 변환 <code>E[2X + (-6)]</code>의 값은?",
+    "choices": [
+      "8",
+      "0",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-6) = 2(6) + (-6) = 6!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×6 + (-6) = 6</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[2X + (-7)]</code>의 값은?",
+    "choices": [
+      "20",
+      "13",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-7) = 2(10) + (-7) = 13!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×10 + (-7) = 13</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[5X + (-1)]</code>의 값은?",
+    "choices": [
+      "49",
+      "50",
+      "9",
+      "45"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (-1) = 5(10) + (-1) = 49!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×10 + (-1) = 49</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[4X + (6)]</code>의 값은?",
+    "choices": [
+      "14",
+      "56",
+      "32",
+      "38"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (6) = 4(8) + (6) = 38!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×8 + (6) = 38</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 4</code>일 때, 선형 변환 <code>E[5X + (7)]</code>의 값은?",
+    "choices": [
+      "27",
+      "55",
+      "11",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (7) = 5(4) + (7) = 27!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×4 + (7) = 27</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 5</code>일 때, 선형 변환 <code>E[4X + (-8)]</code>의 값은?",
+    "choices": [
+      "12",
+      "-12",
+      "-3",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (-8) = 4(5) + (-8) = 12!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×5 + (-8) = 12</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 3</code>일 때, 선형 변환 <code>E[2X + (2)]</code>의 값은?",
+    "choices": [
+      "5",
+      "10",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (2) = 2(3) + (2) = 8!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×3 + (2) = 8</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 10</code>일 때, 선형 변환 <code>E[3X + (-8)]</code>의 값은?",
+    "choices": [
+      "2",
+      "6",
+      "30",
+      "22"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 3·E[X] + (-8) = 3(10) + (-8) = 22!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>3×10 + (-8) = 22</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[2X + (8)]</code>의 값은?",
+    "choices": [
+      "32",
+      "26",
+      "24",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (8) = 2(8) + (8) = 24!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×8 + (8) = 24</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 2</code>일 때, 선형 변환 <code>E[5X + (6)]</code>의 값은?",
+    "choices": [
+      "8",
+      "40",
+      "16",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (6) = 5(2) + (6) = 16!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×2 + (6) = 16</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[2X + (-4)]</code>의 값은?",
+    "choices": [
+      "16",
+      "12",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (-4) = 2(8) + (-4) = 12!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×8 + (-4) = 12</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 5</code>일 때, 선형 변환 <code>E[5X + (4)]</code>의 값은?",
+    "choices": [
+      "25",
+      "45",
+      "29",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (4) = 5(5) + (4) = 29!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×5 + (4) = 29</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[3X + (-7)]</code>의 값은?",
+    "choices": [
+      "3",
+      "24",
+      "1",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "기댓값의 선형성: 3·E[X] + (-7) = 3(8) + (-7) = 17!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>3×8 + (-7) = 17</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 8</code>일 때, 선형 변환 <code>E[4X + (3)]</code>의 값은?",
+    "choices": [
+      "35",
+      "11",
+      "32",
+      "44"
+    ],
+    "answer": 0,
+    "okMsg": "기댓값의 선형성: 4·E[X] + (3) = 4(8) + (3) = 35!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>4×8 + (3) = 35</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 6</code>일 때 <code>Var(4X + 10)</code>의 값은?",
+    "choices": [
+      "106",
+      "96",
+      "24",
+      "34"
+    ],
+    "answer": 1,
+    "okMsg": "상수 +10는 분산에 영향 없음, 계수 4는 제곱 → 4²×6 = 96!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 96</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 3</code>일 때 <code>Var(4X + 2)</code>의 값은?",
+    "choices": [
+      "14",
+      "48",
+      "12",
+      "50"
+    ],
+    "answer": 1,
+    "okMsg": "상수 +2는 분산에 영향 없음, 계수 4는 제곱 → 4²×3 = 48!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 48</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 3</code>일 때 <code>Var(3X + 8)</code>의 값은?",
+    "choices": [
+      "35",
+      "9",
+      "27",
+      "17"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 3는 제곱 → 3²×3 = 27!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 27</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 4</code>일 때 <code>Var(4X + 1)</code>의 값은?",
+    "choices": [
+      "64",
+      "65",
+      "17",
+      "16"
+    ],
+    "answer": 0,
+    "okMsg": "상수 +1는 분산에 영향 없음, 계수 4는 제곱 → 4²×4 = 64!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 64</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 9</code>일 때 <code>Var(5X + 6)</code>의 값은?",
+    "choices": [
+      "51",
+      "45",
+      "225",
+      "231"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +6는 분산에 영향 없음, 계수 5는 제곱 → 5²×9 = 225!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 225</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 7</code>일 때 <code>Var(2X + 8)</code>의 값은?",
+    "choices": [
+      "14",
+      "36",
+      "28",
+      "22"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 2는 제곱 → 2²×7 = 28!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 28</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 9</code>일 때 <code>Var(4X + 4)</code>의 값은?",
+    "choices": [
+      "36",
+      "148",
+      "40",
+      "144"
+    ],
+    "answer": 3,
+    "okMsg": "상수 +4는 분산에 영향 없음, 계수 4는 제곱 → 4²×9 = 144!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 144</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 2</code>일 때 <code>Var(3X + 5)</code>의 값은?",
+    "choices": [
+      "6",
+      "23",
+      "18",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "상수 +5는 분산에 영향 없음, 계수 3는 제곱 → 3²×2 = 18!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 18</code>입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "확률변수 <code>X</code>의 분산이 <code>Var(X) = 2</code>일 때 <code>Var(3X + 8)</code>의 값은?",
+    "choices": [
+      "26",
+      "14",
+      "6",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "상수 +8는 분산에 영향 없음, 계수 3는 제곱 → 3²×2 = 18!",
+    "explanationHtml": "분산 공식 <code>Var(aX+b) = a²Var(X) = 18</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.8</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "2/25",
+      "17/100",
+      "9/17",
+      "8/17"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = (0.8×0.1) / 17/100 = 8/17!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 8/17</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.6</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "2/11",
+      "3/50",
+      "33/100",
+      "9/11"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = (0.6×0.1) / 33/100 = 2/11!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 2/11</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.7</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "17/50",
+      "27/34",
+      "7/34",
+      "7/100"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = (0.7×0.1) / 17/50 = 7/34!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 7/34</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.4</code>, 우도 <code>P(B|A)=0.6</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "6/25",
+      "4/5",
+      "1/5",
+      "3/10"
+    ],
+    "answer": 1,
+    "okMsg": "P(A|B) = (0.6×0.4) / 3/10 = 4/5!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 4/5</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.7</code>, 오탐 <code>P(B|Aᶜ)=0.1</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "9/16",
+      "7/100",
+      "4/25",
+      "7/16"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = (0.7×0.1) / 4/25 = 7/16!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 7/16</code>입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "사전확률 <code>P(A)=0.1</code>, 우도 <code>P(B|A)=0.8</code>, 오탐 <code>P(B|Aᶜ)=0.3</code>일 때 베이즈 사후확률 <code>P(A|B)</code>는?",
+    "choices": [
+      "8/35",
+      "27/35",
+      "7/20",
+      "2/25"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = (0.8×0.1) / 7/20 = 8/35!",
+    "explanationHtml": "베이즈 정리 <code>P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)] = 8/35</code>입니다."
   },
   {
     "source": "EP.15 하",
@@ -1950,6 +7410,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "단, <code>X</code>와 <code>Y</code>가 각각 주변 가우시안인 것만으로는 부족하고 <strong>결합(Joint) 가우시안</strong>일 때만 성립합니다."
   },
   {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (-1, -2)</code>, 공분산 <code>Σ = diag(1, 9)</code>인 2D 가우시안에서 점 <code>x = (1, 10)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "22",
+      "20",
+      "6",
+      "148"
+    ],
+    "answer": 1,
+    "okMsg": "(2)²/1 + (12)²/9 = 4 + 16 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (-2, 2)</code>, 공분산 <code>Σ = diag(9, 9)</code>인 2D 가우시안에서 점 <code>x = (4, 14)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "20",
+      "22",
+      "6",
+      "180"
+    ],
+    "answer": 0,
+    "okMsg": "(6)²/9 + (12)²/9 = 4 + 16 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (3, 0)</code>, 공분산 <code>Σ = diag(16, 16)</code>인 2D 가우시안에서 점 <code>x = (19, 12)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "400",
+      "27",
+      "7",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "(16)²/16 + (12)²/16 = 16 + 9 = 25!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>25</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (0, 4)</code>, 공분산 <code>Σ = diag(16, 9)</code>인 2D 가우시안에서 점 <code>x = (4, 7)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "(4)²/16 + (3)²/9 = 1 + 1 = 2!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (-3, -1)</code>, 공분산 <code>Σ = diag(16, 16)</code>인 2D 가우시안에서 점 <code>x = (5, 11)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "208",
+      "13",
+      "15",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "(8)²/16 + (12)²/16 = 4 + 9 = 13!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>13</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (1, 1)</code>, 공분산 <code>Σ = diag(4, 16)</code>인 2D 가우시안에서 점 <code>x = (7, 13)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "20",
+      "18",
+      "6",
+      "180"
+    ],
+    "answer": 1,
+    "okMsg": "(6)²/4 + (12)²/16 = 9 + 9 = 18!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>18</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (2, -1)</code>, 공분산 <code>Σ = diag(16, 1)</code>인 2D 가우시안에서 점 <code>x = (10, 3)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "22",
+      "20",
+      "6",
+      "80"
+    ],
+    "answer": 1,
+    "okMsg": "(8)²/16 + (4)²/1 = 4 + 16 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (4, 0)</code>, 공분산 <code>Σ = diag(9, 4)</code>인 2D 가우시안에서 점 <code>x = (7, 4)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "5",
+      "25",
+      "7",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "(3)²/9 + (4)²/4 = 1 + 4 = 5!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (4, 1)</code>, 공분산 <code>Σ = diag(4, 16)</code>인 2D 가우시안에서 점 <code>x = (6, 5)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "4",
+      "20",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "(2)²/4 + (4)²/16 = 1 + 1 = 2!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (1, -1)</code>, 공분산 <code>Σ = diag(16, 16)</code>인 2D 가우시안에서 점 <code>x = (17, 7)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "22",
+      "20",
+      "6",
+      "320"
+    ],
+    "answer": 1,
+    "okMsg": "(16)²/16 + (8)²/16 = 16 + 4 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (3, -1)</code>, 공분산 <code>Σ = diag(9, 4)</code>인 2D 가우시안에서 점 <code>x = (15, 3)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "22",
+      "20",
+      "160",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "(12)²/9 + (4)²/4 = 16 + 4 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (2, -3)</code>, 공분산 <code>Σ = diag(1, 16)</code>인 2D 가우시안에서 점 <code>x = (4, 1)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "5",
+      "20",
+      "3",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "(2)²/1 + (4)²/16 = 4 + 1 = 5!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (-2, 3)</code>, 공분산 <code>Σ = diag(4, 1)</code>인 2D 가우시안에서 점 <code>x = (4, 4)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "37",
+      "4",
+      "12",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "(6)²/4 + (1)²/1 = 9 + 1 = 10!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (1, -3)</code>, 공분산 <code>Σ = diag(16, 9)</code>인 2D 가우시안에서 점 <code>x = (9, 0)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "3",
+      "7",
+      "73",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "(8)²/16 + (3)²/9 = 4 + 1 = 5!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "평균 <code>μ = (0, -1)</code>, 공분산 <code>Σ = diag(16, 16)</code>인 2D 가우시안에서 점 <code>x = (16, 7)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "20",
+      "320",
+      "6",
+      "22"
+    ],
+    "answer": 0,
+    "okMsg": "(16)²/16 + (8)²/16 = 16 + 4 = 20!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>20</code>입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(3, 2)</code>를 <code>Y = 2X + (2)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(8, 8)",
+      "N(8, 4)",
+      "N(6, 8)",
+      "N(5, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "평균 2(3)+(2)=8, 분산 2²×2=8!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(8, 8)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(-2, 4)</code>를 <code>Y = 4X + (-3)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(-11, 16)",
+      "N(-11, 64)",
+      "N(-8, 64)",
+      "N(-11, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "평균 4(-2)+(-3)=-11, 분산 4²×4=64!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-11, 64)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(1, 2)</code>를 <code>Y = 2X + (2)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(3, 8)",
+      "N(4, 4)",
+      "N(4, 8)",
+      "N(2, 8)"
+    ],
+    "answer": 2,
+    "okMsg": "평균 2(1)+(2)=4, 분산 2²×2=8!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(4, 8)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(0, 3)</code>를 <code>Y = 4X + (-3)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(-3, 12)",
+      "N(-3, 48)",
+      "N(-3, 0)",
+      "N(0, 48)"
+    ],
+    "answer": 1,
+    "okMsg": "평균 4(0)+(-3)=-3, 분산 4²×3=48!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-3, 48)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(-3, 3)</code>를 <code>Y = 3X + (-5)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(-14, 9)",
+      "N(-9, 27)",
+      "N(-14, -2)",
+      "N(-14, 27)"
+    ],
+    "answer": 3,
+    "okMsg": "평균 3(-3)+(-5)=-14, 분산 3²×3=27!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-14, 27)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(4, 2)</code>를 <code>Y = 4X + (1)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(16, 32)",
+      "N(17, 8)",
+      "N(17, 32)",
+      "N(17, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "평균 4(4)+(1)=17, 분산 4²×2=32!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(17, 32)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(3, 2)</code>를 <code>Y = 4X + (-1)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(12, 32)",
+      "N(11, 32)",
+      "N(11, 1)",
+      "N(11, 8)"
+    ],
+    "answer": 1,
+    "okMsg": "평균 4(3)+(-1)=11, 분산 4²×2=32!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(11, 32)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(0, 3)</code>를 <code>Y = 3X + (-2)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(0, 27)",
+      "N(-2, 1)",
+      "N(-2, 9)",
+      "N(-2, 27)"
+    ],
+    "answer": 3,
+    "okMsg": "평균 3(0)+(-2)=-2, 분산 3²×3=27!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-2, 27)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>X ~ N(-1, 4)</code>를 <code>Y = 5X + (-2)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(-7, 100)",
+      "N(-5, 100)",
+      "N(-7, 20)",
+      "N(-7, 2)"
+    ],
+    "answer": 0,
+    "okMsg": "평균 5(-1)+(-2)=-7, 분산 5²×4=100!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-7, 100)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((-1, 5)ᵀ, [[7, 1], [1, 5]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(4, 5)",
+      "N(5, 5)",
+      "N(5, 6)",
+      "N(-1, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(5, 5)!",
+    "explanationHtml": "공분산 항 <code>1</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(5, 5)</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((1, 4)ᵀ, [[8, 0], [0, 4]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(4, 12)",
+      "N(4, 4)",
+      "N(1, 8)",
+      "N(5, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(4, 4)!",
+    "explanationHtml": "공분산 항 <code>0</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(4, 4)</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((2, -1)ᵀ, [[3, 0], [0, 6]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(-1, 9)",
+      "N(-1, 6)",
+      "N(2, 3)",
+      "N(1, 6)"
+    ],
+    "answer": 1,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(-1, 6)!",
+    "explanationHtml": "공분산 항 <code>0</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(-1, 6)</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((2, -4)ᵀ, [[5, 0], [0, 6]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(-2, 6)",
+      "N(2, 5)",
+      "N(-4, 6)",
+      "N(-4, 11)"
+    ],
+    "answer": 2,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(-4, 6)!",
+    "explanationHtml": "공분산 항 <code>0</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(-4, 6)</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((-2, -5)ᵀ, [[3, 0], [0, 2]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(-5, 2)",
+      "N(-7, 2)",
+      "N(-5, 5)",
+      "N(-2, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(-5, 2)!",
+    "explanationHtml": "공분산 항 <code>0</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(-5, 2)</code>입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "결합 가우시안 <code>(X₁, X₂) ~ N((5, 4)ᵀ, [[9, 1], [1, 3]])</code>에서 <code>X₂</code>의 주변분포 <code>p(X₂)</code>는?",
+    "choices": [
+      "N(5, 9)",
+      "N(4, 4)",
+      "N(4, 3)",
+      "N(9, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "다변량 가우시안의 주변분포는 해당 행·열만 그대로 추출 → N(4, 3)!",
+    "explanationHtml": "공분산 항 <code>1</code>와 무관하게 <code>X₂</code>의 주변분포는 <code>N(4, 3)</code>입니다."
+  },
+  {
     "source": "EP.16 하",
     "stemHtml": "베이즈 추론에서 <strong>켤레사전분포(Conjugate Prior)</strong>를 사용하는 가장 큰 수학적 이점은?",
     "choices": [
@@ -2078,6 +7928,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "∫ p(x|θ)dx = 1의 양변을 θ로 미분하면 ∇A(θ) = E[φ(x)], 두 번 미분한 ∇²A(θ)는 Cov(φ(x))!",
     "explanationHtml": "<code>A(θ)</code>는 누적생성함수(Log-Partition Function) 역할을 하며, 1차 미분은 평균, 2차 미분(헤시안)은 공분산 행렬을 줍니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 5)</code>를 두고 <code>8</code>회 시행 중 앞면이 <code>6</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 11)",
+      "Beta(6, 2)",
+      "Beta(12, 11)",
+      "Beta(10, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 4+6 = 10, β' = 5+2 = 7!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>6</code>를 <code>α</code>에, 실패 횟수 <code>2</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(1, 2)</code>를 두고 <code>8</code>회 시행 중 앞면이 <code>1</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(1, 7)",
+      "Beta(9, 3)",
+      "Beta(2, 9)",
+      "Beta(8, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "α' = 1+1 = 2, β' = 2+7 = 9!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>1</code>를 <code>α</code>에, 실패 횟수 <code>7</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 6)</code>를 두고 <code>11</code>회 시행 중 앞면이 <code>10</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(14, 7)",
+      "Beta(10, 1)",
+      "Beta(5, 16)",
+      "Beta(15, 16)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 4+10 = 14, β' = 6+1 = 7!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>10</code>를 <code>α</code>에, 실패 횟수 <code>1</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 1)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>13</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 14)",
+      "Beta(19, 14)",
+      "Beta(13, 1)",
+      "Beta(18, 2)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+13 = 18, β' = 1+1 = 2!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>13</code>를 <code>α</code>에, 실패 횟수 <code>1</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(3, 1)</code>를 두고 <code>13</code>회 시행 중 앞면이 <code>9</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(7, 10)",
+      "Beta(9, 4)",
+      "Beta(16, 10)",
+      "Beta(12, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 3+9 = 12, β' = 1+4 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>9</code>를 <code>α</code>에, 실패 횟수 <code>4</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 4)</code>를 두고 <code>11</code>회 시행 중 앞면이 <code>2</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(16, 6)",
+      "Beta(14, 6)",
+      "Beta(2, 9)",
+      "Beta(7, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+2 = 7, β' = 4+9 = 13!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>2</code>를 <code>α</code>에, 실패 횟수 <code>9</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 2)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>5</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(5, 9)",
+      "Beta(19, 7)",
+      "Beta(14, 7)",
+      "Beta(10, 11)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+5 = 10, β' = 2+9 = 11!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>5</code>를 <code>α</code>에, 실패 횟수 <code>9</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(3, 2)</code>를 두고 <code>6</code>회 시행 중 앞면이 <code>4</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(9, 6)",
+      "Beta(4, 2)",
+      "Beta(5, 6)",
+      "Beta(7, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 3+4 = 7, β' = 2+2 = 4!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>4</code>를 <code>α</code>에, 실패 횟수 <code>2</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 3)</code>를 두고 <code>6</code>회 시행 중 앞면이 <code>3</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(3, 3)",
+      "Beta(11, 6)",
+      "Beta(8, 9)",
+      "Beta(8, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+3 = 8, β' = 3+3 = 6!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>3</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 4)</code>를 두고 <code>15</code>회 시행 중 앞면이 <code>2</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 17)",
+      "Beta(17, 6)",
+      "Beta(2, 13)",
+      "Beta(19, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 4+2 = 6, β' = 4+13 = 17!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>2</code>를 <code>α</code>에, 실패 횟수 <code>13</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 6)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>3</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(19, 9)",
+      "Beta(3, 11)",
+      "Beta(8, 17)",
+      "Beta(16, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "α' = 5+3 = 8, β' = 6+11 = 17!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>3</code>를 <code>α</code>에, 실패 횟수 <code>11</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(1, 4)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>10</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(5, 14)",
+      "Beta(10, 4)",
+      "Beta(15, 14)",
+      "Beta(11, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 1+10 = 11, β' = 4+4 = 8!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>10</code>를 <code>α</code>에, 실패 횟수 <code>4</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 2)</code>를 두고 <code>10</code>회 시행 중 앞면이 <code>7</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(8, 9)",
+      "Beta(15, 9)",
+      "Beta(7, 3)",
+      "Beta(12, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+7 = 12, β' = 2+3 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>7</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(2, 2)</code>를 두고 <code>12</code>회 시행 중 앞면이 <code>9</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(14, 11)",
+      "Beta(11, 5)",
+      "Beta(9, 3)",
+      "Beta(5, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "α' = 2+9 = 11, β' = 2+3 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>9</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(6, 6)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>6</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(12, 14)",
+      "Beta(20, 12)",
+      "Beta(14, 12)",
+      "Beta(6, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 6+6 = 12, β' = 6+8 = 14!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>6</code>를 <code>α</code>에, 실패 횟수 <code>8</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 10)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/12",
+      "7/17",
+      "10/17",
+      "7/12"
+    ],
+    "answer": 1,
+    "okMsg": "(7) / (17) = 7/17!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/17</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(8, 5)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/13",
+      "4/3",
+      "5/6",
+      "8/13"
+    ],
+    "answer": 3,
+    "okMsg": "(8) / (13) = 8/13!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 8/13</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 4)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/6",
+      "7/6",
+      "4/11",
+      "7/11"
+    ],
+    "answer": 3,
+    "okMsg": "(7) / (11) = 7/11!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/11</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 3)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "4/5",
+      "7/10",
+      "7/5",
+      "3/10"
+    ],
+    "answer": 1,
+    "okMsg": "(7) / (10) = 7/10!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/10</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(8, 10)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "1/3",
+      "8/9",
+      "5/9",
+      "4/9"
+    ],
+    "answer": 3,
+    "okMsg": "(8) / (18) = 4/9!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 4/9</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(6, 12)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "1/8",
+      "3/4",
+      "2/3",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "(6) / (18) = 1/3!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(13, 2)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "13/12",
+      "2/15",
+      "11/12",
+      "13/15"
+    ],
+    "answer": 3,
+    "okMsg": "(13) / (15) = 13/15!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 13/15</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(6, 7)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "7/13",
+      "6/13",
+      "1/2",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "(6) / (13) = 6/13!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 6/13</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(4, 6)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "3/5",
+      "2/5",
+      "1",
+      "1/4"
+    ],
+    "answer": 1,
+    "okMsg": "(4) / (10) = 2/5!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = 3X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 7/10</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "-7/30",
+      "21/10",
+      "7/10",
+      "7/30"
+    ],
+    "answer": 3,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 7/10 / |3| = 7/30!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|3|</code>를 곱해 <code>7/30</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -4X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 2/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "8/5",
+      "1/10",
+      "-1/10",
+      "2/5"
+    ],
+    "answer": 1,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 2/5 / |-4| = 1/10!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-4|</code>를 곱해 <code>1/10</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -3X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 4/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "-4/15",
+      "4/5",
+      "4/15",
+      "12/5"
+    ],
+    "answer": 2,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 4/5 / |-3| = 4/15!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-3|</code>를 곱해 <code>4/15</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -2X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 1/2</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "1/4",
+      "1",
+      "1/2",
+      "-1/4"
+    ],
+    "answer": 0,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 1/2 / |-2| = 1/4!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-2|</code>를 곱해 <code>1/4</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = 4X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 4/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "4/5",
+      "-1/5",
+      "16/5",
+      "1/5"
+    ],
+    "answer": 3,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 4/5 / |4| = 1/5!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|4|</code>를 곱해 <code>1/5</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -2X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 3/10</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "3/5",
+      "-3/20",
+      "3/20",
+      "3/10"
+    ],
+    "answer": 2,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 3/10 / |-2| = 3/20!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-2|</code>를 곱해 <code>3/20</code>가 됩니다."
   },
   {
     "source": "EP.17 하",
@@ -2210,6 +8450,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "개별 스텝의 기울기는 잡음이 있지만 평균 방향이 정확히 진짜 하강 방향과 일치하므로 SGD가 수렴합니다."
   },
   {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "16회",
+      "512회",
+      "32회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 32 = 16회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>16</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 256</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "256회",
+      "64회",
+      "8회",
+      "32회"
+    ],
+    "answer": 3,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 256 / 8 = 32회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>32</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "2회",
+      "32회",
+      "4회",
+      "64회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 32 = 2회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>2</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "512회",
+      "64회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 16 = 32회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>32</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 256</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "8회",
+      "256회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 256 / 32 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 1024</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "128회",
+      "256회",
+      "1024회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 1024 / 8 = 128회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>128</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "8회",
+      "128회",
+      "4회",
+      "16회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 16 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "32회",
+      "16회",
+      "8회",
+      "128회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 8 = 16회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>16</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 8</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "4회",
+      "8회",
+      "64회",
+      "16회"
+    ],
+    "answer": 1,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 8 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>8</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 512</code>개, 미니배치 크기 <code>B = 64</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "16회",
+      "512회",
+      "8회",
+      "64회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 512 / 64 = 8회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>64</code>로 나눈 <code>8</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 2048</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "256회",
+      "2048회",
+      "16회",
+      "128회"
+    ],
+    "answer": 3,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 2048 / 16 = 128회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>128</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 2048</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "128회",
+      "2048회",
+      "32회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 2048 / 32 = 64회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>64</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "16회",
+      "4회",
+      "8회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 16 = 4회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>4</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 32</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "4회",
+      "128회",
+      "32회",
+      "8회"
+    ],
+    "answer": 0,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 32 = 4회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>32</code>로 나눈 <code>4</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "학습 데이터 <code>N = 128</code>개, 미니배치 크기 <code>B = 64</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "4회",
+      "2회",
+      "128회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 128 / 64 = 2회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>64</code>로 나눈 <code>2</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.5, v_(t-1)=3, η=0.1, g_t=6</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.6",
+      "0.9",
+      "7.5",
+      "2.1"
+    ],
+    "answer": 3,
+    "okMsg": "0.5×3 + 0.1×6 = 2.1!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.1</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=6, η=0.1, g_t=7</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.7",
+      "5.5",
+      "11.8",
+      "4.1"
+    ],
+    "answer": 1,
+    "okMsg": "0.8×6 + 0.1×7 = 5.5!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>5.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=8, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.7",
+      "8.5",
+      "7.7",
+      "12.2"
+    ],
+    "answer": 2,
+    "okMsg": "0.9×8 + 0.1×5 = 7.7!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>7.7</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=8, η=0.1, g_t=4</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "6.8",
+      "7.6",
+      "8.4",
+      "11.2"
+    ],
+    "answer": 1,
+    "okMsg": "0.9×8 + 0.1×4 = 7.6!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>7.6</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.5, v_(t-1)=6, η=0.1, g_t=8</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.8",
+      "6.8",
+      "2.2",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "0.5×6 + 0.1×8 = 3.8!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>3.8</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=3, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "2.9",
+      "1.9",
+      "7.4",
+      "3.5"
+    ],
+    "answer": 0,
+    "okMsg": "0.8×3 + 0.1×5 = 2.9!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.9</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=2, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "2.5",
+      "2.1",
+      "1.1",
+      "6.6"
+    ],
+    "answer": 1,
+    "okMsg": "0.8×2 + 0.1×5 = 2.1!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>2.1</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.9, v_(t-1)=6, η=0.1, g_t=5</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "5.9",
+      "4.9",
+      "10.4",
+      "6.5"
+    ],
+    "answer": 0,
+    "okMsg": "0.9×6 + 0.1×5 = 5.9!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>5.9</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "모멘텀 경사하강법 <code>v_t = βv_(t-1) + ηg_t</code>에서 <code>β=0.8, v_(t-1)=4, η=0.1, g_t=3</code>일 때 새 속도 <code>v_t</code>는?",
+    "choices": [
+      "3.5",
+      "4.3",
+      "6.2",
+      "2.9"
+    ],
+    "answer": 0,
+    "okMsg": "0.8×4 + 0.1×3 = 3.5!",
+    "explanationHtml": "이전 관성에 <code>β</code>를 곱하고 현재 기울기 스텝을 더해 <code>3.5</code>를 얻습니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 2x²</code>에 초기점 <code>x₀ = 4</code>, 학습률 <code>η = 0.1</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "2.44",
+      "1.44",
+      "2.56",
+      "2.4"
+    ],
+    "answer": 1,
+    "okMsg": "매 스텝 (1 - 4×0.1)배 축소 → x₂ = 1.44!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>1.44</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 20</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "6",
+      "11.25",
+      "5",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 5!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>5</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 8</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "4",
+      "2",
+      "4.5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 2!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>2</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 16</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "8",
+      "9",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 4!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>4</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 2x²</code>에 초기점 <code>x₀ = 20</code>, 학습률 <code>η = 0.1</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "7.2",
+      "8.2",
+      "12",
+      "12.8"
+    ],
+    "answer": 0,
+    "okMsg": "매 스텝 (1 - 4×0.1)배 축소 → x₂ = 7.2!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>7.2</code>가 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "<code>f(x) = 1x²</code>에 초기점 <code>x₀ = 10</code>, 학습률 <code>η = 0.25</code>로 경사하강법을 <strong>2스텝</strong> 적용한 <code>x₂</code>는?",
+    "choices": [
+      "5.625",
+      "3.5",
+      "5",
+      "2.5"
+    ],
+    "answer": 3,
+    "okMsg": "매 스텝 (1 - 2×0.25)배 축소 → x₂ = 2.5!",
+    "explanationHtml": "<code>x_{k+1} = (1 - 2aη)x_k</code>이므로 2스텝 후 <code>2.5</code>가 됩니다."
+  },
+  {
     "source": "EP.18 하",
     "stemHtml": "등식 제약 <code>g(x) = 0</code> 아래에서 목적함수 <code>f(x)</code>를 최소화할 때, 라그랑주 승수법이 요구하는 기하학적 최적 조건은?",
     "choices": [
@@ -2338,6 +8968,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "볼록 함수는 평균의 함숫값이 함숫값의 평균 이하: f(E[X]) ≤ E[f(X)]! (오목 함수 ln x에서는 반대)",
     "explanationHtml": "옌센 부등식은 EM 알고리즘의 증거 하한(ELBO) 유도와 정보이론(KL 발산 ≥ 0)의 핵심 토대입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 10</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "50",
+      "25",
+      "100",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 5에서 최솟값 50!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 5</code>를 대입하면 최솟값은 <code>5² + 5² = 50</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 14</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "14",
+      "196",
+      "98",
+      "49"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 7에서 최솟값 98!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 7</code>를 대입하면 최솟값은 <code>7² + 7² = 98</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 4</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "4",
+      "8",
+      "10",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 2에서 최솟값 8!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 2</code>를 대입하면 최솟값은 <code>2² + 2² = 8</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 22</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "121",
+      "484",
+      "22",
+      "242"
+    ],
+    "answer": 3,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 11에서 최솟값 242!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 11</code>를 대입하면 최솟값은 <code>11² + 11² = 242</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 48</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "576",
+      "48",
+      "1152",
+      "2304"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 24에서 최솟값 1152!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 24</code>를 대입하면 최솟값은 <code>24² + 24² = 1152</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 18</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "324",
+      "18",
+      "162",
+      "81"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 9에서 최솟값 162!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 9</code>를 대입하면 최솟값은 <code>9² + 9² = 162</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 38</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "722",
+      "38",
+      "361",
+      "1444"
+    ],
+    "answer": 0,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 19에서 최솟값 722!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 19</code>를 대입하면 최솟값은 <code>19² + 19² = 722</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 28</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "784",
+      "392",
+      "28",
+      "196"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 14에서 최솟값 392!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 14</code>를 대입하면 최솟값은 <code>14² + 14² = 392</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 6</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "36",
+      "18",
+      "6",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 3에서 최솟값 18!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 3</code>를 대입하면 최솟값은 <code>3² + 3² = 18</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 2</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 1에서 최솟값 2!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 1</code>를 대입하면 최솟값은 <code>1² + 1² = 2</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 12</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "36",
+      "144",
+      "72",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 6에서 최솟값 72!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 6</code>를 대입하면 최솟값은 <code>6² + 6² = 72</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 30</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "225",
+      "30",
+      "450",
+      "900"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 15에서 최솟값 450!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 15</code>를 대입하면 최솟값은 <code>15² + 15² = 450</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 8</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "8",
+      "64",
+      "32",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 4에서 최솟값 32!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 4</code>를 대입하면 최솟값은 <code>4² + 4² = 32</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 26</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "26",
+      "338",
+      "169",
+      "676"
+    ],
+    "answer": 1,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 13에서 최솟값 338!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 13</code>를 대입하면 최솟값은 <code>13² + 13² = 338</code>입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "등식 제약 <code>x + y = 46</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "529",
+      "46",
+      "2116",
+      "1058"
+    ],
+    "answer": 3,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 23에서 최솟값 1058!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 23</code>를 대입하면 최솟값은 <code>23² + 23² = 1058</code>입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 6x² + (5)x + (0)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 17, 판별 불가",
+      "f''(x) = 12 > 0, 볼록(Convex)",
+      "f''(x) = 6 > 0, 볼록(Convex)",
+      "f''(x) = 12 > 0, 오목(Concave)"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 12 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>12 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (3)x + (-3)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)",
+      "f''(x) = 19, 판별 불가"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (-2)x + (-3)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14, 판별 불가",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 3x² + (-1)x + (-4)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 6 > 0, 오목(Concave)",
+      "f''(x) = 6 > 0, 볼록(Convex)",
+      "f''(x) = 3 > 0, 볼록(Convex)",
+      "f''(x) = 5, 판별 불가"
+    ],
+    "answer": 1,
+    "okMsg": "f''(x) = 6 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>6 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 7x² + (-1)x + (-1)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14 > 0, 볼록(Convex)",
+      "f''(x) = 7 > 0, 볼록(Convex)",
+      "f''(x) = 14 > 0, 오목(Concave)",
+      "f''(x) = 13, 판별 불가"
+    ],
+    "answer": 0,
+    "okMsg": "f''(x) = 14 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>14 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (-1)x + (-2)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 7, 판별 불가",
+      "f''(x) = 8 > 0, 오목(Concave)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 3,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 8x² + (-6)x + (-4)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 10, 판별 불가",
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 볼록(Convex)",
+      "f''(x) = 16 > 0, 오목(Concave)"
+    ],
+    "answer": 2,
+    "okMsg": "f''(x) = 16 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>16 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (3)x + (1)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 11, 판별 불가",
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 오목(Concave)"
+    ],
+    "answer": 2,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "2차 함수 <code>f(x) = 4x² + (6)x + (-2)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 14, 판별 불가",
+      "f''(x) = 8 > 0, 오목(Concave)",
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 8 > 0, 볼록(Convex)"
+    ],
+    "answer": 3,
+    "okMsg": "f''(x) = 8 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>8 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -20 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "20",
+      "-20"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -20 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -17 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "17",
+      "0",
+      "1",
+      "-17"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -17 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -14 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "14",
+      "0",
+      "-14"
+    ],
+    "answer": 2,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -14 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -19 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "0",
+      "-19",
+      "1",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -19 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -5 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "-5",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -5 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "부등식 제약 <code>g(x) ≤ 0</code>을 갖는 최적화 문제의 최적점 <code>x*</code>에서 <code>g(x*) = -10 < 0</code>(비활성 제약)일 때, KKT 상보여유성 조건에 의해 라그랑주 승수 <code>λ*</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "10",
+      "-10"
+    ],
+    "answer": 1,
+    "okMsg": "λ* · g(x*) = 0이고 g(x*) = -10 ≠ 0이므로 반드시 λ* = 0!",
+    "explanationHtml": "제약 경계에 닿지 않은 비활성 제약은 최적해에 영향을 주지 않아 승수 <code>λ* = 0</code>입니다."
   },
   {
     "source": "EP.19 하",
@@ -2470,6 +9490,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 잡음까지 억지로 0으로 맞추려 들 때 과적합이 발생합니다."
   },
   {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 50개",
+      "학습 50개, 검증 450개",
+      "학습 450개, 검증 50개",
+      "학습 250개, 검증 250개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(50개), 나머지 9폴드(450개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/10 = 50</code>개이며 나머지 <code>450</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 200</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 100개, 검증 100개",
+      "학습 200개, 검증 40개",
+      "학습 160개, 검증 40개",
+      "학습 40개, 검증 160개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(40개), 나머지 4폴드(160개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>200/5 = 40</code>개이며 나머지 <code>160</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 250개, 검증 750개",
+      "학습 500개, 검증 500개",
+      "학습 1000개, 검증 250개",
+      "학습 750개, 검증 250개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(250개), 나머지 3폴드(750개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/4 = 250</code>개이며 나머지 <code>750</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 200</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 200개, 검증 50개",
+      "학습 150개, 검증 50개",
+      "학습 100개, 검증 100개",
+      "학습 50개, 검증 150개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(50개), 나머지 3폴드(150개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>200/4 = 50</code>개이며 나머지 <code>150</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 500개",
+      "학습 100개, 검증 900개",
+      "학습 1000개, 검증 100개",
+      "학습 900개, 검증 100개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(100개), 나머지 9폴드(900개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/10 = 100</code>개이며 나머지 <code>900</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 300</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 150개, 검증 150개",
+      "학습 60개, 검증 240개",
+      "학습 300개, 검증 60개",
+      "학습 240개, 검증 60개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(60개), 나머지 4폴드(240개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>300/5 = 60</code>개이며 나머지 <code>240</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 100</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 100개, 검증 20개",
+      "학습 80개, 검증 20개",
+      "학습 50개, 검증 50개",
+      "학습 20개, 검증 80개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(20개), 나머지 4폴드(80개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>100/5 = 20</code>개이며 나머지 <code>80</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 100</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 75개, 검증 25개",
+      "학습 50개, 검증 50개",
+      "학습 25개, 검증 75개",
+      "학습 100개, 검증 25개"
+    ],
+    "answer": 0,
+    "okMsg": "검증 1폴드(25개), 나머지 3폴드(75개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>100/4 = 25</code>개이며 나머지 <code>75</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 125개",
+      "학습 375개, 검증 125개",
+      "학습 250개, 검증 250개",
+      "학습 125개, 검증 375개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(125개), 나머지 3폴드(375개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/4 = 125</code>개이며 나머지 <code>375</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 120개, 검증 480개",
+      "학습 600개, 검증 120개",
+      "학습 300개, 검증 300개",
+      "학습 480개, 검증 120개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(120개), 나머지 4폴드(480개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/5 = 120</code>개이며 나머지 <code>480</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 250개, 검증 250개",
+      "학습 400개, 검증 100개",
+      "학습 500개, 검증 100개",
+      "학습 100개, 검증 400개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(100개), 나머지 4폴드(400개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/5 = 100</code>개이며 나머지 <code>400</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 200개, 검증 800개",
+      "학습 500개, 검증 500개",
+      "학습 1000개, 검증 200개",
+      "학습 800개, 검증 200개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(200개), 나머지 4폴드(800개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/5 = 200</code>개이며 나머지 <code>800</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 300개, 검증 300개",
+      "학습 150개, 검증 450개",
+      "학습 450개, 검증 150개",
+      "학습 600개, 검증 150개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(150개), 나머지 3폴드(450개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/4 = 150</code>개이며 나머지 <code>450</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 300</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 75개, 검증 225개",
+      "학습 150개, 검증 150개",
+      "학습 300개, 검증 75개",
+      "학습 225개, 검증 75개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(75개), 나머지 3폴드(225개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>300/4 = 75</code>개이며 나머지 <code>225</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 60개, 검증 540개",
+      "학습 600개, 검증 60개",
+      "학습 540개, 검증 60개",
+      "학습 300개, 검증 300개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(60개), 나머지 9폴드(540개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/10 = 60</code>개이며 나머지 <code>540</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 5</code>, 분산 <code>Var = 11</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "37",
+      "42",
+      "17",
+      "36"
+    ],
+    "answer": 0,
+    "okMsg": "5² + 11 + 1 = 37!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 25 + 11 + 1 = 37</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 1</code>, 분산 <code>Var = 8</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "10",
+      "11",
+      "9",
+      "66"
+    ],
+    "answer": 0,
+    "okMsg": "1² + 8 + 1 = 10!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 1 + 8 + 1 = 10</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 3</code>, 분산 <code>Var = 7</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "20",
+      "11",
+      "16",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "3² + 7 + 1 = 17!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 9 + 7 + 1 = 17</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 2</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "18",
+      "23",
+      "7",
+      "19"
+    ],
+    "answer": 3,
+    "okMsg": "4² + 2 + 1 = 19!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 2 + 1 = 19</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 2</code>, 분산 <code>Var = 7</code>, 불가피한 잡음 분산 <code>σ² = 3</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "16",
+      "14",
+      "12",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "2² + 7 + 3 = 14!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 4 + 7 + 3 = 14</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 2</code>, 분산 <code>Var = 6</code>, 불가피한 잡음 분산 <code>σ² = 5</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "10",
+      "15",
+      "13",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "2² + 6 + 5 = 15!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 4 + 6 + 5 = 15</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 3</code>, 분산 <code>Var = 8</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "17",
+      "18",
+      "12",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "3² + 8 + 1 = 18!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 9 + 8 + 1 = 18</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 10</code>, 불가피한 잡음 분산 <code>σ² = 5</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "31",
+      "35",
+      "26",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "4² + 10 + 5 = 31!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 10 + 5 = 31</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 9</code>, 불가피한 잡음 분산 <code>σ² = 3</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "25",
+      "16",
+      "32",
+      "28"
+    ],
+    "answer": 3,
+    "okMsg": "4² + 9 + 3 = 28!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 9 + 3 = 28</code>입니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 80</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "81회",
+      "80회",
+      "10회",
+      "79회"
+    ],
+    "answer": 1,
+    "okMsg": "K = N인 교차검증이므로 총 80번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>79</code>개로 학습하는 과정을 <code>80</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 89</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "89회",
+      "90회",
+      "88회",
+      "10회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 89번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>88</code>개로 학습하는 과정을 <code>89</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 45</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "45회",
+      "46회",
+      "44회",
+      "10회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 45번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>44</code>개로 학습하는 과정을 <code>45</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 44</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "43회",
+      "45회",
+      "44회",
+      "10회"
+    ],
+    "answer": 2,
+    "okMsg": "K = N인 교차검증이므로 총 44번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>43</code>개로 학습하는 과정을 <code>44</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 86</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "87회",
+      "10회",
+      "85회",
+      "86회"
+    ],
+    "answer": 3,
+    "okMsg": "K = N인 교차검증이므로 총 86번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>85</code>개로 학습하는 과정을 <code>86</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 113</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "113회",
+      "114회",
+      "10회",
+      "112회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 113번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>112</code>개로 학습하는 과정을 <code>113</code>회 반복합니다."
+  },
+  {
     "source": "EP.20 하",
     "stemHtml": "최대우도추정(MLE)에서 우도 함수 <code>∏ p(xₙ | θ)</code> 대신 <strong>로그우도 <code>∑ ln p(xₙ | θ)</code></strong>를 최대화하는 주된 이유로 옳은 것은?",
     "choices": [
@@ -2598,6 +10008,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "충돌기(V-structure)에서는 결과 C를 알기 전엔 A, B가 독립이지만, 결과 C를 보고 나면 한 원인이 설명될 때 다른 원인 확률이 바뀌는 종속이 생깁니다!",
     "explanationHtml": "예를 들어 <code>잔디가 젖음(C)</code>을 관측하면 <code>비가 옴(A)</code>과 <code>스프링클러(B)</code>가 서로 경쟁적으로 설명(Explaining Away)하게 됩니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>20</code>번 중 성공이 <code>8</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/5",
+      "2/5",
+      "9/22",
+      "8/21"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 8/20 = 2/5!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>13</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "2/5",
+      "8/13",
+      "5/13",
+      "5/14"
+    ],
+    "answer": 2,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/13 = 5/13!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/13</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>3</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "2/7",
+      "1/4",
+      "3/13",
+      "3/4"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 3/12 = 1/4!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>10</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "5/6",
+      "10/13",
+      "1/6",
+      "11/14"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 10/12 = 5/6!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/6</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>25</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "2/9",
+      "5/26"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/25 = 1/5!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>7</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7/12",
+      "4/7",
+      "7/13",
+      "5/12"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 7/12 = 7/12!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>7/12</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>16</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "6/17",
+      "5/8",
+      "7/18",
+      "3/8"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/16 = 3/8!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>3/8</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>11</code>번 중 성공이 <code>7</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7/12",
+      "4/11",
+      "8/13",
+      "7/11"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 7/11 = 7/11!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>7/11</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>17</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "11/17",
+      "7/19",
+      "1/3",
+      "6/17"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/17 = 6/17!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>6/17</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>14</code>번 중 성공이 <code>8</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/7",
+      "4/7",
+      "9/16",
+      "8/15"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 8/14 = 4/7!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>4/7</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>23</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "18/23",
+      "5/24",
+      "6/25",
+      "5/23"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/23 = 5/23!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>5/23</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>6</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/3",
+      "3/10",
+      "13/19",
+      "6/19"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 6/19 = 6/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>6/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>10</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "1/2",
+      "10/19",
+      "9/19",
+      "11/21"
+    ],
+    "answer": 1,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 10/19 = 10/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>10/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>19</code>번 중 성공이 <code>3</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "3/19",
+      "16/19",
+      "4/21",
+      "3/20"
+    ],
+    "answer": 0,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 3/19 = 3/19!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>3/19</code>입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "베르누이 시행 <code>12</code>번 중 성공이 <code>4</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "5/14",
+      "4/13",
+      "2/3",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 4/12 = 1/3!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[14, 14, 6, 6]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "14",
+      "6",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (40/4) = 10!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[6, 10, 10, 14]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "10",
+      "14",
+      "11",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (40/4) = 10!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[16, 10, 2, 8]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "16",
+      "9",
+      "2",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (36/4) = 9!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[18, 7, 3, 4]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "8",
+      "18",
+      "3",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (32/4) = 8!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[2, 5, 7, 2]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "4",
+      "2",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (16/4) = 4!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>4</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[9, 4, 7, 12]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "12",
+      "4",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (32/4) = 8!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[12, 13, 7, 16]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7",
+      "16",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (48/4) = 12!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[4, 14, 4, 2]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "7",
+      "14",
+      "2",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (24/4) = 6!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "정규분포 <code>N(μ, σ²)</code>에서 독립 추출한 관측치가 <code>[16, 16, 12, 4]</code>일 때 평균 <code>μ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "13",
+      "12",
+      "16",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "정규분포 평균의 MLE는 표본 평균 (48/4) = 12!",
+    "explanationHtml": "음의 로그우도 합을 최소화하는 <code>μ</code>는 표본 평균 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(3, 4)</code> 하에서 <code>13</code>회 중 <code>11</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "13/18",
+      "7/10",
+      "11/13",
+      "5/18"
+    ],
+    "answer": 0,
+    "okMsg": "(11+3-1) / (13+3+4-2) = 13/18!",
+    "explanationHtml": "사후분포 <code>Beta(14, 6)</code>의 최빈값(Mode)이 MAP 추정치 <code>13/18</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(3, 4)</code> 하에서 <code>10</code>회 중 <code>7</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "10/17",
+      "2/5",
+      "7/10",
+      "3/5"
+    ],
+    "answer": 3,
+    "okMsg": "(7+3-1) / (10+3+4-2) = 3/5!",
+    "explanationHtml": "사후분포 <code>Beta(10, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>3/5</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(5, 3)</code> 하에서 <code>12</code>회 중 <code>3</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "7/18",
+      "2/5",
+      "1/4",
+      "11/18"
+    ],
+    "answer": 0,
+    "okMsg": "(3+5-1) / (12+5+3-2) = 7/18!",
+    "explanationHtml": "사후분포 <code>Beta(8, 12)</code>의 최빈값(Mode)이 MAP 추정치 <code>7/18</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(2, 3)</code> 하에서 <code>6</code>회 중 <code>2</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "2/3",
+      "4/11",
+      "1/3",
+      "1/3 ± 1"
+    ],
+    "answer": 2,
+    "okMsg": "(2+2-1) / (6+2+3-2) = 1/3!",
+    "explanationHtml": "사후분포 <code>Beta(4, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(4, 3)</code> 하에서 <code>9</code>회 중 <code>5</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "5/9",
+      "4/7",
+      "9/16",
+      "3/7"
+    ],
+    "answer": 1,
+    "okMsg": "(5+4-1) / (9+4+3-2) = 4/7!",
+    "explanationHtml": "사후분포 <code>Beta(9, 7)</code>의 최빈값(Mode)이 MAP 추정치 <code>4/7</code>입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "사전분포 <code>Beta(4, 4)</code> 하에서 <code>12</code>회 중 <code>8</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "11/18",
+      "3/5",
+      "7/18",
+      "2/3"
+    ],
+    "answer": 0,
+    "okMsg": "(8+4-1) / (12+4+4-2) = 11/18!",
+    "explanationHtml": "사후분포 <code>Beta(12, 8)</code>의 최빈값(Mode)이 MAP 추정치 <code>11/18</code>입니다."
   },
   {
     "source": "EP.21 하",
@@ -2730,6 +10530,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "잡음 분산의 MLE는 최적 직선이 남긴 평균제곱오차(MSE)와 정확히 같습니다."
   },
   {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,4), (3,10)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 42, xᵀx = 14 → w = 3!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 42</code>이므로 <code>w = 3</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,8), (2,4), (3,18)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "6",
+      "5",
+      "10",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀy = 70, xᵀx = 14 → w = 5!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 70</code>이므로 <code>w = 5</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,5), (2,14), (3,17)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "7",
+      "12",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,6), (2,4), (3,14)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,16), (3,16)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "6",
+      "12",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,1), (2,6), (3,5)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,12), (3,10)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "5",
+      "8",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,3), (2,10), (3,11)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "8",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,0), (2,8), (3,4)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,20), (3,18)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "6",
+      "7",
+      "14"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 98, xᵀx = 14 → w = 7!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 98</code>이므로 <code>w = 7</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,4), (2,0), (3,8)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀy = 28, xᵀx = 14 → w = 2!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 28</code>이므로 <code>w = 2</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,7), (2,2), (3,15)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "8",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 56, xᵀx = 14 → w = 4!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 56</code>이므로 <code>w = 4</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,7), (2,10), (3,19)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "12",
+      "7",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀy = 84, xᵀx = 14 → w = 6!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 84</code>이므로 <code>w = 6</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,16), (3,12)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "5",
+      "10",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 70, xᵀx = 14 → w = 5!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 70</code>이므로 <code>w = 5</code>입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "데이터 <code>(1,2), (2,8), (3,8)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "3",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀy = 42, xᵀx = 14 → w = 3!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 42</code>이므로 <code>w = 3</code>입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 99</code>, 선형독립인 특성 수 <code>D = 5</code>인 설계행렬 <code>X (99×5)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "5 × 99",
+      "5 × 5",
+      "99 × 99",
+      "99 × 5"
+    ],
+    "answer": 1,
+    "okMsg": "(5×99) · (99×5) = 5 × 5 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>5 × 5</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 71</code>, 선형독립인 특성 수 <code>D = 5</code>인 설계행렬 <code>X (71×5)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "5 × 71",
+      "71 × 71",
+      "71 × 5",
+      "5 × 5"
+    ],
+    "answer": 3,
+    "okMsg": "(5×71) · (71×5) = 5 × 5 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>5 × 5</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 73</code>, 선형독립인 특성 수 <code>D = 4</code>인 설계행렬 <code>X (73×4)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "73 × 73",
+      "73 × 4",
+      "4 × 73",
+      "4 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "(4×73) · (73×4) = 4 × 4 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>4 × 4</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (20×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "9 × 20",
+      "20 × 20",
+      "20 × 9",
+      "9 × 9"
+    ],
+    "answer": 3,
+    "okMsg": "(9×20) · (20×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 29</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (29×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "9 × 9",
+      "29 × 29",
+      "9 × 29",
+      "29 × 9"
+    ],
+    "answer": 0,
+    "okMsg": "(9×29) · (29×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 선형독립인 특성 수 <code>D = 10</code>인 설계행렬 <code>X (20×10)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "10 × 20",
+      "10 × 10",
+      "20 × 20",
+      "20 × 10"
+    ],
+    "answer": 1,
+    "okMsg": "(10×20) · (20×10) = 10 × 10 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>10 × 10</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 선형독립인 특성 수 <code>D = 9</code>인 설계행렬 <code>X (80×9)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "80 × 80",
+      "9 × 80",
+      "9 × 9",
+      "80 × 9"
+    ],
+    "answer": 2,
+    "okMsg": "(9×80) · (80×9) = 9 × 9 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>9 × 9</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 66</code>, 선형독립인 특성 수 <code>D = 3</code>인 설계행렬 <code>X (66×3)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "3 × 3",
+      "66 × 66",
+      "3 × 66",
+      "66 × 3"
+    ],
+    "answer": 0,
+    "okMsg": "(3×66) · (66×3) = 3 × 3 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>3 × 3</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "샘플 수 <code>N = 67</code>, 선형독립인 특성 수 <code>D = 4</code>인 설계행렬 <code>X (67×4)</code>에 대해 정규방정식 행렬 <code>XᵀX</code>의 크기는?",
+    "choices": [
+      "67 × 67",
+      "4 × 4",
+      "4 × 67",
+      "67 × 4"
+    ],
+    "answer": 1,
+    "okMsg": "(4×67) · (67×4) = 4 × 4 정방행렬!",
+    "explanationHtml": "정규방정식 <code>(XᵀX)θ = Xᵀy</code>의 계수 행렬 <code>XᵀX</code>는 특성 차원 <code>4 × 4</code> 크기입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-3, -1, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-20",
+      "21",
+      "-4",
+      "20"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 5(-3) + 5(-1) + 1·k = 0 → k = 20!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 20</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (4, 3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-34",
+      "7",
+      "-35",
+      "35"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀr = 5(4) + 5(3) + 1·k = 0 → k = -35!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -35</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (4, 1, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-4, -3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "20",
+      "-19",
+      "-7",
+      "19"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 4(-4) + 1(-3) + 1·k = 0 → k = 19!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 19</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (4, 4, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (1, -4, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "12",
+      "13",
+      "-3",
+      "-12"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀr = 4(1) + 4(-4) + 1·k = 0 → k = 12!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = 12</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (5, 3, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (4, 3, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-28",
+      "29",
+      "7",
+      "-29"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀr = 5(4) + 3(3) + 1·k = 0 → k = -29!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -29</code>입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "단일 특성 벡터 <code>x = (3, 5, 1)ᵀ</code>에 대한 최소제곱 회귀의 잔차 벡터가 <code>r = (-3, 2, k)ᵀ</code>일 때, 직교성 조건 <code>xᵀr = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "-1",
+      "-3",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀr = 3(-3) + 5(2) + 1·k = 0 → k = -1!",
+    "explanationHtml": "최소제곱 해의 잔차는 설계행렬 열공간과 직교하므로 <code>k = -1</code>입니다."
+  },
+  {
     "source": "EP.22 하",
     "stemHtml": "<code>L₂</code> 정규화가 적용된 <strong>릿지 회귀(Ridge Regression)</strong>의 닫힌 해 <code>θ<sub>ridge</sub></code> 공식은?",
     "choices": [
@@ -2858,6 +11048,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "지나치게 복잡한 모델은 확률 질량을 너무 넓은 파라미터 공간에 흩뿌리므로 실제 데이터에서의 주변 우도(Evidence)가 오히려 낮아집니다!",
     "explanationHtml": "따라서 주변 우도가 가장 높은 모델은 데이터를 잘 설명하면서도 불필요하게 복잡하지 않은 적정 복잡도 모델이 자동으로 선택됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 6</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "15/2",
+      "40",
+      "40/11",
+      "20/3"
+    ],
+    "answer": 2,
+    "okMsg": "40 / (6 + 5) = 40/11 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>40/11</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 10</code>, <code>xᵀy = 25</code>, 정규화 계수 <code>λ = 4</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "29/10",
+      "5/2",
+      "25/14",
+      "25/6"
+    ],
+    "answer": 2,
+    "okMsg": "25 / (10 + 4) = 25/14 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 4</code>이 더해져 가중치 크기가 <code>25/14</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 55</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "55/18",
+      "55/8",
+      "55",
+      "65/8"
+    ],
+    "answer": 0,
+    "okMsg": "55 / (8 + 10) = 55/18 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>55/18</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 25</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "25/2",
+      "25/12",
+      "25",
+      "35/2"
+    ],
+    "answer": 1,
+    "okMsg": "25 / (2 + 10) = 25/12 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>25/12</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 45</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "45/2",
+      "25",
+      "45",
+      "45/7"
+    ],
+    "answer": 3,
+    "okMsg": "45 / (2 + 5) = 45/7 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>45/7</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "10",
+      "20",
+      "5/3",
+      "15"
+    ],
+    "answer": 2,
+    "okMsg": "20 / (2 + 10) = 5/3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>5/3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 6</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 1</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "8",
+      "41/6",
+      "40/7",
+      "20/3"
+    ],
+    "answer": 2,
+    "okMsg": "40 / (6 + 1) = 40/7 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 1</code>이 더해져 가중치 크기가 <code>40/7</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 8</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/4",
+      "20",
+      "7/2",
+      "5/2"
+    ],
+    "answer": 0,
+    "okMsg": "20 / (8 + 8) = 5/4 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 8</code>이 더해져 가중치 크기가 <code>5/4</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 30</code>, 정규화 계수 <code>λ = 2</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "3",
+      "5",
+      "15/4",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "30 / (8 + 2) = 3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 2</code>이 더해져 가중치 크기가 <code>3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 4</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 8</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/3",
+      "20",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "20 / (4 + 8) = 5/3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 8</code>이 더해져 가중치 크기가 <code>5/3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 10</code>, <code>xᵀy = 60</code>, 정규화 계수 <code>λ = 6</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "33/5",
+      "6",
+      "15",
+      "15/4"
+    ],
+    "answer": 3,
+    "okMsg": "60 / (10 + 6) = 15/4 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 6</code>이 더해져 가중치 크기가 <code>15/4</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "40/13",
+      "45/8",
+      "40/3",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "40 / (8 + 5) = 40/13 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>40/13</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 12</code>, <code>xᵀy = 60</code>, 정규화 계수 <code>λ = 1</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5",
+      "60/13",
+      "60/11",
+      "61/12"
+    ],
+    "answer": 1,
+    "okMsg": "60 / (12 + 1) = 60/13 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 1</code>이 더해져 가중치 크기가 <code>60/13</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 15</code>, 정규화 계수 <code>λ = 3</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "3",
+      "15/8",
+      "9/4",
+      "15/11"
+    ],
+    "answer": 3,
+    "okMsg": "15 / (8 + 3) = 15/11 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 3</code>이 더해져 가중치 크기가 <code>15/11</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 12</code>, <code>xᵀy = 15</code>, 정규화 계수 <code>λ = 6</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/2",
+      "5/6",
+      "7/4",
+      "5/4"
+    ],
+    "answer": 1,
+    "okMsg": "15 / (12 + 6) = 5/6 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 6</code>이 더해져 가중치 크기가 <code>5/6</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 12</code>, 가중치 <code>w = (3, -3)</code>, <code>λ = 1</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "31",
+      "12",
+      "30",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "12 + 1×(3² + -3²) = 30!",
+    "explanationHtml": "L₂ 페널티 <code>1×18</code>를 RSS에 더해 <code>30</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 8</code>, 가중치 <code>w = (-3, 3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "38",
+      "103",
+      "98",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "8 + 5×(-3² + 3²) = 98!",
+    "explanationHtml": "L₂ 페널티 <code>5×18</code>를 RSS에 더해 <code>98</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 23</code>, 가중치 <code>w = (3, -3)</code>, <code>λ = 4</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "95",
+      "47",
+      "41",
+      "99"
+    ],
+    "answer": 0,
+    "okMsg": "23 + 4×(3² + -3²) = 95!",
+    "explanationHtml": "L₂ 페널티 <code>4×18</code>를 RSS에 더해 <code>95</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 19</code>, 가중치 <code>w = (3, -1)</code>, <code>λ = 3</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "49",
+      "29",
+      "52",
+      "31"
+    ],
+    "answer": 0,
+    "okMsg": "19 + 3×(3² + -1²) = 49!",
+    "explanationHtml": "L₂ 페널티 <code>3×10</code>를 RSS에 더해 <code>49</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 20</code>, 가중치 <code>w = (-4, 0)</code>, <code>λ = 1</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "37",
+      "20",
+      "24",
+      "36"
+    ],
+    "answer": 3,
+    "okMsg": "20 + 1×(-4² + 0²) = 36!",
+    "explanationHtml": "L₂ 페널티 <code>1×16</code>를 RSS에 더해 <code>36</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 8</code>, 가중치 <code>w = (-2, -3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "33",
+      "21",
+      "78",
+      "73"
+    ],
+    "answer": 3,
+    "okMsg": "8 + 5×(-2² + -3²) = 73!",
+    "explanationHtml": "L₂ 페널티 <code>5×13</code>를 RSS에 더해 <code>73</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 12</code>, 가중치 <code>w = (4, -3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "47",
+      "137",
+      "37",
+      "142"
+    ],
+    "answer": 1,
+    "okMsg": "12 + 5×(4² + -3²) = 137!",
+    "explanationHtml": "L₂ 페널티 <code>5×25</code>를 RSS에 더해 <code>137</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 20</code>, 가중치 <code>w = (2, 0)</code>, <code>λ = 4</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "36",
+      "24",
+      "28",
+      "40"
+    ],
+    "answer": 0,
+    "okMsg": "20 + 4×(2² + 0²) = 36!",
+    "explanationHtml": "L₂ 페널티 <code>4×4</code>를 RSS에 더해 <code>36</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 9</code>, 가중치 <code>w = (3, -1)</code>, <code>λ = 2</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "31",
+      "17",
+      "29",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "9 + 2×(3² + -1²) = 29!",
+    "explanationHtml": "L₂ 페널티 <code>2×10</code>를 RSS에 더해 <code>29</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 5</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "10",
+      "1/10 ± 1",
+      "1/10",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 5 + 5/1 = 10 → 사후 분산 = 1/10!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/10</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 3</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "8",
+      "1/3",
+      "1/5",
+      "1/8"
+    ],
+    "answer": 3,
+    "okMsg": "사후 정밀도 = 5 + 3/1 = 8 → 사후 분산 = 1/8!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/8</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 2</code>, 잡음 분산 <code>σ² = 4</code>, <code>xᵀx = 20</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "1/7",
+      "1/5",
+      "7",
+      "1/2"
+    ],
+    "answer": 0,
+    "okMsg": "사후 정밀도 = 2 + 20/4 = 7 → 사후 분산 = 1/7!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/7</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 3</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 6</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "1/6",
+      "1/3",
+      "1/9",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 3 + 6/1 = 9 → 사후 분산 = 1/9!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/9</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 2</code>, <code>xᵀx = 6</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "8",
+      "1/5",
+      "1/8",
+      "1/3"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 5 + 6/2 = 8 → 사후 분산 = 1/8!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/8</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 2</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "7",
+      "1/7",
+      "1/5",
+      "1/2"
+    ],
+    "answer": 1,
+    "okMsg": "사후 정밀도 = 5 + 2/1 = 7 → 사후 분산 = 1/7!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/7</code>로 줄어듭니다."
   },
   {
     "source": "EP.23 하",
@@ -2990,6 +11570,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "비대각 공분산이 모두 <code>0</code>이 되므로 PCA 변환 후의 각 주성분 좌표들은 서로 선형 무상관이 됩니다."
   },
   {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(21, 4, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "4/27",
+      "25/27",
+      "2/27",
+      "7/9"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 21 / 27 = 7/9!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>27</code> 중 <code>7/9</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(25, 9, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/4",
+      "25/36",
+      "1/18",
+      "17/18"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 25 / 36 = 25/36!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>36</code> 중 <code>25/36</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(12, 3, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/6",
+      "5/6",
+      "2/3",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 12 / 18 = 2/3!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>18</code> 중 <code>2/3</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(30, 7, 1)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/38",
+      "7/38",
+      "15/19",
+      "37/38"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 30 / 38 = 15/19!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>38</code> 중 <code>15/19</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(29, 5, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "3/37",
+      "34/37",
+      "29/37",
+      "5/37"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 29 / 37 = 29/37!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>37</code> 중 <code>29/37</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(29, 3, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "32/35",
+      "3/35",
+      "29/35",
+      "29/6"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 29 / 35 = 29/35!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>35</code> 중 <code>29/35</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(28, 9, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "37/39",
+      "28/39",
+      "3/13",
+      "2/39"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 28 / 39 = 28/39!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>39</code> 중 <code>28/39</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(14, 8, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "11/12",
+      "7/12",
+      "1/3",
+      "1/12"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 14 / 24 = 7/12!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>24</code> 중 <code>7/12</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(12, 6, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "6/7",
+      "1/7",
+      "2/7",
+      "4/7"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 12 / 21 = 4/7!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>21</code> 중 <code>4/7</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(20, 3, 1)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "23/24",
+      "5/6",
+      "1/24",
+      "1/8"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 20 / 24 = 5/6!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>24</code> 중 <code>5/6</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(11, 8, 1)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/20",
+      "11/20",
+      "2/5",
+      "19/20"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 11 / 20 = 11/20!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>20</code> 중 <code>11/20</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(18, 8, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "13/14",
+      "9/14",
+      "2/7",
+      "1/14"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 18 / 28 = 9/14!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>28</code> 중 <code>9/14</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(24, 3, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/10",
+      "4/5",
+      "9/10",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 24 / 30 = 4/5!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>30</code> 중 <code>4/5</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(23, 5, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/6",
+      "1/15",
+      "23/30",
+      "14/15"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 23 / 30 = 23/30!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>30</code> 중 <code>23/30</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(18, 8, 1)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/27",
+      "2/3",
+      "8/27",
+      "26/27"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 18 / 27 = 2/3!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>27</code> 중 <code>2/3</code>를 설명합니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(29, 8, 3, 3)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "3",
+      "14",
+      "6",
+      "37"
+    ],
+    "answer": 2,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 3 + 3 = 6!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>6</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(15, 4, 4, 1)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "5",
+      "19",
+      "9",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 4 + 1 = 5!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>5</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(14, 8, 2, 2)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "2",
+      "12",
+      "4",
+      "22"
+    ],
+    "answer": 2,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 2 + 2 = 4!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>4</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(28, 5, 2, 3)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "3",
+      "10",
+      "33",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 2 + 3 = 5!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>5</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(28, 7, 3, 1)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "11",
+      "4",
+      "35",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 3 + 1 = 4!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>4</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(26, 7, 3, 2)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "5",
+      "33",
+      "12",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 3 + 2 = 5!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>5</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(26, 9, 3, 3)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "35",
+      "6",
+      "3",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 3 + 3 = 6!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>6</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(26, 8, 4, 3)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "3",
+      "7",
+      "34",
+      "15"
+    ],
+    "answer": 1,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 4 + 3 = 7!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>7</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(24, 8, 1, 1)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "1",
+      "2",
+      "10",
+      "32"
+    ],
+    "answer": 1,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 1 + 1 = 2!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>2</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>5, 3, 6</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "8",
+      "14",
+      "6",
+      "90"
+    ],
+    "answer": 1,
+    "okMsg": "고윳값 합 = tr(S) = 5 + 3 + 6 = 14!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>14</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>6, 5, 5</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "6",
+      "11",
+      "150",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "고윳값 합 = tr(S) = 6 + 5 + 5 = 16!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>16</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>5, 6, 8</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "11",
+      "19",
+      "240",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "고윳값 합 = tr(S) = 5 + 6 + 8 = 19!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>19</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>10, 10, 2</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "22",
+      "10",
+      "200",
+      "20"
+    ],
+    "answer": 0,
+    "okMsg": "고윳값 합 = tr(S) = 10 + 10 + 2 = 22!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>22</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>5, 11, 1</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "16",
+      "55",
+      "11",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "고윳값 합 = tr(S) = 5 + 11 + 1 = 17!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>17</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>11, 2, 3</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "16",
+      "13",
+      "11",
+      "66"
+    ],
+    "answer": 0,
+    "okMsg": "고윳값 합 = tr(S) = 11 + 2 + 3 = 16!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>16</code>가 보존됩니다."
+  },
+  {
     "source": "EP.24 하",
     "stemHtml": "중심화된 데이터 행렬 <code>X</code>(<code>D × N</code>)의 특잇값 분해가 <code>X = U Σ Vᵀ</code>일 때, 표본 공분산 행렬 <code>S = (1/N) X Xᵀ</code>의 주성분(고유벡터)과 고윳값 <code>λᵢ</code>는 각각 무엇과 같은가?",
     "choices": [
@@ -3118,6 +12088,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "E[Bz + μ + ε] = μ, Cov(Bz + ε) = B·I·Bᵀ + σ²I = B Bᵀ + σ²I → N(x | μ, B Bᵀ + σ² I)!",
     "explanationHtml": "가우시안의 선형변환과 독립 합 성질로 관측 공분산이 저랭크 구조 <code>BBᵀ</code>와 등방성 잡음 <code>σ²I</code>의 합으로 나타납니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "1000 × 20",
+      "1000 × 1000",
+      "20 × 20",
+      "20 × 1000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 80",
+      "2000 × 2000",
+      "80 × 2000",
+      "80 × 80"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "10000 × 10000",
+      "10000 × 30",
+      "30 × 30",
+      "30 × 10000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "1000 × 1000",
+      "30 × 1000",
+      "30 × 30",
+      "1000 × 30"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "50 × 1000",
+      "1000 × 50",
+      "50 × 50",
+      "1000 × 1000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "80 × 80",
+      "80 × 10000",
+      "10000 × 80",
+      "10000 × 10000"
+    ],
+    "answer": 0,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 100</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "2000 × 100",
+      "100 × 2000",
+      "100 × 100"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(100×100) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>100 × 100</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "4096 × 4096",
+      "20 × 4096",
+      "20 × 20",
+      "4096 × 20"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "50 × 4096",
+      "50 × 50",
+      "4096 × 50",
+      "4096 × 4096"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "30 × 2000",
+      "2000 × 30",
+      "30 × 30",
+      "2000 × 2000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "80 × 80",
+      "1000 × 80",
+      "80 × 1000",
+      "1000 × 1000"
+    ],
+    "answer": 0,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "4096 × 30",
+      "30 × 4096",
+      "4096 × 4096",
+      "30 × 30"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "20 × 20",
+      "20 × 2000",
+      "2000 × 20"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "10000 × 50",
+      "50 × 10000",
+      "50 × 50",
+      "10000 × 10000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "50 × 50",
+      "2000 × 50",
+      "50 × 2000"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 4</code>)의 제1특잇값이 <code>σ₁ = 8</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "2",
+      "32",
+      "64"
+    ],
+    "answer": 0,
+    "okMsg": "λ₁ = σ₁² / N = 8² / 4 = 16!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 40</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "160",
+      "80",
+      "1600"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ = σ₁² / N = 40² / 20 = 80!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 20</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "40",
+      "400",
+      "20",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ = σ₁² / N = 20² / 20 = 20!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 30</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "900",
+      "90",
+      "3",
+      "180"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 30² / 10 = 90!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 8</code>)의 제1특잇값이 <code>σ₁ = 8</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "1",
+      "64",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ = σ₁² / N = 8² / 8 = 8!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 5</code>)의 제1특잇값이 <code>σ₁ = 10</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "20",
+      "40",
+      "100"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 10² / 5 = 20!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 20</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "400",
+      "80",
+      "40"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ = σ₁² / N = 20² / 10 = 40!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 60</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "180",
+      "3",
+      "3600",
+      "360"
+    ],
+    "answer": 0,
+    "okMsg": "λ₁ = σ₁² / N = 60² / 20 = 180!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 10</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "100",
+      "10",
+      "1",
+      "20"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 10² / 10 = 10!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 760</code>보다 적은 <code>N = 38</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "759개",
+      "760개",
+      "38개",
+      "37개"
+    ],
+    "answer": 3,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 37개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 37</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 988</code>보다 적은 <code>N = 51</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "987개",
+      "51개",
+      "988개",
+      "50개"
+    ],
+    "answer": 3,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 50개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 50</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 617</code>보다 적은 <code>N = 54</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "54개",
+      "616개",
+      "53개",
+      "617개"
+    ],
+    "answer": 2,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 53개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 53</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 551</code>보다 적은 <code>N = 27</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "27개",
+      "26개",
+      "551개",
+      "550개"
+    ],
+    "answer": 1,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 26개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 26</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 503</code>보다 적은 <code>N = 54</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "53개",
+      "503개",
+      "54개",
+      "502개"
+    ],
+    "answer": 0,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 53개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 53</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 989</code>보다 적은 <code>N = 30</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "989개",
+      "29개",
+      "988개",
+      "30개"
+    ],
+    "answer": 1,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 29개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 29</code>차원 부분공간에 놓입니다."
   },
   {
     "source": "EP.25 하",
@@ -3250,6 +12610,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "전체 분산 법칙 <code>Var(X) = E[Var(X|Z)] + Var(E[X|Z]) = 1 + 4 = 5</code>로 두 봉우리가 떨어져 있을수록 전체 분산이 커집니다."
   },
   {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.8",
+      "0.2",
+      "0.9",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.1 = 0.8!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.2",
+      "0.5",
+      "0.4",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.2 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "1",
+      "0.5",
+      "0.6",
+      "0.1"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.3 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.8",
+      "0.3",
+      "0.1",
+      "0.7"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.1 = 0.7!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.5",
+      "0.6",
+      "0.4",
+      "0.2"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.4 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "1",
+      "0.6",
+      "0.5",
+      "0.3"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.1 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.1</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.4",
+      "0.2",
+      "0.7",
+      "0.6"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.1 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.1",
+      "1",
+      "0.6",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.2 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0",
+      "0.5",
+      "0.4",
+      "0.6"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.3 = 0.4!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.6",
+      "1",
+      "0.5",
+      "0.3"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.4 = 0.5!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.1",
+      "0.7",
+      "0.8",
+      "0.3"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.2 = 0.7!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.1, π₂ = 0.3</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.4",
+      "0.6",
+      "0.7",
+      "0.2"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.1 - 0.3 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.2, π₂ = 0.2</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0",
+      "0.6",
+      "0.4",
+      "0.7"
+    ],
+    "answer": 1,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.2 - 0.2 = 0.6!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.3, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.3",
+      "0.4",
+      "0.7",
+      "0.1"
+    ],
+    "answer": 0,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.3 - 0.4 = 0.3!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "3개 가우시안 성분으로 구성된 GMM에서 혼합 가중치가 <code>π₁ = 0.4, π₂ = 0.4</code>일 때 나머지 <code>π₃</code>는?",
+    "choices": [
+      "0.3",
+      "0",
+      "0.2",
+      "0.8"
+    ],
+    "answer": 2,
+    "okMsg": "∑π_k = 1 → π₃ = 1 - 0.4 - 0.4 = 0.2!",
+    "explanationHtml": "혼합 가중치는 확률분포이므로 합이 1이 되어야 합니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 5</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "3/8",
+      "8",
+      "5/8",
+      "3/5"
+    ],
+    "answer": 0,
+    "okMsg": "r_(n1) = 3 / (3 + 5) = 3/8!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>3/8</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 2</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "7",
+      "5/2",
+      "2/7",
+      "5/7"
+    ],
+    "answer": 3,
+    "okMsg": "r_(n1) = 5 / (5 + 2) = 5/7!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>5/7</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 8</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "8/11",
+      "3/11",
+      "3/8",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 3 / (3 + 8) = 3/11!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>3/11</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 8</code>, <code>π₂N₂(x_n) = 4</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "2",
+      "2/3",
+      "12",
+      "1/3"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 8 / (8 + 4) = 2/3!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>2/3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 5</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1/3",
+      "1/2",
+      "1",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "r_(n1) = 5 / (5 + 5) = 1/2!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 3</code>, <code>π₂N₂(x_n) = 9</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "3/4",
+      "1/3",
+      "1/4",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "r_(n1) = 3 / (3 + 9) = 1/4!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 4</code>, <code>π₂N₂(x_n) = 4</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1",
+      "8",
+      "1/2",
+      "1/3"
+    ],
+    "answer": 2,
+    "okMsg": "r_(n1) = 4 / (4 + 4) = 1/2!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 4</code>, <code>π₂N₂(x_n) = 8</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "1/3",
+      "1/2",
+      "12",
+      "2/3"
+    ],
+    "answer": 0,
+    "okMsg": "r_(n1) = 4 / (4 + 8) = 1/3!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "2-성분 GMM에서 데이터 <code>x_n</code>에 대한 가중 우도가 <code>π₁N₁(x_n) = 5</code>, <code>π₂N₂(x_n) = 9</code>일 때 성분 1의 책임도 <code>r_(n1)</code>은?",
+    "choices": [
+      "9/14",
+      "5/9",
+      "14",
+      "5/14"
+    ],
+    "answer": 3,
+    "okMsg": "r_(n1) = 5 / (5 + 9) = 5/14!",
+    "explanationHtml": "책임도는 해당 성분의 가중 우도를 전체 성분 가중 우도 합으로 정규화한 <code>5/14</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.4·N(x|-8, 1) + 0.6·N(x|-4, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-5.6",
+      "-6",
+      "-12",
+      "-6.4"
+    ],
+    "answer": 0,
+    "okMsg": "E[X] = 0.4(-8) + 0.6(-4) = -5.6!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-5.6</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.6·N(x|-2, 1) + 0.4·N(x|2, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "1.6",
+      "0",
+      "-0.4",
+      "0.4"
+    ],
+    "answer": 2,
+    "okMsg": "E[X] = 0.6(-2) + 0.4(2) = -0.4!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-0.4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.6·N(x|-6, 1) + 0.4·N(x|-10, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-7.6",
+      "-16",
+      "-8",
+      "-8.4"
+    ],
+    "answer": 0,
+    "okMsg": "E[X] = 0.6(-6) + 0.4(-10) = -7.6!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-7.6</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.4·N(x|10, 1) + 0.6·N(x|-6, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "4",
+      "3.6",
+      "0.4",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "E[X] = 0.4(10) + 0.6(-6) = 0.4!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>0.4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.3·N(x|-4, 1) + 0.7·N(x|0, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-2",
+      "-4",
+      "-2.8",
+      "-1.2"
+    ],
+    "answer": 3,
+    "okMsg": "E[X] = 0.3(-4) + 0.7(0) = -1.2!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-1.2</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.5·N(x|0, 1) + 0.5·N(x|-4, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "-1",
+      "-4",
+      "0",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "E[X] = 0.5(0) + 0.5(-4) = -2!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>-2</code>입니다."
+  },
+  {
     "source": "EP.26 하",
     "stemHtml": "GMM 학습을 위한 <strong>EM(Expectation-Maximization) 알고리즘</strong>의 두 단계가 수행하는 역할로 올바른 것은?",
     "choices": [
@@ -3378,6 +13128,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "GMM은 생성 밀도 추정 모델이므로 어느 봉우리에도 속하지 않는 이상치는 전체 밀도 p(x_new | θ)가 극도로 낮게 나옵니다!",
     "explanationHtml": "실전에서는 수치 안정성을 위해 로그 밀도 <code>ln p(x<sub>new</sub> | θ) &lt; τ'</code> 기준으로 이상치를 탐지합니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 28</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "28",
+      "14/25",
+      "1/28",
+      "11/25"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 28 / 50 = 14/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>14/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 40</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 33</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/33",
+      "7/40",
+      "33",
+      "33/40"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 33 / 40 = 33/40!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>33/40</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 2</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "1/2",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "π_k^new = N_k / N = 2 / 10 = 1/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 70</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "1/70",
+      "3/10",
+      "70"
+    ],
+    "answer": 0,
+    "okMsg": "π_k^new = N_k / N = 70 / 100 = 7/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>7/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 19</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/19",
+      "1/20",
+      "19/20",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "π_k^new = N_k / N = 19 / 20 = 19/20!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>19/20</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 16</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "16",
+      "4/5",
+      "1/16",
+      "1/5"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 16 / 20 = 4/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>4/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 6</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/6",
+      "2/5",
+      "3/5",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "π_k^new = N_k / N = 6 / 10 = 3/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 4</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/4",
+      "2/25",
+      "4",
+      "23/25"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 4 / 50 = 2/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>2/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 10</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 3</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "3",
+      "1/3",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 3 / 10 = 3/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 6</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "7/10",
+      "6",
+      "1/6",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 6 / 20 = 3/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 91</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/91",
+      "91/100",
+      "91",
+      "9/100"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 91 / 100 = 91/100!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>91/100</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 18</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "18",
+      "9/10",
+      "1/18",
+      "1/10"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 18 / 20 = 9/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>9/10</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 100</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 28</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "18/25",
+      "28",
+      "1/28",
+      "7/25"
+    ],
+    "answer": 3,
+    "okMsg": "π_k^new = N_k / N = 28 / 100 = 7/25!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>7/25</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 40</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 32</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "32",
+      "1/32"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 32 / 40 = 4/5!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>4/5</code>입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "전체 샘플 <code>N = 50</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 21</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/21",
+      "21/50",
+      "21",
+      "29/50"
+    ],
+    "answer": 1,
+    "okMsg": "π_k^new = N_k / N = 21 / 50 = 21/50!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>21/50</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=2, x₂=4</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "3",
+      "16/5",
+      "14/5",
+      "19/5"
+    ],
+    "answer": 2,
+    "okMsg": "(0.6×2 + 0.4×4) / (1.0) = 14/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>14/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=2, x₂=1</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.2</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "3/2",
+      "7/5",
+      "7/4",
+      "11/4"
+    ],
+    "answer": 2,
+    "okMsg": "(0.6×2 + 0.2×1) / (0.8) = 7/4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>7/4</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=0, x₂=9</code>의 클러스터 1 책임도가 각각 <code>r₁=0.8, r₂=0.8</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "36/5",
+      "9/2",
+      "7/2",
+      "11/2"
+    ],
+    "answer": 1,
+    "okMsg": "(0.8×0 + 0.8×9) / (1.6) = 9/2!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=1, x₂=8</code>의 클러스터 1 책임도가 각각 <code>r₁=0.8, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "9/2",
+      "4",
+      "28/5",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "(0.8×1 + 0.6×8) / (1.4) = 4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>4</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=7, x₂=9</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "39/5",
+      "41/5",
+      "8",
+      "44/5"
+    ],
+    "answer": 0,
+    "okMsg": "(0.6×7 + 0.4×9) / (1.0) = 39/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>39/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=4, x₂=2</code>의 클러스터 1 책임도가 각각 <code>r₁=0.6, r₂=0.2</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "9/2",
+      "7/2",
+      "14/5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "(0.6×4 + 0.2×2) / (0.8) = 7/2!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>7/2</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=10, x₂=8</code>의 클러스터 1 책임도가 각각 <code>r₁=0.2, r₂=0.4</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "26/5",
+      "26/3",
+      "9",
+      "29/3"
+    ],
+    "answer": 1,
+    "okMsg": "(0.2×10 + 0.4×8) / (0.6) = 26/3!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>26/3</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=4, x₂=3</code>의 클러스터 1 책임도가 각각 <code>r₁=0.4, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "18/5",
+      "7/2",
+      "22/5",
+      "17/5"
+    ],
+    "answer": 3,
+    "okMsg": "(0.4×4 + 0.6×3) / (1.0) = 17/5!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>17/5</code>입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "두 데이터 <code>x₁=5, x₂=6</code>의 클러스터 1 책임도가 각각 <code>r₁=0.2, r₂=0.6</code>일 때, M-step에서 갱신되는 평균 <code>μ₁^new</code>는?",
+    "choices": [
+      "11/2",
+      "27/4",
+      "23/4",
+      "23/5"
+    ],
+    "answer": 2,
+    "okMsg": "(0.2×5 + 0.6×6) / (0.8) = 23/4!",
+    "explanationHtml": "M-step 평균은 책임도를 가중치로 한 가중 평균 <code>23/4</code>입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 80</code>개 데이터에 대해 <code>N₁ = 39, N₂ = 28</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 67, π₃ = 67/80",
+      "N₃ = 13, π₃ = 39/80",
+      "N₃ = 13, π₃ = 13/80",
+      "N₃ = 14, π₃ = 13/80"
+    ],
+    "answer": 2,
+    "okMsg": "N₁+N₂+N₃ = 80 → N₃ = 13, π₃ = 13/80 = 13/80!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 80</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 100</code>개 데이터에 대해 <code>N₁ = 10, N₂ = 87</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 3, π₃ = 3/100",
+      "N₃ = 97, π₃ = 97/100",
+      "N₃ = 3, π₃ = 1/10",
+      "N₃ = 4, π₃ = 3/100"
+    ],
+    "answer": 0,
+    "okMsg": "N₁+N₂+N₃ = 100 → N₃ = 3, π₃ = 3/100 = 3/100!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 100</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 100</code>개 데이터에 대해 <code>N₁ = 25, N₂ = 30</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 55, π₃ = 11/20",
+      "N₃ = 45, π₃ = 9/20",
+      "N₃ = 46, π₃ = 9/20",
+      "N₃ = 45, π₃ = 1/4"
+    ],
+    "answer": 1,
+    "okMsg": "N₁+N₂+N₃ = 100 → N₃ = 45, π₃ = 45/100 = 9/20!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 100</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 50</code>개 데이터에 대해 <code>N₁ = 15, N₂ = 13</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 28, π₃ = 14/25",
+      "N₃ = 22, π₃ = 11/25",
+      "N₃ = 23, π₃ = 11/25",
+      "N₃ = 22, π₃ = 3/10"
+    ],
+    "answer": 1,
+    "okMsg": "N₁+N₂+N₃ = 50 → N₃ = 22, π₃ = 22/50 = 11/25!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 50</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 60</code>개 데이터에 대해 <code>N₁ = 13, N₂ = 12</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 35, π₃ = 7/12",
+      "N₃ = 36, π₃ = 7/12",
+      "N₃ = 35, π₃ = 13/60",
+      "N₃ = 25, π₃ = 5/12"
+    ],
+    "answer": 0,
+    "okMsg": "N₁+N₂+N₃ = 60 → N₃ = 35, π₃ = 35/60 = 7/12!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 60</code>과 같습니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "3-성분 GMM의 <code>N = 40</code>개 데이터에 대해 <code>N₁ = 13, N₂ = 21</code>일 때 세 번째 성분의 유효 샘플 수 <code>N₃</code>와 새 가중치 <code>π₃</code>는?",
+    "choices": [
+      "N₃ = 34, π₃ = 17/20",
+      "N₃ = 7, π₃ = 3/20",
+      "N₃ = 6, π₃ = 3/20",
+      "N₃ = 6, π₃ = 13/40"
+    ],
+    "answer": 2,
+    "okMsg": "N₁+N₂+N₃ = 40 → N₃ = 6, π₃ = 6/40 = 3/20!",
+    "explanationHtml": "모든 성분의 유효 샘플 수 합은 항상 전체 데이터 수 <code>N = 40</code>과 같습니다."
   },
   {
     "source": "EP.27 하",
@@ -3510,6 +13650,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "이 스케일 정규화 덕분에 반쪽 마진이 깔끔하게 <code>1 / ‖w‖₂</code>로 표현됩니다."
   },
   {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (8, -15)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/17",
+      "17",
+      "2/17",
+      "-2/7"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 17 → 전체 마진 폭 = 2/17 = 2/17!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/17</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (4, -3)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/5",
+      "2",
+      "5",
+      "2/5"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 5 → 전체 마진 폭 = 2/5 = 2/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (8, -6)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1",
+      "10",
+      "1/5",
+      "1/10"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (6, 8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "1/10",
+      "1/5",
+      "10",
+      "1/7"
+    ],
+    "answer": 1,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, -16)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "20",
+      "-1/14",
+      "1/10",
+      "1/20"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 20 → 전체 마진 폭 = 2/20 = 1/10!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/10</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (3, 4)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/7",
+      "5",
+      "2/5",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 5 → 전체 마진 폭 = 2/5 = 2/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, 9)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "-2/3",
+      "15",
+      "2/15",
+      "1/15"
+    ],
+    "answer": 2,
+    "okMsg": "||w||₂ = 15 → 전체 마진 폭 = 2/15 = 2/15!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/15</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (15, -20)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/25",
+      "1/25",
+      "25",
+      "-2/5"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 25 → 전체 마진 폭 = 2/25 = 2/25!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/25</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-15, -8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "17",
+      "1/17",
+      "-2/23",
+      "2/17"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 17 → 전체 마진 폭 = 2/17 = 2/17!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/17</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (5, 12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/13",
+      "1/13",
+      "13",
+      "2/17"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (12, -16)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "20",
+      "1/10",
+      "1/20",
+      "-1/2"
+    ],
+    "answer": 1,
+    "okMsg": "||w||₂ = 20 → 전체 마진 폭 = 2/20 = 1/10!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/10</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (6, -8)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "10",
+      "1/10",
+      "-1",
+      "1/5"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 10 → 전체 마진 폭 = 2/10 = 1/5!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-12, -5)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "-2/17",
+      "13",
+      "1/13",
+      "2/13"
+    ],
+    "answer": 3,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-5, 12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/13",
+      "1/13",
+      "2/7",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 13 → 전체 마진 폭 = 2/13 = 2/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/13</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-9, -12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/15",
+      "15",
+      "-2/21",
+      "1/15"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 15 → 전체 마진 폭 = 2/15 = 2/15!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/15</code>입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>3x₁ + 4x₂ + (-3) = 0</code>에서 점 <code>(-2, 2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "1/25",
+      "1/5",
+      "1",
+      "1/7"
+    ],
+    "answer": 1,
+    "okMsg": "|3(-2)+4(2)+(-3)| / 5 = 1/5 = 1/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>1</code>을 법선 노름 <code>5</code>로 나눈 <code>1/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (4) = 0</code>에서 점 <code>(-1, 2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "23",
+      "23/169",
+      "23/17",
+      "23/13"
+    ],
+    "answer": 3,
+    "okMsg": "|5(-1)+12(2)+(4)| / 13 = 23/13 = 23/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>23</code>을 법선 노름 <code>13</code>로 나눈 <code>23/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (-5) = 0</code>에서 점 <code>(-2, -1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "27/13",
+      "27/17",
+      "27",
+      "27/169"
+    ],
+    "answer": 0,
+    "okMsg": "|5(-2)+12(-1)+(-5)| / 13 = 27/13 = 27/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>27</code>을 법선 노름 <code>13</code>로 나눈 <code>27/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (5) = 0</code>에서 점 <code>(4, 1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "37",
+      "37/14",
+      "37/10",
+      "37/100"
+    ],
+    "answer": 2,
+    "okMsg": "|6(4)+8(1)+(5)| / 10 = 37/10 = 37/10!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>37</code>을 법선 노름 <code>10</code>로 나눈 <code>37/10</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (6) = 0</code>에서 점 <code>(2, -2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "1/5",
+      "1/50",
+      "2",
+      "1/7"
+    ],
+    "answer": 0,
+    "okMsg": "|6(2)+8(-2)+(6)| / 10 = 2/10 = 1/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>2</code>을 법선 노름 <code>10</code>로 나눈 <code>1/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (2) = 0</code>에서 점 <code>(-3, 3)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "8",
+      "2/25",
+      "4/5",
+      "4/7"
+    ],
+    "answer": 2,
+    "okMsg": "|6(-3)+8(3)+(2)| / 10 = 8/10 = 4/5!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>8</code>을 법선 노름 <code>10</code>로 나눈 <code>4/5</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (4) = 0</code>에서 점 <code>(-1, -1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "10",
+      "1",
+      "5/7",
+      "1/10"
+    ],
+    "answer": 1,
+    "okMsg": "|6(-1)+8(-1)+(4)| / 10 = 10/10 = 1!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>10</code>을 법선 노름 <code>10</code>로 나눈 <code>1</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>5x₁ + 12x₂ + (2) = 0</code>에서 점 <code>(3, -2)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "7/13",
+      "7/17",
+      "7/169",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "|5(3)+12(-2)+(2)| / 13 = 7/13 = 7/13!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>7</code>을 법선 노름 <code>13</code>로 나눈 <code>7/13</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 중",
+    "stemHtml": "초평면 <code>6x₁ + 8x₂ + (-1) = 0</code>에서 점 <code>(3, 1)</code>까지의 수직 거리 <code>|wᵀx + b| / ||w||₂</code>는?",
+    "choices": [
+      "25/14",
+      "5/2",
+      "1/4",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "|6(3)+8(1)+(-1)| / 10 = 25/10 = 5/2!",
+    "explanationHtml": "함수적 마진의 절댓값 <code>25</code>을 법선 노름 <code>10</code>로 나눈 <code>5/2</code>가 기하학적 거리입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (1, 3)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "2",
+      "6",
+      "10",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "½(1² + 3²) = 5!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (6, 1)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "39/2",
+      "7/2",
+      "37",
+      "37/2"
+    ],
+    "answer": 3,
+    "okMsg": "½(6² + 1²) = 37/2!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (5, 5)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "5",
+      "26",
+      "50",
+      "25"
+    ],
+    "answer": 3,
+    "okMsg": "½(5² + 5²) = 25!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (2, 6)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "40",
+      "4",
+      "20",
+      "21"
+    ],
+    "answer": 2,
+    "okMsg": "½(2² + 6²) = 20!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (3, 3)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "9",
+      "10",
+      "18",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "½(3² + 3²) = 9!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
+    "source": "EP.27 상",
+    "stemHtml": "하드마진 SVM 원문제에서 <code>w = (5, 2)</code>일 때 최소화 대상인 목적함수 <code>½||w||₂²</code>의 값은?",
+    "choices": [
+      "29",
+      "7/2",
+      "31/2",
+      "29/2"
+    ],
+    "answer": 3,
+    "okMsg": "½(5² + 2²) = 29/2!",
+    "explanationHtml": "마진 <code>2/||w||</code>를 최대화하는 것은 볼록 이차함수 <code>½||w||²</code>를 최소화하는 것과 동치입니다."
+  },
+  {
     "source": "EP.28 하",
     "stemHtml": "소프트 마진 SVM에서 도입하는 <strong>슬랙 변수(Slack Variable) <code>ξₙ ≥ 0</code></strong>의 값에 따른 데이터 점의 상태 해석으로 옳은 것은?",
     "choices": [
@@ -3638,6 +14168,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "y_s(wᵀ x_s + b) = 1의 양변에 y_s(y_s² = 1)를 곱하면 b = y_s - wᵀ x_s = y_s - ∑ α_n y_n (x_nᵀ x_s)!",
     "explanationHtml": "실전에서는 수치 안정성을 높이기 위해 <code>0 &lt; α<sub>s</sub> &lt; C</code>인 모든 서포트 벡터에 대해 구한 <code>b</code>의 평균을 사용합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 2</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "0.5"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(2) = -1 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "-2",
+      "0",
+      "0.5",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(1) = 0 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 4</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "4",
+      "0",
+      "0.5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(4) = -3 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0.5",
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-3) = -2 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -2</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0.5",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-2) = -1 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -0.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "1.5",
+      "1",
+      "2",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-0.5) = 0.5 → max(0, ·) = 0.5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "3",
+      "2",
+      "0.5",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (1)(3) = -2 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 0.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "2.5",
+      "1.5",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "1 - (-1)(0.5) = 1.5 → max(0, ·) = 1.5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "5",
+      "4.5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(3) = 4 → max(0, ·) = 4!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 0</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "1",
+      "1.5",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(0) = 1 → max(0, ·) = 1!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 0</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2",
+      "0",
+      "1.5",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(0) = 1 → max(0, ·) = 1!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = -1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2",
+      "0",
+      "3",
+      "2.5"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(-1) = 2 → max(0, ·) = 2!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 2.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2.5",
+      "0",
+      "0.5",
+      "1.5"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(2.5) = -1.5 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 4</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "5.5",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(4) = 5 → max(0, ·) = 5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2.5",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "1 - (-1)(1) = 2 → max(0, ·) = 2!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 8</code>, 페널티 <code>C = 5</code>, 슬랙 변수 <code>ξ = [2, 0, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "19",
+      "6",
+      "14",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "½(8) + 5×2 = 14!",
+    "explanationHtml": "정규화 항 <code>4</code>와 슬랙 페널티 <code>10</code>를 더해 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 10</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [3, 3, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "15",
+      "9",
+      "19",
+      "14"
+    ],
+    "answer": 3,
+    "okMsg": "½(10) + 1×9 = 14!",
+    "explanationHtml": "정규화 항 <code>5</code>와 슬랙 페널티 <code>9</code>를 더해 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 8</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [0, 3, 1]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "20",
+      "19",
+      "16",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "½(8) + 3×4 = 16!",
+    "explanationHtml": "정규화 항 <code>4</code>와 슬랙 페널티 <code>12</code>를 더해 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 16</code>, 페널티 <code>C = 5</code>, 슬랙 변수 <code>ξ = [0, 2, 2]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "28",
+      "36",
+      "33",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "½(16) + 5×4 = 28!",
+    "explanationHtml": "정규화 항 <code>8</code>와 슬랙 페널티 <code>20</code>를 더해 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 20</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [2, 3, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "34",
+      "37",
+      "44",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "½(20) + 3×8 = 34!",
+    "explanationHtml": "정규화 항 <code>10</code>와 슬랙 페널티 <code>24</code>를 더해 <code>34</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 12</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [3, 0, 2]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "24",
+      "11",
+      "27",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "½(12) + 3×5 = 21!",
+    "explanationHtml": "정규화 항 <code>6</code>와 슬랙 페널티 <code>15</code>를 더해 <code>21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 16</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [0, 1, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "20",
+      "13",
+      "4",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "½(16) + 1×4 = 12!",
+    "explanationHtml": "정규화 항 <code>8</code>와 슬랙 페널티 <code>4</code>를 더해 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 4</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [2, 3, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "7",
+      "8",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "½(4) + 1×5 = 7!",
+    "explanationHtml": "정규화 항 <code>2</code>와 슬랙 페널티 <code>5</code>를 더해 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 10</code>, 페널티 <code>C = 2</code>, 슬랙 변수 <code>ξ = [0, 2, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "11",
+      "14",
+      "9",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "½(10) + 2×2 = 9!",
+    "explanationHtml": "정규화 항 <code>5</code>와 슬랙 페널티 <code>4</code>를 더해 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=2, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=3, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "3",
+      "7",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "(2 + 5) - (3 + k) = 0 → k = 4!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 4</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=5, α₂=3</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=3, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "3",
+      "8",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "(5 + 3) - (3 + k) = 0 → k = 5!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 5</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=3, α₂=4</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=5, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "7",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "(3 + 4) - (5 + k) = 0 → k = 2!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 2</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=4, α₂=4</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=2, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "7",
+      "2",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(4 + 4) - (2 + k) = 0 → k = 6!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 6</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=1, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=5, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "1",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "(1 + 5) - (5 + k) = 0 → k = 1!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 1</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=1, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=2, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "(1 + 5) - (2 + k) = 0 → k = 4!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 4</code>입니다."
   },
   {
     "source": "EP.29 하",
@@ -3770,6 +14690,396 @@ window.QUIZ_POOL = [
     "explanationHtml": "커널의 닫힘 성질(합·양수배·곱)을 활용하면 도메인에 맞는 복합 커널을 안전하게 설계할 수 있습니다."
   },
   {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (2, -1)</code>, <code>z = (-1, 1)</code>일 때 커널값은?",
+    "choices": [
+      "12",
+      "0",
+      "9",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀz = -3 → (-3 + 3)² = 0!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>0</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (0, -2)</code>, <code>z = (2, 2)</code>일 때 커널값은?",
+    "choices": [
+      "5",
+      "-2",
+      "4",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -4 → (-4 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (0, 4)</code>, <code>z = (1, 1)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "19",
+      "7",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-1, 0)</code>, <code>z = (0, -1)</code>일 때 커널값은?",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = 0 → (0 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, -2)</code>, <code>z = (1, 4)</code>일 때 커널값은?",
+    "choices": [
+      "103",
+      "50",
+      "49",
+      "-7"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -10 → (-10 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (3, 0)</code>, <code>z = (1, 0)</code>일 때 커널값은?",
+    "choices": [
+      "17",
+      "10",
+      "4",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 3 → (3 + 1)² = 16!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>16</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (4, 2)</code>, <code>z = (-3, -3)</code>일 때 커널값은?",
+    "choices": [
+      "-17",
+      "325",
+      "289",
+      "290"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -18 → (-18 + 1)² = 289!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>289</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-2, -1)</code>, <code>z = (-1, 3)</code>일 때 커널값은?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = -1 → (-1 + 2)² = 1!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-2, -2)</code>, <code>z = (0, -3)</code>일 때 커널값은?",
+    "choices": [
+      "65",
+      "64",
+      "8",
+      "38"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀz = 6 → (6 + 2)² = 64!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>64</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (-2, 4)</code>, <code>z = (1, 0)</code>일 때 커널값은?",
+    "choices": [
+      "-1",
+      "5",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -2 → (-2 + 1)² = 1!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, 0)</code>, <code>z = (-2, 4)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "7",
+      "19",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (2, 0)</code>, <code>z = (-2, 1)</code>일 때 커널값은?",
+    "choices": [
+      "1",
+      "19",
+      "-1",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = -4 → (-4 + 3)² = 1!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, 3)</code>, <code>z = (4, 4)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "7",
+      "49",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (2, -2)</code>, <code>z = (0, 2)</code>일 때 커널값은?",
+    "choices": [
+      "18",
+      "5",
+      "4",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -4 → (-4 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (1, 0)</code>, <code>z = (2, -2)</code>일 때 커널값은?",
+    "choices": [
+      "17",
+      "6",
+      "4",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 2 → (2 + 2)² = 16!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>16</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (1, 4)</code>, <code>z = (3, 6)</code>, <code>γ = 1/8</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 8, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>8</code>와 <code>γ = 1/8</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 1)</code>, <code>z = (2, 4)</code>, <code>γ = 1/18</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "e⁻¹ (약 0.368)",
+      "e⁻² (약 0.135)",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "||x-z||² = 18, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>18</code>와 <code>γ = 1/18</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 0)</code>, <code>z = (1, 0)</code>, <code>γ = 1/4</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "0",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 4, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>4</code>와 <code>γ = 1/4</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, -1)</code>, <code>z = (3, 3)</code>, <code>γ = 1/32</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)"
+    ],
+    "answer": 3,
+    "okMsg": "||x-z||² = 32, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>32</code>와 <code>γ = 1/32</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (1, 1)</code>, <code>z = (3, 1)</code>, <code>γ = 1/4</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "0",
+      "e⁻² (약 0.135)",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 4, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>4</code>와 <code>γ = 1/4</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (3, 1)</code>, <code>z = (7, 1)</code>, <code>γ = 1/16</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻² (약 0.135)",
+      "0",
+      "1",
+      "e⁻¹ (약 0.368)"
+    ],
+    "answer": 3,
+    "okMsg": "||x-z||² = 16, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>16</code>와 <code>γ = 1/16</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (0, 0)</code>, <code>z = (3, 3)</code>, <code>γ = 1/18</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻² (약 0.135)",
+      "1",
+      "e⁻¹ (약 0.368)",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 18, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>18</code>와 <code>γ = 1/18</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 1)</code>, <code>z = (0, 4)</code>, <code>γ = 1/10</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "1",
+      "0",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 10, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>10</code>와 <code>γ = 1/10</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (0, 2)</code>, <code>z = (3, 3)</code>, <code>γ = 1/10</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "0",
+      "1",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 10, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>10</code>와 <code>γ = 1/10</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 2)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "17",
+      "5",
+      "25",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "K(x, x) = (1² + 2²)² = 5² = 25!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 25</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (3, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "82",
+      "100",
+      "10",
+      "101"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (3² + 1²)² = 10² = 100!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 100</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 3)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "82",
+      "100",
+      "101",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (1² + 3²)² = 10² = 100!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 100</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (5, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "626",
+      "677",
+      "676",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "K(x, x) = (5² + 1²)² = 26² = 676!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 676</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (3, 5)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "1156",
+      "706",
+      "1157",
+      "34"
+    ],
+    "answer": 0,
+    "okMsg": "K(x, x) = (3² + 5²)² = 34² = 1156!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 1156</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "5",
+      "4",
+      "7",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (1² + 1²)² = 2² = 4!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 4</code>를 즉시 얻습니다."
+  },
+  {
     "source": "EP.30 하",
     "stemHtml": "《Mathematics for Machine Learning》 1부의 4대 수학적 기둥(선형대수·행렬분해, 벡터 미적분, 확률분포, 연속 최적화)이 2부의 4대 핵심 ML 모델로 이어지는 짝으로 가장 적절한 것은?",
     "choices": [
@@ -3898,5 +15208,915 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "정보(데이터)가 축적될수록 정밀도가 올라가 사후 분산이 줄어들지만, 데이터 자체의 본질 잡음 σ²는 남습니다!",
     "explanationHtml": "이 원리가 능동 학습(Active Learning)과 베이지안 최적화의 이론적 근간이 됩니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>4 × 6</code> 행렬 <code>A</code>의 랭크가 <code>rank(A) = 3</code>일 때, 랭크-영공간 정리에 따른 영공간의 차원 <code>nullity(A)</code>는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "rank(A) + nullity(A) = 열의 개수 6 → nullity(A) = 3!",
+    "explanationHtml": "<code>m × n</code> 행렬에서 <code>rank(A) + nullity(A) = n</code>이 항상 성립합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "정방행렬 <code>A</code>의 모든 고윳값 <code>λ₁, …, λₙ</code>의 합과 곱은 각각 무엇과 항상 같은가?",
+    "choices": [
+      "합 = tr(A), 곱 = det(A)",
+      "합 = det(A), 곱 = tr(A)",
+      "합 = rank(A), 곱 = 0",
+      "합 = 1, 곱 = 1"
+    ],
+    "answer": 0,
+    "okMsg": "고윳값의 합 = 트레이스 tr(A), 고윳값의 곱 = 행렬식 det(A)!",
+    "explanationHtml": "고윳값 계산 후 가장 빠르고 확실한 검산 공식입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "기울기 <code>∇f(x₀) = 0</code>인 임계점에서 헤시안 행렬 <code>H(x₀)</code>의 고윳값이 모두 양수(양의 정부호)일 때, 점 <code>x₀</code>는?",
+    "choices": [
+      "극솟값(Local Minimum)",
+      "극댓값(Local Maximum)",
+      "안장점(Saddle Point)",
+      "변곡점"
+    ],
+    "answer": 0,
+    "okMsg": "모든 방향의 곡률이 양수인 아래로 볼록 밥그릇 바닥이므로 극솟값입니다!",
+    "explanationHtml": "양수·음수가 섞여 있으면 안장점, 모두 음수면 극댓값입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "이항분포 우도의 켤레사전분포 <code>Beta(α, β)</code>에서 성공 <code>k</code>회, 실패 <code>n - k</code>회가 관측되었을 때 갱신되는 사후분포는?",
+    "choices": [
+      "Beta(α + k, β + n - k)",
+      "Beta(α · k, β · n)",
+      "Beta(k, n)",
+      "N(α, β)"
+    ],
+    "answer": 0,
+    "okMsg": "켤레성 덕분에 복잡한 적분 없이 Beta(α + k, β + n - k)로 즉시 갱신됩니다!",
+    "explanationHtml": "사후 평균은 <code>(α + k) / (α + β + n)</code>입니다."
+  },
+  {
+    "source": "EP.27 하",
+    "stemHtml": "표준 스케일(<code>yₙ(wᵀxₙ + b) ≥ 1</code>)로 정규화된 SVM에서 양쪽 마진 경계선 사이의 전체 도로 폭은?",
+    "choices": [
+      "‖w‖₂",
+      "1 / ‖w‖₂",
+      "2 / ‖w‖₂",
+      "‖w‖₂²"
+    ],
+    "answer": 2,
+    "okMsg": "반쪽 마진이 1/‖w‖₂이므로 전체 마진 폭은 2 / ‖w‖₂!",
+    "explanationHtml": "마진 최대화는 <code>(1/2)‖w‖₂²</code> 최소화와 동치입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "벡터 <code>x = (4, 2)</code>를 방향벡터 <code>b = (1, 1)</code>이 만드는 직선 위로 직교정사영한 벡터 <code>π(x)</code>는?",
+    "choices": [
+      "(2, 2)",
+      "(3, 3)",
+      "(4, 4)",
+      "(1, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "λ = (4 + 2) / (1 + 1) = 3 → 3·(1, 1) = (3, 3)!",
+    "explanationHtml": "오차 벡터 <code>(1, -1)</code>이 <code>(1, 1)</code>과 수직입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "제약 조건 <code>x + y = 6</code> 아래에서 <code>f(x, y) = x² + y²</code>의 최솟값을 라그랑주 승수법으로 구하면?",
+    "choices": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 1,
+    "okMsg": "∇f + λ∇g = 0 → x = y = 3 → 최솟값 9 + 9 = 18!",
+    "explanationHtml": "기하학적으로 원점에서 직선 <code>x + y = 6</code>까지의 최단거리 제곱 <code>(6/√2)² = 18</code>과 같습니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "표본 공분산 행렬 <code>S</code>의 고윳값이 <code>14, 5, 1</code>인 3차원 데이터를 상위 <code>2</code>개 주성분으로 PCA 압축할 때, 설명 분산 비율과 최소 재구성 오차는?",
+    "choices": [
+      "설명 분산 비율 95%, 재구성 오차 1",
+      "설명 분산 비율 70%, 재구성 오차 6",
+      "설명 분산 비율 95%, 재구성 오차 19",
+      "설명 분산 비율 80%, 재구성 오차 5"
+    ],
+    "answer": 0,
+    "okMsg": "(14 + 5) / 20 = 95%, 버려진 하위 고윳값 λ₃ = 1이 최소 재구성 오차!",
+    "explanationHtml": "PCA는 버려진 고윳값의 합을 최소화함으로써 재구성 오차를 최소화합니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "행렬 <code>A</code>의 특잇값이 <code>σ₁ = 10, σ₂ = 4, σ₃ = 1.5, σ₄ = 0.2</code>일 때, 랭크 <code>k = 2</code> 최적 근사 <code>Â₂</code>의 스펙트럼 노름 오차 <code>‖A - Â₂‖₂</code>는?",
+    "choices": [
+      "0.2",
+      "1.5",
+      "4.0",
+      "1.7"
+    ],
+    "answer": 1,
+    "okMsg": "에카르트-영 정리에 의해 랭크-k 최적 근사의 스펙트럼 오차는 버린 특잇값 중 최대인 σ_{k+1} = σ₃ = 1.5!",
+    "explanationHtml": "프로베니우스 노름 제곱 오차는 버린 특잇값들의 제곱합 <code>1.5² + 0.2² = 2.29</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "2차원 벡터 <code>x = (x₁, x₂)</code>에 대해 동차 2차 다항 커널 <code>k(x, y) = (xᵀ y)²</code>과 정확히 동일한 내적을 주는 3차원 특징 매핑 <code>φ(x)</code>는?",
+    "choices": [
+      "φ(x) = (x₁², √2 x₁x₂, x₂²)",
+      "φ(x) = (x₁², x₁x₂, x₂²)",
+      "φ(x) = (x₁, x₂, 1)",
+      "φ(x) = (x₁², 2x₁x₂, x₂²)"
+    ],
+    "answer": 0,
+    "okMsg": "(x₁y₁ + x₂y₂)² = x₁²y₁² + 2x₁x₂y₁y₂ + x₂²y₂² → 교차항 계수 2를 맞추려면 √2·x₁x₂!",
+    "explanationHtml": "커널 트릭은 이 매핑을 직접 만들지 않고도 저차원 내적의 제곱만으로 3차원 내적을 계산합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-9, -12)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "2/15",
+      "-2/21",
+      "1/15",
+      "15"
+    ],
+    "answer": 0,
+    "okMsg": "||w||₂ = 15 → 전체 마진 폭 = 2/15 = 2/15!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 2/15</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "등식 제약 <code>x + y = 32</code> 하에서 목적함수 <code>f(x, y) = x² + y²</code>의 최솟값은?",
+    "choices": [
+      "256",
+      "1024",
+      "512",
+      "32"
+    ],
+    "answer": 2,
+    "okMsg": "라그랑주 조건 2x = 2y = -λ → x = y = 16에서 최솟값 512!",
+    "explanationHtml": "대칭 최적점 <code>x = y = 16</code>를 대입하면 최솟값은 <code>16² + 16² = 512</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 125개",
+      "학습 125개, 검증 375개",
+      "학습 250개, 검증 250개",
+      "학습 375개, 검증 125개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(125개), 나머지 3폴드(375개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/4 = 125</code>개이며 나머지 <code>375</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터 <code>x = (-1, 3)</code>를 직선 <code>span{(1, 1)}</code> 위로 직교정사영한 벡터 <code>π_U(x)</code>는?",
+    "choices": [
+      "(1, 1)",
+      "(-1, -1)",
+      "(3, 3)",
+      "(1, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "((x·b)/(b·b))b = ((-1+3)/2)·(1, 1) = (1, 1)!",
+    "explanationHtml": "계수 <code>λ = (-1+3)/2 = 1</code>를 기저 <code>(1,1)</code>에 곱해 <code>(1, 1)</code>를 얻습니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "하드마진 SVM의 법선 벡터가 <code>w = (-24, 10)</code>일 때 양쪽 서포트 벡터 경계 사이의 전체 마진 폭 <code>2 / ||w||₂</code>는?",
+    "choices": [
+      "-1/7",
+      "1/13",
+      "1/26",
+      "26"
+    ],
+    "answer": 1,
+    "okMsg": "||w||₂ = 26 → 전체 마진 폭 = 2/26 = 1/13!",
+    "explanationHtml": "초평면에서 한쪽 경계까지 거리가 <code>1/||w||</code>이므로 전체 마진은 <code>2/||w|| = 1/13</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(2, 6)</code>를 두고 <code>7</code>회 시행 중 앞면이 <code>5</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(7, 8)",
+      "Beta(5, 2)",
+      "Beta(4, 11)",
+      "Beta(9, 11)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 2+5 = 7, β' = 6+2 = 8!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>5</code>를 <code>α</code>에, 실패 횟수 <code>2</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터함수 <code>f: ℝ^4 → ℝ^5</code>의 야코비안 행렬 <code>J = ∂f/∂x</code>의 크기는?",
+    "choices": [
+      "5 × 5",
+      "4 × 5",
+      "4 × 4",
+      "5 × 4"
+    ],
+    "answer": 3,
+    "okMsg": "출력 차원(5) × 입력 차원(4) = 5 × 4!",
+    "explanationHtml": "야코비안의 각 행은 출력 성분의 그래디언트이므로 크기는 <code>5 × 4</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "미지수가 <code>10</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>1</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "8개",
+      "9개",
+      "1개",
+      "10개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 10 - 피벗 1 = 9개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>1</code>개), 나머지 <code>9</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 2</code>일 때, 선형 변환 <code>E[5X + (6)]</code>의 값은?",
+    "choices": [
+      "8",
+      "16",
+      "10",
+      "40"
+    ],
+    "answer": 1,
+    "okMsg": "기댓값의 선형성: 5·E[X] + (6) = 5(2) + (6) = 16!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>5×2 + (6) = 16</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 4</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "4",
+      "0.5",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(4) = -3 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "전체 샘플 <code>N = 20</code>개에 대한 E-step에서 클러스터 <code>k</code>의 유효 샘플 수 <code>N_k = ∑ r_(nk) = 18</code>일 때, M-step에서 갱신된 혼합 가중치 <code>π_k^new</code>는?",
+    "choices": [
+      "1/18",
+      "1/10",
+      "9/10",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "π_k^new = N_k / N = 18 / 20 = 9/10!",
+    "explanationHtml": "M-step의 새 혼합 가중치는 해당 클러스터의 유효 샘플 비율 <code>9/10</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "평균 <code>μ = (-2, 4)</code>, 공분산 <code>Σ = diag(4, 1)</code>인 2D 가우시안에서 점 <code>x = (6, 8)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "34",
+      "80",
+      "32",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "(8)²/4 + (4)²/1 = 16 + 16 = 32!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>32</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(21, 3, 2)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "1/13",
+      "3/26",
+      "12/13",
+      "21/26"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 21 / 26 = 21/26!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>26</code> 중 <code>21/26</code>를 설명합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "데이터 <code>(1,4), (2,4), (3,10)</code>에 원점 통과 직선 <code>y = wx</code>를 최소제곱법으로 적합할 때 <code>w = (xᵀy)/(xᵀx)</code>는?",
+    "choices": [
+      "6",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀy = 42, xᵀx = 14 → w = 3!",
+    "explanationHtml": "정규방정식 <code>(xᵀx)w = xᵀy</code>에서 <code>14w = 42</code>이므로 <code>w = 3</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "베르누이 시행 <code>13</code>번 중 성공이 <code>10</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "5/7",
+      "11/15",
+      "10/13",
+      "3/13"
+    ],
+    "answer": 2,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 10/13 = 10/13!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>10/13</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 500개",
+      "학습 1000개, 검증 200개",
+      "학습 800개, 검증 200개",
+      "학습 200개, 검증 800개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(200개), 나머지 4폴드(800개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/5 = 200</code>개이며 나머지 <code>800</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(4, 4)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(8, 0)",
+      "(0, 8)",
+      "(4, 4)",
+      "(9, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "4(1,1) + 4(1,-1) = (8, 0)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>4(1,1) + 4(1,-1) = (8, 0)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "대각행렬 <code>D = diag(-2, 2)</code>를 <code>2</code>제곱한 <code>D^2</code>의 트레이스(대각합)는?",
+    "choices": [
+      "0",
+      "9",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "D^2 = diag(4, 4) → 트레이스 = 8!",
+    "explanationHtml": "대각행렬의 거듭제곱은 각 대각 원소만 <code>2</code>제곱하면 되므로 합은 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "3차원 데이터 공분산 행렬의 고윳값이 <code>(14, 5, 3)</code>일 때 제1주성분(PC1)의 설명 분산 비율은?",
+    "choices": [
+      "3/22",
+      "5/22",
+      "19/22",
+      "7/11"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ / (λ₁+λ₂+λ₃) = 14 / 22 = 7/11!",
+    "explanationHtml": "제1주성분이 전체 분산 <code>22</code> 중 <code>7/11</code>를 설명합니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 10</code>, 정규화 계수 <code>λ = 6</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/7",
+      "5",
+      "5/4",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "10 / (8 + 6) = 5/7 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 6</code>이 더해져 가중치 크기가 <code>5/7</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "2변수 함수 <code>f(x, y) = 2x² + -4xy + 5y²</code>의 헤시안 행렬 <code>H</code>의 (1,1) 성분과 (1,2) 성분을 순서대로 쓰면?",
+    "choices": [
+      "10, -4",
+      "4, -8",
+      "2, -4",
+      "4, -4"
+    ],
+    "answer": 3,
+    "okMsg": "∂²f/∂x² = 4, ∂²f/∂x∂y = -4!",
+    "explanationHtml": "2계 편미분을 계산하면 <code>H = [[4, -4], [-4, 10]]</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "80 × 2000",
+      "80 × 80",
+      "2000 × 2000",
+      "2000 × 80"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "<code>7 × 8</code> 행렬 <code>A</code>의 완전 특잇값 분해 <code>A = UΣVᵀ</code>에서 <code>U, Σ, Vᵀ</code>의 크기를 순서대로 쓰면?",
+    "choices": [
+      "(7×7), (7×8), (8×8)",
+      "(7×8), (8×8), (8×7)",
+      "(8×8), (7×8), (7×7)",
+      "(7×7), (8×7), (8×8)"
+    ],
+    "answer": 0,
+    "okMsg": "U는 7×7, Σ는 7×8, Vᵀ는 8×8!",
+    "explanationHtml": "좌특이벡터 <code>U</code>는 <code>m×m</code>, 특잇값 <code>Σ</code>는 <code>m×n</code>, 우특이벡터 <code>Vᵀ</code>는 <code>n×n</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "확률변수 <code>X</code>의 기댓값이 <code>E[X] = 5</code>일 때, 선형 변환 <code>E[2X + (1)]</code>의 값은?",
+    "choices": [
+      "6",
+      "12",
+      "11",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "기댓값의 선형성: 2·E[X] + (1) = 2(5) + (1) = 11!",
+    "explanationHtml": "기댓값은 선형 연산자이므로 <code>2×5 + (1) = 11</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "평균 <code>μ = (-1, 4)</code>, 공분산 <code>Σ = diag(1, 16)</code>인 2D 가우시안에서 점 <code>x = (3, 8)</code>의 <strong>마할라노비스 거리의 제곱</strong> <code>(x-μ)ᵀΣ⁻¹(x-μ)</code>는?",
+    "choices": [
+      "17",
+      "19",
+      "32",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "(4)²/1 + (4)²/16 = 16 + 1 = 17!",
+    "explanationHtml": "각 축 편차를 표준편차로 나눈 제곱합이 마할라노비스 제곱거리 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "베르누이 시행 <code>15</code>번 중 성공이 <code>5</code>번 관측되었을 때, 성공 확률 <code>θ</code>의 최대우도추정치(MLE)는?",
+    "choices": [
+      "2/3",
+      "6/17",
+      "1/3",
+      "5/16"
+    ],
+    "answer": 2,
+    "okMsg": "베르누이 MLE는 관측 비율 θ_MLE = 5/15 = 1/3!",
+    "explanationHtml": "로그우도 <code>k ln θ + (n-k) ln(1-θ)</code>를 미분해 0으로 두면 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터 <code>v = (-1, -6, 0)</code>의 맨해튼 노름(L₁ 노름) <code>||v||₁</code>은?",
+    "choices": [
+      "-7",
+      "6",
+      "8",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "|-1| + |-6| + |0| = 7!",
+    "explanationHtml": "L₁ 노름은 모든 성분 절댓값의 합 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "<code>9 × 11</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 8</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "8",
+      "3",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 11 → nullity = 11 - 8 = 3!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>11 - 8 = 3</code>입니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "학습 데이터 <code>N = 64</code>개, 미니배치 크기 <code>B = 16</code>일 때 1 에포크(Epoch) 동안 SGD 가중치 갱신 횟수는?",
+    "choices": [
+      "64회",
+      "16회",
+      "4회",
+      "8회"
+    ],
+    "answer": 2,
+    "okMsg": "1 에포크당 스텝 수 = N / B = 64 / 16 = 4회!",
+    "explanationHtml": "전체 데이터를 배치 크기 <code>16</code>로 나눈 <code>4</code>번의 파라미터 업데이트가 일어납니다."
+  },
+  {
+    "source": "EP.30 하",
+    "stemHtml": "벡터 <code>v = (-12, -16)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/7, -4/7)",
+      "(-3/5, -4/5)",
+      "(-4/5, -3/5)",
+      "(-12, -16)"
+    ],
+    "answer": 1,
+    "okMsg": "||v||₂ = 20이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>20</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "3D 점 <code>x = (-3, 6, 8)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "3",
+      "11",
+      "14",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "정사영 (-3,0,0)과의 차 (0,6,8)의 크기 = √(6²+8²) = 10!",
+    "explanationHtml": "오차 벡터 <code>(0, 6, 8)</code>의 노름이 최소 거리 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "3D 점 <code>x = (8, 6, 8)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "14",
+      "10",
+      "8",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "정사영 (8,0,0)과의 차 (0,6,8)의 크기 = √(6²+8²) = 10!",
+    "explanationHtml": "오차 벡터 <code>(0, 6, 8)</code>의 노름이 최소 거리 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "4차원 데이터의 공분산 고윳값이 <code>(18, 5, 4, 3)</code>일 때 상위 2개 주성분으로 차원 축소 시 발생하는 <strong>최소 평균 재구성 오차</strong>는?",
+    "choices": [
+      "23",
+      "12",
+      "3",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "버려진 고윳값의 합 λ₃ + λ₄ = 4 + 3 = 7!",
+    "explanationHtml": "PCA의 최소 재구성 오차는 선택하지 않은 하위 고윳값들의 합 <code>7</code>과 정확히 같습니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-3, 2)</code>, <code>z = (0, 5)</code>, <code>γ = 1/18</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "e⁻¹ (약 0.368)",
+      "0",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 1,
+    "okMsg": "||x-z||² = 18, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>18</code>와 <code>γ = 1/18</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-2, 3)</code>, <code>z = (2, 5)</code>, <code>γ = 1/20</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "0",
+      "1",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 20, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>20</code>와 <code>γ = 1/20</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "2차 함수 <code>f(x) = 2x² + (0)x + (-1)</code>의 2계 도함수 <code>f''(x)</code>와 볼록성 판별 결과는?",
+    "choices": [
+      "f''(x) = 4 > 0, 볼록(Convex)",
+      "f''(x) = 2 > 0, 볼록(Convex)",
+      "f''(x) = 4 > 0, 오목(Concave)",
+      "f''(x) = 4, 판별 불가"
+    ],
+    "answer": 0,
+    "okMsg": "f''(x) = 4 > 0이므로 전역 최솟값이 유일한 볼록함수!",
+    "explanationHtml": "모든 실수에서 2계 도함수가 <code>4 > 0</code>이므로 강볼록 함수입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>||w||₂² = 8</code>, 페널티 <code>C = 4</code>, 슬랙 변수 <code>ξ = [2, 0, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "6",
+      "8",
+      "12",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "½(8) + 4×2 = 12!",
+    "explanationHtml": "정규화 항 <code>4</code>와 슬랙 페널티 <code>8</code>를 더해 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>f₁(x,y) = 3x² + 5y</code>, <code>f₂(x,y) = 2xy + 2y²</code>의 점 <code>(1, 1)</code>에서 야코비안 행렬의 (2행 2열) 성분 <code>∂f₂/∂y</code>는?",
+    "choices": [
+      "4",
+      "2",
+      "8",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "∂f₂/∂y = 2x + 4y = 2(1) + 4(1) = 6!",
+    "explanationHtml": "<code>f₂</code>를 <code>y</code>로 편미분해 <code>(1, 1)</code>를 대입하면 <code>6</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>f(0)=-5, f'(0)=-4, f''(0)=4</code>일 때 2차 테일러 근사로 추정한 <code>f(-1)</code>의 값은?",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "-5 + (-4)(-1) + ½(4)(-1)² = 1!",
+    "explanationHtml": "2차 테일러 다항식 <code>f(0) + f'(0)h + ½f''(0)h² = 1</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>P(B) = 2/5</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "1/5",
+      "3/5",
+      "2/25",
+      "1/2"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 2/5 = 1/2!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/2</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>||w||₂² = 20</code>, 페널티 <code>C = 5</code>, 슬랙 변수 <code>ξ = [2, 1, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "35",
+      "25",
+      "30",
+      "13"
+    ],
+    "answer": 1,
+    "okMsg": "½(20) + 5×3 = 25!",
+    "explanationHtml": "정규화 항 <code>10</code>와 슬랙 페널티 <code>15</code>를 더해 <code>25</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>X ~ N(-2, 3)</code>를 <code>Y = 4X + (-4)</code>로 선형 변환했을 때 <code>Y</code>가 따르는 정규분포 <code>N(μ_Y, σ_Y²)</code>는?",
+    "choices": [
+      "N(-12, -1)",
+      "N(-12, 12)",
+      "N(-8, 48)",
+      "N(-12, 48)"
+    ],
+    "answer": 3,
+    "okMsg": "평균 4(-2)+(-4)=-12, 분산 4²×3=48!",
+    "explanationHtml": "가우시안의 아핀 변환은 여전히 가우시안이며 <code>N(-12, 48)</code>를 따릅니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>P(B) = 7/10</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "7/50",
+      "27/70",
+      "1/2",
+      "2/7"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 7/10 = 2/7!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 2/7</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "양의 정부호 대칭행렬 <code>A = [[9, -9], [-9, 13]]</code>을 숄레스키 분해 <code>A = LLᵀ</code>할 때 하삼각 행렬 <code>L</code>의 (2행 2열) 대각성분 <code>L₂₂</code>는? (단, <code>L₁₁, L₂₂ > 0</code>)",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "L₁₁ = 3, L₂₁ = -3 → L₂₂ = √(13 - -3²) = 2!",
+    "explanationHtml": "<code>L₁₁ = √9 = 3</code>, <code>L₂₁ = -9/3 = -3</code>, <code>L₂₂ = √(13-9) = 2</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-2, -1)</code>이고 동차해가 <code>λ(2, 5)</code>일 때, <code>λ = 2</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(2, 9)",
+      "(-2, 3)",
+      "(-6, -11)",
+      "(3, 9)"
+    ],
+    "answer": 0,
+    "okMsg": "x_p + 2x_h = (-2, -1) + 2(2, 5) = (2, 9)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 2</code>을 대입하면 <code>(2, 9)</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "<code>||w||₂² = 12</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [1, 3, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "10",
+      "18",
+      "24",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "½(12) + 3×4 = 18!",
+    "explanationHtml": "정규화 항 <code>6</code>와 슬랙 페널티 <code>12</code>를 더해 <code>18</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "3D 점 <code>x = (6, 9, 12)</code>에서 x축(<code>span{(1,0,0)}</code>)까지의 최소 거리(직교 오차 크기)는?",
+    "choices": [
+      "15",
+      "21",
+      "16",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "정사영 (6,0,0)과의 차 (0,9,12)의 크기 = √(9²+12²) = 15!",
+    "explanationHtml": "오차 벡터 <code>(0, 9, 12)</code>의 노름이 최소 거리 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.30 중",
+    "stemHtml": "양의 정부호 대각행렬 <code>A = diag(3, 4)</code>로 정의된 일반화 내적 <code>xᵀAy</code>에 대해 <code>x = (-3, 5)ᵀ</code>, <code>y = (5, 3)ᵀ</code>의 값은?",
+    "choices": [
+      "18",
+      "15",
+      "0",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "3·(-3)(5) + 4·(5)(3) = 15!",
+    "explanationHtml": "대각 가중치를 곱해 더하면 <code>-45 + 60 = 15</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "3개 특성의 분산이 각각 <code>12, 3, 1</code>인 공분산 행렬 <code>S</code>에 PCA를 적용해 얻은 모든 고윳값 <code>λ₁ + λ₂ + λ₃</code>의 합은?",
+    "choices": [
+      "15",
+      "12",
+      "36",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "고윳값 합 = tr(S) = 12 + 3 + 1 = 16!",
+    "explanationHtml": "PCA는 직교 회전이므로 전체 분산(트레이스) <code>16</code>가 보존됩니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = 3</code>을 가질 때, 행렬 다항식 <code>A^2 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "16",
+      "10",
+      "9",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "(A^2 + I)v = (λ^2 + 1)v = (10)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^2v + Iv = (λ^2 + 1)v</code>이므로 고윳값은 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "행렬 <code>A</code>가 고윳값 <code>λ = -3</code>을 가질 때, 행렬 다항식 <code>A^3 + I</code>의 대응 고윳값은?",
+    "choices": [
+      "-27",
+      "-28",
+      "-26",
+      "-8"
+    ],
+    "answer": 2,
+    "okMsg": "(A^3 + I)v = (λ^3 + 1)v = (-26)v!",
+    "explanationHtml": "고유벡터 <code>v</code>에 대해 <code>A^3v + Iv = (λ^3 + 1)v</code>이므로 고윳값은 <code>-26</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "2×2 행렬 <code>A = [[-1, 1], [2, 0]]</code>의 두 고윳값 중 <strong>더 큰 값</strong>은?",
+    "choices": [
+      "2",
+      "-2",
+      "-1",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "λ² - (-1)λ + (-2) = (λ - -2)(λ - 1) = 0 → 더 큰 고윳값은 1!",
+    "explanationHtml": "트레이스 <code>-1</code>와 행렬식 <code>-2</code>로 인수분해하면 고윳값은 <code>-2, 1</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "상삼각 행렬 <code>[[0, 4, 5], [0, 4, 4], [0, 0, 5]]</code>에서 대각성분이 <code>(0, 4, 5)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "행렬 <code>A = [[4, 4], [-1, 4]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "8",
+      "20",
+      "9",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 4 + (4) = 8!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 8</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "<code>||x||₂ = 6</code>, <code>||y||₂ = 6</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "72",
+      "36",
+      "12",
+      "35"
+    ],
+    "answer": 1,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 6×6 = 36 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>36</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "대칭행렬 <code>A = [[4, 0], [0, 1]]</code>에 대한 이차형식 <code>f(x) = xᵀAx</code>의 점 <code>x = (2, 1)ᵀ</code>에서의 그래디언트 <code>∇f(x) = 2Ax</code>는?",
+    "choices": [
+      "(8, 1)ᵀ",
+      "(16, 2)ᵀ",
+      "(2, 16)ᵀ",
+      "(18, 0)ᵀ"
+    ],
+    "answer": 1,
+    "okMsg": "2Ax = 2(8, 1)ᵀ = (16, 2)ᵀ!",
+    "explanationHtml": "대칭행렬 이차형식의 미분 공식 <code>∇(xᵀAx) = 2Ax</code>에 대입하면 <code>(16, 2)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "<code>||x||₂ = 9</code>, <code>||y||₂ = 9</code>일 때 코시-슈바르츠 부등식에 의해 내적의 절댓값 <code>|⟨x, y⟩|</code>가 가질 수 있는 최댓값은?",
+    "choices": [
+      "80",
+      "81",
+      "18",
+      "162"
+    ],
+    "answer": 1,
+    "okMsg": "|⟨x, y⟩| ≤ ||x||·||y|| = 9×9 = 81 (두 벡터가 평행할 때 등호 성립)!",
+    "explanationHtml": "코시-슈바르츠 부등식의 최댓값은 두 노름의 곱 <code>81</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "3D 회전 행렬(직교행렬 <code>QᵀQ = I</code>) <code>Q</code>를 벡터 <code>x = (10, 24, 0)</code>에 곱한 결과 <code>Qx</code>의 유클리드 노름 <code>||Qx||₂</code>는?",
+    "choices": [
+      "34",
+      "13",
+      "39",
+      "26"
+    ],
+    "answer": 3,
+    "okMsg": "직교행렬은 길이를 보존하므로 ||Qx||₂ = ||x||₂ = 26!",
+    "explanationHtml": "<code>(Qx)ᵀ(Qx) = xᵀQᵀQx = xᵀx</code>이므로 회전 후에도 노름은 <code>26</code>로 변하지 않습니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "1D GMM <code>p(x) = 0.6·N(x|-4, 1) + 0.4·N(x|10, 1)</code>의 전체 기댓값 <code>E[X]</code>는?",
+    "choices": [
+      "3",
+      "6",
+      "1.6",
+      "4.4"
+    ],
+    "answer": 2,
+    "okMsg": "E[X] = 0.6(-4) + 0.4(10) = 1.6!",
+    "explanationHtml": "혼합 분포의 기댓값은 각 성분 평균의 가중 평균 <code>1.6</code>입니다."
+  },
+  {
+    "source": "EP.30 상",
+    "stemHtml": "사전분포 <code>Beta(5, 5)</code> 하에서 <code>11</code>회 중 <code>2</code>회 성공이 관측되었을 때 최대사후확률 추정치(MAP) <code>(k+α-1)/(n+α+β-2)</code>는?",
+    "choices": [
+      "13/19",
+      "6/19",
+      "1/3",
+      "2/11"
+    ],
+    "answer": 1,
+    "okMsg": "(2+5-1) / (11+5+5-2) = 6/19!",
+    "explanationHtml": "사후분포 <code>Beta(7, 14)</code>의 최빈값(Mode)이 MAP 추정치 <code>6/19</code>입니다."
   }
 ];

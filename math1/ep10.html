@@ -159,7 +159,7 @@ x, y = (e*d - b*f)/det, (a*f - e*c)/det</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -309,6 +309,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "켤레근 1-i와 나머지 근 1을 구하면 (x-1)(x²-2x+2) → a=4, b=-2 → a+b=2!",
     "explanationHtml": "실계수이므로 <code>1 - i</code>도 근입니다. 세 근의 합이 <code>3</code>이므로 나머지 한 근은 <code>1</code>입니다. 전개하면 <code>(x - 1)(x² - 2x + 2) = x³ - 3x² + 4x - 2</code>이므로 <code>a = 4, b = -2</code>, <code>a + b = 2</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 9</code>, <code>x - y = -1</code>의 해 <code>x</code>는?",
+    "choices": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "두 식을 더하면 2x = 8이므로 x = 4입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 8이므로 x = 4입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 7</code>, <code>x - y = 1</code>의 해 <code>x</code>는?",
+    "choices": [
+      "4",
+      "6",
+      "7",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "두 식을 더하면 2x = 8이므로 x = 4입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 8이므로 x = 4입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 9</code>, <code>x - y = 1</code>의 해 <code>x</code>는?",
+    "choices": [
+      "9",
+      "4",
+      "5",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "두 식을 더하면 2x = 10이므로 x = 5입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 10이므로 x = 5입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -5</code>, <code>x - y = -1</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-1",
+      "-3",
+      "-4",
+      "-2"
+    ],
+    "answer": 1,
+    "okMsg": "두 식을 더하면 2x = -6이므로 x = -3입니다.",
+    "explanationHtml": "두 식을 더하면 2x = -6이므로 x = -3입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 4</code>, <code>x - y = 4</code>의 해 <code>x</code>는?",
+    "choices": [
+      "0",
+      "3",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "두 식을 더하면 2x = 8이므로 x = 4입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 8이므로 x = 4입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -1</code>, <code>x - y = 5</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "두 식을 더하면 2x = 4이므로 x = 2입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 4이므로 x = 2입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 5</code>, <code>x - y = -5</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-1",
+      "5",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "두 식을 더하면 2x = 0이므로 x = 0입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 0이므로 x = 0입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -3</code>, <code>x - y = 1</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-2",
+      "-1",
+      "-3",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "두 식을 더하면 2x = -2이므로 x = -1입니다.",
+    "explanationHtml": "두 식을 더하면 2x = -2이므로 x = -1입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 4</code>, <code>x - y = 2</code>의 해 <code>x</code>는?",
+    "choices": [
+      "5",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "두 식을 더하면 2x = 6이므로 x = 3입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 6이므로 x = 3입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -20</code>, <code>x - y = -4</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-12",
+      "-13",
+      "-8",
+      "-10"
+    ],
+    "answer": 0,
+    "okMsg": "두 식을 더해 2로 나누면 x = -12입니다.",
+    "explanationHtml": "두 식을 더해 2로 나누면 x = -12입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 4</code>, <code>x - y = -6</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-1",
+      "-2",
+      "5",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "두 식을 더하면 2x = -2이므로 x = -1입니다.",
+    "explanationHtml": "두 식을 더하면 2x = -2이므로 x = -1입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -6</code>, <code>x - y = -18</code>의 해 <code>x</code>는?",
+    "choices": [
+      "6",
+      "-12",
+      "-13",
+      "-10"
+    ],
+    "answer": 1,
+    "okMsg": "두 식을 더해 2로 나누면 x = -12입니다.",
+    "explanationHtml": "두 식을 더해 2로 나누면 x = -12입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -3</code>, <code>x - y = 3</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-1",
+      "2",
+      "0",
+      "-3"
+    ],
+    "answer": 2,
+    "okMsg": "두 식을 더하면 2x = 0이므로 x = 0입니다.",
+    "explanationHtml": "두 식을 더하면 2x = 0이므로 x = 0입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = -4</code>, <code>x - y = -2</code>의 해 <code>x</code>는?",
+    "choices": [
+      "-2",
+      "-4",
+      "-3",
+      "-1"
+    ],
+    "answer": 2,
+    "okMsg": "두 식을 더하면 2x = -6이므로 x = -3입니다.",
+    "explanationHtml": "두 식을 더하면 2x = -6이므로 x = -3입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "연립방정식 <code>x + y = 12</code>, <code>x - y = -8</code>의 해 <code>x</code>는?",
+    "choices": [
+      "10",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "두 식을 더해 2로 나누면 x = 2입니다.",
+    "explanationHtml": "두 식을 더해 2로 나누면 x = 2입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (2)x² + (2)x + (5) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "-3",
+      "3",
+      "7",
+      "-7"
+    ],
+    "answer": 3,
+    "okMsg": "세 근의 합 = -2, 세 근의 곱 = -5이므로 합은 -7입니다.",
+    "explanationHtml": "세 근의 합 = -2, 세 근의 곱 = -5이므로 합은 -7입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (3)x² + (5)x + (3) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "0",
+      "2",
+      "-6",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "세 근의 합 = -3, 세 근의 곱 = -3이므로 합은 -6입니다.",
+    "explanationHtml": "세 근의 합 = -3, 세 근의 곱 = -3이므로 합은 -6입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (4)x² + (-3)x + (5) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "-1",
+      "9",
+      "-9",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "세 근의 합 = -4, 세 근의 곱 = -5이므로 합은 -9입니다.",
+    "explanationHtml": "세 근의 합 = -4, 세 근의 곱 = -5이므로 합은 -9입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (1)x² + (0)x + (2) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "-1",
+      "1",
+      "-3",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "세 근의 합 = -1, 세 근의 곱 = -2이므로 합은 -3입니다.",
+    "explanationHtml": "세 근의 합 = -1, 세 근의 곱 = -2이므로 합은 -3입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (2)x² + (-2)x + (1) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "1",
+      "-3",
+      "-1",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "세 근의 합 = -2, 세 근의 곱 = -1이므로 합은 -3입니다.",
+    "explanationHtml": "세 근의 합 = -2, 세 근의 곱 = -1이므로 합은 -3입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (4)x² + (-4)x + (6) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "-10",
+      "10",
+      "2",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "세 근의 합 = -4, 세 근의 곱 = -6이므로 합은 -10입니다.",
+    "explanationHtml": "세 근의 합 = -4, 세 근의 곱 = -6이므로 합은 -10입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (5)x² + (-4)x + (5) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "0",
+      "-9",
+      "10",
+      "-10"
+    ],
+    "answer": 3,
+    "okMsg": "세 근의 합 = -5, 세 근의 곱 = -5이므로 합은 -10입니다.",
+    "explanationHtml": "세 근의 합 = -5, 세 근의 곱 = -5이므로 합은 -10입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (5)x² + (-1)x + (1) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "6",
+      "4",
+      "-4",
+      "-6"
+    ],
+    "answer": 3,
+    "okMsg": "세 근의 합 = -5, 세 근의 곱 = -1이므로 합은 -6입니다.",
+    "explanationHtml": "세 근의 합 = -5, 세 근의 곱 = -1이므로 합은 -6입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "삼차방정식 <code>x³ + (3)x² + (1)x + (6) = 0</code>의 세 근의 합 <code>α+β+γ</code>와 곱 <code>αβγ</code>의 합은?",
+    "choices": [
+      "9",
+      "3",
+      "-3",
+      "-9"
+    ],
+    "answer": 3,
+    "okMsg": "세 근의 합 = -3, 세 근의 곱 = -6이므로 합은 -9입니다.",
+    "explanationHtml": "세 근의 합 = -3, 세 근의 곱 = -6이므로 합은 -9입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=5</code>, <code>y+z=5</code>, <code>z+x=6</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "16"
+    ],
+    "answer": 0,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 16이므로 x+y+z = 8입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 16이므로 x+y+z = 8입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=8</code>, <code>y+z=7</code>, <code>z+x=5</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "11",
+      "10",
+      "20",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 20이므로 x+y+z = 10입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 20이므로 x+y+z = 10입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=5</code>, <code>y+z=4</code>, <code>z+x=3</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "5",
+      "7",
+      "12",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 12이므로 x+y+z = 6입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 12이므로 x+y+z = 6입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=8</code>, <code>y+z=7</code>, <code>z+x=9</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "12",
+      "13",
+      "24",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 24이므로 x+y+z = 12입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 24이므로 x+y+z = 12입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=3</code>, <code>y+z=6</code>, <code>z+x=5</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "8",
+      "7",
+      "14",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 14이므로 x+y+z = 7입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 14이므로 x+y+z = 7입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<code>x+y=7</code>, <code>y+z=10</code>, <code>z+x=7</code>일 때 <code>x+y+z</code>의 값은?",
+    "choices": [
+      "11",
+      "12",
+      "24",
+      "13"
+    ],
+    "answer": 1,
+    "okMsg": "세 식을 모두 더하면 2(x+y+z) = 24이므로 x+y+z = 12입니다.",
+    "explanationHtml": "세 식을 모두 더하면 2(x+y+z) = 24이므로 x+y+z = 12입니다."
   }
 ];
   </script>

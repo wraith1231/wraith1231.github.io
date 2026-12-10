@@ -132,7 +132,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -282,6 +282,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "f(0) = a = 5, f'(x) = 3x(x-2) = 0 → x = 2에서 극솟값 f(2) = 1!",
     "explanationHtml": "<code>f(0) = a = 5</code>입니다. 도함수 <code>f'(x) = 3x² - 6x = 3x(x - 2)</code>이므로 <code>x = 2</code>에서 극솟값 <code>f(2) = 8 - 12 + 5 = 1</code>을 갖습니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 3x<sup>4</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "9",
+      "3",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 12x^3이므로 f'(1) = 12입니다.",
+    "explanationHtml": "f'(x) = 12x^3이므로 f'(1) = 12입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 3x<sup>2</sup></code>일 때 <code>f'(3)</code>의 값은?",
+    "choices": [
+      "9",
+      "54",
+      "18",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 6x^1이므로 f'(3) = 18입니다.",
+    "explanationHtml": "f'(x) = 6x^1이므로 f'(3) = 18입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 1x<sup>4</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "4",
+      "1",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 4x^3이므로 f'(1) = 4입니다.",
+    "explanationHtml": "f'(x) = 4x^3이므로 f'(1) = 4입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 4x<sup>4</sup></code>일 때 <code>f'(2)</code>의 값은?",
+    "choices": [
+      "64",
+      "128",
+      "96",
+      "256"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 16x^3이므로 f'(2) = 128입니다.",
+    "explanationHtml": "f'(x) = 16x^3이므로 f'(2) = 128입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 4x<sup>3</sup></code>일 때 <code>f'(2)</code>의 값은?",
+    "choices": [
+      "96",
+      "32",
+      "48",
+      "49"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 12x^2이므로 f'(2) = 48입니다.",
+    "explanationHtml": "f'(x) = 12x^2이므로 f'(2) = 48입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 3x<sup>2</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "3",
+      "7",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 6x^1이므로 f'(1) = 6입니다.",
+    "explanationHtml": "f'(x) = 6x^1이므로 f'(1) = 6입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 3x<sup>3</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "10",
+      "3",
+      "9",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 9x^2이므로 f'(1) = 9입니다.",
+    "explanationHtml": "f'(x) = 9x^2이므로 f'(1) = 9입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 1x<sup>3</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 3x^2이므로 f'(1) = 3입니다.",
+    "explanationHtml": "f'(x) = 3x^2이므로 f'(1) = 3입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 2x<sup>2</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 4x^1이므로 f'(1) = 4입니다.",
+    "explanationHtml": "f'(x) = 4x^1이므로 f'(1) = 4입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "함수 <code>f(x) = 10x² + (7)x + 3</code>의 <code>x = 10</code>에서의 미분계수 <code>f'(10)</code>는?",
+    "choices": [
+      "200",
+      "217",
+      "207",
+      "107"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 20x + (7) → f'(10) = 207입니다.",
+    "explanationHtml": "f'(x) = 20x + (7) → f'(10) = 207입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 2x<sup>2</sup></code>일 때 <code>f'(3)</code>의 값은?",
+    "choices": [
+      "36",
+      "12",
+      "6",
+      "18"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 4x^1이므로 f'(3) = 12입니다.",
+    "explanationHtml": "f'(x) = 4x^1이므로 f'(3) = 12입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 5x<sup>3</sup></code>일 때 <code>f'(1)</code>의 값은?",
+    "choices": [
+      "16",
+      "15",
+      "5",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 15x^2이므로 f'(1) = 15입니다.",
+    "explanationHtml": "f'(x) = 15x^2이므로 f'(1) = 15입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 4x<sup>2</sup></code>일 때 <code>f'(2)</code>의 값은?",
+    "choices": [
+      "17",
+      "32",
+      "16",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 8x^1이므로 f'(2) = 16입니다.",
+    "explanationHtml": "f'(x) = 8x^1이므로 f'(2) = 16입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "<code>f(x) = 5x<sup>2</sup></code>일 때 <code>f'(3)</code>의 값은?",
+    "choices": [
+      "15",
+      "90",
+      "45",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 10x^1이므로 f'(3) = 30입니다.",
+    "explanationHtml": "f'(x) = 10x^1이므로 f'(3) = 30입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "함수 <code>f(x) = 3x² + (2)x + 3</code>의 <code>x = 2</code>에서의 미분계수 <code>f'(2)</code>는?",
+    "choices": [
+      "8",
+      "12",
+      "14",
+      "17"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 6x + (2) → f'(2) = 14입니다.",
+    "explanationHtml": "f'(x) = 6x + (2) → f'(2) = 14입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 3x³ + (2)x² + (4)x + 7</code>의 <code>x = 2</code>에서의 접선의 기울기는?",
+    "choices": [
+      "48",
+      "44",
+      "55",
+      "40"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 9x² + (4)x + (4)에 x=2를 대입하면 48입니다.",
+    "explanationHtml": "f'(x) = 9x² + (4)x + (4)에 x=2를 대입하면 48입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 3x³ + (-4)x² + (1)x + 7</code>의 <code>x = 2</code>에서의 접선의 기울기는?",
+    "choices": [
+      "10",
+      "21",
+      "29",
+      "28"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 9x² + (-8)x + (1)에 x=2를 대입하면 21입니다.",
+    "explanationHtml": "f'(x) = 9x² + (-8)x + (1)에 x=2를 대입하면 21입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 3x³ + (5)x² + (-3)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "11",
+      "5",
+      "16",
+      "23"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 9x² + (10)x + (-3)에 x=1를 대입하면 16입니다.",
+    "explanationHtml": "f'(x) = 9x² + (10)x + (-3)에 x=1를 대입하면 16입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 3x³ + (-2)x² + (-4)x + 7</code>의 <code>x = 2</code>에서의 접선의 기울기는?",
+    "choices": [
+      "31",
+      "8",
+      "28",
+      "24"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 9x² + (-4)x + (-4)에 x=2를 대입하면 24입니다.",
+    "explanationHtml": "f'(x) = 9x² + (-4)x + (-4)에 x=2를 대입하면 24입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 4x³ + (2)x² + (2)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "16",
+      "8",
+      "25",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 12x² + (4)x + (2)에 x=1를 대입하면 18입니다.",
+    "explanationHtml": "f'(x) = 12x² + (4)x + (2)에 x=1를 대입하면 18입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 3x³ + (5)x² + (-2)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "24",
+      "12",
+      "17",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 9x² + (10)x + (-2)에 x=1를 대입하면 17입니다.",
+    "explanationHtml": "f'(x) = 9x² + (10)x + (-2)에 x=1를 대입하면 17입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 1x³ + (0)x² + (2)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "12",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 3x² + (0)x + (2)에 x=1를 대입하면 5입니다.",
+    "explanationHtml": "f'(x) = 3x² + (0)x + (2)에 x=1를 대입하면 5입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 4x³ + (5)x² + (-3)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "19",
+      "14",
+      "26",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 12x² + (10)x + (-3)에 x=1를 대입하면 19입니다.",
+    "explanationHtml": "f'(x) = 12x² + (10)x + (-3)에 x=1를 대입하면 19입니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "<code>f(x) = 1x³ + (-2)x² + (2)x + 7</code>의 <code>x = 1</code>에서의 접선의 기울기는?",
+    "choices": [
+      "8",
+      "-1",
+      "1",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 3x² + (-4)x + (2)에 x=1를 대입하면 1입니다.",
+    "explanationHtml": "f'(x) = 3x² + (-4)x + (2)에 x=1를 대입하면 1입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "<code>f(x) = x³ - 48x + 5</code>에서 접선의 기울기가 0이 되는 양수 <code>x</code>는?",
+    "choices": [
+      "5",
+      "12",
+      "4",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 3x² - 48 = 0이므로 양수 x = 4입니다.",
+    "explanationHtml": "f'(x) = 3x² - 48 = 0이므로 양수 x = 4입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "합성함수 <code>f(x) = (3x + 7)²</code>의 미분계수 <code>f'(7)</code>는?",
+    "choices": [
+      "168",
+      "171",
+      "84",
+      "56"
+    ],
+    "answer": 0,
+    "okMsg": "연쇄법칙 2(3x+7)·3에 x=7 대입 → 168입니다.",
+    "explanationHtml": "연쇄법칙 2(3x+7)·3에 x=7 대입 → 168입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "<code>f(x) = x³ - 12x + 5</code>에서 접선의 기울기가 0이 되는 양수 <code>x</code>는?",
+    "choices": [
+      "6",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 3x² - 12 = 0이므로 양수 x = 2입니다.",
+    "explanationHtml": "f'(x) = 3x² - 12 = 0이므로 양수 x = 2입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "<code>f(x) = x³ - 3x + 5</code>에서 접선의 기울기가 0이 되는 양수 <code>x</code>는?",
+    "choices": [
+      "3",
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 3x² - 3 = 0이므로 양수 x = 1입니다.",
+    "explanationHtml": "f'(x) = 3x² - 3 = 0이므로 양수 x = 1입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "합성함수 <code>f(x) = (7x + 7)²</code>의 미분계수 <code>f'(2)</code>는?",
+    "choices": [
+      "42",
+      "147",
+      "294",
+      "301"
+    ],
+    "answer": 2,
+    "okMsg": "연쇄법칙 2(7x+7)·7에 x=2 대입 → 294입니다.",
+    "explanationHtml": "연쇄법칙 2(7x+7)·7에 x=2 대입 → 294입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "<code>f(x) = x³ - 75x + 5</code>에서 접선의 기울기가 0이 되는 양수 <code>x</code>는?",
+    "choices": [
+      "6",
+      "25",
+      "15",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 3x² - 75 = 0이므로 양수 x = 5입니다.",
+    "explanationHtml": "f'(x) = 3x² - 75 = 0이므로 양수 x = 5입니다."
   }
 ];
   </script>

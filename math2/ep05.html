@@ -111,7 +111,7 @@ ang_deg = math.degrees(math.acos(cos_t))</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -261,6 +261,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "정사영 길이 = (v · d) / |d| = (12 + 12) / 5 = 24/5 = 4.8!",
     "explanationHtml": "벡터 <code>v</code>의 <code>d</code> 방향 성분 길이는 <code>|v · d| / |d| = |4×3 + 3×4| / √(3² + 4²) = 24 / 5 = 4.8</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (6, 3, -4)</code>, <code>v = (-1, 6, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-8",
+      "-10",
+      "8",
+      "-6"
+    ],
+    "answer": 0,
+    "okMsg": "6×-1 + 3×6 + -4×5 = -8!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-8</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, 1, -2)</code>, <code>v = (-3, 6, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "20",
+      "16",
+      "-18",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "-4×-3 + 1×6 + -2×0 = 18!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>18</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-3, 6, 4)</code>, <code>v = (-2, -5, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-2",
+      "-6",
+      "-4",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "-3×-2 + 6×-5 + 4×5 = -4!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (5, 3, -3)</code>, <code>v = (2, -2, 3)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "5",
+      "-5",
+      "-7",
+      "-3"
+    ],
+    "answer": 1,
+    "okMsg": "5×2 + 3×-2 + -3×3 = -5!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-5</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (2, 4, 2)</code>, <code>v = (3, -1, -3)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-6",
+      "-4",
+      "4",
+      "-2"
+    ],
+    "answer": 1,
+    "okMsg": "2×3 + 4×-1 + 2×-3 = -4!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-4</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, -3, -3)</code>, <code>v = (-4, 0, 6)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-4",
+      "2",
+      "0",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "-4×-4 + -3×0 + -3×6 = -2!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-2</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (0, 4, -3)</code>, <code>v = (-4, 6, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "22",
+      "26",
+      "24",
+      "-24"
+    ],
+    "answer": 2,
+    "okMsg": "0×-4 + 4×6 + -3×0 = 24!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>24</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-2, 4, -5)</code>, <code>v = (-4, -3, -1)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "3",
+      "6",
+      "-1",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "-2×-4 + 4×-3 + -5×-1 = 1!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (3, 2, -3)</code>, <code>v = (0, 1, -5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "15",
+      "17",
+      "-17",
+      "19"
+    ],
+    "answer": 1,
+    "okMsg": "3×0 + 2×1 + -3×-5 = 17!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>17</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (1, -5, 1)</code>, <code>v = (-1, -1, 4)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "6",
+      "8",
+      "-8",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "1×-1 + -5×-1 + 1×4 = 8!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (2, 2, 5)</code>, <code>v = (6, 1, 0)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-14",
+      "16",
+      "14",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "2×6 + 2×1 + 5×0 = 14!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-5, -3, 6)</code>, <code>v = (4, -2, 6)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-22",
+      "22",
+      "24",
+      "20"
+    ],
+    "answer": 1,
+    "okMsg": "-5×4 + -3×-2 + 6×6 = 22!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>22</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-1, -4, 1)</code>, <code>v = (-2, -2, 5)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-15",
+      "15",
+      "13",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "-1×-2 + -4×-2 + 1×5 = 15!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>15</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (-4, 1, 0)</code>, <code>v = (1, 1, -2)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "-3",
+      "3",
+      "-1",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "-4×1 + 1×1 + 0×-2 = -3!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>-3</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "두 3D 벡터 <code>u = (0, 0, 0)</code>, <code>v = (1, 5, 4)</code>의 내적 <code>u · v</code>는?",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "0×1 + 0×5 + 0×4 = 0!",
+    "explanationHtml": "대응 성분의 곱을 모두 더하면 <code>0</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (2, 2)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "4",
+      "-6",
+      "-4"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 2×4 + 2k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>8 + 2k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (12, 4)</code>와 <code>v = (3, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-9",
+      "9",
+      "-8",
+      "-11"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 12×3 + 4k = 0 → k = -9!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>36 + 4k = 0</code>이므로 <code>k = -9</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (10, 5)</code>와 <code>v = (3, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-6",
+      "6",
+      "-8",
+      "-5"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 10×3 + 5k = 0 → k = -6!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>30 + 5k = 0</code>이므로 <code>k = -6</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (9, 3)</code>와 <code>v = (5, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-17",
+      "15",
+      "-14",
+      "-15"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 9×5 + 3k = 0 → k = -15!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>45 + 3k = 0</code>이므로 <code>k = -15</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (1, 1)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "-6",
+      "4",
+      "-4"
+    ],
+    "answer": 3,
+    "okMsg": "내적 u·v = 1×4 + 1k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 1k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (15, 5)</code>와 <code>v = (5, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "15",
+      "-15",
+      "-17",
+      "-14"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 15×5 + 5k = 0 → k = -15!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>75 + 5k = 0</code>이므로 <code>k = -15</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (6, 3)</code>와 <code>v = (4, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "8",
+      "-8",
+      "-10",
+      "-7"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 6×4 + 3k = 0 → k = -8!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>24 + 3k = 0</code>이므로 <code>k = -8</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (4, 4)</code>와 <code>v = (1, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-1",
+      "0",
+      "1",
+      "-3"
+    ],
+    "answer": 0,
+    "okMsg": "내적 u·v = 4×1 + 4k = 0 → k = -1!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 4k = 0</code>이므로 <code>k = -1</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "두 벡터 <code>u = (2, 1)</code>와 <code>v = (2, k)</code>가 서로 직교(90°)하기 위한 <code>k</code>의 값은?",
+    "choices": [
+      "-3",
+      "-4",
+      "4",
+      "-6"
+    ],
+    "answer": 1,
+    "okMsg": "내적 u·v = 2×2 + 1k = 0 → k = -4!",
+    "explanationHtml": "직교 조건 <code>u·v = 0</code>에서 <code>4 + 1k = 0</code>이므로 <code>k = -4</code>입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 5</code>, <code>|v| = 5</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "-20",
+      "25",
+      "-25",
+      "-30"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(180°) = 5×5×(-1) = -25!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -25</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 2</code>, <code>|v| = 3</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "-6",
+      "-4",
+      "-9",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "|u||v|cos(180°) = 2×3×(-1) = -6!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -6</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 3</code>, <code>|v| = 6</code>이고 두 벡터가 이루는 각이 <code>90°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "18",
+      "3",
+      "0",
+      "-6"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(90°) = 3×6×(0) = 0!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = 0</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 5</code>, <code>|v| = 2</code>이고 두 벡터가 이루는 각이 <code>120°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "5",
+      "0",
+      "-5",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "|u||v|cos(120°) = 5×2×(-1/2) = -5!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -5</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 6</code>, <code>|v| = 4</code>이고 두 벡터가 이루는 각이 <code>180°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "24",
+      "-18",
+      "-28",
+      "-24"
+    ],
+    "answer": 3,
+    "okMsg": "|u||v|cos(180°) = 6×4×(-1) = -24!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -24</code>을 사용합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>|u| = 3</code>, <code>|v| = 2</code>이고 두 벡터가 이루는 각이 <code>120°</code>일 때 내적 <code>u · v</code>는?",
+    "choices": [
+      "6",
+      "3",
+      "0",
+      "-3"
+    ],
+    "answer": 3,
+    "okMsg": "|u||v|cos(120°) = 3×2×(-1/2) = -3!",
+    "explanationHtml": "내적의 기하학적 공식 <code>|u||v|cos θ = -3</code>을 사용합니다."
   }
 ];
   </script>

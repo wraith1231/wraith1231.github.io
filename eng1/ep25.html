@@ -82,7 +82,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제25화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -135,7 +135,7 @@ window.QUIZ_POOL = [
     "stemHtml": "기술 블로그 결론부에서 <code>In a nutshell, ...</code>의 가장 자연스러운 해석은?",
     "choices": [
       "요약하자면(간단히 말해)",
-      "반면에(대조적으로)",
+      "반면에(대조적으로) — 문맥상 부적절한 선택",
       "예외적인 경우에만",
       "과거 버전과 달리"
     ],
@@ -149,7 +149,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Problem → Approach → Evaluation → Limitation/Conclusion",
       "Conclusion → License → Problem → Approach",
-      "Evaluation → Limitation → Greeting → Problem",
+      "Evaluation → Limitation → Greeting → Problem (not applicable here)",
       "Approach → Budget → Problem → Marketing"
     ],
     "answer": 0,
@@ -188,7 +188,7 @@ window.QUIZ_POOL = [
     "choices": [
       "이 글을 읽고 반드시 기억하고 가져가야 할 핵심 교훈·요점",
       "글 작성 도중 삭제되어 버려진 옛 코드 조각 목록",
-      "서버에서 강제로 회수(revoke)된 인증 토큰 목록",
+      "서버에서 강제로 회수(revoke)된 인증 토큰 목록 — 문맥상 부적절한 선택",
       "블로그 댓글창에 올라온 스팸 광고 필터링 규칙"
     ],
     "answer": 0,
@@ -215,11 +215,271 @@ window.QUIZ_POOL = [
       "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 문서 제목 확인",
       "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 필요 API 정독",
       "모든 단어를 사전에 검색해 한국어로 100% 번역한 뒤 첫 단락만 정독하기",
-      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 전부 건너뛰기"
+      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 전부 건너뛰기 — 문맥상 부적절한 선택"
     ],
     "answer": 1,
     "okMsg": "TL;DR·초록으로 숲을 보고(Skimming), 벤치마크와 한계·주의점(Caveats)을 스캔(Scanning)한 뒤 필요한 API만 정독하는 것이 최상입니다!",
     "explanationHtml": "기술 도입 검토에서는 장점보다 <code>Limitations / Caveats</code>와 <code>Breaking changes</code>를 빠르게 스캔해 리스크를 먼저 확인해야 합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "제목·소제목·문단 첫 문장만 빠르게 훑어 전체 구조를 잡는 전략은?",
+    "choices": [
+      "Skimming",
+      "Scanning",
+      "Debugging",
+      "Sanitizing"
+    ],
+    "answer": 0,
+    "okMsg": "Skimming = 숲 보기(훑어 읽기)입니다.",
+    "explanationHtml": "Skimming = 숲 보기(훑어 읽기)입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "특정 키워드(<code>latency</code>, <code>caveat</code> 등)만 눈으로 찍어 찾는 전략은?",
+    "choices": [
+      "Scanning",
+      "Skimming",
+      "Reverting",
+      "Polling"
+    ],
+    "answer": 0,
+    "okMsg": "Scanning = 나무/키워드 찾기입니다.",
+    "explanationHtml": "Scanning = 나무/키워드 찾기입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<code>TL;DR</code>의 원어와 뜻은?",
+    "choices": [
+      "Test Log; Data Read",
+      "Too Long; Didn't Read (핵심 요약)",
+      "Total Load; Default Rule on every request",
+      "Time Limit; Direct Run"
+    ],
+    "answer": 1,
+    "okMsg": "긴 글의 2~3줄 핵심 요약입니다.",
+    "explanationHtml": "긴 글의 2~3줄 핵심 요약입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<code>Caveat</code>의 뜻은?",
+    "choices": [
+      "감사 인사",
+      "설치 방법",
+      "주의 단서·한계점",
+      "성능 우위"
+    ],
+    "answer": 2,
+    "okMsg": "Caveat = 주의 단서/제약입니다.",
+    "explanationHtml": "Caveat = 주의 단서/제약입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<code>In a nutshell</code>의 뜻은?",
+    "choices": [
+      "예를 들어",
+      "시스템 동작상 그럼에도 불구하고",
+      "반면에",
+      "요약하자면(한마디로)"
+    ],
+    "answer": 3,
+    "okMsg": "In a nutshell = 간단히 말해입니다.",
+    "explanationHtml": "In a nutshell = 간단히 말해입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<code>Key takeaways</code>의 뜻은?",
+    "choices": [
+      "버그 재현 절차",
+      "반드시 챙겨 가야 할 핵심 요점·교훈",
+      "외부 참고 문헌",
+      "삭제된 기능 목록"
+    ],
+    "answer": 1,
+    "okMsg": "Key takeaways = 핵심 요점입니다.",
+    "explanationHtml": "Key takeaways = 핵심 요점입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "논문 초록의 <code>We propose...</code>가 해당하는 단계는?",
+    "choices": [
+      "Limitation (한계)",
+      "Evaluation (실험 결과)",
+      "Problem (기존 문제)",
+      "Approach (제안 방법)"
+    ],
+    "answer": 3,
+    "okMsg": "We propose/present = 제안 방법입니다.",
+    "explanationHtml": "We propose/present = 제안 방법입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "논문 초록의 <code>Existing systems suffer from...</code>가 해당하는 단계는?",
+    "choices": [
+      "Caveat (단서)",
+      "Conclusion (결론)",
+      "Problem (기존 한계·문제)",
+      "Evaluation (실험 결과)"
+    ],
+    "answer": 2,
+    "okMsg": "suffer from = 기존 문제 제기입니다.",
+    "explanationHtml": "suffer from = 기존 문제 제기입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "논문 초록의 <code>Our experiments show a 40% speedup.</code>가 해당하는 단계는?",
+    "choices": [
+      "Prerequisite (사전조건)",
+      "Evaluation (실험 성과)",
+      "Problem (문제)",
+      "Non-goal (비목표)"
+    ],
+    "answer": 1,
+    "okMsg": "experiments/benchmarks show = 평가 결과입니다.",
+    "explanationHtml": "experiments/benchmarks show = 평가 결과입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<code>Benchmark</code>의 뜻은?",
+    "choices": [
+      "코드 리뷰 라벨",
+      "임시 우회책",
+      "보안 취약점",
+      "성능 비교 기준 및 측정 결과"
+    ],
+    "answer": 3,
+    "okMsg": "Benchmark = 성능 비교 측정입니다.",
+    "explanationHtml": "Benchmark = 성능 비교 측정입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "긴 영문 기술 문단에서 핵심 주장이 가장 높은 확률로 놓이는 위치는?",
+    "choices": [
+      "괄호 속 예시",
+      "문단의 정중앙",
+      "각주 번호",
+      "문단의 첫 문장(Topic Sentence)"
+    ],
+    "answer": 3,
+    "okMsg": "영어 기술 글은 두괄식(Topic Sentence)이 기본입니다.",
+    "explanationHtml": "영어 기술 글은 두괄식(Topic Sentence)이 기본입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "기술 백서에서 숨겨진 제약이나 조건부 실패를 찾으려 할 때 스캐닝할 키워드는?",
+    "choices": [
+      "However / Caveat / Limitations / Trade-offs",
+      "Introduction / Welcome / Abstract on every request",
+      "Acknowledgements / References",
+      "Copyright / Author"
+    ],
+    "answer": 0,
+    "okMsg": "역접과 한계 표지판 뒤에 리스크가 나옵니다.",
+    "explanationHtml": "역접과 한계 표지판 뒤에 리스크가 나옵니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "<code>In contrast to X, our method uses O(1) memory.</code>에서 <code>In contrast to</code>의 뜻은?",
+    "choices": [
+      "시스템 동작상 X와 마찬가지로",
+      "X의 결과로",
+      "X와 대조적으로(달리)",
+      "X 때문에"
+    ],
+    "answer": 2,
+    "okMsg": "In contrast to = ~와 대조적으로입니다.",
+    "explanationHtml": "In contrast to = ~와 대조적으로입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "<code>Outperforms baseline by 3x</code>의 뜻은?",
+    "choices": [
+      "기존 기준 모델(baseline)보다 3배 더 뛰어난 성능을 낸다",
+      "기존 모델을 3번 재실행한다",
+      "기존 모델보다 3배 느리다",
+      "기존 모델과 성능이 같다"
+    ],
+    "answer": 0,
+    "okMsg": "outperform = ~보다 뛰어난 성능을 내다입니다.",
+    "explanationHtml": "outperform = ~보다 뛰어난 성능을 내다입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "<code>Skimming</code>과 <code>Scanning</code>을 함께 쓰는 가장 이상적인 순서는?",
+    "choices": [
+      "참고문헌부터 거꾸로 정독한다",
+      "결론만 읽고 제목과 한계는 절대 보지 않는다",
+      "처음부터 끝까지 단어 하나씩 사전 찾으며 읽는다",
+      "먼저 Skimming으로 전체 구조를 파악하고, 필요한 부분만 Scanning해 정독한다"
+    ],
+    "answer": 3,
+    "okMsg": "숲(Skimming) → 키워드(Scanning) → 핵심 정독 순입니다.",
+    "explanationHtml": "숲(Skimming) → 키워드(Scanning) → 핵심 정독 순입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "<code>At a glance</code>가 기술 문서 소제목으로 쓰일 때의 뜻은?",
+    "choices": [
+      "실무 문서 기준 세부 소스코드 전체",
+      "한눈에 보기(요약 개요)",
+      "오류 코드 사전",
+      "역사적 배경"
+    ],
+    "answer": 1,
+    "okMsg": "At a glance = 한눈에 보기입니다.",
+    "explanationHtml": "At a glance = 한눈에 보기입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "초록 <code>We cut memory by 60%; however, cold-start latency increases by 120ms.</code>에서 기술 도입 전 반드시 검토해야 할 리스크는?",
+    "choices": [
+      "메모리가 60% 늘어나 OOM이 난다",
+      "콜드 스타트 지연이 120ms 늘어나므로 실시간 짧은 요청 서비스에 맞는지 확인해야 한다",
+      "지연이 120ms 줄어들어 너무 빠르다",
+      "아무런 단점이 없으므로 즉시 도입한다"
+    ],
+    "answer": 1,
+    "okMsg": "however 뒤의 120ms 콜드 스타트 증가가 핵심 트레이드오프입니다.",
+    "explanationHtml": "however 뒤의 120ms 콜드 스타트 증가가 핵심 트레이드오프입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "<code>Evaluated on synthetic benchmarks; real-world workloads may vary.</code>라는 주의 문구의 실무적 의미는?",
+    "choices": [
+      "합성 데이터에서만 작동하고 실제 데이터에선 크래시가 난다",
+      "벤치마크가 실패해 결과가 없다",
+      "인위적 벤치마크에서 측정한 결과이므로 실제 운영 워크로드에서는 성능이 다를 수 있다",
+      "실제 운영 환경에서 100% 동일한 성능이 보장된다"
+    ],
+    "answer": 2,
+    "okMsg": "synthetic(인위적/합성) vs real-world(실제 운영)의 한계 명시입니다.",
+    "explanationHtml": "synthetic(인위적/합성) vs real-world(실제 운영)의 한계 명시입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "40페이지 영문 오픈소스 RFC를 5분 안에 의사결정용으로 읽어야 할 때 <strong>건너뛰어도 되는</strong> 부분은?",
+    "choices": [
+      "Abstract / TL;DR",
+      "세부 바이트 패딩 예시나 부록(Appendix)의 긴 패킷 덤프",
+      "Security Considerations & Caveats in production",
+      "Goals & Non-goals"
+    ],
+    "answer": 1,
+    "okMsg": "의사결정 1차 검토에서는 요약·목표·보안/한계를 먼저 보고 부록은 나중에 봅니다.",
+    "explanationHtml": "의사결정 1차 검토에서는 요약·목표·보안/한계를 먼저 보고 부록은 나중에 봅니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "<code>In a nutshell, zero-copy parsing doubles throughput, provided that input is valid UTF-8.</code>의 핵심 요약과 전제 조건은?",
+    "choices": [
+      "요약: 모든 인코딩에서 2배 빠름 / 전제: 없음",
+      "요약: UTF-8을 삭제함 / 전제: 처리량이 절반일 때",
+      "요약: 처리량이 2배 줄어듦 / 전제: 인코딩 무관",
+      "요약: 제로카피 파싱이 처리량을 2배로 높임 / 전제: 입력이 유효한 UTF-8일 때만"
+    ],
+    "answer": 3,
+    "okMsg": "In a nutshell(요약) + provided that(조건)의 결합입니다.",
+    "explanationHtml": "In a nutshell(요약) + provided that(조건)의 결합입니다."
   }
 ];
   </script>

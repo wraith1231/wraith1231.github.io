@@ -107,7 +107,7 @@ for _ in range(int(1/dt)): y += y * dt</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -257,6 +257,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "|1 - 2·dt| < 1을 풀면 0 < dt < 1! dt ≥ 1이면 진동·발산합니다.",
     "explanationHtml": "매 스텝 곱해지는 계수의 절댓값 <code>|1 - 2·dt| &lt; 1</code>이어야 수렴하므로 <code>-1 &lt; 1 - 2·dt &lt; 1</code> → <code>0 &lt; dt &lt; 1</code>입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 3, v = 7, a = 4</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(7, 11)",
+      "(14, 11)",
+      "(10, 11)",
+      "(10, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 3 + 7·1 = 10, v₁ = 7 + 4·1 = 11!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 5, v = 7, a = 4</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(23, 15)",
+      "(35, 15)",
+      "(19, 15)",
+      "(19, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 5 + 7·2 = 19, v₁ = 7 + 4·2 = 15!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 7, v = 2, a = 3</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 5)",
+      "(9, 5)",
+      "(12, 5)",
+      "(9, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "x₁ = 7 + 2·1 = 9, v₁ = 2 + 3·1 = 5!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 7, a = 2</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(18, 9)",
+      "(16, 7)",
+      "(11, 9)",
+      "(16, 9)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 9 + 7·1 = 16, v₁ = 7 + 2·1 = 9!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 4, a = 5</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(12, 4)",
+      "(13, 9)",
+      "(12, 9)",
+      "(17, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 4·1 = 12, v₁ = 4 + 5·1 = 9!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 5, a = 4</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(23, 13)",
+      "(35, 13)",
+      "(19, 5)",
+      "(19, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 9 + 5·2 = 19, v₁ = 5 + 4·2 = 13!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 5, a = 5</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(13, 10) ± 1",
+      "(13, 5)",
+      "(13, 10)",
+      "(18, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 5·1 = 13, v₁ = 5 + 5·1 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 0, v = 2, a = 1</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(3, 3)",
+      "(2, 3)",
+      "(2, 2)",
+      "(1, 3)"
+    ],
+    "answer": 1,
+    "okMsg": "x₁ = 0 + 2·1 = 2, v₁ = 2 + 1·1 = 3!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 2, v = 7, a = 3</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(16, 13)",
+      "(16, 7)",
+      "(28, 13)",
+      "(19, 13)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 2 + 7·2 = 16, v₁ = 7 + 3·2 = 13!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 3, a = 1</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(11, 3)",
+      "(9, 4)",
+      "(11, 4)",
+      "(12, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 3·1 = 11, v₁ = 3 + 1·1 = 4!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 8, a = 2</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 10)",
+      "(16, 8)",
+      "(16, 10)",
+      "(18, 10)"
+    ],
+    "answer": 2,
+    "okMsg": "x₁ = 8 + 8·1 = 16, v₁ = 8 + 2·1 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 2, v = 2, a = 5</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(11, 12)",
+      "(6, 2)",
+      "(26, 12)",
+      "(6, 12)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 2 + 2·2 = 6, v₁ = 2 + 5·2 = 12!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 9, v = 6, a = 2</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(21, 10)",
+      "(29, 10)",
+      "(21, 6)",
+      "(23, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 9 + 6·2 = 21, v₁ = 6 + 2·2 = 10!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 8, v = 2, a = 3</code>에서 시간 간격 <code>Δt = 1</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(10, 5)",
+      "(10, 2)",
+      "(13, 5)",
+      "(11, 5)"
+    ],
+    "answer": 0,
+    "okMsg": "x₁ = 8 + 2·1 = 10, v₁ = 2 + 3·1 = 5!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "초기 상태 <code>x = 7, v = 6, a = 1</code>에서 시간 간격 <code>Δt = 2</code>로 오일러 방법 1스텝 갱신 후 <code>(x₁, v₁)</code>은?",
+    "choices": [
+      "(19, 6)",
+      "(20, 8)",
+      "(23, 8)",
+      "(19, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "x₁ = 7 + 6·2 = 19, v₁ = 6 + 1·2 = 8!",
+    "explanationHtml": "명시적 오일러 방법은 현재 속도로 위치를 갱신한 뒤 속도를 가속도만큼 갱신합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=3, a=6</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "12",
+      "3",
+      "24",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=3, v₁=9 → 2스텝: x₂=3+9=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>18</code>보다 <code>6</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=4, a=3</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "11",
+      "4",
+      "17",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=4, v₁=7 → 2스텝: x₂=4+7=11!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 11</code>는 참값 <code>14</code>보다 <code>3</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=4, a=4</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "4",
+      "20",
+      "16",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "1스텝: x₁=4, v₁=8 → 2스텝: x₂=4+8=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>16</code>보다 <code>4</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=3, a=2</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "8",
+      "10",
+      "3",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=3, v₁=5 → 2스텝: x₂=3+5=8!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 8</code>는 참값 <code>10</code>보다 <code>2</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=4</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "22",
+      "18",
+      "14",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "1스텝: x₁=5, v₁=9 → 2스텝: x₂=5+9=14!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 14</code>는 참값 <code>18</code>보다 <code>4</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=2, a=5</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "9",
+      "14",
+      "2",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "1스텝: x₁=2, v₁=7 → 2스텝: x₂=2+7=9!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 9</code>는 참값 <code>14</code>보다 <code>5</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=5</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "20",
+      "25",
+      "5",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "1스텝: x₁=5, v₁=10 → 2스텝: x₂=5+10=15!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 15</code>는 참값 <code>20</code>보다 <code>5</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=2, a=3</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "2",
+      "13",
+      "7",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "1스텝: x₁=2, v₁=5 → 2스텝: x₂=2+5=7!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 7</code>는 참값 <code>10</code>보다 <code>3</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<code>x₀=0, v₀=5, a=2</code>일 때 <code>Δt=1</code>로 오일러 방법 <strong>2스텝</strong> 수행 후 위치 <code>x₂</code>는? (단, <code>x += v·Δt; v += a·Δt</code> 순)",
+    "choices": [
+      "14",
+      "12",
+      "5",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "1스텝: x₁=5, v₁=7 → 2스텝: x₂=5+7=12!",
+    "explanationHtml": "2스텝 누적 위치 <code>x₂ = 12</code>는 참값 <code>14</code>보다 <code>2</code>만큼 작습니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 16</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "4",
+      "8",
+      "16",
+      "24"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 16 × 1² = 8!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 8</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 10</code> 운동에서 <code>Δt = 2</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "30",
+      "20",
+      "40",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 10 × 2² = 20!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 20</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 8</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "8",
+      "4",
+      "12",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 8 × 1² = 4!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 4</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 10</code> 운동에서 <code>Δt = 1</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "6",
+      "10",
+      "15",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "½·a·Δt² = ½ × 10 × 1² = 5!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 12</code> 운동에서 <code>Δt = 3</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "27",
+      "54",
+      "108",
+      "36"
+    ],
+    "answer": 1,
+    "okMsg": "½·a·Δt² = ½ × 12 × 3² = 54!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 54</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "일정 가속도 <code>a = 4</code> 운동에서 <code>Δt = 3</code>일 때 명시적 오일러 방법 1스텝 위치 오차 <code>|x_참값 - x_오일러|</code>는?",
+    "choices": [
+      "18",
+      "36",
+      "9",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "½·a·Δt² = ½ × 4 × 3² = 18!",
+    "explanationHtml": "참 위치 <code>v₀Δt + ½aΔt²</code>와 오일러 위치 <code>v₀Δt</code>의 차이는 <code>½aΔt² = 18</code>입니다."
   }
 ];
   </script>

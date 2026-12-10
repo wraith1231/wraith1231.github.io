@@ -73,7 +73,7 @@ loss = 0.5 * np.dot(w, w) + C * np.sum(slack)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제28화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -211,6 +211,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "y_s(wᵀ x_s + b) = 1의 양변에 y_s(y_s² = 1)를 곱하면 b = y_s - wᵀ x_s = y_s - ∑ α_n y_n (x_nᵀ x_s)!",
     "explanationHtml": "실전에서는 수치 안정성을 높이기 위해 <code>0 &lt; α<sub>s</sub> &lt; C</code>인 모든 서포트 벡터에 대해 구한 <code>b</code>의 평균을 사용합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 2</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "0.5"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(2) = -1 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "-2",
+      "0",
+      "0.5",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(1) = 0 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 4</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "4",
+      "0",
+      "0.5",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(4) = -3 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0.5",
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-3) = -2 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -2</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0.5",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-2) = -1 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = -0.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "1.5",
+      "1",
+      "2",
+      "0.5"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(-0.5) = 0.5 → max(0, ·) = 0.5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "3",
+      "2",
+      "0.5",
+      "0"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (1)(3) = -2 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 0.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "2.5",
+      "1.5",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "1 - (-1)(0.5) = 1.5 → max(0, ·) = 1.5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 3</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "5",
+      "4.5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(3) = 4 → max(0, ·) = 4!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 0</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "1",
+      "1.5",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(0) = 1 → max(0, ·) = 1!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 0</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2",
+      "0",
+      "1.5",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(0) = 1 → max(0, ·) = 1!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = -1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2",
+      "0",
+      "3",
+      "2.5"
+    ],
+    "answer": 0,
+    "okMsg": "1 - (1)(-1) = 2 → max(0, ·) = 2!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = 1</code>이고 SVM 점수 <code>f(x) = 2.5</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2.5",
+      "0",
+      "0.5",
+      "1.5"
+    ],
+    "answer": 1,
+    "okMsg": "1 - (1)(2.5) = -1.5 → max(0, ·) = 0!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 4</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "0",
+      "5.5",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "1 - (-1)(4) = 5 → max(0, ·) = 5!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "실제 라벨 <code>y = -1</code>이고 SVM 점수 <code>f(x) = 1</code>일 때 힌지 손실 <code>max(0, 1 - y·f(x))</code>은?",
+    "choices": [
+      "2.5",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "1 - (-1)(1) = 2 → max(0, ·) = 2!",
+    "explanationHtml": "올바른 쪽 마진 바깥(<code>y·f(x) ≥ 1</code>)이면 0, 안쪽이면 <code>1 - y·f(x)</code>가 힌지 손실입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 8</code>, 페널티 <code>C = 5</code>, 슬랙 변수 <code>ξ = [2, 0, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "19",
+      "6",
+      "14",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "½(8) + 5×2 = 14!",
+    "explanationHtml": "정규화 항 <code>4</code>와 슬랙 페널티 <code>10</code>를 더해 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 10</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [3, 3, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "15",
+      "9",
+      "19",
+      "14"
+    ],
+    "answer": 3,
+    "okMsg": "½(10) + 1×9 = 14!",
+    "explanationHtml": "정규화 항 <code>5</code>와 슬랙 페널티 <code>9</code>를 더해 <code>14</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 8</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [0, 3, 1]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "20",
+      "19",
+      "16",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "½(8) + 3×4 = 16!",
+    "explanationHtml": "정규화 항 <code>4</code>와 슬랙 페널티 <code>12</code>를 더해 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 16</code>, 페널티 <code>C = 5</code>, 슬랙 변수 <code>ξ = [0, 2, 2]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "28",
+      "36",
+      "33",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "½(16) + 5×4 = 28!",
+    "explanationHtml": "정규화 항 <code>8</code>와 슬랙 페널티 <code>20</code>를 더해 <code>28</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 20</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [2, 3, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "34",
+      "37",
+      "44",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "½(20) + 3×8 = 34!",
+    "explanationHtml": "정규화 항 <code>10</code>와 슬랙 페널티 <code>24</code>를 더해 <code>34</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 12</code>, 페널티 <code>C = 3</code>, 슬랙 변수 <code>ξ = [3, 0, 2]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "24",
+      "11",
+      "27",
+      "21"
+    ],
+    "answer": 3,
+    "okMsg": "½(12) + 3×5 = 21!",
+    "explanationHtml": "정규화 항 <code>6</code>와 슬랙 페널티 <code>15</code>를 더해 <code>21</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 16</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [0, 1, 3]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "20",
+      "13",
+      "4",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "½(16) + 1×4 = 12!",
+    "explanationHtml": "정규화 항 <code>8</code>와 슬랙 페널티 <code>4</code>를 더해 <code>12</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 4</code>, 페널티 <code>C = 1</code>, 슬랙 변수 <code>ξ = [2, 3, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "7",
+      "8",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "½(4) + 1×5 = 7!",
+    "explanationHtml": "정규화 항 <code>2</code>와 슬랙 페널티 <code>5</code>를 더해 <code>7</code>입니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<code>||w||₂² = 10</code>, 페널티 <code>C = 2</code>, 슬랙 변수 <code>ξ = [0, 2, 0]</code>일 때 소프트마진 SVM 목적함수 <code>½||w||₂² + C∑ξ_i</code>는?",
+    "choices": [
+      "11",
+      "14",
+      "9",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "½(10) + 2×2 = 9!",
+    "explanationHtml": "정규화 항 <code>5</code>와 슬랙 페널티 <code>4</code>를 더해 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=2, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=3, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "3",
+      "7",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "(2 + 5) - (3 + k) = 0 → k = 4!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 4</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=5, α₂=3</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=3, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "3",
+      "8",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "(5 + 3) - (3 + k) = 0 → k = 5!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 5</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=3, α₂=4</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=5, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "7",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "(3 + 4) - (5 + k) = 0 → k = 2!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 2</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=4, α₂=4</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=2, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "7",
+      "2",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(4 + 4) - (2 + k) = 0 → k = 6!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 6</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=1, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=5, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "6",
+      "1",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "(1 + 5) - (5 + k) = 0 → k = 1!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 1</code>입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "쌍대 SVM에서 양성(<code>y=+1</code>) 서포트 벡터의 승수가 <code>α₁=1, α₂=5</code>이고 음성(<code>y=-1</code>)의 승수가 <code>α₃=2, α₄=k</code>일 때, KKT 조건 <code>∑α_i y_i = 0</code>을 만족하는 <code>k</code>는?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "(1 + 5) - (2 + k) = 0 → k = 4!",
+    "explanationHtml": "양성 서포트 벡터 승수 합과 음성 승수 합이 같아야 하므로 <code>k = 4</code>입니다."
   }
 ];
   </script>

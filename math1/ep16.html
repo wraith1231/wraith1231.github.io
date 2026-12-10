@@ -151,7 +151,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -301,6 +301,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "log₂ 5 = ab이므로 log₂ 15 / log₂ 6 = (a + ab) / (1 + a)!",
     "explanationHtml": "밑변환 공식으로 밑을 2로 통일하면 <code>log₂ 5 = log₂ 3 · log₃ 5 = ab</code>입니다. 따라서 <code>log₆ 15 = log₂(3×5) / log₂(2×3) = (a + ab) / (1 + a)</code>입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>2</sub>(8)</code>의 값은?",
+    "choices": [
+      "4",
+      "2",
+      "3",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "2^3 = 8이므로 log_2(8) = 3입니다.",
+    "explanationHtml": "2^3 = 8이므로 log_2(8) = 3입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>5</sub>(25)</code>의 값은?",
+    "choices": [
+      "3",
+      "2",
+      "5",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "5^2 = 25이므로 log_5(25) = 2입니다.",
+    "explanationHtml": "5^2 = 25이므로 log_5(25) = 2입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>3</sub>(9)</code>의 값은?",
+    "choices": [
+      "2",
+      "9",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "3^2 = 9이므로 log_3(9) = 2입니다.",
+    "explanationHtml": "3^2 = 9이므로 log_3(9) = 2입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>5</sub>(625)</code>의 값은?",
+    "choices": [
+      "3",
+      "625",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "5^4 = 625이므로 log_5(625) = 4입니다.",
+    "explanationHtml": "5^4 = 625이므로 log_5(625) = 4입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>4</sub>(1024)</code>의 값은?",
+    "choices": [
+      "1024",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "4^5 = 1024이므로 log_4(1024) = 5입니다.",
+    "explanationHtml": "4^5 = 1024이므로 log_4(1024) = 5입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>4</sub>(64) + 2</code>의 값은?",
+    "choices": [
+      "6",
+      "14",
+      "4",
+      "5"
+    ],
+    "answer": 3,
+    "okMsg": "log_4(64) = 3이므로 3 + 2 = 5입니다.",
+    "explanationHtml": "log_4(64) = 3이므로 3 + 2 = 5입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>3</sub>(81)</code>의 값은?",
+    "choices": [
+      "3",
+      "4",
+      "81",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "3^4 = 81이므로 log_3(81) = 4입니다.",
+    "explanationHtml": "3^4 = 81이므로 log_3(81) = 4입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>2</sub>(4)</code>의 값은?",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "2^2 = 4이므로 log_2(4) = 2입니다.",
+    "explanationHtml": "2^2 = 4이므로 log_2(4) = 2입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "자연로그 <code>ln(e<sup>1</sup>)</code>의 값은?",
+    "choices": [
+      "0",
+      "2",
+      "1",
+      "e^1"
+    ],
+    "answer": 2,
+    "okMsg": "ln(e^1) = 1·ln(e) = 1입니다.",
+    "explanationHtml": "ln(e^1) = 1·ln(e) = 1입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "자연로그 <code>ln(e<sup>3</sup>)</code>의 값은?",
+    "choices": [
+      "4",
+      "0",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "ln(e^3) = 3·ln(e) = 3입니다.",
+    "explanationHtml": "ln(e^3) = 3·ln(e) = 3입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>5</sub>(15625) + 1</code>의 값은?",
+    "choices": [
+      "6",
+      "8",
+      "31",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "log_5(15625) = 6이므로 6 + 1 = 7입니다.",
+    "explanationHtml": "log_5(15625) = 6이므로 6 + 1 = 7입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "자연로그 <code>ln(e<sup>4</sup>)</code>의 값은?",
+    "choices": [
+      "4",
+      "1",
+      "0",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "ln(e^4) = 4·ln(e) = 4입니다.",
+    "explanationHtml": "ln(e^4) = 4·ln(e) = 4입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>2</sub>(32) + 7</code>의 값은?",
+    "choices": [
+      "35",
+      "13",
+      "17",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "log_2(32) = 5이므로 5 + 7 = 12입니다.",
+    "explanationHtml": "log_2(32) = 5이므로 5 + 7 = 12입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "자연로그 <code>ln(e<sup>5</sup>)</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "ln(e^5) = 5·ln(e) = 5입니다.",
+    "explanationHtml": "ln(e^5) = 5·ln(e) = 5입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>4</sub>(64) + 7</code>의 값은?",
+    "choices": [
+      "19",
+      "11",
+      "21",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "log_4(64) = 3이므로 3 + 7 = 10입니다.",
+    "explanationHtml": "log_4(64) = 3이므로 3 + 7 = 10입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(3) + log₂(3)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(6)",
+      "log₂(1)",
+      "log₂(9)",
+      "log₄(9)"
+    ],
+    "answer": 2,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(3×3) = log₂(9)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(3×3) = log₂(9)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(5) + log₂(6)</code>를 하나로 합치면?",
+    "choices": [
+      "log₄(30)",
+      "log₂(30)",
+      "log₂(11)",
+      "log₂(2)"
+    ],
+    "answer": 1,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(5×6) = log₂(30)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(5×6) = log₂(30)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(6) + log₂(2)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(5)",
+      "log₄(12)",
+      "log₂(8)",
+      "log₂(12)"
+    ],
+    "answer": 3,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(6×2) = log₂(12)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(6×2) = log₂(12)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(5) + log₂(4)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(20)",
+      "log₂(2)",
+      "log₄(20)",
+      "log₂(9)"
+    ],
+    "answer": 0,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(5×4) = log₂(20)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(5×4) = log₂(20)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(3) + log₂(6)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(9)",
+      "log₂(18)",
+      "log₂(4)",
+      "log₄(18)"
+    ],
+    "answer": 1,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(3×6) = log₂(18)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(3×6) = log₂(18)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(6) + log₂(6)</code>를 하나로 합치면?",
+    "choices": [
+      "log₄(36)",
+      "log₂(1)",
+      "log₂(12)",
+      "log₂(36)"
+    ],
+    "answer": 3,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(6×6) = log₂(36)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(6×6) = log₂(36)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(2) + log₂(5)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(4)",
+      "log₂(10)",
+      "log₂(7)",
+      "log₄(10)"
+    ],
+    "answer": 1,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(2×5) = log₂(10)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(2×5) = log₂(10)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그 성질로 <code>log<sub>2</sub>(64) + log<sub>2</sub>(16)</code>를 계산하면?",
+    "choices": [
+      "3",
+      "10",
+      "11",
+      "24"
+    ],
+    "answer": 1,
+    "okMsg": "6 + 4 = 10입니다.",
+    "explanationHtml": "6 + 4 = 10입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "로그법칙으로 <code>log₂(4) + log₂(4)</code>를 하나로 합치면?",
+    "choices": [
+      "log₂(1)",
+      "log₂(8)",
+      "log₂(16)",
+      "log₄(16)"
+    ],
+    "answer": 2,
+    "okMsg": "로그의 합은 진수의 곱이므로 log₂(4×4) = log₂(16)입니다.",
+    "explanationHtml": "로그의 합은 진수의 곱이므로 log₂(4×4) = log₂(16)입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>e<sup>ln(4) + ln(2)</sup></code>의 값은?",
+    "choices": [
+      "6",
+      "16",
+      "8",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "ln(4) + ln(2) = ln(8)이므로 e^(ln(8)) = 8입니다.",
+    "explanationHtml": "ln(4) + ln(2) = ln(8)이므로 e^(ln(8)) = 8입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>e<sup>ln(2) + ln(2)</sup></code>의 값은?",
+    "choices": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "ln(2) + ln(2) = ln(4)이므로 e^(ln(4)) = 4입니다.",
+    "explanationHtml": "ln(2) + ln(2) = ln(4)이므로 e^(ln(4)) = 4입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>e<sup>ln(6) + ln(2)</sup></code>의 값은?",
+    "choices": [
+      "36",
+      "12",
+      "8",
+      "64"
+    ],
+    "answer": 1,
+    "okMsg": "ln(6) + ln(2) = ln(12)이므로 e^(ln(12)) = 12입니다.",
+    "explanationHtml": "ln(6) + ln(2) = ln(12)이므로 e^(ln(12)) = 12입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "로그 성질로 <code>log<sub>3</sub>(243) + log<sub>3</sub>(81)</code>를 계산하면?",
+    "choices": [
+      "20",
+      "9",
+      "2",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "5 + 4 = 9입니다.",
+    "explanationHtml": "5 + 4 = 9입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "로그 성질로 <code>log<sub>4</sub>(16) + log<sub>4</sub>(1024)</code>를 계산하면?",
+    "choices": [
+      "7",
+      "8",
+      "4",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "2 + 5 = 7입니다.",
+    "explanationHtml": "2 + 5 = 7입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "<code>e<sup>ln(3) + ln(2)</sup></code>의 값은?",
+    "choices": [
+      "9",
+      "8",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "ln(3) + ln(2) = ln(6)이므로 e^(ln(6)) = 6입니다.",
+    "explanationHtml": "ln(3) + ln(2) = ln(6)이므로 e^(ln(6)) = 6입니다."
   }
 ];
   </script>

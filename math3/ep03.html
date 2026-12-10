@@ -80,7 +80,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제3화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -218,6 +218,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "미지수 3개 - 방정식 1개(rank 1) = 자유 변수 2개 → 2차원 방향 부분공간 U를 평행이동한 평면(초평면)!",
     "explanationHtml": "동차방정식 <code>x + y + z = 0</code>의 해 공간 <code>U</code>는 2차원 평면이고, 특수해 <code>x₀ = (3, 0, 0)</code>만큼 평행이동한 2차원 아핀공간(평면)입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-1, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 0)",
+      "(0, -2)",
+      "(-1, -1) ± 1",
+      "(-1, -1)"
+    ],
+    "answer": 3,
+    "okMsg": "-1(1,1) + 0(1,-1) = (-1, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-1(1,1) + 0(1,-1) = (-1, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, -2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-2, -6)",
+      "(-6, -2)",
+      "(-4, -2)",
+      "(-5, -3)"
+    ],
+    "answer": 1,
+    "okMsg": "-4(1,1) + -2(1,-1) = (-6, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + -2(1,-1) = (-6, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(3, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(3, 4)",
+      "(4, 2)",
+      "(3, 0)",
+      "(3, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "3(1,1) + 0(1,-1) = (3, 3)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>3(1,1) + 0(1,-1) = (3, 3)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(3, 4)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(8, -2)",
+      "(-1, 7)",
+      "(3, 4)",
+      "(7, -1)"
+    ],
+    "answer": 3,
+    "okMsg": "3(1,1) + 4(1,-1) = (7, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>3(1,1) + 4(1,-1) = (7, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-3, -2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, -5)",
+      "(-5, -1)",
+      "(-3, -2)",
+      "(-4, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "-3(1,1) + -2(1,-1) = (-5, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-3(1,1) + -2(1,-1) = (-5, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-2, 1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(0, -4)",
+      "(-1, -3)",
+      "(-2, 1)",
+      "(-3, -1)"
+    ],
+    "answer": 1,
+    "okMsg": "-2(1,1) + 1(1,-1) = (-1, -3)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-2(1,1) + 1(1,-1) = (-1, -3)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 3)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(5, -3)",
+      "(-2, 4)",
+      "(1, 3)",
+      "(4, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "1(1,1) + 3(1,-1) = (4, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 3(1,-1) = (4, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-1, 1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-2, 0)",
+      "(1, -3)",
+      "(0, -2)",
+      "(-1, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "-1(1,1) + 1(1,-1) = (0, -2)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-1(1,1) + 1(1,-1) = (0, -2)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(4, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(4, 0)",
+      "(4, 4)",
+      "(5, 3)",
+      "(4, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "4(1,1) + 0(1,-1) = (4, 4)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>4(1,1) + 0(1,-1) = (4, 4)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 0)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(1, 2)",
+      "(1, 0)",
+      "(1, 1)",
+      "(2, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "1(1,1) + 0(1,-1) = (1, 1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 0(1,-1) = (1, 1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(1, 2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 3)",
+      "(1, 2)",
+      "(3, -1)",
+      "(4, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "1(1,1) + 2(1,-1) = (3, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>1(1,1) + 2(1,-1) = (3, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, 2)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-4, 2)",
+      "(-2, -6)",
+      "(-6, -2)",
+      "(-1, -7)"
+    ],
+    "answer": 1,
+    "okMsg": "-4(1,1) + 2(1,-1) = (-2, -6)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + 2(1,-1) = (-2, -6)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(0, -4)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(4, -4)",
+      "(-3, 3)",
+      "(-4, 4)",
+      "(0, -4)"
+    ],
+    "answer": 2,
+    "okMsg": "0(1,1) + -4(1,-1) = (-4, 4)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>0(1,1) + -4(1,-1) = (-4, 4)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(0, -1)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-1, 1)",
+      "(0, 0)",
+      "(0, -1)",
+      "(1, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "0(1,1) + -1(1,-1) = (-1, 1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>0(1,1) + -1(1,-1) = (-1, 1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "기저 <code>B = {(1, 1), (1, -1)}</code>에 대해 좌표가 <code>(-4, -3)_B</code>인 벡터의 표준 좌표는?",
+    "choices": [
+      "(-4, -3)",
+      "(-1, -7)",
+      "(-7, -1)",
+      "(-6, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "-4(1,1) + -3(1,-1) = (-7, -1)!",
+    "explanationHtml": "기저 벡터의 선형결합 <code>-4(1,1) + -3(1,-1) = (-7, -1)</code>가 표준 좌표입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (6, -2)</code>, <code>y = (8, 0)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(7, -1)",
+      "(14, -2)",
+      "(-2, -2)",
+      "(8, -1)"
+    ],
+    "answer": 0,
+    "okMsg": "((6+8)/2, (-2+0)/2) = (7, -1)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(7, -1)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-4, -2)</code>, <code>y = (8, -6)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-12, 4)",
+      "(3, -4)",
+      "(4, -8)",
+      "(2, -4)"
+    ],
+    "answer": 3,
+    "okMsg": "((-4+8)/2, (-2+-6)/2) = (2, -4)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(2, -4)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (4, 6)</code>, <code>y = (-4, -2)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(0, 4)",
+      "(1, 2)",
+      "(8, 8)",
+      "(0, 2)"
+    ],
+    "answer": 3,
+    "okMsg": "((4+-4)/2, (6+-2)/2) = (0, 2)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(0, 2)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (2, 4)</code>, <code>y = (-6, -8)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-2, -2)",
+      "(-4, -4)",
+      "(8, 12)",
+      "(-1, -2)"
+    ],
+    "answer": 0,
+    "okMsg": "((2+-6)/2, (4+-8)/2) = (-2, -2)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-2, -2)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (8, 2)</code>, <code>y = (-2, 4)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(10, -2)",
+      "(3, 3)",
+      "(4, 3)",
+      "(6, 6)"
+    ],
+    "answer": 1,
+    "okMsg": "((8+-2)/2, (2+4)/2) = (3, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(3, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-6, -4)</code>, <code>y = (-8, -8)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-14, -12)",
+      "(2, 4)",
+      "(-6, -6)",
+      "(-7, -6)"
+    ],
+    "answer": 3,
+    "okMsg": "((-6+-8)/2, (-4+-8)/2) = (-7, -6)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-7, -6)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (8, 8)</code>, <code>y = (6, -2)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(7, 3)",
+      "(14, 6)",
+      "(8, 3)",
+      "(2, 10)"
+    ],
+    "answer": 0,
+    "okMsg": "((8+6)/2, (8+-2)/2) = (7, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(7, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (0, -6)</code>, <code>y = (2, -6)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(1, -6)",
+      "(2, -6)",
+      "(-2, 0)",
+      "(2, -12)"
+    ],
+    "answer": 0,
+    "okMsg": "((0+2)/2, (-6+-6)/2) = (1, -6)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(1, -6)</code>입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "두 점 <code>x = (-4, 2)</code>, <code>y = (2, 4)</code>의 아핀 결합 <code>0.5x + 0.5y</code>(중점)의 좌표는?",
+    "choices": [
+      "(-1, 3)",
+      "(-6, -2)",
+      "(0, 3)",
+      "(-2, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "((-4+2)/2, (2+4)/2) = (-1, 3)!",
+    "explanationHtml": "계수 합이 1인 아핀 결합 <code>0.5x + 0.5y</code>는 두 점의 중점 <code>(-1, 3)</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[8, 1], [0, 7]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "16",
+      "15",
+      "1",
+      "56"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 8 + (7) = 15!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 15</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[-3, 0], [1, 1]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-3",
+      "-4",
+      "-1",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = -3 + (1) = -2!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = -2</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[2, 0], [3, 8]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "11",
+      "10",
+      "16",
+      "-6"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 2 + (8) = 10!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 10</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[-3, 4], [-4, 8]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-11",
+      "6",
+      "5",
+      "-8"
+    ],
+    "answer": 2,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = -3 + (8) = 5!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 5</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[4, -3], [-4, -5]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "-32",
+      "-1",
+      "0",
+      "9"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 4 + (-5) = -1!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = -1</code>입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "행렬 <code>A = [[7, -4], [1, 4]]</code>를 임의의 가역 기저변환 행렬 <code>P</code>로 변환한 <code>Ã = P⁻¹AP</code>의 트레이스 <code>tr(Ã)</code>는?",
+    "choices": [
+      "32",
+      "11",
+      "12",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "트레이스는 기저변환에 불변! tr(P⁻¹AP) = tr(A) = 7 + (4) = 11!",
+    "explanationHtml": "닮음 변환 <code>P⁻¹AP</code>는 같은 선형사상을 다른 기저로 표현하므로 <code>tr(Ã) = tr(A) = 11</code>입니다."
   }
 ];
   </script>

@@ -85,7 +85,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제14화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -223,6 +223,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "n squared(n^2) > 100(strictly greater than = 초과, 100 불포함!)을 만족하는 최소 양의 정수는 11(11^2 = 121)입니다!",
     "explanationHtml": "<code>strictly greater than 100</code>은 $n^2 > 100$(100 불포함)이므로 $n=10$($100$)은 해당하지 않고 $n=11$($121$)부터 조건을 만족합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>O(log n)</code>의 영어 명칭은?",
+    "choices": [
+      "quadratic time",
+      "logarithmic time",
+      "linear time",
+      "constant time"
+    ],
+    "answer": 1,
+    "okMsg": "O(log n) = logarithmic time입니다.",
+    "explanationHtml": "O(log n) = logarithmic time입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>O(n)</code>의 영어 명칭은?",
+    "choices": [
+      "quadratic time",
+      "linear time",
+      "constant time",
+      "exponential time"
+    ],
+    "answer": 1,
+    "okMsg": "O(n) = linear time입니다.",
+    "explanationHtml": "O(n) = linear time입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>O(2^n)</code>의 영어 명칭은?",
+    "choices": [
+      "logarithmic time",
+      "linear time",
+      "constant time",
+      "exponential time"
+    ],
+    "answer": 3,
+    "okMsg": "O(2^n) = exponential time입니다.",
+    "explanationHtml": "O(2^n) = exponential time입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>n^2</code>을 영어로 읽으면?",
+    "choices": [
+      "n divided by two",
+      "n cubed",
+      "n squared",
+      "square root of n"
+    ],
+    "answer": 2,
+    "okMsg": "제곱은 squared, 세제곱은 cubed입니다.",
+    "explanationHtml": "제곱은 squared, 세제곱은 cubed입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>√n</code>을 영어로 읽으면?",
+    "choices": [
+      "two to the n",
+      "square root of n",
+      "n squared",
+      "n cubed"
+    ],
+    "answer": 1,
+    "okMsg": "제곱근은 square root of n입니다.",
+    "explanationHtml": "제곱근은 square root of n입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>x ≤ y</code>를 영어로 읽으면?",
+    "choices": [
+      "x is less than y",
+      "x is not equal to y",
+      "x is greater than y",
+      "x is less than or equal to y"
+    ],
+    "answer": 3,
+    "okMsg": "≤는 less than or equal to입니다.",
+    "explanationHtml": "≤는 less than or equal to입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>1/3</code>을 영어로 읽으면?",
+    "choices": [
+      "one third",
+      "three first",
+      "one half",
+      "one three"
+    ],
+    "answer": 0,
+    "okMsg": "분자는 기수, 분모는 서수로 읽습니다.",
+    "explanationHtml": "분자는 기수, 분모는 서수로 읽습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>double</code>의 뜻은?",
+    "choices": [
+      "절반으로 줄다",
+      "2배가 되다",
+      "0이 되다",
+      "4배가 되다"
+    ],
+    "answer": 1,
+    "okMsg": "double=2배, halve=절반, quadruple=4배입니다.",
+    "explanationHtml": "double=2배, halve=절반, quadruple=4배입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>quadruple</code>의 뜻은?",
+    "choices": [
+      "2배가 되다",
+      "3분의 1이 되다",
+      "절반으로 줄다",
+      "4배가 되다"
+    ],
+    "answer": 3,
+    "okMsg": "quadruple은 4배입니다.",
+    "explanationHtml": "quadruple은 4배입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "<code>0.05</code>를 영어로 읽으면?",
+    "choices": [
+      "zero point zero five",
+      "zero point fifty in production",
+      "five over ten",
+      "zero dot five"
+    ],
+    "answer": 0,
+    "okMsg": "소수점은 point, 소수점 아래는 한 자리씩 읽습니다.",
+    "explanationHtml": "소수점은 point, 소수점 아래는 한 자리씩 읽습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "증가 속도가 가장 빠른(가장 비효율적인) 시간 복잡도는?",
+    "choices": [
+      "linear time O(n)",
+      "exponential time O(2^n)",
+      "logarithmic time O(log n)",
+      "quadratic time O(n^2)"
+    ],
+    "answer": 1,
+    "okMsg": "O(1) < O(log n) < O(n) < O(n^2) < O(2^n) 순입니다.",
+    "explanationHtml": "O(1) < O(log n) < O(n) < O(n^2) < O(2^n) 순입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>Memory grows proportionally to n.</code>의 의미는?",
+    "choices": [
+      "메모리가 상수 O(1)로 고정된다",
+      "메모리가 지수적으로 폭발한다",
+      "실무 문서 기준 메모리가 n이 커질수록 절반으로 줄어든다",
+      "메모리가 n에 비례해 선형적으로 증가한다 (O(n))"
+    ],
+    "answer": 3,
+    "okMsg": "proportionally to n = n에 비례해(선형)입니다.",
+    "explanationHtml": "proportionally to n = n에 비례해(선형)입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>scales linearly with the number of nodes</code>의 뜻은?",
+    "choices": [
+      "노드가 2배 되면 비용이 4배로 뛴다",
+      "노드가 늘어도 성능이 전혀 늘지 않는다",
+      "노드 수에 따라 선형적으로 확장된다",
+      "노드가 1개일 때만 동작한다"
+    ],
+    "answer": 2,
+    "okMsg": "scale linearly = 선형 확장입니다.",
+    "explanationHtml": "scale linearly = 선형 확장입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>x != y</code>를 영어로 읽은 것은?",
+    "choices": [
+      "x is not equal to y",
+      "x equals y",
+      "x is less than y",
+      "x is greater than y"
+    ],
+    "answer": 0,
+    "okMsg": "!=는 is not equal to입니다.",
+    "explanationHtml": "!=는 is not equal to입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>a / b</code>를 영어로 읽는 표준 표현 2가지는?",
+    "choices": [
+      "a minus b / a squared b on every request",
+      "a root b / a mod b",
+      "a times b / a plus b",
+      "a divided by b / a over b"
+    ],
+    "answer": 3,
+    "okMsg": "나눗셈은 divided by 또는 over로 읽습니다.",
+    "explanationHtml": "나눗셈은 divided by 또는 over로 읽습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "<code>3/4</code>을 영어로 읽은 것은?",
+    "choices": [
+      "three over four squared in production",
+      "four thirds",
+      "third fourth",
+      "three fourths (또는 three quarters)"
+    ],
+    "answer": 3,
+    "okMsg": "3/4 = three fourths / three quarters입니다.",
+    "explanationHtml": "3/4 = three fourths / three quarters입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "<code>n = 100</code>일 때 <code>O(n)</code>과 <code>O(n^2)</code>의 연산량 비율은?",
+    "choices": [
+      "10배 많다",
+      "O(n^2)이 O(n)보다 100배 많다",
+      "같다",
+      "2배 많다"
+    ],
+    "answer": 1,
+    "okMsg": "100^2 / 100 = 100배입니다.",
+    "explanationHtml": "100^2 / 100 = 100배입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "<code>For n strictly less than 10, run insertion sort.</code>에서 삽입 정렬이 실행되는 최대 정수 n은?",
+    "choices": [
+      "8",
+      "9",
+      "11",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "strictly less than 10은 10 미만(< 10)이므로 최대 정수는 9입니다.",
+    "explanationHtml": "strictly less than 10은 10 미만(< 10)이므로 최대 정수는 9입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "<code>Halving the search range each step yields logarithmic time.</code>가 설명하는 알고리즘은?",
+    "choices": [
+      "완전 탐색(Brute Force)",
+      "이진 탐색(Binary Search)",
+      "선형 탐색(Linear Search)",
+      "버블 정렬(Bubble Sort)"
+    ],
+    "answer": 1,
+    "okMsg": "매 단계 절반(halving) → O(log n) 이진 탐색입니다.",
+    "explanationHtml": "매 단계 절반(halving) → O(log n) 이진 탐색입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "<code>When input triples, quadratic runtime increases by a factor of ___.</code> 빈칸에 알맞은 수는?",
+    "choices": [
+      "9 (3의 제곱)",
+      "3",
+      "27",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "이차 시간(n^2)이므로 입력이 3배가 되면 3^2 = 9배가 됩니다.",
+    "explanationHtml": "이차 시간(n^2)이므로 입력이 3배가 되면 3^2 = 9배가 됩니다."
   }
 ];
   </script>

@@ -118,7 +118,7 @@ val = sum(((i+0.5)*dx)**2 + (j+0.5)*dy for i in range(N) for j in range(M)) * dx
     <section class="quiz-section" id="quiz">
       <div class="quiz-header">
         <div>
-          <h2>📝 최종 총정리 모의고사 (20문항)</h2>
+          <h2>📝 최종 총정리 모의고사 (80문항)</h2>
           <p class="quiz-header-desc">전 회차 소설 집필 완료 후 교재 연습문제·보강 예제 퀴즈가 연동됩니다.</p>
         </div>
       </div>
@@ -403,6 +403,786 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "f_x = 2xy + y·e^(xy) → f_xy = 2x + (1 + xy)e^(xy) → f_xy(1, 0) = 2 + 1 = 3!",
     "explanationHtml": "<code>f<sub>x</sub> = 2xy + y e<sup>xy</sup></code>를 다시 <code>y</code>로 편미분하면 <code>f<sub>xy</sub> = 2x + e<sup>xy</sup> + xy e<sup>xy</sup></code>입니다. <code>(1, 0)</code>을 대입하면 <code>2 + 1 + 0 = 3</code>입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>3</sup> 2 dy dx</code>의 값은?",
+    "choices": [
+      "26",
+      "24",
+      "9",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 4×3에 높이 2를 곱하면 24입니다.",
+    "explanationHtml": "직사각형 영역 넓이 4×3에 높이 2를 곱하면 24입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>3</sup> 3 dy dx</code>의 값은?",
+    "choices": [
+      "7",
+      "9",
+      "12",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 1×3에 높이 3를 곱하면 9입니다.",
+    "explanationHtml": "직사각형 영역 넓이 1×3에 높이 3를 곱하면 9입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>4</sup> 2 dy dx</code>의 값은?",
+    "choices": [
+      "34",
+      "32",
+      "16",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 4×4에 높이 2를 곱하면 32입니다.",
+    "explanationHtml": "직사각형 영역 넓이 4×4에 높이 2를 곱하면 32입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>1</sup> 2 dy dx</code>의 값은?",
+    "choices": [
+      "7",
+      "10",
+      "8",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "직사각형 영역 넓이 4×1에 높이 2를 곱하면 8입니다.",
+    "explanationHtml": "직사각형 영역 넓이 4×1에 높이 2를 곱하면 8입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>1</sup> 4 dy dx</code>의 값은?",
+    "choices": [
+      "16",
+      "8",
+      "12",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "직사각형 영역 넓이 3×1에 높이 4를 곱하면 12입니다.",
+    "explanationHtml": "직사각형 영역 넓이 3×1에 높이 4를 곱하면 12입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>4</sup> 2 dy dx</code>의 값은?",
+    "choices": [
+      "10",
+      "8",
+      "4",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 1×4에 높이 2를 곱하면 8입니다.",
+    "explanationHtml": "직사각형 영역 넓이 1×4에 높이 2를 곱하면 8입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>2</sup> 1 dy dx</code>의 값은?",
+    "choices": [
+      "9",
+      "16",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "직사각형 영역 넓이 4×2에 높이 1를 곱하면 8입니다.",
+    "explanationHtml": "직사각형 영역 넓이 4×2에 높이 1를 곱하면 8입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>1</sup> 2 dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 2×1에 높이 2를 곱하면 4입니다.",
+    "explanationHtml": "직사각형 영역 넓이 2×1에 높이 2를 곱하면 4입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>2</sup> 1 dy dx</code>의 값은?",
+    "choices": [
+      "7",
+      "6",
+      "5",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 3×2에 높이 1를 곱하면 6입니다.",
+    "explanationHtml": "직사각형 영역 넓이 3×2에 높이 1를 곱하면 6입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>3</sup> 1 dy dx</code>의 값은?",
+    "choices": [
+      "13",
+      "12",
+      "24",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "직사각형 영역 넓이 4×3에 높이 1를 곱하면 12입니다.",
+    "explanationHtml": "직사각형 영역 넓이 4×3에 높이 1를 곱하면 12입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 1x² + 1</code>의 <code>x = 3</code>에서의 미분계수 <code>f'(3)</code>는?",
+    "choices": [
+      "3",
+      "6",
+      "2",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 2x이므로 f'(3) = 6입니다.",
+    "explanationHtml": "f'(x) = 2x이므로 f'(3) = 6입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 1x² + 3</code>의 <code>x = 3</code>에서의 미분계수 <code>f'(3)</code>는?",
+    "choices": [
+      "2",
+      "6",
+      "3",
+      "12"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 2x이므로 f'(3) = 6입니다.",
+    "explanationHtml": "f'(x) = 2x이므로 f'(3) = 6입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 5x² + 4</code>의 <code>x = 1</code>에서의 미분계수 <code>f'(1)</code>는?",
+    "choices": [
+      "10",
+      "14",
+      "5",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 10x이므로 f'(1) = 10입니다.",
+    "explanationHtml": "f'(x) = 10x이므로 f'(1) = 10입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (7x² + 8x) / (12x² + 1)</code>의 값은?",
+    "choices": [
+      "15/13",
+      "2/3",
+      "0",
+      "7/12"
+    ],
+    "answer": 3,
+    "okMsg": "최고차항 계수비 7/12 = 7/12입니다.",
+    "explanationHtml": "최고차항 계수비 7/12 = 7/12입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 2x² + 1</code>의 <code>x = 3</code>에서의 미분계수 <code>f'(3)</code>는?",
+    "choices": [
+      "6",
+      "4",
+      "12",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 4x이므로 f'(3) = 12입니다.",
+    "explanationHtml": "f'(x) = 4x이므로 f'(3) = 12입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "기울기가 <code>1</code>이고 y절편이 <code>9</code>인 직선 위에서 <code>x = 7</code>일 때 <code>y</code>값은?",
+    "choices": [
+      "16",
+      "15",
+      "7",
+      "17"
+    ],
+    "answer": 0,
+    "okMsg": "y = 1(7) + 9 = 16입니다.",
+    "explanationHtml": "y = 1(7) + 9 = 16입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 5x² + 2</code>의 <code>x = 2</code>에서의 미분계수 <code>f'(2)</code>는?",
+    "choices": [
+      "20",
+      "10",
+      "21",
+      "22"
+    ],
+    "answer": 0,
+    "okMsg": "f'(x) = 10x이므로 f'(2) = 20입니다.",
+    "explanationHtml": "f'(x) = 10x이므로 f'(2) = 20입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 2x² + 4</code>의 <code>x = 3</code>에서의 미분계수 <code>f'(3)</code>는?",
+    "choices": [
+      "4",
+      "6",
+      "22",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 4x이므로 f'(3) = 12입니다.",
+    "explanationHtml": "f'(x) = 4x이므로 f'(3) = 12입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>f(x) = 5x² + 4</code>의 <code>x = 4</code>에서의 미분계수 <code>f'(4)</code>는?",
+    "choices": [
+      "20",
+      "84",
+      "40",
+      "10"
+    ],
+    "answer": 2,
+    "okMsg": "f'(x) = 10x이므로 f'(4) = 40입니다.",
+    "explanationHtml": "f'(x) = 10x이므로 f'(4) = 40입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "첫째항 <code>a₁ = 4</code>, 공차 <code>d = 11</code>인 등차수열의 제<code>15</code>항 <code>a_15</code>은?",
+    "choices": [
+      "169",
+      "158",
+      "147",
+      "71"
+    ],
+    "answer": 1,
+    "okMsg": "a_15 = 4 + (15-1)×11 = 158입니다.",
+    "explanationHtml": "a_15 = 4 + (15-1)×11 = 158입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>Σ(k=1..8) k</code>의 값은?",
+    "choices": [
+      "35",
+      "36",
+      "64",
+      "44"
+    ],
+    "answer": 1,
+    "okMsg": "n(n+1)/2 = 36입니다.",
+    "explanationHtml": "n(n+1)/2 = 36입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>Σ(k=1..10) k</code>의 값은?",
+    "choices": [
+      "54",
+      "65",
+      "55",
+      "100"
+    ],
+    "answer": 2,
+    "okMsg": "n(n+1)/2 = 55입니다.",
+    "explanationHtml": "n(n+1)/2 = 55입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "두 집합 <code>A, B</code>에서 <code>n(A)=26, n(B)=37, n(A∩B)=22</code>일 때 <code>n(A∪B)</code>는?",
+    "choices": [
+      "85",
+      "63",
+      "41",
+      "40"
+    ],
+    "answer": 2,
+    "okMsg": "n(A∪B) = 26+37-22 = 41입니다.",
+    "explanationHtml": "n(A∪B) = 26+37-22 = 41입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>Σ(k=1..5) k</code>의 값은?",
+    "choices": [
+      "20",
+      "15",
+      "14",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "n(n+1)/2 = 15입니다.",
+    "explanationHtml": "n(n+1)/2 = 15입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "함수 <code>f(x) = 8x² + (7)x + 3</code>의 <code>x = 9</code>에서의 미분계수 <code>f'(9)</code>는?",
+    "choices": [
+      "159",
+      "79",
+      "144",
+      "151"
+    ],
+    "answer": 3,
+    "okMsg": "f'(x) = 16x + (7) → f'(9) = 151입니다.",
+    "explanationHtml": "f'(x) = 16x + (7) → f'(9) = 151입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>Σ(k=1..4) k</code>의 값은?",
+    "choices": [
+      "9",
+      "10",
+      "14",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "n(n+1)/2 = 10입니다.",
+    "explanationHtml": "n(n+1)/2 = 10입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>5</sub>(125) + 1</code>의 값은?",
+    "choices": [
+      "16",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "log_5(125) = 3이므로 3 + 1 = 4입니다.",
+    "explanationHtml": "log_5(125) = 3이므로 3 + 1 = 4입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "직사각형 영역 <code>[0,10] × [0,11]</code>에서 이중적분 <code>∬ 2 dA</code>의 값은?",
+    "choices": [
+      "220",
+      "222",
+      "42",
+      "110"
+    ],
+    "answer": 0,
+    "okMsg": "상수 높이 2 × 밑넓이(10×11) = 220입니다.",
+    "explanationHtml": "상수 높이 2 × 밑넓이(10×11) = 220입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "<code>Σ(k=1..7) k</code>의 값은?",
+    "choices": [
+      "49",
+      "35",
+      "28",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "n(n+1)/2 = 28입니다.",
+    "explanationHtml": "n(n+1)/2 = 28입니다."
+  },
+  {
+    "source": "EP.36 하",
+    "stemHtml": "로그의 정의에 따라 <code>log<sub>4</sub>(16) + 1</code>의 값은?",
+    "choices": [
+      "3",
+      "2",
+      "9",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "log_4(16) = 2이므로 2 + 1 = 3입니다.",
+    "explanationHtml": "log_4(16) = 2이므로 2 + 1 = 3입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>4</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "48",
+      "8",
+      "20",
+      "24"
+    ],
+    "answer": 0,
+    "okMsg": "∫_0^2 (2bx + b²) dx = a²b + ab² = 48입니다.",
+    "explanationHtml": "∫_0^2 (2bx + b²) dx = a²b + ab² = 48입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>3</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "13",
+      "30",
+      "15"
+    ],
+    "answer": 2,
+    "okMsg": "∫_0^2 (2bx + b²) dx = a²b + ab² = 30입니다.",
+    "explanationHtml": "∫_0^2 (2bx + b²) dx = a²b + ab² = 30입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>4</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "20",
+      "4",
+      "10",
+      "17"
+    ],
+    "answer": 0,
+    "okMsg": "∫_0^1 (2bx + b²) dx = a²b + ab² = 20입니다.",
+    "explanationHtml": "∫_0^1 (2bx + b²) dx = a²b + ab² = 20입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>4</sup> ∫<sub>0</sub><sup>3</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "12",
+      "84",
+      "25",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "∫_0^4 (2bx + b²) dx = a²b + ab² = 84입니다.",
+    "explanationHtml": "∫_0^4 (2bx + b²) dx = a²b + ab² = 84입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "∫_0^1 (2bx + b²) dx = a²b + ab² = 2입니다.",
+    "explanationHtml": "∫_0^1 (2bx + b²) dx = a²b + ab² = 2입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>1</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "2",
+      "3",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "∫_0^2 (2bx + b²) dx = a²b + ab² = 6입니다.",
+    "explanationHtml": "∫_0^2 (2bx + b²) dx = a²b + ab² = 6입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>2</sup> (2x + 2y) dy dx</code>의 값은?",
+    "choices": [
+      "30",
+      "15",
+      "6",
+      "13"
+    ],
+    "answer": 0,
+    "okMsg": "∫_0^3 (2bx + b²) dx = a²b + ab² = 30입니다.",
+    "explanationHtml": "∫_0^3 (2bx + b²) dx = a²b + ab² = 30입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "<code>f(x) = 2x<sup>5</sup></code>의 도함수에 <code>x = 4</code>을 대입한 <code>f'(4)</code>는?",
+    "choices": [
+      "10240",
+      "2560",
+      "2048",
+      "2562"
+    ],
+    "answer": 1,
+    "okMsg": "f'(x) = 10x^4 → f'(4) = 2560입니다.",
+    "explanationHtml": "f'(x) = 10x^4 → f'(4) = 2560입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "직사각형 영역 <code>[0,8] × [0,8]</code>에서 이중적분 <code>∬ 4 dA</code>의 값은?",
+    "choices": [
+      "260",
+      "257",
+      "64",
+      "256"
+    ],
+    "answer": 3,
+    "okMsg": "상수 높이 4 × 밑넓이(8×8) = 256입니다.",
+    "explanationHtml": "상수 높이 4 × 밑넓이(8×8) = 256입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> 8xy dy dx</code>의 값은?",
+    "choices": [
+      "4",
+      "3",
+      "8",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "8·(∫_0^1 x dx)(∫_0^1 y dy) = 8·(1/2)·(1/2) = 2입니다.",
+    "explanationHtml": "8·(∫_0^1 x dx)(∫_0^1 y dy) = 8·(1/2)·(1/2) = 2입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> 4xy dy dx</code>의 값은?",
+    "choices": [
+      "5",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "4·(∫_0^1 x dx)(∫_0^1 y dy) = 4·(1/2)·(1/2) = 1입니다.",
+    "explanationHtml": "4·(∫_0^1 x dx)(∫_0^1 y dy) = 4·(1/2)·(1/2) = 1입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> 12xy dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "12",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "12·(∫_0^1 x dx)(∫_0^1 y dy) = 12·(1/2)·(1/2) = 3입니다.",
+    "explanationHtml": "12·(∫_0^1 x dx)(∫_0^1 y dy) = 12·(1/2)·(1/2) = 3입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "연립방정식 <code>x + y = 4</code>, <code>x - y = -8</code>의 해 <code>x</code>는?",
+    "choices": [
+      "6",
+      "0",
+      "-3",
+      "-2"
+    ],
+    "answer": 3,
+    "okMsg": "두 식을 더해 2로 나누면 x = -2입니다.",
+    "explanationHtml": "두 식을 더해 2로 나누면 x = -2입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "이차방정식 <code>x² - 13x + 12 = 0</code>의 두 근의 제곱합 <code>α² + β²</code>는?",
+    "choices": [
+      "145",
+      "169",
+      "193",
+      "157"
+    ],
+    "answer": 0,
+    "okMsg": "(α+β)² - 2αβ = 169 - 24 = 145입니다.",
+    "explanationHtml": "(α+β)² - 2αβ = 169 - 24 = 145입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (15x² + 6x) / (2x² + 1)</code>의 값은?",
+    "choices": [
+      "7",
+      "0",
+      "3",
+      "15/2"
+    ],
+    "answer": 3,
+    "okMsg": "최고차항 계수비 15/2 = 15/2입니다.",
+    "explanationHtml": "최고차항 계수비 15/2 = 15/2입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (2x² + 8x) / (15x² + 1)</code>의 값은?",
+    "choices": [
+      "2/15",
+      "5/8",
+      "0",
+      "8/15"
+    ],
+    "answer": 0,
+    "okMsg": "최고차항 계수비 2/15 = 2/15입니다.",
+    "explanationHtml": "최고차항 계수비 2/15 = 2/15입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "<code>n(A)=24, n(B)=17, n(A∩B)=3</code>일 때 차집합 원소 수 <code>n(A - B)</code>는?",
+    "choices": [
+      "3",
+      "38",
+      "21",
+      "14"
+    ],
+    "answer": 2,
+    "okMsg": "n(A-B) = n(A) - n(A∩B) = 24 - 3 = 21입니다.",
+    "explanationHtml": "n(A-B) = n(A) - n(A∩B) = 24 - 3 = 21입니다."
+  },
+  {
+    "source": "EP.36 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (7x² + 5x) / (4x² + 1)</code>의 값은?",
+    "choices": [
+      "7/4",
+      "0",
+      "5/4",
+      "12/5"
+    ],
+    "answer": 0,
+    "okMsg": "최고차항 계수비 7/4 = 7/4입니다.",
+    "explanationHtml": "최고차항 계수비 7/4 = 7/4입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> 2 dz dy dx</code>의 값은?",
+    "choices": [
+      "2",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "직육면체 부피 2×1×1에 상수 2를 곱하면 4입니다.",
+    "explanationHtml": "직육면체 부피 2×1×1에 상수 2를 곱하면 4입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>2</sup> 2 dz dy dx</code>의 값은?",
+    "choices": [
+      "14",
+      "6",
+      "12",
+      "24"
+    ],
+    "answer": 2,
+    "okMsg": "직육면체 부피 1×3×2에 상수 2를 곱하면 12입니다.",
+    "explanationHtml": "직육면체 부피 1×3×2에 상수 2를 곱하면 12입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>3</sup> 2 dz dy dx</code>의 값은?",
+    "choices": [
+      "5",
+      "8",
+      "6",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "직육면체 부피 1×1×3에 상수 2를 곱하면 6입니다.",
+    "explanationHtml": "직육면체 부피 1×1×3에 상수 2를 곱하면 6입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>2</sup> ∫<sub>0</sub><sup>2</sup> 2 dz dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "18",
+      "16",
+      "8"
+    ],
+    "answer": 2,
+    "okMsg": "직육면체 부피 2×2×2에 상수 2를 곱하면 16입니다.",
+    "explanationHtml": "직육면체 부피 2×2×2에 상수 2를 곱하면 16입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>3</sup> ∫<sub>0</sub><sup>1</sup> 2 dz dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "5",
+      "3",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "직육면체 부피 1×3×1에 상수 2를 곱하면 6입니다.",
+    "explanationHtml": "직육면체 부피 1×3×1에 상수 2를 곱하면 6입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "이차식 <code>x² + 7x + 12</code>를 인수분해하면?",
+    "choices": [
+      "(x - 4)(x - 3)",
+      "(x + 4)(x - 3)",
+      "(x + 7)(x + 1)",
+      "(x + 4)(x + 3)"
+    ],
+    "answer": 3,
+    "okMsg": "합 7, 곱 12인 두 수는 4, 3입니다.",
+    "explanationHtml": "합 7, 곱 12인 두 수는 4, 3입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼각형 영역 이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>x</sup> 6y dy dx</code>의 값은?",
+    "choices": [
+      "6",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 적분 [31y²]_0^x = 3x², 바깥 적분 [1x³]_0^1 = 1입니다.",
+    "explanationHtml": "안쪽 적분 [31y²]_0^x = 3x², 바깥 적분 [1x³]_0^1 = 1입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼각형 영역 이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>x</sup> 12y dy dx</code>의 값은?",
+    "choices": [
+      "12",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 적분 [32y²]_0^x = 6x², 바깥 적분 [2x³]_0^1 = 2입니다.",
+    "explanationHtml": "안쪽 적분 [32y²]_0^x = 6x², 바깥 적분 [2x³]_0^1 = 2입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "삼각형 영역 이중적분 <code>∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>x</sup> 18y dy dx</code>의 값은?",
+    "choices": [
+      "18",
+      "6",
+      "9",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "안쪽 적분 [33y²]_0^x = 9x², 바깥 적분 [3x³]_0^1 = 3입니다.",
+    "explanationHtml": "안쪽 적분 [33y²]_0^x = 9x², 바깥 적분 [3x³]_0^1 = 3입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "직사각형 영역 <code>[0,8] × [0,12]</code>에서 이중적분 <code>∬ 8 dA</code>의 값은?",
+    "choices": [
+      "776",
+      "96",
+      "160",
+      "768"
+    ],
+    "answer": 3,
+    "okMsg": "상수 높이 8 × 밑넓이(8×12) = 768입니다.",
+    "explanationHtml": "상수 높이 8 × 밑넓이(8×12) = 768입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "합성함수 <code>f(x) = (2x + 6)²</code>의 미분계수 <code>f'(7)</code>는?",
+    "choices": [
+      "81",
+      "80",
+      "40",
+      "82"
+    ],
+    "answer": 1,
+    "okMsg": "연쇄법칙 2(2x+6)·2에 x=7 대입 → 80입니다.",
+    "explanationHtml": "연쇄법칙 2(2x+6)·2에 x=7 대입 → 80입니다."
+  },
+  {
+    "source": "EP.36 상",
+    "stemHtml": "합성함수 <code>f(x) = (6x + 7)²</code>의 미분계수 <code>f'(3)</code>는?",
+    "choices": [
+      "150",
+      "50",
+      "306",
+      "300"
+    ],
+    "answer": 3,
+    "okMsg": "연쇄법칙 2(6x+7)·6에 x=3 대입 → 300입니다.",
+    "explanationHtml": "연쇄법칙 2(6x+7)·6에 x=3 대입 → 300입니다."
   }
 ];
   </script>

@@ -69,7 +69,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제19화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -207,6 +207,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "측정 자체에 본질적으로 섞여 있는 무작위 잡음 σ²(Irreducible Error)는 어떤 모델로도 제거할 수 없습니다!",
     "explanationHtml": "이 잡음까지 억지로 0으로 맞추려 들 때 과적합이 발생합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 50개",
+      "학습 50개, 검증 450개",
+      "학습 450개, 검증 50개",
+      "학습 250개, 검증 250개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(50개), 나머지 9폴드(450개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/10 = 50</code>개이며 나머지 <code>450</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 200</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 100개, 검증 100개",
+      "학습 200개, 검증 40개",
+      "학습 160개, 검증 40개",
+      "학습 40개, 검증 160개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(40개), 나머지 4폴드(160개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>200/5 = 40</code>개이며 나머지 <code>160</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 250개, 검증 750개",
+      "학습 500개, 검증 500개",
+      "학습 1000개, 검증 250개",
+      "학습 750개, 검증 250개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(250개), 나머지 3폴드(750개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/4 = 250</code>개이며 나머지 <code>750</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 200</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 200개, 검증 50개",
+      "학습 150개, 검증 50개",
+      "학습 100개, 검증 100개",
+      "학습 50개, 검증 150개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(50개), 나머지 3폴드(150개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>200/4 = 50</code>개이며 나머지 <code>150</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 500개",
+      "학습 100개, 검증 900개",
+      "학습 1000개, 검증 100개",
+      "학습 900개, 검증 100개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(100개), 나머지 9폴드(900개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/10 = 100</code>개이며 나머지 <code>900</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 300</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 150개, 검증 150개",
+      "학습 60개, 검증 240개",
+      "학습 300개, 검증 60개",
+      "학습 240개, 검증 60개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(60개), 나머지 4폴드(240개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>300/5 = 60</code>개이며 나머지 <code>240</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 100</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 100개, 검증 20개",
+      "학습 80개, 검증 20개",
+      "학습 50개, 검증 50개",
+      "학습 20개, 검증 80개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(20개), 나머지 4폴드(80개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>100/5 = 20</code>개이며 나머지 <code>80</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 100</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 75개, 검증 25개",
+      "학습 50개, 검증 50개",
+      "학습 25개, 검증 75개",
+      "학습 100개, 검증 25개"
+    ],
+    "answer": 0,
+    "okMsg": "검증 1폴드(25개), 나머지 3폴드(75개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>100/4 = 25</code>개이며 나머지 <code>75</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 500개, 검증 125개",
+      "학습 375개, 검증 125개",
+      "학습 250개, 검증 250개",
+      "학습 125개, 검증 375개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(125개), 나머지 3폴드(375개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/4 = 125</code>개이며 나머지 <code>375</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 120개, 검증 480개",
+      "학습 600개, 검증 120개",
+      "학습 300개, 검증 300개",
+      "학습 480개, 검증 120개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(120개), 나머지 4폴드(480개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/5 = 120</code>개이며 나머지 <code>480</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 500</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 250개, 검증 250개",
+      "학습 400개, 검증 100개",
+      "학습 500개, 검증 100개",
+      "학습 100개, 검증 400개"
+    ],
+    "answer": 1,
+    "okMsg": "검증 1폴드(100개), 나머지 4폴드(400개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>500/5 = 100</code>개이며 나머지 <code>400</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 1000</code>개로 <code>5</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 200개, 검증 800개",
+      "학습 500개, 검증 500개",
+      "학습 1000개, 검증 200개",
+      "학습 800개, 검증 200개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(200개), 나머지 4폴드(800개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>1000/5 = 200</code>개이며 나머지 <code>800</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 300개, 검증 300개",
+      "학습 150개, 검증 450개",
+      "학습 450개, 검증 150개",
+      "학습 600개, 검증 150개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(150개), 나머지 3폴드(450개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/4 = 150</code>개이며 나머지 <code>450</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 300</code>개로 <code>4</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 75개, 검증 225개",
+      "학습 150개, 검증 150개",
+      "학습 300개, 검증 75개",
+      "학습 225개, 검증 75개"
+    ],
+    "answer": 3,
+    "okMsg": "검증 1폴드(75개), 나머지 3폴드(225개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>300/4 = 75</code>개이며 나머지 <code>225</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "전체 데이터 <code>N = 600</code>개로 <code>10</code>-겹 교차검증(K-Fold CV)을 수행할 때, 매 폴드마다 사용되는 <strong>학습 데이터</strong>와 <strong>검증 데이터</strong> 개수는?",
+    "choices": [
+      "학습 60개, 검증 540개",
+      "학습 600개, 검증 60개",
+      "학습 540개, 검증 60개",
+      "학습 300개, 검증 300개"
+    ],
+    "answer": 2,
+    "okMsg": "검증 1폴드(60개), 나머지 9폴드(540개)가 학습용!",
+    "explanationHtml": "각 폴드 크기는 <code>600/10 = 60</code>개이며 나머지 <code>540</code>개로 학습합니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 5</code>, 분산 <code>Var = 11</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "37",
+      "42",
+      "17",
+      "36"
+    ],
+    "answer": 0,
+    "okMsg": "5² + 11 + 1 = 37!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 25 + 11 + 1 = 37</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 1</code>, 분산 <code>Var = 8</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "10",
+      "11",
+      "9",
+      "66"
+    ],
+    "answer": 0,
+    "okMsg": "1² + 8 + 1 = 10!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 1 + 8 + 1 = 10</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 3</code>, 분산 <code>Var = 7</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "20",
+      "11",
+      "16",
+      "17"
+    ],
+    "answer": 3,
+    "okMsg": "3² + 7 + 1 = 17!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 9 + 7 + 1 = 17</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 2</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "18",
+      "23",
+      "7",
+      "19"
+    ],
+    "answer": 3,
+    "okMsg": "4² + 2 + 1 = 19!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 2 + 1 = 19</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 2</code>, 분산 <code>Var = 7</code>, 불가피한 잡음 분산 <code>σ² = 3</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "16",
+      "14",
+      "12",
+      "11"
+    ],
+    "answer": 1,
+    "okMsg": "2² + 7 + 3 = 14!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 4 + 7 + 3 = 14</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 2</code>, 분산 <code>Var = 6</code>, 불가피한 잡음 분산 <code>σ² = 5</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "10",
+      "15",
+      "13",
+      "17"
+    ],
+    "answer": 1,
+    "okMsg": "2² + 6 + 5 = 15!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 4 + 6 + 5 = 15</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 3</code>, 분산 <code>Var = 8</code>, 불가피한 잡음 분산 <code>σ² = 1</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "17",
+      "18",
+      "12",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "3² + 8 + 1 = 18!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 9 + 8 + 1 = 18</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 10</code>, 불가피한 잡음 분산 <code>σ² = 5</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "31",
+      "35",
+      "26",
+      "19"
+    ],
+    "answer": 0,
+    "okMsg": "4² + 10 + 5 = 31!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 10 + 5 = 31</code>입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "어떤 회귀 모델의 편향 <code>Bias = 4</code>, 분산 <code>Var = 9</code>, 불가피한 잡음 분산 <code>σ² = 3</code>일 때 기대 제곱오차(<code>Bias² + Var + σ²</code>)는?",
+    "choices": [
+      "25",
+      "16",
+      "32",
+      "28"
+    ],
+    "answer": 3,
+    "okMsg": "4² + 9 + 3 = 28!",
+    "explanationHtml": "편향-분산 분해 공식 <code>Bias² + Var + σ² = 16 + 9 + 3 = 28</code>입니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 80</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "81회",
+      "80회",
+      "10회",
+      "79회"
+    ],
+    "answer": 1,
+    "okMsg": "K = N인 교차검증이므로 총 80번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>79</code>개로 학습하는 과정을 <code>80</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 89</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "89회",
+      "90회",
+      "88회",
+      "10회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 89번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>88</code>개로 학습하는 과정을 <code>89</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 45</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "45회",
+      "46회",
+      "44회",
+      "10회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 45번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>44</code>개로 학습하는 과정을 <code>45</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 44</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "43회",
+      "45회",
+      "44회",
+      "10회"
+    ],
+    "answer": 2,
+    "okMsg": "K = N인 교차검증이므로 총 44번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>43</code>개로 학습하는 과정을 <code>44</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 86</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "87회",
+      "10회",
+      "85회",
+      "86회"
+    ],
+    "answer": 3,
+    "okMsg": "K = N인 교차검증이므로 총 86번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>85</code>개로 학습하는 과정을 <code>86</code>회 반복합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "데이터가 <code>N = 113</code>개일 때 Leave-One-Out 교차검증(LOO-CV)을 완료하기 위해 모델을 처음부터 학습해야 하는 총 횟수는?",
+    "choices": [
+      "113회",
+      "114회",
+      "10회",
+      "112회"
+    ],
+    "answer": 0,
+    "okMsg": "K = N인 교차검증이므로 총 113번 학습합니다!",
+    "explanationHtml": "매번 샘플 1개만 검증용으로 빼고 나머지 <code>112</code>개로 학습하는 과정을 <code>113</code>회 반복합니다."
   }
 ];
   </script>

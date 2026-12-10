@@ -87,7 +87,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제3화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -220,11 +220,271 @@ window.QUIZ_POOL = [
       "(B)는 변조가 이미 자동 복구되어 현재는 안전함을 보장하기 때문이다",
       "(B)는 변조 주체(by ~)와 현재까지 변조 상태가 지속됨을 함께 명시하기 때문이다",
       "(B)는 수동태가 아닌 능동태로 쓰여 문장 길이가 훨씬 간결하기 때문이다",
-      "(A)는 과거 시점을 알 수 없지만 (B)는 미래의 예정된 패치를 설명하기 때문이다"
+      "(A)는 과거 시점을 알 수 없지만 (B)는 미래의 예정된 패치를 설명하기 때문이고 잘못 해석하는 경우다"
     ],
     "answer": 1,
     "okMsg": "현재완료 수동태(has been altered)로 현재 지속 상태를, by an external proxy로 행위자까지 특정했기 때문입니다!",
     "explanationHtml": "(A)는 과거 사건 기록만 남기지만, (B)는 <code>has been altered</code>(지금도 변조 상태)와 <code>by an external proxy</code>(행위자 명시)를 동시에 전달합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "수동태 문장 <code>The buffer is flushed every 10 seconds.</code>의 해석은?",
+    "choices": [
+      "버퍼는 10초 뒤에 새로 생성된다",
+      "버퍼가 10초마다 서버를 종료한다",
+      "버퍼가 10초 동안 잠긴다",
+      "버퍼는 10초마다 비워진다"
+    ],
+    "answer": 3,
+    "okMsg": "현재 수동태(is flushed)는 상시 반복 동작입니다.",
+    "explanationHtml": "현재 수동태(is flushed)는 상시 반복 동작입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "수동태 문장 <code>The key was revoked by the admin.</code>에서 실제 행위자는?",
+    "choices": [
+      "was revoked",
+      "the key",
+      "the admin",
+      "by"
+    ],
+    "answer": 2,
+    "okMsg": "수동태 행위자는 by 뒤에 옵니다.",
+    "explanationHtml": "수동태 행위자는 by 뒤에 옵니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 중 조동사 수동태(<code>조동사 + be + p.p.</code>)로 올바른 형태는?",
+    "choices": [
+      "Tokens must be verify on every request.",
+      "Tokens must verified.",
+      "Tokens must be verified.",
+      "Tokens must verifying."
+    ],
+    "answer": 2,
+    "okMsg": "조동사 뒤 수동태는 반드시 be + p.p.입니다.",
+    "explanationHtml": "조동사 뒤 수동태는 반드시 be + p.p.입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>The schema has been updated.</code>의 정확한 시제·태는?",
+    "choices": [
+      "현재완료 수동태 (갱신되어 지금도 그 상태)",
+      "단순 과거 능동태",
+      "미래 진행 능동태",
+      "현재 단순 능동태"
+    ],
+    "answer": 0,
+    "okMsg": "has been + p.p.가 현재완료 수동태입니다.",
+    "explanationHtml": "has been + p.p.가 현재완료 수동태입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 중 <strong>능동태</strong> 문장은?",
+    "choices": [
+      "The header is modified.",
+      "The header has been modified by default.",
+      "The header was modified.",
+      "The proxy modified the header."
+    ],
+    "answer": 3,
+    "okMsg": "be동사 없이 주어(The proxy)가 직접 동작하는 능동태입니다.",
+    "explanationHtml": "be동사 없이 주어(The proxy)가 직접 동작하는 능동태입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>Raw passwords should not be stored in logs.</code>의 해석은?",
+    "choices": [
+      "일반적으로 원본 비밀번호를 반드시 로그에 저장해야 한다",
+      "원본 비밀번호는 로그에 저장되지 않는 것이 권장된다",
+      "원본 비밀번호가 이미 로그에서 복구되었다",
+      "로그가 비밀번호를 자동으로 암호화한다"
+    ],
+    "answer": 1,
+    "okMsg": "should not be + p.p.는 비권장 수동태입니다.",
+    "explanationHtml": "should not be + p.p.는 비권장 수동태입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>The connection was dropped due to timeout.</code>에서 <code>by ~</code>가 생략된 이유는?",
+    "choices": [
+      "영어 문법상 timeout 앞에는 by를 못 쓰기 때문이다",
+      "과거시제에서는 by를 절대 쓸 수 없기 때문이다",
+      "연결이 스스로 자신을 끊은 능동태이기 때문이다",
+      "행위자보다 연결이 끊긴 사건 자체가 중요하기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "기술 로그는 행위자보다 처리 대상을 강조합니다.",
+    "explanationHtml": "기술 로그는 행위자보다 처리 대상을 강조합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>All inputs are sanitized before parsing.</code>의 해석은?",
+    "choices": [
+      "모든 입력은 파싱 전에 정화(살균)된다",
+      "파싱이 끝난 뒤 입력이 삭제된다",
+      "실무 문서 기준 입력 중 일부만 선택적으로 무시된다",
+      "모든 입력이 파서를 직접 수정한다"
+    ],
+    "answer": 0,
+    "okMsg": "are sanitized는 현재 수동태 규칙입니다.",
+    "explanationHtml": "are sanitized는 현재 수동태 규칙입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>The memory can be freed manually.</code>의 해석은?",
+    "choices": [
+      "메모리가 자동으로 두 배 확장된다",
+      "메모리는 절대 해제할 수 없다",
+      "메모리는 수동으로 해제될 수 있다",
+      "메모리가 부팅 시 강제로 잠긴다"
+    ],
+    "answer": 2,
+    "okMsg": "can be + p.p.는 가능 수동태입니다.",
+    "explanationHtml": "can be + p.p.는 가능 수동태입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<code>The packet was intercepted by a relay.</code>의 능동태 전환은?",
+    "choices": [
+      "The packet is intercepting a relay.",
+      "A relay was intercepted the packet.",
+      "The packet intercepted a relay.",
+      "A relay intercepted the packet."
+    ],
+    "answer": 3,
+    "okMsg": "by 뒤의 행위자(A relay)를 주어로 세우면 능동태가 됩니다.",
+    "explanationHtml": "by 뒤의 행위자(A relay)를 주어로 세우면 능동태가 됩니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "능동태 <code>The gateway rejects invalid tokens.</code>를 수동태로 바꾼 것은?",
+    "choices": [
+      "Invalid tokens rejected the gateway.",
+      "Invalid tokens is rejected by the gateway by default.",
+      "Invalid tokens are rejected by the gateway.",
+      "Invalid tokens are rejecting the gateway."
+    ],
+    "answer": 2,
+    "okMsg": "복수 주어(Invalid tokens) + 현재시제이므로 are rejected가 맞습니다.",
+    "explanationHtml": "복수 주어(Invalid tokens) + 현재시제이므로 are rejected가 맞습니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 중 수동태 문법이 <strong>올바른 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>The file was encrypted.</code><br>ㄴ. <code>The file encrypted yesterday.</code><br>ㄷ. <code>The cache has been cleared.</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "사물 주어에 타동사 encrypt를 쓸 때는 was encrypted처럼 수동태가 필요합니다.",
+    "explanationHtml": "사물 주어에 타동사 encrypt를 쓸 때는 was encrypted처럼 수동태가 필요합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "<code>The audit log was altered.</code> vs <code>The audit log has been altered.</code>의 차이는?",
+    "choices": [
+      "전자는 미래 예고, 후자는 과거 완료다",
+      "두 문장은 시제와 뉘앙스가 완전히 같다",
+      "전자는 능동태, 후자는 수동태다",
+      "전자는 과거 사건 기록, 후자는 지금도 변조된 상태임을 강조한다"
+    ],
+    "answer": 3,
+    "okMsg": "현재완료 수동태(has been p.p.)는 현재까지 유지되는 상태를 강조합니다.",
+    "explanationHtml": "현재완료 수동태(has been p.p.)는 현재까지 유지되는 상태를 강조합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "빈칸에 알맞은 형태는?<br><blockquote><code>Sensitive fields must not ___ in error messages.</code></blockquote>",
+    "choices": [
+      "exposed",
+      "to expose by default",
+      "exposing",
+      "be exposed"
+    ],
+    "answer": 3,
+    "okMsg": "조동사 must not 뒤 수동태는 be + p.p.입니다.",
+    "explanationHtml": "조동사 must not 뒤 수동태는 be + p.p.입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 문장 <code>The job was aborted by the scheduler.</code>에서 동작을 당한 대상과 행위자는?",
+    "choices": [
+      "대상: The job / 행위자: 없음",
+      "대상: the scheduler / 행위자: The job",
+      "대상: The job / 행위자: the scheduler",
+      "대상: aborted / 행위자: The job"
+    ],
+    "answer": 2,
+    "okMsg": "주어가 대상, by 뒤가 행위자입니다.",
+    "explanationHtml": "주어가 대상, by 뒤가 행위자입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "기술 문서에서 <code>The port is bound at startup.</code>의 <code>bound</code> 원형과 뜻은?",
+    "choices": [
+      "bind — 포트가 시작 시 묶인다(할당된다)",
+      "실무 문서 기준 break — 포트가 시작 시 깨진다",
+      "bounce — 포트가 튕겨 나간다",
+      "build — 포트가 새로 빌드된다"
+    ],
+    "answer": 0,
+    "okMsg": "bind의 과거분사가 bound입니다.",
+    "explanationHtml": "bind의 과거분사가 bound입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>All temporary files should deleted after the build finishes.</code></blockquote>",
+    "choices": [
+      "should deleted를 should be deleted로 고친다",
+      "All temporary files를 단수로 바꾼다 by default",
+      "finishes를 finished로 고친다",
+      "after를 by로 고친다"
+    ],
+    "answer": 0,
+    "okMsg": "조동사 뒤 수동태에는 반드시 be가 필요합니다.",
+    "explanationHtml": "조동사 뒤 수동태에는 반드시 be가 필요합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>The session token has altered by an unknown proxy since midnight.</code></blockquote>",
+    "choices": [
+      "since를 for로 고쳐 기간을 나타낸다",
+      "has altered를 has been altered로 고쳐 수동태를 맞춘다",
+      "by를 with로 고쳐 도구를 나타낸다",
+      "altered를 altering으로 고친다"
+    ],
+    "answer": 1,
+    "okMsg": "토큰이 변조를 당하고 뒤에 by 행위자가 있으므로 has been altered여야 합니다.",
+    "explanationHtml": "토큰이 변조를 당하고 뒤에 by 행위자가 있으므로 has been altered여야 합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 감사 보고서 문장이 <strong>책임 소재를 특정할 수 있는 이유</strong>는?<br><blockquote><code>The whitelist rule was overwritten by service-account-04 at 03:12.</code></blockquote>",
+    "choices": [
+      "행위자를 의도적으로 생략했기 때문이다",
+      "by 뒤에 행위자(service-account-04)와 시각이 명시되어 있기 때문이다",
+      "수동태 대신 능동태로 쓰였기 때문이다",
+      "현재완료 시제로 미래 동작을 예고했기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "by service-account-04로 행위자를 명시했습니다.",
+    "explanationHtml": "by service-account-04로 행위자를 명시했습니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server closed the socket.</code><br>(B) <code>The socket was closed.</code></blockquote>",
+    "choices": [
+      "(A)는 클라이언트가 닫았음을, (B)는 서버가 닫았음을 뜻한다",
+      "(A)는 미래 예고, (B)는 상시 규칙이다",
+      "(A)는 서버가 닫았음을 명시하고, (B)는 누가 닫았는지 밝히지 않은 채 닫힌 사실만 알린다",
+      "(A)는 아직 열려 있고, (B)는 닫혀 있다"
+    ],
+    "answer": 2,
+    "okMsg": "능동태는 행위자를 밝히고, by 없는 수동태는 결과 사실만 기술합니다.",
+    "explanationHtml": "능동태는 행위자를 밝히고, by 없는 수동태는 결과 사실만 기술합니다."
   }
 ];
   </script>

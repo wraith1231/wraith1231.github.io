@@ -102,7 +102,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -252,6 +252,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "T·S는 확대(2배) 후 평행이동(+3, -1)이므로 [[2, 0, 3], [0, 1, -1], [0, 0, 1]]!",
     "explanationHtml": "<code>T = [[1, 0, 3], [0, 1, -1], [0, 0, 1]]</code>과 <code>S = [[2, 0, 0], [0, 1, 0], [0, 0, 1]]</code>을 곱하면 <code>[[2, 0, 3], [0, 1, -1], [0, 0, 1]]</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(8, 8)</code>를 동차좌표 <code>(8, 8, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=6, t_y=0)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(14, 8)",
+      "(2, 8)",
+      "(8, 14)",
+      "(48, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (14, 8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(14, 8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-2, -1)</code>를 동차좌표 <code>(-2, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=4, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-8, 2)",
+      "(2, -3)",
+      "(-4, 3)",
+      "(-6, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (2, -3)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, -3, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -6)</code>를 동차좌표 <code>(-1, -6, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-2, -4)",
+      "(0, -8)",
+      "(1, -12)",
+      "(1, -7)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -4)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -4, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-6, 2)</code>를 동차좌표 <code>(-6, 2, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=0)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-1, 2)",
+      "(-6, -3)",
+      "(-11, 2)",
+      "(30, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (-11, 2)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-11, 2, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, 6)</code>를 동차좌표 <code>(7, 6, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=3)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(12, 3)",
+      "(2, 9)",
+      "(10, 1)",
+      "(-35, 18)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (2, 9)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, 9, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -5)</code>를 동차좌표 <code>(-1, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-3, -6)",
+      "(-2, -7)",
+      "(0, -3)",
+      "(1, 10)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -7)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -7, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-2, -1)</code>를 동차좌표 <code>(-2, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=2, t_y=5)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-4, -5)",
+      "(0, 4)",
+      "(3, 1)",
+      "(-4, -6)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (0, 4)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(0, 4, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, -2)</code>를 동차좌표 <code>(7, -2, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-3, t_y=-1)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(10, -1)",
+      "(6, -5)",
+      "(-21, 2)",
+      "(4, -3)"
+    ],
+    "answer": 3,
+    "okMsg": "동차좌표 평행이동 결과 (4, -3)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(4, -3, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(7, -5)</code>를 동차좌표 <code>(7, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=3, t_y=-2)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(21, 10)",
+      "(4, -3)",
+      "(10, -7)",
+      "(5, -2)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (10, -7)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(10, -7, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(8, -5)</code>를 동차좌표 <code>(8, -5, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=0, t_y=-3)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(0, 15)",
+      "(8, -2)",
+      "(8, -8)",
+      "(5, -5)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (8, -8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(8, -8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(5, 3)</code>를 동차좌표 <code>(5, 3, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-5, t_y=6)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(10, -3)",
+      "(0, 9)",
+      "(-25, 18)",
+      "(11, -2)"
+    ],
+    "answer": 1,
+    "okMsg": "동차좌표 평행이동 결과 (0, 9)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(0, 9, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-1, -1)</code>를 동차좌표 <code>(-1, -1, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-1)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-2, -2)",
+      "(1, 1)",
+      "(-1, -2)",
+      "(0, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (-2, -2)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-2, -2, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-5, 7)</code>를 동차좌표 <code>(-5, 7, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=6)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(1, 6)",
+      "(-4, 1)",
+      "(5, 42)",
+      "(-6, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "동차좌표 평행이동 결과 (-6, 13)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-6, 13, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(3, -4)</code>를 동차좌표 <code>(3, -4, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-1, t_y=-4)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(2, -8)",
+      "(-1, -5)",
+      "(4, 0)",
+      "(-3, 16)"
+    ],
+    "answer": 0,
+    "okMsg": "동차좌표 평행이동 결과 (2, -8)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(2, -8, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "2D 점 <code>(-5, 8)</code>를 동차좌표 <code>(-5, 8, 1)ᵀ</code>로 표현하고 평행이동 <code>(t_x=-2, t_y=4)</code> 행렬을 곱한 결과의 (x', y')는?",
+    "choices": [
+      "(-1, 6)",
+      "(10, 32)",
+      "(-7, 12)",
+      "(-3, 4)"
+    ],
+    "answer": 2,
+    "okMsg": "동차좌표 평행이동 결과 (-7, 12)!",
+    "explanationHtml": "3×3 동차 평행이동 행렬을 곱하면 <code>(-7, 12, 1)ᵀ</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 1)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(4, -1)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(11, 3)",
+      "(10, 2)",
+      "(10, 3)",
+      "(18, 0)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (6, 4) 후 평행이동 → (10, 3)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(10, 3)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(3, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(-1, 3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(5, 9)",
+      "(4, 12)",
+      "(6, 9)",
+      "(5, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "스케일링 (6, 6) 후 평행이동 → (5, 9)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(5, 9)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(5, 4)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(3, 3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(14, 11)",
+      "(13, 11)",
+      "(13, 10)",
+      "(16, 14)"
+    ],
+    "answer": 1,
+    "okMsg": "스케일링 (10, 8) 후 평행이동 → (13, 11)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(13, 11)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(1, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(-4, 2)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(-6, 10)",
+      "(-2, 7)",
+      "(-1, 8)",
+      "(-2, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "스케일링 (2, 6) 후 평행이동 → (-2, 8)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(-2, 8)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 5)</code>를 <code>(4, 3)</code>배 스케일링한 뒤 <code>(1, -2)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(10, 13)",
+      "(12, 9)",
+      "(9, 12)",
+      "(9, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "스케일링 (8, 15) 후 평행이동 → (9, 13)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(9, 13)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 4)</code>를 <code>(4, 4)</code>배 스케일링한 뒤 <code>(5, 0)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(28, 16)",
+      "(13, 15)",
+      "(13, 16)",
+      "(14, 16)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (8, 16) 후 평행이동 → (13, 16)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(13, 16)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(2, 3)</code>를 <code>(2, 2)</code>배 스케일링한 뒤 <code>(0, -3)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(5, 3)",
+      "(4, 3)",
+      "(4, 2)",
+      "(4, 0)"
+    ],
+    "answer": 1,
+    "okMsg": "스케일링 (4, 6) 후 평행이동 → (4, 3)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(4, 3)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(5, 4)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(-1, 4)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(15, 20)",
+      "(12, 32)",
+      "(14, 20)",
+      "(14, 19)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (15, 16) 후 평행이동 → (14, 20)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(14, 20)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "점 <code>(4, 4)</code>를 <code>(3, 4)</code>배 스케일링한 뒤 <code>(-1, 4)</code>만큼 평행이동(<code>T·S·p</code>)한 좌표는?",
+    "choices": [
+      "(12, 20)",
+      "(9, 32)",
+      "(11, 20)",
+      "(11, 19)"
+    ],
+    "answer": 2,
+    "okMsg": "스케일링 (12, 16) 후 평행이동 → (11, 20)!",
+    "explanationHtml": "오른쪽의 <code>S</code>가 먼저 적용된 뒤 <code>T</code>가 더해져 <code>(11, 20)</code>가 됩니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 3</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(9, 3, 3)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(27, 3)",
+      "(27, 9)",
+      "(3, 1)",
+      "(9, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "(3×9/3, 3×3/3) = (9, 3)!",
+    "explanationHtml": "깊이 <code>z = 3</code>로 나누어 원근감을 반영하면 <code>(9, 3)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(6, -3, 3)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(12, -2)",
+      "(12, -6)",
+      "(4, -2)",
+      "(2, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "(2×6/3, 2×-3/3) = (4, -2)!",
+    "explanationHtml": "깊이 <code>z = 3</code>로 나누어 원근감을 반영하면 <code>(4, -2)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(0, 12, 4)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(0, 6)",
+      "(0, 24)",
+      "(0, 3)",
+      "(6, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×0/4, 2×12/4) = (0, 6)!",
+    "explanationHtml": "깊이 <code>z = 4</code>로 나누어 원근감을 반영하면 <code>(0, 6)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(6, -18, 6)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(1, -3)",
+      "(2, -6)",
+      "(12, -6)",
+      "(12, -36)"
+    ],
+    "answer": 1,
+    "okMsg": "(2×6/6, 2×-18/6) = (2, -6)!",
+    "explanationHtml": "깊이 <code>z = 6</code>로 나누어 원근감을 반영하면 <code>(2, -6)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 3</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(2, 6, 2)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(3, 9)",
+      "(1, 3)",
+      "(6, 18)",
+      "(6, 9)"
+    ],
+    "answer": 0,
+    "okMsg": "(3×2/2, 3×6/2) = (3, 9)!",
+    "explanationHtml": "깊이 <code>z = 2</code>로 나누어 원근감을 반영하면 <code>(3, 9)</code>입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "초점거리 <code>f = 2</code>인 원근 투영 <code>(x, y, z) → (fx/z, fy/z)</code>으로 3D 점 <code>(0, 18, 6)</code>를 투영한 2D 좌표는?",
+    "choices": [
+      "(0, 6)",
+      "(0, 36)",
+      "(6, 0)",
+      "(0, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "(2×0/6, 2×18/6) = (0, 6)!",
+    "explanationHtml": "깊이 <code>z = 6</code>로 나누어 원근감을 반영하면 <code>(0, 6)</code>입니다."
   }
 ];
   </script>

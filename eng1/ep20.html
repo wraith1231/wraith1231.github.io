@@ -87,7 +87,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제20화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -103,7 +103,7 @@ window.QUIZ_POOL = [
       "치명적 보안 버그이므로 즉시 배포를 차단하라",
       "사소한 스타일·변수명 제안이며 머지를 막지 않는다",
       "테스트가 실패했으므로 PR을 완전히 삭제하라",
-      "네트워크 지연이 발생했으므로 서버를 재부팅하라"
+      "네트워크 지연이 발생했으므로 서버를 재부팅하라 — 문맥상 부적절한 선택"
     ],
     "answer": 1,
     "okMsg": "Nit(nitpick)은 사소한 개선 제안으로, 꼭 고치지 않아도 승인을 막지 않는다는 배려의 라벨입니다!",
@@ -153,7 +153,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 중 정중한 코드 리뷰 제안 표현과 거리가 <strong>먼</strong> 것은?",
     "choices": [
       "Could we simplify this loop?",
-      "What do you think about using a map here?",
+      "What do you think about using a map here? (not applicable here)",
       "Would it make sense to add a retry limit?",
       "Why on earth did you write such terrible code?"
     ],
@@ -225,6 +225,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "비밀번호 유출 같은 치명적 보안 결함에는 단호히 Blocking:을 붙이되, 표현은 Could we avoid ~로 정중하고 명확하게 이유를 밝힙니다!",
     "explanationHtml": "보안 결함에 <code>Nit/Optional</code>을 붙이면 위험하고, 3번은 인격 공격입니다. 2번이 단호한 라벨(<code>Blocking</code>)과 정중한 해결 제안을 모두 갖춘 모범 답안입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "사소한 오타·스타일 제안에 붙이는 라벨은?",
+    "choices": [
+      "Critical:",
+      "Must fix:",
+      "Nit:",
+      "Blocking:"
+    ],
+    "answer": 2,
+    "okMsg": "Nit(nitpick) = 사소한 제안입니다.",
+    "explanationHtml": "Nit(nitpick) = 사소한 제안입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "머지 전에 꼭 고쳐야 하는 치명적 결함 라벨은?",
+    "choices": [
+      "FYI:",
+      "Nit:",
+      "Optional:",
+      "Blocking:"
+    ],
+    "answer": 3,
+    "okMsg": "Blocking: = 머지 차단 필수 수정입니다.",
+    "explanationHtml": "Blocking: = 머지 차단 필수 수정입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "비난이 아닌 단순 의문·배경 확인 라벨은?",
+    "choices": [
+      "Blocking:",
+      "Reject:",
+      "Question:",
+      "Error:"
+    ],
+    "answer": 2,
+    "okMsg": "Question: = 의도·맥락 질문입니다.",
+    "explanationHtml": "Question: = 의도·맥락 질문입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "지금 안 고치고 넘어가도 승인 가능하다는 라벨은?",
+    "choices": [
+      "Non-blocking:",
+      "Blocking: in production",
+      "Critical:",
+      "Must fix:"
+    ],
+    "answer": 0,
+    "okMsg": "Non-blocking = 비차단 제안입니다.",
+    "explanationHtml": "Non-blocking = 비차단 제안입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "<code>Could we rename x to count?</code>에서 <code>we</code>를 쓰는 이유는?",
+    "choices": [
+      "사람이 아닌 ‘우리 코드’를 함께 개선하는 협업 톤을 만들기 위해",
+      "영어 문법상 you가 틀려서",
+      "수동태를 만들기 위해",
+      "혼자 일하는 팀이기 때문에"
+    ],
+    "answer": 0,
+    "okMsg": "we는 방어 심리를 줄이는 협업 주어입니다.",
+    "explanationHtml": "we는 방어 심리를 줄이는 협업 주어입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "<code>What do you think about using a Set here?</code>의 뜻은?",
+    "choices": [
+      "여기에 Set을 쓰는 건 어떻게 생각하세요?",
+      "일반적으로 당장 Set으로 바꾸지 않으면 거절하겠다",
+      "Set을 쓰면 안 된다",
+      "Set이 무엇인지 설명하라"
+    ],
+    "answer": 0,
+    "okMsg": "상대 의견을 존중하는 부드러운 제안입니다.",
+    "explanationHtml": "상대 의견을 존중하는 부드러운 제안입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "<code>Would it make sense to cache this?</code>의 뜻은?",
+    "choices": [
+      "캐시를 당장 삭제하라",
+      "캐시는 말이 안 된다",
+      "표준 스펙상 캐시가 이미 고장 났다",
+      "이것을 캐시하는 게 타당할까요?"
+    ],
+    "answer": 3,
+    "okMsg": "논리적 타당성을 정중히 묻는 패턴입니다.",
+    "explanationHtml": "논리적 타당성을 정중히 묻는 패턴입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "<code>Is it possible that user could be null?</code>의 뜻은?",
+    "choices": [
+      "null 체크를 삭제하라",
+      "user는 절대 null이 아니다",
+      "여기서 user가 null이 될 가능성은 없을까요?",
+      "user를 null로 바꿔라"
+    ],
+    "answer": 2,
+    "okMsg": "엣지 케이스를 질문형으로 부드럽게 짚습니다.",
+    "explanationHtml": "엣지 케이스를 질문형으로 부드럽게 짚습니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "<code>Suggestion:</code> 라벨의 역할은?",
+    "choices": [
+      "더 나은 구조나 구현 방식을 제안할 때 붙인다",
+      "보안 사고를 신고할 때 붙인다",
+      "테스트 실패를 알릴 때 붙인다",
+      "PR을 즉시 닫을 때 붙인다"
+    ],
+    "answer": 0,
+    "okMsg": "Suggestion = 개선 제안입니다.",
+    "explanationHtml": "Suggestion = 개선 제안입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "코드 리뷰에서 피해야 할 최악의 문장은?",
+    "choices": [
+      "Nit: typo in the comment.",
+      "You always write sloppy code like this.",
+      "Question: why 3000ms here?",
+      "Could we simplify this condition? in production"
+    ],
+    "answer": 1,
+    "okMsg": "사람을 비난하는 표현은 절대 금물입니다.",
+    "explanationHtml": "사람을 비난하는 표현은 절대 금물입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "<code>Change this loop immediately.</code>를 협업형 질문으로 바꾼 것은?",
+    "choices": [
+      "Never write loops again.",
+      "You must change this loop now.",
+      "Why did you write such a slow loop? by default",
+      "Could we refactor this loop for readability?"
+    ],
+    "answer": 3,
+    "okMsg": "Could we ~?로 정중하고 구체적으로 제안합니다.",
+    "explanationHtml": "Could we ~?로 정중하고 구체적으로 제안합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "<code>Nit (non-blocking): ...</code> 댓글을 받은 작성자의 올바른 이해는?",
+    "choices": [
+      "사소한 제안이라 반영하면 좋지만, 안 고쳐도 PR 승인이 막히지 않는다",
+      "반드시 고쳐야만 PR이 승인된다",
+      "보안 취약점이 발견되었다",
+      "PR 전체가 거절되었다"
+    ],
+    "answer": 0,
+    "okMsg": "Nit (non-blocking)은 비차단 의견입니다.",
+    "explanationHtml": "Nit (non-blocking)은 비차단 의견입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "보안 키 평문 노출을 발견했을 때 가장 적절한 라벨과 문장은?",
+    "choices": [
+      "Optional: Raw keys in logs are fine.",
+      "Blocking: Could we mask raw keys here to avoid credential leaks?",
+      "Nit: Maybe hide passwords if you feel like it.",
+      "Why are you leaking secrets on purpose?"
+    ],
+    "answer": 1,
+    "okMsg": "단호한 Blocking 라벨 + 정중한 이유 제시가 정석입니다.",
+    "explanationHtml": "단호한 Blocking 라벨 + 정중한 이유 제시가 정석입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "리뷰에서 ‘왜 그렇게 고쳐야 하는지’ 이유를 함께 적는 이유는?",
+    "choices": [
+      "작성자가 납득하고 스스로 더 나은 대안을 찾을 수 있기 때문이다",
+      "댓글 길이를 늘려 점수를 받기 위해",
+      "CI를 통과시키기 위해",
+      "상대방의 실력을 깎아내리기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "근거(why)를 밝히면 생산적인 논의가 됩니다.",
+    "explanationHtml": "근거(why)를 밝히면 생산적인 논의가 됩니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "<code>Consider extracting this logic into a helper.</code>에서 <code>Consider + -ing</code>의 톤은?",
+    "choices": [
+      "단순 감사 인사",
+      "강요하지 않고 검토해 보길 권하는 부드러운 제안",
+      "절대 금지 명령",
+      "즉각적인 배포 취소"
+    ],
+    "answer": 1,
+    "okMsg": "Consider + -ing는 매우 세련된 제안 표현입니다.",
+    "explanationHtml": "Consider + -ing는 매우 세련된 제안 표현입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "<code>Could you clarify why the lock is skipped here?</code>의 의도는?",
+    "choices": [
+      "PR을 즉시 승인한다는 뜻",
+      "락을 생략한 것을 비난하는 공격",
+      "여기서 락을 생략한 설계 의도를 명확히 설명해 달라는 정중한 질문",
+      "락을 영구 삭제하라는 명령"
+    ],
+    "answer": 2,
+    "okMsg": "clarify = 명확히 설명하다입니다.",
+    "explanationHtml": "clarify = 명확히 설명하다입니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "다음 중 <strong>코드 자체에만 집중하고 사람을 공격하지 않은</strong> 리뷰는?",
+    "choices": [
+      "Why do you always mix DB code with parsers?",
+      "You clearly didn't read the clean code book before writing this.",
+      "This function handles both parsing and DB writes; could we split it for easier testing?",
+      "Fix your messy function right now."
+    ],
+    "answer": 2,
+    "okMsg": "코드의 구조적 문제와 이유(easier testing)만 짚었습니다.",
+    "explanationHtml": "코드의 구조적 문제와 이유(easier testing)만 짚었습니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "<code>Blocking: Potential race condition if two requests update balance simultaneously.</code>에 대응하는 최선의 조치은?",
+    "choices": [
+      "원자적 트랜잭션이나 락을 추가해 동시성 문제를 해결하고 테스트를 붙인다",
+      "해당 댓글을 삭제한다",
+      "동시 요청이 안 온다고 가정하고 무시한다",
+      "Nit라고 답글을 달고 그대로 머지한다"
+    ],
+    "answer": 0,
+    "okMsg": "Blocking 보안/동시성 결함은 반드시 수정 후 재리뷰를 받습니다.",
+    "explanationHtml": "Blocking 보안/동시성 결함은 반드시 수정 후 재리뷰를 받습니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "<code>Not sure if this is intentional, but...</code>으로 시작하는 리뷰 화법의 장점은?",
+    "choices": [
+      "내가 코드를 안 읽었음을 고백한다",
+      "머지를 강제로 차단한다",
+      "상대방이 실수했다고 단정 짓는다",
+      "내가 놓친 맥락이 있을 수 있음을 열어 두어 상대방의 방어 심리를 낮춘다"
+    ],
+    "answer": 3,
+    "okMsg": "겸손하고 열린 질문으로 건설적 대화를 엽니다.",
+    "explanationHtml": "겸손하고 열린 질문으로 건설적 대화를 엽니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "리뷰 댓글이 15개 이상 길어지며 텍스트로 오해가 쌓일 때 가장 좋은 대처는?",
+    "choices": [
+      "더 공격적인 장문 반박을 계속 단다",
+      "리뷰어 승인을 우회해 강제 푸시한다",
+      "짧은 화상/음성 싱크(quick sync)로 합의한 뒤 결론을 PR 댓글에 기록한다",
+      "PR을 말없이 닫고 잠적한다"
+    ],
+    "answer": 2,
+    "okMsg": "텍스트 논쟁이 길어지면 짧은 대화로 풀고 결론만 문서화합니다.",
+    "explanationHtml": "텍스트 논쟁이 길어지면 짧은 대화로 풀고 결론만 문서화합니다."
   }
 ];
   </script>

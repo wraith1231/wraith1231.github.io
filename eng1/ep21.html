@@ -80,7 +80,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제21화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -133,7 +133,7 @@ window.QUIZ_POOL = [
     "stemHtml": "상대방의 리뷰 의견이 타당해 그대로 수정 반영했을 때 쓰는 자연스러운 표현은?",
     "choices": [
       "Makes sense, updated in the latest commit.",
-      "You are wrong, so I ignored your comment.",
+      "You are wrong, so I ignored your comment under default rules.",
       "This is deprecated and cannot be fixed.",
       "Please revert your review comment now."
     ],
@@ -210,7 +210,7 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "다음 상황에서 <code>opt-in</code> 방식으로 기능을 설계한다는 것의 정확한 의미는?<br><blockquote><code>Telemetry collection must be strictly opt-in rather than enabled by default.</code></blockquote>",
     "choices": [
-      "기본으로 켜 두되 사용자가 원하면 수동으로 끌 수 있게 한다",
+      "기본으로 켜 두되 사용자가 원하면 수동으로 끌 수 있게 한고 잘못 해석하는 경우다",
       "기본은 꺼져 있으며 사용자가 명시적으로 동의·선택한 경우에만 켠다",
       "사용자의 동의와 무관하게 모든 지사 서버에 강제로 활성화한다",
       "테스트 환경에서는 켜고 운영 환경에서는 영구적으로 삭제한다"
@@ -218,6 +218,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "opt-in은 기본 OFF 상태에서 사용자가 직접 동의해 켜는 방식, opt-out은 기본 ON에서 직접 끄는 방식입니다!",
     "explanationHtml": "<code>opt-in</code>(자발적 참여·동의 시 활성화) vs <code>opt-out</code>(기본 활성화, 거부 시 비활성화)은 보안·프라이버시 문서의 필수 어휘입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>LGTM</code>의 원어 표현은?",
+    "choices": [
+      "Let Git Try Merge",
+      "Log Great Test Metrics",
+      "Load Global Token Map",
+      "Looks Good To Me"
+    ],
+    "answer": 3,
+    "okMsg": "Looks Good To Me = 승인합니다입니다.",
+    "explanationHtml": "Looks Good To Me = 승인합니다입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "리뷰어가 놓친 버그를 잘 잡아 줬을 때 쓰는 칭찬은?",
+    "choices": [
+      "Good catch!",
+      "Cannot reproduce!",
+      "Won't fix!",
+      "Out of scope!"
+    ],
+    "answer": 0,
+    "okMsg": "Good catch! = 잘 잡으셨네요입니다.",
+    "explanationHtml": "Good catch! = 잘 잡으셨네요입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "상대방 의견이 일리 있다고 동의할 때 쓰는 표현은?",
+    "choices": [
+      "Out of bounds!",
+      "Makes sense!",
+      "No way!",
+      "Deprecated!"
+    ],
+    "answer": 1,
+    "okMsg": "Makes sense = 타당합니다/일리 있네요입니다.",
+    "explanationHtml": "Makes sense = 타당합니다/일리 있네요입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>Thanks for pointing that out.</code>의 뜻은?",
+    "choices": [
+      "그 점을 짚어 주셔서 감사합니다",
+      "그 부분은 삭제했습니다",
+      "실무 문서 기준 그 부분은 범위 밖입니다",
+      "그 점을 지적하지 마세요"
+    ],
+    "answer": 0,
+    "okMsg": "point out = 짚어 주다입니다.",
+    "explanationHtml": "point out = 짚어 주다입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>mitigate</code>의 뜻은?",
+    "choices": [
+      "시스템 동작상 위험을 증폭시키다",
+      "테스트를 건너뛰다",
+      "위험·우려를 완화하다",
+      "코드를 삭제하다"
+    ],
+    "answer": 2,
+    "okMsg": "mitigate = 완화하다입니다.",
+    "explanationHtml": "mitigate = 완화하다입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>That's a fair concern.</code>의 뜻은?",
+    "choices": [
+      "타당한 우려입니다",
+      "그건 제 책임이 아닙니다",
+      "말도 안 되는 걱정입니다",
+      "우려가 전혀 없습니다"
+    ],
+    "answer": 0,
+    "okMsg": "반론 1단계 우려 인정 표현입니다.",
+    "explanationHtml": "반론 1단계 우려 인정 표현입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>Done! Updated in commit a1b2.</code>의 뜻은?",
+    "choices": [
+      "커밋 a1b2를 취소했습니다",
+      "아직 시작도 못 했습니다",
+      "완료했습니다! 커밋 a1b2에 반영했습니다",
+      "수정을 거절합니다"
+    ],
+    "answer": 2,
+    "okMsg": "수정 반영 완료 보고입니다.",
+    "explanationHtml": "수정 반영 완료 보고입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>opt-in</code>의 뜻은?",
+    "choices": [
+      "기본 OFF, 사용자가 명시적으로 동의해 켜는 방식",
+      "완전 삭제",
+      "항상 강제 활성화",
+      "실무 문서 기준 기본 ON, 사용자가 꺼야 하는 방식"
+    ],
+    "answer": 0,
+    "okMsg": "opt-in ↔ opt-out입니다.",
+    "explanationHtml": "opt-in ↔ opt-out입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>out-of-band</code> 처리의 뜻은?",
+    "choices": [
+      "메인 요청 경로를 막지 않고 별도·비동기 경로로 처리",
+      "네트워크 차단",
+      "메인 경로 한가운데서 동기 처리",
+      "대역폭 초과 오류"
+    ],
+    "answer": 0,
+    "okMsg": "out-of-band ↔ in-line입니다.",
+    "explanationHtml": "out-of-band ↔ in-line입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "<code>Clean solution!</code>의 뜻은?",
+    "choices": [
+      "충돌이 발생했습니다!",
+      "캐시를 비우세요!",
+      "깔끔한 해결책이네요!",
+      "코드를 전부 지우세요!"
+    ],
+    "answer": 2,
+    "okMsg": "동료 코드를 칭찬하는 표현입니다.",
+    "explanationHtml": "동료 코드를 칭찬하는 표현입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "정중한 반론 3단 쿠션 공식의 올바른 순서는?",
+    "choices": [
+      "감정적 거절 → PR 닫기 → 무시",
+      "상대 비난 → 근거 생략 → 강제 머지",
+      "우려 인정 → 객관적 근거 제시 → 위험 완화 대안 제시",
+      "무조건 수용 → 코드 삭제 → 사과"
+    ],
+    "answer": 2,
+    "okMsg": "인정 → 근거 → 완화책 3단계입니다.",
+    "explanationHtml": "인정 → 근거 → 완화책 3단계입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>I'd prefer to keep X because it avoids extra DB queries.</code>의 톤은?",
+    "choices": [
+      "무조건 내 말대로 하라는 협박",
+      "DB 쿼리를 늘리자는 제안",
+      "객관적 이유를 들어 X를 유지하고 싶다는 정중한 의견 제시",
+      "X를 삭제하겠다는 동의"
+    ],
+    "answer": 2,
+    "okMsg": "I'd prefer to keep X because ~는 깔끔한 선호·근거 표현입니다.",
+    "explanationHtml": "I'd prefer to keep X because ~는 깔끔한 선호·근거 표현입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>LGTM with one minor nit!</code>을 받았을 때 의미하는 바는?",
+    "choices": [
+      "사소한 제안 때문에 PR을 거절한다",
+      "전반적으로 승인하며, 사소한 제안 1개만 참고해 달라",
+      "아직 검토를 시작하지 않았다",
+      "전체 코드를 처음부터 다시 짜라"
+    ],
+    "answer": 1,
+    "okMsg": "승인 + 선택적 Nit 1개입니다.",
+    "explanationHtml": "승인 + 선택적 Nit 1개입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>in-line scanning</code>과 <code>out-of-band telemetry</code>의 차이는?",
+    "choices": [
+      "후자는 데이터를 영구 삭제한다",
+      "둘 다 똑같은 동기 처리다",
+      "전자는 메인 요청 경로에 직접 끼어들어 지연을 유발, 후자는 별도 경로로 분리",
+      "전자가 더 빠르고 후자가 요청을 막는다"
+    ],
+    "answer": 2,
+    "okMsg": "in-line vs out-of-band의 핵심 차이입니다.",
+    "explanationHtml": "in-line vs out-of-band의 핵심 차이입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>Good catch! Fixed in the latest commit.</code>가 효과적인 이유는?",
+    "choices": [
+      "리뷰어의 기여를 인정하고 수정 반영 완료 사실을 명확히 알려 주기 때문이다",
+      "커밋을 되돌렸기 때문이다",
+      "리뷰어의 의견을 거절하기 때문이다",
+      "테스트를 생략했기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "감사 + 수정 완료 확인의 정석입니다.",
+    "explanationHtml": "감사 + 수정 완료 확인의 정석입니다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "<code>opt-out</code> 방식의 정확한 의미는?",
+    "choices": [
+      "오류 시 자동 종료 방식",
+      "절대 끌 수 없는 강제 방식",
+      "기본으로 꺼져 있으며 동의해야 켜지는 방식",
+      "기본으로 켜져 있으며 원치 않는 사용자가 직접 꺼야 하는 방식"
+    ],
+    "answer": 3,
+    "okMsg": "opt-out은 기본 ON입니다.",
+    "explanationHtml": "opt-out은 기본 ON입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "다음 중 <strong>3단 쿠션 반론 공식</strong>이 가장 완벽하게 쓰인 답글은?",
+    "choices": [
+      "I will delete the cache even though it breaks SLA.",
+      "This is a Nit, so please stop commenting.",
+      "I see your point; however, keeping the local cache cuts latency by 80%. To mitigate stale reads, we set a 30s TTL.",
+      "No, you are wrong about the cache."
+    ],
+    "answer": 2,
+    "okMsg": "인정(I see your point) + 수치 근거(80%) + 완화책(30s TTL)입니다.",
+    "explanationHtml": "인정(I see your point) + 수치 근거(80%) + 완화책(30s TTL)입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "리뷰어가 틀린 지적을 했을 때 가장 프로페셔널한 대응은?",
+    "choices": [
+      "틀린 지적이라도 일단 시키는 대로 망가뜨린다",
+      "아무 답글 없이 리뷰어를 제거한다",
+      "해당 코드의 동작 근거와 공식 문서 링크를 차분히 공유하며 오해를 푼다",
+      "공개 댓글에서 리뷰어의 실력을 조롱한다"
+    ],
+    "answer": 2,
+    "okMsg": "근거와 문서로 차분히 합의하는 것이 프로의 태도입니다.",
+    "explanationHtml": "근거와 문서로 차분히 합의하는 것이 프로의 태도입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "<code>Agreed! Let's go with your approach — it's much cleaner.</code>가 팀 문화에 주는 효과는?",
+    "choices": [
+      "더 나은 아이디어에 열린 태도를 보여 심리적 안전감과 코드 품질을 함께 높인다",
+      "PR 병합이 영구 동결된다",
+      "리뷰를 건너뛰게 만든다",
+      "자신의 전문성을 스스로 깎아내린다"
+    ],
+    "answer": 0,
+    "okMsg": "건강한 엔지니어링 문화의 핵심 표현입니다.",
+    "explanationHtml": "건강한 엔지니어링 문화의 핵심 표현입니다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "<code>To mitigate visibility gaps, we can emit opt-in anonymized metrics.</code>에서 두 가지 보안·프라이버시 장치는?",
+    "choices": [
+      "사용자 명시적 동의(opt-in)와 개인정보 익명화(anonymized)",
+      "로컬 삭제와 캐시 비활성화",
+      "동기 블로킹과 원본 키 복사",
+      "강제 수집과 평문 저장"
+    ],
+    "answer": 0,
+    "okMsg": "opt-in + anonymized 두 장치를 결합했습니다.",
+    "explanationHtml": "opt-in + anonymized 두 장치를 결합했습니다."
   }
 ];
   </script>

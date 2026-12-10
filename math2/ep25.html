@@ -106,7 +106,7 @@ db = (2/N) * sum((a*x + b - y) for x, y in data)</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -256,6 +256,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "∂C/∂b = 0 조건에서 a·x̄ + b = ȳ가 성립하므로 항상 평균점 (x̄, ȳ)를 지납니다!",
     "explanationHtml": "비용함수를 절편 <code>b</code>로 편미분해 <code>0</code>으로 놓으면 <code>∑(a·x<sub>i</sub> + b - y<sub>i</sub>) = 0</code> → <code>a·x̄ + b = ȳ</code>이므로 최적 직선은 반드시 <code>(x̄, ȳ)</code>를 지납니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, -4, -1, -1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "19",
+      "19/4",
+      "23/4",
+      "7/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((1)² + (-4)² + (-1)² + (-1)²) / 4 = 19/4 = 19/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>19</code>를 샘플 수 4로 나누면 <code>19/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[0, -1, 1, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "3/2",
+      "18",
+      "9/2",
+      "11/2"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((0)² + (-1)² + (1)² + (4)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[0, 4, 0, 3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "25",
+      "25/4",
+      "7/4",
+      "29/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((0)² + (4)² + (0)² + (3)²) / 4 = 25/4 = 25/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>25</code>를 샘플 수 4로 나누면 <code>25/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[2, -3, 1, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "17/2",
+      "15/2",
+      "5/2",
+      "30"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((2)² + (-3)² + (1)² + (4)²) / 4 = 30/4 = 15/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>30</code>를 샘플 수 4로 나누면 <code>15/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, -2, 0, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "13/4",
+      "5/4",
+      "9/4",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((-1)² + (-2)² + (0)² + (-2)²) / 4 = 9/4 = 9/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>9</code>를 샘플 수 4로 나누면 <code>9/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, -1, -1, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "5/4",
+      "7/4",
+      "7",
+      "11/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((-1)² + (-1)² + (-1)² + (-2)²) / 4 = 7/4 = 7/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>7</code>를 샘플 수 4로 나누면 <code>7/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-1, 4, 3, -3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "35/4",
+      "11/4",
+      "35",
+      "39/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-1)² + (4)² + (3)² + (-3)²) / 4 = 35/4 = 35/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>35</code>를 샘플 수 4로 나누면 <code>35/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-4, 3, 0, -2]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "9/4",
+      "33/4",
+      "29/4",
+      "29"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((-4)² + (3)² + (0)² + (-2)²) / 4 = 29/4 = 29/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>29</code>를 샘플 수 4로 나누면 <code>29/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, 2, 2, -1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "3/2",
+      "10",
+      "5/2",
+      "7/2"
+    ],
+    "answer": 2,
+    "okMsg": "MSE = ((1)² + (2)² + (2)² + (-1)²) / 4 = 10/4 = 5/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>10</code>를 샘플 수 4로 나누면 <code>5/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[4, -2, 2, 1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "25/4",
+      "29/4",
+      "25",
+      "9/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((4)² + (-2)² + (2)² + (1)²) / 4 = 25/4 = 25/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>25</code>를 샘플 수 4로 나누면 <code>25/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-3, -2, 2, 1]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "9/2",
+      "2",
+      "18",
+      "11/2"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-3)² + (-2)² + (2)² + (1)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-3, -1, -4, -3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "35",
+      "35/4",
+      "39/4",
+      "11/4"
+    ],
+    "answer": 1,
+    "okMsg": "MSE = ((-3)² + (-1)² + (-4)² + (-3)²) / 4 = 35/4 = 35/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>35</code>를 샘플 수 4로 나누면 <code>35/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-2, 4, 3, 0]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "29/4",
+      "29",
+      "9/4",
+      "33/4"
+    ],
+    "answer": 0,
+    "okMsg": "MSE = ((-2)² + (4)² + (3)² + (0)²) / 4 = 29/4 = 29/4!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>29</code>를 샘플 수 4로 나누면 <code>29/4</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[1, 2, -2, 3]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "2",
+      "11/2",
+      "18",
+      "9/2"
+    ],
+    "answer": 3,
+    "okMsg": "MSE = ((1)² + (2)² + (-2)² + (3)²) / 4 = 18/4 = 9/2!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>18</code>를 샘플 수 4로 나누면 <code>9/2</code>입니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "4개 데이터에 대한 직선 모델의 예측 오차(잔차)가 <code>[-4, -4, 4, 4]</code>일 때 평균제곱오차(MSE)는?",
+    "choices": [
+      "64",
+      "4",
+      "17",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "MSE = ((-4)² + (-4)² + (4)² + (4)²) / 4 = 64/4 = 16!",
+    "explanationHtml": "각 오차를 제곱해 모두 더한 <code>64</code>를 샘플 수 4로 나누면 <code>16</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=9)</code>와 모델 <code>ŷ = 3x + (2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "6",
+      "-6",
+      "2",
+      "18"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (11 - 9)×3 = 6!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 2×3 = 6</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=14)</code>와 모델 <code>ŷ = 4x + (5)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "3",
+      "9",
+      "-9",
+      "42"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (17 - 14)×3 = 9!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 3×3 = 9</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=8)</code>와 모델 <code>ŷ = 4x + (1)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "-24",
+      "-6",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (5 - 8)×1 = -3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -3×1 = -3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=5)</code>와 모델 <code>ŷ = 4x + (3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-2",
+      "2",
+      "10",
+      "4"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (7 - 5)×1 = 2!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 2×1 = 2</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=2)</code>와 모델 <code>ŷ = 2x + (-3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "-2",
+      "-6",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (-1 - 2)×1 = -3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -3×1 = -3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=3, y=17)</code>와 모델 <code>ŷ = 4x + (3)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-6",
+      "6",
+      "-34",
+      "-2"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (15 - 17)×3 = -6!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×3 = -6</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=1, y=-3)</code>와 모델 <code>ŷ = 2x + (-2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-3",
+      "3",
+      "6",
+      "-9"
+    ],
+    "answer": 1,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (0 - -3)×1 = 3!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = 3×1 = 3</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=4, y=16)</code>와 모델 <code>ŷ = 4x + (-2)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-8",
+      "-2",
+      "8",
+      "-32"
+    ],
+    "answer": 0,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (14 - 16)×4 = -8!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×4 = -8</code>입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단일 데이터 <code>(x=2, y=4)</code>와 모델 <code>ŷ = 1x + (0)</code>에 대해 손실 <code>L = ½(ŷ - y)²</code>의 기울기 편미분 <code>∂L/∂a</code>는?",
+    "choices": [
+      "-8",
+      "4",
+      "-4",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "∂L/∂a = (ŷ - y)·x = (2 - 4)×2 = -4!",
+    "explanationHtml": "연쇄법칙에 의해 <code>∂L/∂a = (ŷ - y)·x = -2×2 = -4</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 5, 3]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 5!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>5</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 11, 9]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "7",
+      "10",
+      "9",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 9!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>9</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [7, 9, 14]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "14",
+      "10",
+      "11",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 10!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>10</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [6, 12, 6]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "9",
+      "12",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 8!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>8</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [15, 5, 13]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "12",
+      "15",
+      "11",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 11!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>11</code>입니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "목표값이 <code>y = [10, 13, 7]</code>인 데이터에 상수 모델 <code>ŷ = c</code>를 맞출 때 MSE를 최소화하는 최적의 <code>c</code>는?",
+    "choices": [
+      "11",
+      "10",
+      "13",
+      "7"
+    ],
+    "answer": 1,
+    "okMsg": "∑(c - y_i)²를 미분해 0으로 두면 c = 평균 = 10!",
+    "explanationHtml": "제곱오차 합을 최소화하는 상수 예측값은 표본 평균 <code>10</code>입니다."
   }
 ];
   </script>

@@ -85,7 +85,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제1화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -223,6 +223,396 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "동차방정식은 x = 0을 항상 해로 가지며, 식(3) < 미지수(5)이면 자유 변수가 최소 2개 생겨 0이 아닌 해가 무수히 많습니다!",
     "explanationHtml": "<code>3 × 5</code> 행렬의 피벗 개수는 최대 3개이므로 자유 변수가 최소 <code>5 - 3 = 2</code>개 존재합니다. 따라서 0이 아닌 해가 무한히 많이 존재합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>6</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>4</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "2개",
+      "4개",
+      "6개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 6 - 피벗 4 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>4</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>6</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "2개",
+      "6개",
+      "5개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 6 - 피벗 2 = 4개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>4</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>10</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "10개",
+      "12개",
+      "2개"
+    ],
+    "answer": 3,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 10 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>10</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>4</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "1개",
+      "3개",
+      "2개"
+    ],
+    "answer": 3,
+    "okMsg": "자유 변수 = 전체 미지수 4 - 피벗 2 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>15</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>13</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "15개",
+      "2개",
+      "13개",
+      "3개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 15 - 피벗 13 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>13</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>13</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "11개",
+      "13개",
+      "2개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 13 - 피벗 2 = 11개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>11</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>15</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>10</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "5개",
+      "15개",
+      "10개",
+      "6개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 15 - 피벗 10 = 5개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>10</code>개), 나머지 <code>5</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>13</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>11</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "2개",
+      "11개",
+      "3개",
+      "13개"
+    ],
+    "answer": 0,
+    "okMsg": "자유 변수 = 전체 미지수 13 - 피벗 11 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>11</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>9</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>8</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "8개",
+      "9개",
+      "1개",
+      "2개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 9 - 피벗 8 = 1개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>8</code>개), 나머지 <code>1</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>5</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "7개",
+      "8개",
+      "5개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 5 = 7개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>5</code>개), 나머지 <code>7</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>2</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "12개",
+      "10개",
+      "2개",
+      "11개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 2 = 10개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>2</code>개), 나머지 <code>10</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>5</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>3</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "3개",
+      "5개",
+      "2개",
+      "1개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 5 - 피벗 3 = 2개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>3</code>개), 나머지 <code>2</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>5</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>4</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "4개",
+      "1개",
+      "2개",
+      "5개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 5 - 피벗 4 = 1개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>4</code>개), 나머지 <code>1</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>6</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "7개",
+      "6개",
+      "5개",
+      "12개"
+    ],
+    "answer": 1,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 6 = 6개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>6</code>개), 나머지 <code>6</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "미지수가 <code>12</code>개인 연립방정식 <code>Ax = b</code>의 RREF에서 피벗이 <code>8</code>개이고 모순 행이 없을 때 자유 변수의 개수는?",
+    "choices": [
+      "5개",
+      "12개",
+      "4개",
+      "8개"
+    ],
+    "answer": 2,
+    "okMsg": "자유 변수 = 전체 미지수 12 - 피벗 8 = 4개!",
+    "explanationHtml": "피벗이 있는 열이 기본 변수(<code>8</code>개), 나머지 <code>4</code>개가 자유 변수입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-2, 5)</code>이고 동차해가 <code>λ(1, -4)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(2, -7)",
+      "(1, -7)",
+      "(-5, 17)",
+      "(-5, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "x_p + 3x_h = (-2, 5) + 3(1, -4) = (1, -7)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(1, -7)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (0, 1)</code>이고 동차해가 <code>λ(1, -2)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(4, -5)",
+      "(3, -5)",
+      "(-3, 7)",
+      "(1, 1)"
+    ],
+    "answer": 1,
+    "okMsg": "x_p + 3x_h = (0, 1) + 3(1, -2) = (3, -5)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(3, -5)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (3, 3)</code>이고 동차해가 <code>λ(3, 2)</code>일 때, <code>λ = 2</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(9, 8)",
+      "(10, 7)",
+      "(9, 7)",
+      "(-3, -1)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 2x_h = (3, 3) + 2(3, 2) = (9, 7)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 2</code>을 대입하면 <code>(9, 7)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-3, -3)</code>이고 동차해가 <code>λ(3, 1)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-12, -6)",
+      "(7, 0)",
+      "(6, 0)",
+      "(-6, -8)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-3, -3) + 3(3, 1) = (6, 0)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(6, 0)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-4, 2)</code>이고 동차해가 <code>λ(3, 3)</code>일 때, <code>λ = 2</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-10, -4)",
+      "(3, 8)",
+      "(2, 8)",
+      "(-5, 7)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 2x_h = (-4, 2) + 2(3, 3) = (2, 8)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 2</code>을 대입하면 <code>(2, 8)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-3, 5)</code>이고 동차해가 <code>λ(3, -2)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(7, -1)",
+      "(-6, 13)",
+      "(6, -1)",
+      "(-12, 11)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-3, 5) + 3(3, -2) = (6, -1)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(6, -1)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (0, 3)</code>이고 동차해가 <code>λ(4, 3)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-12, -6)",
+      "(4, 12)",
+      "(12, 12)",
+      "(13, 12)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (0, 3) + 3(4, 3) = (12, 12)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(12, 12)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (5, 1)</code>이고 동차해가 <code>λ(5, 5)</code>일 때, <code>λ = 4</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(25, 9)",
+      "(-15, -19)",
+      "(26, 21)",
+      "(25, 21)"
+    ],
+    "answer": 3,
+    "okMsg": "x_p + 4x_h = (5, 1) + 4(5, 5) = (25, 21)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 4</code>을 대입하면 <code>(25, 21)</code>입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "<code>Ax = b</code>의 한 특수해가 <code>x_p = (-1, 4)</code>이고 동차해가 <code>λ(2, -3)</code>일 때, <code>λ = 3</code>에 해당하는 해 벡터는?",
+    "choices": [
+      "(-1, 9)",
+      "(6, -5)",
+      "(5, -5)",
+      "(-7, 13)"
+    ],
+    "answer": 2,
+    "okMsg": "x_p + 3x_h = (-1, 4) + 3(2, -3) = (5, -5)!",
+    "explanationHtml": "비동차 일반해 <code>x = x_p + λx_h</code>에 <code>λ = 3</code>을 대입하면 <code>(5, -5)</code>입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>5x + 2y = 9</code>, <code>15x + ky = 27</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "6",
+      "-6",
+      "7",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "둘째 식이 첫째 식의 3배가 되어야 하므로 k = 2×3 = 6!",
+    "explanationHtml": "소거 시 <code>(k - 6)y = 0</code>이 되어 <code>k = 6</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>5x + 1y = 8</code>, <code>25x + ky = 40</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "6",
+      "-5",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "둘째 식이 첫째 식의 5배가 되어야 하므로 k = 1×5 = 5!",
+    "explanationHtml": "소거 시 <code>(k - 5)y = 0</code>이 되어 <code>k = 5</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>3x + 6y = 4</code>, <code>12x + ky = 16</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "23",
+      "24",
+      "-24",
+      "25"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 4배가 되어야 하므로 k = 6×4 = 24!",
+    "explanationHtml": "소거 시 <code>(k - 24)y = 0</code>이 되어 <code>k = 24</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>6x + 3y = 6</code>, <code>18x + ky = 18</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "9",
+      "8",
+      "-9"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 3배가 되어야 하므로 k = 3×3 = 9!",
+    "explanationHtml": "소거 시 <code>(k - 9)y = 0</code>이 되어 <code>k = 9</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>6x + 6y = 9</code>, <code>30x + ky = 45</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "31",
+      "29",
+      "-30",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "둘째 식이 첫째 식의 5배가 되어야 하므로 k = 6×5 = 30!",
+    "explanationHtml": "소거 시 <code>(k - 30)y = 0</code>이 되어 <code>k = 30</code>일 때 무수히 많은 해를 갖습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "연립방정식 <code>3x + 6y = 9</code>, <code>6x + ky = 18</code>가 <strong>무수히 많은 해</strong>를 갖기 위한 상수 <code>k</code>는?",
+    "choices": [
+      "11",
+      "12",
+      "-12",
+      "13"
+    ],
+    "answer": 1,
+    "okMsg": "둘째 식이 첫째 식의 2배가 되어야 하므로 k = 6×2 = 12!",
+    "explanationHtml": "소거 시 <code>(k - 12)y = 0</code>이 되어 <code>k = 12</code>일 때 무수히 많은 해를 갖습니다."
   }
 ];
   </script>

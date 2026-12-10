@@ -92,7 +92,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제7화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -157,7 +157,7 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "다음 중 명사와 분사의 <strong>능동(-ing) / 수동(-ed)</strong> 결합이 어색한 것은?",
     "choices": [
-      "a function returning an integer (정수를 반환하는 함수)",
+      "a function returning an integer (정수를 반환하는 함수) in production",
       "memory allocated on startup (시작 시 할당된 메모리)",
       "a packet containing raw keys (원본 키를 포함하는 패킷)",
       "a file encrypting by the admin (관리자에 의해 암호화된 파일)"
@@ -224,12 +224,272 @@ window.QUIZ_POOL = [
     "choices": [
       "중계기는 뒷단 체크섬을 미리 검증한 뒤 안전한 경우에만 헤더를 수정했다",
       "중계기는 레거시 헤더가 들어오면 뒷단 체크섬을 무시한 채 조동사 필드를 직접 다시 썼다",
-      "레거시 헤더가 호출되면 중계기가 자동으로 번역을 중단하고 원문을 통과시켰다",
+      "실무 문서 기준 레거시 헤더가 호출되면 중계기가 자동으로 번역을 중단하고 원문을 통과시켰다",
       "뒷단 체크섬이 먼저 조동사 필드를 수정해 중계기에 오류를 전달했다"
     ],
     "answer": 1,
     "okMsg": "rewrites the modal field(조동사 필드를 다시 쓴다) + ignoring the downstream checksum(뒷단 체크섬을 무시한 채)이 결정적 증거입니다!",
     "explanationHtml": "단순 가정 오류가 아니라, 레거시 헤더가 들어올 때 뒷단 체크섬을 의도적으로 무시(<code>ignoring</code>)하고 조동사 필드를 덮어쓰도록(<code>rewrites</code>) 구현되어 있습니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Given a null input, the parser returns 0.</code>에서 <code>Given</code>의 뜻은?",
+    "choices": [
+      "시스템 동작상 ~에도 불구하고",
+      "~을 삭제한 뒤",
+      "~을 무시하고",
+      "~이 주어졌을 때"
+    ],
+    "answer": 3,
+    "okMsg": "Given + 명사는 '~이 주어졌을 때'입니다.",
+    "explanationHtml": "Given + 명사는 '~이 주어졌을 때'입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Assuming the cache is warm, latency stays low.</code>에서 <code>Assuming</code>의 뜻은?",
+    "choices": [
+      "~을 덮어쓰고",
+      "~에 반대하여",
+      "~라고 가정하면",
+      "~을 취소하면"
+    ],
+    "answer": 2,
+    "okMsg": "Assuming은 '~라고 가정하면'입니다.",
+    "explanationHtml": "Assuming은 '~라고 가정하면'입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>The token signed by Zurich is valid.</code>의 본동사는?",
+    "choices": [
+      "is",
+      "signed",
+      "token",
+      "Zurich"
+    ],
+    "answer": 0,
+    "okMsg": "signed by Zurich는 과거분사 수식어입니다.",
+    "explanationHtml": "signed by Zurich는 과거분사 수식어입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>The service listening on port 80 handles HTTP.</code>의 본동사는?",
+    "choices": [
+      "port",
+      "service",
+      "handles",
+      "listening"
+    ],
+    "answer": 2,
+    "okMsg": "listening on port 80은 현재분사 수식어입니다.",
+    "explanationHtml": "listening on port 80은 현재분사 수식어입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Using TLS 1.3, the client secures traffic.</code>에서 <code>Using</code>의 뜻은?",
+    "choices": [
+      "TLS 1.3에 의해 차단되어",
+      "TLS 1.3을 무시하고",
+      "TLS 1.3이 없는 상태에서",
+      "TLS 1.3을 사용하여"
+    ],
+    "answer": 3,
+    "okMsg": "Using은 능동 분사구문 '~을 사용하여'입니다.",
+    "explanationHtml": "Using은 능동 분사구문 '~을 사용하여'입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Triggered by high CPU, autoscaling starts.</code>의 해석은?",
+    "choices": [
+      "CPU가 낮을 때만 오토스케일링이 멈춘다",
+      "높은 CPU를 무시하고 서버를 끈다",
+      "높은 CPU에 의해 촉발되어 오토스케일링이 시작된다",
+      "오토스케일링이 CPU를 강제 종료한다"
+    ],
+    "answer": 2,
+    "okMsg": "Triggered by는 수동 분사구문입니다.",
+    "explanationHtml": "Triggered by는 수동 분사구문입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>The memory allocated at boot must be freed.</code>에서 <code>allocated</code>는?",
+    "choices": [
+      "능동 진행형 동사",
+      "문장의 본동사(과거형)",
+      "전치사구",
+      "The memory를 꾸미는 과거분사(할당된)"
+    ],
+    "answer": 3,
+    "okMsg": "be동사 없이 명사 뒤에서 수동 수식을 합니다.",
+    "explanationHtml": "be동사 없이 명사 뒤에서 수동 수식을 합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>The worker runs in the background, logging errors.</code>의 해석은?",
+    "choices": [
+      "워커가 에러 기록을 생략한다",
+      "워커는 백그라운드에서 실행되며 에러를 기록한다",
+      "에러가 워커를 강제 종료한다",
+      "백그라운드가 워커를 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "콤마 뒤 -ing는 동시 동작/부대상황입니다.",
+    "explanationHtml": "콤마 뒤 -ing는 동시 동작/부대상황입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Ignoring the warning, the script continued.</code>의 해석은?",
+    "choices": [
+      "경고가 없었으므로 종료되었다",
+      "경고가 스크립트를 수정했다",
+      "시스템 동작상 경고를 확인하고 스크립트가 멈췄다",
+      "경고를 무시한 채 스크립트가 계속 실행되었다"
+    ],
+    "answer": 3,
+    "okMsg": "Ignoring은 '~을 무시한 채'입니다.",
+    "explanationHtml": "Ignoring은 '~을 무시한 채'입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<code>Called with no arguments, the tool prints help.</code>의 해석은?",
+    "choices": [
+      "인자 없이 호출될 때 도구는 도움말을 출력한다",
+      "인자가 있을 때만 도움말을 출력한다",
+      "도구가 인자를 직접 호출한다",
+      "도움말이 인자를 삭제한다"
+    ],
+    "answer": 0,
+    "okMsg": "Called with는 수동 분사구문입니다.",
+    "explanationHtml": "Called with는 수동 분사구문입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "빈칸에 알맞은 분사는?<br><blockquote><code>The data ___ by the sensor is stored in Redis.</code></blockquote>",
+    "choices": [
+      "collect",
+      "collects",
+      "collecting",
+      "collected"
+    ],
+    "answer": 3,
+    "okMsg": "데이터가 센서에 의해 수집되는 수동 관계이므로 collected입니다.",
+    "explanationHtml": "데이터가 센서에 의해 수집되는 수동 관계이므로 collected입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "빈칸에 알맞은 분사는?<br><blockquote><code>A daemon ___ encrypted packets needs a private key.</code></blockquote>",
+    "choices": [
+      "decrypts",
+      "decrypted on every request",
+      "decrypting",
+      "decrypt"
+    ],
+    "answer": 2,
+    "okMsg": "패킷을 직접 복호화하는 능동 관계이므로 decrypting입니다.",
+    "explanationHtml": "패킷을 직접 복호화하는 능동 관계이므로 decrypting입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>When it is deployed on Linux, the app uses epoll.</code>을 분사구문으로 줄인 것은?",
+    "choices": [
+      "Deployed on Linux, the app uses epoll.",
+      "Deploying on Linux, the app uses epoll.",
+      "Deploys on Linux, the app uses epoll.",
+      "To deploy on Linux, the app uses epoll."
+    ],
+    "answer": 0,
+    "okMsg": "수동 부사절 축약 시 과거분사 Deployed만 남습니다.",
+    "explanationHtml": "수동 부사절 축약 시 과거분사 Deployed만 남습니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 중 문법이 <strong>올바른 것만</strong> 고른 것은?<br><blockquote>ㄱ. <code>Given valid credentials, access is granted.</code><br>ㄴ. <code>Allocating on startup, the buffer holds keys.</code><br>ㄷ. <code>The request sent by client-1 timed out.</code></blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "버퍼는 할당되는 대상이므로 Allocated on startup이어야 합니다.",
+    "explanationHtml": "버퍼는 할당되는 대상이므로 Allocated on startup이어야 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>The patch merged yesterday fixed the leak.</code>의 본동사와 분사는?",
+    "choices": [
+      "본동사: merged / 분사: fixed",
+      "본동사: yesterday / 분사: merged",
+      "본동사: fixed / 분사: merged",
+      "둘 다 본동사"
+    ],
+    "answer": 2,
+    "okMsg": "merged yesterday는 The patch를 꾸미는 과거분사입니다.",
+    "explanationHtml": "merged yesterday는 The patch를 꾸미는 과거분사입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<code>Assuming no network loss, delivery takes 5ms.</code>의 전제 조건은?",
+    "choices": [
+      "네트워크 손실이 반드시 발생할 때",
+      "전달이 5ms를 초과할 때",
+      "네트워크를 완전히 차단했을 때",
+      "네트워크 손실이 없다고 가정할 때"
+    ],
+    "answer": 3,
+    "okMsg": "Assuming no network loss가 전제 조건입니다.",
+    "explanationHtml": "Assuming no network loss가 전제 조건입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "분사구문 오류를 바르게 고친 것은?<br><blockquote><code>Encrypting with AES-256, the payload travels safely over HTTP.</code></blockquote>",
+    "choices": [
+      "with를 by로 고친다",
+      "safely를 safe로 고친다",
+      "Encrypting을 Encrypted로 고친다",
+      "travels를 traveling으로 고친다 by default"
+    ],
+    "answer": 2,
+    "okMsg": "주절 주어 the payload는 암호화되는 대상이므로 Encrypted가 맞습니다.",
+    "explanationHtml": "주절 주어 the payload는 암호화되는 대상이므로 Encrypted가 맞습니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "분사구문 오류를 바르게 고친 것은?<br><blockquote><code>Given that the key expired, causing the server to reject login.</code></blockquote>",
+    "choices": [
+      "to reject를 rejecting으로 고친다",
+      "Given을 Giving으로 고친다",
+      "causing을 the server rejected(주절 본동사)로 고쳐 완전한 문장을 만든다",
+      "expired를 expiring으로 고친다"
+    ],
+    "answer": 2,
+    "okMsg": "분사구문만 있고 주절 본동사가 없는 비문이므로 주절 동사를 세워야 합니다.",
+    "explanationHtml": "분사구문만 있고 주절 본동사가 없는 비문이므로 주절 동사를 세워야 합니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "<code>The packet forwarded by relay-09, containing modified bytes, failed checks.</code>의 진짜 뼈대는?",
+    "choices": [
+      "modified bytes failed relay-09.",
+      "relay-09 contained modified bytes.",
+      "The packet failed checks.",
+      "The packet forwarded relay-09."
+    ],
+    "answer": 2,
+    "okMsg": "forwarded ~와 containing ~ 두 분사 덩어리를 빼면 The packet failed checks만 남습니다.",
+    "explanationHtml": "forwarded ~와 containing ~ 두 분사 덩어리를 빼면 The packet failed checks만 남습니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "<code>Parsed lazily, large JSON files consume less memory.</code>에서 <code>Parsed lazily</code>의 의미는?",
+    "choices": [
+      "지연 파싱될 때(필요할 때만 조금씩 해석될 때)",
+      "파싱이 실패해 에러를 던질 때",
+      "게으른 개발자가 파서를 삭제할 때",
+      "실무 문서 기준 JSON 파일이 스스로 메모리를 늘릴 때"
+    ],
+    "answer": 0,
+    "okMsg": "주절 주어 large JSON files가 지연 파싱되는 수동 분사구문입니다.",
+    "explanationHtml": "주절 주어 large JSON files가 지연 파싱되는 수동 분사구문입니다."
   }
 ];
   </script>

@@ -71,7 +71,7 @@ u = Xc.T @ vecs[:, -1]; u /= np.linalg.norm(u)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제24화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -209,6 +209,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "E[Bz + μ + ε] = μ, Cov(Bz + ε) = B·I·Bᵀ + σ²I = B Bᵀ + σ²I → N(x | μ, B Bᵀ + σ² I)!",
     "explanationHtml": "가우시안의 선형변환과 독립 합 성질로 관측 공분산이 저랭크 구조 <code>BBᵀ</code>와 등방성 잡음 <code>σ²I</code>의 합으로 나타납니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "1000 × 20",
+      "1000 × 1000",
+      "20 × 20",
+      "20 × 1000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 80",
+      "2000 × 2000",
+      "80 × 2000",
+      "80 × 80"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "10000 × 10000",
+      "10000 × 30",
+      "30 × 30",
+      "30 × 10000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "1000 × 1000",
+      "30 × 1000",
+      "30 × 30",
+      "1000 × 30"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "50 × 1000",
+      "1000 × 50",
+      "50 × 50",
+      "1000 × 1000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "80 × 80",
+      "80 × 10000",
+      "10000 × 80",
+      "10000 × 10000"
+    ],
+    "answer": 0,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 100</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "2000 × 100",
+      "100 × 2000",
+      "100 × 100"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(100×100) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>100 × 100</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "4096 × 4096",
+      "20 × 4096",
+      "20 × 20",
+      "4096 × 20"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "50 × 4096",
+      "50 × 50",
+      "4096 × 50",
+      "4096 × 4096"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "30 × 2000",
+      "2000 × 30",
+      "30 × 30",
+      "2000 × 2000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 80</code>, 특성 차원 <code>D = 1000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "80 × 80",
+      "1000 × 80",
+      "80 × 1000",
+      "1000 × 1000"
+    ],
+    "answer": 0,
+    "okMsg": "D×D(1000×1000) 대신 작은 N×N(80×80) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>80 × 80</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 30</code>, 특성 차원 <code>D = 4096</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "4096 × 30",
+      "30 × 4096",
+      "4096 × 4096",
+      "30 × 30"
+    ],
+    "answer": 3,
+    "okMsg": "D×D(4096×4096) 대신 작은 N×N(30×30) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>30 × 30</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 20</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "20 × 20",
+      "20 × 2000",
+      "2000 × 20"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(20×20) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>20 × 20</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 10000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "10000 × 50",
+      "50 × 10000",
+      "50 × 50",
+      "10000 × 10000"
+    ],
+    "answer": 2,
+    "okMsg": "D×D(10000×10000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "샘플 수 <code>N = 50</code>, 특성 차원 <code>D = 2000</code>(<code>D ≫ N</code>)인 고차원 이미지 데이터에서 고차원 PCA 트릭이 고유분해하는 그람 행렬의 크기는?",
+    "choices": [
+      "2000 × 2000",
+      "50 × 50",
+      "2000 × 50",
+      "50 × 2000"
+    ],
+    "answer": 1,
+    "okMsg": "D×D(2000×2000) 대신 작은 N×N(50×50) 행렬을 고유분해합니다!",
+    "explanationHtml": "<code>XᵀX</code>와 <code>XXᵀ</code>의 0이 아닌 고윳값이 같다는 성질을 이용해 <code>50 × 50</code> 크기만 풉니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 4</code>)의 제1특잇값이 <code>σ₁ = 8</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "16",
+      "2",
+      "32",
+      "64"
+    ],
+    "answer": 0,
+    "okMsg": "λ₁ = σ₁² / N = 8² / 4 = 16!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 40</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "160",
+      "80",
+      "1600"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ = σ₁² / N = 40² / 20 = 80!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 20</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "40",
+      "400",
+      "20",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "λ₁ = σ₁² / N = 20² / 20 = 20!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 30</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "900",
+      "90",
+      "3",
+      "180"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 30² / 10 = 90!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 8</code>)의 제1특잇값이 <code>σ₁ = 8</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "1",
+      "64",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ = σ₁² / N = 8² / 8 = 8!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 5</code>)의 제1특잇값이 <code>σ₁ = 10</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "20",
+      "40",
+      "100"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 10² / 5 = 20!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 20</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "2",
+      "400",
+      "80",
+      "40"
+    ],
+    "answer": 3,
+    "okMsg": "λ₁ = σ₁² / N = 20² / 10 = 40!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 20</code>)의 제1특잇값이 <code>σ₁ = 60</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "180",
+      "3",
+      "3600",
+      "360"
+    ],
+    "answer": 0,
+    "okMsg": "λ₁ = σ₁² / N = 60² / 20 = 180!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "중심화된 데이터 행렬 <code>X</code>(샘플 수 <code>N = 10</code>)의 제1특잇값이 <code>σ₁ = 10</code>일 때, 공분산 행렬 <code>(1/N)XᵀX</code>의 제1고윳값 <code>λ₁</code>은?",
+    "choices": [
+      "100",
+      "10",
+      "1",
+      "20"
+    ],
+    "answer": 1,
+    "okMsg": "λ₁ = σ₁² / N = 10² / 10 = 10!",
+    "explanationHtml": "SVD의 특잇값과 공분산 고윳값 사이에는 <code>λ_i = σ_i² / N</code> 관계가 성립합니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 760</code>보다 적은 <code>N = 38</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "759개",
+      "760개",
+      "38개",
+      "37개"
+    ],
+    "answer": 3,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 37개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 37</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 988</code>보다 적은 <code>N = 51</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "987개",
+      "51개",
+      "988개",
+      "50개"
+    ],
+    "answer": 3,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 50개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 50</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 617</code>보다 적은 <code>N = 54</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "54개",
+      "616개",
+      "53개",
+      "617개"
+    ],
+    "answer": 2,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 53개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 53</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 551</code>보다 적은 <code>N = 27</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "27개",
+      "26개",
+      "551개",
+      "550개"
+    ],
+    "answer": 1,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 26개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 26</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 503</code>보다 적은 <code>N = 54</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "53개",
+      "503개",
+      "54개",
+      "502개"
+    ],
+    "answer": 0,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 53개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 53</code>차원 부분공간에 놓입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "특성 차원 <code>D = 989</code>보다 적은 <code>N = 30</code>개 샘플을 평균 0으로 중심화했을 때, 분산이 0보다 큰 주성분의 <strong>최대 개수</strong>는?",
+    "choices": [
+      "989개",
+      "29개",
+      "988개",
+      "30개"
+    ],
+    "answer": 1,
+    "okMsg": "중심화 제약(∑x_n = 0)으로 자유도가 1 줄어 최대 N - 1 = 29개!",
+    "explanationHtml": "<code>N</code>개 점의 평균을 원점으로 맞추면 최대 <code>N - 1 = 29</code>차원 부분공간에 놓입니다."
   }
 ];
   </script>

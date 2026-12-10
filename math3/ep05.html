@@ -78,7 +78,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제5화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -216,6 +216,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "Q⁻¹ = Qᵀ = (1/√2)[[1, 1], [-1, 1]]이므로 x = Qᵀ·(√2, 0)ᵀ = (1, -1)ᵀ!",
     "explanationHtml": "직교행렬의 역행렬은 전치행렬이므로 <code>x = (1/√2)[[1, 1], [-1, 1]]·(√2, 0)ᵀ = (1, -1)ᵀ</code>입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (8, -15)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(8/17, -15/17)",
+      "(-15/17, 8/17)",
+      "(8/23, -15/23)",
+      "(8, -15)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 17이므로 (8/17, -15/17)!",
+    "explanationHtml": "유클리드 노름 <code>17</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-8, 15)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-8, 15)",
+      "(-8/23, 15/23)",
+      "(15/17, -8/17)",
+      "(-8/17, 15/17)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 17이므로 (-8/17, 15/17)!",
+    "explanationHtml": "유클리드 노름 <code>17</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (3, -4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, -4/7)",
+      "(3, -4)",
+      "(3/5, -4/5)",
+      "(-4/5, 3/5)"
+    ],
+    "answer": 2,
+    "okMsg": "||v||₂ = 5이므로 (3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-9, -12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-9, -12)",
+      "(-3/7, -4/7)",
+      "(-3/5, -4/5)",
+      "(-4/5, -3/5)"
+    ],
+    "answer": 2,
+    "okMsg": "||v||₂ = 15이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>15</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (6, 8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, 4/7)",
+      "(4/5, 3/5)",
+      "(6, 8)",
+      "(3/5, 4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 10이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-12, -16)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/7, -4/7)",
+      "(-12, -16)",
+      "(-4/5, -3/5)",
+      "(-3/5, -4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 20이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>20</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (5, -12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(5/17, -12/17)",
+      "(5, -12)",
+      "(-12/13, 5/13)",
+      "(5/13, -12/13)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 13이므로 (5/13, -12/13)!",
+    "explanationHtml": "유클리드 노름 <code>13</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (6, -8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/5, -4/5)",
+      "(3/7, -4/7)",
+      "(6, -8)",
+      "(-4/5, 3/5)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 10이므로 (3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-7, 24)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-7, 24)",
+      "(-7/25, 24/25)",
+      "(-7/31, 24/31)",
+      "(24/25, -7/25)"
+    ],
+    "answer": 1,
+    "okMsg": "||v||₂ = 25이므로 (-7/25, 24/25)!",
+    "explanationHtml": "유클리드 노름 <code>25</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-6, -8)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/7, -4/7)",
+      "(-4/5, -3/5)",
+      "(-6, -8)",
+      "(-3/5, -4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 10이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>10</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (9, 12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3/7, 4/7)",
+      "(9, 12)",
+      "(4/5, 3/5)",
+      "(3/5, 4/5)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 15이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>15</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-3, -4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/5, -4/5)",
+      "(-4/5, -3/5)",
+      "(-3, -4)",
+      "(-3/7, -4/7)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 5이므로 (-3/5, -4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (3, 4)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(3, 4)",
+      "(3/5, 4/5)",
+      "(4/5, 3/5)",
+      "(3/7, 4/7)"
+    ],
+    "answer": 1,
+    "okMsg": "||v||₂ = 5이므로 (3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>5</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-5, 12)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-5/17, 12/17)",
+      "(-5, 12)",
+      "(12/13, -5/13)",
+      "(-5/13, 12/13)"
+    ],
+    "answer": 3,
+    "okMsg": "||v||₂ = 13이므로 (-5/13, 12/13)!",
+    "explanationHtml": "유클리드 노름 <code>13</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "벡터 <code>v = (-12, 16)</code>를 크기 1인 단위벡터로 정규화한 <code>v / ||v||₂</code>는?",
+    "choices": [
+      "(-3/5, 4/5)",
+      "(-12, 16)",
+      "(-3/7, 4/7)",
+      "(4/5, -3/5)"
+    ],
+    "answer": 0,
+    "okMsg": "||v||₂ = 20이므로 (-3/5, 4/5)!",
+    "explanationHtml": "유클리드 노름 <code>20</code>로 각 성분을 나누면 단위벡터가 됩니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (4, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 6)",
+      "(4, 0)",
+      "(4, 6)",
+      "(0, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (4, 6) - 4·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(4, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (-5, 7)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(-5, 0)",
+      "(0, 7)",
+      "(0, -7)",
+      "(-5, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "u₂ = (-5, 7) - -5·(1, 0) = (0, 7)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(-5, 0)</code>을 빼면 직교 성분 <code>(0, 7)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (4, 7)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(4, 7)",
+      "(0, -7)",
+      "(4, 0)",
+      "(0, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "u₂ = (4, 7) - 4·(1, 0) = (0, 7)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(4, 0)</code>을 빼면 직교 성분 <code>(0, 7)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (5, 3)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(5, 0)",
+      "(0, -3)",
+      "(5, 3)",
+      "(0, 3)"
+    ],
+    "answer": 3,
+    "okMsg": "u₂ = (5, 3) - 5·(1, 0) = (0, 3)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(5, 0)</code>을 빼면 직교 성분 <code>(0, 3)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (5, -6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, -6)",
+      "(0, 6)",
+      "(5, 0)",
+      "(5, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (5, -6) - 5·(1, 0) = (0, -6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(5, 0)</code>을 빼면 직교 성분 <code>(0, -6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (1, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 6)",
+      "(1, 0)",
+      "(1, 6)",
+      "(0, -6)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (1, 6) - 1·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(1, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (-7, 2)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, 2)",
+      "(0, -2)",
+      "(-7, 2)",
+      "(-7, 0)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (-7, 2) - -7·(1, 0) = (0, 2)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(-7, 0)</code>을 빼면 직교 성분 <code>(0, 2)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (3, -3)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(0, -3)",
+      "(3, -3)",
+      "(3, 0)",
+      "(0, 3)"
+    ],
+    "answer": 0,
+    "okMsg": "u₂ = (3, -3) - 3·(1, 0) = (0, -3)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(3, 0)</code>을 빼면 직교 성분 <code>(0, -3)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "그람-슈미트 과정에서 첫 번째 직교벡터가 <code>u₁ = (1, 0)</code>이고 두 번째 입력이 <code>b₂ = (6, 6)</code>일 때, <code>u₁</code> 성분을 제거한 직교벡터 <code>u₂</code>는?",
+    "choices": [
+      "(6, 0)",
+      "(6, 6)",
+      "(0, 6)",
+      "(0, -6)"
+    ],
+    "answer": 2,
+    "okMsg": "u₂ = (6, 6) - 6·(1, 0) = (0, 6)!",
+    "explanationHtml": "<code>u₁</code> 방향 정사영 <code>(6, 0)</code>을 빼면 직교 성분 <code>(0, 6)</code>만 남습니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^10</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 9</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "10",
+      "9",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 10 → dim(U⊥) = 10 - 9 = 1!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>1</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^14</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 1</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "14",
+      "1",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 14 → dim(U⊥) = 14 - 1 = 13!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>13</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^14</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 9</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "5",
+      "6",
+      "9",
+      "14"
+    ],
+    "answer": 0,
+    "okMsg": "dim(U) + dim(U⊥) = 14 → dim(U⊥) = 14 - 9 = 5!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>5</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^9</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 1</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "9",
+      "1",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 9 → dim(U⊥) = 9 - 1 = 8!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>8</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^6</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 2</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "okMsg": "dim(U) + dim(U⊥) = 6 → dim(U⊥) = 6 - 2 = 4!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>4</code>가 직교보공간의 차원입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "<code>ℝ^16</code>의 부분공간 <code>U</code>의 차원이 <code>dim(U) = 10</code>일 때 직교보공간 <code>U⊥</code>의 차원은?",
+    "choices": [
+      "16",
+      "10",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "dim(U) + dim(U⊥) = 16 → dim(U⊥) = 16 - 10 = 6!",
+    "explanationHtml": "전체 공간 차원에서 부분공간 차원을 뺀 <code>6</code>가 직교보공간의 차원입니다."
   }
 ];
   </script>

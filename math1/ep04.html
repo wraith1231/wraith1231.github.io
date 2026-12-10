@@ -165,7 +165,7 @@ a = Fraction(3); assert a**4 * a**(-2) == a**2</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -315,6 +315,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "(a^x + a^(-x))² = a^(2x) + 2 + a^(-2x) = 9 → 7!",
     "explanationHtml": "양변을 제곱하면 <code>a<sup>2x</sup> + 2·a<sup>x</sup>·a<sup>-x</sup> + a<sup>-2x</sup> = 9</code>이고 <code>a<sup>x</sup>·a<sup>-x</sup> = 1</code>이므로 <code>a<sup>2x</sup> + a<sup>-2x</sup> = 7</code>입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>4<sup>2</sup> × 4<sup>5</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^10",
+      "4^7",
+      "8^7",
+      "4^3"
+    ],
+    "answer": 1,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 4^7입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 4^7입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>4<sup>5</sup> × 4<sup>3</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^2",
+      "8^8",
+      "4^15",
+      "4^8"
+    ],
+    "answer": 3,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 4^8입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 4^8입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>4<sup>5</sup> × 4<sup>5</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^25",
+      "4^0",
+      "4^10",
+      "8^10"
+    ],
+    "answer": 2,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 4^10입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 4^10입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>5<sup>5</sup> × 5<sup>4</sup></code>을 간단히 하면?",
+    "choices": [
+      "10^9",
+      "5^1",
+      "5^20",
+      "5^9"
+    ],
+    "answer": 3,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 5^9입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 5^9입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>5<sup>2</sup> × 5<sup>1</sup></code>을 간단히 하면?",
+    "choices": [
+      "10^3",
+      "5^3",
+      "5^1",
+      "5^2"
+    ],
+    "answer": 1,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 5^3입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 5^3입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>2<sup>3</sup> × 2<sup>5</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^8",
+      "2^15",
+      "2^8",
+      "2^2"
+    ],
+    "answer": 2,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 2^8입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 2^8입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>2<sup>5</sup> × 2<sup>1</sup></code>을 간단히 하면?",
+    "choices": [
+      "2^5",
+      "2^6",
+      "4^6",
+      "2^4"
+    ],
+    "answer": 1,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 2^6입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 2^6입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>5<sup>5</sup> × 5<sup>5</sup></code>을 간단히 하면?",
+    "choices": [
+      "5^0",
+      "5^25",
+      "10^10",
+      "5^10"
+    ],
+    "answer": 3,
+    "okMsg": "밑이 같을 때 곱셈은 지수를 더하므로 5^10입니다.",
+    "explanationHtml": "밑이 같을 때 곱셈은 지수를 더하므로 5^10입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>2<sup>-1</sup></code>의 분수 값은?",
+    "choices": [
+      "-2",
+      "2",
+      "1/2 (+1)",
+      "1/2"
+    ],
+    "answer": 3,
+    "okMsg": "a^(-n) = 1 / a^n = 1/2입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/2입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>3<sup>-2</sup></code>의 분수 값은?",
+    "choices": [
+      "1/6",
+      "-9",
+      "1/9",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "a^(-n) = 1 / a^n = 1/9입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/9입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "지수법칙으로 <code>5<sup>12</sup> × 5<sup>1</sup></code>을 간단히 하면?",
+    "choices": [
+      "5^11",
+      "5^12",
+      "10^13",
+      "5^13"
+    ],
+    "answer": 3,
+    "okMsg": "밑이 같은 곱셈은 지수 합 → 5^13입니다.",
+    "explanationHtml": "밑이 같은 곱셈은 지수 합 → 5^13입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>4<sup>-1</sup></code>의 분수 값은?",
+    "choices": [
+      "4",
+      "1/4 (+1)",
+      "1/4",
+      "-4"
+    ],
+    "answer": 2,
+    "okMsg": "a^(-n) = 1 / a^n = 1/4입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/4입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>5<sup>-3</sup></code>의 분수 값은?",
+    "choices": [
+      "1/15",
+      "125",
+      "-125",
+      "1/125"
+    ],
+    "answer": 3,
+    "okMsg": "a^(-n) = 1 / a^n = 1/125입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/125입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>3<sup>-5</sup></code>의 분수 값은?",
+    "choices": [
+      "243",
+      "1/243",
+      "-243",
+      "1/15"
+    ],
+    "answer": 1,
+    "okMsg": "a^(-n) = 1 / a^n = 1/243입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/243입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음의 지수 <code>2<sup>-4</sup></code>의 분수 값은?",
+    "choices": [
+      "1/8",
+      "-16",
+      "16",
+      "1/16"
+    ],
+    "answer": 3,
+    "okMsg": "a^(-n) = 1 / a^n = 1/16입니다.",
+    "explanationHtml": "a^(-n) = 1 / a^n = 1/16입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(5<sup>4</sup>)<sup>3</sup> ÷ 5<sup>7</sup></code>을 간단히 하면?",
+    "choices": [
+      "5^7",
+      "5^19",
+      "5^5",
+      "5^12"
+    ],
+    "answer": 2,
+    "okMsg": "(5^4)^3 = 5^12에서 지수 7을 빼면 5^5입니다.",
+    "explanationHtml": "(5^4)^3 = 5^12에서 지수 7을 빼면 5^5입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(3<sup>2</sup>)<sup>2</sup> ÷ 3<sup>4</sup></code>을 간단히 하면?",
+    "choices": [
+      "3^0",
+      "3^0 (+1)",
+      "3^8",
+      "3^4"
+    ],
+    "answer": 0,
+    "okMsg": "(3^2)^2 = 3^4에서 지수 4을 빼면 3^0입니다.",
+    "explanationHtml": "(3^2)^2 = 3^4에서 지수 4을 빼면 3^0입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(4<sup>2</sup>)<sup>4</sup> ÷ 4<sup>6</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^6",
+      "4^14",
+      "4^2",
+      "4^8"
+    ],
+    "answer": 2,
+    "okMsg": "(4^2)^4 = 4^8에서 지수 6을 빼면 4^2입니다.",
+    "explanationHtml": "(4^2)^4 = 4^8에서 지수 6을 빼면 4^2입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(4<sup>3</sup>)<sup>3</sup> ÷ 4<sup>6</sup></code>을 간단히 하면?",
+    "choices": [
+      "4^15",
+      "4^3",
+      "4^6",
+      "4^9"
+    ],
+    "answer": 1,
+    "okMsg": "(4^3)^3 = 4^9에서 지수 6을 빼면 4^3입니다.",
+    "explanationHtml": "(4^3)^3 = 4^9에서 지수 6을 빼면 4^3입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(3<sup>3</sup>)<sup>4</sup> ÷ 3<sup>7</sup></code>을 간단히 하면?",
+    "choices": [
+      "3^19",
+      "3^12",
+      "3^7",
+      "3^5"
+    ],
+    "answer": 3,
+    "okMsg": "(3^3)^4 = 3^12에서 지수 7을 빼면 3^5입니다.",
+    "explanationHtml": "(3^3)^4 = 3^12에서 지수 7을 빼면 3^5입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(2<sup>4</sup>)<sup>2</sup> ÷ 2<sup>6</sup></code>을 간단히 하면?",
+    "choices": [
+      "2^14",
+      "2^8",
+      "2^6",
+      "2^2"
+    ],
+    "answer": 3,
+    "okMsg": "(2^4)^2 = 2^8에서 지수 6을 빼면 2^2입니다.",
+    "explanationHtml": "(2^4)^2 = 2^8에서 지수 6을 빼면 2^2입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(2<sup>4</sup>)<sup>3</sup> ÷ 2<sup>7</sup></code>을 간단히 하면?",
+    "choices": [
+      "2^7",
+      "2^19",
+      "2^5",
+      "2^12"
+    ],
+    "answer": 2,
+    "okMsg": "(2^4)^3 = 2^12에서 지수 7을 빼면 2^5입니다.",
+    "explanationHtml": "(2^4)^3 = 2^12에서 지수 7을 빼면 2^5입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(8<sup>5</sup>)<sup>4</sup> ÷ 8<sup>5</sup></code>을 간단히 하면?",
+    "choices": [
+      "8^25",
+      "8^20",
+      "8^4",
+      "8^15"
+    ],
+    "answer": 3,
+    "okMsg": "지수법칙으로 8^(20 - 5) = 8^15입니다.",
+    "explanationHtml": "지수법칙으로 8^(20 - 5) = 8^15입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>(2<sup>3</sup>)<sup>3</sup> ÷ 2<sup>6</sup></code>을 간단히 하면?",
+    "choices": [
+      "2^3",
+      "2^15",
+      "2^6",
+      "2^9"
+    ],
+    "answer": 0,
+    "okMsg": "(2^3)^3 = 2^9에서 지수 6을 빼면 2^3입니다.",
+    "explanationHtml": "(2^3)^3 = 2^9에서 지수 6을 빼면 2^3입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>2x</sup> = 5</code>일 때, <code>(a<sup>3x</sup> + a<sup>-x</sup>) / a<sup>x</sup></code>의 값은?",
+    "choices": [
+      "24/5",
+      "25",
+      "26/5",
+      "5/2"
+    ],
+    "answer": 2,
+    "okMsg": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 5 + 1/5 = 26/5입니다.",
+    "explanationHtml": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 5 + 1/5 = 26/5입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>2x</sup> = 3</code>일 때, <code>(a<sup>3x</sup> + a<sup>-x</sup>) / a<sup>x</sup></code>의 값은?",
+    "choices": [
+      "10/3",
+      "3/2",
+      "8/3",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 3 + 1/3 = 10/3입니다.",
+    "explanationHtml": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 3 + 1/3 = 10/3입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>2x</sup> = 2</code>일 때, <code>(a<sup>3x</sup> + a<sup>-x</sup>) / a<sup>x</sup></code>의 값은?",
+    "choices": [
+      "4",
+      "5/2",
+      "1",
+      "3/2"
+    ],
+    "answer": 1,
+    "okMsg": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 2 + 1/2 = 5/2입니다.",
+    "explanationHtml": "분자·분모를 a^x로 나누면 a^(2x) + a^(-2x) = 2 + 1/2 = 5/2입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>x</sup> + a<sup>-x</sup> = 6</code>일 때 <code>a<sup>2x</sup> + a<sup>-2x</sup></code>의 값은?",
+    "choices": [
+      "36",
+      "34",
+      "12",
+      "38"
+    ],
+    "answer": 1,
+    "okMsg": "양변 제곱 후 2를 빼면 6² - 2 = 34입니다.",
+    "explanationHtml": "양변 제곱 후 2를 빼면 6² - 2 = 34입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>x</sup> + a<sup>-x</sup> = 18</code>일 때 <code>a<sup>2x</sup> + a<sup>-2x</sup></code>의 값은?",
+    "choices": [
+      "324",
+      "322",
+      "326",
+      "36"
+    ],
+    "answer": 1,
+    "okMsg": "양변 제곱 후 2를 빼면 18² - 2 = 322입니다.",
+    "explanationHtml": "양변 제곱 후 2를 빼면 18² - 2 = 322입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<code>a<sup>x</sup> + a<sup>-x</sup> = 20</code>일 때 <code>a<sup>2x</sup> + a<sup>-2x</sup></code>의 값은?",
+    "choices": [
+      "398",
+      "40",
+      "400",
+      "402"
+    ],
+    "answer": 0,
+    "okMsg": "양변 제곱 후 2를 빼면 20² - 2 = 398입니다.",
+    "explanationHtml": "양변 제곱 후 2를 빼면 20² - 2 = 398입니다."
   }
 ];
   </script>

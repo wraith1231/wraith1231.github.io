@@ -72,7 +72,7 @@ is_indep = np.allclose(Pxy, np.outer(Px, Py))</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제13화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -210,6 +210,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "독립이면 x를 알아도 y의 분포가 변하지 않아 p(y | x) = p(y), 따라서 p(x, y) = p(x)·p(y)!",
     "explanationHtml": "독립성 조건 <code>p(x, y) = p(x)p(y)</code>은 모든 <code>x, y</code> 조합에 대해 성립해야 합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=4/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/10",
+      "17/20",
+      "3/20",
+      "1/10"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=1/20, P(1,0)=1/20, P(1,1)=17/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/10 ± 1",
+      "9/10",
+      "1/20"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+1)/20 = 1/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=2/20, P(1,1)=15/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/20",
+      "1/10",
+      "1/5",
+      "17/20"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=1/20, P(1,0)=4/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/20",
+      "1/4",
+      "9/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+1)/20 = 1/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=2/20, P(1,0)=2/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "4/5",
+      "1/5 ± 1",
+      "1/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+2)/20 = 1/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=2/20, P(1,0)=1/20, P(1,1)=16/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/20",
+      "1/20",
+      "17/20",
+      "1/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+2)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=2/20, P(1,0)=2/20, P(1,1)=12/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "7/10",
+      "3/10 ± 1",
+      "1/5",
+      "3/10"
+    ],
+    "answer": 3,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+2)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=4/20, P(1,0)=3/20, P(1,1)=9/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "3/5",
+      "2/5",
+      "7/20"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+4)/20 = 2/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=1/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/20",
+      "1/10",
+      "1/4",
+      "3/4"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (1+4)/20 = 1/4!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "3/10",
+      "3/20",
+      "1/10",
+      "7/10"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+4)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=4/20, P(1,0)=3/20, P(1,1)=11/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "3/10",
+      "1/10",
+      "7/10"
+    ],
+    "answer": 1,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+4)/20 = 3/10!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/10</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=3/20, P(1,0)=1/20, P(1,1)=12/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/5",
+      "1/4",
+      "13/20",
+      "7/20"
+    ],
+    "answer": 3,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+3)/20 = 7/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>7/20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=4/20, P(1,0)=1/20, P(1,1)=11/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "2/5",
+      "3/5",
+      "1/5"
+    ],
+    "answer": 1,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+4)/20 = 2/5!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=4/20, P(0,1)=1/20, P(1,0)=2/20, P(1,1)=13/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/4",
+      "1/5",
+      "3/10",
+      "3/4"
+    ],
+    "answer": 0,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (4+1)/20 = 1/4!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "결합확률이 <code>P(0,0)=2/20, P(0,1)=1/20, P(1,0)=3/20, P(1,1)=14/20</code>일 때 주변확률 <code>P(X=0)</code>은?",
+    "choices": [
+      "1/10",
+      "1/4",
+      "3/20",
+      "17/20"
+    ],
+    "answer": 2,
+    "okMsg": "합의 법칙: P(X=0) = P(0,0) + P(0,1) = (2+1)/20 = 3/20!",
+    "explanationHtml": "<code>Y</code>에 대해 모두 더해 주변화하면 <code>3/20</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 4/5</code>, <code>P(A ∩ B) = 7/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "14/25",
+      "39/40",
+      "1/10",
+      "7/8"
+    ],
+    "answer": 3,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 7/10 / 4/5 = 7/8!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 7/8</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 3/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "7/10",
+      "3/20",
+      "3/5",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 3/10 / 1/2 = 3/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 3/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 1/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "1/5",
+      "1/20",
+      "3/10",
+      "2/5"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/10 / 1/2 = 1/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 7/10</code>, <code>P(A ∩ B) = 3/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "37/70",
+      "3/7",
+      "21/100",
+      "2/5"
+    ],
+    "answer": 1,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 3/10 / 7/10 = 3/7!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 3/7</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 4/5</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "1/4",
+      "3/5",
+      "4/25",
+      "7/20"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 4/5 = 1/4!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/4</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 2/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "4/5",
+      "9/10",
+      "1/10",
+      "1/5"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 2/5 / 1/2 = 4/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 4/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 1/2</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "2/5",
+      "3/10",
+      "1/10",
+      "1/2"
+    ],
+    "answer": 0,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 1/2 = 2/5!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 3/5</code>, <code>P(A ∩ B) = 1/5</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "13/30",
+      "3/25",
+      "1/3",
+      "2/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/5 / 3/5 = 1/3!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>P(B) = 3/10</code>, <code>P(A ∩ B) = 1/10</code>일 때 조건부 확률 <code>P(A | B)</code>는?",
+    "choices": [
+      "3/100",
+      "13/30",
+      "1/3",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "P(A|B) = P(A∩B) / P(B) = 1/10 / 3/10 = 1/3!",
+    "explanationHtml": "곱의 법칙을 변형하면 <code>P(A|B) = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[-4, 8]</code> 위의 연속 균등분포 <code>U(-4, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "12",
+      "1/12",
+      "1/13",
+      "1/6"
+    ],
+    "answer": 1,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(-4)) = 1/12!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>12</code>의 역수 <code>1/12</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[3, 5]</code> 위의 연속 균등분포 <code>U(3, 5)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "2",
+      "1",
+      "1/3",
+      "1/2"
+    ],
+    "answer": 3,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(5-(3)) = 1/2!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>2</code>의 역수 <code>1/2</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[0, 3]</code> 위의 연속 균등분포 <code>U(0, 3)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "2/3",
+      "3",
+      "1/4",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(3-(0)) = 1/3!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>3</code>의 역수 <code>1/3</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[3, 8]</code> 위의 연속 균등분포 <code>U(3, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/6",
+      "5",
+      "1/5",
+      "2/5"
+    ],
+    "answer": 2,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(3)) = 1/5!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>5</code>의 역수 <code>1/5</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[1, 8]</code> 위의 연속 균등분포 <code>U(1, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/7",
+      "7",
+      "2/7",
+      "1/8"
+    ],
+    "answer": 0,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(1)) = 1/7!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>7</code>의 역수 <code>1/7</code>입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "구간 <code>[2, 8]</code> 위의 연속 균등분포 <code>U(2, 8)</code>의 확률밀도함수 <code>p(x)</code>의 상수 높이는?",
+    "choices": [
+      "1/7",
+      "1/3",
+      "1/6",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "전체 면적 (b-a)·c = 1 → c = 1/(8-(2)) = 1/6!",
+    "explanationHtml": "PDF의 전체 적분값이 1이어야 하므로 구간 길이 <code>6</code>의 역수 <code>1/6</code>입니다."
   }
 ];
   </script>

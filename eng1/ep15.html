@@ -86,7 +86,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제15화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -224,6 +224,266 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "Rob Pike의 유명한 정의처럼 동시성(Concurrency)은 여러 일을 다루는 구조(dealing with), 병렬성(Parallelism)은 동시에 실행(executing simultaneously)입니다!",
     "explanationHtml": "동시성은 여러 작업을 번갈아 다루는 구조(<code>deals with</code>), 병렬성은 멀티 코어에서 실제로 같은 순간에 동시 실행(<code>executes simultaneously</code>)하는 개념입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Latency</code>의 정확한 뜻은?",
+    "choices": [
+      "스레드 동시 실행",
+      "시스템 동작상 초당 처리 요청 수",
+      "메모리 영구 저장",
+      "요청 1건의 응답 지연 시간"
+    ],
+    "answer": 3,
+    "okMsg": "Latency = 지연 시간(낮을수록 좋음)입니다.",
+    "explanationHtml": "Latency = 지연 시간(낮을수록 좋음)입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Throughput</code>의 정확한 뜻은?",
+    "choices": [
+      "임시 휘발성 메모리",
+      "단위 시간당 처리량(예: req/s)",
+      "요청 1건의 왕복 시간",
+      "암호화 부가 비용"
+    ],
+    "answer": 1,
+    "okMsg": "Throughput = 처리량(높을수록 좋음)입니다.",
+    "explanationHtml": "Throughput = 처리량(높을수록 좋음)입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Volatile</code> / <code>Ephemeral</code>의 뜻은?",
+    "choices": [
+      "전원·세션 종료 시 사라지는 휘발성·임시성",
+      "표준 스펙상 여러 코어에서 병렬 실행되는 성질",
+      "디스크에 영구 보존되는 성질",
+      "원자적으로 롤백되는 성질"
+    ],
+    "answer": 0,
+    "okMsg": "volatile/ephemeral ↔ persistent입니다.",
+    "explanationHtml": "volatile/ephemeral ↔ persistent입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Overhead</code>의 뜻은?",
+    "choices": [
+      "데이터 영구 저장소",
+      "본 작업 외에 추가로 드는 부가 비용(시간·메모리)",
+      "네트워크 패킷 손실",
+      "최대 허용 처리량"
+    ],
+    "answer": 1,
+    "okMsg": "Overhead = 부가 비용입니다.",
+    "explanationHtml": "Overhead = 부가 비용입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Parallelism</code>의 뜻은?",
+    "choices": [
+      "단일 코어에서 작업을 번갈아 처리",
+      "데이터베이스 롤백",
+      "멀티 코어에서 여러 작업을 물리적으로 동시 실행",
+      "시스템 동작상 같은 요청을 여러 번 보내도 결과 동일"
+    ],
+    "answer": 2,
+    "okMsg": "Parallelism = 물리적 병렬 실행입니다.",
+    "explanationHtml": "Parallelism = 물리적 병렬 실행입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Concurrency</code>의 뜻은?",
+    "choices": [
+      "여러 작업을 번갈아 다루는 논리적 구조",
+      "지연 시간을 측정하는 단위",
+      "파일을 영구 저장하는 방식",
+      "반드시 멀티 코어가 필요한 물리적 동시 실행"
+    ],
+    "answer": 0,
+    "okMsg": "Concurrency = 동시성입니다.",
+    "explanationHtml": "Concurrency = 동시성입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Bottleneck</code>의 뜻은?",
+    "choices": [
+      "표준 스펙상 최고 성능을 내는 캐시 계층",
+      "무중단 롤백 스위치",
+      "전체 시스템 성능을 가로막는 병목 구간",
+      "임시 토큰 저장소"
+    ],
+    "answer": 2,
+    "okMsg": "Bottleneck = 병목입니다.",
+    "explanationHtml": "Bottleneck = 병목입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Atomic</code>의 뜻은?",
+    "choices": [
+      "실무 문서 기준 여러 단계로 나눠 일부만 커밋하는 연산",
+      "선형 시간에 끝나는 정렬",
+      "휘발성 메모리에만 쓰는 연산",
+      "전부 성공하거나 전부 실패하는 불가분 연산"
+    ],
+    "answer": 3,
+    "okMsg": "Atomic = All or Nothing입니다.",
+    "explanationHtml": "Atomic = All or Nothing입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Persistent storage</code>의 예로 알맞은 것은?",
+    "choices": [
+      "시스템 동작상 휘발성 임시 RAM 캐시",
+      "전송 중인 임시 버퍼",
+      "SSD / 데이터베이스 디스크",
+      "CPU 레지스터"
+    ],
+    "answer": 2,
+    "okMsg": "전원이 꺼져도 남는 저장소가 persistent입니다.",
+    "explanationHtml": "전원이 꺼져도 남는 저장소가 persistent입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "<code>Idempotent</code> HTTP 메서드의 대표 예는?",
+    "choices": [
+      "GET / PUT / DELETE",
+      "비멱등 카운터 증가",
+      "일반적으로 POST (일반 결제 생성)",
+      "중복 주문 생성"
+    ],
+    "answer": 0,
+    "okMsg": "GET/PUT/DELETE는 멱등, 일반 POST는 비멱등입니다.",
+    "explanationHtml": "GET/PUT/DELETE는 멱등, 일반 POST는 비멱등입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "네트워크 지연은 2ms로 매우 낮지만 초당 5건밖에 처리 못 하는 서버의 문제는?",
+    "choices": [
+      "원자성 위반",
+      "낮은 처리량(Low Throughput)",
+      "높은 지연 시간(High Latency)",
+      "휘발성 메모리 누수"
+    ],
+    "answer": 1,
+    "okMsg": "초당 건수는 Throughput입니다.",
+    "explanationHtml": "초당 건수는 Throughput입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>DB disk IO is the main bottleneck.</code>의 뜻은?",
+    "choices": [
+      "DB 디스크 입출력이 전체 성능의 주된 병목이다",
+      "실무 문서 기준 DB 디스크가 영구 저장을 지원한다",
+      "DB 디스크가 오버헤드를 없앤다",
+      "DB 디스크가 멱등성을 보장한다"
+    ],
+    "answer": 0,
+    "okMsg": "main bottleneck = 주된 병목입니다.",
+    "explanationHtml": "main bottleneck = 주된 병목입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>Encryption adds 3ms of overhead per request.</code>의 뜻은?",
+    "choices": [
+      "암호화가 요청당 3ms의 부가 비용을 추가한다",
+      "시스템 동작상 암호화가 지연을 3ms 줄여 준다",
+      "암호화가 처리량을 3배 늘린다",
+      "암호화가 3ms 후 자동 해제된다"
+    ],
+    "answer": 0,
+    "okMsg": "adds overhead = 부가 비용 추가입니다.",
+    "explanationHtml": "adds overhead = 부가 비용 추가입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>Non-idempotent endpoints require an idempotency key.</code>의 이유는?",
+    "choices": [
+      "지연 시간을 0ms로 줄이기 위해",
+      "메모리를 휘발성으로 바꾸기 위해",
+      "단일 코어를 멀티 코어로 늘리기 위해",
+      "네트워크 재시도 시 중복 결제·중복 생성을 막기 위해"
+    ],
+    "answer": 3,
+    "okMsg": "재시도 중복 방지용 키입니다.",
+    "explanationHtml": "재시도 중복 방지용 키입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>The transfer must be atomic.</code>를 어긴 장애 사례는?",
+    "choices": [
+      "A 계좌에서 출금만 되고 B 계좌 입금은 실패한 채 끝났다",
+      "이체 요청이 10ms 만에 완료되었다",
+      "입금 실패 시 출금도 함께 롤백되었다",
+      "출금과 입금이 모두 성공했다"
+    ],
+    "answer": 0,
+    "okMsg": "부분 성공(출금만 성공)이 원자성 위반입니다.",
+    "explanationHtml": "부분 성공(출금만 성공)이 원자성 위반입니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "<code>Ephemeral containers lose local files on restart.</code>의 뜻은?",
+    "choices": [
+      "컨테이너는 재시작해도 로컬 파일을 영구 보존한다",
+      "로컬 파일이 자동으로 백업된다",
+      "컨테이너는 재시작할 수 없다",
+      "임시 컨테이너는 재시작 시 로컬 파일을 잃는다"
+    ],
+    "answer": 3,
+    "okMsg": "ephemeral = 임시·휘발성입니다.",
+    "explanationHtml": "ephemeral = 임시·휘발성입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "<code>Batching increases throughput at the cost of slightly higher latency.</code>의 정확한 해석은?",
+    "choices": [
+      "배치 처리는 오버헤드를 완전히 제거한다",
+      "시스템 동작상 배치 처리는 지연을 0으로 만들고 처리량을 줄인다",
+      "배치 처리는 약간의 지연 증가를 대가로 처리량을 높인다",
+      "배치 처리는 처리량과 지연을 둘 다 악화시킨다"
+    ],
+    "answer": 2,
+    "okMsg": "at the cost of ~ = ~을 대가로입니다.",
+    "explanationHtml": "at the cost of ~ = ~을 대가로입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "단일 코어 CPU에서 Node.js나 Python asyncio가 수천 개의 HTTP 연결을 동시에 다루는 개념은?",
+    "choices": [
+      "Persistence (영구성)",
+      "Concurrency (동시성)",
+      "Parallelism (물리적 병렬성)",
+      "Atomicity (원자성)"
+    ],
+    "answer": 1,
+    "okMsg": "단일 코어에서 I/O 대기를 번갈아 처리하는 것은 Concurrency입니다.",
+    "explanationHtml": "단일 코어에서 I/O 대기를 번갈아 처리하는 것은 Concurrency입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "<code>Making the webhook handler idempotent prevented duplicate charges during the retry storm.</code>의 의미는?",
+    "choices": [
+      "웹훅 핸들러가 재시도를 전면 차단해 모든 결제가 실패했다",
+      "웹훅 핸들러가 데이터를 휘발성 메모리에 버렸다",
+      "웹훅 핸들러를 멱등하게 만든 덕분에 재시도 폭풍 중 이중 청구를 막았다",
+      "재시도 폭풍 때문에 멱등성이 깨져 이중 청구가 났다"
+    ],
+    "answer": 2,
+    "okMsg": "idempotent 설계로 중복 청구를 방지했습니다.",
+    "explanationHtml": "idempotent 설계로 중복 청구를 방지했습니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "<code>Persistent volume vs Ephemeral disk</code> 선택 기준 중 옳은 것은?",
+    "choices": [
+      "실무 문서 기준 데이터베이스 파일은 Ephemeral, 임시 캐시는 Persistent를 쓴다",
+      "둘 다 재부팅 시 데이터가 영구 삭제된다",
+      "둘 다 영구 저장이므로 차이가 없다",
+      "데이터베이스 파일은 Persistent, 임시 캐시·빌드 산출물은 Ephemeral을 쓴다"
+    ],
+    "answer": 3,
+    "okMsg": "영구 데이터는 Persistent, 임시 데이터는 Ephemeral입니다.",
+    "explanationHtml": "영구 데이터는 Persistent, 임시 데이터는 Ephemeral입니다."
   }
 ];
   </script>

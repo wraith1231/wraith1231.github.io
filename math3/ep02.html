@@ -82,7 +82,7 @@ rank = np.sum(s &gt; 1e-10); null_basis = Vt[rank:]</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제2화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -220,6 +220,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "rank(A·B) ≤ min(rank(A), rank(B)) = min(2, 1) = 1!",
     "explanationHtml": "행렬 곱 <code>A·B</code>의 열공간은 <code>A</code>에 의해 변환된 <code>B</code>의 열공간이므로 차원이 <code>rank(B)</code>보다 커질 수 없고 <code>rank(A)</code>보다도 커질 수 없습니다. 따라서 최댓값은 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>6 × 10</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 5</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "5",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 10 → nullity = 10 - 5 = 5!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>10 - 5 = 5</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>10 × 6</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 4</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 6 → nullity = 6 - 4 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>6 - 4 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>9 × 4</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 4</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "5",
+      "2",
+      "0",
+      "4"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 4 → nullity = 4 - 4 = 0!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>4 - 4 = 0</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 13</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "3",
+      "13",
+      "0",
+      "10"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 13 → nullity = 13 - 3 = 10!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>13 - 3 = 10</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 4</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "0",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 4 → nullity = 4 - 3 = 1!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>4 - 3 = 1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>9 × 7</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 6</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "6",
+      "7",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 7 → nullity = 7 - 6 = 1!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>7 - 6 = 1</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>6 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 5</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 5 = 0!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 5 = 0</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 10</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "7",
+      "2",
+      "3",
+      "10"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 10 → nullity = 10 - 3 = 7!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>10 - 3 = 7</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>12 × 13</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 11</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "13",
+      "1",
+      "2",
+      "11"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 13 → nullity = 13 - 11 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>13 - 11 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 3 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 3 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 3</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "2",
+      "5",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 3 = 2!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 3 = 2</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>7 × 5</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 1</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "6",
+      "1",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 5 → nullity = 5 - 1 = 4!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>5 - 1 = 4</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>11 × 11</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 8</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "4",
+      "3",
+      "11",
+      "8"
+    ],
+    "answer": 1,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 11 → nullity = 11 - 8 = 3!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>11 - 8 = 3</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>5 × 14</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 2</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "14",
+      "3",
+      "2",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 14 → nullity = 14 - 2 = 12!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>14 - 2 = 12</code>입니다."
+  },
+  {
+    "source": "EP.02 하",
+    "stemHtml": "<code>3 × 7</code> 행렬 <code>A</code>의 랭크가 <code>rk(A) = 2</code>일 때, 랭크-널리티 정리에 따른 영공간 차원 <code>dim(ker(A))</code>은?",
+    "choices": [
+      "5",
+      "1",
+      "7",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "rk(A) + nullity(A) = 열 개수 7 → nullity = 7 - 2 = 5!",
+    "explanationHtml": "랭크-널리티 정리 <code>rk(A) + dim(ker(A)) = n</code>에서 <code>7 - 2 = 5</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(3, 1)</code>와 <code>(12, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "4",
+      "-4",
+      "5",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(12, k) = 4·(3, 1)이므로 k = 4!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 1×4 = 4</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(6, 2)</code>와 <code>(30, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "30",
+      "-10",
+      "11"
+    ],
+    "answer": 0,
+    "okMsg": "(30, k) = 5·(6, 2)이므로 k = 10!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 2×5 = 10</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(1, 6)</code>와 <code>(3, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "19",
+      "18",
+      "-18",
+      "3"
+    ],
+    "answer": 1,
+    "okMsg": "(3, k) = 3·(1, 6)이므로 k = 18!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×3 = 18</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(1, 5)</code>와 <code>(5, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "25",
+      "-25",
+      "26",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "(5, k) = 5·(1, 5)이므로 k = 25!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 5×5 = 25</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(2, 2)</code>와 <code>(6, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "7",
+      "5",
+      "-6",
+      "6"
+    ],
+    "answer": 3,
+    "okMsg": "(6, k) = 3·(2, 2)이므로 k = 6!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 2×3 = 6</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(5, 4)</code>와 <code>(15, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "-12",
+      "15",
+      "13",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "(15, k) = 3·(5, 4)이므로 k = 12!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 4×3 = 12</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(2, 3)</code>와 <code>(6, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "10",
+      "6",
+      "9",
+      "-9"
+    ],
+    "answer": 2,
+    "okMsg": "(6, k) = 3·(2, 3)이므로 k = 9!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 3×3 = 9</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(3, 6)</code>와 <code>(12, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "24",
+      "-24",
+      "12",
+      "25"
+    ],
+    "answer": 0,
+    "okMsg": "(12, k) = 4·(3, 6)이므로 k = 24!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×4 = 24</code>입니다."
+  },
+  {
+    "source": "EP.02 중",
+    "stemHtml": "두 벡터 <code>(6, 6)</code>와 <code>(18, k)</code>가 <strong>선형종속</strong>이 되도록 하는 상수 <code>k</code>는?",
+    "choices": [
+      "18",
+      "-18",
+      "19",
+      "9"
+    ],
+    "answer": 0,
+    "okMsg": "(18, k) = 3·(6, 6)이므로 k = 18!",
+    "explanationHtml": "한 벡터가 다른 벡터의 실수배일 때 선형종속이므로 <code>k = 6×3 = 18</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[3, 2, 1], [0, 5, 2], [0, 0, 7]]</code>에서 대각성분이 <code>(3, 5, 7)</code>이고 행 소거 후 영행이 <code>0</code>개일 때 랭크는?",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "okMsg": "영이 아닌 피벗 행 개수 = 3!",
+    "explanationHtml": "영행이 <code>0</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>3</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[2, 1, 2], [0, 3, 1], [0, 0, 0]]</code>에서 대각성분이 <code>(2, 3, 0)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "3",
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[1, 1, 4], [0, 0, 1], [0, 0, 0]]</code>에서 대각성분이 <code>(1, 0, 0)</code>이고 행 소거 후 영행이 <code>2</code>개일 때 랭크는?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "영이 아닌 피벗 행 개수 = 1!",
+    "explanationHtml": "영행이 <code>2</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>1</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[0, 5, 2], [0, 4, 5], [0, 0, 5]]</code>에서 대각성분이 <code>(0, 4, 5)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[2, 4, 4], [0, 3, 4], [0, 0, 0]]</code>에서 대각성분이 <code>(2, 3, 0)</code>이고 행 소거 후 영행이 <code>1</code>개일 때 랭크는?",
+    "choices": [
+      "0",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "영이 아닌 피벗 행 개수 = 2!",
+    "explanationHtml": "영행이 <code>1</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>2</code>입니다."
+  },
+  {
+    "source": "EP.02 상",
+    "stemHtml": "상삼각 행렬 <code>[[1, 4, 3], [0, 0, 4], [0, 0, 0]]</code>에서 대각성분이 <code>(1, 0, 0)</code>이고 행 소거 후 영행이 <code>2</code>개일 때 랭크는?",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "영이 아닌 피벗 행 개수 = 1!",
+    "explanationHtml": "영행이 <code>2</code>개이므로 독립 행(피벗) 개수인 랭크는 <code>1</code>입니다."
   }
 ];
   </script>

@@ -71,7 +71,7 @@ post_mean = alpha_post / (alpha_post + beta_post)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제16화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -209,6 +209,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "∫ p(x|θ)dx = 1의 양변을 θ로 미분하면 ∇A(θ) = E[φ(x)], 두 번 미분한 ∇²A(θ)는 Cov(φ(x))!",
     "explanationHtml": "<code>A(θ)</code>는 누적생성함수(Log-Partition Function) 역할을 하며, 1차 미분은 평균, 2차 미분(헤시안)은 공분산 행렬을 줍니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 5)</code>를 두고 <code>8</code>회 시행 중 앞면이 <code>6</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 11)",
+      "Beta(6, 2)",
+      "Beta(12, 11)",
+      "Beta(10, 7)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 4+6 = 10, β' = 5+2 = 7!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>6</code>를 <code>α</code>에, 실패 횟수 <code>2</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(1, 2)</code>를 두고 <code>8</code>회 시행 중 앞면이 <code>1</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(1, 7)",
+      "Beta(9, 3)",
+      "Beta(2, 9)",
+      "Beta(8, 3)"
+    ],
+    "answer": 2,
+    "okMsg": "α' = 1+1 = 2, β' = 2+7 = 9!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>1</code>를 <code>α</code>에, 실패 횟수 <code>7</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 6)</code>를 두고 <code>11</code>회 시행 중 앞면이 <code>10</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(14, 7)",
+      "Beta(10, 1)",
+      "Beta(5, 16)",
+      "Beta(15, 16)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 4+10 = 14, β' = 6+1 = 7!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>10</code>를 <code>α</code>에, 실패 횟수 <code>1</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 1)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>13</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 14)",
+      "Beta(19, 14)",
+      "Beta(13, 1)",
+      "Beta(18, 2)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+13 = 18, β' = 1+1 = 2!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>13</code>를 <code>α</code>에, 실패 횟수 <code>1</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(3, 1)</code>를 두고 <code>13</code>회 시행 중 앞면이 <code>9</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(7, 10)",
+      "Beta(9, 4)",
+      "Beta(16, 10)",
+      "Beta(12, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 3+9 = 12, β' = 1+4 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>9</code>를 <code>α</code>에, 실패 횟수 <code>4</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 4)</code>를 두고 <code>11</code>회 시행 중 앞면이 <code>2</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(16, 6)",
+      "Beta(14, 6)",
+      "Beta(2, 9)",
+      "Beta(7, 13)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+2 = 7, β' = 4+9 = 13!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>2</code>를 <code>α</code>에, 실패 횟수 <code>9</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 2)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>5</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(5, 9)",
+      "Beta(19, 7)",
+      "Beta(14, 7)",
+      "Beta(10, 11)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+5 = 10, β' = 2+9 = 11!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>5</code>를 <code>α</code>에, 실패 횟수 <code>9</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(3, 2)</code>를 두고 <code>6</code>회 시행 중 앞면이 <code>4</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(9, 6)",
+      "Beta(4, 2)",
+      "Beta(5, 6)",
+      "Beta(7, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 3+4 = 7, β' = 2+2 = 4!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>4</code>를 <code>α</code>에, 실패 횟수 <code>2</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 3)</code>를 두고 <code>6</code>회 시행 중 앞면이 <code>3</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(3, 3)",
+      "Beta(11, 6)",
+      "Beta(8, 9)",
+      "Beta(8, 6)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+3 = 8, β' = 3+3 = 6!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>3</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(4, 4)</code>를 두고 <code>15</code>회 시행 중 앞면이 <code>2</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(6, 17)",
+      "Beta(17, 6)",
+      "Beta(2, 13)",
+      "Beta(19, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 4+2 = 6, β' = 4+13 = 17!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>2</code>를 <code>α</code>에, 실패 횟수 <code>13</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 6)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>3</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(19, 9)",
+      "Beta(3, 11)",
+      "Beta(8, 17)",
+      "Beta(16, 9)"
+    ],
+    "answer": 2,
+    "okMsg": "α' = 5+3 = 8, β' = 6+11 = 17!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>3</code>를 <code>α</code>에, 실패 횟수 <code>11</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(1, 4)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>10</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(5, 14)",
+      "Beta(10, 4)",
+      "Beta(15, 14)",
+      "Beta(11, 8)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 1+10 = 11, β' = 4+4 = 8!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>10</code>를 <code>α</code>에, 실패 횟수 <code>4</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(5, 2)</code>를 두고 <code>10</code>회 시행 중 앞면이 <code>7</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(8, 9)",
+      "Beta(15, 9)",
+      "Beta(7, 3)",
+      "Beta(12, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "α' = 5+7 = 12, β' = 2+3 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>7</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(2, 2)</code>를 두고 <code>12</code>회 시행 중 앞면이 <code>9</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(14, 11)",
+      "Beta(11, 5)",
+      "Beta(9, 3)",
+      "Beta(5, 11)"
+    ],
+    "answer": 1,
+    "okMsg": "α' = 2+9 = 11, β' = 2+3 = 5!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>9</code>를 <code>α</code>에, 실패 횟수 <code>3</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "동전 앞면 확률에 켤레사전분포 <code>Beta(6, 6)</code>를 두고 <code>14</code>회 시행 중 앞면이 <code>6</code>번 나왔을 때 사후분포는?",
+    "choices": [
+      "Beta(12, 14)",
+      "Beta(20, 12)",
+      "Beta(14, 12)",
+      "Beta(6, 8)"
+    ],
+    "answer": 0,
+    "okMsg": "α' = 6+6 = 12, β' = 6+8 = 14!",
+    "explanationHtml": "베타-이항 켤레성으로 성공 횟수 <code>6</code>를 <code>α</code>에, 실패 횟수 <code>8</code>를 <code>β</code>에 더합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 10)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/12",
+      "7/17",
+      "10/17",
+      "7/12"
+    ],
+    "answer": 1,
+    "okMsg": "(7) / (17) = 7/17!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/17</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(8, 5)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/13",
+      "4/3",
+      "5/6",
+      "8/13"
+    ],
+    "answer": 3,
+    "okMsg": "(8) / (13) = 8/13!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 8/13</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 4)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "5/6",
+      "7/6",
+      "4/11",
+      "7/11"
+    ],
+    "answer": 3,
+    "okMsg": "(7) / (11) = 7/11!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/11</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(7, 3)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "4/5",
+      "7/10",
+      "7/5",
+      "3/10"
+    ],
+    "answer": 1,
+    "okMsg": "(7) / (10) = 7/10!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 7/10</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(8, 10)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "1/3",
+      "8/9",
+      "5/9",
+      "4/9"
+    ],
+    "answer": 3,
+    "okMsg": "(8) / (18) = 4/9!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 4/9</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(6, 12)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "1/8",
+      "3/4",
+      "2/3",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "(6) / (18) = 1/3!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 1/3</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(13, 2)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "13/12",
+      "2/15",
+      "11/12",
+      "13/15"
+    ],
+    "answer": 3,
+    "okMsg": "(13) / (15) = 13/15!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 13/15</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(6, 7)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "7/13",
+      "6/13",
+      "1/2",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "(6) / (13) = 6/13!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 6/13</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "사후분포가 <code>Beta(4, 6)</code>일 때 사후 기댓값(평균) <code>α'/(α'+β')</code>는?",
+    "choices": [
+      "3/5",
+      "2/5",
+      "1",
+      "1/4"
+    ],
+    "answer": 1,
+    "okMsg": "(4) / (10) = 2/5!",
+    "explanationHtml": "베타분포 <code>Beta(α', β')</code>의 기댓값은 <code>α' / (α' + β') = 2/5</code>입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = 3X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 7/10</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "-7/30",
+      "21/10",
+      "7/10",
+      "7/30"
+    ],
+    "answer": 3,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 7/10 / |3| = 7/30!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|3|</code>를 곱해 <code>7/30</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -4X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 2/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "8/5",
+      "1/10",
+      "-1/10",
+      "2/5"
+    ],
+    "answer": 1,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 2/5 / |-4| = 1/10!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-4|</code>를 곱해 <code>1/10</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -3X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 4/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "-4/15",
+      "4/5",
+      "4/15",
+      "12/5"
+    ],
+    "answer": 2,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 4/5 / |-3| = 4/15!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-3|</code>를 곱해 <code>4/15</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -2X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 1/2</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "1/4",
+      "1",
+      "1/2",
+      "-1/4"
+    ],
+    "answer": 0,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 1/2 / |-2| = 1/4!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-2|</code>를 곱해 <code>1/4</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = 4X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 4/5</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "4/5",
+      "-1/5",
+      "16/5",
+      "1/5"
+    ],
+    "answer": 3,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 4/5 / |4| = 1/5!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|4|</code>를 곱해 <code>1/5</code>가 됩니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "연속 확률변수 <code>X</code>를 <code>Y = -2X + 1</code>로 변환할 때, 대응점에서의 밀도 <code>p_X(x) = 3/10</code>라면 야코비안을 반영한 <code>p_Y(y)</code>는?",
+    "choices": [
+      "3/5",
+      "-3/20",
+      "3/20",
+      "3/10"
+    ],
+    "answer": 2,
+    "okMsg": "p_Y(y) = p_X(x) · |dx/dy| = 3/10 / |-2| = 3/20!",
+    "explanationHtml": "변수변환 시 확률 질량 보존을 위해 야코비안 절댓값 <code>1/|-2|</code>를 곱해 <code>3/20</code>가 됩니다."
   }
 ];
   </script>

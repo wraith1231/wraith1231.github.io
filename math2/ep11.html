@@ -105,7 +105,7 @@
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -255,6 +255,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "(2, 4, 0) = 2×(1, 2, 0)으로 선형 종속! 독립인 벡터가 2개뿐이므로 2차원!",
     "explanationHtml": "두 번째 벡터가 첫 번째 벡터의 2배이므로 중복됩니다. 남은 두 벡터 <code>(1, 2, 0)</code>과 <code>(0, 1, 1)</code>은 서로 평행하지 않아 선형 독립이므로 생성 공간의 차원은 <code>2차원</code>입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (5)x + (-4)</code>와 <code>q(x) = 5x² + (-2)x + (4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, 3, -8)",
+      "(-1, 7, -8)",
+      "(9, 3, 0)",
+      "(20, -10, -16)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (9, 3, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (2)x + (1)</code>와 <code>q(x) = 2x² + (3)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, -1, -4)",
+      "(6, 5, 6)",
+      "(6, 5, -4)",
+      "(8, 6, 5)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (6, 5, 6)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (5)x + (5)</code>와 <code>q(x) = 1x² + (4)x + (-1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(6, 9, 6)",
+      "(5, 20, -5)",
+      "(4, 1, 6)",
+      "(6, 9, 4)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (6, 9, 4)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 2x² + (1)x + (-3)</code>와 <code>q(x) = 3x² + (5)x + (3)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(6, 5, -9)",
+      "(-1, -4, -6)",
+      "(5, 6, 0)",
+      "(5, 6, -6)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (5, 6, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-4)x + (5)</code>와 <code>q(x) = 1x² + (5)x + (-4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(3, -9, 9)",
+      "(5, 1, 1)",
+      "(5, 1, 9)",
+      "(4, -20, -20)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (5, 1, 1)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (-4)x + (3)</code>와 <code>q(x) = 4x² + (1)x + (2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, -3, 5)",
+      "(1, -5, 1)",
+      "(20, -4, 6)",
+      "(9, -3, 1)"
+    ],
+    "answer": 0,
+    "okMsg": "동차항 계수끼리 더해 (9, -3, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (2)x + (1)</code>와 <code>q(x) = 2x² + (1)x + (-1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, 2, -1)",
+      "(3, 3, 0)",
+      "(3, 3, 2)",
+      "(-1, 1, 2)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (3, 3, 0)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-1)x + (-2)</code>와 <code>q(x) = 4x² + (-3)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(8, -4, -7)",
+      "(8, -4, 3)",
+      "(0, 2, -7)",
+      "(16, 3, -10)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (8, -4, 3)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (-3)x + (0)</code>와 <code>q(x) = 2x² + (-3)x + (-2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(2, 9, 0)",
+      "(3, -6, 2)",
+      "(-1, 0, 2)",
+      "(3, -6, -2)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (3, -6, -2)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (4)x + (3)</code>와 <code>q(x) = 1x² + (-3)x + (2)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(4, -12, 6)",
+      "(3, 7, 1)",
+      "(5, 1, 5)",
+      "(5, 1, 1)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (5, 1, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 5x² + (5)x + (2)</code>와 <code>q(x) = 2x² + (1)x + (3)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(7, 6, 5)",
+      "(3, 4, -1)",
+      "(7, 6, -1)",
+      "(10, 5, 6)"
+    ],
+    "answer": 0,
+    "okMsg": "동차항 계수끼리 더해 (7, 6, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 3x² + (5)x + (2)</code>와 <code>q(x) = 3x² + (1)x + (5)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(9, 5, 10)",
+      "(0, 4, -3)",
+      "(6, 6, 7)",
+      "(6, 6, -3)"
+    ],
+    "answer": 2,
+    "okMsg": "동차항 계수끼리 더해 (6, 6, 7)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-1)x + (4)</code>와 <code>q(x) = 3x² + (2)x + (1)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(1, -3, 3)",
+      "(7, 1, 5)",
+      "(7, 1, 3)",
+      "(12, -2, 4)"
+    ],
+    "answer": 1,
+    "okMsg": "동차항 계수끼리 더해 (7, 1, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 1x² + (3)x + (-3)</code>와 <code>q(x) = 3x² + (3)x + (-4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(-2, 0, 1)",
+      "(3, 9, 12)",
+      "(4, 6, 1)",
+      "(4, 6, -7)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (4, 6, -7)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "2차 다항식 <code>p(x) = 4x² + (-4)x + (1)</code>와 <code>q(x) = 3x² + (1)x + (4)</code>의 합 <code>(p+q)(x)</code>를 계수 벡터로 쓰면?",
+    "choices": [
+      "(7, -3, -3)",
+      "(1, -5, -3)",
+      "(12, -4, 4)",
+      "(7, -3, 5)"
+    ],
+    "answer": 3,
+    "okMsg": "동차항 계수끼리 더해 (7, -3, 5)!",
+    "explanationHtml": "다항식 공간의 덧셈은 계수 벡터의 성분별 덧셈과 같습니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>20</code>, 세로 <code>32</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "56차원",
+      "5120차원",
+      "2560차원",
+      "640차원"
+    ],
+    "answer": 2,
+    "okMsg": "20 × 32 × 4 = 2560차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>2560</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>48</code>, 세로 <code>24</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "76차원",
+      "1152차원",
+      "9216차원",
+      "4608차원"
+    ],
+    "answer": 3,
+    "okMsg": "48 × 24 × 4 = 4608차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>4608</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>12</code>, 세로 <code>28</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "336차원",
+      "1008차원",
+      "41차원",
+      "672차원"
+    ],
+    "answer": 0,
+    "okMsg": "12 × 28 × 1 = 336차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>336</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>8</code>, 세로 <code>10</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "640차원",
+      "320차원",
+      "80차원",
+      "22차원"
+    ],
+    "answer": 1,
+    "okMsg": "8 × 10 × 4 = 320차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>320</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>10</code>, 세로 <code>16</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "27차원",
+      "320차원",
+      "480차원",
+      "160차원"
+    ],
+    "answer": 3,
+    "okMsg": "10 × 16 × 1 = 160차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>160</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>48</code>, 세로 <code>8</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "384차원",
+      "768차원",
+      "1152차원",
+      "57차원"
+    ],
+    "answer": 0,
+    "okMsg": "48 × 8 × 1 = 384차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>384</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>64</code>, 세로 <code>20</code>, 채널 수 <code>3</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "3840차원",
+      "1280차원",
+      "7680차원",
+      "87차원"
+    ],
+    "answer": 0,
+    "okMsg": "64 × 20 × 3 = 3840차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>3840</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>20</code>, 세로 <code>12</code>, 채널 수 <code>1</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "33차원",
+      "720차원",
+      "480차원",
+      "240차원"
+    ],
+    "answer": 3,
+    "okMsg": "20 × 12 × 1 = 240차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>240</code>차원입니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "가로 <code>28</code>, 세로 <code>20</code>, 채널 수 <code>4</code>인 이미지를 하나의 1차원 벡터로 펼쳤을 때 벡터의 차원은?",
+    "choices": [
+      "560차원",
+      "2240차원",
+      "52차원",
+      "4480차원"
+    ],
+    "answer": 1,
+    "okMsg": "28 × 20 × 4 = 2240차원 벡터!",
+    "explanationHtml": "각 픽셀의 채널 값이 하나의 좌표축이 되므로 총 <code>2240</code>차원입니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>5</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_5</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "7차원",
+      "10차원",
+      "6차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^5}의 개수는 상수항 1을 포함해 6개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^5</code>까지 총 <code>6</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>7</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_7</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "8차원",
+      "14차원",
+      "7차원",
+      "9차원"
+    ],
+    "answer": 0,
+    "okMsg": "기저 {1, x, x², ..., x^7}의 개수는 상수항 1을 포함해 8개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^7</code>까지 총 <code>8</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>3</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_3</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "6차원",
+      "3차원",
+      "4차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^3}의 개수는 상수항 1을 포함해 4개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^3</code>까지 총 <code>4</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>4</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_4</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "5차원",
+      "4차원",
+      "6차원",
+      "8차원"
+    ],
+    "answer": 0,
+    "okMsg": "기저 {1, x, x², ..., x^4}의 개수는 상수항 1을 포함해 5개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^4</code>까지 총 <code>5</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>6</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_6</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "8차원",
+      "6차원",
+      "7차원",
+      "12차원"
+    ],
+    "answer": 2,
+    "okMsg": "기저 {1, x, x², ..., x^6}의 개수는 상수항 1을 포함해 7개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^6</code>까지 총 <code>7</code>개의 일차독립 기저가 필요합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "차수가 <code>8</code> 이하인 모든 실수 계수 다항식의 벡터공간 <code>P_8</code>의 차원(기저 원소 개수)은?",
+    "choices": [
+      "16차원",
+      "10차원",
+      "8차원",
+      "9차원"
+    ],
+    "answer": 3,
+    "okMsg": "기저 {1, x, x², ..., x^8}의 개수는 상수항 1을 포함해 9개!",
+    "explanationHtml": "상수항 <code>1</code>부터 <code>x^8</code>까지 총 <code>9</code>개의 일차독립 기저가 필요합니다."
   }
 ];
   </script>

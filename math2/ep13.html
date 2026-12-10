@@ -108,7 +108,7 @@ cen = (f(x+h) - f(x-h)) / (2*h)</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -258,6 +258,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "이차항 전개 시 h² 항이 완벽히 소거되어 h와 무관하게 2at + b = f'(t)가 됩니다!",
     "explanationHtml": "<code>[a(t+h)² + b(t+h) - a(t-h)² - b(t-h)] / (2h) = (4ath + 2bh) / (2h) = 2at + b = f'(t)</code>이므로 이차함수에 대해서는 중심 차분의 절단 오차가 정확히 <code>0</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[2, 7]</code>의 평균변화율은?",
+    "choices": [
+      "20",
+      "8",
+      "16",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "(98 - 8) / (7 - 2) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(2)) / (7 - 2) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[5, 9]</code>의 평균변화율은?",
+    "choices": [
+      "30",
+      "28",
+      "20",
+      "26"
+    ],
+    "answer": 1,
+    "okMsg": "(162 - 50) / (9 - 5) = 28!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(5)) / (9 - 5) = 28</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[1, 4]</code>의 평균변화율은?",
+    "choices": [
+      "24",
+      "8",
+      "20",
+      "16"
+    ],
+    "answer": 2,
+    "okMsg": "(64 - 4) / (4 - 1) = 20!",
+    "explanationHtml": "평균변화율 <code>(V(4) - V(1)) / (4 - 1) = 20</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[1, 5]</code>의 평균변화율은?",
+    "choices": [
+      "8",
+      "28",
+      "20",
+      "24"
+    ],
+    "answer": 3,
+    "okMsg": "(100 - 4) / (5 - 1) = 24!",
+    "explanationHtml": "평균변화율 <code>(V(5) - V(1)) / (5 - 1) = 24</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[2, 4]</code>의 평균변화율은?",
+    "choices": [
+      "21",
+      "15",
+      "12",
+      "18"
+    ],
+    "answer": 3,
+    "okMsg": "(48 - 12) / (4 - 2) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(4) - V(2)) / (4 - 2) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 6]</code>의 평균변화율은?",
+    "choices": [
+      "18",
+      "24",
+      "21",
+      "6"
+    ],
+    "answer": 2,
+    "okMsg": "(108 - 3) / (6 - 1) = 21!",
+    "explanationHtml": "평균변화율 <code>(V(6) - V(1)) / (6 - 1) = 21</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[4, 10]</code>의 평균변화율은?",
+    "choices": [
+      "52",
+      "56",
+      "32",
+      "60"
+    ],
+    "answer": 1,
+    "okMsg": "(400 - 64) / (10 - 4) = 56!",
+    "explanationHtml": "평균변화율 <code>(V(10) - V(4)) / (10 - 4) = 56</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 7]</code>의 평균변화율은?",
+    "choices": [
+      "24",
+      "21",
+      "27",
+      "6"
+    ],
+    "answer": 0,
+    "okMsg": "(147 - 3) / (7 - 1) = 24!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(1)) / (7 - 1) = 24</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 4t²</code>에서 구간 <code>[4, 7]</code>의 평균변화율은?",
+    "choices": [
+      "48",
+      "32",
+      "44",
+      "40"
+    ],
+    "answer": 2,
+    "okMsg": "(196 - 64) / (7 - 4) = 44!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(4)) / (7 - 4) = 44</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[1, 5]</code>의 평균변화율은?",
+    "choices": [
+      "15",
+      "18",
+      "6",
+      "21"
+    ],
+    "answer": 1,
+    "okMsg": "(75 - 3) / (5 - 1) = 18!",
+    "explanationHtml": "평균변화율 <code>(V(5) - V(1)) / (5 - 1) = 18</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 1t²</code>에서 구간 <code>[4, 9]</code>의 평균변화율은?",
+    "choices": [
+      "13",
+      "12",
+      "14",
+      "8"
+    ],
+    "answer": 0,
+    "okMsg": "(81 - 16) / (9 - 4) = 13!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(4)) / (9 - 4) = 13</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[4, 9]</code>의 평균변화율은?",
+    "choices": [
+      "36",
+      "24",
+      "42",
+      "39"
+    ],
+    "answer": 3,
+    "okMsg": "(243 - 48) / (9 - 4) = 39!",
+    "explanationHtml": "평균변화율 <code>(V(9) - V(4)) / (9 - 4) = 39</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 3t²</code>에서 구간 <code>[4, 6]</code>의 평균변화율은?",
+    "choices": [
+      "27",
+      "30",
+      "33",
+      "24"
+    ],
+    "answer": 1,
+    "okMsg": "(108 - 48) / (6 - 4) = 30!",
+    "explanationHtml": "평균변화율 <code>(V(6) - V(4)) / (6 - 4) = 30</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 2t²</code>에서 구간 <code>[1, 7]</code>의 평균변화율은?",
+    "choices": [
+      "16",
+      "18",
+      "14",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "(98 - 2) / (7 - 1) = 16!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(1)) / (7 - 1) = 16</code>입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "유량 함수 <code>V(t) = 1t²</code>에서 구간 <code>[2, 7]</code>의 평균변화율은?",
+    "choices": [
+      "8",
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "(49 - 4) / (7 - 2) = 9!",
+    "explanationHtml": "평균변화율 <code>(V(7) - V(2)) / (7 - 2) = 9</code>입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 3x²</code>의 <code>x = 2</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "12",
+      "18",
+      "15",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "(27 - 12) / 1 = 15!",
+    "explanationHtml": "전진차분은 참 미분값 <code>12</code>보다 <code>3</code>만큼 큰 <code>15</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 2x²</code>의 <code>x = 2</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "4",
+      "8",
+      "14",
+      "12"
+    ],
+    "answer": 3,
+    "okMsg": "(32 - 8) / 2 = 12!",
+    "explanationHtml": "전진차분은 참 미분값 <code>8</code>보다 <code>4</code>만큼 큰 <code>12</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 1x²</code>의 <code>x = 1</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "2",
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "okMsg": "(9 - 1) / 2 = 4!",
+    "explanationHtml": "전진차분은 참 미분값 <code>2</code>보다 <code>2</code>만큼 큰 <code>4</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 2x²</code>의 <code>x = 1</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "8",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "(8 - 2) / 1 = 6!",
+    "explanationHtml": "전진차분은 참 미분값 <code>4</code>보다 <code>2</code>만큼 큰 <code>6</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 4x²</code>의 <code>x = 3</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "12",
+      "24",
+      "36",
+      "32"
+    ],
+    "answer": 3,
+    "okMsg": "(100 - 36) / 2 = 32!",
+    "explanationHtml": "전진차분은 참 미분값 <code>24</code>보다 <code>8</code>만큼 큰 <code>32</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 4</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "20",
+      "55",
+      "40",
+      "50"
+    ],
+    "answer": 3,
+    "okMsg": "(180 - 80) / 2 = 50!",
+    "explanationHtml": "전진차분은 참 미분값 <code>40</code>보다 <code>10</code>만큼 큰 <code>50</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 2</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "35",
+      "10",
+      "20",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "(80 - 20) / 2 = 30!",
+    "explanationHtml": "전진차분은 참 미분값 <code>20</code>보다 <code>10</code>만큼 큰 <code>30</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 5x²</code>의 <code>x = 5</code>에서 간격 <code>h = 2</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "50",
+      "25",
+      "60",
+      "65"
+    ],
+    "answer": 2,
+    "okMsg": "(245 - 125) / 2 = 60!",
+    "explanationHtml": "전진차분은 참 미분값 <code>50</code>보다 <code>10</code>만큼 큰 <code>60</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>f(x) = 1x²</code>의 <code>x = 6</code>에서 간격 <code>h = 1</code>인 <strong>전진차분</strong> <code>(f(x+h)-f(x))/h</code>의 값은?",
+    "choices": [
+      "13",
+      "11",
+      "14",
+      "12"
+    ],
+    "answer": 0,
+    "okMsg": "(49 - 36) / 1 = 13!",
+    "explanationHtml": "전진차분은 참 미분값 <code>12</code>보다 <code>1</code>만큼 큰 <code>13</code>를 줍니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 5x² + (-3)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "64",
+      "67",
+      "77",
+      "57"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(5)(7)+(-3) = 67와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 67</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 3x² + (5)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "41",
+      "52",
+      "53",
+      "47"
+    ],
+    "answer": 3,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(3)(7)+(5) = 47와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 47</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 2x² + (2)x</code>의 <code>x = 3</code>에서 <strong>중앙차분</strong> <code>(f(x+3)-f(x-3))/(2·3)</code>의 값은?",
+    "choices": [
+      "20",
+      "14",
+      "8",
+      "16"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(2)(3)+(2) = 14와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(3) = 14</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 2x² + (-2)x</code>의 <code>x = 7</code>에서 <strong>중앙차분</strong> <code>(f(x+1)-f(x-1))/(2·1)</code>의 값은?",
+    "choices": [
+      "28",
+      "24",
+      "26",
+      "27"
+    ],
+    "answer": 2,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(2)(7)+(-2) = 26와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(7) = 26</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 3x² + (1)x</code>의 <code>x = 1</code>에서 <strong>중앙차분</strong> <code>(f(x+2)-f(x-2))/(2·2)</code>의 값은?",
+    "choices": [
+      "13",
+      "8",
+      "1",
+      "7"
+    ],
+    "answer": 3,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(3)(1)+(1) = 7와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(1) = 7</code>가 됩니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "<code>f(x) = 4x² + (-2)x</code>의 <code>x = 4</code>에서 <strong>중앙차분</strong> <code>(f(x+3)-f(x-3))/(2·3)</code>의 값은?",
+    "choices": [
+      "42",
+      "30",
+      "18",
+      "28"
+    ],
+    "answer": 1,
+    "okMsg": "2차 함수의 중앙차분은 오차가 상쇄되어 참 미분값 2(4)(4)+(-2) = 30와 정확히 일치!",
+    "explanationHtml": "중앙차분에서 <code>h²</code> 항이 상쇄되므로 정확히 <code>f'(4) = 30</code>가 됩니다."
   }
 ];
   </script>

@@ -72,7 +72,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제29화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -210,6 +210,396 @@ window.QUIZ_POOL = [
     "answer": 3,
     "okMsg": "양의 정부호 행렬끼리의 합, 양수배, 곱은 항상 양의 준정부호(유효 커널)이지만, 뺄셈은 음의 고윳값이 생겨 PSD가 깨질 수 있습니다!",
     "explanationHtml": "커널의 닫힘 성질(합·양수배·곱)을 활용하면 도메인에 맞는 복합 커널을 안전하게 설계할 수 있습니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (2, -1)</code>, <code>z = (-1, 1)</code>일 때 커널값은?",
+    "choices": [
+      "12",
+      "0",
+      "9",
+      "1"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀz = -3 → (-3 + 3)² = 0!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>0</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (0, -2)</code>, <code>z = (2, 2)</code>일 때 커널값은?",
+    "choices": [
+      "5",
+      "-2",
+      "4",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -4 → (-4 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (0, 4)</code>, <code>z = (1, 1)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "19",
+      "7",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-1, 0)</code>, <code>z = (0, -1)</code>일 때 커널값은?",
+    "choices": [
+      "4",
+      "0",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = 0 → (0 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, -2)</code>, <code>z = (1, 4)</code>일 때 커널값은?",
+    "choices": [
+      "103",
+      "50",
+      "49",
+      "-7"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -10 → (-10 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (3, 0)</code>, <code>z = (1, 0)</code>일 때 커널값은?",
+    "choices": [
+      "17",
+      "10",
+      "4",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 3 → (3 + 1)² = 16!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>16</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (4, 2)</code>, <code>z = (-3, -3)</code>일 때 커널값은?",
+    "choices": [
+      "-17",
+      "325",
+      "289",
+      "290"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -18 → (-18 + 1)² = 289!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>289</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-2, -1)</code>, <code>z = (-1, 3)</code>일 때 커널값은?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "-1"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = -1 → (-1 + 2)² = 1!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (-2, -2)</code>, <code>z = (0, -3)</code>일 때 커널값은?",
+    "choices": [
+      "65",
+      "64",
+      "8",
+      "38"
+    ],
+    "answer": 1,
+    "okMsg": "xᵀz = 6 → (6 + 2)² = 64!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>64</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 1)²</code>에 대해 <code>x = (-2, 4)</code>, <code>z = (1, 0)</code>일 때 커널값은?",
+    "choices": [
+      "-1",
+      "5",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -2 → (-2 + 1)² = 1!",
+    "explanationHtml": "내적에 상수 <code>1</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, 0)</code>, <code>z = (-2, 4)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "7",
+      "19",
+      "49"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (2, 0)</code>, <code>z = (-2, 1)</code>일 때 커널값은?",
+    "choices": [
+      "1",
+      "19",
+      "-1",
+      "2"
+    ],
+    "answer": 0,
+    "okMsg": "xᵀz = -4 → (-4 + 3)² = 1!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>1</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 3)²</code>에 대해 <code>x = (-2, 3)</code>, <code>z = (4, 4)</code>일 때 커널값은?",
+    "choices": [
+      "50",
+      "7",
+      "49",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = 4 → (4 + 3)² = 49!",
+    "explanationHtml": "내적에 상수 <code>3</code>를 더한 뒤 제곱해 고차원 내적값 <code>49</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (2, -2)</code>, <code>z = (0, 2)</code>일 때 커널값은?",
+    "choices": [
+      "18",
+      "5",
+      "4",
+      "-2"
+    ],
+    "answer": 2,
+    "okMsg": "xᵀz = -4 → (-4 + 2)² = 4!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>4</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "2차 다항 커널 <code>K(x, z) = (xᵀz + 2)²</code>에 대해 <code>x = (1, 0)</code>, <code>z = (2, -2)</code>일 때 커널값은?",
+    "choices": [
+      "17",
+      "6",
+      "4",
+      "16"
+    ],
+    "answer": 3,
+    "okMsg": "xᵀz = 2 → (2 + 2)² = 16!",
+    "explanationHtml": "내적에 상수 <code>2</code>를 더한 뒤 제곱해 고차원 내적값 <code>16</code>을 바로 계산합니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (1, 4)</code>, <code>z = (3, 6)</code>, <code>γ = 1/8</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 8, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>8</code>와 <code>γ = 1/8</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 1)</code>, <code>z = (2, 4)</code>, <code>γ = 1/18</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "e⁻¹ (약 0.368)",
+      "e⁻² (약 0.135)",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "||x-z||² = 18, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>18</code>와 <code>γ = 1/18</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 0)</code>, <code>z = (1, 0)</code>, <code>γ = 1/4</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "0",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)",
+      "1"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 4, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>4</code>와 <code>γ = 1/4</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, -1)</code>, <code>z = (3, 3)</code>, <code>γ = 1/32</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "e⁻² (약 0.135)",
+      "e⁻¹ (약 0.368)"
+    ],
+    "answer": 3,
+    "okMsg": "||x-z||² = 32, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>32</code>와 <code>γ = 1/32</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (1, 1)</code>, <code>z = (3, 1)</code>, <code>γ = 1/4</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "0",
+      "e⁻² (약 0.135)",
+      "1"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 4, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>4</code>와 <code>γ = 1/4</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (3, 1)</code>, <code>z = (7, 1)</code>, <code>γ = 1/16</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻² (약 0.135)",
+      "0",
+      "1",
+      "e⁻¹ (약 0.368)"
+    ],
+    "answer": 3,
+    "okMsg": "||x-z||² = 16, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>16</code>와 <code>γ = 1/16</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (0, 0)</code>, <code>z = (3, 3)</code>, <code>γ = 1/18</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻² (약 0.135)",
+      "1",
+      "e⁻¹ (약 0.368)",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "||x-z||² = 18, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>18</code>와 <code>γ = 1/18</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (-1, 1)</code>, <code>z = (0, 4)</code>, <code>γ = 1/10</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "1",
+      "0",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 10, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>10</code>와 <code>γ = 1/10</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "RBF 커널 <code>K(x, z) = exp(-γ||x - z||₂²)</code>에서 <code>x = (0, 2)</code>, <code>z = (3, 3)</code>, <code>γ = 1/10</code>일 때 <code>K(x, z)</code>의 값은?",
+    "choices": [
+      "e⁻¹ (약 0.368)",
+      "0",
+      "1",
+      "e⁻² (약 0.135)"
+    ],
+    "answer": 0,
+    "okMsg": "||x-z||² = 10, γ·||x-z||² = 1 → exp(-1) = e⁻¹!",
+    "explanationHtml": "거리 제곱 <code>10</code>와 <code>γ = 1/10</code>의 곱이 1이므로 커널값은 <code>e⁻¹</code>입니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 2)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "17",
+      "5",
+      "25",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "K(x, x) = (1² + 2²)² = 5² = 25!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 25</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (3, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "82",
+      "100",
+      "10",
+      "101"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (3² + 1²)² = 10² = 100!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 100</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 3)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "82",
+      "100",
+      "101",
+      "10"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (1² + 3²)² = 10² = 100!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 100</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (5, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "626",
+      "677",
+      "676",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "K(x, x) = (5² + 1²)² = 26² = 676!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 676</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (3, 5)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "1156",
+      "706",
+      "1157",
+      "34"
+    ],
+    "answer": 0,
+    "okMsg": "K(x, x) = (3² + 5²)² = 34² = 1156!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 1156</code>를 즉시 얻습니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "특징 사상 <code>φ(x) = (x₁², √2·x₁x₂, x₂²)</code>에 대응하는 커널 <code>K(x, z) = (xᵀz)²</code>에서 <code>x = (1, 1)</code>일 때 <code>||φ(x)||₂² = K(x, x)</code>는?",
+    "choices": [
+      "5",
+      "4",
+      "7",
+      "2"
+    ],
+    "answer": 1,
+    "okMsg": "K(x, x) = (1² + 1²)² = 2² = 4!",
+    "explanationHtml": "커널 트릭으로 <code>φ(x)</code>를 직접 전개하지 않고도 <code>(xᵀx)² = 4</code>를 즉시 얻습니다."
   }
 ];
   </script>

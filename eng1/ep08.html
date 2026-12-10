@@ -85,7 +85,7 @@
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제8화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -223,6 +223,266 @@ window.QUIZ_POOL = [
     "answer": 2,
     "okMsg": "토큰이 무효(Otherwise 진입)이면서 AND 내부 헬스체크 IP가 아닐 때(unless 조건 거짓) 403이 반환됩니다!",
     "explanationHtml": "1단계: 토큰이 유효하면 접근 허용. 2단계(<code>Otherwise</code>, 토큰 무효 시): 내부 헬스체크 IP가 아닌 한(<code>unless</code>) 403 반환. 따라서 3번만 403을 받습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>The token expires unless refreshed.</code>를 코드로 옮기면?",
+    "choices": [
+      "expire(); refresh();",
+      "if (refreshed) expire();",
+      "if (!refreshed) expire();",
+      "while (refreshed) expire();"
+    ],
+    "answer": 2,
+    "okMsg": "unless = if not입니다.",
+    "explanationHtml": "unless = if not입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Access is allowed provided that TLS is active.</code>에서 <code>provided that</code>은?",
+    "choices": [
+      "TLS를 제공한 직후에 무조건",
+      "TLS와 무관하게",
+      "TLS가 꺼져 있더라도",
+      "단, TLS가 활성화된 경우에만"
+    ],
+    "answer": 3,
+    "okMsg": "provided that은 엄격한 조건 접속사입니다.",
+    "explanationHtml": "provided that은 엄격한 조건 접속사입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Check auth first; otherwise, return 401.</code>에서 <code>otherwise</code>는?",
+    "choices": [
+      "그렇지 않으면(else)",
+      "동시에(while)",
+      "반면에(whereas)",
+      "그러므로(therefore)"
+    ],
+    "answer": 0,
+    "okMsg": "otherwise는 코드의 else에 해당합니다.",
+    "explanationHtml": "otherwise는 코드의 else에 해당합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Use fallback ___ disk failure.</code> 빈칸에 알맞은 표현은?",
+    "choices": [
+      "otherwise",
+      "in case of",
+      "unless",
+      "provided that"
+    ],
+    "answer": 1,
+    "okMsg": "명사구(disk failure) 앞에는 in case of를 씁니다.",
+    "explanationHtml": "명사구(disk failure) 앞에는 in case of를 씁니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Keep a backup in case the server crashes.</code>에서 <code>in case</code> 뒤의 형태는?",
+    "choices": [
+      "주어+동사(완전한 절)",
+      "단일 형용사",
+      "명령형 동사",
+      "시스템 동작상 전치사 of + 명사"
+    ],
+    "answer": 0,
+    "okMsg": "of 없는 in case는 접속사로 뒤에 절이 옵니다.",
+    "explanationHtml": "of 없는 in case는 접속사로 뒤에 절이 옵니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Do not retry unless the error is 503.</code>의 해석은?",
+    "choices": [
+      "모든 에러에서 무조건 재시도하라",
+      "에러가 503이 아닌 한 재시도하지 마라",
+      "에러가 503일 때 절대 재시도하지 마라",
+      "503 에러를 무시하고 종료하라"
+    ],
+    "answer": 1,
+    "okMsg": "503일 때만 재시도하라는 뜻입니다.",
+    "explanationHtml": "503일 때만 재시도하라는 뜻입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>The cache stays valid provided that TTL has not elapsed.</code>의 해석은?",
+    "choices": [
+      "TTL이 지나야만 캐시가 유효해진다",
+      "TTL과 무관하게 캐시가 영구 유지된다",
+      "TTL이 지나지 않은 조건하에 캐시가 유효하게 유지된다",
+      "캐시가 만료되면 TTL이 늘어난다"
+    ],
+    "answer": 2,
+    "okMsg": "provided that = ~인 조건하에입니다.",
+    "explanationHtml": "provided that = ~인 조건하에입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Close the file handle; otherwise, a leak occurs.</code>의 해석은?",
+    "choices": [
+      "누수가 발생해야 파일 핸들이 닫힌다",
+      "파일 핸들을 닫아라; 그렇지 않으면 누수가 발생한다",
+      "파일 핸들은 자동으로 닫힌다",
+      "파일 핸들을 닫으면 누수가 발생한다"
+    ],
+    "answer": 1,
+    "okMsg": "otherwise = 그렇지 않으면입니다.",
+    "explanationHtml": "otherwise = 그렇지 않으면입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "다음 중 조건·예외 표현이 <strong>아닌</strong> 것은?",
+    "choices": [
+      "in case of",
+      "provided that",
+      "unless",
+      "consequently"
+    ],
+    "answer": 3,
+    "okMsg": "consequently는 인과(결과) 부사입니다.",
+    "explanationHtml": "consequently는 인과(결과) 부사입니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "<code>Retries stop if the limit is reached.</code>와 같은 뜻은?",
+    "choices": [
+      "Retries continue if the limit is reached.",
+      "Retries stop provided that the limit is zero.",
+      "Retries stop unless the limit is reached.",
+      "Retries continue unless the limit is reached."
+    ],
+    "answer": 3,
+    "okMsg": "한도에 도달하면 멈춘다 = 한도에 도달하지 않는 한 계속된다입니다.",
+    "explanationHtml": "한도에 도달하면 멈춘다 = 한도에 도달하지 않는 한 계속된다입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "<code>The server rejects requests unless a valid key is provided.</code>에서 요청이 <strong>허용되는</strong> 경우는?",
+    "choices": [
+      "키가 만료되었을 때",
+      "유효한 키가 없을 때",
+      "유효한 키가 제공되었을 때",
+      "어떤 경우에도 허용 안 됨"
+    ],
+    "answer": 2,
+    "okMsg": "if (!valid_key) reject()이므로 valid_key가 참이면 허용됩니다.",
+    "explanationHtml": "if (!valid_key) reject()이므로 valid_key가 참이면 허용됩니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "빈칸 ㄱ, ㄴ에 알맞은 것은?<br><blockquote>ㄱ. <code>Switch to backup ( ㄱ ) power loss.</code><br>ㄴ. <code>Save state ( ㄴ ) the process crashes.</code></blockquote>",
+    "choices": [
+      "ㄱ-in case, ㄴ-in case of",
+      "ㄱ-in case of, ㄴ-in case",
+      "ㄱ-otherwise, ㄴ-in case of",
+      "ㄱ-unless, ㄴ-otherwise"
+    ],
+    "answer": 1,
+    "okMsg": "명사구 앞은 in case of, 절 앞은 in case입니다.",
+    "explanationHtml": "명사구 앞은 in case of, 절 앞은 in case입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "문법적으로 <strong>어색한(이중 부정)</strong> 문장은?",
+    "choices": [
+      "Do not deploy unless tests do not pass.",
+      "Pass tests; otherwise, block deployment.",
+      "Do not deploy unless tests pass.",
+      "Deploy only if all tests pass."
+    ],
+    "answer": 0,
+    "okMsg": "unless 자체에 부정이 있으므로 뒤에 not을 또 쓰면 이중 부정이 됩니다.",
+    "explanationHtml": "unless 자체에 부정이 있으므로 뒤에 not을 또 쓰면 이중 부정이 됩니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "<code>You may skip SSL verification, provided that you are on localhost.</code>에서 운영 서버에 적용하면?",
+    "choices": [
+      "운영 서버에서도 자유롭게 생략 가능하다",
+      "localhost에서는 SSL 검증이 필수다",
+      "localhost가 아니므로 SSL 검증을 생략할 수 없다",
+      "SSL 검증 기능이 영구 삭제된다"
+    ],
+    "answer": 2,
+    "okMsg": "provided that 조건이 깨지므로 생략 불가입니다.",
+    "explanationHtml": "provided that 조건이 깨지므로 생략 불가입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "다음 중 <code>if (!A) { B; } else { C; }</code>와 일치하는 영어 서술은?",
+    "choices": [
+      "Execute A in case of B; otherwise, C.",
+      "Execute C unless A; otherwise, execute B.",
+      "Execute B provided that A; otherwise, execute C.",
+      "Execute B unless A; otherwise, execute C."
+    ],
+    "answer": 3,
+    "okMsg": "unless A가 !A 분기입니다.",
+    "explanationHtml": "unless A가 !A 분기입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "<code>In case of mismatch, drop the packet.</code>을 접속사 절로 바꾼 것은?",
+    "choices": [
+      "In case a mismatch occurs, drop the packet.",
+      "Otherwise a mismatch occurs, drop the packet.",
+      "In case of a mismatch occurs, drop the packet.",
+      "Unless a mismatch occurs, drop the packet."
+    ],
+    "answer": 0,
+    "okMsg": "접속사 in case 뒤에 주어+동사 절을 씁니다.",
+    "explanationHtml": "접속사 in case 뒤에 주어+동사 절을 씁니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "문법 오류를 바르게 수정한 것은?<br><blockquote><code>Enable fallback in case of the primary database becomes unreachable.</code></blockquote>",
+    "choices": [
+      "Enable을 Enabled로 고친다",
+      "in case of를 in case(또는 if)로 고친다",
+      "becomes를 becoming으로 고친다 by default",
+      "unreachable을 reach로 고친다"
+    ],
+    "answer": 1,
+    "okMsg": "뒤에 주어+동사 절이 왔으므로 of를 빼야 합니다.",
+    "explanationHtml": "뒤에 주어+동사 절이 왔으므로 of를 빼야 합니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "다음 정책에서 <strong>캐시가 무효화(invalidated)되는</strong> 경우는?<br><blockquote><code>The cache remains active unless a write occurs; otherwise, it is invalidated unless locked by admin.</code></blockquote>",
+    "choices": [
+      "관리자가 잠갔고 쓰기도 없을 때",
+      "쓰기가 발생했고 관리자가 잠그지 않았을 때",
+      "일반적으로 쓰기가 발생했고 관리자가 잠갔을 때",
+      "쓰기가 발생하지 않았을 때"
+    ],
+    "answer": 1,
+    "okMsg": "write 발생 → otherwise 진입 → !locked_by_admin일 때 무효화됩니다.",
+    "explanationHtml": "write 발생 → otherwise 진입 → !locked_by_admin일 때 무효화됩니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "<code>The API returns 200 provided that auth passes; otherwise 401, unless the path is /health.</code>에서 미인증 상태로 <code>/health</code>를 호출하면?",
+    "choices": [
+      "500 서버 에러가 반환된다",
+      "무조건 401 에러가 반환된다",
+      "표준 스펙상 인증이 통과된 것으로 기록되고 403이 뜬다",
+      "401이 반환되지 않고 예외적으로 통과(200)된다"
+    ],
+    "answer": 3,
+    "okMsg": "unless the path is /health가 401의 예외 조건입니다.",
+    "explanationHtml": "unless the path is /health가 401의 예외 조건입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "다음 중 <code>unless</code>를 잘못 번역해 보안 사고를 부르는 오역은?<br><blockquote><code>Block all external IPs unless whitelisted.</code></blockquote>",
+    "choices": [
+      "화이트리스트에 등록되지 않는 한 외부 IP를 차단하라",
+      "화이트리스트에 등록된 외부 IP를 모두 차단하라",
+      "화이트리스트 외 모든 외부 IP를 막아라",
+      "화이트리스트에 없는 외부 IP를 모두 차단하라"
+    ],
+    "answer": 1,
+    "okMsg": "unless whitelisted는 '화이트리스트에 없는 한'인데 반대로 오역했습니다.",
+    "explanationHtml": "unless whitelisted는 '화이트리스트에 없는 한'인데 반대로 오역했습니다."
   }
 ];
   </script>

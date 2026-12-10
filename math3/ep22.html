@@ -68,7 +68,7 @@ pred_var = 1/beta + float(x_star @ S_N @ x_star)</pre>
 
     <section class="quiz-section" id="quiz">
       <h2>🎯 제22화 실전 확인 퀴즈</h2>
-      <div id="quiz-app" data-draw="6"></div>
+      <div id="quiz-app" data-draw="10"></div>
     </section>
 
     <nav class="ep-nav"></nav>
@@ -206,6 +206,396 @@ window.QUIZ_POOL = [
     "answer": 0,
     "okMsg": "지나치게 복잡한 모델은 확률 질량을 너무 넓은 파라미터 공간에 흩뿌리므로 실제 데이터에서의 주변 우도(Evidence)가 오히려 낮아집니다!",
     "explanationHtml": "따라서 주변 우도가 가장 높은 모델은 데이터를 잘 설명하면서도 불필요하게 복잡하지 않은 적정 복잡도 모델이 자동으로 선택됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 6</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "15/2",
+      "40",
+      "40/11",
+      "20/3"
+    ],
+    "answer": 2,
+    "okMsg": "40 / (6 + 5) = 40/11 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>40/11</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 10</code>, <code>xᵀy = 25</code>, 정규화 계수 <code>λ = 4</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "29/10",
+      "5/2",
+      "25/14",
+      "25/6"
+    ],
+    "answer": 2,
+    "okMsg": "25 / (10 + 4) = 25/14 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 4</code>이 더해져 가중치 크기가 <code>25/14</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 55</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "55/18",
+      "55/8",
+      "55",
+      "65/8"
+    ],
+    "answer": 0,
+    "okMsg": "55 / (8 + 10) = 55/18 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>55/18</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 25</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "25/2",
+      "25/12",
+      "25",
+      "35/2"
+    ],
+    "answer": 1,
+    "okMsg": "25 / (2 + 10) = 25/12 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>25/12</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 45</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "45/2",
+      "25",
+      "45",
+      "45/7"
+    ],
+    "answer": 3,
+    "okMsg": "45 / (2 + 5) = 45/7 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>45/7</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 2</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 10</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "10",
+      "20",
+      "5/3",
+      "15"
+    ],
+    "answer": 2,
+    "okMsg": "20 / (2 + 10) = 5/3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 10</code>이 더해져 가중치 크기가 <code>5/3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 6</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 1</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "8",
+      "41/6",
+      "40/7",
+      "20/3"
+    ],
+    "answer": 2,
+    "okMsg": "40 / (6 + 1) = 40/7 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 1</code>이 더해져 가중치 크기가 <code>40/7</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 8</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/4",
+      "20",
+      "7/2",
+      "5/2"
+    ],
+    "answer": 0,
+    "okMsg": "20 / (8 + 8) = 5/4 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 8</code>이 더해져 가중치 크기가 <code>5/4</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 30</code>, 정규화 계수 <code>λ = 2</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "3",
+      "5",
+      "15/4",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "30 / (8 + 2) = 3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 2</code>이 더해져 가중치 크기가 <code>3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 4</code>, <code>xᵀy = 20</code>, 정규화 계수 <code>λ = 8</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/3",
+      "20",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "okMsg": "20 / (4 + 8) = 5/3 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 8</code>이 더해져 가중치 크기가 <code>5/3</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 10</code>, <code>xᵀy = 60</code>, 정규화 계수 <code>λ = 6</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "33/5",
+      "6",
+      "15",
+      "15/4"
+    ],
+    "answer": 3,
+    "okMsg": "60 / (10 + 6) = 15/4 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 6</code>이 더해져 가중치 크기가 <code>15/4</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 40</code>, 정규화 계수 <code>λ = 5</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "40/13",
+      "45/8",
+      "40/3",
+      "5"
+    ],
+    "answer": 0,
+    "okMsg": "40 / (8 + 5) = 40/13 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 5</code>이 더해져 가중치 크기가 <code>40/13</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 12</code>, <code>xᵀy = 60</code>, 정규화 계수 <code>λ = 1</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5",
+      "60/13",
+      "60/11",
+      "61/12"
+    ],
+    "answer": 1,
+    "okMsg": "60 / (12 + 1) = 60/13 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 1</code>이 더해져 가중치 크기가 <code>60/13</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 8</code>, <code>xᵀy = 15</code>, 정규화 계수 <code>λ = 3</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "3",
+      "15/8",
+      "9/4",
+      "15/11"
+    ],
+    "answer": 3,
+    "okMsg": "15 / (8 + 3) = 15/11 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 3</code>이 더해져 가중치 크기가 <code>15/11</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "1차원 릿지 회귀에서 <code>xᵀx = 12</code>, <code>xᵀy = 15</code>, 정규화 계수 <code>λ = 6</code>일 때 릿지 추정치 <code>w_ridge = xᵀy / (xᵀx + λ)</code>는?",
+    "choices": [
+      "5/2",
+      "5/6",
+      "7/4",
+      "5/4"
+    ],
+    "answer": 1,
+    "okMsg": "15 / (12 + 6) = 5/6 (OLS보다 0 쪽으로 축소됨)!",
+    "explanationHtml": "분모에 <code>λ = 6</code>이 더해져 가중치 크기가 <code>5/6</code>로 축소됩니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 12</code>, 가중치 <code>w = (3, -3)</code>, <code>λ = 1</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "31",
+      "12",
+      "30",
+      "18"
+    ],
+    "answer": 2,
+    "okMsg": "12 + 1×(3² + -3²) = 30!",
+    "explanationHtml": "L₂ 페널티 <code>1×18</code>를 RSS에 더해 <code>30</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 8</code>, 가중치 <code>w = (-3, 3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "38",
+      "103",
+      "98",
+      "26"
+    ],
+    "answer": 2,
+    "okMsg": "8 + 5×(-3² + 3²) = 98!",
+    "explanationHtml": "L₂ 페널티 <code>5×18</code>를 RSS에 더해 <code>98</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 23</code>, 가중치 <code>w = (3, -3)</code>, <code>λ = 4</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "95",
+      "47",
+      "41",
+      "99"
+    ],
+    "answer": 0,
+    "okMsg": "23 + 4×(3² + -3²) = 95!",
+    "explanationHtml": "L₂ 페널티 <code>4×18</code>를 RSS에 더해 <code>95</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 19</code>, 가중치 <code>w = (3, -1)</code>, <code>λ = 3</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "49",
+      "29",
+      "52",
+      "31"
+    ],
+    "answer": 0,
+    "okMsg": "19 + 3×(3² + -1²) = 49!",
+    "explanationHtml": "L₂ 페널티 <code>3×10</code>를 RSS에 더해 <code>49</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 20</code>, 가중치 <code>w = (-4, 0)</code>, <code>λ = 1</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "37",
+      "20",
+      "24",
+      "36"
+    ],
+    "answer": 3,
+    "okMsg": "20 + 1×(-4² + 0²) = 36!",
+    "explanationHtml": "L₂ 페널티 <code>1×16</code>를 RSS에 더해 <code>36</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 8</code>, 가중치 <code>w = (-2, -3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "33",
+      "21",
+      "78",
+      "73"
+    ],
+    "answer": 3,
+    "okMsg": "8 + 5×(-2² + -3²) = 73!",
+    "explanationHtml": "L₂ 페널티 <code>5×13</code>를 RSS에 더해 <code>73</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 12</code>, 가중치 <code>w = (4, -3)</code>, <code>λ = 5</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "47",
+      "137",
+      "37",
+      "142"
+    ],
+    "answer": 1,
+    "okMsg": "12 + 5×(4² + -3²) = 137!",
+    "explanationHtml": "L₂ 페널티 <code>5×25</code>를 RSS에 더해 <code>137</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 20</code>, 가중치 <code>w = (2, 0)</code>, <code>λ = 4</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "36",
+      "24",
+      "28",
+      "40"
+    ],
+    "answer": 0,
+    "okMsg": "20 + 4×(2² + 0²) = 36!",
+    "explanationHtml": "L₂ 페널티 <code>4×4</code>를 RSS에 더해 <code>36</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "잔차 제곱합 <code>RSS = 9</code>, 가중치 <code>w = (3, -1)</code>, <code>λ = 2</code>일 때 릿지(L₂) 정규화 목적함수 <code>RSS + λ||w||₂²</code>의 값은?",
+    "choices": [
+      "31",
+      "17",
+      "29",
+      "19"
+    ],
+    "answer": 2,
+    "okMsg": "9 + 2×(3² + -1²) = 29!",
+    "explanationHtml": "L₂ 페널티 <code>2×10</code>를 RSS에 더해 <code>29</code>를 얻습니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 5</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "10",
+      "1/10 ± 1",
+      "1/10",
+      "1/5"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 5 + 5/1 = 10 → 사후 분산 = 1/10!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/10</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 3</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "8",
+      "1/3",
+      "1/5",
+      "1/8"
+    ],
+    "answer": 3,
+    "okMsg": "사후 정밀도 = 5 + 3/1 = 8 → 사후 분산 = 1/8!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/8</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 2</code>, 잡음 분산 <code>σ² = 4</code>, <code>xᵀx = 20</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "1/7",
+      "1/5",
+      "7",
+      "1/2"
+    ],
+    "answer": 0,
+    "okMsg": "사후 정밀도 = 2 + 20/4 = 7 → 사후 분산 = 1/7!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/7</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 3</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 6</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "1/6",
+      "1/3",
+      "1/9",
+      "9"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 3 + 6/1 = 9 → 사후 분산 = 1/9!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/9</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 2</code>, <code>xᵀx = 6</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "8",
+      "1/5",
+      "1/8",
+      "1/3"
+    ],
+    "answer": 2,
+    "okMsg": "사후 정밀도 = 5 + 6/2 = 8 → 사후 분산 = 1/8!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/8</code>로 줄어듭니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "1D 베이지안 선형회귀에서 사전 정밀도 <code>1/s₀² = 5</code>, 잡음 분산 <code>σ² = 1</code>, <code>xᵀx = 2</code>일 때 사후 분산 <code>s_N² = (1/s₀² + xᵀx/σ²)⁻¹</code>는?",
+    "choices": [
+      "7",
+      "1/7",
+      "1/5",
+      "1/2"
+    ],
+    "answer": 1,
+    "okMsg": "사후 정밀도 = 5 + 2/1 = 7 → 사후 분산 = 1/7!",
+    "explanationHtml": "데이터가 늘수록 사후 정밀도가 커져 사후 분산은 <code>1/7</code>로 줄어듭니다."
   }
 ];
   </script>

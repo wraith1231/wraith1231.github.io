@@ -132,7 +132,7 @@ print(sum(x*y for x,y in zip(a,b)), sum(a)*sum(b))  # 32 != 90</pre>
         </div>
       </div>
 
-      <div id="quiz-app" data-draw="6">
+      <div id="quiz-app" data-draw="10">
         <noscript>
           <p style="padding:1rem; border-radius:10px; background:var(--surface-alt);">
             랜덤 퀴즈 기능을 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.
@@ -282,6 +282,396 @@ window.QUIZ_POOL = [
     "answer": 1,
     "okMsg": "∑a_k² + 2∑a_k + ∑1 = 50 → ∑a_k² + 16 + 10 = 50 → 24!",
     "explanationHtml": "시그마의 선형성으로 전개하면 <code>∑a<sub>k</sub>² + 2∑a<sub>k</sub> + ∑1 = 50</code>입니다. 상수 <code>1</code>을 10번 더하면 <code>10</code>이므로 <code>∑a<sub>k</sub>² = 50 - 16 - 10 = 24</code>입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..11) k</code>의 값은?",
+    "choices": [
+      "121",
+      "77",
+      "55",
+      "66"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)/2 = 11×12/2 = 66입니다.",
+    "explanationHtml": "n(n+1)/2 = 11×12/2 = 66입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..9) k</code>의 값은?",
+    "choices": [
+      "45",
+      "36",
+      "54",
+      "81"
+    ],
+    "answer": 0,
+    "okMsg": "n(n+1)/2 = 9×10/2 = 45입니다.",
+    "explanationHtml": "n(n+1)/2 = 9×10/2 = 45입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..15) k</code>의 값은?",
+    "choices": [
+      "135",
+      "105",
+      "120",
+      "225"
+    ],
+    "answer": 2,
+    "okMsg": "n(n+1)/2 = 15×16/2 = 120입니다.",
+    "explanationHtml": "n(n+1)/2 = 15×16/2 = 120입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..5) k</code>의 값은?",
+    "choices": [
+      "10",
+      "25",
+      "20",
+      "15"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)/2 = 5×6/2 = 15입니다.",
+    "explanationHtml": "n(n+1)/2 = 5×6/2 = 15입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..13) k</code>의 값은?",
+    "choices": [
+      "104",
+      "78",
+      "169",
+      "91"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)/2 = 13×14/2 = 91입니다.",
+    "explanationHtml": "n(n+1)/2 = 13×14/2 = 91입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..12) k</code>의 값은?",
+    "choices": [
+      "78",
+      "66",
+      "90",
+      "144"
+    ],
+    "answer": 0,
+    "okMsg": "n(n+1)/2 = 12×13/2 = 78입니다.",
+    "explanationHtml": "n(n+1)/2 = 12×13/2 = 78입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (5x² + 1x) / (15x² + 1)</code>의 값은?",
+    "choices": [
+      "3/8",
+      "0",
+      "1/15",
+      "1/3"
+    ],
+    "answer": 3,
+    "okMsg": "최고차항 계수비 5/15 = 1/3입니다.",
+    "explanationHtml": "최고차항 계수비 5/15 = 1/3입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (10x² + 7x) / (12x² + 1)</code>의 값은?",
+    "choices": [
+      "7/12",
+      "5/6",
+      "0",
+      "17/13"
+    ],
+    "answer": 1,
+    "okMsg": "최고차항 계수비 10/12 = 5/6입니다.",
+    "explanationHtml": "최고차항 계수비 10/12 = 5/6입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (2x² + 11x) / (4x² + 1)</code>의 값은?",
+    "choices": [
+      "11/4",
+      "1/2",
+      "13/5",
+      "0"
+    ],
+    "answer": 1,
+    "okMsg": "최고차항 계수비 2/4 = 1/2입니다.",
+    "explanationHtml": "최고차항 계수비 2/4 = 1/2입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (6x² + 14x) / (10x² + 1)</code>의 값은?",
+    "choices": [
+      "7/5",
+      "3/5",
+      "0",
+      "20/11"
+    ],
+    "answer": 1,
+    "okMsg": "최고차항 계수비 6/10 = 3/5입니다.",
+    "explanationHtml": "최고차항 계수비 6/10 = 3/5입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (5x² + 8x) / (6x² + 1)</code>의 값은?",
+    "choices": [
+      "4/3",
+      "5/6",
+      "0",
+      "13/7"
+    ],
+    "answer": 1,
+    "okMsg": "최고차항 계수비 5/6 = 5/6입니다.",
+    "explanationHtml": "최고차항 계수비 5/6 = 5/6입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (10x² + 12x) / (10x² + 1)</code>의 값은?",
+    "choices": [
+      "2",
+      "6/5",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "okMsg": "최고차항 계수비 10/10 = 1입니다.",
+    "explanationHtml": "최고차항 계수비 10/10 = 1입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "자연수의 합 <code>Σ(k=1..7) k</code>의 값은?",
+    "choices": [
+      "35",
+      "21",
+      "49",
+      "28"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)/2 = 7×8/2 = 28입니다.",
+    "explanationHtml": "n(n+1)/2 = 7×8/2 = 28입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (14x² + 3x) / (8x² + 1)</code>의 값은?",
+    "choices": [
+      "7/4",
+      "17/9",
+      "0",
+      "3/8"
+    ],
+    "answer": 0,
+    "okMsg": "최고차항 계수비 14/8 = 7/4입니다.",
+    "explanationHtml": "최고차항 계수비 14/8 = 7/4입니다."
+  },
+  {
+    "source": "EP.22 하",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (14x² + 1x) / (4x² + 1)</code>의 값은?",
+    "choices": [
+      "3",
+      "1/4",
+      "7/2",
+      "0"
+    ],
+    "answer": 2,
+    "okMsg": "최고차항 계수비 14/4 = 7/2입니다.",
+    "explanationHtml": "최고차항 계수비 14/4 = 7/2입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..9) k²</code>의 값은?",
+    "choices": [
+      "2025",
+      "285",
+      "276",
+      "294"
+    ],
+    "answer": 1,
+    "okMsg": "n(n+1)(2n+1)/6 = 285입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 285입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..5) k²</code>의 값은?",
+    "choices": [
+      "55",
+      "50",
+      "225",
+      "60"
+    ],
+    "answer": 0,
+    "okMsg": "n(n+1)(2n+1)/6 = 55입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 55입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..6) k²</code>의 값은?",
+    "choices": [
+      "441",
+      "85",
+      "97",
+      "91"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)(2n+1)/6 = 91입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 91입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..8) k²</code>의 값은?",
+    "choices": [
+      "1296",
+      "212",
+      "204",
+      "196"
+    ],
+    "answer": 2,
+    "okMsg": "n(n+1)(2n+1)/6 = 204입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 204입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..4) k²</code>의 값은?",
+    "choices": [
+      "26",
+      "100",
+      "34",
+      "30"
+    ],
+    "answer": 3,
+    "okMsg": "n(n+1)(2n+1)/6 = 30입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 30입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (7x² + 15x) / (7x² + 1)</code>의 값은?",
+    "choices": [
+      "1",
+      "0",
+      "11/4",
+      "15/7"
+    ],
+    "answer": 0,
+    "okMsg": "최고차항 계수비 7/7 = 1입니다.",
+    "explanationHtml": "최고차항 계수비 7/7 = 1입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (5x² + 12x) / (11x² + 1)</code>의 값은?",
+    "choices": [
+      "5/11",
+      "17/12",
+      "12/11",
+      "0"
+    ],
+    "answer": 0,
+    "okMsg": "최고차항 계수비 5/11 = 5/11입니다.",
+    "explanationHtml": "최고차항 계수비 5/11 = 5/11입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "극한 <code>lim<sub>x→∞</sub> (10x² + 13x) / (13x² + 1)</code>의 값은?",
+    "choices": [
+      "0",
+      "10/13",
+      "1",
+      "23/14"
+    ],
+    "answer": 1,
+    "okMsg": "최고차항 계수비 10/13 = 10/13입니다.",
+    "explanationHtml": "최고차항 계수비 10/13 = 10/13입니다."
+  },
+  {
+    "source": "EP.22 중",
+    "stemHtml": "제곱의 합 <code>Σ(k=1..7) k²</code>의 값은?",
+    "choices": [
+      "133",
+      "784",
+      "140",
+      "147"
+    ],
+    "answer": 2,
+    "okMsg": "n(n+1)(2n+1)/6 = 140입니다.",
+    "explanationHtml": "n(n+1)(2n+1)/6 = 140입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..6) (3k + 5)</code>의 값은?",
+    "choices": [
+      "93",
+      "98",
+      "87",
+      "68"
+    ],
+    "answer": 0,
+    "okMsg": "3·21 + 5·6 = 93입니다.",
+    "explanationHtml": "3·21 + 5·6 = 93입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..8) (3k + 5)</code>의 값은?",
+    "choices": [
+      "113",
+      "148",
+      "140",
+      "153"
+    ],
+    "answer": 1,
+    "okMsg": "3·36 + 5·8 = 148입니다.",
+    "explanationHtml": "3·36 + 5·8 = 148입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..7) (3k + 2)</code>의 값은?",
+    "choices": [
+      "86",
+      "91",
+      "98",
+      "100"
+    ],
+    "answer": 2,
+    "okMsg": "3·28 + 2·7 = 98입니다.",
+    "explanationHtml": "3·28 + 2·7 = 98입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..6) (4k + 3)</code>의 값은?",
+    "choices": [
+      "102",
+      "96",
+      "87",
+      "105"
+    ],
+    "answer": 0,
+    "okMsg": "4·21 + 3·6 = 102입니다.",
+    "explanationHtml": "4·21 + 3·6 = 102입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..5) (3k + 3)</code>의 값은?",
+    "choices": [
+      "60",
+      "55",
+      "48",
+      "63"
+    ],
+    "answer": 0,
+    "okMsg": "3·15 + 3·5 = 60입니다.",
+    "explanationHtml": "3·15 + 3·5 = 60입니다."
+  },
+  {
+    "source": "EP.22 상",
+    "stemHtml": "<code>Σ(k=1..4) (4k + 1)</code>의 값은?",
+    "choices": [
+      "44",
+      "40",
+      "45",
+      "41"
+    ],
+    "answer": 0,
+    "okMsg": "4·10 + 1·4 = 44입니다.",
+    "explanationHtml": "4·10 + 1·4 = 44입니다."
   }
 ];
   </script>
