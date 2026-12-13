@@ -29,9 +29,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "비즈니스 이메일에서 <strong>CTA(Call to Action)</strong> 블록의 역할로 알맞은 것은?",
     "choices": [
-      "발신자의 개인 취미와 날씨 이야기를 적는 구간 — 공식 합의 기준",
-      "수신자가 언제까지 무엇을 해 주길 원하는지 명확히 요청하는 구간",
-      "회사 연혁과 모든 팀원의 경력을 길게 소개하는 구간",
+      "발신자의 최근 개인 취미와 현지 날씨 이야기를 풀어 적는 구간",
+      "수신자의 구체적 행동과 마감 시한을 명확히 요청하는 구간",
+      "회사 연혁과 프로젝트 팀원의 경력을 소개하는 구간",
       "첨부파일을 암호화하는 보안 키를 생성하는 구간"
     ],
     "answer": 1,
@@ -94,10 +94,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 중 해외 파트너와 기한을 정할 때 오해를 막기 위해 반드시 함께 표기해야 하는 요소는?",
     "choices": [
-      "발신자의 개인 전화번호와 집 주소 — 공식 합의 기준",
-      "기준 시간대(예: GMT, KST, SGT, UTC)",
-      "이메일 작성에 걸린 소요 시간(분)",
-      "수신자의 현지 날씨와 평균 기온"
+      "발신자의 개인 휴대전화 번호와 비상 연락처 주소",
+      "기준 시간대(예: GMT, KST, SGT)",
+      "이메일 초안 작성에 걸린 총 소요 시간(분)",
+      "수신자 현지 사무실의 주간 날씨와 평균 기온"
     ],
     "answer": 1,
     "okMsg": "시차가 있는 글로벌 협업에서는 5:00 PM GMT처럼 시간대를 명시해야 마감 오해가 없습니다!",
@@ -109,7 +109,7 @@ window.QUIZ_POOL = [
     "choices": [
       "I am writing to share the v1 spec; could you send your comments by Fri 4 PM GMT?",
       "I hope you are fine, so please read everything quickly and answer me right now.",
-      "Before I say my point, let me explain our history and wait for your fast reply. (글로벌 협업 원칙)",
+      "Before I say my point, let me explain our history and wait for your fast reply.",
       "Check the attached PDF and tell me if anything is wrong as soon as possible."
     ],
     "answer": 0,
@@ -136,7 +136,7 @@ window.QUIZ_POOL = [
       "이메일 핵심 주제와 기한을 압축하는 제목줄",
       "수신 거부 링크",
       "서명 블록",
-      "글로벌 실무 기준으로 첨부파일 암호 — 공식 합의 문서 적용"
+      "첨부파일 암호"
     ],
     "answer": 0,
     "okMsg": "Subject Line = 이메일 핵심 주제와 기한을 압축하는 제목줄!",
@@ -147,9 +147,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>I am writing to share</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "두괄식으로 이메일 용건을 밝히는 표준 시작구",
-      "회의를 끝낼 때 쓰는 마무리 인사",
-      "첨부파일을 삭제할 때 쓰는 문구",
-      "휴가 중 자동 응답 제목 (글로벌 실무 기준)"
+      "화상 회의를 마무리하며 감사 인사를 전하는 표현",
+      "잘못 보낸 첨부파일을 삭제해 달라는 문구",
+      "휴가 중 자동 회신 메일의 제목 안내문"
     ],
     "answer": 0,
     "okMsg": "I am writing to share = 두괄식으로 이메일 용건을 밝히는 표준 시작구!",
@@ -160,7 +160,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Call to Action (CTA)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "회사 연혁 요약 블록",
-      "발신자의 취미 소개 문단 — 공식 합의 문서 적용",
+      "발신자의 취미 소개 문단",
       "스팸 필터 설정 메뉴",
       "수신자에게 원하는 구체적 행동과 기한 요청"
     ],
@@ -172,10 +172,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Please find attached</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "첨부를 취소하겠다는 통보",
-      "파일 첨부를 격식 있게 안내하는 표현",
-      "비밀번호를 알려 달라는 질문",
-      "파일을 직접 검색해 달라는 요청 (글로벌 실무 기준)"
+      "잘못 첨부된 문서를 취소한다는 안내 통보",
+      "파일 첨부를 격식 있게 안내하는 표준 표현",
+      "첨부파일 비밀번호를 알려 달라는 질문",
+      "공유 폴더에서 파일을 검색해 달라는 요청"
     ],
     "answer": 1,
     "okMsg": "Please find attached = 파일 첨부를 격식 있게 안내하는 표현!",
@@ -185,9 +185,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Best regards</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "친구 사이의 가벼운 구어체 작별",
-      "긴급 경보 발령 시 제목 말머리 — 서면 확인 절차 포함",
-      "이메일 용건 두괄식 시작구",
+      "가까운 친구 사이에 쓰는 가벼운 구어체 작별 인사",
+      "긴급 경보를 발령할 때 제목에 붙이는 공식 말머리",
+      "이메일 첫 문장에서 용건을 밝히는 표준 시작구",
       "공식 첫 비즈니스 이메일의 안전한 맺음말"
     ],
     "answer": 3,
@@ -198,10 +198,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>flag a concern</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "쟁점을 검토 없이 자동 승인하다",
-      "회의 일정을 취소하다",
-      "문서 전체를 영구 삭제하다 (글로벌 실무 기준)",
-      "검토가 필요한 핵심 쟁점·우려를 짚어 제기하다"
+      "제기된 쟁점을 별도 검토 없이 승인하다",
+      "예정된 킥오프 회의 일정을 취소하다",
+      "공유된 제안서 문서를 영구 삭제하다",
+      "검토할 핵심 쟁점·우려를 짚어 제기하다"
     ],
     "answer": 3,
     "okMsg": "flag a concern = 검토가 필요한 핵심 쟁점·우려를 짚어 제기하다!",
@@ -276,10 +276,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>I am writing to share</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I am writing to share our updated rollout schedule.</code></blockquote>",
     "choices": [
-      "휴가 중 자동 응답 제목",
+      "장기 휴가 중 자동 회신 메일의 제목 안내문",
       "두괄식으로 이메일 용건을 밝히는 표준 시작구",
-      "회의를 끝낼 때 쓰는 마무리 인사",
-      "첨부파일을 삭제할 때 쓰는 문구"
+      "화상 회의를 마무리하며 감사 인사를 전하는 표현",
+      "잘못 보낸 첨부파일을 즉시 삭제해 달라는 문구"
     ],
     "answer": 1,
     "okMsg": "예문 속 I am writing to share은(는) '두괄식으로 이메일 용건을 밝히는 표준 시작구'이라는 실무 의도를 정확히 전달합니다!",
@@ -302,10 +302,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Please find attached</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Please find the revised specification attached.</code></blockquote>",
     "choices": [
-      "첨부를 취소하겠다는 통보",
-      "파일을 직접 검색해 달라는 요청",
-      "파일 첨부를 격식 있게 안내하는 표현",
-      "비밀번호를 알려 달라는 질문"
+      "잘못 첨부된 문서를 취소한다는 안내 통보",
+      "공유 폴더에서 파일을 검색해 달라는 요청",
+      "파일 첨부를 격식 있게 안내하는 표준 표현",
+      "첨부파일 비밀번호를 알려 달라는 질문"
     ],
     "answer": 2,
     "okMsg": "예문 속 Please find attached은(는) '파일 첨부를 격식 있게 안내하는 표현'이라는 실무 의도를 정확히 전달합니다!",
@@ -432,10 +432,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "이메일에서 <code>Just to clarify, ...</code>가 쓰이는 가장 적절한 목적은?",
     "choices": [
-      "상대방의 실수를 공개적으로 비난하기 위해",
-      "오해를 줄이고 핵심 조건이나 범위를 분명히 짚기 위해",
+      "상대방의 문서 작성 실수를 공개적으로 강하게 비난하기 위해",
+      "오해를 줄이고 핵심 조건과 범위를 분명히 짚기 위해",
       "이메일을 급하게 끝내고 인사말을 생략하기 위해",
-      "첨부파일이 손상되었음을 자동 알림으로 보내기 위해 (실무 표준 기준)"
+      "첨부파일이 손상되어 열리지 않음을 자동 알림으로 보내기 위해"
     ],
     "answer": 1,
     "okMsg": "Just to clarify는 '명확히 하자면'이라는 뜻으로 오해를 예방하는 부드러운 전환 표현입니다!",
@@ -446,7 +446,7 @@ window.QUIZ_POOL = [
     "stemHtml": "상대방에게 번거로운 일정·조항 변경이 가능한지 정중하게 타진할 때 쓰는 3단 기어 표현은?",
     "choices": [
       "Would it be possible to separate liability in Section 4?",
-      "You must separate liability in Section 4 immediately. (글로벌 협업 원칙)",
+      "You must separate liability in Section 4 immediately.",
       "Why didn't you separate liability in Section 4?",
       "Separate liability in Section 4 right now."
     ],
@@ -460,7 +460,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Yes, I mind sharing it right now.",
       "Not at all. I'll send it over shortly.",
-      "Yes, please don't ask me again. — 공식 합의 기준",
+      "Yes, please don't ask me again.",
       "No, I cannot share it with you."
     ],
     "answer": 1,
@@ -497,10 +497,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 상",
     "stemHtml": "마커스 린의 메일 속 <code>Before we escalate to formal legal redlines, could Seoul and London align on the exact audit scope?</code>에서 <code>legal redlines</code>와 <code>align on</code>의 실무 의미로 옳은 것은?",
     "choices": [
-      "legal redlines: 계약 최종 폐기 / align on: 서로 각자 진행하다",
+      "legal redlines: 계약 최종 폐기 통보 / align on: 서로 각자 독자 진행하다",
       "legal redlines: 법무팀의 공식 계약서 수정안 / align on: 합의·의견을 맞추다",
-      "legal redlines: 예산 초과 경보 / align on: 일정을 무기한 연기하다 (글로벌 협업 원칙)",
-      "legal redlines: 보안 방화벽 정책 / align on: 서버 트래픽을 분산하다"
+      "legal redlines: 예산 초과 경보 / align on: 일정을 무기한 연기하다",
+      "legal redlines: 사내 보안 방화벽 정책 / align on: 서버 트래픽을 분산하다"
     ],
     "answer": 1,
     "okMsg": "redline은 계약서 수정 이력(붉은 밑줄 표시)을, align on은 양측의 기준·의견을 맞춘다는 뜻입니다!",
@@ -526,7 +526,7 @@ window.QUIZ_POOL = [
       "동료에게만 쓰는 명령조",
       "비즈니스 이메일의 2단 표준 공손 요청",
       "거절을 통보하는 완곡어",
-      "회의 종료를 알리는 표현 (글로벌 실무 기준)"
+      "회의 종료를 알리는 표현"
     ],
     "answer": 1,
     "okMsg": "Could you please = 비즈니스 이메일의 2단 표준 공손 요청!",
@@ -539,7 +539,7 @@ window.QUIZ_POOL = [
       "1단 가벼운 반말 요청",
       "긴급 장애 경보 문구",
       "상대 부담을 배려하는 3단 최고급 정중 요청",
-      "이메일 제목 말머리 — 공식 합의 문서 적용"
+      "이메일 제목 말머리"
     ],
     "answer": 2,
     "okMsg": "Would you mind -ing = 상대 부담을 배려하는 3단 최고급 정중 요청!",
@@ -549,10 +549,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Would it be possible to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의록을 마무리하는 인사",
+      "공식 회의록을 마무리할 때 쓰는 표준 인사",
       "조건·일정 조정을 정중히 타진하는 3단 표현",
-      "즉시 이행을 강요하는 명령문",
-      "상대에게 책임을 전가하는 표현 — 서면 확인 절차 포함"
+      "즉각적인 계약 이행을 강요하는 명령문",
+      "문제 발생 시 상대 팀에 전적인 책임을 전가하는 표현"
     ],
     "answer": 1,
     "okMsg": "Would it be possible to = 조건·일정 조정을 정중히 타진하는 3단 표현!",
@@ -562,10 +562,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>I'm afraid</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일정을 앞당기자는 제안",
+      "확정된 프로젝트 일정을 앞당기자는 제안",
       "거절이나 제약 통보 앞의 완곡한 쿠션 표현",
-      "상대 실수를 비난하는 표현",
-      "기쁜 소식을 축하하는 감탄사 (해외 협업 시 표준)"
+      "상대방의 업무 실수를 강하게 질책하고 비난하는 표현",
+      "계약 성사 같은 기쁜 소식을 축하하는 감탄사"
     ],
     "answer": 1,
     "okMsg": "I'm afraid = 거절이나 제약 통보 앞의 완곡한 쿠션 표현!",
@@ -577,7 +577,7 @@ window.QUIZ_POOL = [
     "choices": [
       "오해를 줄이고 조건을 분명히 짚는 전환 표현",
       "대화를 중단하겠다는 선언",
-      "농담을 시작하는 신호 — 공식 합의 문서 적용",
+      "농담을 시작하는 신호",
       "첨부파일 안내 문구"
     ],
     "answer": 0,
@@ -588,9 +588,9 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>align on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "업무를 다음 분기로 방치하다",
-      "서로 각자 독립적으로 결정하다 (해외 협업 시 표준)",
-      "계약 협상을 결렬시키다",
+      "합의되지 않은 업무를 다음 분기로 방치하다",
+      "각 팀이 사전 협의 없이 독립적으로 결정하다",
+      "진행 중이던 계약 협상을 일방적으로 결렬시키다",
       "이해관계자 간 기준과 의견을 하나로 맞추다"
     ],
     "answer": 3,
@@ -679,10 +679,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Would it be possible to</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Would it be possible to separate software liability?</code></blockquote>",
     "choices": [
-      "상대에게 책임을 전가하는 표현",
+      "문제 발생 시 상대 팀에 전적인 책임을 전가하는 표현",
       "조건·일정 조정을 정중히 타진하는 3단 표현",
-      "회의록을 마무리하는 인사",
-      "즉시 이행을 강요하는 명령문"
+      "공식 회의록을 마무리할 때 쓰는 표준 인사",
+      "즉각적인 계약 이행을 강요하는 명령문"
     ],
     "answer": 1,
     "okMsg": "예문 속 Would it be possible to은(는) '조건·일정 조정을 정중히 타진하는 3단 표현'이라는 실무 의도를 정확히 전달합니다!",
@@ -692,9 +692,9 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>I'm afraid</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I'm afraid our warranty does not cover carrier outages.</code></blockquote>",
     "choices": [
-      "상대 실수를 비난하는 표현",
-      "기쁜 소식을 축하하는 감탄사",
-      "일정을 앞당기자는 제안",
+      "상대방의 업무 실수를 강하게 질책하고 비난하는 표현",
+      "계약 성사 같은 기쁜 소식을 축하하는 감탄사",
+      "확정된 프로젝트 일정을 앞당기자는 제안",
       "거절이나 제약 통보 앞의 완곡한 쿠션 표현"
     ],
     "answer": 3,
@@ -874,10 +874,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 중",
     "stemHtml": "슬랙 보고 문장 <code>The hotfix is on track for today, so we can skip an ad-hoc call.</code>에서 <code>on track</code>과 <code>ad-hoc call</code>의 의미로 올바른 것은?",
     "choices": [
-      "on track: 일정이 지연된 / ad-hoc call: 매주 고정된 정기 회의",
-      "on track: 일정대로 순항 중인 / ad-hoc call: 필요에 따라 급히 잡는 즉흥 회의",
-      "on track: 취소 확정된 / ad-hoc call: 공식 이사회 결산 보고 — 공식 합의 기준",
-      "on track: 담당자가 없는 / ad-hoc call: 자동 녹음 음성 안내"
+      "on track: 일정이 크게 지연된 / ad-hoc call: 매주 고정된 정기 주간 회의",
+      "on track: 일정대로 순항 중인 / ad-hoc call: 필요 시 급히 잡는 즉흥 회의",
+      "on track: 프로젝트 취소 확정된 / ad-hoc call: 공식 이사회 결산 보고",
+      "on track: 담당자가 배정되지 않은 / ad-hoc call: 자동 녹음 음성 안내"
     ],
     "answer": 1,
     "okMsg": "on track은 '계획대로 순조롭게 진행 중', ad-hoc call은 '임시/즉흥 화상회의'를 뜻합니다!",
@@ -888,7 +888,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 중 <strong>비동기 채팅(Slack/Teams) 에티켓</strong>에 대한 설명으로 <u>틀린</u> 것은?",
     "choices": [
       "상대가 시차가 다른 지역에 있을 때는 마감 시각 옆에 시간대(KST/SGT/GMT)를 함께 적는다",
-      "단순히 'Hi' 한 단어만 보내고 답장을 기다리기보다, 한 메시지에 용건과 배경을 함께 적는다 — 공식 합의 기준",
+      "단순히 'Hi' 한 단어만 보내고 답장을 기다리기보다, 한 메시지에 용건과 배경을 함께 적는다",
       "모든 슬랙 메시지에도 공식 이메일처럼 Dear와 Best regards, 서명 블록을 반드시 넣는다",
       "여러 명이 얽힌 업무는 Action Items로 담당자와 기한을 항목별로 쪼개어 명시한다"
     ],
@@ -913,10 +913,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>FYI</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "즉시 승인 요청",
-      "작업 완료 예정 시각",
-      "실제 업무 문서에서 부재중 자동 알림 (해외 협업 시 표준)",
-      "참고 공유용 — 당장 행동·답장이 필요 없을 때"
+      "경영진에게 계약서의 즉시 승인을 요청할 때",
+      "진행 중인 작업의 예상 완료 시각을 물을 때",
+      "장기 출장이나 휴가 중 부재중 자동 알림을 걸 때",
+      "참고 공유용으로 당장 답장·행동이 불필요할 때"
     ],
     "answer": 3,
     "okMsg": "FYI = 참고 공유용 — 당장 행동·답장이 필요 없을 때!",
@@ -926,7 +926,7 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>ETA</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "현재 작업 진행 중 표시 (글로벌 실무 기준)",
+      "현재 작업 진행 중 표시",
       "긴 글의 한 줄 요약",
       "작업이나 전달물의 완료 예정 시각",
       "당일 업무 마감 시각"
@@ -942,7 +942,7 @@ window.QUIZ_POOL = [
       "참고용 정보 공유",
       "오늘 업무 마감 전까지(반드시 시간대 병기)",
       "임시 화상 회의",
-      "해외 파트너 협업 시 부재중 휴가 알림 — 공식 합의 문서 적용"
+      "부재중 휴가 알림"
     ],
     "answer": 1,
     "okMsg": "EOD = 오늘 업무 마감 전까지(반드시 시간대 병기)!",
@@ -955,7 +955,7 @@ window.QUIZ_POOL = [
       "최종 승인 완료 상태",
       "현재 작업 중이며 아직 미완성 초안 상태",
       "영구 취소된 작업",
-      "부재중 휴가 상태 — 공식 합의 문서 적용"
+      "부재중 휴가 상태"
     ],
     "answer": 1,
     "okMsg": "WIP = 현재 작업 중이며 아직 미완성 초안 상태!",
@@ -965,7 +965,7 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>OOO</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일정대로 순항 중 (글로벌 실무 기준)",
+      "일정대로 순항 중",
       "즉흥 화상 회의",
       "한 줄 핵심 요약",
       "휴가·출장 등으로 인한 부재중 상태"
@@ -981,7 +981,7 @@ window.QUIZ_POOL = [
       "담당자별 세부 할 일 목록",
       "완료 예정 시각 질문",
       "긴 보고·스레드 맨 위의 한 줄 핵심 요약",
-      "부재중 자동 응답 — 공식 합의 문서 적용"
+      "부재중 자동 응답"
     ],
     "answer": 2,
     "okMsg": "TL;DR = 긴 보고·스레드 맨 위의 한 줄 핵심 요약!",
@@ -1212,10 +1212,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 하",
     "stemHtml": "회의 초대장에 적힌 <code>I have a hard stop at 6:00 PM KST.</code>의 정확한 의미는?",
     "choices": [
-      "오후 6시에 회의를 처음 시작하고 싶다 (글로벌 협업 원칙)",
+      "오후 6시에 회의를 처음 시작하고 싶다는 요청",
       "오후 6시에는 반드시 회의를 칼같이 끝내야 한다",
-      "오후 6시부터는 질문을 무제한으로 받겠다",
-      "오후 6시 정각에 서버 전원을 강제 종료한다"
+      "오후 6시부터 참석자 질문을 무제한으로 받겠다",
+      "오후 6시 정각에 테스트 서버 전원을 강제 종료한다는 공지"
     ],
     "answer": 1,
     "okMsg": "hard stop은 다음 일정 등으로 인해 절대 넘길 수 없는 종료 마감 시각을 뜻합니다!",
@@ -1238,10 +1238,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "해외 파트너에게 미팅 일정을 잡는 첫 메일에서 <code>When are you free tomorrow?</code>보다 <strong>2~3개의 구체적 시간대(Time Slots)를 먼저 제시</strong>하는 것이 좋은 이유는?",
     "choices": [
-      "문장 길이가 길어져 영어를 잘하는 것처럼 보이기 때문이다",
-      "상대방이 시차와 일정을 혼자 계산해야 하는 인지 부담을 줄여 빠른 확정을 이끌기 때문이다",
-      "캘린더 앱이 열린 질문이 포함된 이메일을 자동으로 스팸 처리하기 때문이다",
-      "비즈니스 영어에서는 의문사 When을 이메일에 사용하는 것이 문법적 금지 사항이기 때문이다"
+      "영문 문장 길이가 길어져 영어를 훨씬 유창하게 쓰는 것처럼 보이기 때문이다",
+      "상대가 시차와 일정을 계산할 부담을 줄여 빠른 확정을 이끌기 때문이다",
+      "캘린더 앱이 열린 질문이 들어간 이메일을 스팸 처리하기 때문이다",
+      "비즈니스 영어에서는 의문사 When을 이메일에 쓰는 것이 금지되어 있기 때문이다"
     ],
     "answer": 1,
     "okMsg": "구체적 후보 시간 2~3개를 상대 시간대 기준으로 제시하면 왕복 메일 횟수를 확 줄일 수 있습니다!",
@@ -1290,9 +1290,9 @@ window.QUIZ_POOL = [
     "source": "EP.04 상",
     "stemHtml": "다음 중 <strong>캘린더 초대장(Calendar Invite) 본문</strong>에 포함할 때 가장 실무 완성도가 높은 구성은?",
     "choices": [
-      "제목만 'Meeting'으로 적고 안건은 회의 시작 후 구두로 즉흥 결정한다 (해외 협업 시 표준)",
-      "상대 시간대 병기 + 시간 배분된 3줄 안건(Agenda) + 종료 마감선(Hard stop) 명시",
-      "발신자의 개인 이력서와 프로젝트 전체 소스코드 링크 50개를 붙여 넣는다",
+      "제목만 'Meeting'으로 적고 안건은 회의 시작 후 즉흥 결정한다",
+      "상대 시간대 병기, 시간 배분된 3줄 안건, 종료 마감선(Hard stop) 명시",
+      "발신자의 개인 이력서와 프로젝트 전체 소스코드 링크 수십 개를 붙여 넣는다",
       "회의 링크 없이 '시간 되면 슬랙으로 연락 주세요' 한 줄만 적어 둔다"
     ],
     "answer": 1,
@@ -1304,7 +1304,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>work for you</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "야근을 강요하는 표현",
-      "상대의 직업을 묻는 표현 (해외 협업 시 표준)",
+      "상대의 직업을 묻는 표현",
       "회의를 취소하는 표현",
       "제안한 회의 시간이 상대 일정에 괜찮은지 묻기"
     ],
@@ -1319,7 +1319,7 @@ window.QUIZ_POOL = [
       "회의를 2시간 연장하다",
       "일정을 영구 삭제하다",
       "확정 전 캘린더에 임시로 가예약해 두다",
-      "최종 계약서에 서명하다 — 서면 확인 절차 포함"
+      "최종 계약서에 서명하다"
     ],
     "answer": 2,
     "okMsg": "pencil in = 확정 전 캘린더에 임시로 가예약해 두다!",
@@ -1330,7 +1330,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>push back</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "예정된 회의나 일정을 뒤로 미루다",
-      "회의를 정각에 시작하다 — 공식 합의 문서 적용",
+      "회의를 정각에 시작하다",
       "화상 회의에 접속하다",
       "일정을 앞으로 당기다"
     ],
@@ -1345,7 +1345,7 @@ window.QUIZ_POOL = [
       "임시로 가예약하다",
       "예정된 일정을 더 이른 시간으로 앞당기다",
       "회의를 취소하다",
-      "일정을 다음 주로 미루다 (해외 협업 시 표준)"
+      "일정을 다음 주로 미루다"
     ],
     "answer": 1,
     "okMsg": "move up = 예정된 일정을 더 이른 시간으로 앞당기다!",
@@ -1602,10 +1602,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "회의 본론에 들어가기 전에 안내하는 <strong>housekeeping items</strong>의 예시로 가장 적절한 것은?",
     "choices": [
-      "회의 녹화 여부, 음소거 안내, 종료 마감 시각(hard stop) 공지",
-      "사무실 바닥 청소 업체와 주간 탕비실 간식 주문 목록 — 서면 확인 포함",
-      "최종 계약 금액과 경쟁사 제품 비교표 상세 분석",
-      "참석자 전원의 학력과 개인 취미 생활 소개"
+      "회의 녹화 여부, 음소거 안내, 종료 마감 시각 공지",
+      "사무실 바닥 청소 업체와 주간 탕비실 간식 주문 목록표",
+      "최종 계약 금액 협상안과 경쟁사 제품 비교표의 상세 분석 자료",
+      "참석자 전원의 학력과 개인 취미 생활을 소개하는 순서"
     ],
     "answer": 0,
     "okMsg": "회의에서 housekeeping items는 녹화·시간 제한·질문 방식 같은 '기본 진행 공지'를 뜻합니다!",
@@ -1631,7 +1631,7 @@ window.QUIZ_POOL = [
       "Thank you all for joining on short notice.",
       "Thank you all for joining on long paper.",
       "Thank you all for joining on small time.",
-      "Thank you all for joining on fast clock. (글로벌 협업 원칙)"
+      "Thank you all for joining on fast clock."
     ],
     "answer": 0,
     "okMsg": "on short notice는 '갑작스러운 통보/촉박한 안내에도 불구하고'라는 핵심 비즈니스 숙어입니다!",
@@ -1641,10 +1641,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 중",
     "stemHtml": "클레어의 발언 <code>I will personally champion the Section 4 revision with our legal team.</code>에서 동사 <code>champion</code>의 의미는?",
     "choices": [
-      "법무팀과의 회의에서 해당 개정안을 적극적으로 지지하고 추진하다",
-      "해당 개정안을 반대하여 원안 그대로 동결시키다",
-      "법무팀에 개정안 검토를 외부 대행사로 이관하다",
-      "해당 개정안의 문법 오류만 교정하고 내용은 보류하다 — 공식 합의 기준"
+      "법무팀 회의에서 해당 개정안을 적극 지지하고 추진하다",
+      "해당 개정안에 반대하여 원안 그대로 동결시키다",
+      "법무팀 검토를 중단하고 개정안 심사를 외부 대행사로 이관하다",
+      "해당 개정안의 문법 오류만 교정하고 내용은 보류하다"
     ],
     "answer": 0,
     "okMsg": "비즈니스에서 동사 champion은 '조직 내에서 특정 안건을 앞장서서 밀어주고 추진하다'라는 뜻입니다!",
@@ -1667,10 +1667,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 상",
     "stemHtml": "상대방이 회의에서 핵심 원칙을 들어 날카롭게 이의를 제기했을 때, 도윤이 사용한 <code>That's a completely fair point, Claire. Safety cannot depend on who is to blame.</code> 전략의 효과로 가장 알맞은 것은?",
     "choices": [
-      "상대의 요구를 무조건 100% 수용해 우리 측 협상 조건을 전부 포기한다",
-      "상대의 핵심 가치를 먼저 인정해 방어적 대립을 풀고, 곧바로 기술적 근거와 대안으로 대화를 유도한다",
-      "상대의 질문이 안건과 무관하므로 다음 회의로 넘기자고 대화를 차단한다",
-      "해외 파트너 협업 시 책임 소재가 런던 법무팀에 있음을 간접적으로 지적해 압박한다 — 서면 확인 절차 포함"
+      "상대의 요구를 무조건 수용해 우리 협상 조건을 전부 포기한다",
+      "상대의 핵심 가치를 인정해 대립을 풀고 기술 근거와 대안으로 유도한다",
+      "상대의 질문이 오늘 안건과 무관하다며 다음 회의로 넘기고 대화를 끊는다",
+      "계약 책임 소재가 런던 법무팀에 있음을 간접적으로 지적하며 강하게 압박한다"
     ],
     "answer": 1,
     "okMsg": "That's a fair point로 상대의 정당한 문제의식을 인정한 뒤 데이터·해법으로 이어가는 것이 협상·반론의 정석입니다!",
@@ -1680,10 +1680,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 상",
     "stemHtml": "마커스 린의 중재 멘트 <code>If Seoul proves the 40ms fallback live, London updates Section 4. Any objections?</code>에서 <code>Any objections?</code>가 회의 진행에서 수행하는 역할은?",
     "choices": [
-      "참석자들에게 새로운 주제를 자유롭게 브레인스토밍하라고 요청한다 (해외 협업 시 표준)",
-      "합의안을 확정하기 직전, 마지막 이의가 없는지 공식 확인하여 결정에 정당성을 부여한다",
-      "회의를 즉시 중단하고 다음 주에 다시 논의하겠다는 신호를 보낸다",
-      "지금까지 논의한 내용을 모두 철회하고 처음부터 재검토한다"
+      "참석자들에게 새로운 아이디어를 자유롭게 브레인스토밍하라고 요청한다",
+      "합의 확정 직전 마지막 이의 여부를 확인해 결정에 정당성을 부여한다",
+      "논의가 길어졌으니 회의를 중단하고 다음 주에 다시 모이겠다는 신호다",
+      "지금까지 논의한 조건을 모두 철회하고 처음부터 재검토한다"
     ],
     "answer": 1,
     "okMsg": "Any objections?는 '이의 있으신가요?'라고 마지막 확인을 거쳐 합의(alignment)를 공식 확정하는 클로징 질문입니다!",
@@ -1693,10 +1693,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Loud and clear</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "소리가 끊겨서 안 들린다는 응답",
+      "네트워크 문제로 음성이 끊겨서 안 들린다는 응답",
       "화상 회의 음성이 크고 또렷하게 들린다는 응답",
-      "회의를 종료하자는 인사 — 공식 합의 문서 적용",
-      "화면이 멈췄다는 경고"
+      "예정된 시간이 되어 회의를 종료하자는 인사",
+      "발표 자료 화면이 멈춰서 안 넘어간다는 경고"
     ],
     "answer": 1,
     "okMsg": "Loud and clear = 화상 회의 음성이 크고 또렷하게 들린다는 응답!",
@@ -1709,7 +1709,7 @@ window.QUIZ_POOL = [
       "프로젝트나 회의를 공식적으로 시작하다",
       "회의를 마무리하다",
       "회의를 취소하다",
-      "일정을 뒤로 미루다 — 서면 확인 절차 포함"
+      "일정을 뒤로 미루다"
     ],
     "answer": 0,
     "okMsg": "kick off = 프로젝트나 회의를 공식적으로 시작하다!",
@@ -1719,9 +1719,9 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>housekeeping items</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "사무실 청소 일정표",
-      "최종 계약 금액 협상",
-      "실제 업무 문서에서 경쟁사 벤치마크 데이터 (해외 협업 시 표준)",
+      "사무실 청소 업체 방문 일정과 회의실 정리 점검표",
+      "계약 서명 전에 논의하는 최종 계약 금액 협상안",
+      "경쟁사 제품과 성능을 비교해 정리한 벤치마크 데이터",
       "본론 전 안내하는 녹화·시간 제한 등 기본 공지"
     ],
     "answer": 3,
@@ -1733,7 +1733,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>walk you through</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "질문을 받지 않고 종료하다",
-      "자료를 읽지 않고 건너뛰다 — 서면 확인 절차 포함",
+      "자료를 읽지 않고 건너뛰다",
       "자료·안건·절차를 단계별로 차근차근 설명하다",
       "회의실 밖으로 나가다"
     ],
@@ -1745,10 +1745,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>on short notice</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의가 취소된 상황",
-      "서면 보고서만 제출하는 상황",
-      "1년 전부터 예약된 정기 회의",
-      "촉박한 안내·갑작스러운 일정 통보에도 불구하고"
+      "참석자 사정으로 예정된 회의가 갑자기 취소된 상황",
+      "화상 통화 없이 서면 보고서만 이메일로 제출하는 상황",
+      "1년 전부터 연간 캘린더에 고정 예약된 정기 임원 회의",
+      "촉박한 안내나 갑작스러운 일정 통보에도 불구하고"
     ],
     "answer": 3,
     "okMsg": "on short notice = 촉박한 안내·갑작스러운 일정 통보에도 불구하고!",
@@ -1758,9 +1758,9 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>To wrap up</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "발언권을 끼어들어 잡는 표현",
-      "일정을 미루는 표현",
-      "회의를 처음 시작하는 인사",
+      "다른 참석자의 발언 도중 정중히 끼어들어 발언권을 잡는 표현",
+      "준비 미흡으로 예정된 발표 일정을 다음 주로 미루는 표현",
+      "화상 회의에 접속한 참석자들에게 처음 건네는 환영 인사",
       "회의를 마무리하며 핵심 합의를 정리하는 전환구"
     ],
     "answer": 3,
@@ -1824,9 +1824,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Loud and clear</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Yes, I can hear you loud and clear!</code></blockquote>",
     "choices": [
       "화상 회의 음성이 크고 또렷하게 들린다는 응답",
-      "회의를 종료하자는 인사",
-      "소리가 끊겨서 안 들린다는 응답",
-      "화면이 멈췄다는 경고"
+      "예정된 시간이 되어 회의를 종료하자는 인사",
+      "네트워크 문제로 음성이 끊겨서 안 들린다는 응답",
+      "발표 자료 화면이 멈춰서 안 넘어간다는 경고"
     ],
     "answer": 0,
     "okMsg": "예문 속 Loud and clear은(는) '화상 회의 음성이 크고 또렷하게 들린다는 응답'이라는 실무 의도를 정확히 전달합니다!",
@@ -1981,7 +1981,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Speaking of our fallback test, shall we head to the lab?",
       "Stop talking about coffee and obey my agenda now.",
-      "Forget everything we just said and sit down quietly. — 공식 합의 기준",
+      "Forget everything we just said and sit down quietly.",
       "Anyway, your flight story was too boring to continue."
     ],
     "answer": 0,
@@ -1993,7 +1993,7 @@ window.QUIZ_POOL = [
     "stemHtml": "상대방이 <code>Shall we grab a table in the lab?</code>라고 제안했을 때 <strong>“좋은 생각입니다, 안내해 주세요”</strong>라고 화답하는 표현은?",
     "choices": [
       "Sounds like a plan. Lead the way.",
-      "Sounds like a trap. Stay away. (글로벌 협업 원칙)",
+      "Sounds like a trap. Stay away.",
       "No plan at all. Go alone.",
       "I refuse to walk to any table."
     ],
@@ -2018,10 +2018,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 중",
     "stemHtml": "대화 속 클레어의 말 <code>I might hold you to that coffee recommendation after the test.</code>의 의미로 가장 알맞은 것은?",
     "choices": [
-      "테스트가 끝난 뒤에 그 커피 추천 약속을 꼭 지키라고 챙길게요(꼭 같이 가요)",
-      "커피 추천이 마음에 들지 않으니 당장 취소해 주세요",
-      "테스트가 끝날 때까지 커피를 절대 마시지 못하게 막겠습니다 (실무 표준 기준)",
-      "커피 값을 모두 당신 팀 예산으로 청구하겠습니다"
+      "테스트 후 그 커피 추천 약속을 꼭 챙기겠다는 인사",
+      "추천받은 커피 매장이 마음에 들지 않으니 취소해 달라는 요청",
+      "오후 테스트가 끝날 때까지 커피를 절대 마시지 못하게 막겠다는 뜻",
+      "출장 중 마신 커피 비용을 당신 팀 예산으로 청구하겠다는 통보"
     ],
     "answer": 0,
     "okMsg": "hold someone to ~는 '(상대가 한 말·약속을) 꼭 기억해 두고 지키게 하다'라는 유쾌한 친근감 표현입니다!",
@@ -2031,10 +2031,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 중",
     "stemHtml": "경쟁사 헨릭이 <code>We just wrapped up our benchmark—zero packet drops under monsoon interference.</code>라고 도발했을 때, 도윤의 응수 <code>Zero packet drops is impressive—looks like this afternoon's PoC will be a great benchmark.</code>가 프로페셔널한 이유는?",
     "choices": [
-      "경쟁사의 수치를 거짓말이라고 공개적으로 반박했기 때문이다",
-      "감정적으로 흥분하지 않고 상대의 성과를 인정하면서도 당당하게 정면 승부를 받아쳤기 때문이다",
-      "글로벌 실무 기준으로 우리 팀의 기술이 부족하다고 먼저 사과하고 물러섰기 때문이다 (해외 협업 시 표준)",
-      "상대방의 말을 못 들은 척 무시하고 자리를 피했기 때문이다"
+      "경쟁사가 제시한 수치를 거짓말이라고 공개적으로 반박했기 때문이다",
+      "흥분하지 않고 상대 성과를 인정하며 당당히 정면 승부를 받아쳤기 때문이다",
+      "우리 팀 기술력이 아직 부족하다며 먼저 사과하고 한발 물러섰기 때문이다",
+      "상대방의 도발성 발언을 못 들은 척 무시하고 자리를 피했기 때문이다"
     ],
     "answer": 1,
     "okMsg": "상대의 성과를 여유 있게 인정(impressive)하면서도 대등한 파트너로 응수하는 것이 글로벌 비즈니스의 품격입니다!",
@@ -2044,10 +2044,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 중",
     "stemHtml": "스몰토크에서 <code>Have you had a chance to try any local food yet?</code>처럼 <code>Have you had a chance to ...?</code> 구조를 쓰면 좋은 이유는?",
     "choices": [
-      "상대가 아직 못 먹었더라도 부담 없이 답할 수 있게 부드럽게 묻기 때문이다",
-      "상대가 반드시 'Yes'라고만 답하도록 강제하기 때문이다 — 서면 확인 포함",
-      "과거형보다 시제가 짧아서 발음하기 가장 쉽기 때문이다",
-      "음식 가격을 물어볼 때만 쓸 수 있는 전용 문법이기 때문이다"
+      "아직 못 먹었더라도 부담 없이 답하도록 부드럽게 묻기 때문이다",
+      "상대가 긍정적인 대답만 하도록 사실상 'Yes' 응답을 강제하기 때문이다",
+      "단순 과거형보다 문장 길이가 짧아 발음하기 가장 쉽기 때문이다",
+      "음식 가격이나 식당 위치를 물어볼 때만 쓰는 전용 문법이기 때문이다"
     ],
     "answer": 0,
     "okMsg": "Have you had a chance to ~?는 '~해 볼 기회가 있으셨나요?'라는 배려 깊은 표현으로, 업무 확인에도 널리 쓰입니다!",
@@ -2070,10 +2070,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 상",
     "stemHtml": "출장 현장 스몰토크에서 <strong>“비행이 꽤 힘들었다던데요”</strong>를 자연스럽게 표현할 때 지호가 사용한 단어 <code>brutal</code>의 뉘앙스로 가장 알맞은 것은?",
     "choices": [
-      "구어체에서 '정말 고되고 빡센'이라는 공감·유머 섞인 강조 표현",
-      "법률 계약서에서만 쓰는 '불법적인 위반 행위'라는 공식 용어 — 공식 합의 기준",
+      "구어체에서 '정말 고되고 빡센'이라는 공감 섞인 강조 표현",
+      "법률 계약서에서만 쓰는 '불법적인 계약 위반 행위'라는 공식 용어",
       "항공사가 무료로 좌석을 업그레이드해 주었다는 감사 표현",
-      "비행 시간이 예상보다 절반 이상 짧아졌다는 칭찬 표현"
+      "비행 시간이 예정보다 절반 이상 짧아졌다는 칭찬 표현"
     ],
     "answer": 0,
     "okMsg": "일상 비즈니스 스몰토크에서 brutal은 '진짜 빡세다/힘들다'라는 가벼운 공감 표현으로 자주 쓰입니다!",
@@ -2083,7 +2083,7 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>in person</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "전화 통화로만 확인하여 (글로벌 실무 기준)",
+      "전화 통화로만 확인하여",
       "이메일로만 연락하여",
       "이메일·화상이 아닌 현장에서 직접 대면하여",
       "대리인을 통해 전달하여"
@@ -2098,7 +2098,7 @@ window.QUIZ_POOL = [
     "choices": [
       "명함을 새로 인쇄하다",
       "이름만 알던 상대의 얼굴을 드디어 직접 뵙다",
-      "상대의 이름을 잊어버리다 — 공식 합의 문서 적용",
+      "상대의 이름을 잊어버리다",
       "프로필 사진을 삭제하다"
     ],
     "answer": 1,
@@ -2109,9 +2109,9 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Speaking of</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의를 다음 주로 미루다",
-      "상대의 발언을 부정하다 — 서면 확인 절차 포함",
-      "대화를 갑자기 끊고 침묵하다",
+      "참석자 일정이 맞지 않아 회의를 다음 주로 미루는 표현",
+      "상대방이 방금 제시한 의견을 반박하고 부정하는 표현",
+      "진행 중이던 대화를 갑자기 끊고 침묵하는 표현",
       "직전 스몰토크 키워드를 고리 삼아 본론으로 전환"
     ],
     "answer": 3,
@@ -2123,7 +2123,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Sounds like a plan</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상대의 제안에 경쾌하게 동의하는 표현",
-      "제안을 정중히 거절하는 표현 — 공식 합의 문서 적용",
+      "제안을 정중히 거절하는 표현",
       "질문을 보류하는 표현",
       "일정이 빠듯하다는 표현"
     ],
@@ -2136,9 +2136,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Have you had a chance to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상대에게 부담 없이 ~해 보았는지 묻는 정중 질문",
-      "왜 아직 안 했는지 추궁하는 표현",
-      "즉시 실행을 명령하는 표현",
-      "글로벌 실무 기준으로 부재중임을 알리는 표현 (글로벌 실무 기준)"
+      "기한이 지났는데 왜 아직 안 했는지 추궁하는 표현",
+      "담당자에게 즉시 실행을 명령하는 표현",
+      "출장이나 휴가로 현재 부재중임을 알리는 자동 응답"
     ],
     "answer": 0,
     "okMsg": "Have you had a chance to = 상대에게 부담 없이 ~해 보았는지 묻는 정중 질문!",
@@ -2240,9 +2240,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Speaking of</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Speaking of coffee, shall we head to the lab?</code></blockquote>",
     "choices": [
       "직전 스몰토크 키워드를 고리 삼아 본론으로 전환",
-      "상대의 발언을 부정하다",
-      "회의를 다음 주로 미루다",
-      "대화를 갑자기 끊고 침묵하다"
+      "상대방이 방금 제시한 의견을 반박하고 부정하는 표현",
+      "참석자 일정이 맞지 않아 회의를 다음 주로 미루는 표현",
+      "진행 중이던 대화를 갑자기 끊고 침묵하는 표현"
     ],
     "answer": 0,
     "okMsg": "예문 속 Speaking of은(는) '직전 스몰토크 키워드를 고리 삼아 본론으로 전환'이라는 실무 의도를 정확히 전달합니다!",
@@ -2346,7 +2346,7 @@ window.QUIZ_POOL = [
       "Sorry to interrupt—mind if I jump in for a quick second?",
       "Stop talking right now because it is my turn.",
       "Be quiet for a minute and listen to my idea.",
-      "You are talking too fast, so finish immediately. (글로벌 협업 원칙)"
+      "You are talking too fast, so finish immediately."
     ],
     "answer": 0,
     "okMsg": "Sorry to interrupt + mind if I jump in for a quick second?가 회의 끼어들기의 황금 공식입니다!",
@@ -2356,10 +2356,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "회의에서 앞사람의 의견에 덧붙여 보충 설명할 때 쓰는 표현 <code>To piggyback on Claire's point, ...</code>의 뜻은?",
     "choices": [
-      "클레어의 의견에 전면적으로 반대하자면",
+      "클레어가 제시한 의견에 전면적으로 반대하자면",
       "클레어가 방금 한 말에 덧붙여 말씀드리자면",
-      "클레어의 발언을 회의록에서 삭제하자면",
-      "클레어 대신 내가 모든 업무를 떠맡자면 (실무 표준 기준)"
+      "클레어의 직전 발언을 회의록에서 삭제하자면",
+      "클레어 대신 내가 해당 실무 과제를 모두 떠맡자면"
     ],
     "answer": 1,
     "okMsg": "piggyback on(또는 build on)은 앞사람 의견 위에 내 의견을 자연스럽게 얹어 덧붙인다는 뜻입니다!",
@@ -2371,7 +2371,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Let's circle back to that after the benchmark.",
       "Let's throw that into the trash forever.",
-      "Let's kick off that topic five times today. — 공식 합의 기준",
+      "Let's kick off that topic five times today.",
       "Let's never mention that subject again."
     ],
     "answer": 0,
@@ -2383,7 +2383,7 @@ window.QUIZ_POOL = [
     "stemHtml": "상대방의 설명이 모호하거나 빨라서 <strong>정확한 뜻을 되물어 확인할 때</strong> 가장 프로페셔널한 표현은?",
     "choices": [
       "Just to make sure I'm following correctly, could you clarify ...?",
-      "Your English is too confusing, repeat everything slowly. (실무 표준 기준)",
+      "Your English is too confusing, repeat everything slowly.",
       "I didn't listen at all, so start from the beginning.",
       "Say that again, it makes zero sense to anyone."
     ],
@@ -2395,10 +2395,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "회의 중 <code>Let's put a pin in the thermal test for now.</code>의 의미로 알맞은 것은?",
     "choices": [
-      "방열 테스트는 일단 잠시 보류해 두고 나중에 다시 다루자",
+      "방열 테스트는 일단 보류하고 나중에 다시 다루자",
       "방열 테스트를 지금 즉시 4시간 동안 강행하자",
-      "방열 테스트 항목을 계약서에서 영구 삭제하자",
-      "방열 테스트 장비를 핀으로 고정해 수리하자 — 공식 합의 기준"
+      "방열 테스트 항목을 최종 계약서에서 영구 삭제하자",
+      "방열 테스트 장비를 금속 핀으로 고정해 응급 수리하자"
     ],
     "answer": 0,
     "okMsg": "put a pin in ~는 게시판에 핀을 꽂아 두듯 '잊지 않되 일단 잠시 보류해 두다'라는 뜻입니다!",
@@ -2447,10 +2447,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "글로벌 회의에서 상대의 빠른 영어 설명을 놓쳤을 때 <strong>가장 피해야 할 행동</strong>과 <strong>가장 권장되는 행동</strong>의 조합은?",
     "choices": [
-      "피할 행동: 이해한 척 고개만 끄덕이기 / 권장 행동: Just to make sure I'm following으로 핵심 조건 되묻기",
-      "피할 행동: 핵심 조건 되묻기 / 권장 행동: 회의 내내 침묵하다가 나중에 이메일로 전면 거부하기",
-      "공식 비즈니스 상황에서 피할 행동: 메모하기 / 권장 행동: 상대의 말이 끝날 때까지 모든 스펙을 무조건 수락하기 (해외 협업 시 표준)",
-      "피할 행동: 질문하기 / 권장 행동: 말허리를 자르며 Stop이라고 외치기"
+      "피할 행동: 이해한 척 고개만 끄덕이기 / 권장 행동: 핵심 조건을 정중히 되묻기",
+      "피할 행동: 핵심 조건 되묻기 / 권장 행동: 침묵하다가 나중에 이메일로 전면 거부하기",
+      "피할 행동: 회의 중 메모하기 / 권장 행동: 상대 말이 끝날 때까지 모든 스펙 무조건 수락하기",
+      "피할 행동: 확인 질문하기 / 권장 행동: 말허리를 자르며 Stop이라고 외치기"
     ],
     "answer": 0,
     "okMsg": "이해한 척 고개를 끄덕였다가 잘못된 스펙을 떠안는 것이 최악이며, 정중히 되묻는 것이 프로 리드의 태도입니다!",
@@ -2474,7 +2474,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>jump in</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "회의실을 갑자기 나가다",
-      "안건을 완전히 삭제하다 — 공식 합의 문서 적용",
+      "안건을 완전히 삭제하다",
       "발표를 종료하다",
       "회의 중 예의 바르게 발언권을 얻어 끼어들다"
     ],
@@ -2487,9 +2487,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Just to make sure I'm following</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "못 알아듣거나 모호할 때 자기 확인 형태로 되묻기",
-      "상대 영어가 틀렸다고 지적하기",
-      "공식 비즈니스 상황에서 질문 없이 무조건 수락하기 (글로벌 실무 기준)",
-      "회의를 취소하자고 제안하기"
+      "상대방의 영어 발음이나 문법이 틀렸다고 지적하기",
+      "이해 여부와 관계없이 질문 없이 모든 조건을 무조건 수락하기",
+      "논의가 복잡해졌으니 오늘 회의를 취소하자고 제안하기"
     ],
     "answer": 0,
     "okMsg": "Just to make sure I'm following = 못 알아듣거나 모호할 때 자기 확인 형태로 되묻기!",
@@ -2499,10 +2499,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>piggyback on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "발언 순서를 건너뛰다",
-      "앞사람의 의견에 정면 반대하다",
+      "예정된 발언 순서를 무시하고 다른 사람 차례를 건너뛰다",
+      "앞사람이 제시한 의견에 정면으로 반대 의견을 내다",
       "앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다",
-      "해외 파트너 협업 시 주제를 보류하다 (해외 협업 시 표준)"
+      "논의 중인 핵심 주제를 다음 회의로 보류하다"
     ],
     "answer": 2,
     "okMsg": "piggyback on = 앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다!",
@@ -2513,9 +2513,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>put a pin in</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "안건에서 벗어난 주제를 잊지 않되 잠시 보류하다",
-      "실제 업무 문서에서 그 주제를 영구 폐기하다 (글로벌 실무 기준)",
-      "지금 당장 4시간 논의하다",
-      "최종 서명을 완료하다"
+      "합의되지 않은 그 주제를 회의록에서 영구 폐기하다",
+      "예정된 안건을 제쳐 두고 당장 4시간 논의하다",
+      "모든 검토 절차를 생략하고 최종 계약 서명을 완료하다"
     ],
     "answer": 0,
     "okMsg": "put a pin in = 안건에서 벗어난 주제를 잊지 않되 잠시 보류하다!",
@@ -2528,7 +2528,7 @@ window.QUIZ_POOL = [
       "예산을 삭감하다",
       "논의를 영구 중단하다",
       "보류했던 주제로 나중에 다시 돌아와 논의하다",
-      "처음부터 다시 회의실에 입장하다 — 서면 확인 절차 포함"
+      "처음부터 다시 회의실에 입장하다"
     ],
     "answer": 2,
     "okMsg": "circle back to = 보류했던 주제로 나중에 다시 돌아와 논의하다!",
@@ -2538,10 +2538,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>apples-to-apples</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "점심 메뉴를 고르는 표현 — 서면 확인 절차 포함",
+      "출장 중 팀원들과 점심 메뉴를 고를 때 쓰는 표현",
       "동일한 공정 기준과 조건으로 비교하는 방식",
-      "서로 다른 기준으로 불공정 비교",
-      "계약 금액을 반으로 나누는 방식"
+      "서로 다른 측정 조건을 적용해 불공정하게 비교하는 방식",
+      "최종 계약 금액을 절반씩 나누어 부담하는 방식"
     ],
     "answer": 1,
     "okMsg": "apples-to-apples = 동일한 공정 기준과 조건으로 비교하는 방식!",
@@ -2617,9 +2617,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Just to make sure I'm following</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Just to make sure I'm following, is that post-resync?</code></blockquote>",
     "choices": [
       "못 알아듣거나 모호할 때 자기 확인 형태로 되묻기",
-      "질문 없이 무조건 수락하기",
-      "회의를 취소하자고 제안하기",
-      "상대 영어가 틀렸다고 지적하기"
+      "이해 여부와 관계없이 질문 없이 모든 조건을 무조건 수락하기",
+      "논의가 복잡해졌으니 오늘 회의를 취소하자고 제안하기",
+      "상대방의 영어 발음이나 문법이 틀렸다고 지적하기"
     ],
     "answer": 0,
     "okMsg": "예문 속 Just to make sure I'm following은(는) '못 알아듣거나 모호할 때 자기 확인 형태로 되묻기'이라는 실무 의도를 정확히 전달합니다!",
@@ -2642,10 +2642,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>put a pin in</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Could we put a pin in the thermal test for now?</code></blockquote>",
     "choices": [
-      "최종 서명을 완료하다",
-      "지금 당장 4시간 논의하다",
+      "모든 검토 절차를 생략하고 최종 계약 서명을 완료하다",
+      "예정된 안건을 제쳐 두고 당장 4시간 논의하다",
       "안건에서 벗어난 주제를 잊지 않되 잠시 보류하다",
-      "그 주제를 영구 폐기하다"
+      "합의되지 않은 그 주제를 회의록에서 영구 폐기하다"
     ],
     "answer": 2,
     "okMsg": "예문 속 put a pin in은(는) '안건에서 벗어난 주제를 잊지 않되 잠시 보류하다'이라는 실무 의도를 정확히 전달합니다!",
@@ -2772,10 +2772,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "클레어의 말 <code>I have serious reservations about letting a model adjust signal timing.</code>에서 <code>have reservations about</code>의 뜻은?",
     "choices": [
-      "~에 대해 호텔·식당 예약을 미리 잡아 두었다 (실무 표준 기준)",
+      "~에 대해 출장지 호텔과 식당 예약을 잡았다",
       "~에 대해 상당한 우려와 유보적 입장을 갖고 있다",
-      "~을 아무 조건 없이 전적으로 찬성한다",
-      "~의 개발 비용을 본인이 전액 부담하겠다"
+      "~을 별도 조건 없이 전적으로 찬성하고 승인한다",
+      "~의 추가 개발 비용을 본인이 전액 부담하겠다"
     ],
     "answer": 1,
     "okMsg": "비즈니스 영어에서 have reservations about ~는 '~에 대해 선뜻 동의하기 어려운 우려·유보가 있다'는 뜻입니다!",
@@ -2787,8 +2787,8 @@ window.QUIZ_POOL = [
     "choices": [
       "그 절충안을 전적으로 지지하고 책임질 수 있다",
       "그 절충안 뒤에 숨어서 책임을 회피하겠다",
-      "그 절충안을 폐기하고 처음부터 다시 협상하자 (실무 표준 기준)",
-      "그 절충안을 다른 팀에 몰래 떠넘기겠다"
+      "그 절충안을 폐기하고 처음부터 다시 협상하자",
+      "그 절충안 부담을 다른 팀에 떠넘기겠다"
     ],
     "answer": 0,
     "okMsg": "stand behind ~는 '~의 든든한 뒤에 서서 지지하고 책임지다'라는 긍정적 신뢰 표현입니다!",
@@ -2798,10 +2798,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "비즈니스 영어에서 <strong>정중한 반대 3단 공식</strong>의 올바른 순서는?",
     "choices": [
-      "상대 입장 인정(Validate) → 부드러운 전환(Soft Pivot) → 건설적 대안 제시(Alternative)",
-      "정면 부정(No) → 상대 비판 → 회의 조기 종료",
-      "대안 강요 → 상대 입장 인정 → 침묵 유지",
-      "부드러운 전환 → 농담 → 결론 보류"
+      "상대 입장 인정 → 부드러운 전환 → 건설적 대안 제시",
+      "정면 부정(No) → 상대 논리 비판 → 합의 없이 회의 조기 종료",
+      "우리 대안 강요 → 상대 입장 형식적 인정 → 협상 내내 침묵 유지",
+      "부드러운 전환 → 가벼운 농담으로 화제 돌리기 → 최종 결론 보류"
     ],
     "answer": 0,
     "okMsg": "Validate(인정) → Soft Pivot(전환) → Alternative(대안) 3단계가 감정 대립 없는 프로의 반론 구조입니다!",
@@ -2812,9 +2812,9 @@ window.QUIZ_POOL = [
     "stemHtml": "대화 속 클레어가 <code>Let me be completely candid.</code>라고 운을 뗀 의도로 가장 알맞은 것은?",
     "choices": [
       "돌려 말하지 않고 솔직하고 투명하게 핵심 우려를 밝히겠다",
-      "비밀 유지 계약 때문에 아무 말도 하지 않겠다",
-      "농담 삼아 가벼운 가십 이야기를 꺼내겠다 — 공식 합의 기준",
-      "상대방을 개인적으로 모욕하기 위해 공격하겠다"
+      "비밀 유지 계약 조항 때문에 핵심 내용은 말하지 않겠다",
+      "회의 분위기를 풀기 위해 가벼운 가십 이야기를 꺼내겠다",
+      "상대방의 판단 착오를 개인적으로 모욕하기 위해 공격하겠다"
     ],
     "answer": 0,
     "okMsg": "candid는 '솔직하고 숨김없는'이라는 뜻으로, Let me be candid는 건설적인 직언을 시작할 때 씁니다!",
@@ -2824,10 +2824,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "지호의 사과 <code>sorry for calling static tables outdated earlier</code>와 클레어의 응수 <code>I appreciate engineers who speak plainly.</code>에서 <code>speak plainly</code>의 뜻은?",
     "choices": [
-      "복잡한 전문 용어를 잔뜩 섞어 어렵게 말하다",
-      "눈치 보며 돌려 말하지 않고 솔직하고 분명하게 의견을 말하다",
-      "회의 내내 아무 말도 하지 않고 조용히 있다 (글로벌 협업 원칙)",
-      "목소리를 지나치게 작게 속삭이듯 말하다"
+      "복잡한 전문 기술 용어를 섞어 어렵게 설명하다",
+      "돌려 말하지 않고 솔직하고 분명하게 의견을 말하다",
+      "회의가 끝날 때까지 아무 말도 하지 않고 침묵하다",
+      "주변이 듣지 못하도록 지나치게 작게 속삭이다"
     ],
     "answer": 1,
     "okMsg": "speak plainly는 '에둘러 말하지 않고 솔직·명확하게 의견을 밝히다'라는 긍정적 표현입니다!",
@@ -2838,9 +2838,9 @@ window.QUIZ_POOL = [
     "stemHtml": "클레어의 고백 <code>I still beat myself up over missing that edge case in review.</code>에서 <code>beat oneself up over ~</code>의 의미는?",
     "choices": [
       "~에 대해 스스로를 지나치게 자책하고 괴롭히다",
-      "~을 해결한 공로로 스스로에게 큰 상을 주다 — 서면 확인 포함",
-      "~의 책임을 다른 팀 동료에게 전가하다",
-      "~을 완전히 잊어버리고 신경 쓰지 않다"
+      "~을 성공적으로 해결한 공로로 스스로에게 큰 상을 주다",
+      "~에서 발생한 실수의 책임을 다른 팀 동료에게 전가하다",
+      "~을 대수롭지 않게 넘기고 완전히 잊어버려 신경 쓰지 않다"
     ],
     "answer": 0,
     "okMsg": "beat oneself up over ~는 과거의 실수 때문에 스스로를 계속 자책한다는 뜻의 실전 관용구입니다!",
@@ -2864,9 +2864,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>see where you're coming from</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상대의 입장과 배경을 먼저 충분히 이해·인정하다",
-      "실제 업무 문서에서 회의를 일찍 끝내다 — 공식 합의 문서 적용",
-      "상대 의견을 전면 부정하다",
-      "상대의 출신 도시를 묻다"
+      "안건 논의가 길어져 회의를 일찍 끝내다",
+      "상대방이 제시한 핵심 의견을 전면 부정하다",
+      "스몰토크 과정에서 상대방의 출신 도시와 고향을 묻다"
     ],
     "answer": 0,
     "okMsg": "see where you're coming from = 상대의 입장과 배경을 먼저 충분히 이해·인정하다!",
@@ -2877,9 +2877,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>That said</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "앞 내용을 인정하면서도 부드럽게 다른 관점으로 전환",
-      "공식 비즈니스 상황에서 대화를 마무리하다 (해외 협업 시 표준)",
-      "질문을 금지하다",
-      "앞 내용을 완전히 취소하다"
+      "모든 안건 합의를 마치고 대화를 공식 마무리하다",
+      "시간이 부족하니 추가 질문을 전면 금지하다",
+      "방금 자신이 발언한 앞 내용을 전부 취소하다"
     ],
     "answer": 0,
     "okMsg": "That said = 앞 내용을 인정하면서도 부드럽게 다른 관점으로 전환!",
@@ -2889,10 +2889,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>have reservations about</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "제안에 100% 찬성한다 — 공식 합의 문서 적용",
-      "호텔이나 식당 예약을 마쳤다",
+      "상대방이 제시한 수정안에 100% 찬성한다",
+      "출장 일정에 맞춰 현지 호텔과 식당 예약을 마쳤다",
       "특정 제안에 대해 우려·유보적 입장을 갖고 있다",
-      "예산을 증액하길 원한다"
+      "프로젝트 범위 확대를 위해 추가 예산 증액을 원한다"
     ],
     "answer": 2,
     "okMsg": "have reservations about = 특정 제안에 대해 우려·유보적 입장을 갖고 있다!",
@@ -2902,10 +2902,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Would you be open to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 절충안을 강제로 명령하기 (글로벌 실무 기준)",
+      "일방적으로 작성한 절충안을 상대에게 강제로 명령하기",
       "상대가 거부감 없이 절충안을 검토하도록 제안하기",
-      "협상을 결렬시키기",
-      "질문을 보류하기"
+      "이견이 좁혀지지 않으니 협상을 즉시 결렬시키기",
+      "답변하기 곤란한 질문을 다음 회의로 보류하기"
     ],
     "answer": 1,
     "okMsg": "Would you be open to = 상대가 거부감 없이 절충안을 검토하도록 제안하기!",
@@ -2918,7 +2918,7 @@ window.QUIZ_POOL = [
       "합의안이나 결정을 전적으로 지지하고 책임지다",
       "합의안을 폐기하다",
       "상대를 비난하다",
-      "책임을 피하기 위해 뒤로 숨다 (해외 협업 시 표준)"
+      "책임을 피하기 위해 뒤로 숨다"
     ],
     "answer": 0,
     "okMsg": "stand behind = 합의안이나 결정을 전적으로 지지하고 책임지다!",
@@ -2928,9 +2928,9 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Let me be candid</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "비밀을 숨기고 둘러대다",
-      "가벼운 농담을 던지다",
-      "해외 파트너 협업 시 회의를 취소하다 — 서면 확인 절차 포함",
+      "불리한 내부 정보를 숨긴 채 모호하게 둘러대다",
+      "긴장된 회의 분위기를 풀려 가벼운 농담을 던지다",
+      "준비 미흡을 이유로 예정된 공식 회의를 일방 취소하다",
       "돌려 말하지 않고 솔직하고 투명하게 의견을 밝히다"
     ],
     "answer": 3,
@@ -2993,10 +2993,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>see where you're coming from</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I completely see where you're coming from.</code></blockquote>",
     "choices": [
-      "실제 업무 문서에서 회의를 일찍 끝내다 (글로벌 실무 기준)",
-      "상대의 출신 도시를 묻다",
+      "안건 논의가 길어져 회의를 일찍 끝내다",
+      "스몰토크 과정에서 상대방의 출신 도시와 고향을 묻다",
       "상대의 입장과 배경을 먼저 충분히 이해·인정하다",
-      "상대 의견을 전면 부정하다"
+      "상대방이 제시한 핵심 의견을 전면 부정하다"
     ],
     "answer": 2,
     "okMsg": "예문 속 see where you're coming from은(는) '상대의 입장과 배경을 먼저 충분히 이해·인정하다'이라는 실무 의도를 정확히 전달합니다!",
@@ -3006,10 +3006,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>That said</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>That said, pure static tables caused gridlock.</code></blockquote>",
     "choices": [
-      "해외 파트너 협업 시 대화를 마무리하다 — 서면 확인 절차 포함",
-      "앞 내용을 완전히 취소하다",
+      "모든 안건 합의를 마치고 대화를 공식 마무리하다",
+      "방금 자신이 발언한 앞 내용을 전부 취소하다",
       "앞 내용을 인정하면서도 부드럽게 다른 관점으로 전환",
-      "질문을 금지하다"
+      "시간이 부족하니 추가 질문을 전면 금지하다"
     ],
     "answer": 2,
     "okMsg": "예문 속 That said은(는) '앞 내용을 인정하면서도 부드럽게 다른 관점으로 전환'이라는 실무 의도를 정확히 전달합니다!",
@@ -3019,9 +3019,9 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>have reservations about</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I have serious reservations about black-box models.</code></blockquote>",
     "choices": [
-      "제안에 100% 찬성한다",
-      "호텔이나 식당 예약을 마쳤다 — 서면 확인 절차 포함",
-      "예산을 증액하길 원한다",
+      "상대방이 제시한 수정안에 100% 찬성한다",
+      "출장 일정에 맞춰 현지 호텔과 식당 예약을 마쳤다",
+      "프로젝트 범위 확대를 위해 추가 예산 증액을 원한다",
       "특정 제안에 대해 우려·유보적 입장을 갖고 있다"
     ],
     "answer": 3,
@@ -3139,7 +3139,7 @@ window.QUIZ_POOL = [
       "account for 18% of total traffic",
       "count off 18% of total traffic",
       "call off 18% of total traffic",
-      "push back 18% of total traffic — 공식 합의 기준"
+      "push back 18% of total traffic"
     ],
     "answer": 0,
     "okMsg": "account for + 비율은 '(전체에서) ~의 비중을 차지하다'라는 데이터 발표 필수 표현입니다!",
@@ -3150,7 +3150,7 @@ window.QUIZ_POOL = [
     "stemHtml": "그래프 수치가 <strong>큰 변동 없이 일정한 값에 머무르거나 정체됨</strong>을 뜻하는 표현으로 알맞은 것은?",
     "choices": [
       "remain stable / plateau",
-      "surge / spike — 서면 확인 포함",
+      "surge / spike",
       "plunge / plummet",
       "fluctuate wildly"
     ],
@@ -3191,7 +3191,7 @@ window.QUIZ_POOL = [
       "Wait time dropped by 60 seconds.",
       "Wait time dropped to 40 seconds.",
       "Wait time dropped by 40 seconds, down to 60 seconds.",
-      "Wait time surged by 40 seconds, up to 60 seconds. (글로벌 협업 원칙)"
+      "Wait time surged by 40 seconds, up to 60 seconds."
     ],
     "answer": 2,
     "okMsg": "100초 → 60초는 변화폭 40초(by 40 seconds), 최종값 60초(to 60 seconds)입니다!",
@@ -3227,10 +3227,10 @@ window.QUIZ_POOL = [
     "source": "EP.09 상",
     "stemHtml": "데이터 발표에서 <code>As you can see from this chart</code> → <code>핵심 수치(by/to)</code> → <code>The key takeaway here is...</code> 3단 구조가 효과적인 이유는?",
     "choices": [
-      "청중의 시선을 차트로 모은 뒤, 수치 변화를 정확히 짚고, 의사결정자가 기억할 1줄 결론으로 연결하기 때문이다",
-      "차트의 모든 표 숫자를 처음부터 끝까지 빠짐없이 낭독해 발표 시간을 늘릴 수 있기 때문이다 (글로벌 협업 원칙)",
-      "불리한 수치를 숨기고 긍정적인 형용사만 나열할 수 있기 때문이다",
-      "영어 문법을 몰라도 단어만 나열해 발표를 끝낼 수 있기 때문이다"
+      "시선을 차트로 모은 뒤 수치 변화를 짚고 1줄 결론으로 연결하기 때문이다",
+      "차트에 적힌 모든 표 숫자를 처음부터 끝까지 빠짐없이 낭독해 시간을 늘리기 때문이다",
+      "불리한 지표 수치를 숨기고 긍정적인 형용사만 나열할 수 있기 때문이다",
+      "정확한 영어 문장 구조 없이 단어만 나열해도 발표를 마칠 수 있기 때문이다"
     ],
     "answer": 0,
     "okMsg": "시선 유도 → 핵심 변화 수치 → 1줄 결론(Takeaway) 구조가 임원·고객사 대상 데이터 발표의 정석입니다!",
@@ -3240,7 +3240,7 @@ window.QUIZ_POOL = [
     "source": "EP.09 상",
     "stemHtml": "다음 <데이터>를 가장 정확하고 자연스럽게 영어로 보고한 문장은?<br><blockquote>데이터: 오류 건수 200건 → 50건 (75% 감소), 처리 속도 40ms 유지</blockquote>",
     "choices": [
-      "Errors dropped to 75%, down by 50 cases, while speed fluctuated at 40 ms. — 서면 확인 포함",
+      "Errors dropped to 75%, down by 50 cases, while speed fluctuated at 40 ms.",
       "Errors dropped by 75%, down to 50 cases, while speed remained stable at 40 ms.",
       "Errors surged by 75%, up to 50 cases, while speed stood by 40 ms.",
       "Errors accounted for 75% of 50 cases, while speed plunged to 40 ms."
@@ -3253,9 +3253,9 @@ window.QUIZ_POOL = [
     "source": "EP.09 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>dropped by</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "공식 비즈니스 상황에서 최종 도달 수치를 표기 — 공식 합의 문서 적용",
-      "일정 유지를 표기",
-      "급등을 표기",
+      "변화폭이 아니라 변동 후 최종 수치를 표기",
+      "기간 내내 수치 변동 없이 유지됨을 표기",
+      "그래프 수치가 단기간에 급등했음을 표기",
       "데이터 수치가 특정 '변화폭'만큼 감소했음을 표기"
     ],
     "answer": 3,
@@ -3267,7 +3267,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>down to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "감소 변화폭만 표기",
-      "실제 업무 문서에서 비중을 표기 (해외 협업 시 표준)",
+      "비중을 표기",
       "감소 후 도달한 '최종 수치'를 표기",
       "급락 원인을 표기"
     ],
@@ -3280,9 +3280,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>remained stable at</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "특정 수치 지점에서 변동 없이 안정적으로 유지됨",
-      "실제 업무 문서에서 수치가 0으로 추락함 — 공식 합의 문서 적용",
-      "수치가 가파르게 급등함",
-      "수치가 불규칙하게 등락함"
+      "예기치 못한 장애로 지표 수치가 0으로 급락함",
+      "트래픽 폭증으로 그래프 수치가 가파르게 급등함",
+      "외부 변수 때문에 수치가 불규칙하게 등락을 거듭함"
     ],
     "answer": 0,
     "okMsg": "remained stable at = 특정 수치 지점에서 변동 없이 안정적으로 유지됨!",
@@ -3292,9 +3292,9 @@ window.QUIZ_POOL = [
     "source": "EP.09 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>account for</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 일정을 앞당기다 (글로벌 실무 기준)",
-      "전체 비용을 환불하다",
-      "데이터를 삭제하다",
+      "프로젝트 최종 마감 일정을 크게 앞당기다",
+      "계약 불이행으로 전체 프로젝트 비용을 환불하다",
+      "오류가 발견된 로그 데이터를 서버에서 삭제하다",
       "전체 중 특정 항목이 차지하는 비율·비중을 설명"
     ],
     "answer": 3,
@@ -3306,9 +3306,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>surge / spike</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "그래프 수치가 가파르게 급등·치솟는 추세",
-      "실제 업무 문서에서 수치가 변동 없음 (글로벌 실무 기준)",
-      "수치가 평탄하게 정체됨",
-      "수치가 완만히 하락함"
+      "특정 구간에서 지표 수치가 전혀 변동 없는 상태",
+      "큰 변화 없이 수치가 평탄하게 정체된 추세",
+      "시간이 지남에 따라 수치가 완만히 하락하는 추세"
     ],
     "answer": 0,
     "okMsg": "surge / spike = 그래프 수치가 가파르게 급등·치솟는 추세!",
@@ -3318,10 +3318,10 @@ window.QUIZ_POOL = [
     "source": "EP.09 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>key takeaway</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "발표 후 나눠 주는 기념품",
-      "생략해도 되는 부록 표",
-      "오류가 난 그래프",
-      "차트·발표에서 청중이 꼭 기억해야 할 1줄 핵심 결론"
+      "공식 발표가 끝난 뒤 참석자에게 나눠 주는 기념품",
+      "발표 시간이 부족할 때 생략해도 되는 부록 참고 표",
+      "집계 오류가 발생해 수정이 필요한 미완성 그래프",
+      "차트·발표에서 청중이 꼭 기억할 1줄 핵심 결론"
     ],
     "answer": 3,
     "okMsg": "key takeaway = 차트·발표에서 청중이 꼭 기억해야 할 1줄 핵심 결론!",
@@ -3541,7 +3541,7 @@ window.QUIZ_POOL = [
     "choices": [
       "What you're looking at on the left is live traffic telemetry.",
       "You must guess what is on the left by yourself.",
-      "Don't look at the left because it is too complicated. — 공식 합의 기준",
+      "Don't look at the left because it is too complicated.",
       "The left side has something I forgot to explain."
     ],
     "answer": 0,
@@ -3554,7 +3554,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Let me switch over to our wired backup console.",
       "Let me cancel the entire project permanently.",
-      "Let me turn off all backup consoles right now. (글로벌 협업 원칙)",
+      "Let me turn off all backup consoles right now.",
       "Let me walk out of the lab without a demo."
     ],
     "answer": 0,
@@ -3578,10 +3578,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "도윤이 시연 화면이 멈췄을 때 쓴 표현 <code>classic live-demo gremlins!</code>의 뉘앙스로 가장 알맞은 것은?",
     "choices": [
-      "라이브 시연 때면 으레 생기는 사소한 기계 장난이라며 가벼운 유머로 긴장을 푸는 표현",
-      "경쟁사가 몰래 장비를 망가뜨렸다고 공식적으로 고발하는 표현",
-      "소프트웨어에 치명적 바이러스가 감염되었음을 시인하는 표현",
-      "해외 파트너 협업 시 청중이 질문하지 못하도록 대화를 강제로 끊는 표현 — 공식 합의 문서 적용"
+      "라이브 시연 중 흔한 사소한 오류라며 유머로 긴장을 푸는 표현",
+      "경쟁사 직원이 몰래 시연 장비를 망가뜨렸다고 고발하는 표현",
+      "핵심 제어 소프트웨어에 치명적 바이러스가 감염되었음을 시인하는 표현",
+      "청중이 기술적 질문을 하지 못하도록 발표 흐름을 강제로 끊는 표현"
     ],
     "answer": 0,
     "okMsg": "tech/demo gremlins는 원인 불명의 사소한 기계 오작동을 유머러스하게 부르는 영미권 실무 표현입니다!",
@@ -3591,10 +3591,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "마커스 린이 시연 후 건넨 조언 <code>Singapore was a controlled lab—next week in London, you'll be running live integration tests against legacy hardware.</code>의 의미는?",
     "choices": [
-      "싱가포르는 통제된 실험실 환경이었지만, 다음 주 런던에서는 기존 레거시 장비와 맞물리는 실전 통합 테스트가 기다린다",
-      "싱가포르 시연이 실패했으므로 런던 테스트는 전면 취소되었다",
-      "런던에는 오래된 장비가 전혀 없으므로 시연이 훨씬 쉬울 것이다",
-      "싱가포르 실험실 장비를 런던으로 가져가지 않아도 자동으로 통과된다"
+      "싱가포르는 통제된 실험실이었지만, 런던에서는 레거시 장비와 실전 통합 테스트가 기다린다",
+      "싱가포르 현장 시연이 실패했으므로 다음 주 런던 통합 테스트는 전면 취소되었다",
+      "런던 현장에는 오래된 레거시 장비가 전혀 없으므로 이번보다 시연이 훨씬 수월할 것이다",
+      "싱가포르 실험실 장비를 런던으로 옮기지 않아도 현지 검증이 자동으로 통과된다"
     ],
     "answer": 0,
     "okMsg": "controlled lab(통제된 실험실) vs live integration against legacy hardware(레거시 장비 대상 실전 통합)의 대비입니다!",
@@ -3604,9 +3604,9 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "라이브 데모 중 화면이 멈췄을 때 <strong>가장 프로페셔널한 수습 3단계 순서</strong>는?",
     "choices": [
-      "Bear with me로 시간 벌기 → 멈춘 범위(화면 전송기 vs 본체) 사실 분리 → 백업 콘솔로 즉시 전환",
-      "글로벌 실무 기준으로 패닉하며 계속 사과하기 → 청중에게 와이파이 고쳐 달라 요청하기 → 시연 포기하기 (해외 협업 시 표준)",
-      "화면이 안 보인다는 사실을 무시하기 → 없는 그래프를 말로만 설명하기 → 질문 안 받기",
+      "Bear with me로 시간 벌기 → 멈춘 범위 사실 분리 → 백업 콘솔로 즉시 전환",
+      "당황하며 계속 사과하기 → 청중에게 와이파이 점검 요청하기 → 결국 시연 포기하기",
+      "화면 멈춤 사실을 무시하기 → 없는 그래프를 말로만 설명하기 → 질문 차단하기",
       "장비 제조사 탓하기 → 10분간 침묵하며 재부팅 기다리기 → 회의 강제 종료하기"
     ],
     "answer": 0,
@@ -3617,10 +3617,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "클레어의 칭찬 <code>Impressive recovery under pressure, Doyoon.</code>에서 <code>under pressure</code>의 뜻과 문맥상 의미는?",
     "choices": [
-      "높은 압박감과 돌발 위기 속에서도 흔들리지 않고 훌륭하게 수습했다",
-      "기압이 낮은 지하 실험실에서 장비가 잘 작동했다 (글로벌 협업 원칙)",
-      "상대방을 강하게 압박해서 계약을 억지로 따냈다",
-      "압력 센서의 수치가 기준치를 초과해 경보가 울렸다"
+      "높은 압박감과 돌발 위기 속에서도 흔들리지 않고 수습했다",
+      "기압이 낮은 지하 실험실 환경에서도 장비가 잘 작동했다",
+      "상대방 협상단을 강하게 압박해서 불리한 계약을 따냈다",
+      "현장 압력 센서의 측정값이 기준치를 초과해 긴급 경보가 울렸다"
     ],
     "answer": 0,
     "okMsg": "under pressure는 '압박감/긴장된 위기 상황 속에서'라는 뜻으로, 위기 대처 능력을 칭찬할 때 자주 쓰입니다!",
@@ -3643,10 +3643,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>pull up</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 파일을 영구 삭제하다 (글로벌 실무 기준)",
-      "케이블을 뽑다",
+      "공유 폴더에 보관된 발표 파일을 영구 삭제하다",
+      "오류가 난 시연 장비의 전원 케이블을 뽑아 차단하다",
       "화면 공유나 시연 중 대시보드·파일을 불러와 띄우다",
-      "회의를 종료하다"
+      "기술 장애가 해결되지 않아 예정된 회의를 종료하다"
     ],
     "answer": 2,
     "okMsg": "pull up = 화면 공유나 시연 중 대시보드·파일을 불러와 띄우다!",
@@ -3656,9 +3656,9 @@ window.QUIZ_POOL = [
     "source": "EP.10 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Bear with me</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "시연을 즉시 포기하다",
-      "상대에게 화를 내다",
-      "공식 비즈니스 상황에서 질문을 차단하다 — 공식 합의 문서 적용",
+      "화면 전송 오류가 생기자마자 시연을 즉시 포기하다",
+      "준비 미흡을 지적하며 상대방 담당자에게 화를 내다",
+      "발표 흐름이 끊기지 않도록 청중의 추가 질문을 전면 차단하다",
       "시연 지연·로딩 중 침착하게 잠시 양해를 구하다"
     ],
     "answer": 3,
@@ -3672,7 +3672,7 @@ window.QUIZ_POOL = [
       "발표를 끝내기",
       "청중의 질문을 거절하기",
       "화면 속 특정 영역으로 청중의 시선을 안내하기",
-      "해외 파트너 협업 시 오류를 숨기기 — 공식 합의 문서 적용"
+      "오류를 숨기기"
     ],
     "answer": 2,
     "okMsg": "What you're looking at = 화면 속 특정 영역으로 청중의 시선을 안내하기!",
@@ -3682,10 +3682,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>switch over to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일정을 취소하다",
-      "전체 시스템을 종료하다",
+      "장비 이상을 이유로 오늘 시연 일정을 취소하다",
+      "추가 피해를 막기 위해 전체 시스템을 종료하다",
       "장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환",
-      "실제 업무 문서에서 원래 상태로 돌아가다 (해외 협업 시 표준)"
+      "백업 테스트를 중단하고 문제 직전의 원래 상태로 되돌리다"
     ],
     "answer": 2,
     "okMsg": "switch over to = 장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환!",
@@ -3697,7 +3697,7 @@ window.QUIZ_POOL = [
     "choices": [
       "여유로운 휴가 중에",
       "사전 리허설 없이",
-      "저가 예산으로 (해외 협업 시 표준)",
+      "저가 예산으로",
       "높은 압박감과 돌발 위기 상황 속에서"
     ],
     "answer": 3,
@@ -3708,10 +3708,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>live-demo gremlins</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "치명적 보안 해킹 공격",
-      "실제 업무 문서에서 경쟁사의 법적 소송 — 공식 합의 문서 적용",
-      "라이브 시연 때 으레 생기는 사소한 기계 장난(유머)",
-      "계약 위반 위약금"
+      "외부 공격자가 시연 서버를 노린 치명적 해킹 공격",
+      "성능 지표 비교를 문제 삼아 경쟁사가 제기한 소송",
+      "라이브 시연 때 흔히 생기는 사소한 기계 장난(유머)",
+      "시연 실패 시 발주처에 지급해야 하는 계약 위반 위약금"
     ],
     "answer": 2,
     "okMsg": "live-demo gremlins = 라이브 시연 때 으레 생기는 사소한 기계 장난(유머)!",
@@ -3773,10 +3773,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>pull up</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Let me pull up our live telemetry dashboard.</code></blockquote>",
     "choices": [
-      "해외 파트너 협업 시 케이블을 뽑다 — 서면 확인 절차 포함",
+      "오류가 난 시연 장비의 전원 케이블을 뽑아 차단하다",
       "화면 공유나 시연 중 대시보드·파일을 불러와 띄우다",
-      "파일을 영구 삭제하다",
-      "회의를 종료하다"
+      "공유 폴더에 보관된 발표 파일을 영구 삭제하다",
+      "기술 장애가 해결되지 않아 예정된 회의를 종료하다"
     ],
     "answer": 1,
     "okMsg": "예문 속 pull up은(는) '화면 공유나 시연 중 대시보드·파일을 불러와 띄우다'이라는 실무 의도를 정확히 전달합니다!",
@@ -3904,7 +3904,7 @@ window.QUIZ_POOL = [
     "stemHtml": "일정 지연이나 변경 가능성을 상대방에게 <strong>미리 선제적으로 알려 줄 때</strong> 쓰는 가장 대표적인 비즈니스 표현은?",
     "choices": [
       "I wanted to give you an early heads-up regarding Monday's test.",
-      "I wanted to give you a late surprise on Monday morning. (실무 표준 기준)",
+      "I wanted to give you a late surprise on Monday morning.",
       "I wanted to hide the schedule until the last minute.",
       "I wanted to give you a heads-down about our budget."
     ],
@@ -3942,10 +3942,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "클레어의 답장 <code>Thank you for the proactive heads-up.</code>에서 형용사 <code>proactive</code>의 의미는?",
     "choices": [
-      "문제가 터진 뒤에야 뒤늦게 수습하는",
+      "문제가 크게 터진 뒤에야 뒤늦게 수습하는",
       "문제가 커지기 전에 먼저 선제적으로 파악하고 움직이는",
-      "상대방의 의견을 전혀 듣지 않고 독단적으로 결정하는",
-      "일정을 무기한으로 연기하고 방치하는 — 서면 확인 포함"
+      "상대방의 의견을 듣지 않고 독단적으로 결정하는",
+      "합의된 프로젝트 일정을 무기한으로 연기하고 방치하는"
     ],
     "answer": 1,
     "okMsg": "proactive(선제적·주도적)는 reactive(사후 대응적)의 반대말로, 글로벌 리더십의 최고 칭찬 형용사입니다!",
@@ -3982,9 +3982,9 @@ window.QUIZ_POOL = [
     "stemHtml": "클레어의 답장 속 <code>keeps Friday's sign-off intact</code>에서 <code>sign-off</code>와 <code>intact</code>의 의미로 올바른 것은?",
     "choices": [
       "sign-off: 최종 승인 / intact: 손상·변동 없이 그대로 유지되는",
-      "sign-off: 프로젝트 중단 / intact: 전면 수정이 필요한",
-      "sign-off: 퇴근 인사 / intact: 지연이 불가피한 (실무 표준 기준)",
-      "sign-off: 장비 배송 / intact: 세관에 압류된"
+      "sign-off: 프로젝트 전면 중단 / intact: 대폭 수정이 필요한",
+      "sign-off: 업무 종료 퇴근 인사 / intact: 일정 지연이 불가피한",
+      "sign-off: 장비 해외 배송 / intact: 현지 세관에 압류된"
     ],
     "answer": 0,
     "okMsg": "sign-off는 공식 최종 승인, intact는 '원래 상태 그대로 손상 없이 유지되는'이라는 고급 비즈니스 어휘입니다!",
@@ -4007,10 +4007,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "도윤의 메일 속 <code>I apologize for the short-notice shuffle</code>에서 <code>shuffle</code>이 문맥상 뜻하는 바는?",
     "choices": [
-      "카드 게임을 섞듯이 일정·순서를 급하게 재배치·조정하는 것",
-      "하드웨어 장비를 비행기 화물칸에 다시 싣는 것",
-      "팀원 전원을 다른 프로젝트로 영구 이동시키는 것 — 서면 확인 포함",
-      "회의실 좌석 배치를 무작위로 바꾸는 것"
+      "일정과 작업 순서를 급하게 재배치·조정하는 것",
+      "통관이 끝난 하드웨어 장비를 화물칸에 다시 싣는 것",
+      "기존 프로젝트 팀원 전원을 다른 부서로 영구 이동시키는 것",
+      "참석자 편의를 위해 회의실 좌석 배치를 무작위로 바꾸는 것"
     ],
     "answer": 0,
     "okMsg": "일정 문맥에서 shuffle은 스케줄 순서를 앞뒤로 바꾸어 재배치하는 것을 뜻합니다!",
@@ -4033,10 +4033,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>early heads-up</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 마감 당일 갑작스런 통보 (글로벌 실무 기준)",
+      "지연 사실을 숨기다가 마감 당일 아침에 통보하기",
       "일정 지연·변동 가능성을 미리 선제적으로 알리기",
-      "사후 변명 메일",
-      "계약 최종 서명"
+      "이미 납기가 지난 뒤에 사유를 해명하는 사후 변명",
+      "모든 검증이 완료된 뒤 주고받는 계약 최종 서명"
     ],
     "answer": 1,
     "okMsg": "early heads-up = 일정 지연·변동 가능성을 미리 선제적으로 알리기!",
@@ -4048,7 +4048,7 @@ window.QUIZ_POOL = [
     "choices": [
       "일정보다 앞서가는 상태",
       "계획된 일정보다 지연되고 있는 상태",
-      "일정대로 순항 중인 상태 — 서면 확인 절차 포함",
+      "일정대로 순항 중인 상태",
       "이미 완료된 상태"
     ],
     "answer": 1,
@@ -4059,10 +4059,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>built-in buffer</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 필수 선행 병목 — 서면 확인 절차 포함",
-      "돌발 변수를 흡수하기 위해 일정에 넣어 둔 완충 여유",
-      "긴급 장애 경보",
-      "예산 초과 위약금"
+      "후속 작업을 모두 막아 버리는 필수 선행 병목 구간",
+      "돌발 변수를 흡수하기 위해 일정에 둔 완충 여유",
+      "시스템 장애 시 자동으로 울리는 긴급 경보 체계",
+      "납기 지연이나 예산 초과 시 부과되는 계약 위약금 조항"
     ],
     "answer": 1,
     "okMsg": "built-in buffer = 돌발 변수를 흡수하기 위해 일정에 넣어 둔 완충 여유!",
@@ -4072,10 +4072,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>proactive</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "문제가 터진 뒤 뒤늦게 반응하는",
+      "이미 문제가 터진 뒤에야 뒤늦게 사후적으로 반응하는",
       "문제가 터지기 전에 먼저 파악하고 선제 대응하는",
-      "실제 업무 문서에서 책임을 회피하는 — 서면 확인 절차 포함",
-      "소통을 중단하는"
+      "장애 원인이 밝혀졌는데도 담당자 책임을 끝까지 회피하는",
+      "이견이 생기면 파트너와의 모든 공식 소통을 중단하는"
     ],
     "answer": 1,
     "okMsg": "proactive = 문제가 터지기 전에 먼저 파악하고 선제 대응하는!",
@@ -4087,7 +4087,7 @@ window.QUIZ_POOL = [
     "choices": [
       "원격 협업에서 '상대방 쪽(귀사 쪽)에서'",
       "일정이 완전히 끝났을 때",
-      "회의실 맨 끝자리에서 (해외 협업 시 표준)",
+      "회의실 맨 끝자리에서",
       "계약이 해지되었을 때"
     ],
     "answer": 0,
@@ -4098,10 +4098,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>keep ... intact</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일정을 두 배로 늘리다",
+      "지연 폭을 감안해 프로젝트 일정을 늘리다",
       "최종 마일스톤이나 계약을 손상 없이 그대로 지키다",
-      "최종 일정을 취소하다",
-      "공식 비즈니스 상황에서 조건을 임의로 깨뜨리다 (글로벌 실무 기준)"
+      "불가피한 변수로 최종 승인 일정을 전면 취소하다",
+      "상대방 동의 없이 기존 합의 조건을 깨뜨리다"
     ],
     "answer": 1,
     "okMsg": "keep ... intact = 최종 마일스톤이나 계약을 손상 없이 그대로 지키다!",
@@ -4319,10 +4319,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "클레어의 말 <code>most vendors would have spent twenty minutes pointing fingers</code>에서 <code>point fingers</code>의 의미는?",
     "choices": [
-      "문제를 해결하기 위해 화이트보드를 가리키며 설명하다 — 공식 합의 기준",
-      "자기 잘못을 인정하지 않고 남에게 손가락질하며 책임을 떠넘기다",
-      "우수한 성과를 낸 동료를 칭찬하며 추천하다",
-      "하드웨어 배선 위치를 손가락으로 꼼꼼히 점검하다"
+      "장애 원인을 설명하기 위해 화이트보드를 가리키며 발표하다",
+      "자기 잘못을 인정하지 않고 남에게 책임을 떠넘기다",
+      "위기 상황에서 성과를 낸 동료를 칭찬하며 추천하다",
+      "오류가 발생한 배선 위치를 손가락으로 꼼꼼히 점검하다"
     ],
     "answer": 1,
     "okMsg": "point fingers(또는 play the blame game)는 '남 탓하며 책임 전가하다'라는 뜻입니다!",
@@ -4335,7 +4335,7 @@ window.QUIZ_POOL = [
       "I sincerely apologize for the configuration error today.",
       "There is no excuse for pushing an unverified build.",
       "I'm sorry if you felt upset, but it was actually our night team's fault.",
-      "Going forward, we will enforce an automated pre-flight check. — 공식 합의 기준"
+      "Going forward, we will enforce an automated pre-flight check."
     ],
     "answer": 2,
     "okMsg": "I'm sorry if you felt~(상대 감정 탓) + but it was X's fault(남 탓)는 사과의 신뢰를 완전히 무너뜨립니다!",
@@ -4358,8 +4358,8 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "비즈니스 사과에서 <strong>신뢰를 되살리는 4단 공식</strong>의 올바른 순서는?",
     "choices": [
-      "직접적 사과 → 전적인 책임 인정 → 즉각적 봉쇄·수습 → 구체적 재발 방지",
-      "긴 변명 나열 → 담당자 실명 공개 → 사과 생략 → 침묵 유지 — 공식 합의 기준",
+      "직접 사과 → 전적 책임 인정 → 즉각 수습 → 재발 방지",
+      "긴 변명 나열 → 담당자 실명 공개 → 사과 생략 → 침묵 유지",
       "재발 방지 약속 → 상대방 과실 지적 → 가벼운 농담 → 회의 종료",
       "즉각적 수습 → 책임 회피 → 조건부 사과 → 예산 증액 요구"
     ],
@@ -4384,10 +4384,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "클레어의 발언 <code>an apology alone does not clear a municipal safety incident</code>에서 동사 <code>clear</code>의 문맥 의미는?",
     "choices": [
-      "사과만으로 시립 안전 사고 기록을 공식적으로 해소·통과 처리할 수는 없다",
-      "사과를 하면 테스트베드 바닥을 깨끗하게 청소할 수 있다 — 공식 합의 기준",
-      "사과를 하지 않으면 날씨가 맑아지지 않는다",
-      "사과 한 번으로 모든 감사 절차가 자동 면제된다"
+      "사과만으로 시립 안전 사고 기록을 공식 해소할 수는 없다",
+      "정중한 사과를 하면 테스트베드 현장 바닥을 깨끗이 정리할 수 있다",
+      "공식 사과문을 보내지 않으면 런던 현지 날씨가 맑아지지 않는다",
+      "사과 한 번으로 모든 시립 감사 절차가 자동 면제된다"
     ],
     "answer": 0,
     "okMsg": "clear an incident / clear customs처럼 clear는 공식 절차나 이슈를 '해소·통과시키다'라는 뜻으로 쓰입니다!",
@@ -4397,10 +4397,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "도윤이 <code>I apologize for this oversight</code>라고 했을 때, <code>mistake</code> 대신 <code>oversight</code>를 선택한 비즈니스 어휘 뉘앙스로 가장 알맞은 것은?",
     "choices": [
-      "악의적 고의가 아니라 '검토 과정에서의 누락·간과'임을 격식 있게 표현한다",
-      "자신에게 아무런 잘못이 없음을 법률적으로 선언한다",
-      "감독관의 감시가 지나치게 심하다는 불만을 우회적으로 드러낸다 (실무 표준 기준)",
-      "실수가 사소하므로 보고서를 쓸 필요가 없음을 암시한다"
+      "고의가 아닌 검토 과정의 누락·간과임을 격식 있게 표현한다",
+      "법률적으로 자신과 팀에 아무런 잘못이 없음을 선언한다",
+      "외부 감독관의 감시가 지나치게 까다롭다는 불만을 우회적으로 드러낸다",
+      "발생한 실수가 사소하므로 보고서를 쓸 필요가 없음을 암시한다"
     ],
     "answer": 0,
     "okMsg": "oversight는 '검토 과정에서 놓친 누락/실수'를 뜻하는 정중하고 프로페셔널한 비즈니스 어휘입니다!",
@@ -4423,10 +4423,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>take full ownership</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "계약을 일방 해지하다 — 서면 확인 절차 포함",
-      "하위 담당자에게 책임을 넘기다",
+      "사고 책임을 피하기 위해 계약을 일방 해지하다",
+      "장애 발생의 모든 책임을 하위 담당자에게 떠넘기다",
       "남 탓 없이 실수나 사고의 전적인 책임을 지다",
-      "실수를 부인하고 숨기다"
+      "보고서에서 실수 흔적을 지우고 사실을 부인하다"
     ],
     "answer": 2,
     "okMsg": "take full ownership = 남 탓 없이 실수나 사고의 전적인 책임을 지다!",
@@ -4436,10 +4436,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>oversight</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 장기 파트너십 (해외 협업 시 표준)",
-      "의도적인 사기 행위",
-      "완벽한 사전 검증",
-      "악의가 아닌 검토 과정에서의 누락·간과(격식 표현)"
+      "양사가 수년간 유지해 온 신뢰 기반의 장기 파트너십",
+      "계약 조건을 고의로 어기고 속이는 의도적 사기 행위",
+      "배포 전 모든 오류를 잡아낸 완벽한 사전 검증",
+      "고의가 아닌 검토 과정의 누락·간과(격식 표현)"
     ],
     "answer": 3,
     "okMsg": "oversight = 악의가 아닌 검토 과정에서의 누락·간과(격식 표현)!",
@@ -4449,7 +4449,7 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>point fingers</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "핵심 지표를 가리켜 설명하다 (글로벌 실무 기준)",
+      "핵심 지표를 가리켜 설명하다",
       "동료를 칭찬하다",
       "남에게 손가락질하며 책임을 전가하다",
       "합의안에 서명하다"
@@ -4462,10 +4462,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Going forward</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구",
-      "일정을 미룰 때",
-      "회의를 시작할 때",
-      "해외 파트너 협업 시 과거 실수를 변명할 때 — 서면 확인 절차 포함"
+      "사과 후 '앞으로는 ~하겠다' 재발 방지 전환구",
+      "준비 부족으로 예정된 일정을 뒤로 미룰 때 쓰는 말",
+      "화상 회의를 시작하며 안건을 소개할 때 쓰는 인사",
+      "과거에 발생한 실수가 불가피했다고 길게 변명할 때 쓰는 말"
     ],
     "answer": 0,
     "okMsg": "Going forward = 사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구!",
@@ -4475,10 +4475,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>roll back</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "계약 금액을 인상하다",
-      "문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구",
-      "해외 파트너 협업 시 새 버전을 강제 배포하다 (글로벌 실무 기준)",
-      "서버를 영구 폐기하다"
+      "추가 기능 요구를 반영해 계약 금액을 인상하다",
+      "문제 시 소프트웨어·설정을 이전 정상 버전으로 복구",
+      "검증이 끝나지 않은 새 펌웨어 버전을 강제 배포하다",
+      "오류가 반복된 테스트베드 서버 장비를 즉시 영구 폐기하다"
     ],
     "answer": 1,
     "okMsg": "roll back = 문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구!",
@@ -4488,10 +4488,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>There is no excuse for</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "상대방 과실을 지적하는 문구",
-      "지연을 정당화하는 변명",
-      "조건부로 사과를 철회하는 문구 (글로벌 실무 기준)",
-      "변명의 여지 없이 실수를 정면 인정하는 단호한 사과"
+      "문제의 원인이 상대방 과실에 있음을 날카롭게 지적하는 문구",
+      "불가피한 변수 때문에 지연되었다고 정당화하는 변명",
+      "책임이 불분명하므로 사과를 조건부로 철회하는 문구",
+      "변명의 여지 없이 실수를 인정하는 단호한 사과"
     ],
     "answer": 3,
     "okMsg": "There is no excuse for = 변명의 여지 없이 실수를 정면 인정하는 단호한 사과!",
@@ -4553,10 +4553,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>take full ownership</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>As Technical Lead, I take full ownership of this oversight.</code></blockquote>",
     "choices": [
-      "실수를 부인하고 숨기다",
-      "계약을 일방 해지하다",
+      "보고서에서 실수 흔적을 지우고 사실을 부인하다",
+      "사고 책임을 피하기 위해 계약을 일방 해지하다",
       "남 탓 없이 실수나 사고의 전적인 책임을 지다",
-      "하위 담당자에게 책임을 넘기다 — 공식 합의 문서 적용"
+      "장애 발생의 모든 책임을 하위 담당자에게 떠넘기다"
     ],
     "answer": 2,
     "okMsg": "예문 속 take full ownership은(는) '남 탓 없이 실수나 사고의 전적인 책임을 지다'이라는 실무 의도를 정확히 전달합니다!",
@@ -4566,10 +4566,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>oversight</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I sincerely apologize for this oversight.</code></blockquote>",
     "choices": [
-      "악의가 아닌 검토 과정에서의 누락·간과(격식 표현)",
-      "공식 비즈니스 상황에서 의도적인 사기 행위 (글로벌 실무 기준)",
-      "장기 파트너십",
-      "완벽한 사전 검증"
+      "고의가 아닌 검토 과정의 누락·간과(격식 표현)",
+      "계약 조건을 고의로 어기고 속이는 의도적 사기 행위",
+      "양사가 수년간 유지해 온 신뢰 기반의 장기 파트너십",
+      "배포 전 모든 오류를 잡아낸 완벽한 사전 검증"
     ],
     "answer": 0,
     "okMsg": "예문 속 oversight은(는) '악의가 아닌 검토 과정에서의 누락·간과(격식 표현)'이라는 실무 의도를 정확히 전달합니다!",
@@ -4709,10 +4709,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "장애 대응에서 <strong>Blameless Post-Mortem</strong>의 핵심 원칙으로 올바른 것은?",
     "choices": [
-      "실수한 개인을 찾아 공개적으로 문책하고 징계하는 데 집중한다",
-      "개인을 비난하지 않고 시스템·프로세스의 허점을 분석해 재발을 막는 데 집중한다",
+      "실수한 개인 담당자를 찾아 공개적으로 문책하고 징계하는 데 집중한다",
+      "개인을 비난하지 않고 시스템·프로세스 허점을 고쳐 재발을 막는다",
       "장애가 발생했다는 사실 자체를 고객사와 경영진에게 숨긴다",
-      "원인 분석을 생략하고 서버만 재부팅한 뒤 보고서를 쓰지 않는다 (글로벌 협업 원칙)"
+      "원인 분석을 생략하고 서버만 재부팅한 뒤 보고서를 쓰지 않는다"
     ],
     "answer": 1,
     "okMsg": "Blameless Post-Mortem은 사람 탓 대신 시스템과 검증 프로세스의 빈틈을 고치는 글로벌 엔지니어링 문화입니다!",
@@ -4737,7 +4737,7 @@ window.QUIZ_POOL = [
     "choices": [
       "All clear / Resolved",
       "WIP / Pending",
-      "Behind schedule — 공식 합의 기준",
+      "Behind schedule",
       "Out of office"
     ],
     "answer": 0,
@@ -4748,10 +4748,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "다음 중 장애 보고서 용어 <code>Mitigation</code>의 의미로 가장 알맞은 것은?",
     "choices": [
-      "장애의 피해 영향이나 재발 위험을 완화·차단하기 위한 조치",
-      "장애로 인해 발생한 손해배상금을 고객사에게 청구하는 절차 (실무 표준 기준)",
-      "장애 대응 회의를 다음 달로 무기한 연기하는 결정",
-      "테스트베드 장비를 경쟁사 제품으로 교체하는 계약"
+      "장애 피해나 재발 위험을 완화·차단하기 위한 조치",
+      "장애로 인해 발생한 손해배상금을 고객사에게 청구하는 절차",
+      "장애 원인 규명 회의를 다음 달로 무기한 연기하는 결정",
+      "문제가 생긴 장비를 경쟁사 제품으로 교체하는 계약"
     ],
     "answer": 0,
     "okMsg": "mitigation(완화·위험 저감 조치)은 현재 피해를 줄이거나 향후 재발 위험을 차단하는 대책을 뜻합니다!",
@@ -4761,10 +4761,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "클레어의 말 <code>Integration pause is officially lifted.</code>에서 동사 <code>lifted</code>의 문맥 의미는?",
     "choices": [
-      "통합 작업 일시 중단 조치가 공식적으로 해제되었다",
-      "통합 작업 일시 중단 기간이 두 배로 연장되었다",
-      "하드웨어 랙을 크레인으로 들어 올려 철수했다",
-      "통합 테스트 결과가 불합격 처리되었다 (실무 표준 기준)"
+      "통합 작업 일시 중단 조치가 공식 해제되었다",
+      "통합 작업 일시 중단 기간이 기존보다 두 배로 연장되었다",
+      "현장 하드웨어 랙을 크레인으로 들어 올려 철수했다",
+      "런던 시립 기준 통합 테스트가 불합격 처리되었다"
     ],
     "answer": 0,
     "okMsg": "lift a pause / lift a ban / lift a restriction은 중단·금지·제한 조치를 '공식 해제하다'라는 뜻입니다!",
@@ -4800,10 +4800,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "에피소드 마지막에 등장한 프로젝트 관리 용어 <strong>Scope Creep</strong>의 정확한 의미는?",
     "choices": [
-      "계약된 초기 범위 밖의 추가 기능이나 요구사항이 비용·일정 조정 없이 슬금슬금 불어나는 현상",
-      "프로젝트 일정이 예상보다 너무 빨리 끝나 팀원들이 할 일이 없어지는 현상 — 서면 확인 포함",
+      "계약된 초기 범위 밖 요구가 비용·일정 조정 없이 불어나는 현상",
+      "프로젝트 일정이 예상보다 빨리 끝나 팀원들이 할 일이 없어지는 현상",
       "개발팀이 고객사 허락 없이 핵심 기능을 임의로 삭제해 버리는 현상",
-      "서버 트래픽이 밤사이 자동으로 0으로 떨어지는 현상"
+      "운영 중인 관제 서버 트래픽이 밤사이 원인 불명으로 0까지 떨어지는 현상"
     ],
     "answer": 0,
     "okMsg": "Scope Creep은 원래 합의된 계약 범위(Scope) 밖의 요구가 공짜로 슬금슬금(Creep) 기어들어오는 현상입니다!",
@@ -4813,10 +4813,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>root cause</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "임시 응급 우회 조치",
-      "해외 파트너 협업 시 대략적 비용 추정치 (해외 협업 시 표준)",
+      "근본 수정 전에 급한 불부터 끄는 임시 응급 우회 조치",
+      "복구 작업에 들어갈 예산을 산정한 대략적 비용 추정치",
       "표면 증상이 아니라 장애가 발생한 근본 원인",
-      "최종 승인 서명"
+      "모든 사후 점검을 마친 뒤 주고받는 최종 승인 서명"
     ],
     "answer": 2,
     "okMsg": "root cause = 표면 증상이 아니라 장애가 발생한 근본 원인!",
@@ -4826,9 +4826,9 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>workaround</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 근본 원인 분석 — 서면 확인 절차 포함",
-      "계약 해지 통보",
-      "영구적인 아키텍처 개선",
+      "장애가 왜 발생했는지 끝까지 파고드는 근본 원인 분석",
+      "반복되는 오류를 사유로 발송하는 공식 계약 해지 통보",
+      "장기적 안정성을 확보하기 위한 영구적 아키텍처 개선",
       "근본 수정 전 급한 피해를 막는 임시 우회 조치"
     ],
     "answer": 3,
@@ -4839,9 +4839,9 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>mitigation</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "장애를 악화시키는 요인",
-      "일정 연기 요청",
-      "해외 파트너 협업 시 위약금 청구 절차 (글로벌 실무 기준)",
+      "장애 피해 범위를 더 크게 악화시키는 외부 위험 요인",
+      "복구 지연에 따라 발주처에 보내는 공식 일정 연기 요청",
+      "서비스 중단 시간에 비례해 산정하는 위약금 청구 절차",
       "피해 영향이나 재발 위험을 완화·차단하는 조치"
     ],
     "answer": 3,
@@ -4852,10 +4852,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Blameless Post-Mortem</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석",
-      "사전 견적서 검토",
-      "실수한 직원을 징계하는 청문회",
-      "공식 비즈니스 상황에서 장애를 은폐하는 내부 메모 — 공식 합의 문서 적용"
+      "개인 비난 없이 시스템·프로세스를 개선하는 사후 분석",
+      "프로젝트 착수 전 비용을 살피는 사전 견적서 검토",
+      "장애를 유발한 실무 직원을 징계하는 내부 청문회",
+      "외부 감사를 피하려 장애를 은폐하는 내부 메모"
     ],
     "answer": 0,
     "okMsg": "Blameless Post-Mortem = 개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석!",
@@ -4865,10 +4865,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>escalate to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "공식 비즈니스 상황에서 회의를 취소하다 — 공식 합의 문서 적용",
+      "이슈 해결이 지연되자 예정된 점검 회의를 취소하다",
       "심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고",
-      "이슈를 낮은 순위로 미루다",
-      "장애를 정상 복구 선언하다"
+      "당장 급하지 않은 이슈를 낮은 순위로 뒤로 미루다",
+      "모든 점검을 마치고 정상 복구되었음을 선언하다"
     ],
     "answer": 1,
     "okMsg": "escalate to = 심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고!",
@@ -4879,9 +4879,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>All clear / Resolved</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "장애 점검이 끝나고 정상 상태로 복귀했음을 선언",
-      "현재 원인 조사 중",
-      "해외 파트너 협업 시 추가 장애 발생 경보 (글로벌 실무 기준)",
-      "부재중 상태"
+      "장애 원인을 파악하기 위해 정밀 조사 진행 중",
+      "1차 복구 직후 추가 장애가 발생했다는 경보",
+      "담당자가 휴가나 출장으로 부재중이라는 상태"
     ],
     "answer": 0,
     "okMsg": "All clear / Resolved = 장애 점검이 끝나고 정상 상태로 복귀했음을 선언!",
@@ -4982,10 +4982,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Blameless Post-Mortem</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>He called this the cleanest blameless post-mortem.</code></blockquote>",
     "choices": [
-      "장애를 은폐하는 내부 메모",
-      "사전 견적서 검토",
-      "실수한 직원을 징계하는 청문회",
-      "개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석"
+      "외부 감사를 피하려 장애를 은폐하는 내부 메모",
+      "프로젝트 착수 전 비용을 살피는 사전 견적서 검토",
+      "장애를 유발한 실무 직원을 징계하는 내부 청문회",
+      "개인 비난 없이 시스템·프로세스를 개선하는 사후 분석"
     ],
     "answer": 3,
     "okMsg": "예문 속 Blameless Post-Mortem은(는) '개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석'이라는 실무 의도를 정확히 전달합니다!",
@@ -5114,7 +5114,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Here is what we CAN do right now at zero extra cost: ...",
       "Here is what we NEVER do for any client: ...",
-      "Here is why your idea is completely wrong: ... — 공식 합의 기준",
+      "Here is why your idea is completely wrong: ...",
       "Here is why we quit the contract today: ..."
     ],
     "answer": 0,
@@ -5126,9 +5126,9 @@ window.QUIZ_POOL = [
     "stemHtml": "그레이엄 부국장이 마지막에 말한 <code>over-promising and missing Q3</code>에서 <code>over-promise</code>의 뜻은?",
     "choices": [
       "감당하기 어려운 약속을 무리하게 과장해서 남발하다",
-      "약속한 기능보다 두 배 더 일찍 완료해 납품하다",
-      "계약서 서명 전에 약속을 모두 취소하다 — 서면 확인 포함",
-      "예산을 절약해 고객사에게 환불해 주다"
+      "계약된 기능보다 두 배 빠른 일정으로 조기 완료해 납품하다",
+      "계약서 서명 직전에 합의한 핵심 요구 사항을 일방 취소하다",
+      "프로젝트 예산을 절감해 남는 차액을 고객사에게 환불해 주다"
     ],
     "answer": 0,
     "okMsg": "over-promise(과장 약속하다) — 비즈니스 격언 'Under-promise and over-deliver'와 함께 꼭 알아둘 표현입니다!",
@@ -5138,10 +5138,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "무리한 Scope Creep 요구를 거절할 때 <strong>가장 효과적인 3단 공식</strong>의 올바른 순서는?",
     "choices": [
-      "비전·의도 공감 → 범위 경계(out of scope) 및 트레이드오프 설명 → 지금 가능한 대안 및 Phase 2 분리 제안",
-      "즉시 No 선언 → 가격 2배 인상 통보 → 회의 종료",
-      "일단 무료 수락 → 마감 직전 지연 통보 → 사과 메일 발송",
-      "상대 아이디어 비판 → 경쟁사 험담 → 침묵 유지"
+      "비전 공감 → 범위 경계·트레이드오프 명시 → 대안 및 Phase 2 분리 제안",
+      "즉각적인 불가 통보 → 추가 단가 2배 인상 요구 → 실무 협의 조기 종료",
+      "무료 추가 요구 일단 수락 → 마감 직전 지연 통보 → 공식 사과 메일 발송",
+      "상대방 기획안의 허점 지적 → 경쟁사 사례 비판 → 최종 답변 무기한 보류"
     ],
     "answer": 0,
     "okMsg": "공감(Appreciate) → 경계·트레이드오프(Out of scope & Trade-off) → 대안·2단계 분리(Phase 2)가 황금 공식입니다!",
@@ -5152,9 +5152,9 @@ window.QUIZ_POOL = [
     "stemHtml": "클레어의 발언 <code>As London PM, I strongly second that.</code>에서 동사 <code>second</code>의 회의 문맥 의미는?",
     "choices": [
       "방금 나온 제안에 전적으로 동의하고 지지한다",
-      "그 제안을 두 번째 우선순위로 뒤로 미룬다",
-      "회의를 2초 뒤에 즉시 종료하자고 요청한다",
-      "방금 제안과 정반대되는 두 번째 안을 낸다 (글로벌 협업 원칙)"
+      "그 제안을 다음 분기 두 번째 우선순위로 뒤로 미룬다",
+      "핵심 안건만 확인한 뒤 회의를 곧바로 종료하자고 요청한다",
+      "방금 제안과 정반대 방향의 두 번째 대안을 새로 제시한다"
     ],
     "answer": 0,
     "okMsg": "I second that!은 회의에서 앞사람의 제안에 '저도 적극 찬성·지지합니다!'라고 동의하는 격식 있는 표현입니다!",
@@ -5164,10 +5164,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "그레이엄 부국장의 요청 <code>could you send over a ballpark cost breakdown?</code>에서 <code>ballpark</code>의 의미는?",
     "choices": [
-      "정밀 최종 감사 전의 '대략적인(개략적 추정치)'",
-      "야구장 건설에만 적용되는 특수 할인율 — 서면 확인 포함",
-      "단 1센트도 오차가 없는 법적 확정 금액",
-      "예산을 전혀 쓰지 않는 무료 봉사 견적"
+      "정밀 최종 감사 전의 대략적인 개략 추정치",
+      "야구장 등 대형 공공 시설에만 적용되는 특수 할인율",
+      "단 1센트의 오차도 허용하지 않는 법적 확정 금액",
+      "별도 추가 예산 없이 무상으로 지원하는 봉사 견적"
     ],
     "answer": 0,
     "okMsg": "ballpark figure / ballpark estimate는 '대략적인 어림 추정치'를 뜻하는 비즈니스 협상 필수 단어입니다!",
@@ -5177,10 +5177,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 상",
     "stemHtml": "도윤이 무료 추가 요구를 거절하면서 <code>Protecting your Q3 go-live date is our top priority</code>라고 강조한 협상 전략의 핵심은?",
     "choices": [
-      "거절의 이유를 '우리 팀이 힘들어서'가 아니라 '고객사가 가장 중시하는 목표(Q3 정시 개통)를 지키기 위함'으로 프레이밍했다",
-      "고객사가 3분기 일정을 신경 쓰지 않는다는 점을 이용해 압박했다",
-      "기술적으로 불가능한 기능이라고 거짓말을 해서 요구를 막았다",
-      "비용을 깎아 주는 대신 품질 테스트를 생략하자고 유도했다"
+      "거절 이유를 고객사의 핵심 목표인 Q3 정시 개통 보호로 프레이밍했다",
+      "고객사가 3분기 개통 일정을 중시하지 않는다는 허점을 파고들어 압박했다",
+      "현재 기술로는 아예 구현할 수 없는 기능이라고 과장해 요구를 차단했다",
+      "추가 개발비를 깎아 주는 대신 필수 안전성 테스트를 생략하자고 유도했다"
     ],
     "answer": 0,
     "okMsg": "거절의 근거를 '내 편의'가 아니라 '상대의 핵심 이익 보호'에 두면, 상대방이 거부감 없이 수긍하게 됩니다!",
@@ -5204,9 +5204,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>out of scope</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "합의된 현재 계약·프로젝트 범위 밖의 요구",
-      "이미 완료된 작업",
-      "공식 비즈니스 상황에서 부재중 상태 — 공식 합의 문서 적용",
-      "계약에 기본 포함된 항목"
+      "이미 모든 검증과 인도가 완료되어 마감된 작업",
+      "휴가나 출장 등으로 담당자가 자리를 비운 부재중 상태",
+      "초기 계약 조건과 기본 견적에 이미 포함된 필수 항목"
     ],
     "answer": 0,
     "okMsg": "out of scope = 합의된 현재 계약·프로젝트 범위 밖의 요구!",
@@ -5216,10 +5216,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>trade-off</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "조건 없는 무료 혜택",
-      "쌍방 최종 서명",
-      "하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환",
-      "공식 비즈니스 상황에서 회의 종료 인사 — 공식 합의 문서 적용"
+      "별도 조건이나 대가 없이 제공되는 무료 추가 혜택",
+      "양측 책임자가 최종 합의서에 나란히 서명하는 절차",
+      "하나를 얻으면 일정·비용 등 다른 가치를 포기해야 하는 맞교환",
+      "모든 안건 논의를 마치고 참석자들에게 건네는 회의 종료 인사"
     ],
     "answer": 2,
     "okMsg": "trade-off = 하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환!",
@@ -5229,9 +5229,9 @@ window.QUIZ_POOL = [
     "source": "EP.14 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>pushback</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일방적 책임 전가",
-      "회의 발언 보류",
-      "해외 파트너 협업 시 무조건적인 수락 — 서면 확인 절차 포함",
+      "문제 발생 시 상대 팀에 원인을 떠넘기는 일방적 책임 전가",
+      "핵심 쟁점에 대한 의견 표명을 다음 회의로 미루는 발언 보류",
+      "고객사가 요청한 변경 사항을 검토 없이 수용하는 무조건적 수락",
       "무리한 요구에 대한 합리적 이의 제기·정중한 거절"
     ],
     "answer": 3,
@@ -5242,10 +5242,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>What we CAN do</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기",
-      "가격을 두 배로 올리는 통보",
-      "공식 비즈니스 상황에서 협상을 전면 중단하는 선언 — 공식 합의 문서 적용",
-      "상대 아이디어를 비판하는 말"
+      "거절 후 안 되는 것 대신 지금 가능한 대안으로 닫기",
+      "추가 요구를 빌미로 기존 계약 단가를 두 배로 올리는 통보",
+      "양측의 입장 차이를 이유로 현재 협상을 전면 중단하는 선언",
+      "상대방이 제시한 아이디어나 기획 방향을 강하게 비판하는 말"
     ],
     "answer": 0,
     "okMsg": "What we CAN do = 거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기!",
@@ -5255,10 +5255,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Scope Creep</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "예산이 남는 현상",
-      "일정이 앞당겨지는 현상",
+      "당초 책정된 프로젝트 예산이 예상보다 많이 남는 현상",
+      "개발 속도가 빨라져 최종 출시 일정이 앞당겨지는 현상",
       "비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상",
-      "공식 비즈니스 상황에서 팀원이 늘어나는 현상 — 서면 확인 절차 포함"
+      "프로젝트 규모가 커지면서 투입 인력과 팀원이 늘어나는 현상"
     ],
     "answer": 2,
     "okMsg": "Scope Creep = 비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상!",
@@ -5268,10 +5268,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>over-promise</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "감당하기 어려운 약속을 무리하게 과장해서 남발하다",
-      "계약을 서면으로 확정하다",
-      "글로벌 실무 기준으로 약속보다 더 일찍 납품하다 (글로벌 실무 기준)",
-      "리스크를 사전에 알리다"
+      "감당하기 어려운 약속을 과장해서 남발하다",
+      "구두로 논의한 조건을 공식 서면 계약서로 확정하다",
+      "당초 합의한 납기일보다 훨씬 앞당겨서 조기 납품하다",
+      "발생 가능한 일정·비용 리스크를 사전에 투명하게 알리다"
     ],
     "answer": 0,
     "okMsg": "over-promise = 감당하기 어려운 약속을 무리하게 과장해서 남발하다!",
@@ -5333,7 +5333,7 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>out of scope</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Real-time video AI is currently out of scope for Phase 1.</code></blockquote>",
     "choices": [
-      "계약에 기본 포함된 항목 — 서면 확인 절차 포함",
+      "계약에 기본 포함된 항목",
       "합의된 현재 계약·프로젝트 범위 밖의 요구",
       "부재중 상태",
       "이미 완료된 작업"
@@ -5346,10 +5346,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>trade-off</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I want to be transparent about the engineering trade-off.</code></blockquote>",
     "choices": [
-      "회의 종료 인사",
-      "조건 없는 무료 혜택",
-      "글로벌 실무 기준으로 쌍방 최종 서명 — 서면 확인 절차 포함",
-      "하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환"
+      "안건을 마무리하며 참석자들에게 건네는 회의 종료 인사",
+      "추가 비용이나 조건 없이 고객사에 제공하는 무료 혜택",
+      "모든 조건 조율을 마치고 진행하는 양측의 최종 서명 절차",
+      "하나를 얻으면 일정·비용 등 다른 것을 포기하는 맞교환"
     ],
     "answer": 3,
     "okMsg": "예문 속 trade-off은(는) '하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환'이라는 실무 의도를 정확히 전달합니다!",
@@ -5360,9 +5360,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>pushback</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Fair pushback—I appreciate knowing the real trade-offs.</code></blockquote>",
     "choices": [
       "무리한 요구에 대한 합리적 이의 제기·정중한 거절",
-      "일방적 책임 전가",
-      "회의 발언 보류",
-      "공식 비즈니스 상황에서 무조건적인 수락 (글로벌 실무 기준)"
+      "장애나 지연의 원인을 상대 부서에 돌리는 일방적 책임 전가",
+      "민감한 안건에 대한 입장 표명을 미루는 회의 중 발언 보류",
+      "범위나 예산 검토 없이 상대 요구를 받아들이는 무조건적 수락"
     ],
     "answer": 0,
     "okMsg": "예문 속 pushback은(는) '무리한 요구에 대한 합리적 이의 제기·정중한 거절'이라는 실무 의도를 정확히 전달합니다!",
@@ -5372,10 +5372,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>What we CAN do</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Here is what we CAN do right now at zero extra cost.</code></blockquote>",
     "choices": [
-      "상대 아이디어를 비판하는 말",
-      "협상을 전면 중단하는 선언",
-      "가격을 두 배로 올리는 통보",
-      "거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기"
+      "상대방이 제안한 아이디어의 한계를 조목조목 비판하는 말",
+      "합의점을 찾지 못해 진행 중인 협상을 전면 중단하는 선언",
+      "추가 기능 요청을 이유로 계약 가격을 두 배로 올리는 통보",
+      "거절 후 안 되는 것 대신 지금 가능한 대안으로 닫기"
     ],
     "answer": 3,
     "okMsg": "예문 속 What we CAN do은(는) '거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기'이라는 실무 의도를 정확히 전달합니다!",
@@ -5476,10 +5476,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "협상에서 <code>I'm afraid a flat 10-percent cut is below our bottom line.</code>의 <code>bottom line</code>이 뜻하는 바는?",
     "choices": [
-      "문서의 맨 아래에 적힌 회사 주소 — 서면 확인 포함",
+      "계약서 문서의 맨 아래쪽에 적힌 공급사 본사 주소",
       "더 이상 양보할 수 없는 최저 마지노선(최소 수익선)",
-      "경쟁사가 제시한 최고 가격 상한선",
-      "계약서 서명을 적는 빈 밑줄 칸"
+      "입찰 과정에서 경쟁사가 제시한 최고 가격 상한선",
+      "최종 합의를 마친 뒤 서명을 기입하는 빈 밑줄 칸"
     ],
     "answer": 1,
     "okMsg": "bottom line은 손익계산서 맨 아랫줄(순이익)에서 유래해 '최저 마지노선 / 핵심 결론'을 뜻합니다!",
@@ -5503,7 +5503,7 @@ window.QUIZ_POOL = [
     "stemHtml": "견적서에서 비용을 항목 하나하나 세부적으로 쪼개어 보여 주는 내역서를 뜻하는 표현은?",
     "choices": [
       "line-by-line breakdown",
-      "line-by-line breakout — 공식 합의 기준",
+      "line-by-line breakout",
       "line-by-line blackout",
       "line-by-line backup"
     ],
@@ -5528,10 +5528,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "파텔 감사관의 말 <code>Can you match a flat 10-percent discount?</code>에서 <code>flat 10-percent discount</code>와 동사 <code>match</code>의 의미는?",
     "choices": [
-      "아무 조건 없는 일괄 10% 할인을 경쟁사 수준에 맞춰 줄 수 있느냐는 질문",
-      "10%의 추가 수수료를 매달 나눠서 낼 수 있느냐는 질문 — 공식 합의 기준",
-      "할인율을 0%로 고정해 달라는 요청",
-      "계약서 서류 두 장의 색깔을 맞춰 달라는 요청"
+      "조건 없는 일괄 10% 할인을 경쟁사 수준에 맞춰 줄 수 있느냐는 질문",
+      "총액의 10%에 해당하는 추가 수수료를 매달 분할 납부할 수 있느냐는 질문",
+      "계약 기간 전체에 걸쳐 할인율을 0%로 고정해 달라는 일방적 요청",
+      "제출할 공식 계약서 원본 두 부의 표지 색상을 맞춰 달라는 요청"
     ],
     "answer": 0,
     "okMsg": "flat discount는 조건 없는 일괄 할인, match는 경쟁사 조건·가격에 맞춰 주다는 뜻입니다!",
@@ -5541,10 +5541,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "채린이 할인 요구를 방어하면서 <code>discount</code> 대신 <code>volume adjustment</code>라는 표현을 쓴 이유로 가장 알맞은 것은?",
     "choices": [
-      "가격을 그냥 깎아 주는 게 아니라 '장기 물량·규모 확대에 따른 합리적 단가 조정'임을 강조하기 위해",
-      "volume이라는 단어가 소리 크기를 뜻해서 회의실 음향을 높이려 했기 때문에",
-      "글로벌 실무 기준으로 discount라는 단어가 영국식 영어에서 문법적으로 틀리기 때문에 (글로벌 실무 기준)",
-      "실제로는 가격을 5% 더 올리려는 의도를 숨기기 위해"
+      "단순 할인이 아니라 장기 물량 확대에 따른 합리적 단가 조정임을 강조하기 위해",
+      "volume이 소리 크기를 뜻하므로 회의실 음향 설비를 개선하려 했기 때문에",
+      "discount라는 단어가 영국식 비즈니스 영어에서는 문법적으로 틀리기 때문에",
+      "실제로는 기존 견적보다 가격을 5% 더 인상하려는 의도를 숨기기 위해"
     ],
     "answer": 0,
     "okMsg": "volume adjustment(물량 조정)는 가격의 가치를 훼손하지 않으면서 조건부 혜택을 설명하는 고급 세일즈 어휘입니다!",
@@ -5555,9 +5555,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 협상 용어와 뜻이 <strong>올바르게 연결된</strong> 것은?<br><blockquote>ㄱ. upfront quote &nbsp; ㄴ. recurring markup &nbsp; ㄷ. fiscal cap</blockquote>",
     "choices": [
       "ㄱ-초기 도입 견적 / ㄴ-반복적 추가 유지비 / ㄷ-회계연도 예산 상한선",
-      "ㄱ-최종 해지 위약금 / ㄴ-일회성 무료 혜택 / ㄷ-회의 종료 시각",
+      "ㄱ-중도 해지 위약금 / ㄴ-일회성 무료 혜택 / ㄷ-정기 회의 종료 시각",
       "ㄱ-회계연도 예산 상한선 / ㄴ-초기 도입 견적 / ㄷ-반복적 추가 유지비",
-      "ㄱ-세부 항목표 / ㄴ-중간 타협 / ㄷ-총소유비용"
+      "ㄱ-항목별 세부 내역표 / ㄴ-양측 중간 타협안 / ㄷ-장기 총소유비용"
     ],
     "answer": 0,
     "okMsg": "upfront(초기 선불) · recurring(정기 반복) · fiscal cap(회계연도 예산 상한)!",
@@ -5567,10 +5567,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "채린이 1,200만 달러 계약에서 5% 할인(60만 달러 감소)을 해 주고도 전체 계약 가치를 <strong>1,360만 달러</strong>로 오히려 키울 수 있었던 협상 전략은?",
     "choices": [
-      "초기 집행 예산 상한(capital cap)이라는 상대의 제약을 해결해 주는 대신, 3년 유지보수와 2단계 옵션을 묶어 전체 파이(volume)를 키웠다",
-      "초기 견적서 숫자를 몰래 바꿔 적어 재무 감사관을 속였다",
-      "경쟁사의 기술이 불법이라고 주장해 입찰에서 탈락시켰다",
-      "품질 보증 기간을 5년에서 1개월로 몰래 축소했다"
+      "상대의 초기 예산 상한을 맞추는 대신 3년 유지보수와 2단계 옵션으로 전체 파이를 키웠다",
+      "초기 견적서의 세부 단가 숫자를 몰래 바꿔 적어 재무 감사관의 검토를 피했다",
+      "경쟁사의 핵심 기술이 현지 규정을 위반했다고 주장해 입찰에서 탈락시켰다",
+      "하드웨어 품질 보증 기간을 당초 5년에서 1개월로 몰래 축소해 원가를 줄였다"
     ],
     "answer": 0,
     "okMsg": "상대의 진짜 제약(올해 회계연도 초기 예산 상한)을 파악해 풀어 주고, 다년·2단계 계약으로 윈윈(Win-Win)을 만든 것입니다!",
@@ -5593,9 +5593,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>line-by-line breakdown</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "장애 원인 보고서",
-      "비밀유지 계약서",
-      "공식 비즈니스 상황에서 대략적인 한 줄 총액 (글로벌 실무 기준)",
+      "시스템 장애 발생 원인과 복구 과정을 정리한 보고서",
+      "양측의 기밀 정보 유출을 막기 위해 맺는 비밀유지 계약서",
+      "세부 항목을 생략하고 전체 금액만 한 줄로 적은 개략 총액",
       "비용을 항목별로 쪼개어 보여 주는 세부 견적 내역"
     ],
     "answer": 3,
@@ -5606,10 +5606,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>TCO (Total Cost of Ownership)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "계약 해지 위약금",
-      "초기 구매가 + 유지보수·라이선스를 합친 총소유비용",
-      "월간 서버 가동률",
-      "실제 업무 문서에서 초기 하드웨어 할인율 (해외 협업 시 표준)"
+      "약정 기간 이전에 계약을 중도 해지할 때 무는 위약금",
+      "초기 구매가와 유지보수·라이선스를 합친 총소유비용",
+      "매월 측정하는 핵심 서버와 네트워크의 평균 가동률",
+      "초기 도입 단계에서 하드웨어 단가에 적용하는 일회성 할인율"
     ],
     "answer": 1,
     "okMsg": "TCO (Total Cost of Ownership) = 초기 구매가 + 유지보수·라이선스를 합친 총소유비용!",
@@ -5619,9 +5619,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>bottom line</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의 종료 시각",
-      "문서 맨 아래 서명란",
-      "실제 업무 문서에서 최고 희망 판매가 (해외 협업 시 표준)",
+      "예정된 모든 안건을 마치고 회의를 끝내는 종료 시각",
+      "최종 합의를 마친 뒤 대표자가 서명하는 문서 하단 서명란",
+      "공급사가 수익 극대화를 위해 제시하는 최고 희망 판매가",
       "더 이상 양보할 수 없는 최저 마지노선(최소 수익선)"
     ],
     "answer": 3,
@@ -5632,10 +5632,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>meet you halfway</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "협상을 다음 달로 미루다 — 공식 합의 문서 적용",
+      "핵심 쟁점 조율을 다음 달 정기 회의로 미루다",
       "서로 한 발씩 양보해 중간 지점에서 타협하다",
-      "요구를 100% 거절하다",
-      "아무 조건 없이 다 깎아 주다"
+      "상대방의 가격 인하 요구를 100% 단호히 거절하다",
+      "별도 반대급부나 조건 없이 요구한 대로 다 깎아 주다"
     ],
     "answer": 1,
     "okMsg": "meet you halfway = 서로 한 발씩 양보해 중간 지점에서 타협하다!",
@@ -5645,10 +5645,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>conditional offer</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 계약 해지 통보 — 공식 합의 문서 적용",
-      "대가 없는 일방적 할인",
-      "법적 구속력 없는 농담",
-      "상대방의 일정 조건 이행을 전제로 내거는 조건부 양보"
+      "중대한 계약 위반을 사유로 보내는 공식 계약 해지 통보",
+      "상대방의 반대급부나 조건 없이 제공하는 일방적 단가 할인",
+      "법적 구속력 없이 분위기를 풀기 위해 건네는 가벼운 농담",
+      "상대의 일정 조건 이행을 전제로 내거는 조건부 양보"
     ],
     "answer": 3,
     "okMsg": "conditional offer = 상대방의 일정 조건 이행을 전제로 내거는 조건부 양보!",
@@ -5658,7 +5658,7 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>ballpark figure</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "불가항력 면책 조항 (해외 협업 시 표준)",
+      "불가항력 면책 조항",
       "1센트 단위 최종 청구서",
       "무료 서비스 견적",
       "정밀 산출 전의 대략적인 어림 추정 금액"
@@ -5724,9 +5724,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>line-by-line breakdown</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Thank you for the clear line-by-line breakdown.</code></blockquote>",
     "choices": [
       "비용을 항목별로 쪼개어 보여 주는 세부 견적 내역",
-      "장애 원인 보고서",
-      "비밀유지 계약서",
-      "글로벌 실무 기준으로 대략적인 한 줄 총액 — 서면 확인 절차 포함"
+      "시스템 장애의 근본 원인과 조치 결과를 담은 보고서",
+      "프로젝트 핵심 기밀을 보호하기 위한 비밀유지 계약서",
+      "구체적 산출 근거 없이 합계만 한 줄로 제시한 대략 총액"
     ],
     "answer": 0,
     "okMsg": "예문 속 line-by-line breakdown은(는) '비용을 항목별로 쪼개어 보여 주는 세부 견적 내역'이라는 실무 의도를 정확히 전달합니다!",
@@ -5762,10 +5762,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>meet you halfway</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>We could meet you halfway with a 5% volume adjustment.</code></blockquote>",
     "choices": [
-      "협상을 다음 달로 미루다",
-      "요구를 100% 거절하다",
+      "이견이 좁혀지지 않아 협상을 다음 달로 미루다",
+      "상대방이 제시한 수정 요구를 100% 거절하다",
       "서로 한 발씩 양보해 중간 지점에서 타협하다",
-      "아무 조건 없이 다 깎아 주다"
+      "아무 반대 조건 없이 상대가 원한 대로 다 깎아 주다"
     ],
     "answer": 2,
     "okMsg": "예문 속 meet you halfway은(는) '서로 한 발씩 양보해 중간 지점에서 타협하다'이라는 실무 의도를 정확히 전달합니다!",
@@ -5866,10 +5866,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "계약서 조항 <code>Aggregate financial liability shall be capped at 5% of total contract value.</code>의 정확한 해석은?",
     "choices": [
-      "총 금전적 배상 책임은 전체 계약 금액의 5%를 상한선으로 제한한다",
-      "공급자는 매년 전체 계약 금액의 5%를 보너스로 추가 지급받는다",
-      "계약서 페이지 수의 5% 이상은 반드시 비밀로 유지해야 한다 (실무 표준 기준)",
-      "서버 가동률이 5% 이하로 떨어져도 아무 책임을 지지 않는다"
+      "총 금전적 배상 책임은 전체 계약 금액의 5%를 상한으로 제한한다",
+      "공급자는 매년 전체 계약 금액의 5%를 성과 보너스로 추가 지급받는다",
+      "전체 계약서 분량의 5% 이상은 반드시 대외 비밀로 분류해 유지해야 한다",
+      "월간 서버 가동률이 5% 이하로 떨어지더라도 공급자는 책임을 지지 않는다"
     ],
     "answer": 0,
     "okMsg": "liability(배상 책임) + capped at ~(상한선을 ~로 제한하다)는 계약서 리스크 방어의 핵심 문장입니다!",
@@ -5918,10 +5918,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "계약 해지 조항 중 <strong>Termination for Cause</strong>와 <strong>Termination for Convenience</strong>의 핵심 차이점은?",
     "choices": [
-      "for Cause는 상대방의 중대한 계약 위반(귀책 사유) 시 해지, for Convenience는 특별한 위반이 없어도 편의상 일방 해지",
-      "공식 비즈니스 상황에서 for Cause는 고객사만 해지 가능, for Convenience는 공급자만 해지 가능 — 서면 확인 절차 포함",
-      "for Cause는 무료 해지, for Convenience는 무조건 소송으로만 해지",
-      "두 표현은 완전히 같은 뜻으로 문체만 다르다"
+      "for Cause는 중대한 계약 위반 시 해지, for Convenience는 위반 없이도 편의상 일방 해지",
+      "for Cause는 발주처인 고객사만 해지 가능, for Convenience는 납품사인 공급자만 해지 가능",
+      "for Cause는 위약금 없는 무료 해지, for Convenience는 법원 소송을 거쳐서만 가능한 해지",
+      "두 표현은 법적 효력이 완전히 같은 뜻이며 영미권 문서의 관용적 문체만 다를 뿐이다"
     ],
     "answer": 0,
     "okMsg": "for Cause(귀책 사유 해지) vs for Convenience(사유 없는 임의 해지)의 구분은 계약서 검토의 생명입니다!",
@@ -5931,10 +5931,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "클레어가 37페이지의 부당한 해지 조항을 두고 <code>That's boilerplate from our consulting template.</code>라고 말했을 때, <code>boilerplate</code>의 뜻은?",
     "choices": [
-      "여러 계약서에 관행적으로 복사해 붙여 넣는 표준 상용구·기본 문구",
-      "하드웨어 과열을 막아 주는 금속 방열판 부품",
-      "일부러 상대방을 속이기 위해 새로 작성한 비밀 함정 조항 — 공식 합의 기준",
-      "계약서 맨 앞에 붙이는 회사 로고 이미지"
+      "여러 계약서에 관행적으로 복사해 넣는 표준 상용구 문구",
+      "고성능 하드웨어의 과열을 막기 위해 부착하는 금속 방열판 부품",
+      "상대방에게 불리한 조건을 몰래 끼워 넣기 위해 새로 쓴 함정 조항",
+      "공식 계약서 표지 상단에 고정으로 삽입하는 회사 공식 로고 이미지"
     ],
     "answer": 0,
     "okMsg": "boilerplate는 법률·계약서·코드에서 매번 복사해 쓰는 '표준 상용구/틀에 박힌 기본 문구'를 뜻합니다!",
@@ -5944,10 +5944,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "배상 책임 상한(Liability Cap) 조항에서 흔히 예외로 명시되는 <code>except in cases of gross negligence</code>의 뜻은?",
     "choices": [
-      "중대한 과실(고의에 가까운 심각한 부주의)이 있는 경우는 예외로 한다",
-      "천재지변이 발생한 경우는 배상액을 두 배로 늘린다",
-      "정기 점검 시간 동안의 중단은 중대한 과실로 간주한다 (글로벌 협업 원칙)",
-      "계약 금액이 5% 미만인 소액 거래는 예외로 한다"
+      "중대한 과실(심각한 부주의)이 있는 경우는 예외로 한다",
+      "지진이나 홍수 같은 천재지변이 발생하면 배상액을 두 배로 늘린다",
+      "사전에 공지된 정기 점검 시간 중의 서비스 중단도 중과실로 간주한다",
+      "전체 계약 금액의 5% 미만인 소액 거래 건은 적용 대상에서 제외한다"
     ],
     "answer": 0,
     "okMsg": "gross negligence(중과실)는 일반 실수와 달리 심각한 부주의를 뜻하며, 보통 배상 상한 예외로 둡니다!",
@@ -5957,10 +5957,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 상",
     "stemHtml": "하드웨어 납품이 포함된 대형 계약서에서 <code>Termination for Convenience upon 7 days' notice, with no reimbursement for in-transit hardware</code> 조항이 공급자에게 치명적인 이유는?",
     "choices": [
-      "공급자가 아무 잘못을 하지 않아도 고객사가 7일 전 통보만으로 계약을 해지할 수 있고, 이미 제작·운송 중인 막대한 하드웨어 실비도 돌려받지 못하기 때문이다",
-      "사전 통보 기간이 7일로 너무 길어서 고객사가 계약을 해지할 수 없기 때문이다",
-      "하드웨어가 세관을 통과하지 못할 때만 적용되는 조항이기 때문이다",
-      "비밀유지 기간이 5년에서 7일로 줄어들기 때문이다"
+      "공급자 귀책 없이도 7일 전 통보로 해지 가능하며 운송 중인 하드웨어 실비도 못 돌려받기 때문이다",
+      "해지 사전 통보 기간이 7일로 지나치게 길어서 고객사가 제때 계약을 종료할 수 없기 때문이다",
+      "납품 대상 하드웨어가 현지 세관 통관 절차에서 지연될 때만 제한적으로 적용되는 조항이기 때문이다",
+      "양측이 합의한 핵심 기술의 비밀유지 의무 기간이 기존 5년에서 7일로 급격히 줄어들기 때문이다"
     ],
     "answer": 0,
     "okMsg": "임의 해지(for Convenience) 시 짧은 통보 기간 + 기투입/운송 중 실비 미보전(no reimbursement)은 반드시 수정해야 할 독소 조항입니다!",
@@ -5971,9 +5971,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 SLA 문장에서 <strong>공급자가 면책(가동률 계산에서 제외)받는 두 가지 항목</strong>은?<br><blockquote><code>Vendor guarantees 99.95% monthly uptime, excluding scheduled maintenance windows and external telecom carrier outages.</code></blockquote>",
     "choices": [
       "사전 예정된 정기 점검 시간과 외부 통신사 회선 장애",
-      "공급자 내부 소프트웨어 버그와 잘못된 펌웨어 배포",
-      "월간 가동률 99.95% 미만 구간 전체와 하드웨어 고장",
-      "고객사 직원의 휴가 기간과 주말 공휴일 전체"
+      "공급자 내부 소프트웨어 결함과 검증되지 않은 펌웨어 배포",
+      "월간 가동률 99.95% 미만 구간 전체와 핵심 하드웨어 고장",
+      "고객사 운영 담당자의 정기 휴가 기간과 주말 공휴일 전체"
     ],
     "answer": 0,
     "okMsg": "excluding 뒤에 오는 scheduled maintenance windows(정기 점검 시간)와 external telecom carrier outages(외부 통신사 장애)가 제외 항목입니다!",
@@ -5984,9 +5984,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Deliverables</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "공급자가 계약상 납품해야 할 구체적 산출물·인도물",
-      "임의 해지 통보 기간",
-      "불가항력 면책 사유",
-      "해외 파트너 협업 시 비밀유지 대상 정보 (해외 협업 시 표준)"
+      "일방적 계약 해지를 위해 사전에 통보해야 하는 기간",
+      "천재지변 등 통제 불가능한 사태로 인정받는 면책 사유",
+      "외부 유출이 엄격히 금지되는 양측의 비밀유지 대상 정보"
     ],
     "answer": 0,
     "okMsg": "Deliverables = 공급자가 계약상 납품해야 할 구체적 산출물·인도물!",
@@ -5996,10 +5996,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Liability Cap</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 월간 가동률 목표 — 공식 합의 문서 적용",
+      "매월 안정적으로 유지해야 하는 시스템의 월간 가동률 목표",
       "배상 책임의 최대 한도를 계약액의 일정 비율로 제한",
-      "정기 점검 제외 시간",
-      "무제한 손해배상 조항"
+      "가동률 산정에서 제외하기로 합의한 정기 점검 제외 시간",
+      "손해 규모와 관계없이 전액을 배상하는 무제한 손해배상 조항"
     ],
     "answer": 1,
     "okMsg": "Liability Cap = 배상 책임의 최대 한도를 계약액의 일정 비율로 제한!",
@@ -6009,10 +6009,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Force Majeure</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "중대한 과실에 대한 처벌",
+      "고의에 가까운 중대한 과실에 대해 부과하는 법적 처벌",
       "천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항",
-      "임시 우회 조치",
-      "글로벌 실무 기준으로 무리한 기능 추가 요구 (해외 협업 시 표준)"
+      "근본 해결 전까지 임시로 서비스를 유지하는 우회 조치",
+      "계약 범위 밖의 기능을 무료로 넣어 달라는 무리한 추가 요구"
     ],
     "answer": 1,
     "okMsg": "Force Majeure = 천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항!",
@@ -6022,10 +6022,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>cure period</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "세관 통관 대기 시간",
-      "임의 해지 후 환불 기간",
+      "수입 하드웨어가 공항 세관 검사를 통과할 때까지 기다리는 대기 시간",
+      "계약이 임의 해지된 이후 선지급된 대금을 정산해 돌려받는 환불 기간",
       "계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간",
-      "글로벌 실무 기준으로 비밀유지 5년 기간 — 서면 확인 절차 포함"
+      "계약 종료 이후에도 핵심 기술 정보를 지켜야 하는 비밀유지 5년 기간"
     ],
     "answer": 2,
     "okMsg": "cure period = 계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간!",
@@ -6036,9 +6036,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Termination for Convenience</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "귀책 사유 없이 고객사 편의로 일방 해지하는 조항",
-      "쌍방 합의 연장",
-      "중대한 계약 위반으로 인한 해지",
-      "계약 기간 만료에 따른 자동 종료 — 공식 합의 문서 적용"
+      "만료 전 양측의 서면 합의로 계약 기간을 연장하는 조항",
+      "상대방의 중대한 계약 위반을 사유로 계약을 끝내는 해지 조항",
+      "약정된 계약 기간이 만료됨에 따라 별도 통보 없이 자동 종료되는 조항"
     ],
     "answer": 0,
     "okMsg": "Termination for Convenience = 귀책 사유 없이 고객사 편의로 일방 해지하는 조항!",
@@ -6048,10 +6048,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>boilerplate</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "맞춤형 신규 협상 조항",
-      "공식 비즈니스 상황에서 하드웨어 방열 부품 (글로벌 실무 기준)",
+      "특정 프로젝트의 특수 조건에 맞춰 새로 작성한 맞춤형 협상 조항",
+      "산업용 컨트롤러의 발열을 제어하기 위해 장착하는 하드웨어 방열 부품",
       "계약서에 관행적으로 복사해 넣는 표준 상용구 문구",
-      "최종 승인 서명"
+      "양측 법률 대리인의 검토를 마친 뒤 진행하는 최종 승인 서명"
     ],
     "answer": 2,
     "okMsg": "boilerplate = 계약서에 관행적으로 복사해 넣는 표준 상용구 문구!",
@@ -6244,9 +6244,9 @@ window.QUIZ_POOL = [
     "stemHtml": "미팅 후속 메일(Follow-up Email)에서 <strong>Action Item</strong>을 작성할 때 반드시 함께 명시해야 하는 두 가지 핵심 요소는?",
     "choices": [
       "담당자(Owner)와 마감 기한(Due Date)",
-      "회의실 면적과 커피 주문 내역",
-      "참석자의 입사 연도와 생년월일 — 서면 확인 포함",
-      "발언 횟수와 회의 중 웃은 횟수"
+      "회의실 수용 면적과 다과·커피 주문 내역",
+      "참석자 전원의 입사 연도와 생년월일 정보",
+      "개인별 발언 횟수와 회의 중 웃은 횟수 기록"
     ],
     "answer": 0,
     "okMsg": "담당자(Owner)와 마감 기한(Due Date)이 빠진 Action Item은 아무도 실행하지 않게 됩니다!",
@@ -6283,9 +6283,9 @@ window.QUIZ_POOL = [
     "stemHtml": "후속 메일 문장 <code>We will reconvene on Wednesday at 10:00 AM PST.</code>에서 동사 <code>reconvene</code>의 뜻은?",
     "choices": [
       "다음 논의를 위해 다시 모이다(재소집하다)",
-      "프로젝트를 영구적으로 해산하다 (실무 표준 기준)",
-      "회의 일정을 무기한 취소하다",
-      "회의록을 외국어로 자동 번역하다"
+      "진행 중인 프로젝트를 영구적으로 해산하다",
+      "예정된 후속 회의 일정을 무기한 취소하다",
+      "작성된 회의록을 외국어로 자동 번역하다"
     ],
     "answer": 0,
     "okMsg": "reconvene은 re-(다시) + convene(모이다)로, 후속 회의를 위해 다시 모인다는 격식 있는 동사입니다!",
@@ -6295,10 +6295,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 하",
     "stemHtml": "다음 중 미팅 후속 메일을 작성하는 <strong>가장 바람직한 시점과 방식</strong>은?",
     "choices": [
-      "회의 종료 후 가능한 당일(24시간 이내)에 결정 사항과 Action Items만 불릿으로 간결하게 보낸다",
-      "한 달 뒤에 기억을 더듬어 10페이지짜리 장문 소설처럼 시간순으로 길게 보낸다",
-      "공식 비즈니스 상황에서 구두로 이미 말했으므로 메일은 절대 보내지 않고 각자 기억에 맡긴다 (글로벌 실무 기준)",
-      "본인 팀원에게만 비밀로 보내고 파트너 팀은 참조에서 제외한다"
+      "회의 종료 후 24시간 이내에 결정 사항과 Action Items만 불릿으로 보낸다",
+      "한 달 뒤에 기억을 더듬어 10페이지짜리 장문 보고서처럼 시간순으로 길게 보낸다",
+      "회의 중 구두로 이미 합의했으므로 별도 메일은 보내지 않고 각자 기억에 맡긴다",
+      "내부 팀원에게만 비공개로 공유하고 외부 파트너 팀은 참조 목록에서 제외한다"
     ],
     "answer": 0,
     "okMsg": "기억이 생생한 당일 내에 핵심 결정과 Action Items를 불릿으로 보내 이해관계자 전원을 정렬하는 것이 정석입니다!",
@@ -6324,7 +6324,7 @@ window.QUIZ_POOL = [
       "이음매나 끊김 없이 아주 매끄러운",
       "보안 취약점이 많아 위험한",
       "비용이 두 배로 늘어나는",
-      "연동이 불가능해 분리된 — 서면 확인 포함"
+      "연동이 불가능해 분리된"
     ],
     "answer": 0,
     "okMsg": "seamless는 옷감의 솔기(seam)가 없는 것처럼 '끊김 없이 매끄러운 연동·전환'을 뜻하는 IT/비즈니스 단골 형용사입니다!",
@@ -6334,10 +6334,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 중",
     "stemHtml": "마야 첸의 답장 속 <code>at our own engineering expense</code>의 정확한 의미는?",
     "choices": [
-      "우리(미국 클라우드 팀) 자체 엔지니어링 비용 부담으로",
-      "서울 팀이 모든 비용을 전액 지불하는 조건으로 — 서면 확인 포함",
-      "엔지니어링 작업 없이 슬라이드만 빈칸으로 제출하며",
-      "비용이 너무 비싸므로 협업을 거절하며"
+      "미국 클라우드 팀 자체 엔지니어링 비용 부담으로",
+      "서울 본사 팀이 관련 비용 전액을 지불하는 조건으로",
+      "실제 엔지니어링 검증 없이 슬라이드만 제출하면서",
+      "예상 개발 비용이 과다하다는 이유로 협업을 거절하며"
     ],
     "answer": 0,
     "okMsg": "at our own expense는 '우리 자체 비용 부담으로'라는 뜻으로, 강력한 파트너십 지원 제안입니다!",
@@ -6347,10 +6347,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 상",
     "stemHtml": "실리콘밸리 협업 격언 <code>If it isn't in writing, it never happened.</code>가 강조하는 실무 원칙은?",
     "choices": [
-      "회의 중 구두로 합의한 내용이라도 문서(후속 메일·회의록)로 기록하고 공유하지 않으면 실행과 증빙이 보장되지 않는다",
-      "모든 회의는 말을 하지 말고 채팅으로만 진행해야 한다",
-      "종이 서류에 손글씨로 쓰지 않은 계약은 법적으로 무효이다",
-      "이메일은 하루에 한 통만 보내야 효율적이다"
+      "회의 중 구두 합의라도 메일·회의록으로 남기지 않으면 실행과 증빙이 보장되지 않는다",
+      "모든 글로벌 실무 회의는 음성 발언을 금지하고 텍스트 채팅만으로 진행해야 한다",
+      "종이 서류에 직접 손글씨로 서명하지 않은 전자 합의서는 법적 효력이 전혀 없다",
+      "업무 효율을 높이기 위해 프로젝트 이메일은 하루에 딱 한 통만 발송해야 한다"
     ],
     "answer": 0,
     "okMsg": "구두 합의는 시간이 지나면 각자 다르게 기억하므로, 반드시 글(Follow-up Email)로 확정해 두어야 합니다!",
@@ -6373,10 +6373,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>recap</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 일정 연기 통보 (글로벌 실무 기준)",
-      "회의 발언 전체 녹취록",
+      "갑작스러운 사정으로 마감 일정을 미루는 연기 통보",
+      "회의 중 오간 모든 발언을 빠짐없이 적은 전체 녹취록",
       "회의 종료 후 핵심 결정 사항을 간결히 요약한 정리",
-      "계약 해지 안내"
+      "진행 중인 파트너십을 종료하겠다는 공식 계약 해지 안내"
     ],
     "answer": 2,
     "okMsg": "recap = 회의 종료 후 핵심 결정 사항을 간결히 요약한 정리!",
@@ -6386,9 +6386,9 @@ window.QUIZ_POOL = [
     "source": "EP.17 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Owner & Due Date</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "참석자 직급 순서",
-      "회의실 위치와 다과 메뉴",
-      "해외 파트너 협업 시 첨부파일 크기 (해외 협업 시 표준)",
+      "회의에 참석한 임직원의 직급과 서열을 정리한 순서",
+      "오프라인 회의가 열릴 장소 위치와 준비된 다과 메뉴",
+      "후속 메일에 포함할 수 있는 첨부파일의 최대 용량 제한",
       "Action Item 실행을 보장하는 담당자와 마감 기한"
     ],
     "answer": 3,
@@ -6399,7 +6399,7 @@ window.QUIZ_POOL = [
     "source": "EP.17 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>reconvene</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "팀을 영구 해산하다 — 서면 확인 절차 포함",
+      "팀을 영구 해산하다",
       "회의를 즉시 취소하다",
       "후속 논의를 위해 정해진 날짜에 다시 모이다",
       "문서를 번역하다"
@@ -6413,7 +6413,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Spot-on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은",
-      "해외 파트너 협업 시 설명이 모호한 — 공식 합의 문서 적용",
+      "설명이 모호한",
       "핵심에서 크게 벗어난",
       "기한이 지연된"
     ],
@@ -6428,7 +6428,7 @@ window.QUIZ_POOL = [
       "이음매나 끊김 없이 아주 매끄럽게 연동되는",
       "연동이 불가능한",
       "오류가 잦고 불안정한",
-      "글로벌 실무 기준으로 비용이 과도한 — 공식 합의 문서 적용"
+      "비용이 과도한"
     ],
     "answer": 0,
     "okMsg": "seamless = 이음매나 끊김 없이 아주 매끄럽게 연동되는!",
@@ -6439,9 +6439,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>if I missed anything</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "후속 메일 말미에서 누락 확인 겸 공식 합의를 확정",
-      "답장하지 말라는 안내",
-      "공식 비즈니스 상황에서 실수를 인정하는 사과 — 서면 확인 절차 포함",
-      "회의를 다시 열자는 요구"
+      "수신자들에게 별도 답장을 보내지 말라는 사전 안내",
+      "회의 중 발생한 실수를 공식적으로 인정하는 사과 표현",
+      "합의 내용을 백지화하고 회의를 다시 열자는 재소집 요구"
     ],
     "answer": 0,
     "okMsg": "if I missed anything = 후속 메일 말미에서 누락 확인 겸 공식 합의를 확정!",
@@ -6503,10 +6503,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>recap</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Here is a quick recap of our key decisions.</code></blockquote>",
     "choices": [
-      "계약 해지 안내",
+      "파트너십 종료를 알리는 공식 계약 해지 안내",
       "회의 종료 후 핵심 결정 사항을 간결히 요약한 정리",
-      "일정 연기 통보",
-      "공식 비즈니스 상황에서 회의 발언 전체 녹취록 — 공식 합의 문서 적용"
+      "예정된 마일스톤을 뒤로 미루는 일정 연기 통보",
+      "참석자 발언을 토씨 하나 없이 받아 적은 전체 녹취록"
     ],
     "answer": 1,
     "okMsg": "예문 속 recap은(는) '회의 종료 후 핵심 결정 사항을 간결히 요약한 정리'이라는 실무 의도를 정확히 전달합니다!",
@@ -6633,10 +6633,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "비즈니스 협업에서 <code>My team doesn't have the bandwidth this week.</code>의 <code>bandwidth</code>가 뜻하는 바는?",
     "choices": [
-      "사무실 와이파이 인터넷 회선 속도",
+      "사무실 전체에서 사용하는 와이파이 인터넷 회선 속도",
       "추가 업무를 감당할 수 있는 시간적·인력적 여력",
-      "회의실 프로젝터 화면의 가로 해상도 (글로벌 협업 원칙)",
-      "회사가 보유한 현금성 자산의 총액"
+      "대형 회의실 프로젝터 화면의 가로 해상도 규격",
+      "회사가 현재 보유하고 있는 현금성 자산의 총액"
     ],
     "answer": 1,
     "okMsg": "업무 문맥에서 bandwidth는 '시간적·정신적·인력적 여력(capacity)'을 뜻하는 실리콘밸리 최빈출 단어입니다!",
@@ -6698,10 +6698,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "프로젝트 관리에서 <strong>dependency</strong>와 <strong>critical path</strong>의 의미가 올바르게 짝지어진 것은?",
     "choices": [
-      "dependency: 선행 작업에 대한 의존성 / critical path: 전체 마감일을 결정짓는 필수 핵심 경로",
-      "dependency: 독립적인 자유 작업 / critical path: 생략해도 되는 선택 과제 — 서면 확인 포함",
-      "dependency: 예산 초과 위약금 / critical path: 회의실 비상 대피 경로",
-      "dependency: 비밀유지 계약 / critical path: 고객사 불만 접수 창구"
+      "dependency: 선행 작업 의존성 / critical path: 마감일을 좌우하는 필수 핵심 경로",
+      "dependency: 독립적 자유 작업 / critical path: 일정상 생략해도 무방한 선택 과제",
+      "dependency: 예산 초과 위약금 / critical path: 비상 상황 시 회의실 대피 이동 경로",
+      "dependency: 상호 비밀유지 계약 / critical path: 고객사 불만 사항 공식 접수 창구"
     ],
     "answer": 0,
     "okMsg": "dependency(선행 의존성)와 critical path(마감을 좌우하는 필수 핵심 경로)는 크로스팀 일정 조율의 양대 축입니다!",
@@ -6712,9 +6712,9 @@ window.QUIZ_POOL = [
     "stemHtml": "마야 첸이 오태준의 버그 조기 발견에 건넨 칭찬 <code>What a lifesaver, Tae-joon!</code>의 문맥상 의미는?",
     "choices": [
       "정말 큰 위기에서 우리를 구해 준 은인이시네요!",
-      "수영장 안전요원 자격증을 가지고 계시네요!",
-      "이번 프로젝트에서 제외되셔서 다행이네요! (글로벌 협업 원칙)",
-      "배터리 수명을 절약하는 모드를 켜셨네요!"
+      "수영장 안전요원 전문 자격증을 보유하고 계시네요!",
+      "이번 핵심 프로젝트 명단에서 제외되셔서 다행이네요!",
+      "노트북 배터리 수명을 아끼는 절전 모드를 켜셨네요!"
     ],
     "answer": 0,
     "okMsg": "You're a lifesaver! / What a lifesaver!는 동료가 결정적 도움을 주었을 때 진심으로 감사하는 최고의 칭찬 표현입니다!",
@@ -6737,10 +6737,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "도윤이 보안팀 데이비드의 3일짜리 작업을 <strong>4시간</strong>으로 단축시키고 흔쾌한 협조를 이끌어 낸 핵심 소통 전략은?",
     "choices": [
-      "상대 팀의 빠듯한 여력(bandwidth)을 인정하고, 금요일 핵심 경로(critical path)에 꼭 필요한 최소 범위로 축소한 뒤, 런던 선행 자료(dependency)를 즉시 연결해 병목을 뚫어 주었다",
-      "상대 팀 매니저에게 에스컬레이션하겠다고 위협해 야근을 강요했다",
-      "보안 검토를 아예 생략하고 프로덕션에 무단 배포하자고 설득했다",
-      "금요일 이사회 발표를 다음 달로 연기하자고 마커스에게 요청했다"
+      "상대의 여력을 인정하고 핵심 경로의 최소 범위로 축소해 선행 자료 병목을 풀었다",
+      "상대 팀 상위 매니저에게 즉시 에스컬레이션하겠다고 압박하며 밤샘 야근을 일방적으로 강요했다",
+      "필수 보안 검토 절차를 이번에만 생략하고 곧바로 상용 환경에 무단 배포하자고 강력히 설득했다",
+      "금요일 최종 이사회 시연 일정을 다음 달로 연기해 달라고 마커스 위원장에게 공식적으로 요청했다"
     ],
     "answer": 0,
     "okMsg": "여력 존중 + 핵심 경로 범위 축소 + 선행 병목 해제(unblock)가 크로스팀 협업의 정석입니다!",
@@ -6763,10 +6763,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>bandwidth</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "계약 금액 상한선",
+      "양측이 본 계약서에 명시한 연간 최대 계약 금액 상한선",
       "추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력",
-      "해외 파트너 협업 시 회의실 와이파이 비밀번호 — 서면 확인 절차 포함",
-      "서버 저장 용량"
+      "외부 방문객에게 별도로 안내하는 회의실 와이파이 비밀번호",
+      "클라우드 인프라에 할당된 물리적 데이터 서버의 저장 용량"
     ],
     "answer": 1,
     "okMsg": "bandwidth = 추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력!",
@@ -6776,10 +6776,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>stretched thin</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 프로젝트가 끝난 상태 — 공식 합의 문서 적용",
-      "인력이 남아도는 여유로운 상태",
-      "인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함",
-      "예산이 풍부한 상태"
+      "모든 산출물 납품과 최종 검수가 완전히 끝난 종료 상태",
+      "투입 가능한 인력과 일정이 넉넉히 남아도는 여유로운 상태",
+      "인력과 시간이 여러 과제에 쪼개져 빠듯한 상태",
+      "추가 외주를 맡길 수 있을 만큼 예산이 매우 풍부한 상태"
     ],
     "answer": 2,
     "okMsg": "stretched thin = 인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함!",
@@ -6789,7 +6789,7 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>bottleneck</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "업무 속도를 높이는 도구 — 서면 확인 절차 포함",
+      "업무 속도를 높이는 도구",
       "최종 승인 단계",
       "여유 완충 시간",
       "전체 업무 흐름을 가로막고 있는 핵심 병목 지점"
@@ -6802,10 +6802,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>unblock</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "일정을 무기한 보류하다",
-      "해외 파트너 협업 시 회의를 취소하다 — 공식 합의 문서 적용",
+      "우선순위 전면 조정을 이유로 전체 일정을 무기한 보류하다",
+      "핵심 참석자 일정 충돌을 이유로 예정된 회의를 전면 취소하다",
       "막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다",
-      "상대 팀의 접근 권한을 막다"
+      "보안 규정을 근거로 상대 팀의 핵심 시스템 접근 권한을 막다"
     ],
     "answer": 2,
     "okMsg": "unblock = 막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다!",
@@ -6815,9 +6815,9 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>critical path</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "비상 대피 통로",
-      "예산 절감 항목",
-      "공식 비즈니스 상황에서 생략해도 되는 선택 과제 — 서면 확인 절차 포함",
+      "화재나 재난 발생 시 이동하는 건물 비상 대피 통로",
+      "재무 감사에서 우선 삭감 대상으로 꼽힌 예산 절감 항목",
+      "핵심 일정에 영향이 없어 생략해도 되는 선택 과제 목록",
       "전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로"
     ],
     "answer": 3,
@@ -6828,10 +6828,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>deprioritize</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "상위 임원에게 보고하다",
+      "주요 진행 상황을 상위 임원에게 정기적으로 보고하다",
       "덜 급한 과제를 과감히 우선순위에서 뒤로 빼다",
-      "해외 파트너 협업 시 계약을 해지하다 (글로벌 실무 기준)",
-      "모든 과제를 최우선으로 올리다"
+      "중대한 계약 위반을 사유로 기존 계약을 즉시 해지하다",
+      "팀에 들어온 모든 과제를 동일하게 최우선으로 올리다"
     ],
     "answer": 1,
     "okMsg": "deprioritize = 덜 급한 과제를 과감히 우선순위에서 뒤로 빼다!",
@@ -6893,10 +6893,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>bandwidth</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>My team doesn't have the bandwidth this week.</code></blockquote>",
     "choices": [
-      "서버 저장 용량",
+      "클라우드 데이터 센터에 확보된 물리적 서버 저장 용량",
       "추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력",
-      "회의실 와이파이 비밀번호",
-      "글로벌 실무 기준으로 계약 금액 상한선 (글로벌 실무 기준)"
+      "외부 방문 손님용으로 개방된 회의실 와이파이 비밀번호",
+      "재무팀이 사업별로 설정한 연간 최대 계약 금액 상한선"
     ],
     "answer": 1,
     "okMsg": "예문 속 bandwidth은(는) '추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력'이라는 실무 의도를 정확히 전달합니다!",
@@ -6906,10 +6906,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>stretched thin</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>We're already stretched thin on two other launches.</code></blockquote>",
     "choices": [
-      "프로젝트가 끝난 상태",
-      "인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함",
-      "예산이 풍부한 상태",
-      "인력이 남아도는 여유로운 상태"
+      "모든 과업이 최종 승인되어 프로젝트가 완전히 끝난 상태",
+      "인력과 시간이 여러 과제에 쪼개져 빠듯한 상태",
+      "예비비까지 충분히 확보되어 프로젝트 예산이 풍부한 상태",
+      "배정된 실무 인력이 남아돌아 전체 일정이 여유로운 상태"
     ],
     "answer": 1,
     "okMsg": "예문 속 stretched thin은(는) '인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함'이라는 실무 의도를 정확히 전달합니다!",
@@ -6932,9 +6932,9 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>unblock</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>How can our team help unblock you today?</code></blockquote>",
     "choices": [
-      "회의를 취소하다",
-      "상대 팀의 접근 권한을 막다",
-      "일정을 무기한 보류하다",
+      "참석자 사정을 이유로 예정된 회의를 전면 취소하다",
+      "보안 정책에 따라 상대 팀의 시스템 접근 권한을 막다",
+      "의사결정 지연으로 핵심 일정을 무기한 보류하다",
       "막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다"
     ],
     "answer": 3,
@@ -7026,7 +7026,7 @@ window.QUIZ_POOL = [
       "Situation(상황) — Behavior(행동) — Impact(영향)",
       "Salary(연봉) — Bonus(보너스) — Interview(면접)",
       "Scope(범위) — Budget(예산) — Invoice(청구서)",
-      "Subject(제목) — Body(본문) — Intro(인사) — 공식 합의 문서 적용"
+      "Subject(제목) — Body(본문) — Intro(인사)"
     ],
     "answer": 0,
     "okMsg": "SBI는 구체적 상황(Situation) → 관찰된 행동(Behavior) → 그 영향(Impact) 3단계입니다!",
@@ -7036,10 +7036,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 하",
     "stemHtml": "건설적 피드백(Constructive Feedback)을 줄 때 <strong>가장 피해야 할 방식</strong>은?",
     "choices": [
-      "특정 회의나 작업 시점(Situation)을 구체적으로 언급한다",
-      "상대방의 성격이나 인격을 단정 짓는 표현(예: You are too stubborn / careless)을 쓴다",
-      "공식 비즈니스 상황에서 관찰된 행동이 팀이나 일정에 미친 영향(Impact)을 객관적으로 설명한다 — 서면 확인 절차 포함",
-      "앞으로 어떻게 개선할지 함께 찾는 코칭 질문으로 마무리한다"
+      "문제가 발생한 특정 회의나 작업 시점(Situation)을 구체적으로 언급한다",
+      "상대의 성격이나 인격을 단정 짓는 표현(예: You are stubborn)을 쓴다",
+      "관찰된 행동이 팀이나 프로젝트 일정에 미친 영향(Impact)을 객관적으로 설명한다",
+      "앞으로 같은 문제를 어떻게 개선할지 함께 찾는 코칭 질문으로 대화를 마무리한다"
     ],
     "answer": 1,
     "okMsg": "성격·인격을 단정 지으면 상대방이 방어벽을 치므로, 반드시 '관찰된 행동(Behavior)'에만 초점을 맞춰야 합니다!",
@@ -7050,9 +7050,9 @@ window.QUIZ_POOL = [
     "stemHtml": "지호가 도윤에게 건넨 <code>gave the whole team confidence to bounce back</code>에서 동사구 <code>bounce back</code>의 의미는?",
     "choices": [
       "실패나 위기에서 빠르게 회복하고 다시 반등하다",
-      "이메일이 수신 거부되어 반송되다",
-      "팀원들이 모두 프로젝트를 포기하고 퇴사하다",
-      "회의 일정을 다음 달로 계속 미루다 — 공식 합의 기준"
+      "수신자 주소 오류로 이메일이 거부되어 반송되다",
+      "업무 과부하로 팀원들이 프로젝트를 포기하고 퇴사하다",
+      "합의점을 찾지 못해 회의 일정을 다음 달로 계속 미루다"
     ],
     "answer": 0,
     "okMsg": "bounce back은 공이 바닥을 치고 튀어 오르듯 '위기·실패에서 빠르게 회복해 반등하다'라는 뜻입니다!",
@@ -7076,7 +7076,7 @@ window.QUIZ_POOL = [
     "stemHtml": "개선 피드백을 마친 뒤 상대방과 함께 해결책을 모색하는 <strong>코칭 질문</strong>으로 가장 적절한 것은?",
     "choices": [
       "What can we adjust in our checklist so you can get proper rest?",
-      "Why do you always make the same stupid mistakes every night? — 공식 합의 기준",
+      "Why do you always make the same stupid mistakes every night?",
       "Promise me you will never speak up in meetings again, okay?",
       "Do you even want to keep working on this team?"
     ],
@@ -7101,10 +7101,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "긍정적 피드백에서 단순히 <code>Good job!</code>이라고만 말하는 것보다 <strong>SBI 모델로 구체적 칭찬</strong>을 하는 것이 훨씬 효과적인 이유는?",
     "choices": [
-      "상대방이 정확히 어떤 행동이 어떤 긍정적 영향을 만들었는지 인지하여 그 강점을 반복·확장할 수 있기 때문이다",
-      "글로벌 실무 기준으로 문장이 길어져서 1:1 면담 시간을 1시간 이상 채울 수 있기 때문이다 (해외 협업 시 표준)",
-      "칭찬 뒤에 반드시 나쁜 소식을 숨기기 쉽기 때문이다",
-      "영문법상 Good job은 비즈니스에서 금지된 속어이기 때문이다"
+      "어떤 행동이 어떤 긍정적 영향을 냈는지 구체적으로 인지해 강점을 반복할 수 있기 때문이다",
+      "설명 문장이 충분히 길어져서 1:1 정기 면담 시간을 한 시간 이상 알차게 채울 수 있기 때문이다",
+      "앞부분에 형식적인 칭찬을 깔아 두어야 뒤에 나올 부정적 소식을 자연스럽게 숨기기 쉽기 때문이다",
+      "영미권 비즈니스 매너 규정상 Good job은 공식 석상에서 금지된 비격식 속어에 해당하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "구체적 행동과 영향을 짚어 주는 칭찬(Recognition)은 동기의 질을 높이고 좋은 행동의 재현율을 높입니다!",
@@ -7114,10 +7114,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "1:1 면담에서 <code>I wanted to check in on something I've noticed.</code>라는 도입 문장의 효과는?",
     "choices": [
-      "훈계나 심문처럼 들리지 않고 '내가 관찰한 부분에 대해 함께 점검·대화하자'는 부드러운 분위기를 만든다",
-      "상대방에게 징계 절차가 공식 시작되었음을 통보한다",
-      "호텔 체크인 시간을 확인해 달라는 요청을 전달한다",
-      "면담을 1분 만에 끝내겠다는 신호를 보낸다"
+      "훈계 대신 내가 관찰한 부분을 함께 점검하고 대화하자는 부드러운 분위기를 만든다",
+      "상대방에게 인사위원회 차원의 공식 징계 절차가 개시되었음을 엄중히 통보한다",
+      "해외 출장지 호텔의 공식 체크인 가능 시간을 사전에 확인해 달라는 요청을 전달한다",
+      "바쁜 일정을 이유로 예정된 1:1 면담을 1분 안에 신속히 끝내겠다는 신호를 보낸다"
     ],
     "answer": 0,
     "okMsg": "check in on ~는 상대의 상태나 이슈를 배려하며 점검·대화하자는 부드러운 리더십 표현입니다!",
@@ -7140,10 +7140,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 상",
     "stemHtml": "피드백을 줄 때 흔히 말하는 <strong>“칭찬-비판-칭찬 샌드위치 화법”</strong>보다 <strong>담백한 SBI 모델</strong>이 글로벌 실무에서 더 선호되는 이유는?",
     "choices": [
-      "샌드위치 화법은 앞의 칭찬을 '곧 올 비판을 위한 가식적 포장'으로 느끼게 만들어 진정성과 핵심 메시지를 흐리기 때문이다",
-      "샌드위치 화법은 영어 문법적으로 과거 시제와 함께 쓸 수 없기 때문이다",
-      "공식 비즈니스 상황에서 SBI 모델은 칭찬을 아예 금지하고 오직 비판만 하도록 규정하기 때문이다 — 서면 확인 절차 포함",
-      "SBI 모델은 이메일로만 보낼 수 있고 대면 회의에서는 쓰지 않기 때문이다"
+      "샌드위치 화법은 앞의 칭찬을 비판을 위한 가식적 포장으로 느끼게 해 진정성을 흐리기 때문이다",
+      "샌드위치 화법은 영어 문법 구조상 과거 시제로 발생한 사건을 설명할 때 함께 쓸 수 없기 때문이다",
+      "SBI 모델은 긍정적 칭찬을 아예 금지하고 오직 객관적 오류와 비판만 전달하도록 규정하기 때문이다",
+      "SBI 모델은 비동기 이메일로만 전달해야 하며 대면 회의나 화상 1:1 면담에서는 쓰지 않기 때문이다"
     ],
     "answer": 0,
     "okMsg": "인위적 샌드위치 포장 대신, 긍정 SBI와 개선 SBI를 각각 솔직하고 객관적으로 분리해 전하는 것이 신뢰를 높입니다!",
@@ -7153,10 +7153,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>SBI Model</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "범위-예산-일정 공식",
-      "연봉-보너스-승진 공식",
-      "제목-본문-서명 공식",
-      "상황(Situation)-행동(Behavior)-영향(Impact) 피드백 공식"
+      "프로젝트 범위(Scope)·예산(Budget)·일정(Schedule) 관리 공식",
+      "임직원 기본 연봉(Salary)·보너스(Bonus)·승진 산정 공식",
+      "비즈니스 이메일 제목(Subject)·본문(Body)·서명 작성 공식",
+      "상황(Situation)·행동(Behavior)·영향(Impact) 피드백 공식"
     ],
     "answer": 3,
     "okMsg": "SBI Model = 상황(Situation)-행동(Behavior)-영향(Impact) 피드백 공식!",
@@ -7166,9 +7166,9 @@ window.QUIZ_POOL = [
     "source": "EP.19 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Behavior (in SBI)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "공식 비즈니스 상황에서 동료들의 뒷담화를 전달 — 공식 합의 문서 적용",
-      "미래 목표만 막연히 언급",
-      "상대 성격을 '예민하다'고 평가",
+      "면담 자리에서 다른 동료들의 사적인 뒷담화를 대신 전달",
+      "구체적 사실 없이 막연한 미래 목표와 희망 사항만 언급",
+      "상대방의 성격을 예민하거나 고집스럽다고 주관적으로 평가",
       "성격 단정 대신 눈에 보인 구체적 사실·행동만 서술"
     ],
     "answer": 3,
@@ -7180,9 +7180,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>upward feedback</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "팀원이 리더나 매니저에게 건네는 건설적 상향 피드백",
-      "외부 감사 지적 사항",
-      "상사가 일방적으로 내리는 지시 — 서면 확인 절차 포함",
-      "고객사의 공식 클레임"
+      "외부 회계·보안 감사 기관이 공식 통보한 지적 사항",
+      "의견 수렴 없이 상사가 하급자에게 내리는 일방적 지시",
+      "제품 결함이나 납기 지연에 대한 고객사의 공식 클레임"
     ],
     "answer": 0,
     "okMsg": "upward feedback = 팀원이 리더나 매니저에게 건네는 건설적 상향 피드백!",
@@ -7192,7 +7192,7 @@ window.QUIZ_POOL = [
     "source": "EP.19 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>bounce back</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 일정을 연기하다 (글로벌 실무 기준)",
+      "일정을 연기하다",
       "실패나 위기에서 빠르게 회복하고 반등하다",
       "프로젝트를 포기하다",
       "이메일이 반송되다"
@@ -7205,9 +7205,9 @@ window.QUIZ_POOL = [
     "source": "EP.19 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>check in on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 징계 절차를 개시하다 — 공식 합의 문서 적용",
-      "계약을 종료하다",
-      "호텔 체크인을 묻다",
+      "규정 위반을 근거로 공식적인 인사 징계 절차를 개시하다",
+      "계약 기간 만료에 따라 파트너십 계약을 공식 종료하다",
+      "해외 출장 숙소의 호텔 체크인 가능 시각을 미리 묻다",
       "훈계 대신 배려하며 상대의 상태나 이슈를 점검·대화"
     ],
     "answer": 3,
@@ -7219,9 +7219,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>coaching question</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "피드백 끝에 해결책을 함께 모색하는 미래 지향 질문",
-      "공식 비즈니스 상황에서 대화를 끊는 인사 — 공식 합의 문서 적용",
-      "왜 맨날 실수하냐고 추궁하는 질문",
-      "무조건 복종을 요구하는 명령"
+      "추가 논의를 차단하고 서둘러 대화를 끊는 종료 인사",
+      "왜 매번 같은 실수를 반복하느냐고 다그치는 추궁 질문",
+      "상대방의 의견을 듣지 않고 무조건 복종을 요구하는 명령"
     ],
     "answer": 0,
     "okMsg": "coaching question = 피드백 끝에 해결책을 함께 모색하는 미래 지향 질문!",
@@ -7284,9 +7284,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>SBI Model</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Use SBI to keep feedback objective and actionable.</code></blockquote>",
     "choices": [
       "상황(Situation)-행동(Behavior)-영향(Impact) 피드백 공식",
-      "제목-본문-서명 공식",
-      "연봉-보너스-승진 공식",
-      "범위-예산-일정 공식"
+      "이메일의 제목과 본문과 맺음말 서명을 표준화하는 작성 공식",
+      "연말 고과에서 연봉과 보너스와 승진 대상을 결정하는 평가 공식",
+      "계약 협상에서 범위와 예산과 납기 일정을 조율하는 트레이드오프 공식"
     ],
     "answer": 0,
     "okMsg": "예문 속 SBI Model은(는) '상황(Situation)-행동(Behavior)-영향(Impact) 피드백 공식'이라는 실무 의도를 정확히 전달합니다!",
@@ -7296,10 +7296,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Behavior (in SBI)</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I saw your commits coming in at 3 AM without handoff.</code></blockquote>",
     "choices": [
-      "상대 성격을 '예민하다'고 평가 (글로벌 실무 기준)",
+      "상대방의 개인적 성격을 예민하거나 고집 세다고 단정 평가",
       "성격 단정 대신 눈에 보인 구체적 사실·행동만 서술",
-      "미래 목표만 막연히 언급",
-      "동료들의 뒷담화를 전달"
+      "과거 사례 없이 앞으로 잘하자는 미래 목표만 막연히 언급",
+      "객관적 근거 없이 주변 동료들의 사적인 뒷담화를 전달"
     ],
     "answer": 1,
     "okMsg": "예문 속 Behavior (in SBI)은(는) '성격 단정 대신 눈에 보인 구체적 사실·행동만 서술'이라는 실무 의도를 정확히 전달합니다!",
@@ -7309,10 +7309,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>upward feedback</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Can I share some quick upward feedback using SBI?</code></blockquote>",
     "choices": [
-      "외부 감사 지적 사항",
+      "외부 전문 감사 기관이 정기 점검 후 통보한 지적 사항",
       "팀원이 리더나 매니저에게 건네는 건설적 상향 피드백",
-      "상사가 일방적으로 내리는 지시",
-      "고객사의 공식 클레임"
+      "팀원 동의 없이 상사가 일방적으로 내리는 하향 업무 지시",
+      "품질 기준 미달을 이유로 접수된 고객사의 공식 클레임"
     ],
     "answer": 1,
     "okMsg": "예문 속 upward feedback은(는) '팀원이 리더나 매니저에게 건네는 건설적 상향 피드백'이라는 실무 의도를 정확히 전달합니다!",
@@ -7439,10 +7439,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "마커스 린 위원장이 도윤의 보고를 칭찬하며 말한 <code>No fluff!</code>의 정확한 의미는?",
     "choices": [
-      "군더더기나 불필요한 미사여구 없이 핵심만 깔끔하게 담겼다",
-      "발표 자료의 글꼴 크기가 너무 작아서 읽기 어렵다",
-      "근거 숫자가 하나도 없이 감정적인 호소만 가득하다 (글로벌 협업 원칙)",
-      "보고 시간이 예정보다 30분 이상 초과되었다"
+      "군더더기나 미사여구 없이 핵심만 깔끔하게 담겼다",
+      "발표 자료의 본문 글꼴 크기가 너무 작아 읽기 어렵다",
+      "객관적 근거 숫자 없이 감정적인 호소만 길게 가득하다",
+      "전체 보고 시간이 당초 예정보다 30분 이상 초과되었다"
     ],
     "answer": 0,
     "okMsg": "fluff는 솜털·헛바람처럼 속이 빈 장식을 뜻하며, No fluff는 '군더더기 없는 알짜 보고'라는 최고의 칭찬입니다!",
@@ -7491,10 +7491,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 중",
     "stemHtml": "채린의 발언 <code>we heard NordicSignal may table a last-minute price match tomorrow</code>에서 영국/비즈니스 문맥 동사 <code>table</code>의 의미는?",
     "choices": [
-      "협상 테이블 위에 안건·제안을 공식적으로 올려놓다(제시하다)",
-      "해외 파트너 협업 시 회의실 탁자를 창고로 치워 버리다 — 공식 합의 문서 적용",
-      "경쟁사와 점심 식사를 함께 예약하다",
-      "가격표를 엑셀 파일에서 삭제하다"
+      "협상 테이블 위에 안건·제안을 공식 제시하다",
+      "회의 시작 전 회의실 탁자를 창고로 치워 버리다",
+      "경쟁사 실무진과 점심 식사 자리를 함께 예약하다",
+      "기존 단가 가격표를 엑셀 견적 파일에서 삭제하다"
     ],
     "answer": 0,
     "okMsg": "영국식·국제 비즈니스에서 table a proposal은 '제안을 공식 상정·제시하다'라는 뜻입니다! (참고: 미국식 회의에서는 '안건을 보류하다'로 정반대 의미로도 쓰여 주의해야 합니다!)",
@@ -7504,10 +7504,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 중",
     "stemHtml": "5분짜리 임원 브리핑에서 <strong>시간순 스토리텔링(서울→싱가포르→런던→SF)</strong>을 피해야 하는 가장 큰 이유는?",
     "choices": [
-      "결론이 나오기도 전에 시간이 끝나거나 임원의 집중력이 떨어져 핵심 승인(The Ask)을 놓치기 때문이다",
-      "시간순으로 말하면 영어 과거 시제를 쓸 수 없기 때문이다",
-      "임원들은 지리적 도시 이름을 듣는 것을 법적으로 금지하기 때문이다",
-      "공식 비즈니스 상황에서 시간순 보고는 반드시 100장 이상의 슬라이드가 필요하기 때문이다 — 서면 확인 절차 포함"
+      "결론이 나오기 전에 시간이 끝나거나 집중력이 떨어져 핵심 승인을 놓치기 때문이다",
+      "사건을 시간순으로 나열해 설명하면 영어 과거 시제 문법을 정확히 쓸 수 없기 때문이다",
+      "임원 이사회 규정상 보고 자료에 지리적 도시 이름을 언급하는 것이 금지되기 때문이다",
+      "시간순 스토리텔링 보고는 형식상 반드시 100장 이상의 상세 슬라이드가 필요하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "임원은 '그래서 결론이 뭐고 내가 무엇을 승인해야 하는지'를 가장 먼저 알고 싶어 합니다!",
@@ -7517,10 +7517,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 상",
     "stemHtml": "마커스 린 위원장이 <code>make sure UK legal and US engineering are speaking the exact same language before tomorrow's room</code>라고 조언한 비유적 의미는?",
     "choices": [
-      "영국 팀과 미국 팀이 같은 영어를 쓰더라도 문화·화법·용어 해석의 오해 없이 완전히 같은 뜻으로 정렬되게 하라",
-      "미국 팀에게 영국식 억양 발음 연습을 시켜서 발표하게 하라",
-      "내일 이사회에서 한국어와 영어를 동시에 통역 없이 사용하라",
-      "영국 법무팀과 미국 엔지니어링 팀을 서로 다른 방에 격리시켜라"
+      "영국 팀과 미국 팀이 문화·화법·용어 오해 없이 완전히 같은 뜻으로 정렬되게 하라",
+      "미국 엔지니어링 팀에게 영국식 억양과 발음 연습을 집중적으로 시켜서 발표하게 하라",
+      "내일 최종 이사회에서는 별도 통역 없이 한국어와 영어를 동시에 섞어 사용하게 하라",
+      "이견 충돌을 막기 위해 영국 법무팀과 미국 엔지니어링 팀을 다른 방에 격리시켜라"
     ],
     "answer": 0,
     "okMsg": "speak the same language는 비유적으로 '서로의 표현·관점·기준을 오해 없이 완전히 일치시키다'라는 뜻입니다!",
@@ -7544,9 +7544,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>BLUF</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "결론부터 맨 앞 첫 문장에 박는 두괄식 임원 보고 원칙",
-      "배경부터 끝까지 설명하는 미괄식",
-      "공식 비즈니스 상황에서 계약서 표준 상용구 — 공식 합의 문서 적용",
-      "임시 일정 가예약"
+      "긴 배경 설명을 먼저 늘어놓고 결론을 끝에 두는 미괄식",
+      "여러 계약서에 관행적으로 복사해 넣는 표준 상용구 문구",
+      "최종 확정 전 회의 일정을 임시로 잡아 두는 일정 가예약"
     ],
     "answer": 0,
     "okMsg": "BLUF = 결론부터 맨 앞 첫 문장에 박는 두괄식 임원 보고 원칙!",
@@ -7557,9 +7557,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>No fluff</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "군더더기나 미사여구 없이 핵심만 담긴 알짜 보고",
-      "글꼴이 흐린 문서",
-      "근거 숫자가 빠진 보고",
-      "실제 업무 문서에서 시간을 초과한 발표 — 서면 확인 절차 포함"
+      "인쇄 해상도가 낮아 글꼴이 흐리게 번져 보이는 문서",
+      "데이터 검증과 근거 숫자가 통째로 빠진 부실한 보고",
+      "할당된 브리핑 시간을 훌쩍 초과해 길게 늘어지는 발표"
     ],
     "answer": 0,
     "okMsg": "No fluff = 군더더기나 미사여구 없이 핵심만 담긴 알짜 보고!",
@@ -7569,10 +7569,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>The Ask</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "배경 설명 문단",
-      "실제 업무 문서에서 청중의 자유 질문 시간 (글로벌 실무 기준)",
+      "프로젝트 추진 배경과 연혁을 길게 풀어쓴 설명 문단",
+      "본 발표가 끝난 뒤 이어지는 청중의 자유 질문 시간",
       "보고를 듣는 의사결정권자에게 원하는 구체적 승인 요청",
-      "상대의 개인 정보 질문"
+      "면담 중 상대방의 개인적 이력이나 사생활을 묻는 질문"
     ],
     "answer": 2,
     "okMsg": "The Ask = 보고를 듣는 의사결정권자에게 원하는 구체적 승인 요청!",
@@ -7583,9 +7583,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>One-Pager</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "핵심 결론·근거·리스크를 1장에 압축한 임원 요약서",
-      "회의 녹취록 전문",
-      "공식 비즈니스 상황에서 영문 이력서 표지 — 공식 합의 문서 적용",
-      "50페이지 상세 기술 명세서"
+      "회의 중 발언을 빠짐없이 받아 적은 전체 회의 녹취록",
+      "해외 채용 지원 시 맨 앞장에 첨부하는 영문 이력서 표지",
+      "하드웨어 설계 규격을 모두 담은 50페이지 상세 명세서"
     ],
     "answer": 0,
     "okMsg": "One-Pager = 핵심 결론·근거·리스크를 1장에 압축한 임원 요약서!",
@@ -7595,9 +7595,9 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>transparent risk</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "리스크가 전혀 없다고 장담하기",
-      "문제를 사후에 숨기기",
-      "실제 업무 문서에서 경쟁사를 비방하기 — 공식 합의 문서 적용",
+      "어떤 문제도 없을 것이라며 리스크가 없다고 장담하기",
+      "발생한 결함이나 지연 요소를 사후에 조용히 숨기기",
+      "입찰 경쟁에서 유리해지기 위해 경쟁사를 근거 없이 비방하기",
       "리스크를 숨기지 않고 대응책과 함께 먼저 투명히 공유"
     ],
     "answer": 3,
@@ -7608,9 +7608,9 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>speak the same language</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 번역기만 사용하다 (해외 협업 시 표준)",
-      "서면 보고를 금지하다",
-      "모두 영국 억양으로 말하다",
+      "직접 소통 대신 기계 번역기 결과물만 복사해 사용하다",
+      "모든 업무 소통에서 이메일이나 서면 보고를 전면 금지하다",
+      "회의 참석자 전원이 통일된 영국식 억양으로만 발음하다",
       "서로의 용어·관점·문화 기준을 오해 없이 일치시키다"
     ],
     "answer": 3,
@@ -7674,9 +7674,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>BLUF</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Bottom line up front: we are ready for sign-off at $13.6M.</code></blockquote>",
     "choices": [
       "결론부터 맨 앞 첫 문장에 박는 두괄식 임원 보고 원칙",
-      "배경부터 끝까지 설명하는 미괄식",
-      "계약서 표준 상용구",
-      "해외 파트너 협업 시 임시 일정 가예약 (글로벌 실무 기준)"
+      "배경과 경과를 끝까지 설명한 뒤 결론을 내는 미괄식 보고",
+      "표준 양식에서 그대로 복사해 붙여 넣는 계약서 상용구 문구",
+      "확정 전 캘린더에 우선 자리를 잡아 두는 임시 일정 가예약"
     ],
     "answer": 0,
     "okMsg": "예문 속 BLUF은(는) '결론부터 맨 앞 첫 문장에 박는 두괄식 임원 보고 원칙'이라는 실무 의도를 정확히 전달합니다!",
@@ -7816,10 +7816,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "글로벌 커뮤니케이션에서 <strong>저맥락 문화(Low-Context)</strong>의 특징으로 알맞은 것은?",
     "choices": [
-      "숨은 행간보다 말과 글에 명시된 내용을 직설적이고 분명하게 전달한다",
-      "모든 반대 의사를 반드시 침묵과 간접 암시로만 표현한다",
-      "이메일에서 결론을 숨기고 끝까지 배경 이야기만 적는다",
-      "상대방의 의도를 항상 정반대로 해석하는 것이 원칙이다 — 서면 확인 포함"
+      "숨은 행간보다 말과 글에 명시된 내용을 직설적으로 전달한다",
+      "모든 반대나 우려 의사를 반드시 침묵과 간접 암시로만 표현한다",
+      "업무 이메일에서 핵심 결론을 숨기고 끝까지 배경 이야기만 적는다",
+      "상대방이 말한 의도를 항상 문맥과 정반대로 해석하는 것이 원칙이다"
     ],
     "answer": 0,
     "okMsg": "저맥락 문화(미국·독일 등)는 명시적·직설적 소통을, 고맥락 문화(한국·일본·영국 공식)는 맥락과 완곡한 뉘앙스를 중시합니다!",
@@ -7829,10 +7829,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "영국식 회의에서 <code>Perhaps we could consider a tiny tweak to Section 2.</code>라고 말했을 때, 실무자가 취해야 할 가장 현명한 행동은?",
     "choices": [
-      "단순 참고 의견으로 여기고 2절을 전혀 고치지 않고 넘어간다",
-      "실제로는 중요한 수정 요청일 가능성이 높으므로 구체적으로 어떤 부분을 고쳐야 하는지 확인한다",
-      "2절을 포함한 전체 문서를 예고 없이 삭제해 버린다",
-      "글로벌 실무 기준으로 상대방이 칭찬한 것이므로 감사 인사만 하고 회의를 끝낸다 — 서면 확인 절차 포함"
+      "단순 참고 수준의 가벼운 의견으로 여기고 2절을 전혀 고치지 않고 넘어간다",
+      "중요한 수정 요청일 가능성이 높으므로 구체적으로 고칠 부분을 바로 확인한다",
+      "논란의 여지를 없애기 위해 2절을 포함한 전체 문서를 예고 없이 삭제해 버린다",
+      "상대방이 발표 내용을 정중히 칭찬한 것이므로 감사 인사만 전하고 회의를 끝낸다"
     ],
     "answer": 1,
     "okMsg": "영국식 'perhaps we could consider a tiny tweak'는 정중하게 포장된 강력한 수정 요청인 경우가 많습니다!",
@@ -7843,9 +7843,9 @@ window.QUIZ_POOL = [
     "stemHtml": "공식 비즈니스 대화에서 <code>With the greatest respect, ...</code>로 문장을 시작할 때 뒤따라올 가능성이 가장 높은 내용은?",
     "choices": [
       "상대방 의견에 대한 정중한 반박이나 강한 이견",
-      "상대방 의견에 대한 무조건적인 100% 찬성",
-      "점심 식사 메뉴 추천과 날씨 이야기 — 서면 확인 포함",
-      "회사 창립 기념일 휴무 안내"
+      "상대방 의견에 대한 이견 없는 무조건적인 100% 찬성",
+      "회의 후 점심 식사 메뉴 추천과 가벼운 날씨 이야기",
+      "다가오는 회사 창립 기념일 공식 휴무 일정 안내"
     ],
     "answer": 0,
     "okMsg": "With the greatest respect(최고의 존경을 담아 말씀드리지만)는 격식 있게 강한 반론을 꺼낼 때 쓰는 신호탄입니다!",
@@ -7868,10 +7868,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "다음 영국식 완곡 표현과 그 실제 속뜻이 <strong>올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. I hear what you say. &nbsp; ㄴ. Quite interesting. &nbsp; ㄷ. This deck is genuinely rock-solid.</blockquote>",
     "choices": [
-      "ㄱ-동의하지 않으며 논쟁을 접고 싶다 / ㄴ-글쎄요, 의문이 든다 / ㄷ-진심으로 탄탄하고 완성도가 높다",
-      "ㄱ-100% 찬성한다 / ㄴ-최고의 걸작이다 / ㄷ-전면 폐기해야 한다",
-      "ㄱ-소리가 안 들린다 / ㄴ-매우 재미있는 농담이다 / ㄷ-바위처럼 무겁고 지루하다",
-      "글로벌 실무 기준으로 ㄱ-동의하지 않는다 / ㄴ-진심으로 탄탄하다 / ㄷ-의문이 든다 (글로벌 실무 기준)"
+      "ㄱ-동의하지 않으며 논쟁을 접고 싶다 / ㄴ-글쎄요, 의문이 든다 / ㄷ-진심으로 완성도가 높다",
+      "ㄱ-제안에 100% 찬성한다 / ㄴ-최고의 걸작이라 감탄했다 / ㄷ-기획안을 전면 폐기해야 한다",
+      "ㄱ-마이크 소리가 안 들린다 / ㄴ-매우 재미있는 농담이다 / ㄷ-내용이 바위처럼 무겁고 지루하다",
+      "ㄱ-상대 의견에 동의하지 않는다 / ㄴ-진심으로 탄탄한 안이다 / ㄷ-실현 가능성에 의문이 든다"
     ],
     "answer": 0,
     "okMsg": "I hear what you say(동의 않음) · Quite interesting(의문) · genuinely rock-solid(진짜 탄탄함)!",
@@ -7881,10 +7881,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "미국 실리콘밸리 파트너가 미팅 말미에 <code>Awesome, let's definitely grab coffee sometime!</code>이라고 말했을 때의 문화적 해석으로 가장 적절한 것은?",
     "choices": [
-      "당장 오늘 오후 3시에 카페 예약을 확정하자는 구속력 있는 약속이다",
-      "친근하고 긍정적인 인사말인 경우가 많으며, 실제 미팅이 필요하면 구체적 시간 슬롯으로 별도 캘린더 초대를 보내야 한다",
-      "다시는 연락하지 말라는 정중한 거절 선언이다",
-      "커피 값을 반드시 상대방이 계산해야 한다는 계약 조항이다"
+      "당장 오늘 오후 3시에 카페 예약을 확정하자는 구속력 있는 공식 약속이다",
+      "친근한 인사말인 경우가 많으므로 실제 미팅이 필요하면 구체적 시간으로 초대해야 한다",
+      "앞으로는 다시 연락하지 말아 달라는 실리콘밸리식 정중한 거절 선언이다",
+      "향후 미팅에서 발생하는 커피 값을 반드시 상대방이 계산해야 한다는 계약 조항이다"
     ],
     "answer": 1,
     "okMsg": "미국식 'Awesome! / Let's grab coffee sometime!'은 따뜻한 호감 인사인 경우가 많아, 실제 미팅은 구체적 캘린더 초대로 확정해야 합니다!",
@@ -7907,10 +7907,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "고맥락·저맥락 문화가 섞인 다국적 프로젝트에서 <strong>서면 후속 확인(Written Alignment)</strong>이 특히 필수적인 이유는?",
     "choices": [
-      "구두 대화에서 완곡어·과장 표현으로 생길 수 있는 해석의 간극을 객관적 문장과 합의된 용어로 좁힐 수 있기 때문이다",
-      "다국적 팀은 법적으로 구두 대화가 금지되어 있기 때문이다",
-      "서면으로 쓰면 영어를 전혀 모르는 사람도 자동으로 이해하기 때문이다",
-      "고맥락 문화권 사람들은 이메일을 절대 읽지 않기 때문이다"
+      "구두 대화의 완곡어·과장 표현으로 생기는 해석 간극을 객관적 문장으로 좁히기 때문이다",
+      "다국적 프로젝트 팀은 현지 노동법상 회의 중 구두 대화가 원칙적으로 금지되어 있기 때문이다",
+      "모든 합의 사항을 영문 서면으로 적어 두면 영어를 전혀 모르는 사람도 자동 이해하기 때문이다",
+      "고맥락 문화권의 실무자들은 업무 이메일을 거의 읽지 않고 메신저만 확인하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "문화권마다 말의 온도·완곡도가 다르므로, 구체적 문장과 Action Item으로 서면 정렬해야 오해를 원천 차단할 수 있습니다!",
@@ -7920,10 +7920,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "점심 미팅에서 <code>zero-trust autonomous city control</code> 대신 <code>Deterministic Guardrail + Cloud-Backed Resilience</code>로 슬라이드 문구를 바꾼 결정이 의미하는 바는?",
     "choices": [
-      "과장된 마케팅 문구로 인한 법적·안전 리스크를 제거하고, 영국 안전 기준과 미국 클라우드 기술력을 모두 정확히 반영하는 공통 언어를 만들었다",
-      "미국 클라우드 팀의 기술을 발표에서 완전히 빼고 영국 내용만 넣었다",
-      "전문 용어를 일부러 어렵게 만들어 이사회 위원들이 질문하지 못하게 했다",
-      "클라우드 연동을 포기하고 기존 정적 테이블로 돌아가기로 결정했다"
+      "과장된 마케팅 문구의 법적·안전 리스크를 줄이고 영국 안전 기준과 미국 기술력을 정확히 반영했다",
+      "미국 클라우드 팀의 핵심 기술 내용을 발표 자료에서 완전히 빼고 영국 측 내용만 반영했다",
+      "일부러 난해한 전문 용어를 배치해 이사회 위원들이 날카로운 질문을 던지지 못하게 막았다",
+      "실시간 클라우드 연동을 포기하고 기존의 고정된 정적 신호 테이블 방식으로 돌아가기로 했다"
     ],
     "answer": 0,
     "okMsg": "양쪽 문화와 이해관계(안전·법규 + 클라우드 확장성)가 모두 동의할 수 있는 정확한 공통 언어를 찾아낸 것입니다!",
@@ -7933,9 +7933,9 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Low-Context Culture</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "행간과 침묵으로만 소통하는 문화",
-      "서면 계약을 금지하는 문화",
-      "해외 파트너 협업 시 질문을 피하는 문화 (글로벌 실무 기준)",
+      "직접 표현을 피하고 행간과 침묵으로만 소통하는 문화",
+      "구두 신뢰를 중시해 서면 계약 작성을 금지하는 문화",
+      "회의 중 공개적으로 질문을 던지는 일을 피하는 문화",
       "말한 글자 그대로 직설적·명시적으로 소통하는 문화"
     ],
     "answer": 3,
@@ -7946,10 +7946,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>High-Context Culture</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "숫자만 말하는 문화",
-      "글로벌 실무 기준으로 인사말을 생략하는 문화 — 공식 합의 문서 적용",
-      "모든 비판을 직설로만 말하는 문화",
-      "직접 충돌을 피하고 행간·완곡어 속에 의도를 담는 문화"
+      "감정이나 맥락 없이 오직 정량 숫자만 말하는 문화",
+      "시간 절약을 위해 모든 인사말을 생략하는 문화",
+      "상대방에 대한 모든 비판을 직설로만 말하는 문화",
+      "직접 충돌을 피하고 행간·완곡어에 의도를 담는 문화"
     ],
     "answer": 3,
     "okMsg": "High-Context Culture = 직접 충돌을 피하고 행간·완곡어 속에 의도를 담는 문화!",
@@ -7959,10 +7959,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>a very brave proposal</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "당장 승인할 완벽한 제안",
-      "해외 파트너 협업 시 비용이 매우 저렴한 제안 (해외 협업 시 표준)",
-      "영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안'",
-      "디자인이 세련된 제안"
+      "별도 검토 없이 당장 승인할 만큼 완벽한 제안",
+      "타사 대비 도입 비용이 매우 저렴하게 책정된 제안",
+      "영국식 완곡 화법으로 리스크가 너무 큰 무모한 제안",
+      "시각 자료와 레이아웃 디자인이 세련되게 정리된 제안"
     ],
     "answer": 2,
     "okMsg": "a very brave proposal = 영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안'!",
@@ -7972,10 +7972,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>a tiny tweak</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의 종료 신호",
-      "해외 파트너 협업 시 안 고쳐도 되는 사소한 오타 (글로벌 실무 기준)",
-      "영국식 완곡 화법으로 '반드시 고쳐야 할 중요 수정 요청'",
-      "문서 전체 승인 도장"
+      "모든 안건을 마무리하며 건네는 공식 회의 종료 신호",
+      "내용에 영향이 없어 안 고쳐도 되는 사소한 맞춤법 오타",
+      "영국식 완곡 화법으로 반드시 고쳐야 할 중요 수정 요청",
+      "법무팀 검토를 마치고 찍어 주는 문서 전체 승인 도장"
     ],
     "answer": 2,
     "okMsg": "a tiny tweak = 영국식 완곡 화법으로 '반드시 고쳐야 할 중요 수정 요청'!",
@@ -7988,7 +7988,7 @@ window.QUIZ_POOL = [
       "감사를 전하는 맺음말",
       "공손한 쿠션 뒤에 강한 반론·이견을 꺼내는 신호",
       "건배사 시작 멘트",
-      "무조건 100% 동의한다는 표현 — 공식 합의 문서 적용"
+      "무조건 100% 동의한다는 표현"
     ],
     "answer": 1,
     "okMsg": "With the greatest respect = 공손한 쿠션 뒤에 강한 반론·이견을 꺼내는 신호!",
@@ -7999,9 +7999,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Guilty as charged</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상대가 내 습관이나 의도를 정확히 짚었을 때 유쾌히 인정",
-      "추가 요금을 청구하는 말",
-      "협상을 거절하는 말",
-      "공식 비즈니스 상황에서 법적으로 무죄를 주장하는 말 — 서면 확인 절차 포함"
+      "계약 외 작업에 대해 추가 비용과 요금을 청구하는 말",
+      "조건이 맞지 않아 진행 중인 협상을 단호히 거절하는 말",
+      "법적 책임이 전혀 없다며 자신의 무죄를 강력히 주장하는 말"
     ],
     "answer": 0,
     "okMsg": "Guilty as charged = 상대가 내 습관이나 의도를 정확히 짚었을 때 유쾌히 인정!",
@@ -8063,9 +8063,9 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Low-Context Culture</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>US Silicon Valley tends to be low-context and direct.</code></blockquote>",
     "choices": [
-      "서면 계약을 금지하는 문화",
-      "행간과 침묵으로만 소통하는 문화",
-      "해외 파트너 협업 시 질문을 피하는 문화 — 공식 합의 문서 적용",
+      "신뢰를 이유로 공식 서면 계약 작성을 금지하는 문화",
+      "겉으로 말하지 않고 행간과 침묵으로만 소통하는 문화",
+      "상대 체면을 고려해 회의 중 질문을 피하는 문화",
       "말한 글자 그대로 직설적·명시적으로 소통하는 문화"
     ],
     "answer": 3,
@@ -8076,10 +8076,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>High-Context Culture</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>British formal business often carries high-context nuance.</code></blockquote>",
     "choices": [
-      "숫자만 말하는 문화",
-      "인사말을 생략하는 문화",
-      "모든 비판을 직설로만 말하는 문화 (해외 협업 시 표준)",
-      "직접 충돌을 피하고 행간·완곡어 속에 의도를 담는 문화"
+      "배경 설명 없이 핵심 수치와 숫자만 말하는 문화",
+      "효율을 이유로 모든 의례적 인사말을 생략하는 문화",
+      "완곡어 없이 모든 비판을 직설적으로만 말하는 문화",
+      "직접 충돌을 피하고 행간·완곡어에 의도를 담는 문화"
     ],
     "answer": 3,
     "okMsg": "예문 속 High-Context Culture은(는) '직접 충돌을 피하고 행간·완곡어 속에 의도를 담는 문화'이라는 실무 의도를 정확히 전달합니다!",
@@ -8089,10 +8089,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>a very brave proposal</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>In London, 'brave proposal' means high legal risk!</code></blockquote>",
     "choices": [
-      "당장 승인할 완벽한 제안",
-      "디자인이 세련된 제안",
-      "해외 파트너 협업 시 비용이 매우 저렴한 제안 — 서면 확인 절차 포함",
-      "영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안'"
+      "추가 검증 없이 당장 승인해도 좋을 완벽한 제안",
+      "슬라이드 구성과 시각 디자인이 세련된 제안",
+      "초기 투자 비용이 매우 저렴하게 산출된 제안",
+      "영국식 완곡 화법으로 리스크가 너무 큰 무모한 제안"
     ],
     "answer": 3,
     "okMsg": "예문 속 a very brave proposal은(는) '영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안''이라는 실무 의도를 정확히 전달합니다!",
@@ -8102,10 +8102,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>a tiny tweak</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Perhaps we could consider a tiny tweak to Slide 2.</code></blockquote>",
     "choices": [
-      "안 고쳐도 되는 사소한 오타",
-      "해외 파트너 협업 시 회의 종료 신호 — 공식 합의 문서 적용",
-      "문서 전체 승인 도장",
-      "영국식 완곡 화법으로 '반드시 고쳐야 할 중요 수정 요청'"
+      "굳이 수정하지 않고 넘어가도 되는 사소한 오타",
+      "예정된 논의가 끝났음을 알리는 회의 종료 신호",
+      "최종 검토 완료 후 찍어 주는 문서 전체 승인 도장",
+      "영국식 완곡 화법으로 반드시 고쳐야 할 중요 수정 요청"
     ],
     "answer": 3,
     "okMsg": "예문 속 a tiny tweak은(는) '영국식 완곡 화법으로 '반드시 고쳐야 할 중요 수정 요청''이라는 실무 의도를 정확히 전달합니다!",
@@ -8245,10 +8245,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "마야 첸의 발표 속 <code>zero vendor lock-in</code>에서 <strong>vendor lock-in</strong>의 의미는?",
     "choices": [
-      "특정 공급업체의 독점 기술에 묶여 다른 업체로 전환하기 어려워지는 종속 현상",
-      "공급업체 직원이 회의실 문을 밖에서 잠가 버리는 보안 사고 — 서면 확인 포함",
-      "계약 기간 동안 제품 가격을 고정해 주는 할인 혜택",
-      "하드웨어 케이스에 물리적 자물쇠를 채우는 안전 조치"
+      "특정 공급업체의 독점 기술에 묶여 전환하기 어려워지는 종속 현상",
+      "공급업체 담당자가 보안 규정으로 회의실 문을 밖에서 잠그는 사고",
+      "장기 계약 기간 동안 제품 공급 단가를 고정해 주는 특별 할인 혜택",
+      "외부 무단 접근을 막기 위해 하드웨어 케이스에 자물쇠를 채우는 조치"
     ],
     "answer": 0,
     "okMsg": "vendor lock-in(공급사 종속)을 없애는 개방형 API 설계는 B2B 의사결정권자들이 매우 선호하는 강점입니다!",
@@ -8258,10 +8258,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "발표 첫 15초(<strong>Hook</strong>)에 <code>Hello, my name is Doyoon and today I will talk about smart cities.</code>보다 <code>Imagine a sudden storm hitting 120 intersections during rush hour...</code>가 훨씬 강력한 이유는?",
     "choices": [
-      "청중의 머릿속에 즉각적인 위기 장면과 숫자를 그려 넣어 발표 초반 몰입도를 단숨에 끌어올리기 때문이다",
-      "자기 이름을 절대 밝히지 않는 것이 글로벌 프레젠테이션의 규칙이기 때문이다",
-      "Imagine으로 시작하면 발표 시간을 1분 이내로 강제 단축할 수 있기 때문이다 (글로벌 협업 원칙)",
-      "청중에게 질문을 던지지 못하도록 분위기를 압도하기 때문이다"
+      "청중 머릿속에 즉각적인 위기 장면과 숫자를 그려 초반 몰입도를 끌어올리기 때문이다",
+      "발표 초반에 자기 이름을 밝히지 않는 것이 글로벌 프레젠테이션의 공식 규칙이기 때문이다",
+      "Imagine으로 문장을 시작하면 전체 발표 시간을 1분 이내로 단축할 수 있기 때문이다",
+      "청중이 중간에 까다로운 질문을 던지지 못하도록 초반 분위기를 압도하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "Hook은 청중이 스마트폰을 내려놓고 '어? 내 문제네?' 하고 귀를 기울이게 만드는 첫 15초의 갈고리입니다!",
@@ -8271,10 +8271,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "도윤이 런던 테스트베드에서 겪었던 전압 충돌 사고를 발표에서 숨기지 않고 <strong>Proof(증명)</strong> 단락에 직접 넣은 전략의 효과는?",
     "choices": [
-      "문제가 생겼을 때 숨기지 않고 4시간 만에 원인 규명과 하드웨어 안전장치를 완성하는 투명한 위기 대응력을 입증했다",
-      "글로벌 실무 기준으로 우리 팀의 기술력이 경쟁사보다 부족하다는 약점을 스스로 노출해 감점을 받았다 (해외 협업 시 표준)",
-      "런던 PM 클레어의 실수를 이사회 앞에서 공개적으로 비난했다",
-      "발표 시간이 남아서 아무 에피소드나 즉흥적으로 채워 넣었다"
+      "사고를 숨기지 않고 4시간 만에 원인 규명과 안전장치를 마친 위기 대응력을 입증했다",
+      "우리 팀의 기술력이 경쟁사보다 부족하다는 약점을 스스로 노출해 이사회 감점을 받았다",
+      "현장 검증을 총괄한 런던 PM 클레어의 관리 실수를 이사회 앞에서 공개적으로 비난했다",
+      "할당된 발표 시간이 많이 남아서 준비되지 않은 현장 에피소드를 즉흥적으로 채워 넣었다"
     ],
     "answer": 0,
     "okMsg": "완벽한 척 포장하는 것보다, 실제 위기를 투명하게 공유하고 시스템적으로 극복한 증거(50 fault-injection runs)가 훨씬 강한 신뢰를 줍니다!",
@@ -8284,8 +8284,8 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "발표에서 다음 표현들이 쓰이는 구간을 올바르게 짝지은 것은?<br><blockquote>ㄱ. Turning to commercial value, ... &nbsp; ㄴ. To summarize, ... &nbsp; ㄷ. The floor is open for your questions.</blockquote>",
     "choices": [
-      "ㄱ-주제 전환 / ㄴ-최종 요약(CTA 직전) / ㄷ-Q&A 시작",
-      "ㄱ-Q&A 시작 / ㄴ-주제 전환 / ㄷ-발표 오프닝 — 서면 확인 포함",
+      "ㄱ-주제 전환 / ㄴ-최종 요약 / ㄷ-Q&A 시작",
+      "ㄱ-Q&A 시작 / ㄴ-주제 전환 / ㄷ-발표 오프닝",
       "ㄱ-최종 요약 / ㄴ-Q&A 시작 / ㄷ-주제 전환",
       "ㄱ-발표자 교대 / ㄴ-주제 전환 / ㄷ-최종 요약"
     ],
@@ -8297,10 +8297,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 상",
     "stemHtml": "도윤이 말한 <code>the false choice between speed and safety</code>에서 <strong>false choice</strong>의 논리적 의미는?",
     "choices": [
-      "마치 속도와 안전 중 하나만 골라야 하는 것처럼 보이지만 실제로는 둘 다 잡을 수 있는 거짓 양자택일",
-      "속도와 안전 둘 다 포기해야만 한다는 비관적 결론",
-      "객관식 시험에서 오답 선지를 고르는 실수",
-      "경쟁사가 제시한 가격표가 위조되었다는 주장"
+      "속도와 안전 중 하나만 골라야 하는 것처럼 보이는 거짓 양자택일",
+      "현실적인 예산 한계 때문에 속도와 안전 두 가지 모두 포기해야만 한다는 비관적 결론",
+      "객관식 평가 시험에서 정답 대신 매력적인 오답 선택지를 잘못 고르는 단순 실수",
+      "입찰 경쟁사가 제출한 최종 견적 가격표가 임의로 위조되었다는 공식적인 이의 주장"
     ],
     "answer": 0,
     "okMsg": "false choice(거짓 양자택일)는 'A냐 B냐 중 하나를 포기해야 한다'는 고정관념을 깨고 혁신 해법을 제시할 때 쓰는 고급 설득 표현입니다!",
@@ -8323,10 +8323,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>The floor is yours</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "발표를 중단시키는 표현",
+      "할당된 시간 초과를 이유로 현재 발표를 중단시키는 표현",
       "진행자가 발표자에게 발언권을 공식적으로 넘기는 표현",
-      "회의를 즉시 종료하는 표현",
-      "글로벌 실무 기준으로 질문을 금지하는 표현 (글로벌 실무 기준)"
+      "모든 안건이 끝났으니 정기 회의를 즉시 종료하자는 표현",
+      "발표가 진행되는 도중 청중의 돌발 질문을 금지하는 표현"
     ],
     "answer": 1,
     "okMsg": "The floor is yours = 진행자가 발표자에게 발언권을 공식적으로 넘기는 표현!",
@@ -8336,9 +8336,9 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Hook (in presentation)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "참고 문헌 목록",
-      "회사 연혁 나열 슬라이드",
-      "공식 비즈니스 상황에서 발표 끝의 감사 인사 (해외 협업 시 표준)",
+      "발표 자료 맨 마지막에 붙이는 참고 문헌 목록",
+      "창립 이래 주요 실적을 정리한 회사 연혁 슬라이드",
+      "모든 발표를 마친 뒤 청중에게 건네는 감사 인사",
       "첫 15초에 청중의 시선을 확 잡는 강렬한 도입부"
     ],
     "answer": 3,
@@ -8349,9 +8349,9 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Signposting</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의실 출구 안내판",
-      "차트 범례 색상",
-      "해외 파트너 협업 시 계약서 서명란 (글로벌 실무 기준)",
+      "화재 등 비상 시 이동 동선을 표시한 회의실 출구 안내판",
+      "통계 데이터 그래프의 각 항목을 구분하는 차트 범례 색상",
+      "합의를 마친 양측 대표자가 최종 서명하는 계약서 하단 서명란",
       "청중이 발표 흐름을 놓치지 않게 돕는 전환 이정표 표현"
     ],
     "answer": 3,
@@ -8362,10 +8362,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>hand it over to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 업무를 영구 떠넘기다 (글로벌 실무 기준)",
-      "자료를 폐기하다",
+      "본인이 맡은 업무 책임을 타 부서에 영구히 떠넘기다",
+      "보안 규정에 따라 검토가 끝난 발표 자료를 폐기하다",
       "공동 발표에서 다음 동료에게 순서를 매끄럽게 넘기기",
-      "발표를 취소하다"
+      "예상치 못한 기술 오류로 예정된 발표를 전면 취소하다"
     ],
     "answer": 2,
     "okMsg": "hand it over to = 공동 발표에서 다음 동료에게 순서를 매끄럽게 넘기기!",
@@ -8375,10 +8375,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>false choice</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제로는 둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립",
-      "글로벌 실무 기준으로 불법적인 가격 담합 — 공식 합의 문서 적용",
-      "객관식 문제의 오답",
-      "계약 해지 선택지"
+      "둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립",
+      "입찰 공정성을 해치는 경쟁사 간의 불법적 가격 담합",
+      "평가 문항에서 정답을 제외한 나머지 오답 선택지",
+      "일방적 사유로 파트너십을 끝내는 계약 해지 선택지"
     ],
     "answer": 0,
     "okMsg": "false choice = 실제로는 둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립!",
@@ -8388,9 +8388,9 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>vendor lock-in</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "장기 할인 계약 혜택",
-      "공급사 우선 승인",
-      "실제 업무 문서에서 보안 잠금 장치 — 서면 확인 절차 포함",
+      "다년 약정 계약을 체결할 때 제공되는 장기 할인 계약 혜택",
+      "까다로운 심사 절차를 생략해 주는 공급사 우선 승인 권한",
+      "고가의 장비 도난을 방지하기 위해 채우는 물리적 잠금 장치",
       "특정 공급사 독점 기술에 묶여 전환이 어려워지는 종속"
     ],
     "answer": 3,
@@ -8453,10 +8453,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>The floor is yours</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Doyoon, the floor is yours.</code></blockquote>",
     "choices": [
-      "실제 업무 문서에서 회의를 즉시 종료하는 표현 (해외 협업 시 표준)",
+      "모든 안건 논의를 마치고 정기 회의를 즉시 종료하는 표현",
       "진행자가 발표자에게 발언권을 공식적으로 넘기는 표현",
-      "발표를 중단시키는 표현",
-      "질문을 금지하는 표현"
+      "할당된 발언 시간 초과를 이유로 발표를 중단시키는 표현",
+      "핵심 발표가 끝날 때까지 청중의 개입과 질문을 금지하는 표현"
     ],
     "answer": 1,
     "okMsg": "예문 속 The floor is yours은(는) '진행자가 발표자에게 발언권을 공식적으로 넘기는 표현'이라는 실무 의도를 정확히 전달합니다!",
@@ -8466,10 +8466,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Hook (in presentation)</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Imagine a sudden storm hitting 120 intersections...</code></blockquote>",
     "choices": [
-      "참고 문헌 목록",
-      "발표 끝의 감사 인사",
+      "인용 출처를 정리해 둔 참고 문헌 목록 슬라이드",
+      "질의응답을 끝내고 건네는 발표 끝의 감사 인사",
       "첫 15초에 청중의 시선을 확 잡는 강렬한 도입부",
-      "해외 파트너 협업 시 회사 연혁 나열 슬라이드 (해외 협업 시 표준)"
+      "설립 연도부터 차례로 읊는 회사 연혁 나열 슬라이드"
     ],
     "answer": 2,
     "okMsg": "예문 속 Hook (in presentation)은(는) '첫 15초에 청중의 시선을 확 잡는 강렬한 도입부'이라는 실무 의도를 정확히 전달합니다!",
@@ -8584,9 +8584,9 @@ window.QUIZ_POOL = [
     "stemHtml": "Q&A에서 정확한 숫자가 당장 기억나지 않을 때 쓰는 관용 표현 <code>I don't have that exact figure off the top of my head.</code>의 뜻은?",
     "choices": [
       "지금 당장 머릿속에서 바로 떠오르는 정확한 수치는 없습니다",
-      "모자를 쓰고 있어서 숫자가 잘 보이지 않습니다",
-      "그 숫자는 회사 기밀이라 절대 알려드릴 수 없습니다 (글로벌 협업 원칙)",
-      "그 숫자는 슬라이드 맨 윗줄에 이미 크게 적혀 있습니다"
+      "모자를 깊게 눌러쓰고 있어서 화면의 숫자가 잘 보이지 않습니다",
+      "해당 수치는 대외비 회사 기밀이라 이 자리에서 알려드릴 수 없습니다",
+      "문의하신 숫자는 앞선 슬라이드 맨 윗줄에 이미 크게 적혀 있습니다"
     ],
     "answer": 0,
     "okMsg": "off the top of one's head는 '별도 자료 확인 없이 지금 당장 머릿속에서 바로'라는 뜻의 원어민 최빈출 표현입니다!",
@@ -8622,10 +8622,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "Q&A에서 <strong>정직한 보류(Honest Deferral) 3단 공식</strong>의 올바른 순서는?",
     "choices": [
-      "모름을 정직히 인정(off the top of my head) → 추측 대신 검증 데이터 약속 → 구체적 회신 기한(get back to you)",
-      "대충 숫자 지어내기 → 질문자 무시하기 → 발표 강제 종료",
-      "침묵 유지 → 동료에게 떠넘기기 → 회신 기한 생략",
-      "무조건 사과하기 → 질문 내용 바꾸기 → 다음 달로 연기"
+      "모름을 정직히 인정 → 추측 대신 검증 데이터 약속 → 구체적 회신 기한 제시",
+      "그럴듯한 숫자 즉석 지어내기 → 추가 질문 무시하기 → 질의응답 조기 종료",
+      "답변 대신 긴 침묵 유지 → 옆자리 동료에게 떠넘기기 → 회신 기한 생략하기",
+      "일단 무조건 사과하기 → 유리한 주제로 질문 바꾸기 → 답변을 다음 달로 연기"
     ],
     "answer": 0,
     "okMsg": "정직한 인정 → 검증 데이터 약속(rather than guessing) → 구체적 회신 기한(get back to you) 3단계입니다!",
@@ -8635,10 +8635,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "채린의 발언 <code>you don't have to take our word for it</code>의 정확한 의미는?",
     "choices": [
-      "저희 말만 그냥 믿으실 필요는 없습니다(직접 눈으로 확인하실 수 있습니다)",
-      "저희가 한 말을 한 글자도 놓치지 말고 다 받아 적으셔야 합니다",
-      "저희 발표 자료에서 단어를 임의로 빼 가시면 안 됩니다 (실무 표준 기준)",
-      "저희가 한 약속은 법적 효력이 전혀 없습니다"
+      "저희 말만 믿으실 필요 없이 직접 눈으로 확인하실 수 있습니다",
+      "저희가 발표한 핵심 내용을 한 글자도 빠짐없이 받아 적으셔야 합니다",
+      "저희 발표 자료에서 승인 없이 단어나 수치를 빼 가시면 안 됩니다",
+      "이 자리에서 구두로 드린 약속은 법적 구속력이 전혀 없습니다"
     ],
     "answer": 0,
     "okMsg": "don't take my word for it은 '말로만 믿지 말고 직접 데이터나 라이브 데모로 확인해 보세요'라는 자신감 넘치는 표현입니다!",
@@ -8664,7 +8664,7 @@ window.QUIZ_POOL = [
       "근거 없이 그 자리에서 임의로 지어낸 숫자",
       "인증 시험소에서 정밀 측정해 확정한 숫자",
       "화장품 산업 매출을 집계한 통계 숫자",
-      "전년 대비 두 배 이상 성장한 실적 숫자 — 서면 확인 포함"
+      "전년 대비 두 배 이상 성장한 실적 숫자"
     ],
     "answer": 0,
     "okMsg": "make up은 '지어내다/꾸며내다'이므로, made-up number는 근거 없이 대충 지어낸 숫자를 뜻합니다!",
@@ -8674,10 +8674,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "유럽 규제 위원이 <code>local autonomous mode</code>를 '무규제 AI'로 오해했을 때, 도윤이 사용한 <strong><code>human-in-the-loop</code></strong> 표현의 의미는?",
     "choices": [
-      "시스템이 작동하는 과정에 항상 인간의 감독·개입·수동 제어 권한이 포함되어 있다",
-      "인간 운영자를 완전히 배제하고 AI 혼자 모든 신호등을 영구 제어한다 — 공식 합의 기준",
-      "교차로 신호등이 무한 루프에 빠져 멈춰 버린다",
-      "인간 직원이 매일 수동으로 전선을 뽑았다 꽂았다 해야 한다"
+      "시스템 작동 과정에 항상 인간의 감독·개입·수동 제어 권한이 포함된다",
+      "인간 운영자를 완전히 배제한 채 AI 혼자 모든 교차로 신호등을 영구 제어한다",
+      "소프트웨어 오류로 교차로 신호등이 무한 루프에 빠져 멈춰 버리는 상태다",
+      "현장 직원이 매일 수동으로 제어반 전선을 뽑았다 꽂았다 반복해야 한다"
     ],
     "answer": 0,
     "okMsg": "human-in-the-loop은 자동화·AI 시스템에서 최종 감독과 수동 개입 권한이 인간에게 있음을 강조하는 핵심 기술·규제 용어입니다!",
@@ -8700,10 +8700,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "Q&A 세션에서 발표자가 모르는 질문을 받았을 때, <code>I want to make sure I give you verified data rather than guessing.</code>라고 덧붙이는 심리적 효과는?",
     "choices": [
-      "'준비 부족'이라는 약점을 '추측을 거부하고 정확성만 전달하는 철저한 프로의 태도'로 재프레이밍하여 오히려 신뢰도를 높인다",
-      "질문자보다 발표자가 더 똑똑하다는 사실을 과시해 상대를 위축시킨다",
-      "회신할 의무가 없다는 법적 면책 조항을 구두로 선언한다",
-      "질문을 잘못 이해한 척 다른 주제로 몰래 도망갈 시간을 번다"
+      "준비 부족이라는 약점을 추측 없이 검증된 정확성만 전하는 프로의 태도로 바꾼다",
+      "질문자보다 발표자가 훨씬 더 전문 지식이 많다는 사실을 과시해 상대를 위축시킨다",
+      "추후 별도 자료를 회신할 법적 의무가 없다는 면책 조항을 현장에서 구두 선언한다",
+      "질문 의도를 잘못 이해한 척하면서 다른 유리한 주제로 몰래 빠져나갈 시간을 번다"
     ],
     "answer": 0,
     "okMsg": "정확성 중시(verified data rather than guessing)로 프레이밍하면, 모르는 질문조차 신뢰를 쌓는 기회로 바뀝니다!",
@@ -8713,10 +8713,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>off the top of my head</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "이미 확정 승인된",
-      "슬라이드 맨 윗줄에 적힌",
-      "자료 확인 없이 지금 당장 머릿속에서 바로 떠오르는",
-      "글로벌 실무 기준으로 법적으로 기밀인 — 서면 확인 절차 포함"
+      "이사회 공식 검토를 거쳐 이미 최종 확정 승인된",
+      "발표 자료 슬라이드 맨 윗줄에 이미 크게 적힌",
+      "자료 확인 없이 지금 당장 머릿속에서 떠오르는",
+      "외부 공개가 금지되어 법적으로 엄격히 기밀인"
     ],
     "answer": 2,
     "okMsg": "off the top of my head = 자료 확인 없이 지금 당장 머릿속에서 바로 떠오르는!",
@@ -8726,10 +8726,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>get back to you</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 원래 자리로 돌아가다 (글로벌 실무 기준)",
-      "질문을 무시하고 넘어가다",
+      "휴식 시간이 끝나 원래 회의실 자리로 돌아가다",
+      "답변하기 곤란한 질문을 모른 척 무시하고 넘어가다",
       "정확히 확인한 뒤 약속한 기한 안에 다시 회신하다",
-      "회의를 뒤로 미루다"
+      "자료 준비 부족을 이유로 회의를 다음 주로 미루다"
     ],
     "answer": 2,
     "okMsg": "get back to you = 정확히 확인한 뒤 약속한 기한 안에 다시 회신하다!",
@@ -8739,10 +8739,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>rather than guessing</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 질문이 틀렸다는 반박 (해외 협업 시 표준)",
+      "질문자의 전제 자체가 틀렸다고 정면 반박하는 말",
       "어림짐작 대신 검증된 사실만 드리겠다는 신뢰 프레임",
-      "대충 숫자를 지어내겠다는 말",
-      "답변을 영구 거부하는 말"
+      "정확한 근거 없이 대충 숫자를 지어내겠다는 말",
+      "보안 사유를 들어 질문에 대한 답변을 영구 거부하는 말"
     ],
     "answer": 1,
     "okMsg": "rather than guessing = 어림짐작 대신 검증된 사실만 드리겠다는 신뢰 프레임!",
@@ -8752,9 +8752,9 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Bridge Back</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 질문을 회피하고 무시하기 (글로벌 실무 기준)",
-      "발표를 처음부터 다시 하기",
-      "상대방에게 화내기",
+      "답변하기 곤란한 핵심 질문을 의도적으로 회피하고 무시하기",
+      "설명 흐름이 끊겼을 때 전체 발표를 첫 장부터 다시 하기",
+      "상대의 날카로운 지적과 질문에 감정적으로 대응하며 화내기",
       "불리한 질문을 인정한 뒤 우리 핵심 강점으로 다리 놓기"
     ],
     "answer": 3,
@@ -8765,10 +8765,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>human-in-the-loop</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "무한 루프 버그 상태",
+      "종료 조건이 없어 무한 루프 버그에 빠진 상태",
       "자동화 시스템에도 항상 인간의 감독·개입 권한이 포함됨",
-      "수동 전선 연결 작업",
-      "실제 업무 문서에서 인간을 배제한 완전 무인 AI (해외 협업 시 표준)"
+      "엔지니어가 현장에서 직접 수행하는 수동 전선 연결 작업",
+      "인간 개입을 전면 배제하고 자율 판단하는 완전 무인 AI"
     ],
     "answer": 1,
     "okMsg": "human-in-the-loop = 자동화 시스템에도 항상 인간의 감독·개입 권한이 포함됨!",
@@ -8778,10 +8778,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>don't take our word for it</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "우리 말을 절대 믿지 말라는 경고",
-      "글로벌 실무 기준으로 계약 효력이 없다는 뜻 — 서면 확인 절차 포함",
-      "발언을 기록하지 말라는 요청",
-      "말만 믿지 말고 직접 데이터·시연으로 확인하라는 자신감"
+      "신뢰도가 부족하니 우리 말을 절대 믿지 말라는 경고",
+      "구두 설명에는 어떠한 법적 계약 효력도 없다는 뜻",
+      "비공식 회의 자리이니 발언 내용을 기록하지 말라는 요청",
+      "말만 믿지 말고 직접 데이터·시연으로 확인하라는 뜻"
     ],
     "answer": 3,
     "okMsg": "don't take our word for it = 말만 믿지 말고 직접 데이터·시연으로 확인하라는 자신감!",
@@ -8843,10 +8843,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>off the top of my head</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I don't have that exact figure off the top of my head.</code></blockquote>",
     "choices": [
-      "슬라이드 맨 윗줄에 적힌",
-      "글로벌 실무 기준으로 이미 확정 승인된 — 서면 확인 절차 포함",
-      "자료 확인 없이 지금 당장 머릿속에서 바로 떠오르는",
-      "법적으로 기밀인"
+      "참고용 발표 슬라이드 맨 윗줄에 이미 크게 적힌",
+      "내부 임원 결재를 거쳐 이미 최종 확정 승인된",
+      "자료 확인 없이 지금 당장 머릿속에서 떠오르는",
+      "외부 유출이 엄격히 금지되어 법적으로 기밀인"
     ],
     "answer": 2,
     "okMsg": "예문 속 off the top of my head은(는) '자료 확인 없이 지금 당장 머릿속에서 바로 떠오르는'이라는 실무 의도를 정확히 전달합니다!",
@@ -8856,10 +8856,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>get back to you</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Let me confirm and get back to you by 5 PM PST.</code></blockquote>",
     "choices": [
-      "글로벌 실무 기준으로 질문을 무시하고 넘어가다 (해외 협업 시 표준)",
+      "답변하기 불편한 질문을 의도적으로 무시하고 넘어가다",
       "정확히 확인한 뒤 약속한 기한 안에 다시 회신하다",
-      "원래 자리로 돌아가다",
-      "회의를 뒤로 미루다"
+      "모든 발표 순서를 마치고 원래 자기 자리로 돌아가다",
+      "핵심 참석자 부재를 이유로 예정된 회의를 뒤로 미루다"
     ],
     "answer": 1,
     "okMsg": "예문 속 get back to you은(는) '정확히 확인한 뒤 약속한 기한 안에 다시 회신하다'이라는 실무 의도를 정확히 전달합니다!",
@@ -8869,10 +8869,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>rather than guessing</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I want to share verified lab data rather than guessing.</code></blockquote>",
     "choices": [
-      "대충 숫자를 지어내겠다는 말",
-      "질문이 틀렸다는 반박",
-      "어림짐작 대신 검증된 사실만 드리겠다는 신뢰 프레임",
-      "글로벌 실무 기준으로 답변을 영구 거부하는 말 (글로벌 실무 기준)"
+      "별도 확인 절차 없이 대충 숫자를 지어내겠다는 말",
+      "상대방이 던진 질문의 전제가 틀렸다는 단호한 반박",
+      "어림짐작 대신 검증된 사실만 전하겠다는 신뢰 프레임",
+      "담당 권한 밖의 사안이라며 답변을 영구 거부하는 말"
     ],
     "answer": 2,
     "okMsg": "예문 속 rather than guessing은(는) '어림짐작 대신 검증된 사실만 드리겠다는 신뢰 프레임'이라는 실무 의도를 정확히 전달합니다!",
@@ -8883,9 +8883,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Bridge Back</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Fair point on day-one cost; where the real difference shows up is 5-year TCO.</code></blockquote>",
     "choices": [
       "불리한 질문을 인정한 뒤 우리 핵심 강점으로 다리 놓기",
-      "실제 업무 문서에서 발표를 처음부터 다시 하기 — 서면 확인 절차 포함",
-      "질문을 회피하고 무시하기",
-      "상대방에게 화내기"
+      "질문의 맥락을 놓쳤을 때 전체 발표를 처음부터 다시 하기",
+      "상대방이 제기한 불리한 핵심 쟁점을 의도적으로 회피하기",
+      "공격적인 질문 태도에 맞서 현장에서 상대방에게 화내기"
     ],
     "answer": 0,
     "okMsg": "예문 속 Bridge Back은(는) '불리한 질문을 인정한 뒤 우리 핵심 강점으로 다리 놓기'이라는 실무 의도를 정확히 전달합니다!",
@@ -8975,7 +8975,7 @@ window.QUIZ_POOL = [
     "choices": [
       "Just to confirm we're all on the same page on next steps.",
       "Just to confirm we're all reading different books today.",
-      "Just to confirm we're all tearing out the same page. (글로벌 협업 원칙)",
+      "Just to confirm we're all tearing out the same page.",
       "Just to confirm we're all off the same page."
     ],
     "answer": 0,
@@ -8987,7 +8987,7 @@ window.QUIZ_POOL = [
     "stemHtml": "계약 체결 후 상대 파트너에게 건네는 가장 격식 있고 따뜻한 파트너십 마무리 인사는?",
     "choices": [
       "We look forward to a long and successful partnership.",
-      "We look backward to an old and broken partnership. (글로벌 협업 원칙)",
+      "We look backward to an old and broken partnership.",
       "We never want to see your team again after today.",
       "Please pay the invoice and stop emailing us."
     ],
@@ -9000,7 +9000,7 @@ window.QUIZ_POOL = [
     "stemHtml": "글로벌 비즈니스 만찬에서 <strong>짧은 건배사(축배)를 제의할 때</strong> 쓰는 자연스러운 표현은?",
     "choices": [
       "I'd like to propose a quick toast. Here's to our team—Cheers!",
-      "I'd like to bake a quick toast in the oven—Cheers! — 서면 확인 포함",
+      "I'd like to bake a quick toast in the oven—Cheers!",
       "I'd like to cancel our dinner right now—Cheers!",
       "I'd like to sign off on the menu—Cheers!"
     ],
@@ -9038,10 +9038,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "클레어의 건배사 속 <code>the team that never pointed fingers when things went sideways</code>에서 <code>go sideways</code>의 의미는?",
     "choices": [
-      "상황이 계획대로 되지 않고 예상 밖으로 꼬이거나 위기가 닥치다",
-      "프로젝트가 원래 계획보다 두 배 빠르게 순항하다 (실무 표준 기준)",
-      "팀원들이 모두 옆으로 나란히 줄을 서서 걸어가다",
-      "예산이 남아서 추가 보너스가 지급되다"
+      "상황이 계획대로 풀리지 않고 예상 밖으로 꼬이거나 위기가 닥치다",
+      "프로젝트가 당초 예정된 일정보다 두 배 빠르게 순항하며 진행되다",
+      "참석한 팀원들이 모두 옆으로 나란히 줄을 서서 회의실 밖으로 걷다",
+      "전체 사업 예산이 예상보다 많이 남아서 추가 보너스가 지급되다"
     ],
     "answer": 0,
     "okMsg": "things go sideways는 일이 뜻대로 안 풀리고 옆으로 삐끗하며 위기가 터졌을 때 쓰는 원어민 실무 표현입니다!",
@@ -9064,10 +9064,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "계약 승인 직후 도윤이 기뻐하기만 하지 않고 <code>I will send Mr. Takahashi the verified 2027 EU carbon certification sheet by 5:00 PM PST today as promised.</code>라고 덧붙인 행동의 의미는?",
     "choices": [
-      "계약이 통과된 뒤에도 Q&A에서 했던 사소한 회신 약속까지 끝까지 지키는 일관된 신뢰를 보여 주었다",
-      "글로벌 실무 기준으로 계약이 이미 끝났으므로 타카하시 위원에게 자료를 보내지 않겠다는 뜻을 전했다 (글로벌 실무 기준)",
-      "계약 금액을 다시 협상하자는 신호를 보냈다",
-      "발표 시간이 남아서 아무 일정이나 즉흥적으로 만들어 냈다"
+      "계약 통과 후에도 Q&A에서 한 사소한 회신 약속까지 끝까지 지키는 신뢰를 보였다",
+      "계약 승인이 이미 끝났으므로 타카하시 위원에게 별도 자료를 보내지 않겠다는 뜻을 전했다",
+      "최종 승인 직후 유리한 입장을 활용해 계약 금액을 다시 협상하자는 신호를 보냈다",
+      "할당된 발표 시간이 많이 남아서 준비되지 않은 회신 일정을 즉흥적으로 만들어 냈다"
     ],
     "answer": 0,
     "okMsg": "승인 이후에도 작은 약속(as promised)을 챙기는 태도가 단발성 거래를 장기 파트너십으로 바꿉니다!",
@@ -9077,10 +9077,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 상",
     "stemHtml": "도윤이 건배사에서 강조한 비즈니스 영어의 본질 <code>great business English isn't about sounding like a native speaker; it's about clarity, honesty, and keeping every single promise</code>가 전달하는 핵심 메시지는?",
     "choices": [
-      "원어민 같은 완벽한 발음이나 화려한 수식어보다, 명확한 의도 전달·정직한 소통·약속 이행이 글로벌 신뢰의 본질이다",
-      "발음과 문법은 아예 틀려도 상관없으므로 영어 공부를 전혀 할 필요가 없다",
-      "원어민과 대화할 때는 무조건 짧은 단어 세 개만 말해야 한다",
-      "실제 업무 문서에서 비즈니스 영어는 만찬 건배사에서만 중요하고 이메일에서는 중요하지 않다 — 서면 확인 절차 포함"
+      "원어민 같은 완벽한 발음보다 명확한 의도 전달·정직한 소통·약속 이행이 신뢰의 본질이다",
+      "비즈니스에서는 발음과 문법이 아예 틀려도 상관없으므로 영어 공부를 전혀 할 필요가 없다",
+      "해외 원어민 파트너와 대화할 때는 오해를 막기 위해 무조건 짧은 단어 세 개만 말해야 한다",
+      "글로벌 비즈니스 영어는 공식 만찬 건배사에서만 중요하고 이메일 소통에서는 중요하지 않다"
     ],
     "answer": 0,
     "okMsg": "명확성(clarity), 정직함(honesty), 약속 이행(keeping promises) — 이것이 토익 500대에서도 글로벌 리더로 통하는 진짜 비즈니스 영어의 힘입니다!",
@@ -9103,10 +9103,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>on the same page</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "각자 다른 문서를 보고 있음",
-      "합의가 결렬된 상태",
+      "참석자들이 서로 다른 버전의 문서를 보고 있는 상태",
+      "이견을 좁히지 못해 최종 합의가 완전히 결렬된 상태",
       "다음 단계와 합의 사항을 모두가 정확히 같이 이해함",
-      "글로벌 실무 기준으로 회의록을 삭제함 (해외 협업 시 표준)"
+      "보안 규정 준수를 위해 작성된 회의록을 영구 삭제함"
     ],
     "answer": 2,
     "okMsg": "on the same page = 다음 단계와 합의 사항을 모두가 정확히 같이 이해함!",
@@ -9116,10 +9116,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>sign off on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "계약을 해지하다",
+      "중대한 위반을 이유로 기존 파트너십 계약을 해지하다",
       "이사회·의사결정권자가 공식적으로 최종 승인·서명하다",
-      "회의를 중도 포기하다",
-      "실제 업무 문서에서 일정을 미루다 (해외 협업 시 표준)"
+      "합의점을 찾지 못해 진행 중인 회의를 중도 포기하다",
+      "추가 자료 검토를 이유로 예정된 승인 일정을 미루다"
     ],
     "answer": 1,
     "okMsg": "sign off on = 이사회·의사결정권자가 공식적으로 최종 승인·서명하다!",
@@ -9130,9 +9130,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>countersign</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "쌍방이 모두 서명하여 계약의 법적 효력을 완성하다",
-      "실제 업무 문서에서 초안을 보류하다 (해외 협업 시 표준)",
-      "계약서에 이의를 제기하다",
-      "서명을 취소하다"
+      "법무팀 재검토를 위해 작성된 계약서 초안을 보류하다",
+      "불리한 조항을 근거로 상대 계약서에 이의를 제기하다",
+      "조건 변경을 이유로 앞서 진행한 서명을 공식 취소하다"
     ],
     "answer": 0,
     "okMsg": "countersign = 쌍방이 모두 서명하여 계약의 법적 효력을 완성하다!",
@@ -9142,9 +9142,9 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Motion carried unanimously</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "글로벌 실무 기준으로 표결이 다음 달로 연기됨 (글로벌 실무 기준)",
-      "반대 의견이 과반을 넘음",
-      "안건이 부결됨",
+      "찬반 의견이 팽팽히 맞서 표결이 다음 달로 연기됨",
+      "표결 결과 안건에 대한 반대 의견이 과반을 넘어섬",
+      "정족수 미달과 반대표 우세로 상정된 안건이 부결됨",
       "이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨"
     ],
     "answer": 3,
@@ -9156,9 +9156,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>propose a toast</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "만찬·축하 자리에서 짧은 건배사를 제의하다",
-      "공식 비즈니스 상황에서 회의를 시작하다 (해외 협업 시 표준)",
-      "계약 조항을 수정 제안하다",
-      "식사 메뉴를 주문하다"
+      "참석자 전원의 착석을 확인하고 회의를 시작하다",
+      "합의 전 불리한 계약 조항의 수정을 공식 제안하다",
+      "공식 만찬을 앞두고 참석자 식사 메뉴를 주문하다"
     ],
     "answer": 0,
     "okMsg": "propose a toast = 만찬·축하 자리에서 짧은 건배사를 제의하다!",
@@ -9169,7 +9169,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>when things went sideways</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때",
-      "모든 일이 완벽히 순항할 때 (글로벌 실무 기준)",
+      "모든 일이 완벽히 순항할 때",
       "휴가를 떠났을 때",
       "예산이 남았을 때"
     ],
@@ -9233,9 +9233,9 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>on the same page</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Just to confirm we're all on the same page on next steps.</code></blockquote>",
     "choices": [
-      "각자 다른 문서를 보고 있음",
-      "회의록을 삭제함",
-      "공식 비즈니스 상황에서 합의가 결렬된 상태 — 서면 확인 절차 포함",
+      "회의 참석자들이 각자 다른 버전의 문서를 보고 있음",
+      "보안 정책에 따라 회의 종료 직후 회의록을 삭제함",
+      "양측의 입장 차이를 좁히지 못해 합의가 결렬된 상태",
       "다음 단계와 합의 사항을 모두가 정확히 같이 이해함"
     ],
     "answer": 3,
@@ -9364,9 +9364,9 @@ window.QUIZ_POOL = [
     "stemHtml": "글로벌 행동 면접(Behavioral Interview)에서 경험을 논리적으로 구조화하는 <strong>STAR 기법</strong>의 네 단계는?",
     "choices": [
       "Situation(상황) → Task(과제) → Action(행동) → Result(결과)",
-      "Salary(연봉) → Title(직함) → Age(나이) → Resume(이력서)",
-      "Scope(범위) → Timeline(일정) → Audit(감사) → Risk(위험) (글로벌 실무 기준)",
-      "Subject(제목) → Tone(톤) → Agenda(안건) → Recap(요약)"
+      "Salary(연봉) → Title(직함) → Age(연령) → Resume(영문 이력서)",
+      "Scope(범위) → Timeline(일정) → Audit(감사) → Risk(위험 관리)",
+      "Subject(제목) → Tone(어조) → Agenda(안건) → Recap(핵심 요약)"
     ],
     "answer": 0,
     "okMsg": "STAR는 상황(Situation) → 과제(Task) → 내가 취한 행동(Action) → 정량 결과(Result) 4단계입니다!",
@@ -9379,7 +9379,7 @@ window.QUIZ_POOL = [
       "Spearheaded a cross-region integration ...",
       "Engineered an automated voltage-handshake check ...",
       "I was responsible for coding and helped with the demo.",
-      "Reduced average intersection wait time by 42.5%. (글로벌 협업 원칙)"
+      "Reduced average intersection wait time by 42.5%."
     ],
     "answer": 2,
     "okMsg": "was responsible for / helped with는 자신의 주도적 기여와 성과를 흐리므로 강력한 액션 동사로 바꿔야 합니다!",
@@ -9403,9 +9403,9 @@ window.QUIZ_POOL = [
     "stemHtml": "계약 수주나 투자·승인 확보를 영문 이력서에 쓸 때 쓰는 핵심 동사 <code>Secured $13.6M contract</code>에서 <code>Secured</code>의 뜻은?",
     "choices": [
       "1,360만 달러 규모의 계약을 성공적으로 따냈다(확보했다)",
-      "1,360만 달러 규모의 계약서를 금고에 잠가 숨겼다",
-      "1,360만 달러 규모의 계약을 해지하고 취소했다",
-      "1,360만 달러 규모의 계약 금액을 절반으로 깎았다 (글로벌 협업 원칙)"
+      "1,360만 달러 규모의 계약서 원본을 보안 금고에 잠가 숨겼다",
+      "1,360만 달러 규모의 기존 파트너십 계약을 해지하고 취소했다",
+      "1,360만 달러 규모의 최종 계약 금액을 협상 끝에 절반으로 깎았다"
     ],
     "answer": 0,
     "okMsg": "secure a contract / funding / approval은 계약·자금·승인을 확실히 따내고 확보했다는 핵심 성과 동사입니다!",
@@ -9428,10 +9428,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "STAR 면접 답변에서 <strong>Action(행동)</strong> 단계를 말할 때 가장 주의해야 할 포인트는?",
     "choices": [
-      "팀 전체를 뜻하는 'We'만 쓰지 않고, 지원자 본인('I')이 구체적으로 어떤 판단과 행동을 주도했는지 명확히 밝힌다",
-      "공식 비즈니스 상황에서 상황 설명(Situation)에 전체 답변 시간의 80%를 쓰고 행동은 한 단어로 줄인다 — 서면 확인 절차 포함",
-      "실패했던 동료들의 실명을 모두 거론해 본인이 더 돋보이게 만든다",
-      "결과(Result)는 겸손함을 보이기 위해 숫자를 일부러 생략한다"
+      "팀 전체인 We만 쓰지 않고 지원자 본인(I)이 주도한 판단과 행동을 명확히 밝힌다",
+      "배경 설명(Situation)에 전체 답변 시간의 80%를 쓰고 행동은 한 단어로 줄인다",
+      "당시 프로젝트에서 실수했던 동료들의 실명을 모두 거론해 본인의 기여를 돋보이게 만든다",
+      "면접관에게 겸손한 태도를 보이기 위해 결과(Result) 단계의 정량 숫자는 일부러 생략한다"
     ],
     "answer": 0,
     "okMsg": "면접관은 '팀'이 아니라 '당신(I)'을 채용·승진시키므로, Action에서는 I led / I designed / I negotiated를 분명히 써야 합니다!",
@@ -9454,10 +9454,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "성과 리뷰 문장 <code>Over the past year, I've been operating at a Senior Lead scope.</code>에서 <code>operating at a ~ scope</code>의 의미는?",
     "choices": [
-      "이미 시니어 리드 직급에 해당하는 업무 범위와 책임 수준으로 성과를 내고 있다",
-      "시니어 리드 직급의 업무를 다른 동료에게 모두 넘겨주었다",
-      "수술실에서 의료 장비를 직접 조작하고 있다",
-      "글로벌 실무 기준으로 아직 시니어 리드 업무를 한 번도 경험해 보지 못했다 (글로벌 실무 기준)"
+      "이미 시니어 리드 직급의 업무 범위와 책임 수준으로 성과를 내고 있다",
+      "본인이 맡던 시니어 리드 직급의 핵심 업무를 다른 동료에게 모두 넘겨주었다",
+      "현장 검증을 위해 병원 수술실에서 정밀 의료 장비를 직접 조작하고 있다",
+      "입사 이후 아직 시니어 리드 직급 수준의 업무를 한 번도 경험해 보지 못했다"
     ],
     "answer": 0,
     "okMsg": "operating at the next level / Senior scope는 '이미 다음 직급 수준의 역할과 책임을 수행 중'이라는 글로벌 승진 리뷰 핵심 표현입니다!",
@@ -9480,10 +9480,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "글로벌 면접에서 <code>Tell me about a time you handled a major crisis.</code>에 대해 도윤의 STAR 답변이 높은 평가를 받은 핵심 이유는?",
     "choices": [
-      "위기 상황(15초) → 목표(15초) → 남 탓 없이 책임을 지고 시스템을 고친 주도적 행동(30초) → 15분 조기 제출 및 1,360만 달러 수주라는 정량 결과(15초)로 1분 15초 안에 완결했기 때문이다",
-      "위기가 사실은 아무것도 아니었다고 축소하며 10초 만에 끝냈기 때문이다",
-      "런던 PM과 서울 야간 담당자의 실수를 10분 동안 상세히 폭로했기 때문이다",
-      "구체적인 숫자를 모두 빼고 추상적인 팀워크 구호만 반복했기 때문이다"
+      "상황·목표·주도적 해결 행동·정량 결과의 STAR 구조를 1분 15초 안에 완결했기 때문이다",
+      "당시 겪은 위기가 사실은 사소한 해프닝에 불과했다고 축소하며 10초 만에 끝냈기 때문이다",
+      "런던 PM과 서울 야간 담당자의 실수를 면접 자리에서 10분 동안 상세히 폭로했기 때문이다",
+      "검증 가능한 구체적 숫자를 모두 빼고 추상적인 팀워크 구호만 반복해서 강조했기 때문이다"
     ],
     "answer": 0,
     "okMsg": "간결한 시간 배분(약 1~2분) + 본인의 책임 있는 행동(I took full ownership / spearheaded) + 숫자로 증명된 결과가 STAR 답변의 정석입니다!",
@@ -9493,10 +9493,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>STAR Method</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "임원 요약 두괄식 공식",
-      "해외 파트너 협업 시 계약서 5대 조항 공식 — 공식 합의 문서 적용",
+      "결론부터 맨 앞에 제시하는 임원 요약 두괄식 공식",
+      "글로벌 계약서 검토 시 필수인 5대 핵심 조항 공식",
       "상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식",
-      "이메일 5단 골격 공식"
+      "명확한 비즈니스 영문 이메일을 쓰는 5단 골격 공식"
     ],
     "answer": 2,
     "okMsg": "STAR Method = 상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식!",
@@ -9507,7 +9507,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Spearheaded</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "핵심 프로젝트나 이니셔티브를 최전선에서 주도함",
-      "공식 비즈니스 상황에서 단순 보조로 참여함 (해외 협업 시 표준)",
+      "단순 보조로 참여함",
       "회의에 불참함",
       "작업을 연기함"
     ],
@@ -9520,7 +9520,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Secured</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "예산을 삭감함",
-      "글로벌 실무 기준으로 계약을 해지함 — 서면 확인 절차 포함",
+      "계약을 해지함",
       "대형 계약·투자·승인을 성공적으로 따내고 확보함",
       "문서를 잠금 처리함"
     ],
@@ -9535,7 +9535,7 @@ window.QUIZ_POOL = [
       "복잡한 프로세스나 워크플로를 간소화·효율화함",
       "품질을 낮춤",
       "프로세스를 복잡하게 만듦",
-      "실제 업무 문서에서 일정을 지연시킴 — 서면 확인 절차 포함"
+      "일정을 지연시킴"
     ],
     "answer": 0,
     "okMsg": "Streamlined = 복잡한 프로세스나 워크플로를 간소화·효율화함!",
@@ -9545,10 +9545,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>operating at a Senior scope</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 하위 직급 업무만 수행함 (글로벌 실무 기준)",
-      "부서를 이동함",
+      "기존 직급보다 낮은 하위 직급의 단순 업무만 수행함",
+      "조직 개편에 따라 기존 팀을 떠나 다른 부서로 이동함",
       "이미 상위 직급 수준의 범위와 책임으로 성과를 냄",
-      "승진을 포기함"
+      "개인적인 사정을 이유로 올해 정기 승진 심사를 포기함"
     ],
     "answer": 2,
     "okMsg": "operating at a Senior scope = 이미 상위 직급 수준의 범위와 책임으로 성과를 냄!",
@@ -9558,10 +9558,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Action Verb + Quantified Impact</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "I was responsible for로 시작하는 수동 문장",
+      "I was responsible for로 시작하는 수동적 직무 나열 문장",
       "이력서 불릿을 능동 동사와 구체적 숫자로 증명하는 공식",
-      "팀 이름만 적고 본인 역할 생략",
-      "숫자 없이 형용사만 나열"
+      "소속 팀 이름만 크게 적고 본인의 구체적 역할은 생략",
+      "객관적 성과 숫자 없이 추상적인 형용사만 길게 나열"
     ],
     "answer": 1,
     "okMsg": "Action Verb + Quantified Impact = 이력서 불릿을 능동 동사와 구체적 숫자로 증명하는 공식!",
@@ -9624,9 +9624,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>STAR Method</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Structure behavioral answers with Situation, Task, Action, Result.</code></blockquote>",
     "choices": [
       "상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식",
-      "계약서 5대 조항 공식",
-      "이메일 5단 골격 공식",
-      "실제 업무 문서에서 임원 요약 두괄식 공식 (해외 협업 시 표준)"
+      "해외 법무 검토에서 빠지지 않는 계약서 5대 조항 공식",
+      "실무 영문 이메일을 간결하게 쓰는 5단 골격 작성 공식",
+      "의사결정권자에게 결론부터 보고하는 임원 요약 두괄식 공식"
     ],
     "answer": 0,
     "okMsg": "예문 속 STAR Method은(는) '상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식'이라는 실무 의도를 정확히 전달합니다!",
@@ -9639,7 +9639,7 @@ window.QUIZ_POOL = [
       "작업을 연기함",
       "핵심 프로젝트나 이니셔티브를 최전선에서 주도함",
       "회의에 불참함",
-      "공식 비즈니스 상황에서 단순 보조로 참여함 — 공식 합의 문서 적용"
+      "단순 보조로 참여함"
     ],
     "answer": 1,
     "okMsg": "예문 속 Spearheaded은(는) '핵심 프로젝트나 이니셔티브를 최전선에서 주도함'이라는 실무 의도를 정확히 전달합니다!",
@@ -9650,7 +9650,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Secured</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Secured unanimous board sign-off for a $13.6M contract.</code></blockquote>",
     "choices": [
       "대형 계약·투자·승인을 성공적으로 따내고 확보함",
-      "글로벌 실무 기준으로 계약을 해지함 (해외 협업 시 표준)",
+      "계약을 해지함",
       "문서를 잠금 처리함",
       "예산을 삭감함"
     ],
@@ -9663,7 +9663,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Streamlined</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Streamlined cross-region CI checks, cutting review time by 40%.</code></blockquote>",
     "choices": [
       "일정을 지연시킴",
-      "프로세스를 복잡하게 만듦 (해외 협업 시 표준)",
+      "프로세스를 복잡하게 만듦",
       "복잡한 프로세스나 워크플로를 간소화·효율화함",
       "품질을 낮춤"
     ],
@@ -9767,9 +9767,9 @@ window.QUIZ_POOL = [
     "stemHtml": "글로벌 슬랙 채팅에서 <code>ETA</code>, <code>EOD</code>, <code>WIP</code>의 뜻이 올바르게 짝지어진 것은?",
     "choices": [
       "완료 예정 시각 / 오늘 업무 마감 전까지 / 현재 작업 중",
-      "부재중 / 참고 공유 / 한 줄 요약",
-      "오늘 업무 마감 전까지 / 부재중 / 완료 예정 시각",
-      "현재 작업 중 / 완료 예정 시각 / 참고 공유 (글로벌 협업 원칙)"
+      "임시 부재중 상태 / 단순 참고 공유 / 한 줄 핵심 요약",
+      "오늘 업무 마감 전까지 / 임시 부재중 상태 / 완료 예정 시각",
+      "현재 작업 진행 중 / 완료 예정 시각 / 단순 참고 공유"
     ],
     "answer": 0,
     "okMsg": "ETA(완료 예정 시각) · EOD(오늘 업무 마감) · WIP(작업 진행 중)!",
@@ -9795,7 +9795,7 @@ window.QUIZ_POOL = [
       "put a pin in it and circle back later",
       "point fingers at it and walk away",
       "over-promise on it and forget it",
-      "countersign it and close the deal — 공식 합의 기준"
+      "countersign it and close the deal"
     ],
     "answer": 0,
     "okMsg": "put a pin in ~(임시 보류) + circle back to ~(나중에 다시 돌아와 논의)!",
@@ -9871,9 +9871,9 @@ window.QUIZ_POOL = [
     "stemHtml": "Q&A에서 정확한 숫자가 당장 기억나지 않을 때 쓰는 표현 <code>off the top of my head</code>와 회신 약속 동사구는?",
     "choices": [
       "당장 머릿속에 떠오르는 / get back to you",
-      "슬라이드 맨 위에 있는 / call off",
-      "비밀로 숨겨 둔 / point fingers (실무 표준 기준)",
-      "이미 취소된 / push back"
+      "슬라이드 맨 윗줄에 적힌 / call off",
+      "대외비 기밀로 숨겨 둔 / point fingers",
+      "이미 합의 취소된 일정 / push back"
     ],
     "answer": 0,
     "okMsg": "I don't have that exact figure off the top of my head—let me verify and get back to you by EOD!",
@@ -9884,7 +9884,7 @@ window.QUIZ_POOL = [
     "stemHtml": "공손함 3단 기어에서 <code>Would you mind ______ the revised SLA before Friday?</code>의 빈칸과 긍정 승낙 응답으로 올바른 것은?",
     "choices": [
       "reviewing / Not at all, I'll send it over today.",
-      "to review / Yes, I mind reviewing it. (실무 표준 기준)",
+      "to review / Yes, I mind reviewing it.",
       "review / No, I refuse to review it.",
       "reviewed / Yes, please stop asking."
     ],
@@ -9896,9 +9896,9 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "상대의 무리한 무료 추가 요구(Scope Creep)를 품격 있게 거절할 때 쓰는 3단 공식에 <strong>포함되지 않는</strong> 요소는?",
     "choices": [
-      "상대 아이디어의 가치·비전 공감",
-      "out of scope 및 일정·비용 trade-off 투명 설명",
-      "지금 해 줄 수 있는 대안(What we CAN do) 및 Phase 2 분리",
+      "상대방이 제안한 아이디어의 가치와 비전에 진심으로 공감하기",
+      "out of scope 및 일정·비용 trade-off를 투명하게 설명하기",
+      "지금 해 줄 수 있는 대안(What we CAN do) 및 Phase 2 분리 제안",
       "일단 무료로 다 해 주겠다고 과장 약속(over-promise) 후 당일 취소"
     ],
     "answer": 3,
@@ -9909,10 +9909,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "가격 협상에서 경쟁사의 저가 초기 견적(10% 할인 압박)에 대응하는 <strong>가장 프로페셔널한 전략</strong>은?",
     "choices": [
-      "5년 TCO(총소유비용)로 장기 가치를 입증하고, 마지노선(bottom line) 안에서 다년 계약 등을 조건으로 중간 타협(meet halfway)을 제안한다",
-      "아무 조건 없이 즉시 15% 일방 할인을 제공해 마진을 포기한다",
-      "가격 얘기가 나오면 즉시 자리를 박차고 협상을 결렬시킨다",
-      "경쟁사 제품에 불법 결함이 있다는 근거 없는 소문을 퍼뜨린다"
+      "5년 TCO로 장기 가치를 입증하고 마지노선 안에서 조건부 중간 타협을 제안한다",
+      "고객 이탈을 막기 위해 아무 조건 없이 즉시 15% 일방 할인을 제공해 마진을 포기한다",
+      "상대방이 가격 할인 이야기를 꺼내는 순간 즉시 자리를 박차고 협상을 결렬시킨다",
+      "입찰에서 유리해지기 위해 경쟁사 제품에 불법 결함이 있다는 근거 없는 소문을 퍼뜨린다"
     ],
     "answer": 0,
     "okMsg": "TCO 가치 방어 + 마지노선 명시 + 조건부 양보(If you commit to A, we can meet halfway at B)가 가격 협상의 정석입니다!",
@@ -9922,10 +9922,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "영국식 완곡 화법(British Understatement)에서 <code>That's a very brave proposal—perhaps we could consider a tiny tweak.</code>를 들었을 때의 올바른 해석은?",
     "choices": [
-      "리스크가 크므로 해당 부분을 반드시 수정해야 한다는 완곡한 경고 신호",
-      "아무것도 고치지 말고 그대로 밀고 나가라는 열렬한 찬사 — 서면 확인 포함",
-      "발표자의 용기를 칭찬하며 즉시 보너스를 지급하겠다는 약속",
-      "문서 글꼴 크기만 1포인트 줄여 달라는 사소한 미적 취향"
+      "리스크가 크므로 해당 부분을 반드시 수정해야 한다는 완곡한 경고",
+      "아무것도 고치지 말고 원래 계획대로 밀고 나가라는 열렬한 찬사",
+      "발표자의 과감한 용기를 칭찬하며 즉시 성과 보너스를 지급하겠다는 약속",
+      "슬라이드 본문의 글꼴 크기만 1포인트 줄여 달라는 사소한 미적 취향"
     ],
     "answer": 0,
     "okMsg": "영국식 완곡어에서는 brave proposal = 위험한 제안, perhaps a tiny tweak = 필수 수정 요청일 가능성이 높습니다!",
@@ -9935,10 +9935,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "라이브 데모 시연 중 프로젝터 화면이 멈추는 돌발 상황이 발생했을 때, <strong>신뢰를 지키는 수습 3단계</strong>는?",
     "choices": [
-      "Bear with me로 침착하게 시간 벌기 → 본체 정상 vs 디스플레이 오류 사실 분리 → 준비된 백업 콘솔로 즉시 전환",
-      "당황하며 '고장 났다'고 반복 사과 → 청중에게 해결 방법 묻기 → 시연 취소",
-      "화면이 멈춘 것을 모른 척 무시 → 없는 로그를 구두로 지어내기 → 질문 차단",
-      "현장 스태프 탓하기 → 10분간 침묵하기 → 회의실 퇴장"
+      "Bear with me로 시간 벌기 → 본체 정상과 디스플레이 오류 분리 → 백업 콘솔로 즉시 전환",
+      "당황하며 시스템이 고장 났다고 반복 사과 → 청중에게 해결 방법 묻기 → 라이브 시연 취소",
+      "화면이 멈춘 사실을 모른 척 무시 → 존재하지 않는 로그를 구두로 지어내기 → 질문 차단",
+      "현장 진행 스태프 탓으로 책임 돌리기 → 10분간 아무 말 없이 침묵하기 → 회의실 조기 퇴장"
     ],
     "answer": 0,
     "okMsg": "Bear with me + 증상/원인 사실 분리 + 유선 백업 전환이 라이브 시연 생존의 3단계입니다!",
@@ -9948,10 +9948,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "미팅이 끝난 뒤 당일 보내는 <strong>후속 메일(Follow-up Email)</strong>에서 합의의 실행력을 보장하는 핵심 2요소와 마지막 안전장치는?",
     "choices": [
-      "Action Item별 담당자(Owner) + 마감 기한(Due Date), 그리고 'Please let me know if I missed anything'",
-      "시간순 녹취록 전문 + 참석자별 발언 시간 통계, 그리고 'Do not reply'",
-      "감상평 3문단 + 개인 사진 첨부, 그리고 'See ya!'",
-      "제목 'Hello' + 본문 'Please reply fast'"
+      "Action Item별 담당자·마감 기한, 그리고 누락 확인 멘트(if I missed anything)",
+      "회의 발언 시간순 녹취록 전문 + 참석자별 발언 시간 통계, 그리고 답장 금지 안내(Do not reply)",
+      "회의 소감을 적은 감상평 3문단 + 개인 현장 사진 첨부, 그리고 가벼운 끝인사(See ya!)",
+      "단순 제목 'Hello' + 세부 내용 없이 빠른 회신만 재촉하는 본문 'Please reply fast'"
     ],
     "answer": 0,
     "okMsg": "Owner + Due Date로 책임을 못 박고, 누락 확인 안전장치로 공식 합의를 확정합니다!",
@@ -9987,10 +9987,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "하드웨어 납품이 포함된 대형 계약서에서 <strong>공급자가 반드시 확인·수정해야 할 2가지 해지 안전장치</strong>는?",
     "choices": [
-      "Termination for Cause의 30일 시정 기간(cure period) + Termination for Convenience의 충분한 사전 통보 및 기투입·운송 중 실비 정산(reimbursement)",
-      "사전 통보 없는 1일 즉시 해지 허용 + 배상 책임 무제한(unlimited liability) 수용",
-      "불가항력(Force Majeure) 조항 삭제 + 모든 외부 통신사 장애에 대한 공급자 전액 배상",
-      "비밀유지(NDA) 조항 삭제 + 검수 기준(Acceptance Criteria) 백지 위임"
+      "Termination for Cause의 30일 시정 기간 + Termination for Convenience의 사전 통보 및 실비 정산",
+      "사전 통보 없는 1일 즉시 해지 조항 허용 + 금액 제한 없는 배상 책임 무제한(unlimited liability) 수용",
+      "천재지변 면책인 불가항력(Force Majeure) 조항 삭제 + 모든 외부 통신사 회선 장애에 대한 공급자 전액 배상",
+      "기밀 보호를 위한 비밀유지(NDA) 조항 삭제 + 최종 납품 검수 기준(Acceptance Criteria)에 대한 백지 위임"
     ],
     "answer": 0,
     "okMsg": "귀책 해지 시 30일 시정 기간(cure period)과 임의 해지 시 30일 사전 통보 + 기투입 실비 정산이 계약 리스크 방어의 핵심입니다!",
@@ -10000,10 +10000,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "전 26화 《시차 너머의 합의서》 전체가 강조하는 <strong>글로벌 비즈니스 영어의 궁극적 본질</strong>으로 가장 알맞은 것은?",
     "choices": [
-      "원어민처럼 완벽한 발음과 난해한 고급 어휘를 뽐내어 상대를 압도하는 것",
-      "명확한 구조(5블록·BLUF·SBI·STAR), 정직한 책임(Ownership), 문화적 배려를 통해 시차와 관점을 넘어 신뢰와 합의를 만드는 것",
-      "자동 번역기에 모든 이메일을 맡기고 대면 회의에서는 끝까지 침묵을 지키는 것",
-      "상대방의 모든 요구를 무조건 수락하고 충돌을 영구히 회피하는 것"
+      "원어민처럼 완벽한 발음과 난해한 고급 어휘를 뽐내어 협상 상대를 단숨에 압도하는 것",
+      "명확한 구조·정직한 책임·문화적 배려를 통해 시차와 관점을 넘어 신뢰와 합의를 만드는 것",
+      "기계 번역기에 모든 비즈니스 이메일을 맡기고 대면 회의에서는 끝까지 침묵을 지키는 것",
+      "파트너십 유지를 위해 상대방의 모든 무리한 요구를 수락하고 의견 충돌을 영구히 회피하는 것"
     ],
     "answer": 1,
     "okMsg": "명확성(Clarity), 정직한 책임(Ownership), 문화적 배려 — 완벽한 발음보다 이 세 가지가 시차 너머의 진짜 합의를 만듭니다!",
@@ -10014,7 +10014,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Call to Action (CTA)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "회사 연혁 요약 블록",
-      "발신자의 취미 소개 문단 — 공식 합의 문서 적용",
+      "발신자의 취미 소개 문단",
       "스팸 필터 설정 메뉴",
       "수신자에게 원하는 구체적 행동과 기한 요청"
     ],
@@ -10026,10 +10026,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>false choice</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제로는 둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립",
-      "글로벌 실무 기준으로 불법적인 가격 담합 — 공식 합의 문서 적용",
-      "객관식 문제의 오답",
-      "계약 해지 선택지"
+      "둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립",
+      "입찰 공정성을 해치는 경쟁사 간의 불법적 가격 담합",
+      "객관식 평가 문항에서 정답을 제외한 나머지 오답 선지",
+      "중대한 사유 발생 시 파트너십을 끝내는 계약 해지 선택지"
     ],
     "answer": 0,
     "okMsg": "false choice = 실제로는 둘 다 잡을 수 있는데 하나만 고르게 하는 거짓 대립!",
@@ -10039,9 +10039,9 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Speaking of</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "회의를 다음 주로 미루다",
-      "상대의 발언을 부정하다 — 서면 확인 절차 포함",
-      "대화를 갑자기 끊고 침묵하다",
+      "참석자 일정 충돌을 이유로 회의를 다음 주로 미루다",
+      "상대방이 제시한 핵심 발언과 주장을 정면 부정하다",
+      "흐름을 끊고 진행 중인 대화를 갑자기 멈춘 채 침묵하다",
       "직전 스몰토크 키워드를 고리 삼아 본론으로 전환"
     ],
     "answer": 3,
@@ -10052,7 +10052,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>bottleneck</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "업무 속도를 높이는 도구 — 서면 확인 절차 포함",
+      "업무 속도를 높이는 도구",
       "최종 승인 단계",
       "여유 완충 시간",
       "전체 업무 흐름을 가로막고 있는 핵심 병목 지점"
@@ -10092,9 +10092,9 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>Have you had a chance to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상대에게 부담 없이 ~해 보았는지 묻는 정중 질문",
-      "왜 아직 안 했는지 추궁하는 표현",
-      "즉시 실행을 명령하는 표현",
-      "글로벌 실무 기준으로 부재중임을 알리는 표현 (글로벌 실무 기준)"
+      "마감이 지났는데 왜 아직 안 했는지 추궁하는 표현",
+      "상대의 의견 수렴 없이 즉시 실행을 명령하는 표현",
+      "출장이나 휴가 등으로 당분간 부재중임을 알리는 표현"
     ],
     "answer": 0,
     "okMsg": "Have you had a chance to = 상대에게 부담 없이 ~해 보았는지 묻는 정중 질문!",
@@ -10107,7 +10107,7 @@ window.QUIZ_POOL = [
       "1단 가벼운 반말 요청",
       "긴급 장애 경보 문구",
       "상대 부담을 배려하는 3단 최고급 정중 요청",
-      "이메일 제목 말머리 — 공식 합의 문서 적용"
+      "이메일 제목 말머리"
     ],
     "answer": 2,
     "okMsg": "Would you mind -ing = 상대 부담을 배려하는 3단 최고급 정중 요청!",
@@ -10133,7 +10133,7 @@ window.QUIZ_POOL = [
       "복잡한 프로세스나 워크플로를 간소화·효율화함",
       "품질을 낮춤",
       "프로세스를 복잡하게 만듦",
-      "실제 업무 문서에서 일정을 지연시킴 — 서면 확인 절차 포함"
+      "일정을 지연시킴"
     ],
     "answer": 0,
     "okMsg": "Streamlined = 복잡한 프로세스나 워크플로를 간소화·효율화함!",
@@ -10156,10 +10156,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>stretched thin</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "실제 업무 문서에서 프로젝트가 끝난 상태 — 공식 합의 문서 적용",
-      "인력이 남아도는 여유로운 상태",
+      "모든 검수와 납품이 마무리되어 프로젝트가 끝난 상태",
+      "투입 가능한 인력과 시간이 남아도는 여유로운 상태",
       "인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함",
-      "예산이 풍부한 상태"
+      "추가 외주를 맡길 수 있을 만큼 예산이 풍부한 상태"
     ],
     "answer": 2,
     "okMsg": "stretched thin = 인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함!",
@@ -10195,10 +10195,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>The Ask</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "배경 설명 문단",
-      "실제 업무 문서에서 청중의 자유 질문 시간 (글로벌 실무 기준)",
+      "프로젝트 추진 배경과 연혁을 길게 풀어쓴 설명 문단",
+      "발표가 끝난 뒤 자유롭게 질문을 주고받는 질의응답 시간",
       "보고를 듣는 의사결정권자에게 원하는 구체적 승인 요청",
-      "상대의 개인 정보 질문"
+      "비공식 자리에서 상대의 개인 정보나 사생활을 묻는 질문"
     ],
     "answer": 2,
     "okMsg": "The Ask = 보고를 듣는 의사결정권자에게 원하는 구체적 승인 요청!",
@@ -10209,7 +10209,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>work for you</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "야근을 강요하는 표현",
-      "상대의 직업을 묻는 표현 (해외 협업 시 표준)",
+      "상대의 직업을 묻는 표현",
       "회의를 취소하는 표현",
       "제안한 회의 시간이 상대 일정에 괜찮은지 묻기"
     ],
@@ -10222,7 +10222,7 @@ window.QUIZ_POOL = [
     "stemHtml": "실전 비즈니스 영어 표현 <code>when things went sideways</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
       "상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때",
-      "모든 일이 완벽히 순항할 때 (글로벌 실무 기준)",
+      "모든 일이 완벽히 순항할 때",
       "휴가를 떠났을 때",
       "예산이 남았을 때"
     ],
@@ -10234,10 +10234,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>Please find attached</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "첨부를 취소하겠다는 통보",
+      "발송 오류를 이유로 기존 파일 첨부를 취소하겠다는 통보",
       "파일 첨부를 격식 있게 안내하는 표현",
-      "비밀번호를 알려 달라는 질문",
-      "파일을 직접 검색해 달라는 요청 (글로벌 실무 기준)"
+      "암호화된 문서의 열람 비밀번호를 알려 달라는 질문",
+      "공유 드라이브에서 해당 파일을 직접 검색해 달라는 요청"
     ],
     "answer": 1,
     "okMsg": "Please find attached = 파일 첨부를 격식 있게 안내하는 표현!",
@@ -10260,9 +10260,9 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "실전 비즈니스 영어 표현 <code>workaround</code>의 정확한 실무 의미로 가장 알맞은 것은?",
     "choices": [
-      "해외 파트너 협업 시 근본 원인 분석 — 서면 확인 절차 포함",
-      "계약 해지 통보",
-      "영구적인 아키텍처 개선",
+      "장애가 발생한 정확한 원인을 끝까지 파헤치는 근본 원인 분석",
+      "중대한 계약 위반을 사유로 보내는 공식 계약 해지 통보",
+      "장기 안정성을 높이기 위한 영구적인 시스템 아키텍처 개선",
       "근본 수정 전 급한 피해를 막는 임시 우회 조치"
     ],
     "answer": 3,
@@ -10299,7 +10299,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>out of scope</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Real-time video AI is currently out of scope for Phase 1.</code></blockquote>",
     "choices": [
-      "계약에 기본 포함된 항목 — 서면 확인 절차 포함",
+      "계약에 기본 포함된 항목",
       "합의된 현재 계약·프로젝트 범위 밖의 요구",
       "부재중 상태",
       "이미 완료된 작업"
@@ -10364,10 +10364,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>a very brave proposal</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>In London, 'brave proposal' means high legal risk!</code></blockquote>",
     "choices": [
-      "당장 승인할 완벽한 제안",
-      "디자인이 세련된 제안",
-      "해외 파트너 협업 시 비용이 매우 저렴한 제안 — 서면 확인 절차 포함",
-      "영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안'"
+      "별도 추가 검토 없이 당장 승인할 만큼 완벽한 제안",
+      "시각 자료와 레이아웃 디자인이 매우 세련된 제안",
+      "경쟁사 대비 도입 비용이 매우 저렴하게 책정된 제안",
+      "영국식 완곡 화법으로 리스크가 너무 큰 무모한 제안"
     ],
     "answer": 3,
     "okMsg": "예문 속 a very brave proposal은(는) '영국식 완곡 화법으로 '리스크가 너무 큰 무모한 제안''이라는 실무 의도를 정확히 전달합니다!",
@@ -10417,9 +10417,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>STAR Method</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Structure behavioral answers with Situation, Task, Action, Result.</code></blockquote>",
     "choices": [
       "상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식",
-      "계약서 5대 조항 공식",
-      "이메일 5단 골격 공식",
-      "실제 업무 문서에서 임원 요약 두괄식 공식 (해외 협업 시 표준)"
+      "해외 계약서 검토에서 반드시 확인하는 5대 조항 공식",
+      "글로벌 실무 영문 이메일을 구조화하는 5단 골격 공식",
+      "의사결정권자에게 결론부터 보고하는 임원 요약 두괄식 공식"
     ],
     "answer": 0,
     "okMsg": "예문 속 STAR Method은(는) '상황-과제-행동-결과로 답하는 글로벌 행동 면접 공식'이라는 실무 의도를 정확히 전달합니다!",

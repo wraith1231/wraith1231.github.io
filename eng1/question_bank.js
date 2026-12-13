@@ -3,9 +3,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 영문 기술 문장의 <strong>동사(V)</strong>와 <strong>목적어(O)</strong>를 올바르게 짝지은 것은?<br><blockquote><code>This API requires a valid key in every header.</code></blockquote>",
     "choices": [
-      "동사: API / 목적어: header",
+      "동사: This API / 목적어: in every header",
       "동사: requires / 목적어: a valid key",
-      "동사: valid / 목적어: every header",
+      "동사: valid key / 목적어: every header",
       "동사: requires / 목적어: in every header"
     ],
     "answer": 1,
@@ -42,10 +42,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장에서 밑줄 친 <u>visible</u>의 문법적 역할과 해석으로 알맞은 것은?<br><blockquote><code>The debug flag makes the token buffer <u>visible</u>.</code></blockquote>",
     "choices": [
-      "주어 — 보이는 디버그 플래그가 작동한다",
+      "주어 — 눈에 보이는 디버그 플래그가 직접 작동한다",
       "목적격 보어 — 토큰 버퍼를 보이는 상태로 만든다",
-      "간접목적어 — 토큰 버퍼에게 화면을 전달한다",
-      "전치사구 — 외부 모니터의 위치를 설명한다"
+      "간접목적어 — 토큰 버퍼에 출력 화면을 전달한다",
+      "전치사구 — 외부 모니터의 출력 위치를 설명한다"
     ],
     "answer": 1,
     "okMsg": "make + 목적어 + 형용사(목적격 보어)는 '목적어를 ~한 상태로 만들다'라는 5형식입니다!",
@@ -94,10 +94,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 영문 API 문서를 한국어 번역기가 <em>“이 설정은 세션을 유지합니다”</em>라고만 번역했다. 원문과 대조했을 때 <strong>가장 치명적으로 누락된 핵심 정보</strong>는?<br><blockquote><code>This setting keeps the session active even after logout without encryption.</code></blockquote>",
     "choices": [
-      "세션의 기본 타임아웃 시간이 30분으로 고정된다는 점",
-      "로그아웃 이후에도 암호화 없이 세션이 활성 상태로 남는다는 점",
+      "세션의 기본 만료 시간이 30분으로 고정되어 변경할 수 없다는 점",
+      "로그아웃 후에도 암호화 없이 세션이 활성 상태로 남는다는 점",
       "사용자가 직접 세션을 종료할 수 있는 버튼이 비활성화된다는 점",
-      "이 설정은 관리자 계정에서만 예외적으로 적용된다는 점"
+      "이 설정은 일반 사용자 없이 관리자 계정에서만 적용된다는 점"
     ],
     "answer": 1,
     "okMsg": "even after logout(로그아웃 후에도) + without encryption(암호화 없이)이라는 보안 핵심 조건이 통째로 빠졌습니다!",
@@ -107,8 +107,8 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 영문 문장에는 5형식 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The retry policy forces the worker thread reconnects immediately.</code></blockquote>",
     "choices": [
-      "forces를 requires로 바꾸고 reconnects를 그대로 둔다",
-      "reconnects를 to reconnect로 고쳐 목적격 보어 형태를 맞춘다",
+      "forces를 requires로 바꾸고 reconnects는 현재형 그대로 둔다",
+      "reconnects를 to reconnect로 고쳐 목적격 보어를 맞춘다",
       "the worker thread 앞에 전치사 to를 추가해 4형식으로 바꾼다",
       "immediately를 문장 맨 앞으로 이동시켜 주어 자리에 배치한다"
     ],
@@ -121,8 +121,8 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server sends the proxy an alert.</code><br>(B) <code>The server makes the proxy an alert monitor.</code></blockquote>",
     "choices": [
       "(A)와 (B) 모두 프록시에게 경고 메시지를 전송하는 동일한 4형식이다",
-      "(A)는 프록시가 경고 모니터가 된다는 5형식이고, (B)는 경고를 보내는 4형식이다",
-      "(A)는 프록시에게 경고를 전달하는 4형식이고, (B)는 프록시를 경고 모니터로 만드는 5형식이다",
+      "(A)는 프록시가 경고 모니터가 되는 5형식, (B)는 경고를 보내는 4형식이다",
+      "(A)는 경고를 보내는 4형식, (B)는 프록시를 경고 모니터로 만드는 5형식이다",
       "(A)와 (B) 모두 목적어가 하나뿐인 3형식 문장에 전치사구가 생략된 형태이다"
     ],
     "answer": 2,
@@ -160,9 +160,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The load balancer distributes incoming traffic across nodes.</code></blockquote>",
     "choices": [
       "동사: distributes / 목적어: incoming traffic",
-      "동사: incoming / 목적어: across nodes",
-      "동사: distributes / 목적어: across nodes on every request",
-      "동사: across / 목적어: incoming traffic"
+      "동사: load balancer / 목적어: across nodes",
+      "동사: distributes / 목적어: across nodes",
+      "동사: across nodes / 목적어: incoming traffic"
     ],
     "answer": 0,
     "okMsg": "핵심 뼈대는 distributes + incoming traffic입니다!",
@@ -185,10 +185,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The CLI tool generates a signed token for testing.</code></blockquote>",
     "choices": [
-      "동사: a / 목적어: for testing",
+      "동사: CLI tool / 목적어: for testing",
       "동사: generates / 목적어: a signed token",
-      "동사: for / 목적어: a signed token",
-      "동사: generates / 목적어: for testing by default"
+      "동사: for testing / 목적어: a signed token",
+      "동사: generates / 목적어: for testing"
     ],
     "answer": 1,
     "okMsg": "핵심 뼈대는 generates + a signed token입니다!",
@@ -211,9 +211,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The policy forces every node to encrypt logs.</code></blockquote>",
     "choices": [
-      "정책이 로그 파일의 크기를 측정한다",
-      "표준 스펙상 모든 노드가 로그를 선택적으로 남긴다",
-      "모든 노드의 로그 암호화를 해제한다",
+      "정책이 모든 노드의 로그 파일 크기를 측정한다",
+      "모든 노드가 로그를 선택적으로만 남기도록 한다",
+      "모든 노드의 기존 로그 암호화 설정을 해제한다",
       "모든 노드가 로그를 암호화하게 강제한다"
     ],
     "answer": 3,
@@ -224,10 +224,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>This patch makes the endpoint idempotent.</code></blockquote>",
     "choices": [
-      "실무 문서 기준 이 패치는 엔드포인트의 포트를 바꾼다",
-      "이 패치는 엔드포인트를 삭제한다",
+      "이 패치는 엔드포인트의 기본 포트를 변경한다",
+      "이 패치는 사용하지 않는 엔드포인트를 삭제한다",
       "이 패치는 엔드포인트를 멱등하게 만든다",
-      "이 패치는 엔드포인트에 키를 전달한다"
+      "이 패치는 엔드포인트에 새 인증 키를 전달한다"
     ],
     "answer": 2,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -238,9 +238,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The wrapper leaves the original buffer intact.</code></blockquote>",
     "choices": [
       "래퍼는 원본 버퍼를 손대지 않고 그대로 둔다",
-      "래퍼는 원본 버퍼를 디스크로 내보낸다",
-      "래퍼는 원본 버퍼를 즉시 덮어쓴다",
-      "시스템 동작상 래퍼는 원본 버퍼의 크기를 절반으로 줄인다"
+      "래퍼는 원본 버퍼를 외부 디스크로 내보낸다",
+      "래퍼는 원본 버퍼를 새 데이터로 즉시 덮어쓴다",
+      "래퍼는 원본 버퍼의 할당 크기를 절반으로 줄인다"
     ],
     "answer": 0,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -250,10 +250,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The config allows clients to skip local caching.</code></blockquote>",
     "choices": [
-      "이 설정은 클라이언트가 로컬 캐싱을 생략하게 허용한다",
-      "이 설정은 로컬 캐시를 자동으로 암호화한다",
-      "이 설정은 클라이언트의 캐싱을 강제한다",
-      "이 설정은 클라이언트의 연결을 차단한다"
+      "클라이언트가 로컬 캐싱을 생략하게 허용한다",
+      "클라이언트의 로컬 캐시를 자동으로 암호화한다",
+      "클라이언트가 로컬 캐싱을 반드시 쓰게 강제한다",
+      "로컬 캐시가 없는 클라이언트의 연결을 차단한다"
     ],
     "answer": 0,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -328,9 +328,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 문장 <code>The hook renders the signature invalid.</code>에서 <code>render</code>의 실무적 의미는?",
     "choices": [
-      "실무 문서 기준 서명을 데이터베이스에서 조회하다",
-      "서명을 네트워크로 전송하다",
-      "화면에 3D 그래픽을 출력하다",
+      "서명 데이터를 데이터베이스에서 조회하다",
+      "검증된 서명을 원격 서버로 전송하다",
+      "화면에 3D 그래픽 객체를 출력하다",
       "~한 상태로 만들다(make와 유사)"
     ],
     "answer": 3,
@@ -341,7 +341,7 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The strict rule makes the proxy drops unsigned packets.</code></blockquote>",
     "choices": [
-      "drops를 drop으로 고쳐 사역동사 make 뒤 동사원형을 맞춘다",
+      "drops를 drop으로 고쳐 사역동사 뒤 원형을 맞춘다",
       "the proxy 앞에 전치사 to를 넣어 4형식으로 바꾼다",
       "makes를 requires로 고치고 drops를 그대로 유지한다",
       "unsigned packets를 주어 자리로 이동시켜 수동태로 만든다"
@@ -354,10 +354,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The config allows the worker thread skips validation.</code></blockquote>",
     "choices": [
-      "the worker thread를 생략해 3형식으로 만든다",
-      "skips를 skipping으로 고쳐 진행형으로 바꾼다",
-      "skips를 to skip으로 고쳐 allow의 목적격 보어 형태를 맞춘다",
-      "allows를 makes로 바꾸고 skips를 그대로 둔다"
+      "the worker thread를 생략해 단순 3형식 문장으로 만든다",
+      "skips를 skipping으로 고쳐 현재진행형 구조로 바꾼다",
+      "skips를 to skip으로 고쳐 allow의 보어를 맞춘다",
+      "allows를 사역동사 makes로 바꾸고 skips를 그대로 둔다"
     ],
     "answer": 2,
     "okMsg": "allow + 목적어 + to부정사(to skip)가 올바른 5형식입니다!",
@@ -367,10 +367,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 두 문장의 구조 차이로 옳은 것은?<br><blockquote>(A) <code>The API gives the app a warning.</code><br>(B) <code>The API considers the app untrusted.</code></blockquote>",
     "choices": [
-      "(A)와 (B) 모두 4형식 전달 동사 문장이다",
-      "(A)는 4형식(전달)이고, (B)는 5형식(앱=신뢰불가 상태)이다",
-      "(A)와 (B) 모두 목적어가 1개인 3형식이다",
-      "(A)는 5형식이고, (B)는 4형식이다"
+      "(A)와 (B) 모두 대상에게 값을 보내는 4형식이다",
+      "(A)는 4형식(전달), (B)는 5형식(신뢰불가 상태)이다",
+      "(A)와 (B) 모두 목적어가 하나뿐인 3형식 문장이다",
+      "(A)는 상태를 뜻하는 5형식, (B)는 전달 4형식이다"
     ],
     "answer": 1,
     "okMsg": "gives는 4형식(app ≠ warning), considers는 5형식(app = untrusted)입니다!",
@@ -380,10 +380,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "번역기가 <code>The debug mode leaves sensitive tokens exposed in plain logs.</code>를 ‘디버그 모드가 로그를 남깁니다’라고 번역했다. 누락된 핵심 보안 위협은?",
     "choices": [
-      "실무 문서 기준 디버그 모드가 5초 후 로그를 자동 삭제한다는 점",
-      "민감한 토큰이 평문 로그에 노출된 상태로 방치된다는 점",
-      "디버그 모드가 로그 파일을 자동 암호화한다는 점",
-      "민감한 토큰이 메모리에서만 임시 보관된다는 점"
+      "디버그 모드가 5초 후 생성된 로그를 자동 삭제한다는 점",
+      "민감한 토큰이 평문 로그에 노출된 채 방치된다는 점",
+      "디버그 모드가 기록된 로그 파일을 자동 암호화한다는 점",
+      "민감한 토큰이 디스크 없이 메모리에만 임시 보관된다는 점"
     ],
     "answer": 1,
     "okMsg": "leave + O(sensitive tokens) + OC(exposed) = 노출된 상태로 방치하다!",
@@ -393,10 +393,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "기술 문서에서 <code>The gateway validates every token before routing.</code>처럼 <strong>현재시제</strong>를 쓰는 주된 이유는?",
     "choices": [
-      "어제 발생한 일회성 장애를 기록하기 위해",
-      "항상 성립하는 시스템의 동작 규칙을 설명하기 위해",
-      "향후 업데이트에서 삭제될 기능을 예고하기 위해",
-      "사용자에게 명령을 내리는 명령문을 만들기 위해"
+      "어제 발생한 일회성 장애 이력을 기록하기 위해",
+      "항상 성립하는 시스템 동작 규칙을 설명하기 위해",
+      "향후 업데이트에서 삭제될 구버전 기능을 예고하기 위해",
+      "사용자에게 직접 명령을 내리는 명령문을 만들기 위해"
     ],
     "answer": 1,
     "okMsg": "기술 명세서에서 현재시제는 변하지 않는 시스템의 기본 동작 규칙(스펙)을 나타냅니다!",
@@ -419,10 +419,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "다음 중 <code>deprecate</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "새 기능을 정식으로 출시해 기본값으로 설정하다",
-      "구버전 기능의 사용을 권장하지 않고 향후 폐기 예정으로 표시하다",
-      "서버의 CPU 사용량을 절반 이하로 최적화하다",
-      "데이터베이스의 백업 본을 다른 리전으로 복제하다"
+      "새 기능을 정식으로 출시해 기본 옵션으로 설정하다",
+      "구버전 사용을 비권장하고 향후 폐기 예정으로 표시하다",
+      "서버의 CPU와 메모리 사용량을 절반 이하로 최적화하다",
+      "데이터베이스의 백업 본을 다른 리전 서버로 복제하다"
     ],
     "answer": 1,
     "okMsg": "deprecated는 당장 에러가 안 나더라도 곧 사라질 구버전 기능이니 쓰지 말라는 경고입니다!",
@@ -432,10 +432,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "다음 문장의 <code>will overwrite</code>가 전달하는 뉘앙스로 가장 알맞은 것은?<br><blockquote><code>Calling reset will overwrite the audit buffer.</code></blockquote>",
     "choices": [
-      "리셋을 호출하면 감사 버퍼가 덮어써지는 확정적 결과가 발생한다",
+      "리셋 호출 시 감사 버퍼가 덮어써지는 확정적 결과다",
       "과거에 리셋을 호출했을 때 감사 버퍼가 복구된 적이 있다",
       "감사 버퍼가 가득 차면 리셋 기능이 자동으로 비활성화된다",
-      "리셋을 호출하더라도 감사 버퍼의 기존 데이터는 안전하다"
+      "리셋을 호출하더라도 감사 버퍼의 기존 데이터는 유지된다"
     ],
     "answer": 0,
     "okMsg": "기술 문서의 will은 특정 동작 실행 시 반드시 뒤따르는 결과·경고를 나타냅니다!",
@@ -472,9 +472,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 로그 문장의 <strong>시제 차이</strong>를 올바르게 해석한 것은?<br><blockquote>(A) <code>The server cached the expired key at 00:01.</code><br>(B) <code>The server has already cached the expired key.</code></blockquote>",
     "choices": [
       "(A)는 현재도 캐시에 남아 있음을 강조하고, (B)는 과거 시점의 단순 기록이다",
-      "(A)는 특정 과거 시점의 사건 기록이고, (B)는 그 결과가 현재 상태까지 유지됨을 강조한다",
-      "시스템 동작상 (A)는 앞으로 캐시될 예정임을 뜻하고, (B)는 캐시 기능 자체가 삭제되었음을 뜻한다",
-      "(A)와 (B)는 시제 표기만 다를 뿐 시스템의 현재 상태를 동일하게 나타낸다"
+      "(A)는 과거 시점의 사건 기록이고, (B)는 그 결과가 현재까지 유지됨을 뜻한다",
+      "(A)는 앞으로 캐시될 예정임을 뜻하고, (B)는 캐시 기능 자체가 삭제되었음을 뜻한다",
+      "(A)와 (B)는 시제 표기만 다를 뿐 시스템의 현재 캐시 상태를 동일하게 나타낸다"
     ],
     "answer": 1,
     "okMsg": "과거시제(cached)는 과거 사건 기록, 현재완료(has cached)는 과거에 캐시되어 지금도 그 상태임을 강조합니다!",
@@ -511,9 +511,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 영문 경고문에서 <strong>시제와 동사 의미의 조합</strong>으로 인해 개발자가 즉시 취해야 할 가장 적절한 조치는?<br><blockquote><code>This migration tool has already initialized the schema, and running it again will overwrite existing records.</code></blockquote>",
     "choices": [
       "스키마가 아직 초기화되지 않았으므로 도구를 한 번 더 실행해 초기화를 완료한다",
-      "이미 초기화가 끝난 상태이며 재실행 시 기존 레코드가 덮어써지므로 재실행을 중단한다",
+      "이미 초기화가 끝났고 재실행 시 기존 레코드가 덮어써지므로 실행을 중단한다",
       "기존 레코드가 자동으로 백업된 뒤 새 레코드가 끝에 덧붙여지므로 안심하고 재실행한다",
-      "도구가 폐기 예정 상태이므로 스키마 초기화 자체가 무시되니 로그만 삭제한다"
+      "도구가 폐기 예정 상태라 스키마 초기화 자체가 무시되므로 로그만 정리하고 끝낸다"
     ],
     "answer": 1,
     "okMsg": "has already initialized(이미 초기화 완료) + will overwrite(재실행 시 덮어쓰기 경고)이므로 재실행을 멈춰야 합니다!",
@@ -562,7 +562,7 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "영문 기술 문서와 로그에서 동사 <code>overwrite</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "실무 문서 기준 메모리를 할당하다",
+      "메모리를 할당하다",
       "기존 내용을 덮어쓰다",
       "작업을 중단하다",
       "주소를 해석하다"
@@ -601,7 +601,7 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "영문 기술 문서와 로그에서 동사 <code>terminate</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "표준 스펙상 데이터를 이관하다",
+      "데이터를 이관하다",
       "유효성을 검증하다",
       "프로세스를 종료하다",
       "메모리를 예약하다"
@@ -614,7 +614,7 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "영문 기술 문서와 로그에서 동사 <code>discard</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "실무 문서 기준 스키마를 초기화하다",
+      "스키마를 초기화하다",
       "데이터를 버리다·폐기하다",
       "패킷을 복제하다",
       "지연을 측정하다"
@@ -627,7 +627,7 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "영문 기술 문서와 로그에서 동사 <code>migrate</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "시스템 동작상 권한을 거부하다",
+      "권한을 거부하다",
       "예외를 던지다",
       "문자열을 자르다",
       "데이터·시스템을 이관하다"
@@ -653,10 +653,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "시제 감각상 <code>The worker has already revoked the token.</code>이 전달하는 현재 상태는?",
     "choices": [
-      "토큰이 매시간 반복적으로 재발급된다",
-      "표준 스펙상 토큰이 취소되기 직전이라 지금은 유효하다",
-      "토큰이 내일 오전에 취소될 예정이다",
-      "토큰이 이미 취소되어 지금 이 순간에도 무효 상태다"
+      "토큰이 매시간 정각마다 반복적으로 재발급된다",
+      "토큰이 취소되기 직전이라 지금은 아직 유효하다",
+      "토큰이 내일 오전 정기 점검 때 취소될 예정이다",
+      "토큰이 이미 취소되어 현재도 무효 상태다"
     ],
     "answer": 3,
     "okMsg": "현재완료(has revoked)는 과거 동작이 현재 상태까지 이어짐을 강조합니다!",
@@ -667,9 +667,9 @@ window.QUIZ_POOL = [
     "stemHtml": "로그 <code>The daemon crashed at 02:14:09.</code>에 단순 과거시제를 쓴 이유는?",
     "choices": [
       "특정 과거 시각에 발생해 끝난 사건 기록이기 때문이다",
-      "실무 문서 기준 항상 성립하는 시스템 기본 규칙을 설명하기 때문이다",
-      "앞으로 발생할 확정적 경고를 예고하기 때문이다",
-      "현재도 충돌이 무한 반복 중임을 강조하기 때문이다"
+      "항상 성립하는 시스템 기본 동작 규칙이기 때문이다",
+      "앞으로 발생할 확정적 오류 경고를 예고하기 때문이다",
+      "현재 시점까지도 충돌이 무한 반복 중임을 강조하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "타임스탬프와 함께 쓰이는 과거형은 특정 시점의 로그 사건 기록입니다!",
@@ -679,10 +679,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "문서 경고 <code>Running flush will discard uncommitted writes.</code>에서 <code>will</code>의 기능은?",
     "choices": [
-      "이미 버퍼가 비워져 있음을 보고한다",
-      "과거에 발생했던 일회성 오류를 회상한다",
-      "명령 실행 시 반드시 뒤따르는 확정적 결과를 경고한다",
-      "시스템 동작상 사용자의 선택적 희망 사항을 정중히 묻는다"
+      "이미 버퍼가 깨끗하게 비워져 있음을 보고한다",
+      "과거 실행에서 발생했던 일회성 오류를 회상한다",
+      "실행 시 반드시 뒤따르는 확정적 결과를 경고한다",
+      "사용자의 선택적 희망 사항을 정중하게 확인한다"
     ],
     "answer": 2,
     "okMsg": "기술 문서의 will은 특정 동작 실행 시 발생하는 확정적 결과·경고입니다!",
@@ -718,10 +718,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "문장 <code>The service validates every signature before forwarding.</code>의 시제 의미는?",
     "choices": [
-      "다음 버전부터 새로 도입될 미래 기능이다",
-      "실무 문서 기준 어젯밤 딱 한 번 실행되고 끝난 임시 작업이다",
-      "이미 폐기되어 더 이상 실행되지 않는 규칙이다",
-      "시점과 무관하게 항상 적용되는 시스템 동작 규칙이다"
+      "다음 메이저 버전부터 새로 도입될 미래 기능이다",
+      "어젯밤 딱 한 번 실행되고 종료된 임시 작업이다",
+      "이미 폐기되어 더 이상 실행되지 않는 구버전 규칙이다",
+      "시점과 무관하게 항상 적용되는 동작 규칙이다"
     ],
     "answer": 3,
     "okMsg": "기술 문서의 현재시제는 항상 성립하는 스펙·규칙을 나타냅니다!",
@@ -731,10 +731,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 상",
     "stemHtml": "다음 문장의 시제 오류를 고친 것으로 가장 알맞은 것은?<br><blockquote><code>The server deprecated the v1 key since March 2024.</code></blockquote>",
     "choices": [
-      "deprecated를 allocates로 바꾸어 의미를 반전한다 by default",
-      "since를 will로 바꾸어 미래 시제로 통일한다",
-      "deprecated를 has deprecated로 고쳐 현재까지 지속됨을 나타낸다",
-      "March 2024를 at runtime으로 바꾼다"
+      "deprecated를 allocates로 바꾸어 키 할당 의미로 고친다",
+      "since를 will로 바꾸어 미래 시제 문장으로 통일한다",
+      "deprecated를 has deprecated로 고쳐 현재 지속을 맞춘다",
+      "March 2024를 at runtime으로 바꾸어 시점을 지운다"
     ],
     "answer": 2,
     "okMsg": "since + 과거 시점은 현재완료(has deprecated)와 짝을 이뤄야 합니다!",
@@ -770,9 +770,9 @@ window.QUIZ_POOL = [
     "source": "EP.02 상",
     "stemHtml": "다음 로그 3줄을 보고 현재 시스템 상태를 가장 정확히 진단한 것은?<br><blockquote><code>1. Config initialized at 01:00.<br>2. Admin has revoked key-A.<br>3. Calling sync will flush the queue.</code></blockquote>",
     "choices": [
-      "key-A는 아직 유효하며 1시에 큐가 이미 비워졌다",
-      "key-A가 앞으로 취소될 예정이며 sync는 큐를 보존한다",
-      "설정은 1시에 초기화됐고 key-A는 현재 무효이며, sync 호출 시 큐가 비워진다",
+      "key-A는 아직 유효하며 1시에 대기 큐가 이미 비워졌다",
+      "key-A가 곧 취소될 예정이며 sync는 기존 큐를 보존한다",
+      "1시에 초기화됐고 key-A는 무효며 sync 시 큐가 비워진다",
       "설정이 아직 초기화되지 않아 sync를 호출해야 초기화된다"
     ],
     "answer": 2,
@@ -784,9 +784,9 @@ window.QUIZ_POOL = [
     "stemHtml": "영문 기술 문서나 시스템 로그에서 <code>by ~</code> 없는 <strong>수동태</strong>가 자주 쓰이는 가장 큰 이유는?",
     "choices": [
       "영어 문법상 주어가 사물일 때는 능동태를 쓸 수 없기 때문이다",
-      "행위자보다 처리 대상인 데이터나 시스템 상태가 더 중요하기 때문이다",
-      "수동태를 쓰면 문장의 길이가 항상 절반 이하로 줄어들기 때문이다",
-      "컴퓨터 로그에는 과거시제 동사를 직접 표기할 수 없기 때문이다"
+      "행위자보다 처리 대상 데이터나 시스템 상태가 중요하기 때문이다",
+      "수동태를 쓰면 기술 문장의 길이가 항상 절반 이하로 줄기 때문이다",
+      "컴퓨터 로그에는 과거시제 능동 동사를 직접 표기할 수 없기 때문이다"
     ],
     "answer": 1,
     "okMsg": "기술 문서에서는 '누가 했는가'보다 '어떤 객체·데이터가 어떻게 처리되는가'가 핵심입니다!",
@@ -888,8 +888,8 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 보안 감사 로그 문장에는 수동태 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>All user passwords must encrypted before they are stored in the database.</code></blockquote>",
     "choices": [
       "must encrypted를 must be encrypted로 고친다",
-      "are stored를 storing으로 고쳐 능동태로 바꾼다",
-      "before를 by로 바꾸어 행위자를 명시한다",
+      "are stored를 storing으로 고쳐 능동태 형태로 바꾼다",
+      "before를 전치사 by로 바꾸어 암호화 행위자를 명시한다",
       "All user passwords를 단수형으로 바꾸고 must를 삭제한다"
     ],
     "answer": 0,
@@ -901,9 +901,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장을 비교했을 때, 장애 조사 보고서에서 <strong>(B) 문장이 (A)보다 더 강력한 증거가 되는 이유</strong>는?<br><blockquote>(A) <code>The routing table was altered at 00:01:30.</code><br>(B) <code>The routing table has been altered by an external proxy since 00:01:30.</code></blockquote>",
     "choices": [
       "(B)는 변조가 이미 자동 복구되어 현재는 안전함을 보장하기 때문이다",
-      "(B)는 변조 주체(by ~)와 현재까지 변조 상태가 지속됨을 함께 명시하기 때문이다",
-      "(B)는 수동태가 아닌 능동태로 쓰여 문장 길이가 훨씬 간결하기 때문이다",
-      "(A)는 과거 시점을 알 수 없지만 (B)는 미래의 예정된 패치를 설명하기 때문이고 잘못 해석하는 경우다"
+      "(B)는 행위자(by ~)와 현재까지 변조 상태가 지속됨을 함께 밝히기 때문이다",
+      "(B)는 수동태가 아닌 능동태로 쓰여 보고서 문장이 훨씬 간결하기 때문이다",
+      "(A)는 과거 시점을 알 수 없지만 (B)는 향후 예정된 패치를 설명하기 때문이다"
     ],
     "answer": 1,
     "okMsg": "현재완료 수동태(has been altered)로 현재 지속 상태를, by an external proxy로 행위자까지 특정했기 때문입니다!",
@@ -978,10 +978,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>Raw passwords should not be stored in logs.</code>의 해석은?",
     "choices": [
-      "일반적으로 원본 비밀번호를 반드시 로그에 저장해야 한다",
-      "원본 비밀번호는 로그에 저장되지 않는 것이 권장된다",
-      "원본 비밀번호가 이미 로그에서 복구되었다",
-      "로그가 비밀번호를 자동으로 암호화한다"
+      "보안 감사를 위해 원본 비밀번호를 반드시 로그에 저장해야 한다",
+      "원본 비밀번호는 로그에 저장하지 않는 것이 권장된다",
+      "원본 비밀번호가 이미 로그 파일에서 안전하게 복구되었다",
+      "로그 시스템이 저장 시 비밀번호를 자동으로 암호화한다"
     ],
     "answer": 1,
     "okMsg": "should not be + p.p.는 비권장 수동태입니다.",
@@ -991,10 +991,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>The connection was dropped due to timeout.</code>에서 <code>by ~</code>가 생략된 이유는?",
     "choices": [
-      "영어 문법상 timeout 앞에는 by를 못 쓰기 때문이다",
-      "과거시제에서는 by를 절대 쓸 수 없기 때문이다",
-      "연결이 스스로 자신을 끊은 능동태이기 때문이다",
-      "행위자보다 연결이 끊긴 사건 자체가 중요하기 때문이다"
+      "영어 문법상 timeout 앞에는 by를 쓸 수 없기 때문이다",
+      "단순 과거시제 문장에서는 by를 생략해야 하기 때문이다",
+      "연결이 스스로 자신을 끊어 낸 능동태 문장이기 때문이다",
+      "행위자보다 연결이 끊긴 사건이 중요하기 때문이다"
     ],
     "answer": 3,
     "okMsg": "기술 로그는 행위자보다 처리 대상을 강조합니다.",
@@ -1005,9 +1005,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>All inputs are sanitized before parsing.</code>의 해석은?",
     "choices": [
       "모든 입력은 파싱 전에 정화(살균)된다",
-      "파싱이 끝난 뒤 입력이 삭제된다",
-      "실무 문서 기준 입력 중 일부만 선택적으로 무시된다",
-      "모든 입력이 파서를 직접 수정한다"
+      "파싱이 끝난 뒤에 입력이 모두 삭제된다",
+      "들어온 입력 중 일부만 선택적으로 무시된다",
+      "모든 입력이 파서 설정을 직접 수정한다"
     ],
     "answer": 0,
     "okMsg": "are sanitized는 현재 수동태 규칙입니다.",
@@ -1017,10 +1017,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>The memory can be freed manually.</code>의 해석은?",
     "choices": [
-      "메모리가 자동으로 두 배 확장된다",
-      "메모리는 절대 해제할 수 없다",
+      "할당된 메모리가 자동으로 두 배 확장된다",
+      "할당된 메모리는 절대 수동 해제할 수 없다",
       "메모리는 수동으로 해제될 수 있다",
-      "메모리가 부팅 시 강제로 잠긴다"
+      "메모리가 시스템 부팅 시 강제로 잠긴다"
     ],
     "answer": 2,
     "okMsg": "can be + p.p.는 가능 수동태입니다.",
@@ -1069,10 +1069,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 중",
     "stemHtml": "<code>The audit log was altered.</code> vs <code>The audit log has been altered.</code>의 차이는?",
     "choices": [
-      "전자는 미래 예고, 후자는 과거 완료다",
-      "두 문장은 시제와 뉘앙스가 완전히 같다",
-      "전자는 능동태, 후자는 수동태다",
-      "전자는 과거 사건 기록, 후자는 지금도 변조된 상태임을 강조한다"
+      "전자는 미래의 변경 예고, 후자는 단순 과거 완료다",
+      "두 문장은 시제와 현재 상태 뉘앙스가 완전히 같다",
+      "전자는 행위자 중심 능동태, 후자는 대상 중심 수동태다",
+      "전자는 과거 기록, 후자는 지금도 변조된 상태임을 뜻한다"
     ],
     "answer": 3,
     "okMsg": "현재완료 수동태(has been p.p.)는 현재까지 유지되는 상태를 강조합니다.",
@@ -1095,10 +1095,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 중",
     "stemHtml": "다음 문장 <code>The job was aborted by the scheduler.</code>에서 동작을 당한 대상과 행위자는?",
     "choices": [
-      "대상: The job / 행위자: 없음",
+      "대상: The job / 행위자: 문장에 명시 없음",
       "대상: the scheduler / 행위자: The job",
       "대상: The job / 행위자: the scheduler",
-      "대상: aborted / 행위자: The job"
+      "대상: aborted / 행위자: The job(주어)"
     ],
     "answer": 2,
     "okMsg": "주어가 대상, by 뒤가 행위자입니다.",
@@ -1109,9 +1109,9 @@ window.QUIZ_POOL = [
     "stemHtml": "기술 문서에서 <code>The port is bound at startup.</code>의 <code>bound</code> 원형과 뜻은?",
     "choices": [
       "bind — 포트가 시작 시 묶인다(할당된다)",
-      "실무 문서 기준 break — 포트가 시작 시 깨진다",
-      "bounce — 포트가 튕겨 나간다",
-      "build — 포트가 새로 빌드된다"
+      "break — 포트가 시작 시 충돌해 끊긴다",
+      "bounce — 포트가 재시작하며 튕겨 나간다",
+      "build — 포트가 실행 전에 새로 빌드된다"
     ],
     "answer": 0,
     "okMsg": "bind의 과거분사가 bound입니다.",
@@ -1122,9 +1122,9 @@ window.QUIZ_POOL = [
     "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>All temporary files should deleted after the build finishes.</code></blockquote>",
     "choices": [
       "should deleted를 should be deleted로 고친다",
-      "All temporary files를 단수로 바꾼다 by default",
-      "finishes를 finished로 고친다",
-      "after를 by로 고친다"
+      "All temporary files를 단수형 명사로 바꾸어 맞춘다",
+      "finishes를 과거형 finished로 고쳐 시제를 맞춘다",
+      "접속사 after를 전치사 by로 고쳐 행위자를 나타낸다"
     ],
     "answer": 0,
     "okMsg": "조동사 뒤 수동태에는 반드시 be가 필요합니다.",
@@ -1134,10 +1134,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 상",
     "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>The session token has altered by an unknown proxy since midnight.</code></blockquote>",
     "choices": [
-      "since를 for로 고쳐 기간을 나타낸다",
-      "has altered를 has been altered로 고쳐 수동태를 맞춘다",
-      "by를 with로 고쳐 도구를 나타낸다",
-      "altered를 altering으로 고친다"
+      "since를 전치사 for로 고쳐 지속 기간을 나타낸다",
+      "has altered를 has been altered로 고친다",
+      "행위자 by를 도구 전치사 with로 고쳐 문맥을 맞춘다",
+      "과거분사 altered를 현재분사 altering으로 고친다"
     ],
     "answer": 1,
     "okMsg": "토큰이 변조를 당하고 뒤에 by 행위자가 있으므로 has been altered여야 합니다.",
@@ -1147,10 +1147,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 상",
     "stemHtml": "다음 감사 보고서 문장이 <strong>책임 소재를 특정할 수 있는 이유</strong>는?<br><blockquote><code>The whitelist rule was overwritten by service-account-04 at 03:12.</code></blockquote>",
     "choices": [
-      "행위자를 의도적으로 생략했기 때문이다",
-      "by 뒤에 행위자(service-account-04)와 시각이 명시되어 있기 때문이다",
-      "수동태 대신 능동태로 쓰였기 때문이다",
-      "현재완료 시제로 미래 동작을 예고했기 때문이다"
+      "보안을 위해 행위자를 의도적으로 생략했기 때문이다",
+      "by 뒤의 행위자(service-account-04)와 시각이 명시됐다",
+      "수동태 대신 책임 주체가 드러나는 능동태로 쓰였기 때문이다",
+      "현재완료 시제를 사용해 향후 덮어쓰기 동작을 예고했기 때문이다"
     ],
     "answer": 1,
     "okMsg": "by service-account-04로 행위자를 명시했습니다.",
@@ -1161,9 +1161,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server closed the socket.</code><br>(B) <code>The socket was closed.</code></blockquote>",
     "choices": [
       "(A)는 클라이언트가 닫았음을, (B)는 서버가 닫았음을 뜻한다",
-      "(A)는 미래 예고, (B)는 상시 규칙이다",
-      "(A)는 서버가 닫았음을 명시하고, (B)는 누가 닫았는지 밝히지 않은 채 닫힌 사실만 알린다",
-      "(A)는 아직 열려 있고, (B)는 닫혀 있다"
+      "(A)는 미래의 종료 예고이고, (B)는 항상 적용되는 규칙이다",
+      "(A)는 서버를 행위자로 밝히고, (B)는 닫힌 사실만 알린다",
+      "(A)는 소켓이 아직 열려 있고, (B)는 이미 닫혀 있음을 뜻한다"
     ],
     "answer": 2,
     "okMsg": "능동태는 행위자를 밝히고, by 없는 수동태는 결과 사실만 기술합니다.",
@@ -1264,10 +1264,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "두 문장의 시간 표현 차이로 가장 알맞은 것은?<br><blockquote>(A) <code>Submit the patch by 09:00.</code><br>(B) <code>Submit the patch within 2 hours.</code></blockquote>",
     "choices": [
-      "(A)는 소요 기간의 한도를 말하고, (B)는 특정 마감 시각을 말한다",
-      "(A)는 9시라는 마감 시각까지를 말하고, (B)는 2시간이라는 기간 이내를 말한다",
-      "(A)는 9시 정각 이후를 뜻하고, (B)는 2시간 동안 계속 제출해야 함을 뜻한다",
-      "(A)와 (B) 모두 마감 없이 자율적으로 제출해도 된다는 권고 표현이다"
+      "(A)는 소요 기간의 상한을 말하고, (B)는 특정 마감 시각을 말한다",
+      "(A)는 9시 마감 시각까지를, (B)는 2시간 기간 이내를 말한다",
+      "(A)는 9시 정각 이후를 뜻하고, (B)는 2시간 동안 계속 제출함을 뜻한다",
+      "(A)와 (B) 모두 마감 제한 없이 자율적으로 제출해도 된다는 권고다"
     ],
     "answer": 1,
     "okMsg": "by + 시점(~까지 마감), within + 기간(~이내에)으로 구분합니다!",
@@ -1277,9 +1277,9 @@ window.QUIZ_POOL = [
     "source": "EP.04 상",
     "stemHtml": "다음 영문 문장에는 전치사 오용이 1곳 숨어 있다. 보안·기술 문맥에 맞게 올바르게 고친 것은?<br><blockquote><code>The session token was encrypted by AES-256 and sent without port 443.</code></blockquote>",
     "choices": [
-      "without port 443을 on port 443(또는 over port 443)으로 고치고, 암호화 도구 앞은 with AES-256으로 쓰는 것이 자연스럽다",
+      "without port 443을 on으로, by AES-256을 with로 고친다",
       "encrypted를 encrypting으로 바꾸고 by를 from으로 고쳐 출발지를 명시한다",
-      "sent를 arrived로 바꾸고 without을 within으로 고쳐 시간 제한을 나타낸다",
+      "sent를 arrived로 바꾸고 without을 within으로 고쳐 제한 시간을 나타낸다",
       "AES-256 앞에 at을 붙이고 port 443 앞은 in으로 고쳐 내부 저장을 뜻하게 한다"
     ],
     "answer": 0,
@@ -1292,7 +1292,7 @@ window.QUIZ_POOL = [
     "choices": [
       "서울에서 출발해 승인된 중계기를 거쳐 32ms 만에 헤더 변경 없이 취리히에 도착했다",
       "서울에서 출발해 승인된 중계기를 거쳐 49ms 만에 원문 헤더 그대로 취리히에 도착했다",
-      "서울에서 출발해 승인된 중계기를 거쳐 18ms 만에 도착했으나 중계기가 헤더 1바이트를 수정했다",
+      "서울에서 승인 중계기를 거쳐 18ms 만에 도착했으나 헤더 1바이트가 수정됐다",
       "서울에서 출발해 직통 경로로 12ms 만에 헤더 변경 없이 취리히에 도착했다"
     ],
     "answer": 2,
@@ -1446,10 +1446,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "<code>by 5pm</code>과 <code>within 5 hours</code>의 차이로 옳은 것은?",
     "choices": [
-      "둘 다 5시간 초과를 뜻한다",
-      "둘 다 선택 사항을 뜻한다",
-      "by는 마감 시점, within은 허용 기간 이내를 뜻한다",
-      "실무 문서 기준 by는 기간, within은 특정 시각을 뜻한다"
+      "둘 다 기준 시점보다 5시간 초과를 뜻한다",
+      "둘 다 마감 없이 제출하는 선택 사항을 뜻한다",
+      "by는 마감 시점, within은 허용 기간 이내다",
+      "by는 허용 기간, within은 특정 마감 시각을 뜻한다"
     ],
     "answer": 2,
     "okMsg": "by + 시점, within + 기간입니다.",
@@ -1459,10 +1459,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "<code>signed with key-A</code>와 <code>signed by service-B</code>의 차이는?",
     "choices": [
-      "둘 다 서명 없이 전송됨을 뜻한다",
-      "둘 다 경유지를 나타낸다",
-      "with는 서명 도구(키), by는 서명 주체(서비스)를 나타낸다",
-      "with는 행위자, by는 도구를 나타낸다"
+      "둘 다 별도의 서명 없이 평문으로 전송됨을 뜻한다",
+      "둘 다 패킷이 거쳐 가는 중간 경유지를 나타낸다",
+      "with는 서명 도구(키), by는 서명 주체(서비스)다",
+      "with는 서명 행위자, by는 암호화 도구를 나타낸다"
     ],
     "answer": 2,
     "okMsg": "도구는 with, 행위자는 by입니다.",
@@ -1485,10 +1485,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "<code>The file was loaded into memory and written out of the buffer.</code>의 방향 해석은?",
     "choices": [
-      "메모리와 버퍼 사이에서 영구 정지했다",
+      "메모리와 버퍼 사이에서 전송이 영구 정지했다",
       "메모리 안으로 적재되고 버퍼 밖으로 빠져나갔다",
-      "메모리를 경유해 버퍼 없이 전송되었다",
-      "표준 스펙상 메모리 밖으로 삭제되고 버퍼 안으로 들어갔다"
+      "메모리를 경유해 버퍼 없이 바로 전송되었다",
+      "메모리 밖으로 삭제되고 버퍼 안으로 새로 들어갔다"
     ],
     "answer": 1,
     "okMsg": "into(안으로 진입), out of(밖으로 이탈)입니다.",
@@ -1498,10 +1498,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 중",
     "stemHtml": "<code>Latency stays between 2ms and 5ms.</code>의 의미는?",
     "choices": [
-      "실무 문서 기준 지연 시간이 5ms를 초과한다",
-      "지연 시간이 2ms 미만이다",
+      "정상 구간을 벗어나 지연 시간이 5ms를 초과한다",
+      "응답 속도가 빨라져 지연 시간이 2ms 미만이다",
       "지연 시간이 2ms와 5ms 사이로 유지된다",
-      "지연 시간이 정확히 7ms다"
+      "지연 시간이 두 값의 합인 정확히 7ms다"
     ],
     "answer": 2,
     "okMsg": "between A and B는 A와 B 사이입니다.",
@@ -1511,10 +1511,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 상",
     "stemHtml": "전치사 오용을 바르게 수정한 것은?<br><blockquote><code>The service listens in port 443 and must reply by 50ms.</code></blockquote>",
     "choices": [
-      "50ms를 09:00으로만 바꾸고 in은 둔다",
-      "in port 443을 on port 443으로, by 50ms를 within 50ms로 고친다",
-      "in을 at으로, by를 without으로 고친다",
-      "port 443을 memory로 바꾼다"
+      "50ms를 마감 시각 09:00으로 바꾸고 in port 표현은 그대로 둔다",
+      "in port는 on port로, by 50ms는 within 50ms로 고친다",
+      "in을 시각 전치사 at으로 바꾸고 by를 제외 전치사 without으로 고친다",
+      "port 443을 내부 저장소인 memory로 바꾸어 전치사 in에 맞춘다"
     ],
     "answer": 1,
     "okMsg": "포트는 on, 기간 이내는 within이 정확합니다.",
@@ -1524,10 +1524,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 상",
     "stemHtml": "다음 보안 정책을 위반한 사례는?<br><blockquote><code>Keys must be sent via TLS on port 443 within 200ms without logging raw bytes.</code></blockquote>",
     "choices": [
-      "TLS 443 포트로 150ms 만에 로그 없이 전송했다",
-      "TLS 443 포트로 12ms 만에 로그 없이 전송했다",
-      "TLS 443 포트로 199ms 만에 원본 비노출로 전송했다",
-      "TLS 443 포트로 80ms 만에 전송했으나 원본 바이트를 로그에 남겼다"
+      "TLS 443 포트로 150ms 만에 원본 로그 없이 안전하게 전송했다",
+      "TLS 443 포트로 12ms 만에 평문 기록 없이 정상적으로 전송했다",
+      "TLS 443 포트로 199ms 만에 원본 바이트 비노출로 전송했다",
+      "TLS 443 포트로 80ms 만에 보냈으나 원본 바이트를 로깅했다"
     ],
     "answer": 3,
     "okMsg": "without logging raw bytes를 위반했습니다.",
@@ -1550,10 +1550,10 @@ window.QUIZ_POOL = [
     "source": "EP.04 상",
     "stemHtml": "<code>Access is blocked without a token signed with key-A by auth-server.</code>가 허용하는 유일한 경우는?",
     "choices": [
-      "key-A 없이 auth-server가 보낸 요청일 때",
+      "key-A 서명 없이 auth-server가 직접 보낸 요청일 때",
       "auth-server가 key-A로 서명한 토큰이 있을 때",
-      "서명 없는 토큰을 포트 443으로 보낼 때",
-      "실무 문서 기준 auth-server를 거치지 않고 key-A만 보낼 때"
+      "서명이 없는 일반 토큰을 포트 443으로 보낼 때",
+      "auth-server를 거치지 않고 key-A 값만 단독으로 보낼 때"
     ],
     "answer": 1,
     "okMsg": "without의 부정을 해소하려면 key-A(도구)로 auth-server(행위자)가 서명한 토큰이 필요합니다.",
@@ -1602,8 +1602,8 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "다음 문장에서 <code>SHOULD</code>가 전달하는 실무적 의미로 가장 적절한 것은?<br><blockquote><code>Clients SHOULD validate server certificates.</code></blockquote>",
     "choices": [
-      "검증 여부는 완전히 자유이며 무시해도 아무 문제가 없다",
-      "타당한 예외 사유가 없다면 따르는 것이 강력히 권장된다",
+      "검증 여부는 완전히 자유라 무시해도 문제가 없다",
+      "타당한 예외가 없다면 따르는 것이 강력히 권장된다",
       "인증서 검증 기능은 구버전이라 향후 삭제될 예정이다",
       "서버가 클라이언트의 인증서를 강제로 폐기해야 한다"
     ],
@@ -1682,7 +1682,7 @@ window.QUIZ_POOL = [
     "choices": [
       "의무: 참석 여부는 자율 선택 / 재량: 검증되지 않은 주장은 반드시 기각됨",
       "의무: 모든 지역 리드 필수 참석 / 재량: 미검증 주장은 예고 없이 기각될 수 있음",
-      "의무: 모든 지역 리드 참석 권장 / 재량: 미검증 주장은 사전에 반드시 통보해야 함",
+      "의무: 모든 지역 리드 참석 권장 / 재량: 미검증 주장은 사전 통보 필요",
       "의무: 검증된 주장만 참석 가능 / 재량: 지역 리드는 세션을 예고 없이 취소할 수 있음"
     ],
     "answer": 1,
@@ -1758,10 +1758,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "<code>Servers MAY support compression.</code>의 해석은?",
     "choices": [
-      "서버는 압축을 절대 지원하면 안 된다",
+      "서버는 응답 압축을 절대 지원해서는 안 된다",
       "서버는 압축을 선택적으로 지원할 수 있다",
-      "서버는 압축을 지원하지 않을 것이다",
-      "서버는 압축을 반드시 지원해야 한다"
+      "서버는 향후 버전에서 압축을 지원하지 않을 것이다",
+      "서버는 모든 응답에서 압축을 반드시 지원해야 한다"
     ],
     "answer": 1,
     "okMsg": "MAY는 구현자 재량의 선택 허용입니다.",
@@ -1771,10 +1771,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "계약서·명세서에서 <code>The vendor SHALL deliver source code.</code>의 뜻은?",
     "choices": [
-      "공급사가 소스코드를 인도할지도 모른다",
+      "공급사가 상황에 따라 소스코드를 인도할지도 모른다",
       "공급사는 소스코드를 반드시 인도해야 한다",
-      "공급사는 소스코드를 인도하지 않아도 된다",
-      "공급사가 과거에 소스코드를 인도했다"
+      "공급사는 원하지 않으면 소스코드를 인도하지 않아도 된다",
+      "공급사가 이전 계약 단계에서 소스코드를 인도했다"
     ],
     "answer": 1,
     "okMsg": "명세서·계약서의 SHALL은 MUST와 같은 의무입니다.",
@@ -1797,10 +1797,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 하",
     "stemHtml": "<code>MUST NOT</code>을 ‘가급적 하지 않는 것이 좋습니다’로 번역하면 생기는 문제는?",
     "choices": [
-      "문법이 더 정확해진다",
-      "아무런 의미 차이가 없다",
-      "절대 의무로 강도가 올라간다",
-      "1등급 절대 금지를 2등급 비권장으로 강등시키는 치명적 오역이다"
+      "한국어 문법이 더 부드럽고 정확하게 바뀐다",
+      "원문의 금지 강도와 아무런 의미 차이가 없다",
+      "권장 사항을 절대 의무 수준으로 끌어올린다",
+      "절대 금지를 단순 비권장으로 낮추는 오역이다"
     ],
     "answer": 3,
     "okMsg": "MUST NOT(절대 금지) ≠ SHOULD NOT(비권장)입니다.",
@@ -1836,10 +1836,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 중",
     "stemHtml": "다음 중 <code>SHOULD</code> 조항을 따르지 않아도 스펙 위반이 되지 않는 경우는?",
     "choices": [
-      "어떤 예외도 절대 허용되지 않는다",
-      "타당한 기술적 사유와 영향 분석이 충분히 검토된 예외 상황일 때",
-      "실무 문서 기준 SHOULD는 MAY와 완전히 같은 뜻이라 무시해도 될 때",
-      "개발자가 귀찮아서 문서를 안 읽었을 때"
+      "어떤 기술적 예외도 스펙상 절대 허용되지 않는다",
+      "타당한 기술적 사유와 영향 분석이 검토된 예외일 때",
+      "SHOULD는 MAY와 같은 뜻이라 자유롭게 생략할 때",
+      "일정이 촉박해 개발자가 해당 문서를 건너뛸 때"
     ],
     "answer": 1,
     "okMsg": "SHOULD는 타당한 이유와 영향 이해가 전제된 예외만 허용합니다.",
@@ -1865,7 +1865,7 @@ window.QUIZ_POOL = [
       "UTF-16으로 보내고 선택 헤더를 포함했다",
       "UTF-8로 보내고 선택 헤더를 생략했다",
       "인코딩 없이 빈 요청만 보냈다",
-      "UTF-8을 생략하고 선택 헤더만 보냈다"
+      "UTF-8 없이 선택 헤더만 보냈다"
     ],
     "answer": 1,
     "okMsg": "MUST는 필수, MAY는 생략 가능합니다.",
@@ -1875,10 +1875,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 중",
     "stemHtml": "<code>Proxies SHOULD preserve timestamps.</code>의 가장 정확한 번역은?",
     "choices": [
-      "프록시는 타임스탬프를 삭제해야 한다",
+      "프록시는 전달 전에 타임스탬프를 반드시 삭제해야 한다",
       "프록시는 타임스탬프를 보존하는 것이 강력히 권장된다",
-      "프록시는 타임스탬프를 절대 보존해서는 안 된다",
-      "프록시는 타임스탬프를 보존할 수도 있고 안 할 수도 있다(완전 자유)"
+      "프록시는 타임스탬프를 어떤 경우에도 보존하면 안 된다",
+      "프록시는 타임스탬프를 보존할지 완전히 자유롭게 고른다"
     ],
     "answer": 1,
     "okMsg": "SHOULD는 강력 권고입니다.",
@@ -1888,10 +1888,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 중",
     "stemHtml": "영문 보안 가이드 <code>Debug endpoints MUST NOT be exposed in production.</code>의 의미는?",
     "choices": [
-      "실무 문서 기준 운영 환경에서 디버그 엔드포인트를 노출하는 것이 권장된다",
-      "운영 환경에서 디버그 엔드포인트 노출은 선택 사항이다",
-      "운영 환경에서 디버그 엔드포인트를 절대 노출해서는 안 된다",
-      "운영 환경에서 디버그 엔드포인트가 자동으로 꺼질 것이다"
+      "운영 환경에서도 디버그 엔드포인트를 열어 두는 것이 권장된다",
+      "운영 환경에서 디버그 엔드포인트 노출은 팀별 선택 사항이다",
+      "운영 환경에서 디버그 엔드포인트를 절대 노출하면 안 된다",
+      "운영 환경으로 배포되면 디버그 엔드포인트가 자동으로 꺼진다"
     ],
     "answer": 2,
     "okMsg": "MUST NOT + 수동태 = 절대 금지입니다.",
@@ -1901,10 +1901,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 상",
     "stemHtml": "다음 명세를 모두 준수한 서버 구현체는?<br><blockquote><code>Servers SHALL reject expired tokens, MUST NOT log raw keys, SHOULD enable TLS 1.3, and MAY cache metadata.</code></blockquote>",
     "choices": [
-      "만료 토큰을 허용하고 원본 키를 로깅하지 않으며 TLS 1.3을 켰다",
-      "메타데이터를 캐시했으나 만료 토큰 검사를 생략했다",
-      "만료 토큰을 거절하고 원본 키를 로깅하지 않으며, TLS 1.3을 켜고 메타데이터는 캐시하지 않았다",
-      "만료 토큰을 거절했으나 디버깅을 위해 원본 키를 평문 로깅했다"
+      "만료 토큰을 허용하고 원본 키 로깅은 막으며 TLS 1.3을 켰다",
+      "메타데이터는 캐시했으나 만료 토큰 검증 로직을 생략했다",
+      "만료 토큰을 거절하고 원본 키 미로깅, TLS 1.3을 켰다",
+      "만료 토큰은 거절했으나 디버깅용 원본 키를 평문 로깅했다"
     ],
     "answer": 2,
     "okMsg": "SHALL과 MUST NOT은 필수, MAY(캐시)는 생략 가능합니다.",
@@ -1914,10 +1914,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 상",
     "stemHtml": "번역기가 <code>The relay SHALL NOT modify signed bytes.</code>를 ‘중계기가 서명 바이트를 수정하지 않을 것입니다’로 번역했을 때의 치명적 문제는?",
     "choices": [
-      "과거 시제로 바꾸어 타임라인을 왜곡했다",
-      "수동태를 능동태로 바꾸어 행위자를 숨겼다",
-      "절대 금지 규정을 단순 미래 예측으로 오역해 구현자의 준수 의무를 지워 버렸다",
-      "강도를 오히려 지나치게 높여 개발자를 위축시켰다"
+      "명세서의 현재 시제를 과거 시제로 바꾸어 타임라인을 왜곡했다",
+      "수동태 문장을 능동태로 바꾸어 실제 행위자를 문장에서 숨겼다",
+      "절대 금지를 단순 미래 예측으로 오역해 준수 의무를 지웠다",
+      "권고 수준의 강도를 과도하게 높여 구현자를 불필요하게 제한했다"
     ],
     "answer": 2,
     "okMsg": "SHALL NOT은 미래 예측이 아니라 절대 금지입니다.",
@@ -1929,7 +1929,7 @@ window.QUIZ_POOL = [
     "choices": [
       "503에서 지터와 함께 3회 재시도하고, 400에서는 재시도하지 않았다",
       "503에서 지터와 함께 재시도하고, 400에서는 즉시 중단했다",
-      "503에서 지터 없이 재시도하고, 400에서는 재시도하지 않았다",
+      "503에서 지터 없이 3회 재시도하고, 400에서는 재시도하지 않았다",
       "503에서 지터와 함께 재시도하고, 400에서도 1회 재시도했다"
     ],
     "answer": 3,
@@ -1940,10 +1940,10 @@ window.QUIZ_POOL = [
     "source": "EP.05 상",
     "stemHtml": "RFC 문서에서 <code>MAY</code>와 <code>SHOULD</code>를 구분해 설계해야 하는 가장 큰 이유는?",
     "choices": [
-      "SHOULD는 구버전 폐기 예정 표현이기 때문",
-      "타당한 근거 없이 생략 가능한 선택 기능(MAY)과 예외 시 리스크 검토가 필요한 권고(SHOULD)를 구분하기 위해",
-      "MAY는 보안에만, SHOULD는 성능에만 쓰는 문법 규칙이 있기 때문",
-      "MAY가 SHOULD보다 더 강한 법적 구속력을 갖기 때문"
+      "SHOULD는 다음 버전에서 폐기될 구버전 표현이기 때문이다",
+      "단순 선택(MAY)과 리스크 검토가 필요한 권고(SHOULD)를 구분한다",
+      "MAY는 보안 정책에만, SHOULD는 성능 튜닝에만 쓰는 규칙이다",
+      "MAY가 SHOULD보다 계약상 더 강한 법적 구속력을 갖기 때문이다"
     ],
     "answer": 1,
     "okMsg": "두 등급의 예외 허용 기준이 명확히 다릅니다.",
@@ -1966,10 +1966,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "다음 문장에서 <code>where</code>가 꾸며 주는 선행사와 역할로 알맞은 것은?<br><blockquote><code>In an environment where automated filters rewrite metadata, errors occur.</code></blockquote>",
     "choices": [
-      "errors를 꾸미는 시간 접속사",
+      "주절 errors를 꾸미는 시간 접속사",
       "an environment를 꾸미는 관계부사",
-      "metadata를 꾸미는 목적격 대명사",
-      "rewrite를 꾸미는 비교 전치사"
+      "동사 뒤 metadata를 꾸미는 목적격 대명사",
+      "동사 rewrite를 꾸미는 비교 전치사"
     ],
     "answer": 1,
     "okMsg": "where는 환경·시스템·상황 같은 추상적 공간(an environment) 뒤에서 관계부사로 쓰입니다!",
@@ -1979,10 +1979,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "다음 중 <strong>콤마 + <code>which</code></strong>가 앞 문장 전체의 결과를 이어 주는 용법으로 올바르게 해석된 것은?<br><blockquote><code>The gateway drops the packet, which triggers an immediate alert.</code></blockquote>",
     "choices": [
-      "게이트웨이가 패킷을 버리며, 그런데 그 사실이 즉각적인 경보를 유발한다",
-      "경보를 유발하는 게이트웨이가 패킷을 선택적으로 보존한다",
+      "게이트웨이가 패킷을 버리고, 그 결과가 즉각 경보를 유발한다",
+      "경보를 유발하는 게이트웨이가 정상 패킷을 골라 보존한다",
       "게이트웨이는 즉각적인 경보가 울린 뒤에만 패킷을 버린다",
-      "패킷을 버리는 조건이 충족될 때 게이트웨이가 경보를 삭제한다"
+      "패킷을 버리는 조건이 충족될 때 게이트웨이가 기존 경보를 삭제한다"
     ],
     "answer": 0,
     "okMsg": "콤마 뒤의 which는 앞 문장 전체(게이트웨이가 패킷을 버리는 것)를 받아 결과를 이어 줍니다!",
@@ -1992,10 +1992,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "다음 문장에서 생략된 단어와 그 위치로 알맞은 것은?<br><blockquote><code>The token the Seoul module sent failed validation.</code></blockquote>",
     "choices": [
-      "The token과 the Seoul 사이에 관계대명사 that(또는 which)이 생략됨",
-      "sent와 failed 사이에 접속사 and가 생략됨",
-      "failed와 validation 사이에 전치사 to가 생략됨",
-      "module과 sent 사이에 be동사 was가 생략됨"
+      "The token과 the Seoul 사이에 that(which)이 생략됨",
+      "동사 sent와 failed 사이에 등위 접속사 and가 생략됨",
+      "failed와 validation 사이에 방향 전치사 to가 생략됨",
+      "주어 module과 동사 sent 사이에 수동태 was가 생략됨"
     ],
     "answer": 0,
     "okMsg": "명사(The token) + 명사(the Seoul module) + 동사(sent)가 연달아 나오면 목적격 관계대명사 that/which가 생략된 자리입니다!",
@@ -2071,9 +2071,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 영문 기술 스펙의 <strong>의미 차이</strong>로 가장 정확한 것은?<br><blockquote>(A) <code>Delete all logs that contain raw keys.</code><br>(B) <code>Delete all logs, which contain raw keys.</code></blockquote>",
     "choices": [
       "(A)와 (B) 모두 원본 키가 들어있는 일부 로그만 선별해 삭제하라는 뜻이다",
-      "(A)는 원본 키를 포함한 로그만 삭제하라는 뜻이고, (B)는 모든 로그에 원본 키가 들어있으니 전부 삭제하라는 뜻이다",
-      "(A)는 모든 로그를 무조건 삭제하라는 뜻이고, (B)는 원본 키를 포함한 로그만 예외로 남기라는 뜻이고 잘못 해석하는 경우다",
-      "(A)는 삭제를 선택 사항으로 두고, (B)는 삭제를 금지하는 표현이다"
+      "(A)는 원본 키 포함 로그만, (B)는 모든 로그에 키가 있으니 전부 삭제하라는 뜻이다",
+      "(A)는 모든 로그를 무조건 삭제하고, (B)는 원본 키가 든 로그만 예외로 남기라는 뜻이다",
+      "(A)는 로그 삭제를 개발자 선택으로 두고, (B)는 삭제 자체를 금지하는 표현이다"
     ],
     "answer": 1,
     "okMsg": "콤마 없는 제한적 용법(A)은 조건에 맞는 일부만 한정하고, 콤마 있는 계속적 용법(B)은 전체에 대한 부연 설명입니다!",
@@ -2137,7 +2137,7 @@ window.QUIZ_POOL = [
     "choices": [
       "앞 문장 전체(노드가 충돌한 사실)",
       "failover",
-      "시스템 동작상 the node만 단독으로",
+      "the node만 단독으로",
       "triggered"
     ],
     "answer": 0,
@@ -2190,7 +2190,7 @@ window.QUIZ_POOL = [
       "원본 키를 포함한 로그",
       "삭제된 로그의 백업",
       "모든 로그 전체",
-      "시스템 동작상 원본 키가 없는 로그"
+      "원본 키가 없는 로그"
     ],
     "answer": 0,
     "okMsg": "that contains raw keys가 대상을 한정합니다.",
@@ -2200,10 +2200,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 하",
     "stemHtml": "<code>The gateway dropped the request, which caused a 502 error.</code>의 해석은?",
     "choices": [
-      "요청이 502 에러를 자동으로 고쳤다",
-      "게이트웨이가 요청을 버렸고, 그것이 502 에러를 일으켰다",
-      "게이트웨이가 502 에러를 무시했다",
-      "502 에러가 게이트웨이를 삭제했다"
+      "전달된 요청이 502 에러를 스스로 복구해 고쳤다",
+      "게이트웨이가 요청을 버려 502 에러를 일으켰다",
+      "게이트웨이가 발생한 502 에러를 기록 없이 무시했다",
+      "발생한 502 에러가 게이트웨이 인스턴스를 삭제했다"
     ],
     "answer": 1,
     "okMsg": "콤마 뒤 which는 앞 절 결과를 순차 연결합니다.",
@@ -2265,10 +2265,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 중",
     "stemHtml": "다음 중 관계부사 <code>where</code> 뒤에 올 수 있는 형태는?",
     "choices": [
-      "주어와 동사가 빠짐없이 갖춘 완전한 문장",
-      "주어가 빠져 있는 불완전한 문장",
-      "동사 없는 단일 형용사",
-      "표준 스펙상 목적어가 빠져 있는 불완전한 문장"
+      "주어와 동사를 빠짐없이 갖춘 완전한 문장",
+      "주어가 빠져 있어 보충이 필요한 불완전한 문장",
+      "동사 없이 명사를 수식하는 단일 형용사구",
+      "목적어가 빠져 있어 보충이 필요한 불완전한 문장"
     ],
     "answer": 0,
     "okMsg": "관계부사 where 뒤에는 완전한 문장이 옵니다.",
@@ -2278,10 +2278,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 중",
     "stemHtml": "<code>Delete files that exceed 10MB.</code>와 <code>Delete files, which exceed 10MB.</code>의 차이는?",
     "choices": [
-      "전자는 10MB 초과 파일만 삭제, 후자는 모든 파일 삭제",
-      "의미 차이가 전혀 없다",
-      "실무 문서 기준 전자는 모든 파일 삭제, 후자는 일부만 삭제",
-      "둘 다 10MB 이하 파일만 삭제"
+      "전자는 10MB 초과만 삭제, 후자는 전체 삭제",
+      "콤마 유무만 다를 뿐 실제 삭제 범위는 같다",
+      "전자는 전체 파일 삭제, 후자는 초과분만 삭제",
+      "둘 다 10MB 이하의 작은 파일만 골라 삭제"
     ],
     "answer": 0,
     "okMsg": "콤마 유무로 한정 삭제 vs 전체 삭제가 갈립니다.",
@@ -2292,9 +2292,9 @@ window.QUIZ_POOL = [
     "stemHtml": "오류를 바르게 수정한 것은?<br><blockquote><code>In a system which every node caches tokens, invalidation is hard.</code></blockquote>",
     "choices": [
       "which를 where(또는 in which)로 고친다",
-      "caches를 caching으로 고친다 by default",
-      "every node를 삭제한다",
-      "is를 are로 고친다"
+      "동사 caches를 분사 caching으로 고친다",
+      "주어 역할을 하는 every node를 삭제한다",
+      "주절 동사 is를 복수형 are로 바꾸어 쓴다"
     ],
     "answer": 0,
     "okMsg": "뒤에 완전한 문장이 오므로 관계부사 where 또는 in which가 필요합니다.",
@@ -2330,10 +2330,10 @@ window.QUIZ_POOL = [
     "source": "EP.06 상",
     "stemHtml": "<code>The bug, which affected 10% of users, was patched.</code>에서 콤마 쌍 사이의 역할은?",
     "choices": [
-      "이미 특정된 그 버그에 대한 부가 설명(삽입 관계절)",
-      "실무 문서 기준 10% 사용자에게만 버그를 남기라는 조건",
-      "행위자를 밝히는 수동태",
-      "본동사를 대체하는 주절"
+      "이미 특정된 그 버그에 대한 부가 설명(삽입절)",
+      "10% 사용자에게만 버그를 남겨 두라는 조건절",
+      "패치를 수행한 행위자를 밝히는 수동태 부사구",
+      "문장의 본동사를 대신하는 독립된 주절 구조"
     ],
     "answer": 0,
     "okMsg": "양쪽 콤마로 묶인 계속적 관계절은 부가 설명입니다.",
@@ -2369,10 +2369,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "다음 문장에서 <code>running on Zurich</code>의 문법적 역할과 의미로 알맞은 것은?<br><blockquote><code>The bug crashed the parser running on Zurich.</code></blockquote>",
     "choices": [
-      "the parser를 뒤에서 꾸며 주는 현재분사 — 취리히에서 실행 중인 파서",
-      "문장의 주어로 쓰인 동명사 — 취리히에서 실행하는 것",
-      "the bug를 꾸미는 과거분사 — 취리히에 의해 중단된 버그",
-      "crashed의 목적격 보어 — 파서가 취리히로 이동하도록 강제함"
+      "the parser를 수식하는 현재분사 — 취리히에서 실행 중인 파서",
+      "문장의 주어로 쓰인 동명사 — 취리히 환경에서 직접 실행하는 것",
+      "the bug를 뒤에서 꾸미는 과거분사 — 취리히에서 중단된 버그",
+      "crashed의 목적격 보어 — 파서가 취리히 노드로 옮겨 가게 강제함"
     ],
     "answer": 0,
     "okMsg": "명사(the parser) 뒤에 -ing(running)가 붙어 '취리히에서 실행 중인 파서'라는 능동·진행 수식을 합니다!",
@@ -2395,10 +2395,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "다음 중 명사와 분사의 <strong>능동(-ing) / 수동(-ed)</strong> 결합이 어색한 것은?",
     "choices": [
-      "a function returning an integer (정수를 반환하는 함수) in production",
+      "a function returning an integer (정수를 반환하는 함수)",
       "memory allocated on startup (시작 시 할당된 메모리)",
       "a packet containing raw keys (원본 키를 포함하는 패킷)",
-      "a file encrypting by the admin (관리자에 의해 암호화된 파일)"
+      "a file encrypting by the admin (관리자가 암호화한 파일)"
     ],
     "answer": 3,
     "okMsg": "파일이 관리자에 의해 암호화되는 것은 수동이므로 encrypting이 아니라 encrypted by the admin이어야 합니다!",
@@ -2447,10 +2447,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "다음 코드 주석에는 분사구문 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Allocating on boot, the shadow buffer stores raw tokens before stripping them.</code></blockquote>",
     "choices": [
-      "Allocating을 Allocated로 고쳐 버퍼가 할당되는 수동 관계를 맞춘다",
-      "stripping을 stripped로 고쳐 전치사 before 뒤에 과거분사를 둔다",
-      "stores를 storing으로 고쳐 본동사를 제거한다",
-      "on boot를 in boot로 고쳐 공간 전치사를 맞춘다"
+      "Allocating을 Allocated로 고쳐 수동 관계를 맞춘다",
+      "stripping을 stripped로 고쳐 전치사 뒤에 과거분사를 둔다",
+      "주절 본동사 stores를 storing으로 고쳐 분사로 바꾼다",
+      "on boot를 in boot로 고쳐 공간 전치사 용법을 맞춘다"
     ],
     "answer": 0,
     "okMsg": "주절의 주어인 the shadow buffer는 스스로 할당하는 게 아니라 '할당되는(Allocated)' 대상이므로 과거분사를 써야 합니다!",
@@ -2461,9 +2461,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 주석 문장을 정확히 해석했을 때, <strong>마커스 측의 해명과 정면으로 충돌하는 핵심 사실</strong>은?<br><blockquote><code>Called with the legacy header, the relay rewrites the modal field, ignoring the downstream checksum.</code></blockquote>",
     "choices": [
       "중계기는 뒷단 체크섬을 미리 검증한 뒤 안전한 경우에만 헤더를 수정했다",
-      "중계기는 레거시 헤더가 들어오면 뒷단 체크섬을 무시한 채 조동사 필드를 직접 다시 썼다",
-      "실무 문서 기준 레거시 헤더가 호출되면 중계기가 자동으로 번역을 중단하고 원문을 통과시켰다",
-      "뒷단 체크섬이 먼저 조동사 필드를 수정해 중계기에 오류를 전달했다"
+      "중계기는 레거시 헤더가 오면 체크섬을 무시한 채 조동사 필드를 고쳤다",
+      "레거시 헤더가 호출되면 중계기가 번역을 멈추고 원문을 그대로 통과시켰다",
+      "뒷단 체크섬 검증기가 먼저 조동사 필드를 수정해 중계기에 오류를 넘겼다"
     ],
     "answer": 1,
     "okMsg": "rewrites the modal field(조동사 필드를 다시 쓴다) + ignoring the downstream checksum(뒷단 체크섬을 무시한 채)이 결정적 증거입니다!",
@@ -2473,7 +2473,7 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "<code>Given a null input, the parser returns 0.</code>에서 <code>Given</code>의 뜻은?",
     "choices": [
-      "시스템 동작상 ~에도 불구하고",
+      "~에도 불구하고",
       "~을 삭제한 뒤",
       "~을 무시하고",
       "~이 주어졌을 때"
@@ -2538,10 +2538,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "<code>Triggered by high CPU, autoscaling starts.</code>의 해석은?",
     "choices": [
-      "CPU가 낮을 때만 오토스케일링이 멈춘다",
-      "높은 CPU를 무시하고 서버를 끈다",
-      "높은 CPU에 의해 촉발되어 오토스케일링이 시작된다",
-      "오토스케일링이 CPU를 강제 종료한다"
+      "CPU 사용량이 낮을 때만 오토스케일링이 멈춘다",
+      "높은 CPU 경고를 무시하고 서버 전원을 끈다",
+      "높은 CPU로 촉발되어 오토스케일링이 시작된다",
+      "오토스케일링 모듈이 CPU 프로세스를 강제 종료한다"
     ],
     "answer": 2,
     "okMsg": "Triggered by는 수동 분사구문입니다.",
@@ -2564,10 +2564,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "<code>The worker runs in the background, logging errors.</code>의 해석은?",
     "choices": [
-      "워커가 에러 기록을 생략한다",
+      "워커가 백그라운드의 에러 기록을 생략한다",
       "워커는 백그라운드에서 실행되며 에러를 기록한다",
-      "에러가 워커를 강제 종료한다",
-      "백그라운드가 워커를 삭제한다"
+      "발생한 에러가 실행 중인 워커를 종료한다",
+      "백그라운드 스케줄러가 유휴 워커를 즉시 삭제한다"
     ],
     "answer": 1,
     "okMsg": "콤마 뒤 -ing는 동시 동작/부대상황입니다.",
@@ -2577,9 +2577,9 @@ window.QUIZ_POOL = [
     "source": "EP.07 하",
     "stemHtml": "<code>Ignoring the warning, the script continued.</code>의 해석은?",
     "choices": [
-      "경고가 없었으므로 종료되었다",
-      "경고가 스크립트를 수정했다",
-      "시스템 동작상 경고를 확인하고 스크립트가 멈췄다",
+      "경고가 전혀 없어서 실행이 종료되었다",
+      "발생한 경고가 스크립트 코드를 수정했다",
+      "경고 메시지를 확인한 뒤 스크립트가 즉시 멈췄다",
       "경고를 무시한 채 스크립트가 계속 실행되었다"
     ],
     "answer": 3,
@@ -2591,9 +2591,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Called with no arguments, the tool prints help.</code>의 해석은?",
     "choices": [
       "인자 없이 호출될 때 도구는 도움말을 출력한다",
-      "인자가 있을 때만 도움말을 출력한다",
-      "도구가 인자를 직접 호출한다",
-      "도움말이 인자를 삭제한다"
+      "필수 인자가 모두 있을 때만 도움말을 출력한다",
+      "실행된 도구가 외부 인자를 직접 다시 호출한다",
+      "도움말 출력 기능이 입력 인자를 모두 삭제한다"
     ],
     "answer": 0,
     "okMsg": "Called with는 수동 분사구문입니다.",
@@ -2655,10 +2655,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 중",
     "stemHtml": "<code>The patch merged yesterday fixed the leak.</code>의 본동사와 분사는?",
     "choices": [
-      "본동사: merged / 분사: fixed",
+      "본동사: merged / 과거분사: fixed",
       "본동사: yesterday / 분사: merged",
       "본동사: fixed / 분사: merged",
-      "둘 다 본동사"
+      "둘 다 대등한 본동사(병렬 구조)"
     ],
     "answer": 2,
     "okMsg": "merged yesterday는 The patch를 꾸미는 과거분사입니다.",
@@ -2669,8 +2669,8 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Assuming no network loss, delivery takes 5ms.</code>의 전제 조건은?",
     "choices": [
       "네트워크 손실이 반드시 발생할 때",
-      "전달이 5ms를 초과할 때",
-      "네트워크를 완전히 차단했을 때",
+      "패킷 전달 시간이 5ms를 초과할 때",
+      "네트워크 연결을 완전히 차단했을 때",
       "네트워크 손실이 없다고 가정할 때"
     ],
     "answer": 3,
@@ -2681,10 +2681,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "분사구문 오류를 바르게 고친 것은?<br><blockquote><code>Encrypting with AES-256, the payload travels safely over HTTP.</code></blockquote>",
     "choices": [
-      "with를 by로 고친다",
-      "safely를 safe로 고친다",
+      "도구 전치사 with를 행위자 by로 고친다",
+      "부사 safely를 형용사 safe로 바꾸어 쓴다",
       "Encrypting을 Encrypted로 고친다",
-      "travels를 traveling으로 고친다 by default"
+      "주절 동사 travels를 분사 traveling으로 고친다"
     ],
     "answer": 2,
     "okMsg": "주절 주어 the payload는 암호화되는 대상이므로 Encrypted가 맞습니다.",
@@ -2694,10 +2694,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "분사구문 오류를 바르게 고친 것은?<br><blockquote><code>Given that the key expired, causing the server to reject login.</code></blockquote>",
     "choices": [
-      "to reject를 rejecting으로 고친다",
-      "Given을 Giving으로 고친다",
-      "causing을 the server rejected(주절 본동사)로 고쳐 완전한 문장을 만든다",
-      "expired를 expiring으로 고친다"
+      "부정사 to reject를 분사 rejecting으로 고친다",
+      "과거분사 Given을 현재분사 Giving으로 고친다",
+      "causing을 the server rejected로 고쳐 주절을 완성한다",
+      "동사 expired를 현재분사 expiring으로 바꾸어 쓴다"
     ],
     "answer": 2,
     "okMsg": "분사구문만 있고 주절 본동사가 없는 비문이므로 주절 동사를 세워야 합니다.",
@@ -2720,10 +2720,10 @@ window.QUIZ_POOL = [
     "source": "EP.07 상",
     "stemHtml": "<code>Parsed lazily, large JSON files consume less memory.</code>에서 <code>Parsed lazily</code>의 의미는?",
     "choices": [
-      "지연 파싱될 때(필요할 때만 조금씩 해석될 때)",
-      "파싱이 실패해 에러를 던질 때",
-      "게으른 개발자가 파서를 삭제할 때",
-      "실무 문서 기준 JSON 파일이 스스로 메모리를 늘릴 때"
+      "지연 파싱될 때(필요 시 조금씩 해석될 때)",
+      "파싱 과정이 실패해 구문 에러를 던질 때",
+      "개발자가 파서 설정을 수동으로 삭제할 때",
+      "JSON 파일이 스스로 가용 메모리를 늘릴 때"
     ],
     "answer": 0,
     "okMsg": "주절 주어 large JSON files가 지연 파싱되는 수동 분사구문입니다.",
@@ -2747,7 +2747,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 기술 명세에서 <code>provided that</code>의 의미로 가장 알맞은 것은?<br><blockquote><code>Engineers can inspect raw logs, provided that the audit ticket is approved.</code></blockquote>",
     "choices": [
       "감사 티켓이 승인된 경우에만 (조건하에)",
-      "감사 티켓이 승인되지 않았음에도 불구하고",
+      "감사 티켓이 아직 승인되지 않았음에도 불구하고",
       "감사 티켓을 엔지니어에게 미리 제공한 뒤에",
       "감사 티켓이 승인되기 전에 미리 취소하여"
     ],
@@ -2760,7 +2760,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 문장에서 <code>otherwise</code>의 역할과 해석으로 가장 적절한 것은?<br><blockquote><code>Verify the signature first; otherwise, drop the payload.</code></blockquote>",
     "choices": [
       "그리고 동시에 — 서명 검증과 페이로드 삭제를 병렬 실행한다",
-      "그렇지 않으면(else) — 서명 검증이 안 되면 페이로드를 버린다",
+      "그렇지 않으면 — 서명 검증 실패 시 페이로드를 버린다",
       "그 결과로 — 서명이 검증되었으므로 페이로드를 즉시 버린다",
       "마찬가지로 — 페이로드도 서명과 똑같은 방식으로 암호화한다"
     ],
@@ -2837,10 +2837,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 영문 스펙에는 조건문 접속사 오용이 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The worker retries three times in case of the connection drops unexpectedly.</code></blockquote>",
     "choices": [
-      "in case of를 in case(또는 if)로 고쳐 뒤에 주어+동사 절이 오게 맞춘다",
-      "retries를 retrying으로 고쳐 분사구문으로 바꾼다",
-      "drops를 dropped로 고쳐 수동태로 바꾼다",
-      "three times를 unless three times로 바꾼다"
+      "in case of를 in case(if)로 고쳐 절이 오게 맞춘다",
+      "주절 동사 retries를 retrying으로 고쳐 분사로 바꾼다",
+      "동사 drops를 dropped로 고쳐 수동태 구조로 바꾼다",
+      "반복 횟수 three times 앞에 조건 접속사 unless를 붙인다"
     ],
     "answer": 0,
     "okMsg": "in case of 뒤에는 명사만 올 수 있고, 주어+동사 절(the connection drops) 앞에는 of를 뺀 in case(또는 if)를 써야 합니다!",
@@ -2850,9 +2850,9 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 두 문장을 종합했을 때, <strong>최종적으로 403 에러가 반환되는 상황</strong>은?<br><blockquote><code>Access is granted provided that the token is valid. Otherwise, the server returns 403 unless the request originates from an internal health-check IP.</code></blockquote>",
     "choices": [
-      "토큰이 유효하고 외부 IP에서 요청이 들어온 경우",
-      "토큰이 무효하지만 내부 헬스체크 IP에서 요청이 들어온 경우",
-      "토큰이 무효하고 내부 헬스체크 IP가 아닌 곳에서 요청이 들어온 경우",
+      "토큰이 유효하고 외부 IP에서 요청이 정상적으로 들어온 경우",
+      "토큰이 무효하지만 내부 헬스체크 IP에서 요청이 온 경우",
+      "토큰이 무효하고 헬스체크 IP도 아닌 곳에서 요청이 온 경우",
       "토큰이 유효하고 내부 헬스체크 IP에서 요청이 들어온 경우"
     ],
     "answer": 2,
@@ -2918,7 +2918,7 @@ window.QUIZ_POOL = [
       "주어+동사(완전한 절)",
       "단일 형용사",
       "명령형 동사",
-      "시스템 동작상 전치사 of + 명사"
+      "전치사 of + 명사"
     ],
     "answer": 0,
     "okMsg": "of 없는 in case는 접속사로 뒤에 절이 옵니다.",
@@ -2928,10 +2928,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>Do not retry unless the error is 503.</code>의 해석은?",
     "choices": [
-      "모든 에러에서 무조건 재시도하라",
+      "에러 코드와 무관하게 무조건 재시도하라",
       "에러가 503이 아닌 한 재시도하지 마라",
-      "에러가 503일 때 절대 재시도하지 마라",
-      "503 에러를 무시하고 종료하라"
+      "에러가 503일 때 재시도하지 마라",
+      "503 에러가 나면 무시하고 즉시 종료하라"
     ],
     "answer": 1,
     "okMsg": "503일 때만 재시도하라는 뜻입니다.",
@@ -2941,10 +2941,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>The cache stays valid provided that TTL has not elapsed.</code>의 해석은?",
     "choices": [
-      "TTL이 지나야만 캐시가 유효해진다",
-      "TTL과 무관하게 캐시가 영구 유지된다",
-      "TTL이 지나지 않은 조건하에 캐시가 유효하게 유지된다",
-      "캐시가 만료되면 TTL이 늘어난다"
+      "TTL이 모두 지나야만 캐시가 유효해진다",
+      "TTL 만료와 무관하게 캐시가 영구 유지된다",
+      "TTL이 지나지 않은 조건하에 캐시가 유지된다",
+      "캐시가 만료되면 TTL 값이 자동으로 늘어난다"
     ],
     "answer": 2,
     "okMsg": "provided that = ~인 조건하에입니다.",
@@ -2954,10 +2954,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>Close the file handle; otherwise, a leak occurs.</code>의 해석은?",
     "choices": [
-      "누수가 발생해야 파일 핸들이 닫힌다",
-      "파일 핸들을 닫아라; 그렇지 않으면 누수가 발생한다",
-      "파일 핸들은 자동으로 닫힌다",
-      "파일 핸들을 닫으면 누수가 발생한다"
+      "메모리 누수가 발생해야 파일 핸들이 닫힌다",
+      "파일 핸들을 닫아라; 아니면 누수가 발생한다",
+      "사용이 끝난 파일 핸들은 자동으로 안전하게 닫힌다",
+      "파일 핸들을 명시적으로 닫으면 누수가 발생한다"
     ],
     "answer": 1,
     "okMsg": "otherwise = 그렇지 않으면입니다.",
@@ -3032,10 +3032,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "<code>You may skip SSL verification, provided that you are on localhost.</code>에서 운영 서버에 적용하면?",
     "choices": [
-      "운영 서버에서도 자유롭게 생략 가능하다",
-      "localhost에서는 SSL 검증이 필수다",
-      "localhost가 아니므로 SSL 검증을 생략할 수 없다",
-      "SSL 검증 기능이 영구 삭제된다"
+      "운영 서버에서도 원하면 자유롭게 생략 가능하다",
+      "로컬호스트 환경에서만 SSL 검증이 필수 조건이다",
+      "로컬호스트가 아니므로 SSL 검증을 생략할 수 없다",
+      "운영 서버 배포 시 SSL 검증 기능이 영구 삭제된다"
     ],
     "answer": 2,
     "okMsg": "provided that 조건이 깨지므로 생략 불가입니다.",
@@ -3071,10 +3071,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "문법 오류를 바르게 수정한 것은?<br><blockquote><code>Enable fallback in case of the primary database becomes unreachable.</code></blockquote>",
     "choices": [
-      "Enable을 Enabled로 고친다",
-      "in case of를 in case(또는 if)로 고친다",
-      "becomes를 becoming으로 고친다 by default",
-      "unreachable을 reach로 고친다"
+      "명령문 동사 Enable을 과거분사 Enabled로 고친다",
+      "in case of를 in case(if)로 고친다",
+      "동사 becomes를 현재분사 becoming으로 고친다",
+      "형용사 unreachable을 동사 reach로 바꾸어 쓴다"
     ],
     "answer": 1,
     "okMsg": "뒤에 주어+동사 절이 왔으므로 of를 빼야 합니다.",
@@ -3084,10 +3084,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 정책에서 <strong>캐시가 무효화(invalidated)되는</strong> 경우는?<br><blockquote><code>The cache remains active unless a write occurs; otherwise, it is invalidated unless locked by admin.</code></blockquote>",
     "choices": [
-      "관리자가 잠갔고 쓰기도 없을 때",
+      "관리자가 잠갔고 별도 쓰기도 없을 때",
       "쓰기가 발생했고 관리자가 잠그지 않았을 때",
-      "일반적으로 쓰기가 발생했고 관리자가 잠갔을 때",
-      "쓰기가 발생하지 않았을 때"
+      "쓰기가 발생했지만 관리자가 잠가 두었을 때",
+      "쓰기가 전혀 발생하지 않고 조회만 될 때"
     ],
     "answer": 1,
     "okMsg": "write 발생 → otherwise 진입 → !locked_by_admin일 때 무효화됩니다.",
@@ -3097,10 +3097,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "<code>The API returns 200 provided that auth passes; otherwise 401, unless the path is /health.</code>에서 미인증 상태로 <code>/health</code>를 호출하면?",
     "choices": [
-      "500 서버 에러가 반환된다",
-      "무조건 401 에러가 반환된다",
-      "표준 스펙상 인증이 통과된 것으로 기록되고 403이 뜬다",
-      "401이 반환되지 않고 예외적으로 통과(200)된다"
+      "내부 오류로 500 서버 에러가 반환된다",
+      "경로와 무관하게 무조건 401 에러가 반환된다",
+      "인증이 통과된 것으로 기록되고 403이 뜬다",
+      "401 대신 예외적으로 통과(200)된다"
     ],
     "answer": 3,
     "okMsg": "unless the path is /health가 401의 예외 조건입니다.",
@@ -3162,7 +3162,7 @@ window.QUIZ_POOL = [
     "source": "EP.09 하",
     "stemHtml": "다음 문장에서 세미콜론 뒤 <code>therefore</code>의 역할로 가장 적절한 것은?<br><blockquote><code>The signature became invalid; therefore, the gate rejected the packet.</code></blockquote>",
     "choices": [
-      "앞 문장의 원인을 받아 뒤 문장의 결론·결과를 이끈다",
+      "앞 원인을 받아 뒤의 결론·결과를 이끈다",
       "앞 문장과 정반대되는 예외 조건을 제시한다",
       "앞 문장의 동작을 시간상 더 과거로 되돌린다",
       "앞 문장의 주어를 수동태 행위자로 전환한다"
@@ -3227,10 +3227,10 @@ window.QUIZ_POOL = [
     "source": "EP.09 상",
     "stemHtml": "다음 장애 보고서 문장에는 인과 표현의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Due to the proxy modified four bytes in the header, the checksum failed.</code></blockquote>",
     "choices": [
-      "Due to를 Because(또는 Since)로 고쳐 뒤에 주어+동사 절이 오게 맞춘다",
+      "Due to를 Because(Since)로 고쳐 절이 오게 맞춘다",
       "failed를 resulted from으로 고쳐 결과를 앞으로 보낸다",
-      "modified를 modifying으로 고쳐 명사구로 바꾼다",
-      "four bytes를 due to four bytes로 바꾼다"
+      "동사 modified를 modifying으로 고쳐 명사구로 쓴다",
+      "목적어 four bytes 앞에 전치사 due to를 붙여 쓴다"
     ],
     "answer": 0,
     "okMsg": "the proxy modified ~는 주어+동사가 있는 완전한 절이므로 전치사구 Due to 대신 접속사 Because/Since를 써야 합니다!",
@@ -3305,7 +3305,7 @@ window.QUIZ_POOL = [
     "source": "EP.09 하",
     "stemHtml": "<code>The key expired; therefore, login failed.</code>에서 <code>therefore</code>의 뜻은?",
     "choices": [
-      "시스템 동작상 ~하지 않는 한",
+      "~하지 않는 한",
       "~에도 불구하고",
       "그러므로(따라서)",
       "반면에"
@@ -3461,10 +3461,10 @@ window.QUIZ_POOL = [
     "source": "EP.09 상",
     "stemHtml": "오류를 바르게 고친 것은?<br><blockquote><code>Because of the token was expired, the server returned 401.</code></blockquote>",
     "choices": [
-      "Because of를 Therefore로 고친다",
-      "Because of를 Because(또는 Since)로 고친다",
-      "was expired를 expiring으로 고친다 by default",
-      "returned를 returning으로 고친다"
+      "전치사구 Because of를 부사 Therefore로 고친다",
+      "Because of를 Because(Since)로 고친다",
+      "수동태 was expired를 현재분사 expiring으로 고친다",
+      "주절 본동사 returned를 현재분사 returning으로 고친다"
     ],
     "answer": 1,
     "okMsg": "절 앞에는 of 없는 Because를 씁니다.",
@@ -3488,9 +3488,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>The crash resulted from a bug triggered by an update; consequently, we reverted v2.</code>의 시간 순서는?",
     "choices": [
       "업데이트 → 버그 촉발 → 충돌 → v2 롤백",
-      "표준 스펙상 충돌 → 업데이트 → 버그 → 롤백",
-      "롤백 → 업데이트 → 버그 → 충돌",
-      "버그 → 롤백 → 업데이트 → 충돌"
+      "서비스 충돌 → 업데이트 → 버그 발생 → 롤백",
+      "v2 롤백 → 업데이트 → 버그 → 충돌",
+      "버그 발생 → 롤백 → 업데이트 → 충돌"
     ],
     "answer": 0,
     "okMsg": "triggered by(최초) → bug → crash → reverted v2 순입니다.",
@@ -3500,10 +3500,10 @@ window.QUIZ_POOL = [
     "source": "EP.09 상",
     "stemHtml": "보고서 문장 <code>The rewrite resulted from the mismatch.</code>를 <code>resulted in</code>으로 오독하면 생기는 오류는?",
     "choices": [
-      "부정문으로 바뀐다",
-      "시제가 미래로 바뀐다",
-      "아무런 의미 차이가 없다",
-      "원인과 결과가 뒤바뀌어 재작성이 불일치의 원인이라고 거꾸로 이해한다"
+      "긍정 서술이 부정문으로 바뀌어 버린다",
+      "과거 사건의 시제가 미래 예고로 바뀐다",
+      "두 표현의 의미 차이가 전혀 발생하지 않는다",
+      "원인과 결과가 뒤바뀌어 재작성이 원인이 된다"
     ],
     "answer": 3,
     "okMsg": "in과 from의 방향이 180도 반대입니다.",
@@ -3605,9 +3605,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 <strong>동작 차이</strong>를 올바르게 비교한 것은?<br><blockquote>(A) <code>The cache stores at least 10 items.</code><br>(B) <code>The cache stores at most 10 items.</code></blockquote>",
     "choices": [
       "(A)는 10개 이하만 저장하고, (B)는 10개 이상을 저장한다",
-      "(A)는 최소 10개 이상(≥ 10)을 저장하고, (B)는 최대 10개 이하(≤ 10)만 저장한다",
+      "(A)는 10개 이상(≥10), (B)는 10개 이하(≤10)를 저장한다",
       "(A)와 (B) 모두 정확히 10개만 저장한다는 동일한 제약이다",
-      "(A)는 10개 미만이고, (B)는 10개 초과를 뜻한다"
+      "(A)는 10개 미만(≤9)이고, (B)는 10개 초과(≥11)를 뜻한다"
     ],
     "answer": 1,
     "okMsg": "at least는 하한(>= 10), at most는 상한(<= 10)으로 방향이 정반대입니다!",
@@ -3617,9 +3617,9 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "다음 영문 가이드에는 <code>instead of</code>의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Instead of use plain HTTP, enable TLS for all internal API calls.</code></blockquote>",
     "choices": [
-      "use를 using으로 고쳐 전치사 of 뒤에 동명사가 오게 맞춘다",
-      "Instead of를 Whereas로 고쳐 대조 절을 만든다",
-      "enable을 enabling으로 고쳐 본동사를 없앤다",
+      "use를 using으로 고쳐 of 뒤 동명사를 맞춘다",
+      "Instead of를 접속사 Whereas로 고쳐 대조 절을 만든다",
+      "명령문 동사 enable을 enabling으로 고쳐 본동사를 없앤다",
       "all internal API calls를 under API calls로 바꾼다"
     ],
     "answer": 0,
@@ -3710,7 +3710,7 @@ window.QUIZ_POOL = [
     "choices": [
       "JSON과 XML을 둘 다 버려라",
       "XML보다는 JSON을 사용하라",
-      "JSON 대신 XML만 사용하라",
+      "JSON 대신 XML만 단독으로 사용하라",
       "JSON을 XML로 변환하라"
     ],
     "answer": 1,
@@ -3773,10 +3773,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>Memory must not exceed 256MB.</code>에서 256MB 사용은?",
     "choices": [
-      "메모리를 0으로 비워야 한다",
+      "메모리를 즉시 0으로 비워야 한다",
       "허용된다 (256MB 초과만 금지)",
-      "256MB 이상이어야 한다",
-      "표준 스펙상 위반이다 (255MB까지만 허용)"
+      "최소 256MB 이상을 써야 한다",
+      "위반이다 (255MB까지만 허용)"
     ],
     "answer": 1,
     "okMsg": "not exceed 256 = ≤ 256입니다.",
@@ -3799,10 +3799,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>more than 10</code>과 <code>at least 10</code>의 차이는?",
     "choices": [
-      "차이가 없다",
-      "둘 다 10 이하를 뜻한다",
-      "전자는 10 불포함(11부터), 후자는 10 포함(10부터)",
-      "전자는 10 포함, 후자는 10 불포함"
+      "두 표현 사이에 수치상 차이가 전혀 없다",
+      "두 표현 모두 10 이하의 범위만을 뜻한다",
+      "전자는 10 불포함(11~), 후자는 10 포함(10~)",
+      "전자는 10 포함(10~), 후자는 10 불포함(11~)"
     ],
     "answer": 2,
     "okMsg": "more than(>10) vs at least(≥10)입니다.",
@@ -3812,10 +3812,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>The parser skips comments rather than failing.</code>의 해석은?",
     "choices": [
-      "주석이 없으면 파서가 멈춘다",
-      "파서가 주석을 코드로 실행한다",
+      "주석이 없으면 파서 실행이 즉시 멈춘다",
+      "파서가 주석 문자열을 코드로 직접 실행한다",
       "파서는 실패하기보다는 주석을 건너뛴다",
-      "일반적으로 파서가 주석을 만나면 즉시 실패한다"
+      "파서가 주석을 만나면 예외를 던지고 실패한다"
     ],
     "answer": 2,
     "okMsg": "A rather than B 구조입니다.",
@@ -3864,7 +3864,7 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "규칙 <code>Reject if size exceeds 10MB, items are under 1, or retries are at least 5.</code>에 걸려 <strong>거절되는</strong> 요청은?",
     "choices": [
-      "크기 10MB, 항목 1개, 재시도 4회",
+      "크기 9MB, 항목 1개, 재시도 4회",
       "크기 10MB, 항목 10개, 재시도 4회",
       "크기 10MB, 항목 2개, 재시도 5회",
       "크기 9MB, 항목 5개, 재시도 0회"
@@ -3890,10 +3890,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "<code>While v1 buffered up to 4KB, v2 streams chunks rather than buffering.</code>의 핵심 변화는?",
     "choices": [
-      "v1과 v2 모두 버퍼링을 금지한다",
-      "v2는 버퍼 크기를 4KB에서 8KB로 늘렸다",
-      "v2는 스트리밍 대신 4KB 버퍼링을 강제한다",
-      "v1은 최대 4KB까지 버퍼링했지만 v2는 버퍼링 대신 청크 스트리밍을 쓴다"
+      "v1과 v2 모두 메모리 버퍼링 자체를 전면 금지한다",
+      "v2는 최대 버퍼 크기를 기존 4KB에서 8KB로 늘렸다",
+      "v2는 스트리밍 대신 4KB 고정 버퍼링을 강제한다",
+      "v1은 최대 4KB 버퍼링, v2는 청크 스트리밍을 쓴다"
     ],
     "answer": 3,
     "okMsg": "While 대조 + rather than 대체를 정확히 읽어야 합니다.",
@@ -3903,10 +3903,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "다음 문장에서 <code>hardly</code>의 올바른 의미와 해석은?<br><blockquote><code>Modern tools can hardly isolate legacy kernel hooks.</code></blockquote>",
     "choices": [
-      "표준 스펙상 열심히 — 최신 도구는 레거시 커널 훅을 열심히 격리할 수 있다",
-      "거의 ~않다 — 최신 도구는 레거시 커널 훅을 거의 격리할 수 없다",
+      "열심히 — 최신 도구는 레거시 커널 훅을 열심히 격리할 수 있다",
+      "거의 ~않다 — 최신 도구는 레거시 커널 훅을 거의 격리 못 한다",
       "반드시 — 최신 도구는 레거시 커널 훅을 반드시 격리해야 한다",
-      "빠르게 — 최신 도구는 레거시 커널 훅을 빠르게 격리한다"
+      "빠르게 — 최신 도구는 레거시 커널 훅을 지연 없이 빠르게 격리한다"
     ],
     "answer": 1,
     "okMsg": "hardly는 '열심히'가 아니라 '거의 ~하지 않는다'라는 준부정 부사입니다!",
@@ -3955,8 +3955,8 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "다음 부분 부정 문장 <code>Not all traces are recoverable.</code>의 정확한 의미는?",
     "choices": [
-      "표준 스펙상 모든 흔적이 예외 없이 전부 복구 불가능한 상태가 된다",
-      "모든 흔적이 다 복구 가능한 것은 아니다(일부 복구 불가)",
+      "모든 흔적이 단 하나의 예외도 없이 전부 복구 불가능하다",
+      "모든 흔적이 다 복구 가능한 것은 아니다(일부 불가)",
       "모든 흔적이 관리자 개입 없이 자동으로 완벽히 복구된다",
       "흔적이 하나도 남아 있지 않아 별도의 복구가 불필요하다"
     ],
@@ -4007,10 +4007,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "다음 영문 기술 문장에는 부정 표현의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The legacy script cannot hardly run without administrator privileges.</code></blockquote>",
     "choices": [
-      "cannot hardly에서 not을 빼고 can hardly로 고쳐 이중 부정을 없앤다",
+      "cannot hardly를 can hardly로 고쳐 이중 부정을 없앤다",
       "without을 with로 바꾸어 관리자 권한이 없어도 항상 실행되게 고친다",
       "run을 running으로 고쳐 문장 전체를 행위자 없는 수동태로 전환한다",
-      "표준 스펙상 hardly를 rarely로 교체하고 조동사 cannot은 원래 그대로 유지한다"
+      "hardly를 rarely로 교체하고 부정 조동사 cannot은 원래대로 유지한다"
     ],
     "answer": 0,
     "okMsg": "hardly 자체가 이미 부정 의미를 가지므로 cannot과 함께 쓰면 이중 부정 오류가 됩니다! can hardly가 맞습니다!",
@@ -4034,7 +4034,7 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>The service rarely fails.</code>의 정확한 해석은?",
     "choices": [
       "서비스가 자주 실패한다",
-      "시스템 동작상 서비스가 반드시 실패한다",
+      "서비스가 반드시 실패한다",
       "서비스가 거의 실패하지 않는다",
       "서비스가 즉시 종료된다"
     ],
@@ -4059,10 +4059,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>Neither A nor B passed.</code>의 뜻은?",
     "choices": [
-      "A와 B 둘 다 통과했다",
-      "표준 스펙상 A만 통과하고 B는 실패했다",
+      "A와 B 두 항목 모두 정상 통과했다",
+      "A만 통과하고 B는 검증에 실패했다",
       "A도 B도 둘 다 통과하지 못했다",
-      "A와 B 중 하나는 통과했다"
+      "A와 B 중 적어도 하나는 통과했다"
     ],
     "answer": 2,
     "okMsg": "Neither A nor B는 양쪽 전체 부정입니다.",
@@ -4072,10 +4072,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>The script runs only if root is active.</code>의 뜻은?",
     "choices": [
-      "실무 문서 기준 root가 꺼져 있어도 항상 실행된다",
+      "root가 꺼져 있어도 스크립트가 항상 실행된다",
       "오직 root가 활성화된 경우에만 실행된다",
-      "root가 활성화되면 실행이 중단된다",
-      "root와 무관하게 실행된다"
+      "root가 활성화되면 스크립트 실행이 중단된다",
+      "root 권한 여부와 무관하게 자동으로 실행된다"
     ],
     "answer": 1,
     "okMsg": "only if는 엄격한 필요조건입니다.",
@@ -4085,10 +4085,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>Not all warnings are critical.</code>의 뜻은?",
     "choices": [
-      "단 하나의 경고도 치명적이지 않다",
-      "모든 경고가 예외 없이 치명적이다",
-      "모든 경고가 치명적인 것은 아니다(일부만 치명적)",
-      "경고가 아예 발생하지 않는다"
+      "단 하나의 경고도 시스템에 치명적이지 않다",
+      "발생한 모든 경고가 예외 없이 전부 치명적이다",
+      "모든 경고가 치명적인 것은 아니다(일부만 해당)",
+      "운영 환경에서는 경고가 아예 발생하지 않는다"
     ],
     "answer": 2,
     "okMsg": "Not all은 부분 부정입니다.",
@@ -4176,10 +4176,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 중",
     "stemHtml": "<code>None of the tests passed.</code> vs <code>Not all of the tests passed.</code> 차이는?",
     "choices": [
-      "전자는 0개 통과, 후자는 일부만 통과(전부는 아님)",
-      "차이가 없다",
+      "전자는 0개 통과, 후자는 일부만 통과",
+      "두 문장의 의미 차이가 전혀 없다",
       "전자는 일부 통과, 후자는 0개 통과",
-      "둘 다 100% 통과"
+      "두 문장 모두 100% 전체 통과를 뜻한다"
     ],
     "answer": 0,
     "okMsg": "None(전체 부정) vs Not all(부분 부정)입니다.",
@@ -4191,7 +4191,7 @@ window.QUIZ_POOL = [
     "choices": [
       "둘 다 로깅하지 않는다",
       "둘 다 로깅한다",
-      "시스템 동작상 클라이언트만 로깅한다",
+      "클라이언트만 로깅한다",
       "서버만 로깅한다"
     ],
     "answer": 0,
@@ -4241,10 +4241,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "오류를 고친 것은?<br><blockquote><code>This tool doesn't rarely crash under load.</code></blockquote>",
     "choices": [
-      "doesn't rarely를 rarely로 고쳐 이중 부정을 제거한다",
-      "under를 on으로 고친다",
-      "rarely를 hardly로 바꾸고 doesn't는 유지한다 by default",
-      "crash를 crashing으로 고친다"
+      "doesn't rarely를 rarely로 고쳐 이중 부정을 뺀다",
+      "전치사 under를 on으로 고쳐 부하 조건을 바꾼다",
+      "rarely를 hardly로 바꾸고 조동사 doesn't는 유지한다",
+      "본동사 crash를 현재분사 crashing으로 바꾸어 쓴다"
     ],
     "answer": 0,
     "okMsg": "rarely는 부정 의미라 doesn't와 결합할 수 없습니다.",
@@ -4254,10 +4254,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "<code>Neither default mode nor debug mode enables encryption; data is encrypted only if TLS_STRICT=1.</code>에서 암호화가 켜지는 경우는?",
     "choices": [
-      "일반적으로 어떤 설정에서도 켜지지 않는다",
-      "기본 모드에서 자동으로 켜진다",
+      "어떤 모드나 설정에서도 절대 켜지지 않는다",
+      "별도 설정 없이 기본 모드에서 자동으로 켜진다",
       "TLS_STRICT=1일 때만 켜진다",
-      "디버그 모드에서 켜진다"
+      "개발용 디버그 모드에서 자동으로 켜진다"
     ],
     "answer": 2,
     "okMsg": "Neither ~ nor로 둘 다 꺼짐, only if TLS_STRICT=1일 때만 켜집니다.",
@@ -4267,10 +4267,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "<code>Not every timeout results from network loss.</code>에서 추론 가능한 사실은?",
     "choices": [
-      "표준 스펙상 네트워크 손실은 절대 타임아웃을 일으키지 않는다",
-      "타임아웃은 더 이상 발생하지 않는다",
-      "네트워크 손실 외의 다른 원인으로 타임아웃이 날 수도 있다",
-      "모든 타임아웃은 100% 네트워크 손실 때문이다"
+      "네트워크 손실은 어떤 경우에도 타임아웃을 일으키지 않는다",
+      "패치 이후에는 타임아웃 오류가 더 이상 발생하지 않는다",
+      "네트워크 손실 외 다른 원인으로 타임아웃이 날 수 있다",
+      "발생하는 모든 타임아웃은 100% 네트워크 손실 때문이다"
     ],
     "answer": 2,
     "okMsg": "부분 부정(Not every)은 예외 원인의 존재를 시사합니다.",
@@ -4281,9 +4281,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Barely 2% of packets hit the fallback path.</code>의 해석은?",
     "choices": [
       "겨우 2% 남짓한 패킷만 폴백 경로를 탔다",
-      "폴백 경로가 완전히 비활성화됐다",
-      "실무 문서 기준 2%를 초과하는 패킷은 모두 삭제됐다",
-      "98%의 패킷이 폴백 경로를 탔다"
+      "설정에 의해 폴백 경로가 완전히 비활성화됐다",
+      "전체의 2%를 초과하는 패킷은 모두 폐기됐다",
+      "전체 중 98%의 패킷이 폴백 경로로 우회했다"
     ],
     "answer": 0,
     "okMsg": "Barely + 수치는 '겨우 ~에 불과한'입니다.",
@@ -4387,7 +4387,7 @@ window.QUIZ_POOL = [
       "변수명을 isEnabled로 바꾸고 if (!isEnabled)로 쓴다",
       "변수명을 isDisabled로 바꾸고 if (!isDisabled)로 쓴다",
       "변수명을 isEnabled로 바꾸고 if (isEnabled)로 쓴다",
-      "변수명을 flag1로 바꾸고 주석을 세 줄 추가한다"
+      "변수명을 flag1로 바꾸고 의미를 설명하는 주석을 세 줄 단다"
     ],
     "answer": 0,
     "okMsg": "isNotDisabled = 활성화됨(isEnabled)이므로, !isNotDisabled는 if (!isEnabled)와 논리적으로 완전히 동일합니다!",
@@ -4553,10 +4553,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "<code>validateAndSaveAndEmail()</code> 같은 함수명이 나쁜 신호인 이유는?",
     "choices": [
-      "함수명이 20자를 넘으면 컴파일 에러가 나기 때문이다",
-      "영어 문법상 And를 두 번 쓸 수 없기 때문이다",
-      "동사 원형으로 시작하지 않았기 때문이다",
-      "한 함수가 세 가지 책임을 떠안아 단일 책임 원칙을 어겼음을 드러낸다"
+      "함수명이 20자를 넘으면 컴파일러가 문법 에러를 내기 때문이다",
+      "영어 네이밍 문법상 접속사 And를 두 번 이상 쓸 수 없기 때문이다",
+      "함수명이 동사 원형이 아닌 명사 형태로 잘못 시작되었기 때문이다",
+      "한 함수가 세 가지 책임을 맡아 단일 책임 원칙을 어기기 때문이다"
     ],
     "answer": 3,
     "okMsg": "And가 반복되면 함수 분리가 필요하다는 신호입니다.",
@@ -4566,10 +4566,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "<code>fetchConfig()</code>와 <code>getConfig()</code>의 실무 뉘앙스 차이는?",
     "choices": [
-      "아무 차이가 없다",
-      "fetch는 네트워크/DB 원격 조회, get은 메모리 로컬 조회",
-      "fetch는 로컬, get은 원격",
-      "fetch는 삭제, get은 생성"
+      "실무 네이밍에서 두 접두사의 의미 차이는 전혀 없다",
+      "fetch는 원격(네트워크/DB) 조회, get은 로컬 조회",
+      "fetch는 메모리 로컬 조회, get은 원격 서버 조회",
+      "fetch는 기존 설정 삭제, get은 새 설정 생성"
     ],
     "answer": 1,
     "okMsg": "fetch는 지연·실패 가능성이 있는 원격 조회를 암시합니다.",
@@ -4631,10 +4631,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "시그니처 <code>User fetchUsers(id)</code>의 네이밍 모순은?",
     "choices": [
-      "단일 User를 반환하면서 함수명은 복수 fetchUsers로 지어 오해를 부른다",
-      "fetch는 DB 조회에 쓸 수 없다",
-      "id는 예약어라 매개변수로 못 쓴다",
-      "User는 소문자로 써야 한다"
+      "단일 User를 반환하는데 함수명이 복수 fetchUsers다",
+      "fetch 접두사는 데이터베이스 조회 함수에 쓸 수 없다",
+      "매개변수 id는 언어 예약어라 함수 인자로 못 쓴다",
+      "반환 타입 User는 관례상 전부 소문자로 써야 한다"
     ],
     "answer": 0,
     "okMsg": "단수 반환이면 fetchUser(id)로 맞춰야 합니다.",
@@ -4644,10 +4644,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "변수명 <code>delay = 5000</code>에서 발생할 수 있는 실무 버그와 해결 네이밍은?",
     "choices": [
-      "delay는 불리언이므로 isDelay로 고친다",
-      "5000은 상수이므로 delayList로 고친다",
-      "초인지 밀리초인지 헷갈려 5000초 대기할 수 있으므로 delayMs로 단위를 명시한다",
-      "단어를 줄여 d로 고쳐야 안전하다"
+      "delay는 참·거짓 불리언이므로 isDelay로 고쳐야 한다",
+      "5000은 고정된 상수 목록이므로 delayList로 고쳐야 한다",
+      "초·밀리초 혼동 위험이 있어 delayMs로 단위를 명시한다",
+      "변수 길이를 줄이기 위해 한 글자 d로 고쳐야 안전하다"
     ],
     "answer": 2,
     "okMsg": "단위를 변수명에 포함(delayMs)하면 단위 착각 버그를 막습니다.",
@@ -4670,10 +4670,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "<code>shouldEncryptPayload</code>와 <code>encryptPayload()</code>의 역할 구분은?",
     "choices": [
-      "전자는 함수, 후자는 상수",
-      "둘 다 문자열을 반환하는 변수",
-      "전자는 암호화 여부를 뜻하는 불리언, 후자는 실제 암호화를 실행하는 함수",
-      "차이가 없다"
+      "전자는 암호화를 실행하는 함수, 후자는 고정된 상수다",
+      "둘 다 암호화된 문자열 결과를 반환하는 일반 변수다",
+      "전자는 암호화 여부 불리언, 후자는 암호화 실행 함수다",
+      "두 식별자는 괄호 표기만 다를 뿐 역할 차이가 없다"
     ],
     "answer": 2,
     "okMsg": "should~는 불리언 상태, 동사+명사는 실행 함수입니다.",
@@ -4723,9 +4723,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>IndexOutOfBoundsError</code>가 발생했을 때 가장 먼저 의심해야 할 원인은?",
     "choices": [
       "배열이나 리스트의 유효한 인덱스 범위를 벗어난 접근",
-      "일반적으로 외부 데이터베이스 서버의 네트워크 연결 시간 초과",
-      "운영체제 파일 시스템의 쓰기 권한 부족",
-      "구버전 폐기 예정 함수의 반복 호출"
+      "외부 데이터베이스 서버와의 네트워크 연결 시간 초과",
+      "운영체제 파일 시스템의 디렉터리 쓰기 권한 부족",
+      "향후 삭제 예정인 구버전 폐기 함수의 반복 호출"
     ],
     "answer": 0,
     "okMsg": "Out of bounds는 경계(범위) 밖으로 벗어났다는 뜻으로, 배열 인덱스 초과 오류입니다!",
@@ -4800,9 +4800,9 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "다음 로그에서 <strong>겉으로 드러난 결과 에러</strong>와 <strong>실제 근본 원인</strong>을 바르게 짝지은 것은?<br><blockquote><code>ServiceUnavailableException: Payment failed<br>  at Gateway.charge(Gateway.java:88)<br>Caused by: PermissionDeniedError: Missing write scope on /var/audit/buffer</code></blockquote>",
     "choices": [
-      "결과 에러: 권한 거부 / 근본 원인: 결제 금액 계산 오류",
-      "결과 에러: 결제 실패(서비스 불가) / 근본 원인: 감사 버퍼 쓰기 권한 누락",
-      "결과 에러: 감사 버퍼 쓰기 권한 누락 / 근본 원인: 네트워크 타임아웃 — 문맥상 부적절한 선택",
+      "결과 에러: 권한 거부 / 근본 원인: 결제 금액 계산 로직 오류",
+      "결과 에러: 결제 실패 / 근본 원인: 감사 버퍼 쓰기 권한 누락",
+      "결과 에러: 감사 버퍼 권한 누락 / 근본 원인: 네트워크 타임아웃",
       "결과 에러: 게이트웨이 포트 충돌 / 근본 원인: 폐기 예정 함수 호출"
     ],
     "answer": 1,
@@ -4826,9 +4826,9 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "<code>NullPointerException</code>의 원인은?",
     "choices": [
-      "배열 인덱스가 범위를 넘었다",
-      "구버전 함수를 호출했다",
-      "파일 끝을 예상치 못하게 만났다",
+      "배열이나 리스트의 유효 인덱스가 범위를 넘었다",
+      "이미 삭제된 구버전 폐기 함수를 잘못 호출했다",
+      "파싱 도중 파일의 끝을 예상치 못하게 만났다",
       "비어 있는(null) 객체 참조에 접근하려 했다"
     ],
     "answer": 3,
@@ -4865,10 +4865,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "<code>ConnectionRefusedError</code>의 뜻은?",
     "choices": [
-      "디스크가 읽기 전용이다",
+      "대상 디스크가 읽기 전용으로 잠겨 있다",
       "대상 서버·포트가 연결을 거부했다",
-      "JSON 문법이 틀렸다",
-      "시스템 동작상 연결이 성공적으로 암호화되었다"
+      "전송된 JSON 본문의 문법이 틀렸다",
+      "대상 서버와 연결이 정상 암호화되었다"
     ],
     "answer": 1,
     "okMsg": "Connection refused = 연결 거부입니다.",
@@ -4930,10 +4930,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 하",
     "stemHtml": "<code>DeprecationWarning</code>의 올바른 대응은?",
     "choices": [
-      "무시 플래그를 걸고 영원히 방치한다",
+      "경고 무시 플래그를 걸고 수정 없이 영구 방치한다",
       "권장되는 새 대체 API로 교체 계획을 세워 수정한다",
-      "당장 서버를 영구 폐쇄한다",
-      "컴파일러를 삭제한다"
+      "보안 위험이 크므로 당장 운영 서버를 영구 폐쇄한다",
+      "경고를 띄우는 현재 컴파일러를 삭제하고 재설치한다"
     ],
     "answer": 1,
     "okMsg": "폐기 예정 경고이므로 대체 API로 이전해야 합니다.",
@@ -4943,10 +4943,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "스택트레이스에 30줄이 찍혔을 때 가장 먼저 봐야 할 두 곳은?",
     "choices": [
-      "타임스탬프의 밀리초 자리",
-      "맨 위 외부 프레임워크 1~3번 줄",
-      "운영체제 커널 버전 줄",
-      "맨 아래 Caused by: 줄과 내가 작성한 파일명·줄번호"
+      "로그 맨 앞 타임스탬프의 밀리초 단위 시각",
+      "스택 맨 위 외부 프레임워크 내부의 1~3번 줄",
+      "에러 시점에 출력된 운영체제 커널 버전 정보",
+      "맨 아래 Caused by: 줄과 내가 작성한 파일·줄번호"
     ],
     "answer": 3,
     "okMsg": "근본 원인(Caused by)과 내 코드 위치를 먼저 봅니다.",
@@ -4956,10 +4956,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "<code>Expected int, got str at calc.py:19</code>의 해결 방향은?",
     "choices": [
-      "정수 대신 문자열을 기대하도록 언어 스펙을 바꾼다",
-      "calc.py 19번 줄을 삭제한다",
-      "calc.py 19번 줄에 문자열 대신 정수형을 넘기도록 수정한다",
-      "네트워크 포트를 19번으로 변경한다"
+      "정수 대신 문자열을 받도록 언어 타입 스펙을 바꾼다",
+      "오류가 난 calc.py 19번 줄 코드 전체를 삭제한다",
+      "calc.py 19번 줄에 문자열 대신 정수를 넘기게 고친다",
+      "서비스가 사용하는 네트워크 포트를 19번으로 변경한다"
     ],
     "answer": 2,
     "okMsg": "Expected int, got str는 타입 불일치입니다.",
@@ -4969,10 +4969,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "<code>PermissionDeniedError: Missing execute bit on run.sh</code>의 해결책은?",
     "choices": [
-      "네트워크 타임아웃을 늘린다",
-      "run.sh 파일을 삭제한다",
+      "클라이언트와 서버의 네트워크 타임아웃을 늘린다",
+      "권한 오류가 난 run.sh 스크립트 파일을 삭제한다",
       "run.sh 파일에 실행 권한(chmod +x)을 부여한다",
-      "run.sh의 파일명을 대문자로 바꾼다"
+      "run.sh의 파일명을 모두 대문자로 바꾸어 저장한다"
     ],
     "answer": 2,
     "okMsg": "Missing execute bit = 실행 권한 누락입니다.",
@@ -4982,10 +4982,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "<code>KeyError: 'user_id'</code>가 파이썬에서 떴을 때의 원인은?",
     "choices": [
-      "데이터베이스 인덱스가 손상됐다",
+      "외부 데이터베이스의 기본 키 인덱스가 손상됐다",
       "딕셔너리에 'user_id' 키가 존재하지 않는다",
-      "키보드 입력이 끊겼다",
-      "SSH 키가 만료되었다"
+      "실행 도중 사용자의 키보드 입력 연결이 끊겼다",
+      "원격 서버 접속에 쓰는 SSH 인증 키가 만료되었다"
     ],
     "answer": 1,
     "okMsg": "KeyError는 딕셔너리 키 누락 오류입니다.",
@@ -4995,10 +4995,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 중",
     "stemHtml": "<code>Timed out after 5000ms waiting for lock</code>의 원인은?",
     "choices": [
-      "락(잠금)을 얻기 위해 5초 기다렸으나 시간 초과되었다",
-      "락이 5000개 생성되었다",
-      "5초 동안 데이터가 성공적으로 저장되었다",
-      "파일을 5초 만에 삭제했다"
+      "락(잠금) 획득을 5초 기다렸으나 시간 초과되었다",
+      "단일 프로세스에 락 객체가 5000개 중복 생성되었다",
+      "5초 동안 트랜잭션 데이터가 성공적으로 저장되었다",
+      "잠금이 걸린 임시 파일을 5초 만에 강제로 삭제했다"
     ],
     "answer": 0,
     "okMsg": "waiting for lock에서 5000ms 타임아웃입니다.",
@@ -5010,7 +5010,7 @@ window.QUIZ_POOL = [
     "choices": [
       "JSON 쉼표 누락",
       "네트워크 패킷 손실",
-      "실무 문서 기준 디스크 읽기 권한 부족",
+      "디스크 읽기 권한 부족",
       "종료 조건 없는 무한 재귀 호출"
     ],
     "answer": 3,
@@ -5021,10 +5021,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "<code>SyntaxError: Unexpected token '}' at line 12</code>가 12번 줄에 떴는데 12번 줄 자체는 정상이라면 의심할 곳은?",
     "choices": [
-      "운영체제 메모리 부족",
-      "11번 줄 이전의 괄호 미닫힘이나 쉼표/세미콜론 누락",
-      "네트워크 방화벽 포트 차단",
-      "100번 줄의 주석 오타"
+      "실행 환경의 운영체제 가용 메모리 부족",
+      "11번 줄 이전의 괄호 미닫힘이나 쉼표 누락",
+      "외부 네트워크 방화벽의 특정 포트 차단",
+      "파일 끝 100번 줄의 주석에 들어간 단순 오타"
     ],
     "answer": 1,
     "okMsg": "구문 오류는 직전 줄의 누락 때문에 다음 줄 토큰에서 보고되는 경우가 많습니다.",
@@ -5034,10 +5034,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "<code>RuntimeException: Order failed → Caused by: SQLTimeoutException → Caused by: SocketTimeoutException</code>의 최초 근본 원인은?",
     "choices": [
-      "클라이언트 UI 렌더링 실패",
-      "주문 로직의 할인율 계산 오류",
-      "SQL 문법 오타",
-      "네트워크 소켓 타임아웃(SocketTimeoutException)"
+      "클라이언트 화면의 UI 렌더링 처리 실패",
+      "주문 결제 로직의 할인율 계산 및 적용 오류",
+      "데이터베이스 쿼리 문자열의 SQL 문법 오류",
+      "소켓 타임아웃(SocketTimeoutException)"
     ],
     "answer": 3,
     "okMsg": "가장 아래쪽 Caused by가 최초 근본 원인입니다.",
@@ -5047,10 +5047,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "운영 환경 API 응답에 내부 스택트레이스를 그대로 노출하면 안 되는 이유는?",
     "choices": [
-      "스택트레이스는 JSON으로 직렬화할 수 없기 때문이다",
-      "HTTP 스펙상 500 응답은 본문을 가질 수 없기 때문이다",
-      "스택트레이스를 숨기면 CPU 속도가 10배 빨라지기 때문이다",
-      "내부 파일 경로·라이브러리 버전·SQL 구조가 공격자에게 노출되기 때문이다"
+      "스택트레이스 문자열은 JSON으로 직렬화할 수 없기 때문이다",
+      "HTTP 스펙상 500 에러 응답은 본문을 가질 수 없기 때문이다",
+      "스택트레이스를 숨기면 서버 CPU 처리 속도가 10배 빨라진다",
+      "내부 파일 경로·라이브러리 버전·SQL 구조가 노출되기 때문이다"
     ],
     "answer": 3,
     "okMsg": "내부 구현 정보 노출은 대표적 보안 취약점입니다.",
@@ -5060,10 +5060,10 @@ window.QUIZ_POOL = [
     "source": "EP.13 상",
     "stemHtml": "<code>AssertionError: Expected length >= 1, got 0</code>이 테스트에서 실패했을 때 의미하는 바는?",
     "choices": [
-      "테스트 프레임워크가 설치되지 않았다",
-      "길이가 0이어야 하는데 1이 반환되었다",
-      "길이가 1을 초과해 오버플로가 났다",
-      "길이가 1 이상이어야 하는데 실제로는 빈 결과(길이 0)가 반환되었다"
+      "로컬 환경에 테스트 프레임워크가 정상 설치되지 않았다",
+      "결과 길이가 0이어야 하는데 실제로는 1이 반환되었다",
+      "결과 길이가 1을 초과해 정수 버퍼 오버플로가 발생했다",
+      "길이가 1 이상이어야 하는데 빈 결과(길이 0)가 반환되었다"
     ],
     "answer": 3,
     "okMsg": "Expected >= 1, got 0은 빈 결과가 나왔다는 뜻입니다.",
@@ -5346,10 +5346,10 @@ window.QUIZ_POOL = [
     "source": "EP.14 중",
     "stemHtml": "<code>Memory grows proportionally to n.</code>의 의미는?",
     "choices": [
-      "메모리가 상수 O(1)로 고정된다",
-      "메모리가 지수적으로 폭발한다",
-      "실무 문서 기준 메모리가 n이 커질수록 절반으로 줄어든다",
-      "메모리가 n에 비례해 선형적으로 증가한다 (O(n))"
+      "메모리가 입력 크기와 무관하게 상수 O(1)로 고정된다",
+      "메모리가 입력이 늘수록 지수적으로 급격히 증가한다",
+      "메모리가 입력 n이 커질수록 절반씩 반비례해 줄어든다",
+      "메모리가 n에 비례해 선형적으로 증가한다"
     ],
     "answer": 3,
     "okMsg": "proportionally to n = n에 비례해(선형)입니다.",
@@ -5594,7 +5594,7 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Latency</code>의 정확한 뜻은?",
     "choices": [
       "스레드 동시 실행",
-      "시스템 동작상 초당 처리 요청 수",
+      "초당 처리 요청 수",
       "메모리 영구 저장",
       "요청 1건의 응답 지연 시간"
     ],
@@ -5620,9 +5620,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Volatile</code> / <code>Ephemeral</code>의 뜻은?",
     "choices": [
       "전원·세션 종료 시 사라지는 휘발성·임시성",
-      "표준 스펙상 여러 코어에서 병렬 실행되는 성질",
-      "디스크에 영구 보존되는 성질",
-      "원자적으로 롤백되는 성질"
+      "멀티 코어에서 동시에 병렬로 실행되는 성질",
+      "전원이 꺼져도 디스크에 영구 보존되는 성질",
+      "실패 시 이전 상태로 전부 되돌리는 원자적 성질"
     ],
     "answer": 0,
     "okMsg": "volatile/ephemeral ↔ persistent입니다.",
@@ -5645,10 +5645,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Parallelism</code>의 뜻은?",
     "choices": [
-      "단일 코어에서 작업을 번갈아 처리",
-      "데이터베이스 롤백",
-      "멀티 코어에서 여러 작업을 물리적으로 동시 실행",
-      "시스템 동작상 같은 요청을 여러 번 보내도 결과 동일"
+      "단일 코어에서 작업을 번갈아 처리함",
+      "트랜잭션 실패 시 되돌리는 롤백 기능",
+      "멀티 코어에서 작업을 물리적으로 동시 실행함",
+      "같은 요청을 여러 번 보내도 결과가 항상 같음"
     ],
     "answer": 2,
     "okMsg": "Parallelism = 물리적 병렬 실행입니다.",
@@ -5659,8 +5659,8 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Concurrency</code>의 뜻은?",
     "choices": [
       "여러 작업을 번갈아 다루는 논리적 구조",
-      "지연 시간을 측정하는 단위",
-      "파일을 영구 저장하는 방식",
+      "요청 처리 지연 시간의 측정 단위",
+      "파일을 디스크에 영구 저장하는 방식",
       "반드시 멀티 코어가 필요한 물리적 동시 실행"
     ],
     "answer": 0,
@@ -5671,7 +5671,7 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Bottleneck</code>의 뜻은?",
     "choices": [
-      "표준 스펙상 최고 성능을 내는 캐시 계층",
+      "최고 성능을 내는 캐시 계층",
       "무중단 롤백 스위치",
       "전체 시스템 성능을 가로막는 병목 구간",
       "임시 토큰 저장소"
@@ -5684,9 +5684,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Atomic</code>의 뜻은?",
     "choices": [
-      "실무 문서 기준 여러 단계로 나눠 일부만 커밋하는 연산",
-      "선형 시간에 끝나는 정렬",
-      "휘발성 메모리에만 쓰는 연산",
+      "작업을 나눠 일부만 부분 커밋하는 연산",
+      "입력 크기에 비례해 선형 시간에 끝나는 정렬",
+      "재시작 시 사라지는 메모리에만 쓰는 연산",
       "전부 성공하거나 전부 실패하는 불가분 연산"
     ],
     "answer": 3,
@@ -5697,7 +5697,7 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Persistent storage</code>의 예로 알맞은 것은?",
     "choices": [
-      "시스템 동작상 휘발성 임시 RAM 캐시",
+      "휘발성 임시 RAM 캐시",
       "전송 중인 임시 버퍼",
       "SSD / 데이터베이스 디스크",
       "CPU 레지스터"
@@ -5737,9 +5737,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>DB disk IO is the main bottleneck.</code>의 뜻은?",
     "choices": [
       "DB 디스크 입출력이 전체 성능의 주된 병목이다",
-      "실무 문서 기준 DB 디스크가 영구 저장을 지원한다",
-      "DB 디스크가 오버헤드를 없앤다",
-      "DB 디스크가 멱등성을 보장한다"
+      "DB 디스크가 재부팅 후에도 데이터를 영구 보존한다",
+      "DB 디스크가 요청당 오버헤드를 없앤다",
+      "DB 디스크가 중복 요청의 멱등성을 보장한다"
     ],
     "answer": 0,
     "okMsg": "main bottleneck = 주된 병목입니다.",
@@ -5750,9 +5750,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Encryption adds 3ms of overhead per request.</code>의 뜻은?",
     "choices": [
       "암호화가 요청당 3ms의 부가 비용을 추가한다",
-      "시스템 동작상 암호화가 지연을 3ms 줄여 준다",
-      "암호화가 처리량을 3배 늘린다",
-      "암호화가 3ms 후 자동 해제된다"
+      "암호화가 전체 네트워크 지연을 3ms 줄여 준다",
+      "암호화가 초당 처리량을 기존보다 3배 높여 준다",
+      "암호화 세션이 3ms 뒤에 자동으로 만료·해제된다"
     ],
     "answer": 0,
     "okMsg": "adds overhead = 부가 비용 추가입니다.",
@@ -5762,10 +5762,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>Non-idempotent endpoints require an idempotency key.</code>의 이유는?",
     "choices": [
-      "지연 시간을 0ms로 줄이기 위해",
-      "메모리를 휘발성으로 바꾸기 위해",
-      "단일 코어를 멀티 코어로 늘리기 위해",
-      "네트워크 재시도 시 중복 결제·중복 생성을 막기 위해"
+      "모든 API 요청의 지연 시간을 0ms로 줄이기 위해",
+      "서버의 영구 저장소를 휘발성 메모리로 바꾸기 위해",
+      "단일 코어 환경을 멀티 코어 병렬 구조로 늘리기 위해",
+      "재시도 시 중복 결제·중복 생성을 막기 위해"
     ],
     "answer": 3,
     "okMsg": "재시도 중복 방지용 키입니다.",
@@ -5775,10 +5775,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>The transfer must be atomic.</code>를 어긴 장애 사례는?",
     "choices": [
-      "A 계좌에서 출금만 되고 B 계좌 입금은 실패한 채 끝났다",
-      "이체 요청이 10ms 만에 완료되었다",
-      "입금 실패 시 출금도 함께 롤백되었다",
-      "출금과 입금이 모두 성공했다"
+      "A 출금만 되고 B 입금은 실패한 채 끝났다",
+      "계좌 이체 요청이 10ms 만에 정상 완료되었다",
+      "입금 실패 시 A 계좌 출금도 함께 롤백되었다",
+      "출금과 입금이 하나의 트랜잭션으로 성공했다"
     ],
     "answer": 0,
     "okMsg": "부분 성공(출금만 성공)이 원자성 위반입니다.",
@@ -5788,9 +5788,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>Ephemeral containers lose local files on restart.</code>의 뜻은?",
     "choices": [
-      "컨테이너는 재시작해도 로컬 파일을 영구 보존한다",
-      "로컬 파일이 자동으로 백업된다",
-      "컨테이너는 재시작할 수 없다",
+      "컨테이너가 재시작해도 로컬 파일을 영구 보존한다",
+      "재시작 직전에 로컬 파일이 외부로 자동 백업된다",
+      "임시 컨테이너는 한 번 실행하면 재시작할 수 없다",
       "임시 컨테이너는 재시작 시 로컬 파일을 잃는다"
     ],
     "answer": 3,
@@ -5801,10 +5801,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Batching increases throughput at the cost of slightly higher latency.</code>의 정확한 해석은?",
     "choices": [
-      "배치 처리는 오버헤드를 완전히 제거한다",
-      "시스템 동작상 배치 처리는 지연을 0으로 만들고 처리량을 줄인다",
-      "배치 처리는 약간의 지연 증가를 대가로 처리량을 높인다",
-      "배치 처리는 처리량과 지연을 둘 다 악화시킨다"
+      "배치 처리는 시스템의 모든 부가 비용을 제거한다",
+      "배치 처리는 지연을 0으로 만드는 대신 처리량을 줄인다",
+      "배치 처리는 지연 증가를 대가로 처리량을 높인다",
+      "배치 처리는 처리량과 지연 시간을 모두 악화시킨다"
     ],
     "answer": 2,
     "okMsg": "at the cost of ~ = ~을 대가로입니다.",
@@ -5827,10 +5827,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Making the webhook handler idempotent prevented duplicate charges during the retry storm.</code>의 의미는?",
     "choices": [
-      "웹훅 핸들러가 재시도를 전면 차단해 모든 결제가 실패했다",
-      "웹훅 핸들러가 데이터를 휘발성 메모리에 버렸다",
-      "웹훅 핸들러를 멱등하게 만든 덕분에 재시도 폭풍 중 이중 청구를 막았다",
-      "재시도 폭풍 때문에 멱등성이 깨져 이중 청구가 났다"
+      "웹훅 핸들러가 모든 재시도를 차단해 결제가 실패했다",
+      "웹훅 핸들러가 결제 이력을 휘발성 메모리에 버렸다",
+      "멱등한 핸들러 덕분에 재시도 중 이중 청구를 막았다",
+      "재시도 폭풍으로 멱등성이 깨져 중복 청구가 발생했다"
     ],
     "answer": 2,
     "okMsg": "idempotent 설계로 중복 청구를 방지했습니다.",
@@ -5840,10 +5840,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Persistent volume vs Ephemeral disk</code> 선택 기준 중 옳은 것은?",
     "choices": [
-      "실무 문서 기준 데이터베이스 파일은 Ephemeral, 임시 캐시는 Persistent를 쓴다",
-      "둘 다 재부팅 시 데이터가 영구 삭제된다",
-      "둘 다 영구 저장이므로 차이가 없다",
-      "데이터베이스 파일은 Persistent, 임시 캐시·빌드 산출물은 Ephemeral을 쓴다"
+      "DB 파일은 Ephemeral, 임시 캐시는 Persistent를 쓴다",
+      "두 스토리지 모두 재부팅하면 저장된 데이터가 영구 삭제된다",
+      "두 스토리지 모두 디스크 영구 저장이라 실무상 차이가 없다",
+      "DB 파일은 Persistent, 임시 캐시는 Ephemeral을 쓴다"
     ],
     "answer": 3,
     "okMsg": "영구 데이터는 Persistent, 임시 데이터는 Ephemeral입니다.",
@@ -5868,8 +5868,8 @@ window.QUIZ_POOL = [
     "choices": [
       "함수가 정상 종료될 때 돌려주는 반환값",
       "함수 실행 중 발생할 수 있는 예외와 그 조건",
-      "실무 문서 기준 함수 호출 시 반드시 넘겨야 하는 필수 인자",
-      "함수 설치에 필요한 운영체제 최소 사양"
+      "함수 호출 시 반드시 넘겨야 하는 필수 인자 목록",
+      "라이브러리 설치에 필요한 운영체제 사양"
     ],
     "answer": 1,
     "okMsg": "Throws/Raises 섹션은 어떤 조건에서 어떤 예외(에러)가 발생하는지 알려 줍니다!",
@@ -5880,9 +5880,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Parameters</code> 명세에서 <code>strictMode (boolean, optional, default: true)</code>의 정확한 의미는?",
     "choices": [
       "반드시 전달해야 하며 생략 시 문법 오류가 난다",
-      "생략 가능하며 생략하면 자동으로 true가 적용된다",
-      "시스템 동작상 문자열만 전달할 수 있으며 기본값은 false이다",
-      "구버전 전용 인자이므로 현재 버전에서는 무시된다"
+      "생략 가능하며 생략하면 기본값 true가 적용된다",
+      "문자열만 전달 가능하며 기본값은 false다",
+      "구버전 전용 인자라 현재 버전에서는 무시된다"
     ],
     "answer": 1,
     "okMsg": "optional은 생략 가능, default: true는 생략 시 기본값 true가 들어감을 뜻합니다!",
@@ -5983,7 +5983,7 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "API 문서의 <code>Parameters</code> 섹션이 설명하는 것은?",
     "choices": [
-      "시스템 동작상 발생 가능한 예외 목록",
+      "발생 가능한 예외 목록",
       "함수·엔드포인트의 입력 인자 목록",
       "하위 호환성 경고",
       "라이선스 정보"
@@ -6022,9 +6022,9 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>optional, default: 30</code>의 뜻은?",
     "choices": [
-      "30초 후 삭제된다",
-      "최대 30번만 호출 가능하다",
-      "실무 문서 기준 필수 입력이며 30은 입력 불가다",
+      "전달한 인자가 30초 뒤에 자동 삭제된다",
+      "해당 API는 최대 30번까지만 호출할 수 있다",
+      "필수 입력 항목이며 값으로 30은 지정 불가다",
       "생략 가능하며 생략 시 기본값 30이 적용된다"
     ],
     "answer": 3,
@@ -6035,10 +6035,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>required</code> 인자를 생략하고 호출하면?",
     "choices": [
-      "경고 없이 무시된다",
-      "함수가 조용히 성공한다",
-      "에러(예외)가 발생하거나 호출이 거절된다",
-      "시스템 동작상 기본값 0이 자동으로 들어간다"
+      "별도의 경고 없이 호출이 조용히 무시된다",
+      "누락된 값을 빈 문자열로 채워 성공한다",
+      "예외(에러)가 발생하거나 호출이 거절된다",
+      "컴파일러가 기본값 0을 자동으로 대신 넣어 준다"
     ],
     "answer": 2,
     "okMsg": "required는 필수 인자입니다.",
@@ -6048,10 +6048,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>pure function</code>의 특징은?",
     "choices": [
-      "호출할 때마다 전역 변수를 바꾼다",
-      "항상 랜덤 값을 반환한다",
-      "부수 효과(side effects)가 없고 같은 입력에 항상 같은 출력",
-      "파일을 디스크에 덮어쓴다"
+      "호출할 때마다 외부 전역 변수를 변경한다",
+      "같은 입력을 넣어도 매번 랜덤 값을 반환한다",
+      "부수 효과가 없고 같은 입력에 항상 같은 출력",
+      "실행 결과를 로컬 디스크 파일에 직접 덮어쓴다"
     ],
     "answer": 2,
     "okMsg": "순수 함수는 no side effects입니다.",
@@ -6061,10 +6061,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>silently ignores invalid keys</code>의 뜻은?",
     "choices": [
-      "무효 키를 자동으로 수정해 저장한다",
-      "예외를 던지지 않고 조용히 무효 키를 무시한다",
-      "표준 스펙상 즉시 치명적 에러를 던져 서버를 끈다",
-      "경고음을 울리며 관리자 메일을 보낸다"
+      "유효하지 않은 키를 자동으로 교정해 저장한다",
+      "예외를 던지지 않고 무효 키를 조용히 무시한다",
+      "즉시 치명적 에러를 던지고 프로세스를 종료한다",
+      "경고 알림을 띄우고 관리자에게 메일을 보낸다"
     ],
     "answer": 1,
     "okMsg": "silently = 에러/경고 없이 조용히입니다.",
@@ -6074,7 +6074,7 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>by default</code>의 뜻은?",
     "choices": [
-      "실무 문서 기준 관리자 권한이 있을 때만",
+      "관리자 권한이 있을 때만",
       "오류가 났을 때만",
       "구버전에서만",
       "별도 지정이 없을 때 기본 설정으로"
@@ -6087,8 +6087,8 @@ window.QUIZ_POOL = [
     "source": "EP.16 하",
     "stemHtml": "<code>deprecated; use fetchV2() instead</code>의 뜻은?",
     "choices": [
-      "두 함수를 동시에 호출해야 한다",
-      "최신 권장 함수이다",
+      "기존 함수와 fetchV2()를 동시에 호출해야 한다",
+      "가장 최근에 추가된 공식 권장 함수로 우선 사용하라",
       "폐기 예정이니 대신 fetchV2()를 사용하라",
       "fetchV2()가 삭제되었으니 이 함수를 쓰라"
     ],
@@ -6101,9 +6101,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>backward compatible</code>의 뜻은?",
     "choices": [
       "이전 버전 코드와 호환이 유지된다",
-      "호환성 검사를 생략한다",
-      "일반적으로 이전 버전 코드가 모두 깨진다",
-      "미래 버전에서만 실행된다"
+      "업그레이드 시 호환성 검사를 생략한다",
+      "이전 버전의 호출 코드가 모두 깨진다",
+      "최신 미래 버전에서만 제한적으로 실행된다"
     ],
     "answer": 0,
     "okMsg": "backward compatible = 하위 호환 유지입니다.",
@@ -6126,10 +6126,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "<code>Mutates the input array in place.</code>가 뜻하는 부수 효과는?",
     "choices": [
-      "원본 배열을 건드리지 않고 복사본을 만든다",
-      "새 배열을 반환하지 않고 전달받은 원본 배열 자체를 직접 수정한다",
-      "배열의 길이를 읽기 전용으로 잠근다",
-      "배열을 JSON 문자열로 바꾼다"
+      "원본 배열을 건드리지 않고 새 복사본을 반환한다",
+      "복사본 없이 전달받은 원본 배열을 직접 수정한다",
+      "배열의 길이와 요소를 읽기 전용으로 영구 잠근다",
+      "입력 배열을 JSON 문자열 형태로 직렬화해 돌려준다"
     ],
     "answer": 1,
     "okMsg": "mutate in place = 제자리에서 원본 직접 수정입니다.",
@@ -6152,10 +6152,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "<code>Throws RateLimitError when exceeding 100 req/min.</code>에서 분당 120건 호출 시 결과는?",
     "choices": [
-      "일반적으로 100건만 처리하고 나머지는 내일 보낸다",
-      "조용히 null을 반환한다",
+      "100건만 즉시 처리하고 나머지는 다음 날 보낸다",
+      "오류 없이 조용히 null 값을 반환하고 종료된다",
       "RateLimitError 예외가 발생한다",
-      "기본값이 120으로 자동 증가한다"
+      "허용 한도가 120건으로 자동 상향 조정된다"
     ],
     "answer": 2,
     "okMsg": "exceeding 100 시 RateLimitError를 던집니다.",
@@ -6165,10 +6165,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "API 문서의 <code>Note</code>와 <code>Warning</code>의 차이로 옳은 것은?",
     "choices": [
-      "Warning은 단순 오타 안내다",
-      "Note가 Warning보다 훨씬 치명적이다",
-      "둘 다 선택 인자 목록이다",
-      "Note는 일반 참고·세부 특성, Warning은 데이터 손실·호환성 파괴 등 위험 경고"
+      "Warning은 단순 오타나 문체 안내를 적는 섹션이다",
+      "Note가 Warning보다 훨씬 치명적인 장애를 다룬다",
+      "두 항목 모두 선택 인자와 기본값 목록을 정리한다",
+      "Note는 참고 사항, Warning은 위험·파괴 경고"
     ],
     "answer": 3,
     "okMsg": "Warning은 반드시 주의해야 할 위험 경고입니다.",
@@ -6178,10 +6178,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 중",
     "stemHtml": "<code>Thread-safe: No</code>라고 적힌 API 객체를 멀티스레드에서 쓸 때 필요한 조치는?",
     "choices": [
-      "단일 변수명을 복수형으로 바꾼다",
-      "락(동기화)으로 보호하거나 스레드마다 별도 인스턴스를 만든다",
-      "타임아웃을 0으로 설정한다",
-      "아무 조치 없이 모든 스레드가 공유한다"
+      "공유 충돌을 막기 위해 변수명을 복수형으로 바꾼다",
+      "동기화 락으로 보호하거나 스레드별 인스턴스를 쓴다",
+      "대기 지연을 없애기 위해 타임아웃을 0으로 설정한다",
+      "별도 보호 조치 없이 모든 스레드가 그대로 공유한다"
     ],
     "answer": 1,
     "okMsg": "not thread-safe 객체는 동기화나 격리가 필수입니다.",
@@ -6191,10 +6191,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 상",
     "stemHtml": "<code>Breaking change in v3: timeout is now in milliseconds (was seconds in v2).</code>를 안 읽고 <code>timeout=5</code>를 그대로 두면?",
     "choices": [
-      "5000초로 동작해 무한 대기한다",
-      "하위 호환이 자동 적용되어 5초로 동작한다",
-      "5초가 아니라 5밀리초로 동작해 모든 요청이 즉시 타임아웃된다",
-      "컴파일 에러로 빌드가 중단된다"
+      "5000초로 해석되어 요청이 무한 대기에 빠진다",
+      "하위 호환이 자동 적용되어 기존처럼 5초로 동작한다",
+      "5밀리초로 해석되어 요청이 즉시 타임아웃된다",
+      "단위 불일치로 컴파일 에러가 나며 빌드가 중단된다"
     ],
     "answer": 2,
     "okMsg": "단위가 초에서 밀리초로 바뀐 대표적 Breaking change입니다.",
@@ -6204,10 +6204,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 상",
     "stemHtml": "<code>This method is idempotent, pure, and thread-safe.</code>가 보장하는 성질이 <strong>아닌</strong> 것은?",
     "choices": [
-      "여러 스레드가 동시에 호출해도 안전하다",
-      "외부 상태를 변경하지 않는다",
-      "호출할 때마다 전역 카운터를 1씩 영구 증가시킨다",
-      "여러 번 호출해도 결과가 같다"
+      "여러 스레드가 동시에 호출해도 안전하게 동작한다",
+      "호출 과정에서 외부 상태나 버퍼를 변경하지 않는다",
+      "호출할 때마다 전역 카운터를 1씩 증가시킨다",
+      "같은 인자로 여러 번 호출해도 결과가 항상 같다"
     ],
     "answer": 2,
     "okMsg": "pure function은 전역 상태를 변경하지 않습니다.",
@@ -6230,10 +6230,10 @@ window.QUIZ_POOL = [
     "source": "EP.16 상",
     "stemHtml": "<code>Deprecated in v2.1; will be removed in v3.0.</code>를 본 팀의 가장 올바른 대응은?",
     "choices": [
-      "경고 로그만 필터링해 숨긴다",
-      "v3.0 업그레이드 전에 대체 API로 마이그레이션하고 테스트한다",
-      "실무 문서 기준 v2.1에서 이미 삭제되었으므로 즉시 서버를 내린다",
-      "v3.0에서도 계속 지원되므로 무시한다"
+      "경고 로그가 보이지 않도록 필터링해 숨겨 둔다",
+      "v3.0 전에 대체 API로 마이그레이션하고 검증한다",
+      "v2.1에서 이미 삭제되었으므로 즉시 서버를 내린다",
+      "v3.0에서도 계속 지원되므로 별도 수정 없이 둔다"
     ],
     "answer": 1,
     "okMsg": "v3.0 삭제 예정이므로 사전에 마이그레이션해야 합니다.",
@@ -6269,7 +6269,7 @@ window.QUIZ_POOL = [
     "source": "EP.17 하",
     "stemHtml": "Git 커밋 메시지 제목(Subject) 작성 관례로 <strong>올바르지 않은</strong> 것은?",
     "choices": [
-      "시스템 동작상 제목은 공백 포함 50자 이내로 간결하게 작성한다",
+      "제목은 공백 포함 50자 이내로 간결하게 작성한다",
       "제목 맨 끝에 마침표(.)를 붙이지 않고 생략한다",
       "과거형 동사(Added, Fixed)로 제목을 시작한다",
       "제목과 본문 사이에 빈 줄을 반드시 한 줄 둔다"
@@ -6454,7 +6454,7 @@ window.QUIZ_POOL = [
       "반드시 붙인다",
       "붙이지 않는다(생략)",
       "물음표를 붙인다",
-      "표준 스펙상 항상 두 개 붙인다"
+      "항상 두 개 붙인다"
     ],
     "answer": 1,
     "okMsg": "제목 끝 마침표는 생략합니다.",
@@ -6465,8 +6465,8 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>perf(query): speed up user lookup</code>에서 <code>perf:</code>의 뜻은?",
     "choices": [
       "성능 최적화(performance)",
-      "임시 패치(patch)",
-      "권한 설정(permission) by default",
+      "임시 패치(temporary patch)",
+      "권한 설정(permission)",
       "영구 저장(persistent)"
     ],
     "answer": 0,
@@ -6516,10 +6516,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 중",
     "stemHtml": "커밋 본문에 ‘어떻게(How)’보다 ‘왜(Why)’를 적는 이유는?",
     "choices": [
-      "How를 쓰면 Git이 푸시를 막기 때문이다",
-      "Why는 5단어 이내로만 쓸 수 있기 때문이다",
-      "코드 diff에는 변경된 코드가 안 나오기 때문이다",
-      "How는 코드 diff로 알 수 있지만 Why(맥락·의도)는 커밋 메시지에만 남기 때문이다"
+      "How를 본문에 쓰면 Git이 원격 푸시를 막기 때문이다",
+      "Why는 5단어 이내로만 작성해야 하는 규칙 때문이다",
+      "코드 diff에는 변경된 코드 내용이 안 나오기 때문이다",
+      "How는 diff로 보이지만 Why(의도)는 커밋에만 남는다"
     ],
     "answer": 3,
     "okMsg": "코드는 How를, 커밋 본문은 Why를 설명합니다.",
@@ -6542,10 +6542,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 중",
     "stemHtml": "다음 중 <code>refactor:</code> 접두사를 써야 하는 작업은?",
     "choices": [
-      "동작은 그대로 두고 중복 함수를 깔끔히 분리함",
-      "README 오타를 고침",
-      "결제 취소 기능을 새로 개발함",
-      "일반적으로 로그인 버그를 고쳐 500 에러를 없앰"
+      "동작은 유지하고 중복 함수를 깔끔히 분리함",
+      "README 문서의 오타와 깨진 링크를 고침",
+      "결제 취소 API 엔드포인트를 새로 개발함",
+      "로그인 예외 처리 버그를 고쳐 500 에러를 없앰"
     ],
     "answer": 0,
     "okMsg": "기능 변화 없는 구조 개선이 refactor:입니다.",
@@ -6568,10 +6568,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 중",
     "stemHtml": "커밋 본문 푸터(Footer)에 <code>Closes #42</code>를 넣으면?",
     "choices": [
-      "실무 문서 기준 브랜치가 강제 초기화된다",
-      "커밋 #42가 삭제된다",
+      "병합 즉시 작업 브랜치가 강제로 초기화된다",
+      "이전에 올린 커밋 #42가 이력에서 삭제된다",
       "병합 시 이슈 #42가 자동으로 닫힌다",
-      "테스트 42개가 생략된다"
+      "연결된 단위 테스트 42개가 실행에서 생략된다"
     ],
     "answer": 2,
     "okMsg": "이슈 자동 종료 키워드입니다.",
@@ -6581,8 +6581,8 @@ window.QUIZ_POOL = [
     "source": "EP.17 상",
     "stemHtml": "하나의 커밋에 ‘로그인 버그 수정 + 다크모드 신기능 + README 오타 수정’을 다 섞지 말아야 하는 이유는?",
     "choices": [
-      "문제가 생겼을 때 특정 변경만 깔끔히 revert하거나 리뷰하기 어렵기 때문이다",
-      "커밋 해시가 너무 길어지기 때문이다",
+      "문제 시 특정 변경만 revert하거나 리뷰하기 어렵다",
+      "변경이 많을수록 커밋 해시 문자열이 길어지기 때문이다",
       "Git은 한 커밋에 3개 이상 파일을 못 담기 때문이다",
       "접두사를 세 개 연속으로 쓰면 문법 오류가 나기 때문이다"
     ],
@@ -6594,10 +6594,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 상",
     "stemHtml": "다음 커밋을 표준 규칙으로 가장 잘 고친 것은?<br><blockquote><code>Added retry logic and fixed a bug in auth.py.</code></blockquote>",
     "choices": [
-      "기능 추가(feat)와 버그 수정(fix)을 두 개의 명령형 커밋으로 분리한다",
-      "Added를 Adding으로만 바꾼다",
-      "문장 끝에 느낌표만 추가한다",
-      "chore: misc changes로 뭉뚱그려 올린다 on every request"
+      "기능(feat)과 버그(fix)를 두 명령형 커밋으로 분리한다",
+      "동사 Added만 현재분사 Adding으로 바꿔 다시 올린다",
+      "기존 커밋 제목 끝에 느낌표를 붙여 중요도를 강조한다",
+      "chore: misc changes 하나의 제목으로 뭉뚱그려 올린다"
     ],
     "answer": 0,
     "okMsg": "서로 다른 목적의 변경은 커밋을 분리하고 명령형으로 작성합니다.",
@@ -6607,10 +6607,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 상",
     "stemHtml": "<code>BREAKING CHANGE: remove v1 endpoint</code>를 본문 하단(Footer)에 적는 효과는?",
     "choices": [
-      "기존 v1 코드가 자동으로 복구된다",
-      "브랜치가 자동으로 비공개 전환된다",
-      "커밋이 자동으로 취소(revert)된다",
-      "자동 릴리스 도구가 MAJOR 버전 상승과 릴리스 노트 경고를 자동 생성한다"
+      "기존 v1 엔드포인트 코드가 자동으로 복구된다",
+      "작업 중인 브랜치가 자동으로 비공개로 전환된다",
+      "해당 커밋이 병합 직후 자동으로 revert 처리된다",
+      "릴리스 도구가 MAJOR 버전 상승과 경고를 생성한다"
     ],
     "answer": 3,
     "okMsg": "Conventional Commits 기반 자동 버전 관리(SemVer)와 연동됩니다.",
@@ -6620,10 +6620,10 @@ window.QUIZ_POOL = [
     "source": "EP.17 상",
     "stemHtml": "<code>revert: feat(relay): add legacy scanner</code> 커밋 제목의 의미는?",
     "choices": [
-      "이전에 추가했던 legacy scanner 커밋을 안전하게 되돌리는 커밋이다",
-      "legacy scanner 기능을 새로 추가하는 커밋이다",
-      "legacy scanner의 성능을 최적화하는 커밋이다",
-      "legacy scanner의 문서를 작성하는 커밋이다"
+      "이전에 추가한 legacy scanner 커밋을 되돌리는 커밋이다",
+      "legacy scanner 기능을 새 브랜치에 추가하는 커밋이다",
+      "legacy scanner의 실행 성능을 최적화하는 커밋이다",
+      "legacy scanner의 사용 문서를 새로 작성하는 커밋이다"
     ],
     "answer": 0,
     "okMsg": "revert:는 이전 커밋을 되돌릴 때 쓰는 표준 접두사입니다.",
@@ -6633,10 +6633,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "영문 버그 리포트에서 <code>Workaround</code> 항목에 작성해야 할 내용으로 가장 알맞은 것은?",
     "choices": [
-      "버그를 처음 발견한 개발자의 입사 연도",
+      "버그를 처음 발견한 개발자의 입사 연도와 직급",
       "정식 패치 전까지 장애를 피하는 임시 우회책",
-      "이슈를 자동으로 닫기 위한 관리자 비밀번호 — 문맥상 부적절한 선택",
-      "전체 프로젝트의 연간 서버 유지 비용 표"
+      "이슈를 자동으로 닫기 위한 관리자용 보안 암호",
+      "전체 프로젝트의 연간 서버 유지 비용 내역표"
     ],
     "answer": 1,
     "okMsg": "Workaround는 근본 수정(Fix)이 나오기 전까지 당장 문제를 피해 가는 임시 우회책입니다!",
@@ -6750,8 +6750,8 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "다음 이슈 댓글의 의도를 가장 정확하게 파악한 것은?<br><blockquote><code>This looks like a regression introduced in v2.4.1; it worked fine in v2.4.0, and the bug is reproducible 100% of the time.</code></blockquote>",
     "choices": [
-      "v2.4.0부터 있던 간헐적 버그라 재현이 거의 불가능하므로 이슈를 닫아야 한고 잘못 해석하는 경우다",
-      "v2.4.0에선 정상이었고 v2.4.1에서 새로 유입된 100% 재현 가능한 퇴행 버그다",
+      "v2.4.0부터 있던 간헐적 버그라 재현이 불가능하므로 이슈를 닫아야 한다",
+      "v2.4.0에선 정상이었고 v2.4.1에서 유입된 100% 재현 퇴행 버그다",
       "v2.4.1에서 문제가 완전히 해결되어 임시 우회책이 더 이상 필요하지 않다",
       "v2.4.0으로 롤백해도 버그가 동일하게 재현되므로 환경 설정 오류로 보인다"
     ],
@@ -6854,9 +6854,9 @@ window.QUIZ_POOL = [
     "source": "EP.18 하",
     "stemHtml": "<code>reproducible 100% of the time</code>의 뜻은?",
     "choices": [
-      "100초 뒤에 재현된다",
-      "절대 재현되지 않는다",
-      "실무 문서 기준 100명 중 1명만 겪는다",
+      "요청 후 100초 뒤에 문제가 재현된다",
+      "어떤 조건에서도 버그가 재현되지 않는다",
+      "전체 사용자 100명 중 1명만 겪는다",
       "시도할 때마다 100% 항상 재현된다"
     ],
     "answer": 3,
@@ -6906,10 +6906,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "버그 리포트에 <code>Workaround</code>를 함께 적어 주면 좋은 이유는?",
     "choices": [
-      "정식 패치가 나오기 전까지 다른 사용자와 운영팀이 당장 장애를 피할 수 있기 때문이다",
-      "에러 로그를 첨부하지 않아도 되기 때문이다",
-      "정식 패치를 영원히 안 만들어도 되기 때문이다",
-      "이슈가 자동으로 닫히기 때문이다"
+      "패치 전까지 다른 사용자와 운영팀이 장애를 피할 수 있다",
+      "임시 우회책이 있으면 에러 로그를 첨부하지 않아도 된다",
+      "우회책만으로 충분해 정식 패치를 안 만들어도 되기 때문이다",
+      "우회책을 적어 두면 이슈가 메인테이너 검토 없이 닫힌다"
     ],
     "answer": 0,
     "okMsg": "운영 대응력과 협업 신뢰도를 높입니다.",
@@ -6920,9 +6920,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>This bug is intermittent and occurs only under high concurrency.</code>의 뜻은?",
     "choices": [
       "간헐적이며 높은 동시성 상황에서만 발생한다",
-      "시스템 동작상 이미 해결되어 더 이상 발생하지 않는다",
-      "동시성이 낮을 때만 발생한다",
-      "단일 요청에서도 매번 100% 발생한다"
+      "최신 패치로 이미 해결되어 더 이상 발생하지 않는다",
+      "트래픽과 동시성이 낮을 때만 제한적으로 발생한다",
+      "단일 요청 환경에서도 매번 100% 동일하게 발생한다"
     ],
     "answer": 0,
     "okMsg": "intermittent + under high concurrency입니다.",
@@ -6932,10 +6932,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "<code>Expected: 400 Bad Request / Actual: 500 Internal Server Error</code>가 보여 주는 문제는?",
     "choices": [
-      "서버가 정상적으로 400을 반환했다",
-      "클라이언트 네트워크가 끊겼다",
-      "클라이언트 입력 오류를 검증하지 못해 서버 내부 크래시(500)로 번졌다",
-      "500이 기대 동작이고 400이 버그다"
+      "서버가 입력 오류에 정상적으로 400을 반환했다",
+      "클라이언트 측 네트워크 연결이 중간에 끊겼다",
+      "입력 오류를 검증 못 해 서버 크래시(500)로 번졌다",
+      "500 응답이 기대 동작이고 400 응답이 실제 버그다"
     ],
     "answer": 2,
     "okMsg": "Expected(400)와 Actual(500)의 대조입니다.",
@@ -6945,10 +6945,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "버그 리포트에 로그를 첨부할 때 반드시 지켜야 할 보안 원칙은?",
     "choices": [
-      "원본 비밀번호를 그대로 올려 재현성을 높인다",
-      "에러 줄을 임의로 지워서 짧게 만든다",
-      "로그는 절대 첨부하지 않고 말로만 설명한다",
-      "토큰·비밀번호·개인정보 등 민감 정보를 마스킹(sanitize)한 뒤 올린다"
+      "원본 비밀번호를 그대로 올려 재현성을 최대한 높인다",
+      "핵심 에러 줄을 임의로 지워 로그를 짧게 줄인다",
+      "로그는 절대 첨부하지 않고 증상만 말로 설명한다",
+      "토큰·비밀번호 등 민감 정보를 마스킹한 뒤 올린다"
     ],
     "answer": 3,
     "okMsg": "민감 정보 제거(sanitize)는 필수입니다.",
@@ -6958,10 +6958,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 중",
     "stemHtml": "<code>Duplicate of #812</code> 라벨이 이슈에 붙었을 때의 의미는?",
     "choices": [
-      "이미 #812 이슈에 똑같은 버그가 등록되어 있는 중복 이슈다",
-      "이슈가 두 개의 PR로 나뉘었다",
-      "#812 이슈를 두 배로 빠르게 고친다",
-      "#812 이슈가 거짓 보고다"
+      "이미 #812 이슈에 등록된 중복 버그 이슈다",
+      "하나의 버그가 두 개의 PR로 나뉘어 진행 중이다",
+      "#812 이슈의 우선순위를 두 배로 높여 수정한다",
+      "#812 이슈가 재현 불가한 거짓 보고로 판명되었다"
     ],
     "answer": 0,
     "okMsg": "Duplicate of #N = 중복 이슈입니다.",
@@ -6971,10 +6971,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "<code>Works on my machine</code> 상황을 막기 위해 버그 리포트에서 가장 중요한 섹션은?",
     "choices": [
-      "감정적인 심각도 호소문",
-      "작성자의 희망 마감일",
-      "Environment (OS·버전·커밋 해시)와 정확한 Steps to reproduce",
-      "라이선스 전문"
+      "장애가 얼마나 급한지 강조하는 감정적 심각도 호소문",
+      "보고자가 패치 완료를 희망하는 개인적 마감 일정표",
+      "Environment(OS·버전·커밋)와 정확한 재현 단계",
+      "프로젝트 저장소에 포함된 오픈소스 라이선스 전문"
     ],
     "answer": 2,
     "okMsg": "환경과 정확한 재현 단계가 있어야 타인 머신에서도 재현됩니다.",
@@ -6984,10 +6984,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "<code>Regression introduced in commit 9f2a1</code>이라는 정보가 디버깅에 결정적인 이유는?",
     "choices": [
-      "성능이 9배 빨라졌다는 증거이기 때문이다",
-      "이슈를 재현 불가로 닫을 수 있기 때문이다",
-      "문제가 처음 유입된 정확한 커밋을 특정해 diff 비교나 revert가 즉시 가능하기 때문이다",
-      "그 커밋 이후의 모든 코드를 삭제해야 하기 때문이다"
+      "해당 커밋 이후 성능이 9배 빨라졌다는 증거이기 때문이다",
+      "원인 커밋이 알려졌으니 이슈를 재현 불가로 닫을 수 있다",
+      "유입 커밋이 특정되어 diff 비교와 revert가 바로 가능하다",
+      "그 커밋 이후에 작성된 모든 코드를 삭제해야 하기 때문이다"
     ],
     "answer": 2,
     "okMsg": "유입 커밋이 특정되면 원인 파악과 복구가 몇 분 안에 끝납니다.",
@@ -7010,10 +7010,10 @@ window.QUIZ_POOL = [
     "source": "EP.18 상",
     "stemHtml": "<code>Minimal reproduction repo</code>를 이슈에 함께 링크하는 이유는?",
     "choices": [
-      "메인테이너가 1분 만에 클론·실행해 버그를 즉시 확인하고 수정할 수 있게 하기 위해",
-      "테스트 코드를 생략하기 위해",
-      "회사 전체 소스코드를 공개하기 위해",
-      "이슈 댓글 수를 늘리기 위해"
+      "메인테이너가 바로 클론·실행해 버그를 확인하도록 돕는다",
+      "최소 저장소가 있으면 별도의 테스트 코드를 생략할 수 있다",
+      "이슈 제보 시 회사 전체 소스코드를 공개해야 하기 때문이다",
+      "링크를 여러 개 첨부해 이슈 댓글과 조회 수를 늘리기 위해"
     ],
     "answer": 0,
     "okMsg": "최소 재현 저장소는 버그 해결 속도를 극적으로 높입니다.",
@@ -7037,9 +7037,9 @@ window.QUIZ_POOL = [
     "stemHtml": "PR 제목에 붙는 약어 <code>WIP</code>의 원래 영어 표현과 의미로 알맞은 것은?",
     "choices": [
       "Work In Progress — 아직 작업 중인 초안 상태",
-      "Wait In Production — 운영 배포 완료 상태 — 문맥상 부적절한 선택",
-      "Write In Python — 파이썬 언어 전용 패치",
-      "Warning In Patch — 치명적 보안 경고 포함"
+      "Wait In Production — 운영 배포 완료 대기 상태",
+      "Write In Python — 파이썬 언어 전용 수정 패치",
+      "Warning In Patch — 치명적 보안 경고 포함 패치"
     ],
     "answer": 0,
     "okMsg": "WIP는 Work In Progress(작업 진행 중)로, Draft PR과 함께 아직 머지하지 말라는 신호입니다!",
@@ -7247,7 +7247,7 @@ window.QUIZ_POOL = [
       "에러 코드만 나열",
       "불릿 리스트 + 명령형 동사원형",
       "감탄사 위주의 구어체",
-      "실무 문서 기준 번호 없는 100줄짜리 일기체"
+      "번호 없는 100줄짜리 일기체"
     ],
     "answer": 1,
     "okMsg": "명령형 불릿 리스트가 가장 읽기 쉽습니다.",
@@ -7283,10 +7283,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "<code>Squash and merge</code> 옵션의 효과는?",
     "choices": [
-      "병합 충돌을 무시하고 덮어쓴다",
-      "이슈를 자동으로 열어 둔다",
-      "PR 안의 자잘한 여러 커밋을 1개의 깔끔한 커밋으로 합쳐 메인에 병합한다",
-      "PR의 모든 코드를 삭제한다"
+      "발생한 병합 충돌을 무시하고 강제로 덮어쓴다",
+      "연결된 이슈를 닫지 않고 자동으로 열어 둔다",
+      "PR의 여러 커밋을 1개로 합쳐 메인에 병합한다",
+      "병합 전 PR에 포함된 모든 코드를 삭제한다"
     ],
     "answer": 2,
     "okMsg": "Squash = 여러 커밋을 하나로 압축입니다.",
@@ -7296,10 +7296,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "PR 설명서에 <code>Before / After</code> 수치나 스크린샷을 넣는 이유는?",
     "choices": [
-      "커밋 메시지를 생략하기 위해",
-      "리뷰어가 변경의 효과와 UI/성능 개선을 직관적으로 즉시 확인할 수 있기 때문이다",
-      "PR 파일 용량을 늘리기 위해",
-      "테스트 코드를 안 짜기 위해"
+      "별도의 커밋 메시지와 설명서를 생략하기 위해",
+      "리뷰어가 변경 효과와 개선을 직관적으로 확인한다",
+      "PR에 첨부되는 파일 개수와 용량을 늘리기 위해",
+      "단위 테스트와 통합 테스트 코드를 안 짜기 위해"
     ],
     "answer": 1,
     "okMsg": "Before/After 비교는 리뷰 속도와 설득력을 높입니다.",
@@ -7309,10 +7309,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "PR이 2,000줄짜리 거대한 변경일 때 권장되는 실무 전략은?",
     "choices": [
-      "리뷰어 없이 강제 푸시한다",
-      "설명서를 비워 두고 빨리 머지한다",
-      "논리적 단위로 작은 PR 여러 개로 쪼개어 올린다",
-      "테스트를 전부 주석 처리한다"
+      "리뷰어 승인 절차를 생략하고 강제 푸시한다",
+      "설명을 비워 둔 채 충돌 전에 빨리 머지한다",
+      "논리적 단위로 작은 PR 여러 개로 쪼개 올린다",
+      "CI 통과를 위해 실패한 테스트를 주석 처리한다"
     ],
     "answer": 2,
     "okMsg": "작고 집중된 PR이 리뷰 품질과 안정성이 높습니다.",
@@ -7322,9 +7322,9 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "<code>This PR depends on #9040 being merged first.</code>의 뜻은?",
     "choices": [
-      "일반적으로 이 PR이 #9040을 대체하므로 #9040을 닫아라",
-      "#9040에 병합 충돌이 났다",
-      "이 PR은 #9040과 전혀 무관하다",
+      "이 PR이 #9040을 대체하므로 #9040을 먼저 닫아라",
+      "#9040 브랜치에 심각한 병합 충돌이 발생해 있다",
+      "이 PR은 #9040의 변경 내용과 전혀 무관하게 동작한다",
       "이 PR은 #9040이 먼저 병합되어야 진행할 수 있다"
     ],
     "answer": 3,
@@ -7335,10 +7335,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "<code>Follow-up PR</code>의 의미는?",
     "choices": [
-      "이번 PR 범위를 벗어나는 개선을 다루기 위해 뒤이어 올릴 후속 PR",
-      "이전 PR을 삭제하는 PR",
-      "자동 생성된 봇 커밋",
-      "작업 중인 Draft PR"
+      "이번 PR 범위 밖의 개선을 이어서 다룰 후속 PR",
+      "이전에 병합된 PR의 변경을 전부 삭제하는 PR",
+      "CI 봇이 의존성 버전을 올려 자동 생성한 커밋",
+      "아직 리뷰 준비가 안 된 작업 중인 Draft PR"
     ],
     "answer": 0,
     "okMsg": "Follow-up PR = 후속 PR입니다.",
@@ -7348,10 +7348,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 중",
     "stemHtml": "<code>Rebase onto main</code>을 요청받았을 때 할 일은?",
     "choices": [
-      "main 브랜치를 과거로 되돌린다",
-      "내 브랜치를 영구 삭제한다",
-      "PR 제목만 바꾼다",
-      "최신 main 브랜치 위로 내 브랜치 커밋들을 다시 올려 충돌을 해소한다"
+      "원격 main 브랜치를 이전 과거 시점으로 되돌린다",
+      "충돌이 난 내 작업 브랜치를 저장소에서 삭제한다",
+      "코드는 그대로 두고 PR 제목과 라벨만 수정한다",
+      "최신 main 위로 내 커밋을 다시 올려 충돌을 푼다"
     ],
     "answer": 3,
     "okMsg": "Rebase = 최신 베이스 위로 커밋 재정렬입니다.",
@@ -7374,10 +7374,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 상",
     "stemHtml": "<code>Closes #101, #102</code>를 PR 본문에 넣었는데 PR이 아직 <code>Draft</code> 상태라면 이슈는?",
     "choices": [
-      "이슈가 영구 삭제된다",
-      "Draft 생성 즉시 자동으로 닫힌다",
-      "PR이 강제로 머지된다",
-      "머지되기 전이므로 이슈 #101, #102는 아직 열려 있다"
+      "연결된 이슈 #101과 #102가 영구 삭제된다",
+      "Draft PR을 생성하는 즉시 이슈가 자동 닫힌다",
+      "이슈 번호가 있으면 Draft PR이 강제 머지된다",
+      "머지 전이므로 이슈 #101, #102는 아직 열려 있다"
     ],
     "answer": 3,
     "okMsg": "이슈 자동 종료는 기본 브랜치에 병합(Merge)될 때 실행됩니다.",
@@ -7387,10 +7387,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 상",
     "stemHtml": "PR 체크리스트에 <code>[x] Unit tests added</code>, <code>[x] Docs updated</code>를 넣는 실무적 이점은?",
     "choices": [
-      "작성자가 빠뜨리기 쉬운 검증·문서 항목을 스스로 점검하고 리뷰어에게 투명하게 알린다",
-      "체크박스를 누르면 코드가 자동 생성된다",
-      "CI 테스트 실행을 건너뛸 수 있다",
-      "리뷰어 승인 없이 머지할 수 있다"
+      "검증·문서 항목을 스스로 점검하고 투명하게 알린다",
+      "체크박스를 선택하면 테스트 코드가 자동 생성된다",
+      "체크리스트를 채우면 CI 테스트 실행을 건너뛸 수 있다",
+      "항목을 모두 체크하면 리뷰어 승인 없이 머지할 수 있다"
     ],
     "answer": 0,
     "okMsg": "누락 방지와 리뷰 신뢰 확보가 목적입니다.",
@@ -7400,10 +7400,10 @@ window.QUIZ_POOL = [
     "source": "EP.19 상",
     "stemHtml": "<code>Please cherry-pick commit 7b2c into release/v2.5</code> 요청의 정확한 의미는?",
     "choices": [
-      "커밋 7b2c 하나만 골라서 release/v2.5 브랜치에 적용해 달라는 요청",
-      "release/v2.5 브랜치를 삭제해 달라는 요청",
-      "커밋 7b2c를 되돌려(revert) 달라는 요청",
-      "전체 main 브랜치를 release/v2.5에 덮어쓰라는 요청"
+      "커밋 7b2c만 골라 release/v2.5 브랜치에 적용해 달라",
+      "release/v2.5 릴리스 브랜치를 저장소에서 삭제해 달라",
+      "커밋 7b2c의 변경 내용을 되돌려(revert) 적용해 달라",
+      "전체 main 브랜치 내용을 release/v2.5에 덮어써 달라"
     ],
     "answer": 0,
     "okMsg": "핫픽스 커밋 1개만 릴리스 브랜치에 반영할 때 cherry-pick을 씁니다.",
@@ -7415,8 +7415,8 @@ window.QUIZ_POOL = [
     "choices": [
       "치명적 보안 버그이므로 즉시 배포를 차단하라",
       "사소한 스타일·변수명 제안이며 머지를 막지 않는다",
-      "테스트가 실패했으므로 PR을 완전히 삭제하라",
-      "네트워크 지연이 발생했으므로 서버를 재부팅하라 — 문맥상 부적절한 선택"
+      "단위 테스트가 실패했으므로 PR을 완전히 삭제하라",
+      "네트워크 지연이 발생했으므로 서버를 재부팅하라"
     ],
     "answer": 1,
     "okMsg": "Nit(nitpick)은 사소한 개선 제안으로, 꼭 고치지 않아도 승인을 막지 않는다는 배려의 라벨입니다!",
@@ -7595,10 +7595,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "<code>Could we rename x to count?</code>에서 <code>we</code>를 쓰는 이유는?",
     "choices": [
-      "사람이 아닌 ‘우리 코드’를 함께 개선하는 협업 톤을 만들기 위해",
-      "영어 문법상 you가 틀려서",
-      "수동태를 만들기 위해",
-      "혼자 일하는 팀이기 때문에"
+      "사람이 아닌 '우리 코드'를 함께 고치는 협업 톤이다",
+      "영어 문법상 코드 리뷰에서 you는 틀린 표현이다",
+      "문장을 간결한 수동태 구조로 바꾸기 위해서이다",
+      "혼자 개발하는 1인 프로젝트 팀이기 때문이다"
     ],
     "answer": 0,
     "okMsg": "we는 방어 심리를 줄이는 협업 주어입니다.",
@@ -7609,9 +7609,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>What do you think about using a Set here?</code>의 뜻은?",
     "choices": [
       "여기에 Set을 쓰는 건 어떻게 생각하세요?",
-      "일반적으로 당장 Set으로 바꾸지 않으면 거절하겠다",
-      "Set을 쓰면 안 된다",
-      "Set이 무엇인지 설명하라"
+      "당장 Set으로 바꾸지 않으면 PR을 거절하겠다",
+      "이 구간에서는 절대로 Set을 쓰면 안 된다",
+      "Set 자료구조가 무엇인지 댓글로 설명하라"
     ],
     "answer": 0,
     "okMsg": "상대 의견을 존중하는 부드러운 제안입니다.",
@@ -7623,7 +7623,7 @@ window.QUIZ_POOL = [
     "choices": [
       "캐시를 당장 삭제하라",
       "캐시는 말이 안 된다",
-      "표준 스펙상 캐시가 이미 고장 났다",
+      "캐시가 이미 고장 났다",
       "이것을 캐시하는 게 타당할까요?"
     ],
     "answer": 3,
@@ -7634,10 +7634,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 하",
     "stemHtml": "<code>Is it possible that user could be null?</code>의 뜻은?",
     "choices": [
-      "null 체크를 삭제하라",
-      "user는 절대 null이 아니다",
+      "불필요한 null 체크 코드를 전부 삭제하라",
+      "이 시점에서 user는 절대 null이 아니다",
       "여기서 user가 null이 될 가능성은 없을까요?",
-      "user를 null로 바꿔라"
+      "초기화 단계에서 user를 null로 바꿔라"
     ],
     "answer": 2,
     "okMsg": "엣지 케이스를 질문형으로 부드럽게 짚습니다.",
@@ -7648,9 +7648,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Suggestion:</code> 라벨의 역할은?",
     "choices": [
       "더 나은 구조나 구현 방식을 제안할 때 붙인다",
-      "보안 사고를 신고할 때 붙인다",
-      "테스트 실패를 알릴 때 붙인다",
-      "PR을 즉시 닫을 때 붙인다"
+      "긴급한 보안 사고나 취약점을 신고할 때 붙인다",
+      "CI 파이프라인 테스트 실패를 알릴 때 붙인다",
+      "리뷰 없이 PR을 즉시 닫아야 할 때 붙인다"
     ],
     "answer": 0,
     "okMsg": "Suggestion = 개선 제안입니다.",
@@ -7686,10 +7686,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 중",
     "stemHtml": "<code>Nit (non-blocking): ...</code> 댓글을 받은 작성자의 올바른 이해는?",
     "choices": [
-      "사소한 제안이라 반영하면 좋지만, 안 고쳐도 PR 승인이 막히지 않는다",
-      "반드시 고쳐야만 PR이 승인된다",
-      "보안 취약점이 발견되었다",
-      "PR 전체가 거절되었다"
+      "사소한 제안이라 안 고쳐도 PR 승인은 막히지 않는다",
+      "반드시 수정해서 푸시해야만 PR이 최종 승인된다",
+      "치명적인 보안 취약점이 발견되어 배포가 중단되었다",
+      "설계 방향이 잘못되어 PR 전체가 거절되었다"
     ],
     "answer": 0,
     "okMsg": "Nit (non-blocking)은 비차단 의견입니다.",
@@ -7712,10 +7712,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 중",
     "stemHtml": "리뷰에서 ‘왜 그렇게 고쳐야 하는지’ 이유를 함께 적는 이유는?",
     "choices": [
-      "작성자가 납득하고 스스로 더 나은 대안을 찾을 수 있기 때문이다",
-      "댓글 길이를 늘려 점수를 받기 위해",
-      "CI를 통과시키기 위해",
-      "상대방의 실력을 깎아내리기 위해"
+      "작성자가 납득하고 더 나은 대안을 찾을 수 있다",
+      "리뷰 댓글 길이를 늘려 평가 점수를 받기 위해서다",
+      "댓글이 길어야 CI 자동 검사를 통과하기 때문이다",
+      "상대방의 코딩 실력과 설계 역량을 깎아내리기 위해"
     ],
     "answer": 0,
     "okMsg": "근거(why)를 밝히면 생산적인 논의가 됩니다.",
@@ -7738,10 +7738,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 중",
     "stemHtml": "<code>Could you clarify why the lock is skipped here?</code>의 의도는?",
     "choices": [
-      "PR을 즉시 승인한다는 뜻",
-      "락을 생략한 것을 비난하는 공격",
-      "여기서 락을 생략한 설계 의도를 명확히 설명해 달라는 정중한 질문",
-      "락을 영구 삭제하라는 명령"
+      "별도 수정 없이 PR을 즉시 승인한다는 의미다",
+      "락을 생략한 작성자의 실수를 비난하는 공격이다",
+      "락을 생략한 설계 의도를 설명해 달라는 질문이다",
+      "성능을 위해 락 코드를 영구 삭제하라는 명령이다"
     ],
     "answer": 2,
     "okMsg": "clarify = 명확히 설명하다입니다.",
@@ -7764,10 +7764,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 상",
     "stemHtml": "<code>Blocking: Potential race condition if two requests update balance simultaneously.</code>에 대응하는 최선의 조치은?",
     "choices": [
-      "원자적 트랜잭션이나 락을 추가해 동시성 문제를 해결하고 테스트를 붙인다",
-      "해당 댓글을 삭제한다",
-      "동시 요청이 안 온다고 가정하고 무시한다",
-      "Nit라고 답글을 달고 그대로 머지한다"
+      "트랜잭션이나 락으로 동시성 문제를 풀고 테스트한다",
+      "리뷰가 번거로우므로 해당 블록 댓글을 삭제한다",
+      "실운영엔 동시 요청이 없다고 가정하고 무시한다",
+      "Nit라고 짧게 답글을 달고 수정 없이 머지한다"
     ],
     "answer": 0,
     "okMsg": "Blocking 보안/동시성 결함은 반드시 수정 후 재리뷰를 받습니다.",
@@ -7777,10 +7777,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 상",
     "stemHtml": "<code>Not sure if this is intentional, but...</code>으로 시작하는 리뷰 화법의 장점은?",
     "choices": [
-      "내가 코드를 안 읽었음을 고백한다",
-      "머지를 강제로 차단한다",
-      "상대방이 실수했다고 단정 짓는다",
-      "내가 놓친 맥락이 있을 수 있음을 열어 두어 상대방의 방어 심리를 낮춘다"
+      "리뷰어가 코드를 제대로 안 읽었음을 솔직히 고백한다",
+      "이유 설명 없이 PR 병합을 강제로 차단하는 효과가 있다",
+      "상대방이 명백히 실수했다고 단정 짓고 수정을 지시한다",
+      "놓친 맥락을 열어 두어 상대방의 방어 심리를 낮춘다"
     ],
     "answer": 3,
     "okMsg": "겸손하고 열린 질문으로 건설적 대화를 엽니다.",
@@ -7790,10 +7790,10 @@ window.QUIZ_POOL = [
     "source": "EP.20 상",
     "stemHtml": "리뷰 댓글이 15개 이상 길어지며 텍스트로 오해가 쌓일 때 가장 좋은 대처는?",
     "choices": [
-      "더 공격적인 장문 반박을 계속 단다",
-      "리뷰어 승인을 우회해 강제 푸시한다",
-      "짧은 화상/음성 싱크(quick sync)로 합의한 뒤 결론을 PR 댓글에 기록한다",
-      "PR을 말없이 닫고 잠적한다"
+      "논점을 이기기 위해 더 긴 장문 반박을 계속 단다",
+      "리뷰어 승인 규칙을 우회해 메인에 강제 푸시한다",
+      "짧은 음성/화상 싱크로 합의하고 결론을 댓글에 남긴다",
+      "오해를 풀지 않은 채 PR을 말없이 닫고 잠적한다"
     ],
     "answer": 2,
     "okMsg": "텍스트 논쟁이 길어지면 짧은 대화로 풀고 결론만 문서화합니다.",
@@ -7920,7 +7920,7 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "다음 상황에서 <code>opt-in</code> 방식으로 기능을 설계한다는 것의 정확한 의미는?<br><blockquote><code>Telemetry collection must be strictly opt-in rather than enabled by default.</code></blockquote>",
     "choices": [
-      "기본으로 켜 두되 사용자가 원하면 수동으로 끌 수 있게 한고 잘못 해석하는 경우다",
+      "기본으로 켜 두되 사용자가 원하면 수동으로 끌 수 있게 설정한다",
       "기본은 꺼져 있으며 사용자가 명시적으로 동의·선택한 경우에만 켠다",
       "사용자의 동의와 무관하게 모든 지사 서버에 강제로 활성화한다",
       "테스트 환경에서는 켜고 운영 환경에서는 영구적으로 삭제한다"
@@ -7973,9 +7973,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Thanks for pointing that out.</code>의 뜻은?",
     "choices": [
       "그 점을 짚어 주셔서 감사합니다",
-      "그 부분은 삭제했습니다",
-      "실무 문서 기준 그 부분은 범위 밖입니다",
-      "그 점을 지적하지 마세요"
+      "지적하신 해당 부분은 삭제했습니다",
+      "말씀하신 부분은 이번 작업 범위 밖입니다",
+      "앞으로 그런 사소한 점은 지적하지 마세요"
     ],
     "answer": 0,
     "okMsg": "point out = 짚어 주다입니다.",
@@ -7985,7 +7985,7 @@ window.QUIZ_POOL = [
     "source": "EP.21 하",
     "stemHtml": "<code>mitigate</code>의 뜻은?",
     "choices": [
-      "시스템 동작상 위험을 증폭시키다",
+      "위험을 증폭시키다",
       "테스트를 건너뛰다",
       "위험·우려를 완화하다",
       "코드를 삭제하다"
@@ -8025,9 +8025,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>opt-in</code>의 뜻은?",
     "choices": [
       "기본 OFF, 사용자가 명시적으로 동의해 켜는 방식",
-      "완전 삭제",
-      "항상 강제 활성화",
-      "실무 문서 기준 기본 ON, 사용자가 꺼야 하는 방식"
+      "사용 중인 설정과 데이터를 완전히 삭제하는 방식",
+      "사용자 의사와 무관하게 항상 강제 활성화하는 방식",
+      "기본 ON, 원치 않는 사용자가 직접 꺼야 하는 방식"
     ],
     "answer": 0,
     "okMsg": "opt-in ↔ opt-out입니다.",
@@ -8063,10 +8063,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "정중한 반론 3단 쿠션 공식의 올바른 순서는?",
     "choices": [
-      "감정적 거절 → PR 닫기 → 무시",
-      "상대 비난 → 근거 생략 → 강제 머지",
-      "우려 인정 → 객관적 근거 제시 → 위험 완화 대안 제시",
-      "무조건 수용 → 코드 삭제 → 사과"
+      "감정적 거절 → PR 강제 닫기 → 리뷰어 댓글 무시",
+      "상대 비난 → 기술 근거 생략 → 메인 브랜치 강제 머지",
+      "우려 인정 → 객관적 근거 제시 → 완화 대안 제시",
+      "무조건 수용 → 기존 코드 삭제 → 형식적 사과 반복"
     ],
     "answer": 2,
     "okMsg": "인정 → 근거 → 완화책 3단계입니다.",
@@ -8076,10 +8076,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "<code>I'd prefer to keep X because it avoids extra DB queries.</code>의 톤은?",
     "choices": [
-      "무조건 내 말대로 하라는 협박",
-      "DB 쿼리를 늘리자는 제안",
-      "객관적 이유를 들어 X를 유지하고 싶다는 정중한 의견 제시",
-      "X를 삭제하겠다는 동의"
+      "근거 없이 무조건 내 말대로 하라는 일방적 협박",
+      "정확도를 위해 DB 쿼리 횟수를 늘리자는 제안",
+      "객관적 이유를 들어 X를 유지하자는 정중한 의견",
+      "리뷰 의견을 받아들여 X를 삭제하겠다는 동의"
     ],
     "answer": 2,
     "okMsg": "I'd prefer to keep X because ~는 깔끔한 선호·근거 표현입니다.",
@@ -8089,10 +8089,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "<code>LGTM with one minor nit!</code>을 받았을 때 의미하는 바는?",
     "choices": [
-      "사소한 제안 때문에 PR을 거절한다",
-      "전반적으로 승인하며, 사소한 제안 1개만 참고해 달라",
-      "아직 검토를 시작하지 않았다",
-      "전체 코드를 처음부터 다시 짜라"
+      "사소한 스타일 제안 때문에 PR 병합을 거절한다",
+      "전반적으로 승인하며 사소한 제안 1개만 참고해 달라",
+      "바빠서 아직 코드 검토를 시작하지 않았다는 알림",
+      "구조가 잘못되었으니 전체 코드를 처음부터 다시 짜라"
     ],
     "answer": 1,
     "okMsg": "승인 + 선택적 Nit 1개입니다.",
@@ -8102,10 +8102,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "<code>in-line scanning</code>과 <code>out-of-band telemetry</code>의 차이는?",
     "choices": [
-      "후자는 데이터를 영구 삭제한다",
-      "둘 다 똑같은 동기 처리다",
-      "전자는 메인 요청 경로에 직접 끼어들어 지연을 유발, 후자는 별도 경로로 분리",
-      "전자가 더 빠르고 후자가 요청을 막는다"
+      "후자는 수집된 계측 데이터를 즉시 영구 삭제한다",
+      "둘 다 메인 스레드를 막는 똑같은 동기 처리 방식이다",
+      "전자는 메인 경로에 끼어들고, 후자는 별도 경로로 분리된다",
+      "전자가 더 빠르고 후자가 요청 처리 지연을 유발한다"
     ],
     "answer": 2,
     "okMsg": "in-line vs out-of-band의 핵심 차이입니다.",
@@ -8115,10 +8115,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "<code>Good catch! Fixed in the latest commit.</code>가 효과적인 이유는?",
     "choices": [
-      "리뷰어의 기여를 인정하고 수정 반영 완료 사실을 명확히 알려 주기 때문이다",
-      "커밋을 되돌렸기 때문이다",
-      "리뷰어의 의견을 거절하기 때문이다",
-      "테스트를 생략했기 때문이다"
+      "리뷰어의 기여를 인정하고 수정 완료를 명확히 알린다",
+      "문제가 커져서 이전 커밋을 전부 되돌렸기 때문이다",
+      "리뷰어의 수정 의견을 정중히 거절하는 표현이기 때문이다",
+      "시간이 부족해 단위 테스트 작성을 생략했기 때문이다"
     ],
     "answer": 0,
     "okMsg": "감사 + 수정 완료 확인의 정석입니다.",
@@ -8128,10 +8128,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 중",
     "stemHtml": "<code>opt-out</code> 방식의 정확한 의미는?",
     "choices": [
-      "오류 시 자동 종료 방식",
-      "절대 끌 수 없는 강제 방식",
-      "기본으로 꺼져 있으며 동의해야 켜지는 방식",
-      "기본으로 켜져 있으며 원치 않는 사용자가 직접 꺼야 하는 방식"
+      "오류가 발생하면 프로세스가 자동 종료되는 방식",
+      "사용자가 절대로 기능을 끌 수 없는 강제 적용 방식",
+      "기본으로 꺼져 있으며 동의해야 켜지는 선택 방식",
+      "기본으로 켜져 있으며 원치 않으면 직접 끄는 방식"
     ],
     "answer": 3,
     "okMsg": "opt-out은 기본 ON입니다.",
@@ -8154,10 +8154,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "리뷰어가 틀린 지적을 했을 때 가장 프로페셔널한 대응은?",
     "choices": [
-      "틀린 지적이라도 일단 시키는 대로 망가뜨린다",
-      "아무 답글 없이 리뷰어를 제거한다",
-      "해당 코드의 동작 근거와 공식 문서 링크를 차분히 공유하며 오해를 푼다",
-      "공개 댓글에서 리뷰어의 실력을 조롱한다"
+      "틀린 지적이라도 갈등을 피하려 시키는 대로 고친다",
+      "아무 답글도 남기지 않고 PR에서 리뷰어를 제거한다",
+      "동작 근거와 공식 문서 링크를 공유하며 오해를 푼다",
+      "공개 리뷰 댓글에서 리뷰어의 실력을 직설적으로 조롱한다"
     ],
     "answer": 2,
     "okMsg": "근거와 문서로 차분히 합의하는 것이 프로의 태도입니다.",
@@ -8167,10 +8167,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "<code>Agreed! Let's go with your approach — it's much cleaner.</code>가 팀 문화에 주는 효과는?",
     "choices": [
-      "더 나은 아이디어에 열린 태도를 보여 심리적 안전감과 코드 품질을 함께 높인다",
-      "PR 병합이 영구 동결된다",
-      "리뷰를 건너뛰게 만든다",
-      "자신의 전문성을 스스로 깎아내린다"
+      "더 나은 의견에 열려 있어 심리적 안전감과 품질을 높인다",
+      "의견 충돌이 생겨 PR 병합이 영구적으로 동결된다",
+      "서로 양보하느라 필수 코드 리뷰 절차를 건너뛰게 만든다",
+      "다른 제안을 수용하면 자신의 전문성을 스스로 깎아내린다"
     ],
     "answer": 0,
     "okMsg": "건강한 엔지니어링 문화의 핵심 표현입니다.",
@@ -8180,10 +8180,10 @@ window.QUIZ_POOL = [
     "source": "EP.21 상",
     "stemHtml": "<code>To mitigate visibility gaps, we can emit opt-in anonymized metrics.</code>에서 두 가지 보안·프라이버시 장치는?",
     "choices": [
-      "사용자 명시적 동의(opt-in)와 개인정보 익명화(anonymized)",
-      "로컬 삭제와 캐시 비활성화",
-      "동기 블로킹과 원본 키 복사",
-      "강제 수집과 평문 저장"
+      "명시적 동의(opt-in)와 개인정보 익명화(anonymized)",
+      "로컬 디스크 파일 영구 삭제와 메모리 캐시 비활성화",
+      "메인 스레드 동기 블로킹과 원본 인증 키 평문 복사",
+      "동의 없는 강제 지표 수집과 원시 로그 평문 저장"
     ],
     "answer": 0,
     "okMsg": "opt-in + anonymized 두 장치를 결합했습니다.",
@@ -8207,9 +8207,9 @@ window.QUIZ_POOL = [
     "stemHtml": "README의 <code>Troubleshooting</code> 섹션을 가장 체계적으로 구성하는 3박자 흐름은?",
     "choices": [
       "Symptom(증상) → Cause(원인) → Solution(해결책)",
-      "License(라이선스) → Author(저자) → Date(날짜) — 문맥상 부적절한 선택",
-      "Clone(복제) → Build(빌드) → Deploy(배포)",
-      "Goal(목표) → Budget(예산) → Marketing(홍보)"
+      "License(라이선스) → Author(저자) → Date(작성일)",
+      "Clone(복제) → Build(빌드) → Deploy(운영 배포)",
+      "Goal(목표) → Budget(예산) → Marketing(홍보 전략)"
     ],
     "answer": 0,
     "okMsg": "증상(Symptom/Issue) → 원인(Cause) → 해결책(Solution) 3박자로 정리해야 사용자가 10초 만에 해결합니다!",
@@ -8427,7 +8427,7 @@ window.QUIZ_POOL = [
     "source": "EP.22 하",
     "stemHtml": "<code>data at rest</code> vs <code>data in transit</code>에서 후자는?",
     "choices": [
-      "시스템 동작상 디스크에 저장된 정지 데이터",
+      "디스크에 저장된 정지 데이터",
       "손상된 데이터",
       "삭제된 데이터",
       "네트워크를 통해 전송 중인 데이터"
@@ -8479,10 +8479,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "<code>Quick Start</code> 명령어를 작성할 때 가장 좋은 습관은?",
     "choices": [
-      "실제 API 키를 코드 블록에 하드코딩한다",
-      "복사해서 터미널에 바로 붙여 넣어 실행할 수 있는 명령형 단계로 쓴다",
-      "명령어 없이 글로만 길게 설명한다",
-      "설치 순서를 무작위로 섞어 적는다"
+      "예제가 바로 돌도록 실제 API 키를 하드코딩한다",
+      "복사해 터미널에 바로 실행할 수 있는 명령형으로 쓴다",
+      "명령어 코드 블록 없이 자연어 문장으로만 길게 설명한다",
+      "독자가 직접 맞추도록 설치 순서를 무작위로 섞어 적는다"
     ],
     "answer": 1,
     "okMsg": "복사-실행 가능한 명령형 단계가 최고입니다.",
@@ -8493,9 +8493,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Clone the repo, install dependencies, and run tests.</code>의 단계 순서는?",
     "choices": [
       "저장소 복제 → 의존성 설치 → 테스트 실행",
-      "복제 → 삭제 → 설치",
-      "테스트 실행 → 복제 → 설치",
-      "설치 → 테스트 → 복제"
+      "저장소 복제 → 기존 파일 삭제 → 의존성 설치",
+      "단위 테스트 실행 → 저장소 복제 → 의존성 설치",
+      "의존성 패키지 설치 → 테스트 실행 → 저장소 복제"
     ],
     "answer": 0,
     "okMsg": "Clone → Install → Run 순서입니다.",
@@ -8505,10 +8505,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "<code>Contributing</code> 섹션의 목적은?",
     "choices": [
-      "서버 장애 보고",
-      "유료 결제 안내",
-      "외부·동료 개발자가 이슈 제보나 PR 기여를 하는 절차와 규칙 안내",
-      "라이브러리 삭제 방법 안내"
+      "운영 서버 장애 발생 시 긴급 보고 연락처 안내",
+      "상용 플랜 유료 결제 및 라이선스 구매 절차 안내",
+      "외부·동료 개발자의 이슈 제보와 PR 기여 절차 안내",
+      "설치된 라이브러리와 캐시를 완전히 삭제하는 방법 안내"
     ],
     "answer": 2,
     "okMsg": "Contributing = 기여 가이드입니다.",
@@ -8518,10 +8518,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 중",
     "stemHtml": "<code>README</code>에 <code>Known Limitations</code>를 적으면 좋은 이유는?",
     "choices": [
-      "문서가 짧아지기 때문이다",
-      "테스트가 자동 통과하기 때문이다",
-      "버그를 고칠 필요가 없어지기 때문이다",
-      "사용자가 미지원 기능을 버그로 오해하지 않고 프로젝트 신뢰도가 높아진다"
+      "제약 사항을 모으면 README 전체 분량이 짧아진다",
+      "한계를 적어 두면 실패하는 테스트가 자동 통과한다",
+      "알려진 제약으로 적으면 버그를 고칠 필요가 없어진다",
+      "미지원 기능을 버그로 오해하지 않아 신뢰도가 높아진다"
     ],
     "answer": 3,
     "okMsg": "투명한 제약 명시가 신뢰를 만듭니다.",
@@ -8531,9 +8531,9 @@ window.QUIZ_POOL = [
     "source": "EP.22 상",
     "stemHtml": "<code>PORT | Required: No | Default: 8080</code> 설정에서 <code>PORT</code>를 지정하지 않고 실행하면?",
     "choices": [
-      "무작위 포트가 매초 바뀐다",
-      "필수 항목 누락으로 즉시 충돌한다",
-      "시스템 동작상 포트 0으로 실행되어 접속 불가하다",
+      "매초 무작위 포트로 자동 변경되며 실행된다",
+      "필수 환경변수 누락 에러로 즉시 충돌한다",
+      "포트 0으로 바인딩되어 외부 접속이 불가능하다",
       "기본값 8080 포트로 정상 실행된다"
     ],
     "answer": 3,
@@ -8544,10 +8544,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 상",
     "stemHtml": "<code>Requires Python 3.11+ and read-only access to /etc/certs</code>를 보고 Python 3.9 환경에서 설치하려 할 때 올바른 판단은?",
     "choices": [
-      "인증서 폴더에 쓰기 권한을 주면 3.9에서도 된다",
-      "Prerequisites는 선택 사항이므로 무시한다",
-      "3.9가 3.11보다 높으므로 바로 설치한다",
-      "사전 요구사항(3.11 이상) 미달이므로 Python을 3.11 이상으로 먼저 업그레이드한다"
+      "인증서 폴더에 쓰기 권한을 주면 3.9에서도 정상 동작한다",
+      "Prerequisites 항목은 선택 사항이므로 무시하고 설치한다",
+      "버전 번호상 3.9가 3.11보다 높으므로 바로 설치를 진행한다",
+      "사전 요구사항 미달이므로 Python 3.11 이상으로 올린다"
     ],
     "answer": 3,
     "okMsg": "3.11+는 3.11 이상 필수 조건입니다.",
@@ -8570,10 +8570,10 @@ window.QUIZ_POOL = [
     "source": "EP.22 상",
     "stemHtml": "<code>Data is encrypted both at rest and in transit.</code>가 보장하는 보안 범위는?",
     "choices": [
-      "디스크에만 암호화되고 전송 중에는 평문이다",
-      "메모리 캐시에만 암호화된다",
-      "실무 문서 기준 네트워크 전송 중에만 암호화되고 디스크에는 평문 저장된다",
-      "디스크 저장 상태와 네트워크 전송 중 상태 모두 암호화된다"
+      "디스크 저장 시에만 암호화되고 전송 중에는 평문으로 오간다",
+      "프로세스 메모리 캐시에만 암호화되고 디스크엔 평문 저장된다",
+      "네트워크 전송 중에만 암호화되고 디스크에는 평문으로 저장된다",
+      "디스크 저장 상태와 네트워크 전송 상태 모두 암호화된다"
     ],
     "answer": 3,
     "okMsg": "at rest(저장) + in transit(전송) 모두 암호화입니다.",
@@ -8674,7 +8674,7 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "성능 목표 <code>Keep p99 latency under 10ms</code>의 정확한 의미는?",
     "choices": [
-      "전체 요청 중 가장 빠른 1%만 10ms 미만으로 처리한고 잘못 해석하는 경우다",
+      "전체 요청 중 가장 빠른 1%만 10ms 미만으로 처리하도록 제한한다",
       "전체 요청의 99%가 10ms 미만 안에 응답되도록 유지한다",
       "초당 99개의 요청이 10ms마다 실패하도록 제한한다",
       "전체 요청의 평균 지연 시간이 정확히 99ms가 되게 한다"
@@ -8700,9 +8700,9 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "아키텍처 리뷰에서 <code>Alternatives Considered</code> 섹션이 설득력을 얻기 위해 <strong>반드시 포함해야 할 핵심 요소</strong>는?",
     "choices": [
-      "내가 제안한 방안은 단점이 전혀 없고 대안들은 장점조차 없다는 단정적 주장 — 문맥상 부적절한 선택",
-      "기각된 대안들의 장단점(Pros/Cons)과 그럼에도 기각한 객관적 근거(Decision)",
-      "모든 대안을 실제 운영 서버에 한 달씩 배포해 본 뒤 작성한 비용 영수증",
+      "내 제안은 단점이 없고 다른 대안은 장점조차 없다는 단정적 주장",
+      "기각된 대안의 장단점(Pros/Cons)과 기각한 객관적 근거",
+      "모든 대안을 실제 운영 서버에 한 달씩 배포해 본 비용 영수증",
       "대안을 제안한 동료의 실명과 개인적인 코딩 성향에 대한 평가"
     ],
     "answer": 1,
@@ -8766,9 +8766,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>trade A for B</code>의 뜻은?",
     "choices": [
       "B를 얻기 위해 A를 포기(감수)하다",
-      "시스템 동작상 A를 얻기 위해 B를 포기하다",
-      "A와 B를 동시에 공짜로 얻다",
-      "A와 B를 둘 다 버리다"
+      "A를 얻기 위해 B를 포기(감수)하다",
+      "A와 B 두 가지를 동시에 공짜로 얻다",
+      "트레이드오프 없이 A와 B를 둘 다 버리다"
     ],
     "answer": 0,
     "okMsg": "trade A for B = B를 위해 A를 내주다입니다.",
@@ -8818,7 +8818,7 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>explicitly out of scope</code>의 뜻은?",
     "choices": [
       "이미 완료되었다",
-      "시스템 동작상 암묵적으로 포함된다",
+      "암묵적으로 포함된다",
       "명시적으로 이번 범위 밖이다",
       "최우선 목표다"
     ],
@@ -8830,10 +8830,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 하",
     "stemHtml": "<code>X comes at the cost of Y</code>의 뜻은?",
     "choices": [
-      "Y를 버리면 X도 사라진다",
-      "X와 Y는 무관하다",
+      "Y를 버리면 X의 성능도 함께 사라진다",
+      "X와 Y는 아키텍처상 서로 완전히 무관하다",
       "X는 Y라는 비용을 대가로 얻어진다",
-      "일반적으로 X 덕분에 Y 비용이 0이 된다"
+      "X를 도입하면 Y 비용이 0으로 줄어든다"
     ],
     "answer": 2,
     "okMsg": "at the cost of Y = Y를 대가로입니다.",
@@ -8843,10 +8843,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "설계 문서에 <code>Rollback Plan</code>을 미리 적어 두는 이유는?",
     "choices": [
-      "문서 페이지 수를 채우기 위해",
-      "배포가 절대 실패하지 않음을 보장하기 위해",
-      "테스트 코드를 안 짜기 위해",
-      "배포 후 예상치 못한 장애가 터졌을 때 당황하지 않고 빠르게 안전 복구하기 위해"
+      "설계 문서의 최소 페이지 분량 기준을 채우기 위해",
+      "새 배포가 운영에서 절대 실패하지 않음을 보장하기 위해",
+      "롤백 계획이 있으면 단위 테스트 코드를 안 짜도 되기 위해",
+      "배포 후 예상치 못한 장애 시 빠르고 안전하게 복구하기 위해"
     ],
     "answer": 3,
     "okMsg": "안전한 복구 절차를 사전에 합의해 둡니다.",
@@ -8856,10 +8856,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "<code>We trade write speed for faster read queries.</code>의 설계 선택은?",
     "choices": [
-      "쓰기 속도를 높이기 위해 읽기를 포기한다",
-      "읽기 쿼리 속도를 높이기 위해 쓰기 속도 저하를 감수한다(예: 인덱스 추가)",
-      "읽기와 쓰기 모두 느려진다",
-      "인덱스를 전부 삭제한다"
+      "쓰기 속도를 높이기 위해 읽기 쿼리 성능을 포기한다",
+      "읽기 쿼리 속도를 높이려 쓰기 속도 저하를 감수한다",
+      "불필요한 락 때문에 읽기와 쓰기 속도가 모두 느려진다",
+      "쓰기 부하를 없애기 위해 기존 인덱스를 전부 삭제한다"
     ],
     "answer": 1,
     "okMsg": "A(쓰기 속도)를 내주고 B(빠른 읽기)를 얻습니다.",
@@ -8869,10 +8869,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "<code>Option B — Decision: Rejected due to high maintenance overhead.</code>의 뜻은?",
     "choices": [
-      "옵션 B가 최종 채택되었다",
-      "옵션 B는 유지보수 비용이 0이다",
-      "옵션 B는 높은 유지보수 부가 비용 때문에 기각되었다",
-      "옵션 B는 검토하지 않았다"
+      "옵션 B가 리뷰 만장일치로 최종 채택되었다",
+      "옵션 B는 향후 유지보수 비용이 전혀 들지 않는다",
+      "옵션 B는 높은 유지보수 비용 때문에 기각되었다",
+      "옵션 B는 일정 부족으로 아예 검토하지 않았다"
     ],
     "answer": 2,
     "okMsg": "Rejected due to ~ = ~때문에 기각됨입니다.",
@@ -8895,10 +8895,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "<code>Context & Problem Statement</code>에 들어가야 할 내용은?",
     "choices": [
-      "최종 코드 전체 붙여넣기",
-      "오픈소스 라이선스 전문",
-      "변수명 변경 이력",
-      "현재 시스템의 한계와 왜 지금 이 설계가 필요한지 배경 설명"
+      "구현이 끝난 최종 소스 코드 전체 붙여넣기",
+      "프로젝트에 적용되는 오픈소스 라이선스 전문",
+      "최근 커밋에서 바뀐 변수명과 파일명 변경 이력",
+      "현재 시스템의 한계와 이 설계가 필요한 배경 설명"
     ],
     "answer": 3,
     "okMsg": "배경과 문제 정의가 RFC의 출발점입니다.",
@@ -8908,10 +8908,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 중",
     "stemHtml": "<code>Feature flag rollback</code>이 코드 <code>git revert</code> 재배포보다 빠른 이유는?",
     "choices": [
-      "서버를 재부팅하기 때문이다",
-      "빌드·배포 대기 없이 설정 토글 하나로 몇 초 만에 즉시 원복되기 때문이다",
-      "테스트를 건너뛰기 때문이다",
-      "깃 히스토리를 삭제하기 때문이다"
+      "설정 변경 시 서버를 강제 재부팅해 빠르기 때문이다",
+      "빌드·배포 대기 없이 설정 토글로 몇 초 만에 원복된다",
+      "기능 플래그를 쓰면 배포 전 테스트를 건너뛰기 때문이다",
+      "이전 깃 히스토리를 삭제해 저장소가 가벼워지기 때문이다"
     ],
     "answer": 1,
     "okMsg": "무중단 초단위 원복이 가능합니다.",
@@ -8921,10 +8921,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "<code>Adding a cache improves p99 latency from 200ms to 8ms, at the cost of eventual consistency.</code>에서 포기하는 것은?",
     "choices": [
-      "즉각적인 강한 일관성(약간의 데이터 지연·최종 일관성을 감수)",
-      "p99 지표 측정",
-      "캐시 메모리 자체",
-      "8ms의 낮은 지연 시간"
+      "즉각적인 강한 일관성(약간의 최종 일관성 감수)",
+      "운영 환경의 p99 응답 지연 지표 측정 기능",
+      "인메모리 캐시 저장소와 할당된 메모리 자체",
+      "200ms에서 8ms로 줄어든 낮은 응답 지연 시간"
     ],
     "answer": 0,
     "okMsg": "at the cost of eventual consistency가 트레이드오프 비용입니다.",
@@ -8934,10 +8934,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "RFC 리뷰에서 <code>Alternatives Considered</code>에 오직 내가 선택한 안 1개만 적으면 생기는 문제는?",
     "choices": [
-      "리뷰어가 다른 대안도 검토했는지 의심하며 같은 질문을 반복하게 된다",
-      "트레이드오프가 사라진다",
-      "구현 속도가 두 배 빨라진다",
-      "문서가 자동으로 승인된다"
+      "리뷰어가 다른 대안 검토 여부를 의심해 질문을 반복한다",
+      "선택지가 하나뿐이라 시스템의 트레이드오프가 사라진다",
+      "비교할 대안이 없어 문서 작성과 구현 속도가 빨라진다",
+      "단일 안만 적으면 아키텍처 리뷰가 자동으로 승인된다"
     ],
     "answer": 0,
     "okMsg": "대안 비교와 기각 사유가 있어야 합의가 빠릅니다.",
@@ -8947,10 +8947,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "<code>Goals: Keep p99 < 10ms / Non-goals: Multi-region active-active sync</code>를 보고 리뷰어가 다중 리전 동기화를 요구할 때 대응은?",
     "choices": [
-      "즉시 이번 RFC에 다중 리전 동기화를 억지로 끼워 넣는다",
-      "다중 리전 동기화는 이번 RFC의 Non-goal로 명시되어 있으니 차기 RFC로 분리하자고 답한다",
-      "p99 목표를 삭제한다",
-      "RFC를 폐기한다"
+      "리뷰어 요청대로 이번 RFC에 다중 리전 동기화를 바로 넣는다",
+      "Non-goal로 명시했으니 차기 RFC로 분리하자고 답한다",
+      "동기화 지연이 늘어나므로 기존 p99 응답 목표를 삭제한다",
+      "요구사항이 충돌하므로 작성 중이던 RFC 전체를 폐기한다"
     ],
     "answer": 1,
     "okMsg": "Non-goals는 범위 논쟁을 깔끔히 정리하는 기준입니다.",
@@ -8960,10 +8960,10 @@ window.QUIZ_POOL = [
     "source": "EP.23 상",
     "stemHtml": "<code>Rollback trigger: error rate > 0.5% for 2 consecutive minutes</code>의 정확한 발동 조건은?",
     "choices": [
-      "1초라도 0.5%가 되면 즉시 롤백",
-      "에러율이 0.5%를 초과하는 상태가 2분 연속 지속될 때 롤백 발동",
-      "에러율이 0.5% 이하일 때 롤백",
-      "2분 동안 에러가 0%일 때 롤백"
+      "단 1초라도 에러율이 0.5%가 되면 즉시 롤백한다",
+      "에러율 0.5% 초과 상태가 2분 연속 지속될 때 발동",
+      "에러율이 0.5% 이하로 떨어졌을 때 롤백을 발동한다",
+      "2분 동안 에러가 0%로 유지될 때 롤백을 발동한다"
     ],
     "answer": 1,
     "okMsg": "exceeds 0.5% + 2 consecutive minutes(2분 연속)입니다.",
@@ -8986,8 +8986,8 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "기술 질문에서 <code>MRE (Minimal Reproducible Example)</code>가 뜻하는 것은?",
     "choices": [
-      "프로젝트 전체 소스코드 수만 줄을 압축해 올린 파일 — 문맥상 부적절한 선택",
-      "불필요한 코드를 빼고 문제만 정확히 재현하는 최소 예제",
+      "프로젝트 전체 소스코드 수만 줄을 압축해 올린 파일",
+      "불필요한 코드를 빼고 문제만 재현하는 최소 예제",
       "에러가 발생하지 않는 정상 작동 코드만 모은 백업본",
       "질문자의 이력서와 사용 중인 컴퓨터 하드웨어 사양표"
     ],
@@ -9064,10 +9064,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "다음 답변 댓글에서 <code>fallback</code>의 의미로 가장 알맞은 것은?<br><blockquote><code>Watch out: legacy hooks with an on_detach fallback may flush the ring buffer.</code></blockquote>",
     "choices": [
-      "정상 동작이 실패하거나 분리될 때 대신 실행되는 예비 안전장치",
-      "네트워크 속도를 두 배로 끌어올리는 최신 가속 알고리즘 — 문맥상 부적절한 선택",
-      "코드를 이전 커밋으로 영구 삭제하는 Git 강제 명령",
-      "문서의 오타를 자동으로 교정해 주는 맞춤법 검사기"
+      "정상 동작이 실패·분리될 때 대신 실행되는 예비 안전장치",
+      "네트워크 처리 속도를 두 배로 끌어올리는 최신 가속 알고리즘",
+      "문제가 생긴 코드를 이전 커밋으로 영구 삭제하는 강제 명령",
+      "기술 문서의 영문 오타를 자동으로 교정해 주는 맞춤법 검사기"
     ],
     "answer": 0,
     "okMsg": "fallback은 기본 경로가 실패·중단될 때 자동으로 대체 실행되는 예비 동작/안전장치를 뜻합니다!",
@@ -9181,10 +9181,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "질문글에 에러 메시지를 올릴 때 올바른 방법은?",
     "choices": [
-      "에러는 생략한다",
-      "에러 줄을 임의로 고쳐서 올린다",
+      "글이 길어지지 않게 에러 메시지는 생략한다",
+      "보기 좋게 에러 줄을 임의로 고쳐서 올린다",
       "에러 원문 전체를 정확히 복사해 붙여 넣는다",
-      "표준 스펙상 '이상한 에러가 나요'라고만 요약한다"
+      "'이상한 에러가 나요'처럼 짧게 요약만 적는다"
     ],
     "answer": 2,
     "okMsg": "정확한 에러 원문이 핵심 단서입니다.",
@@ -9194,10 +9194,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 하",
     "stemHtml": "<code>Goal: I am trying to ...</code>를 맨 앞에 적는 이유는?",
     "choices": [
-      "질문을 길게 늘리기 위해",
-      "과거 시제를 피하기 위해",
-      "코드를 숨기기 위해",
-      "진짜 최종 목표를 밝혀 XY Problem을 막기 위해"
+      "질문 글의 분량을 길게 늘려 성의를 보이기 위해",
+      "영어 문법상 과거 시제 사용을 피하기 위해서다",
+      "실제 작업 중인 핵심 소스 코드를 숨기기 위해",
+      "최종 목표를 밝혀 XY Problem을 막기 위해"
     ],
     "answer": 3,
     "okMsg": "최종 목표 명시가 핵심입니다.",
@@ -9221,8 +9221,8 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Is there a safe way to...?</code>의 뜻은?",
     "choices": [
       "안전하지 않아도 되니 당장 고쳐 주세요",
-      "이 방법은 절대 불가능합니다",
-      "질문을 닫아 주세요",
+      "이 방법은 보안상 절대 불가능합니다",
+      "문제가 해결되었으니 질문을 닫아 주세요",
       "~할 수 있는 안전한 방법이 있을까요?"
     ],
     "answer": 3,
@@ -9233,10 +9233,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "포럼에서 <code>Please provide an MRE.</code>라는 댓글을 받았을 때 할 일은?",
     "choices": [
-      "불필요한 코드를 뺀 10~20줄짜리 최소 재현 예제를 추가한다",
-      "프로젝트 전체 5만 줄을 압축해 올린다",
-      "질문을 삭제한다",
-      "답변자를 비난한다"
+      "불필요한 코드를 뺀 10~20줄짜리 최소 예제를 추가한다",
+      "재현이 잘 되도록 프로젝트 전체 5만 줄을 압축해 올린다",
+      "예제 작성이 번거로우므로 올렸던 질문글을 즉시 삭제한다",
+      "요구사항이 지나치다며 댓글을 단 답변자를 공개 비난한다"
     ],
     "answer": 0,
     "okMsg": "MRE 제공 요청입니다.",
@@ -9246,10 +9246,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "<code>No hello</code>(또는 <code>Don't ask to ask</code>) 글로벌 채팅 에티켓의 뜻은?",
     "choices": [
-      "인사를 절대 하지 않는다",
-      "영어로만 질문한다",
-      "밤에는 메시지를 보내지 않는다",
-      "‘안녕하세요, 질문 하나 해도 될까요?’만 보내고 기다리지 말고, 첫 메시지에 질문 핵심까지 바로 적는다"
+      "효율을 위해 채팅에서 인사는 절대 하지 않는 규칙이다",
+      "글로벌 채널이므로 반드시 영어로만 질문해야 하는 규칙이다",
+      "시차를 고려해 밤 시간대에는 메시지를 보내지 않는 규칙이다",
+      "'질문해도 될까요?'만 보내지 말고 첫 메시지에 핵심을 적는다"
     ],
     "answer": 3,
     "okMsg": "비동기 원격 협업에서 왕복 대기 시간을 줄이는 핵심 에티켓입니다.",
@@ -9259,10 +9259,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "질문글에 환경 정보(<code>OS, runtime version, library version</code>)를 꼭 적어야 하는 이유는?",
     "choices": [
-      "보안 감사를 피하기 위해",
-      "질문자 컴퓨터 가격을 비교하기 위해",
-      "버전별 동작 차이나 이미 수정된 구버전 버그 여부를 바로 판별할 수 있기 때문이다",
-      "문법 규칙이기 때문"
+      "사내 보안 감사 절차를 우회해 빨리 질문하기 위해",
+      "질문자와 답변자의 컴퓨터 하드웨어 가격을 비교하기 위해",
+      "버전별 동작 차이나 구버전 버그 여부를 바로 판별한다",
+      "커뮤니티 규정상 필수인 영어 문법 규칙이기 때문"
     ],
     "answer": 2,
     "okMsg": "버전 정보가 없으면 엉뚱한 답이 달립니다.",
@@ -9272,10 +9272,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "<code>Sanitized logs attached below.</code>의 뜻은?",
     "choices": [
-      "로그를 영구 삭제했습니다",
-      "원본 비밀번호가 포함된 로그를 첨부했습니다",
+      "보안을 위해 관련 에러 로그를 영구 삭제했습니다",
+      "원본 비밀번호가 그대로 포함된 로그를 첨부했습니다",
       "민감 정보를 제거(정화)한 로그를 아래에 첨부했습니다",
-      "로그가 손상되어 읽을 수 없습니다"
+      "로그 파일이 손상되어 원문을 읽을 수 없는 상태입니다"
     ],
     "answer": 2,
     "okMsg": "sanitized = 민감 정보 제거 완료입니다.",
@@ -9285,10 +9285,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "질문 후 스스로 해결책을 찾았을 때 가장 좋은 커뮤니티 매너는?",
     "choices": [
-      "해결한 방법과 원인을 답글로 남겨 나중에 같은 문제를 겪을 사람들을 돕는다",
-      "계정을 탈퇴한다",
-      "‘해결했어요!’라고만 적고 방법은 안 적는다",
-      "질문글을 말없이 즉시 삭제한다"
+      "해결 방법과 원인을 답글로 남겨 다른 사람들을 돕는다",
+      "원하는 답을 얻었으니 커뮤니티 계정을 바로 탈퇴한다",
+      "'해결했어요!'라고만 적고 구체적인 방법은 남기지 않는다",
+      "초보적인 실수가 부끄러워 질문글을 말없이 즉시 삭제한다"
     ],
     "answer": 0,
     "okMsg": "해결 과정을 공유하는 것이 오픈소스 문화입니다.",
@@ -9298,10 +9298,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 중",
     "stemHtml": "<code>Any pointers would be appreciated.</code>의 뜻은?",
     "choices": [
-      "C언어 포인터 변수만 써 주세요",
+      "답변할 때 C언어 포인터 변수 예제만 써 주세요",
       "어떤 힌트나 방향 제시라도 주시면 감사하겠습니다",
-      "답변을 빨리 달아 주세요",
-      "코드를 대신 다 짜 주세요"
+      "급한 이슈이니 가능한 한 빨리 답변을 달아 주세요",
+      "설명 대신 동작하는 전체 코드를 대신 다 짜 주세요"
     ],
     "answer": 1,
     "okMsg": "pointers = 힌트/방향 제시입니다.",
@@ -9350,10 +9350,10 @@ window.QUIZ_POOL = [
     "source": "EP.24 상",
     "stemHtml": "<code>What I expected vs What actually happened</code>를 질문에 넣어야 하는 이유는?",
     "choices": [
-      "답변을 길게 받기 위해",
-      "에러 메시지를 숨기기 위해",
-      "질문글을 논문 형식으로 꾸미기 위해",
-      "답변자가 ‘코드의 버그’인지 ‘질문자의 오해’인지 10초 만에 구분할 수 있기 때문이다"
+      "답변자에게 더 길고 상세한 설명을 받아 내기 위해",
+      "불필요한 스택 트레이스와 에러 메시지를 숨기기 위해",
+      "질문글을 학술 논문 형식에 맞춰 격식 있게 꾸미기 위해",
+      "답변자가 코드 버그인지 질문자 오해인지 바로 구분한다"
     ],
     "answer": 3,
     "okMsg": "기대와 실제의 간극을 보여 줘야 정확한 진단이 가능합니다.",
@@ -9403,7 +9403,7 @@ window.QUIZ_POOL = [
     "stemHtml": "기술 블로그 결론부에서 <code>In a nutshell, ...</code>의 가장 자연스러운 해석은?",
     "choices": [
       "요약하자면(간단히 말해)",
-      "반면에(대조적으로) — 문맥상 부적절한 선택",
+      "반면에(대조적으로)",
       "예외적인 경우에만",
       "과거 버전과 달리"
     ],
@@ -9454,9 +9454,9 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "기술 블로그 맨 아래의 <code>Key Takeaways</code> 섹션에서 독자가 얻을 수 있는 정보는?",
     "choices": [
-      "이 글을 읽고 반드시 기억하고 가져가야 할 핵심 교훈·요점",
+      "이 글을 읽고 반드시 기억할 핵심 교훈·요점",
       "글 작성 도중 삭제되어 버려진 옛 코드 조각 목록",
-      "서버에서 강제로 회수(revoke)된 인증 토큰 목록 — 문맥상 부적절한 선택",
+      "서버에서 강제로 회수(revoke)된 인증 토큰 목록",
       "블로그 댓글창에 올라온 스팸 광고 필터링 규칙"
     ],
     "answer": 0,
@@ -9480,10 +9480,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "새로운 오픈소스 라이브러리를 팀 프로젝트에 도입하기 전, 10분 안에 영문 공식 블로그와 문서를 검토해야 한다면 <strong>가장 효율적인 속독 순서</strong>는?",
     "choices": [
-      "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 문서 제목 확인",
-      "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 필요 API 정독",
-      "모든 단어를 사전에 검색해 한국어로 100% 번역한 뒤 첫 단락만 정독하기",
-      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 전부 건너뛰기 — 문맥상 부적절한 선택"
+      "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 제목 확인",
+      "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 정독",
+      "모든 단어를 사전에 검색해 한국어로 번역한 뒤 첫 단락만 정독하기",
+      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 건너뛰기"
     ],
     "answer": 1,
     "okMsg": "TL;DR·초록으로 숲을 보고(Skimming), 벤치마크와 한계·주의점(Caveats)을 스캔(Scanning)한 뒤 필요한 API만 정독하는 것이 최상입니다!",
@@ -9546,7 +9546,7 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>In a nutshell</code>의 뜻은?",
     "choices": [
       "예를 들어",
-      "시스템 동작상 그럼에도 불구하고",
+      "그럼에도 불구하고",
       "반면에",
       "요약하자면(한마디로)"
     ],
@@ -9649,7 +9649,7 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>In contrast to X, our method uses O(1) memory.</code>에서 <code>In contrast to</code>의 뜻은?",
     "choices": [
-      "시스템 동작상 X와 마찬가지로",
+      "X와 마찬가지로",
       "X의 결과로",
       "X와 대조적으로(달리)",
       "X 때문에"
@@ -9662,10 +9662,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>Outperforms baseline by 3x</code>의 뜻은?",
     "choices": [
-      "기존 기준 모델(baseline)보다 3배 더 뛰어난 성능을 낸다",
-      "기존 모델을 3번 재실행한다",
-      "기존 모델보다 3배 느리다",
-      "기존 모델과 성능이 같다"
+      "기존 기준 모델(baseline)보다 3배 뛰어난 성능을 낸다",
+      "정확도 검증을 위해 기존 모델을 3번 반복 재실행한다",
+      "부가 비용 때문에 기존 기준 모델보다 속도가 3배 느리다",
+      "알고리즘은 다르지만 기존 기준 모델과 성능이 거의 같다"
     ],
     "answer": 0,
     "okMsg": "outperform = ~보다 뛰어난 성능을 내다입니다.",
@@ -9675,10 +9675,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>Skimming</code>과 <code>Scanning</code>을 함께 쓰는 가장 이상적인 순서는?",
     "choices": [
-      "참고문헌부터 거꾸로 정독한다",
-      "결론만 읽고 제목과 한계는 절대 보지 않는다",
-      "처음부터 끝까지 단어 하나씩 사전 찾으며 읽는다",
-      "먼저 Skimming으로 전체 구조를 파악하고, 필요한 부분만 Scanning해 정독한다"
+      "참고문헌 목록부터 거꾸로 올라가며 본문을 정독한다",
+      "결론 문단만 먼저 읽고 제목과 한계점은 절대 보지 않는다",
+      "처음부터 끝까지 단어 하나씩 사전을 찾으며 정독한다",
+      "Skimming으로 구조를 잡고 필요한 부분만 Scanning한다"
     ],
     "answer": 3,
     "okMsg": "숲(Skimming) → 키워드(Scanning) → 핵심 정독 순입니다.",
@@ -9688,7 +9688,7 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>At a glance</code>가 기술 문서 소제목으로 쓰일 때의 뜻은?",
     "choices": [
-      "실무 문서 기준 세부 소스코드 전체",
+      "세부 소스코드 전체",
       "한눈에 보기(요약 개요)",
       "오류 코드 사전",
       "역사적 배경"
@@ -9701,10 +9701,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "초록 <code>We cut memory by 60%; however, cold-start latency increases by 120ms.</code>에서 기술 도입 전 반드시 검토해야 할 리스크는?",
     "choices": [
-      "메모리가 60% 늘어나 OOM이 난다",
-      "콜드 스타트 지연이 120ms 늘어나므로 실시간 짧은 요청 서비스에 맞는지 확인해야 한다",
-      "지연이 120ms 줄어들어 너무 빠르다",
-      "아무런 단점이 없으므로 즉시 도입한다"
+      "메모리 사용량이 60% 늘어나 OOM 장애가 발생한다",
+      "콜드 스타트 지연 120ms 증가가 서비스에 맞는지 검토한다",
+      "초기 지연이 120ms 줄어들어 응답이 지나치게 빠르다",
+      "메모리가 줄었고 단점이 없으므로 검토 없이 바로 도입한다"
     ],
     "answer": 1,
     "okMsg": "however 뒤의 120ms 콜드 스타트 증가가 핵심 트레이드오프입니다.",
@@ -9714,10 +9714,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "<code>Evaluated on synthetic benchmarks; real-world workloads may vary.</code>라는 주의 문구의 실무적 의미는?",
     "choices": [
-      "합성 데이터에서만 작동하고 실제 데이터에선 크래시가 난다",
-      "벤치마크가 실패해 결과가 없다",
-      "인위적 벤치마크에서 측정한 결과이므로 실제 운영 워크로드에서는 성능이 다를 수 있다",
-      "실제 운영 환경에서 100% 동일한 성능이 보장된다"
+      "합성 데이터에서만 동작하고 실제 데이터에선 크래시가 난다",
+      "벤치마크 실행 자체가 실패해 신뢰할 수 있는 결과가 없다",
+      "인위적 벤치마크 결과라 실제 운영 성능은 다를 수 있다",
+      "어떤 실제 운영 환경에서도 100% 동일한 성능이 보장된다"
     ],
     "answer": 2,
     "okMsg": "synthetic(인위적/합성) vs real-world(실제 운영)의 한계 명시입니다.",
@@ -9740,10 +9740,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "<code>In a nutshell, zero-copy parsing doubles throughput, provided that input is valid UTF-8.</code>의 핵심 요약과 전제 조건은?",
     "choices": [
-      "요약: 모든 인코딩에서 2배 빠름 / 전제: 없음",
-      "요약: UTF-8을 삭제함 / 전제: 처리량이 절반일 때",
-      "요약: 처리량이 2배 줄어듦 / 전제: 인코딩 무관",
-      "요약: 제로카피 파싱이 처리량을 2배로 높임 / 전제: 입력이 유효한 UTF-8일 때만"
+      "요약: 모든 인코딩에서 2배 빠름 / 전제: 별도 조건 없음",
+      "요약: UTF-8 문자열을 삭제함 / 전제: 처리량이 절반일 때",
+      "요약: 전체 처리량이 2배 줄어듦 / 전제: 입력 인코딩 무관",
+      "요약: 제로카피 파싱으로 처리량 2배 / 전제: 유효한 UTF-8"
     ],
     "answer": 3,
     "okMsg": "In a nutshell(요약) + provided that(조건)의 결합입니다.",
@@ -9858,9 +9858,9 @@ window.QUIZ_POOL = [
     "stemHtml": "코드 리뷰 댓글에서 <code>LGTM</code>과 <code>Nit:</code>이 각각 뜻하는 조합으로 옳은 것은?",
     "choices": [
       "LGTM: 승인함 / Nit: 사소한 제안(머지 안 막음)",
-      "LGTM: 치명적 오류 / Nit: 즉시 병합 승인",
-      "LGTM: 재현 불가 / Nit: 임시 우회책",
-      "시스템 동작상 LGTM: 하위 호환 파괴 / Nit: 필수 보안 수정"
+      "LGTM: 치명적 오류 / Nit: 검토 없이 즉시 병합 승인",
+      "LGTM: 버그 재현 불가 / Nit: 임시 우회책 적용 요청",
+      "LGTM: 하위 호환 파괴 / Nit: 배포 전 필수 보안 수정"
     ],
     "answer": 0,
     "okMsg": "LGTM(Looks Good To Me = 승인) / Nit(nitpick = 사소한 제안, 비차단)!",
@@ -9883,7 +9883,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "다음 문장에서 진짜 <strong>주절의 본동사</strong>와 <strong>수식어 덩어리</strong>를 올바르게 찾은 것은?<br><blockquote><code>The payload returned by the legacy node triggered a timeout.</code></blockquote>",
     "choices": [
-      "본동사: returned / 수식어: triggered a timeout (not applicable here)",
+      "본동사: returned / 수식어: triggered a timeout",
       "본동사: triggered / 수식어: returned by the legacy node",
       "본동사: legacy / 수식어: The payload returned",
       "본동사: timeout / 수식어: by the legacy node"
@@ -10039,7 +10039,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "현재완료 <code>The key has expired.</code>가 뜻하는 현재 상태는?",
     "choices": [
-      "표준 스펙상 키가 내일 만료될 예정이다",
+      "키가 내일 만료될 예정이다",
       "키가 영구 유효하다",
       "키가 이미 만료되어 지금도 무효다",
       "키가 지금 막 발급되었다"
@@ -10052,10 +10052,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "수동태 <code>Memory must be freed.</code>의 해석은?",
     "choices": [
-      "실무 문서 기준 메모리를 해제하면 안 된다",
-      "메모리가 스스로 할당한다",
+      "할당된 메모리를 임의로 해제하면 안 된다",
+      "운영체제 없이 메모리가 스스로 할당한다",
       "메모리는 반드시 해제되어야 한다",
-      "메모리가 이미 비었다"
+      "이미 모든 메모리가 비어 있는 상태다"
     ],
     "answer": 2,
     "okMsg": "must be + p.p. 의무 수동태입니다.",
@@ -10106,7 +10106,7 @@ window.QUIZ_POOL = [
     "choices": [
       "~을 무시하고",
       "~이 주어졌을 때",
-      "실무 문서 기준 ~에도 불구하고",
+      "~에도 불구하고",
       "~을 삭제해"
     ],
     "answer": 1,
@@ -10117,10 +10117,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "<code>Retry unless the error is 400.</code>의 뜻은?",
     "choices": [
-      "400 에러를 무시하라",
-      "시스템 동작상 에러가 400일 때만 재시도하라",
+      "발생한 400 에러를 로그 없이 무시하라",
+      "응답 에러가 400일 때만 요청을 재시도하라",
       "에러가 400이 아닌 한 재시도하라",
-      "절대 재시도하지 마라"
+      "어떤 에러가 나도 절대 재시도하지 마라"
     ],
     "answer": 2,
     "okMsg": "unless = if not입니다.",
@@ -10221,7 +10221,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "API 명세에서 <code>Breaking change</code>의 뜻은?",
     "choices": [
-      "시스템 동작상 사소한 오타 수정",
+      "사소한 오타 수정",
       "성능 최적화",
       "하위 호환성을 깨뜨리는 변경",
       "내부 주석 추가"
@@ -10287,9 +10287,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>signed with key-A by auth-node</code>에서 도구와 행위자는?",
     "choices": [
       "도구: auth-node / 행위자: key-A",
-      "둘 다 도구",
+      "key-A와 auth-node 둘 다 서명 도구",
       "도구: key-A / 행위자: auth-node",
-      "둘 다 행위자"
+      "key-A와 auth-node 둘 다 서명 행위자"
     ],
     "answer": 2,
     "okMsg": "with=도구, by=행위자입니다.",
@@ -10313,9 +10313,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>result in</code>과 <code>result from</code>의 화살표 방향 쌍은?",
     "choices": [
       "result in: 결과←원인 / result from: 원인→결과",
-      "둘 다 원인→결과",
+      "result in과 result from 둘 다 원인→결과 방향",
       "result in: 원인→결과 / result from: 결과←원인",
-      "둘 다 결과←원인"
+      "result in과 result from 둘 다 결과←원인 방향"
     ],
     "answer": 2,
     "okMsg": "in은 결과로, from은 원인으로부터입니다.",
@@ -10338,10 +10338,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "<code>Not all errors are fatal.</code>과 <code>None of the errors are fatal.</code>의 차이는?",
     "choices": [
-      "전자는 전체 부정, 후자는 부분 부정",
-      "전자는 부분 부정(일부는 치명적), 후자는 전체 부정(0건 치명적)",
-      "둘 다 모두 치명적",
-      "차이가 없다"
+      "전자는 전체 부정(0건), 후자는 부분 부정(일부)을 뜻한다",
+      "전자는 부분 부정(일부 치명적), 후자는 전체 부정(0건)",
+      "두 문장 모두 모든 에러가 치명적이라는 강한 긍정이다",
+      "강조 어감만 다를 뿐 논리적 의미 차이는 전혀 없다"
     ],
     "answer": 1,
     "okMsg": "Not all(부분) vs None(전체)입니다.",
@@ -10351,10 +10351,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "<code>Concurrency</code>와 <code>Parallelism</code>의 핵심 차이는?",
     "choices": [
-      "동시성은 여러 작업을 다루는 구조, 병렬성은 물리적 동시 실행",
-      "동시성은 멀티코어 필수, 병렬성은 단일코어",
-      "둘 다 저장 방식 용어",
-      "차이가 없다"
+      "동시성은 작업 처리 구조, 병렬성은 물리적 동시 실행",
+      "동시성은 멀티코어 필수, 병렬성은 단일코어 전용 개념",
+      "두 용어 모두 디스크 영구 저장 방식을 가리키는 말이다",
+      "문맥상 표현만 다를 뿐 기술적 의미 차이는 전혀 없다"
     ],
     "answer": 0,
     "okMsg": "dealing with vs executing simultaneously입니다.",
@@ -10364,10 +10364,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "PR 본문에 <code>Closes #42</code>를 쓰는 이유는?",
     "choices": [
-      "이슈 #42를 삭제하기 위해",
-      "PR을 Draft로 바꾸기 위해",
-      "테스트를 생략하기 위해",
-      "PR 병합 시 이슈 #42를 자동 종료하고 링크로 연결하기 위해"
+      "병합과 동시에 이슈 #42를 저장소에서 삭제하기 위해",
+      "검토가 끝나지 않은 PR을 Draft 상태로 바꾸기 위해",
+      "연결된 이슈가 있으면 CI 테스트를 생략하기 위해서다",
+      "PR 병합 시 이슈 #42를 자동 종료하고 연결하기 위해"
     ],
     "answer": 3,
     "okMsg": "자동 이슈 종료 및 추적 연결입니다.",
@@ -10378,9 +10378,9 @@ window.QUIZ_POOL = [
     "stemHtml": "코드 리뷰 <code>Nit: Could we rename x?</code>의 의미는?",
     "choices": [
       "사소한 네이밍 제안이며 머지를 막지 않는다",
-      "시스템 동작상 치명적 버그라 머지를 차단한다",
-      "이미 승인했다",
-      "PR을 즉시 닫아라"
+      "치명적 버그가 발견되어 머지를 차단한다는 뜻",
+      "리뷰를 마쳤고 별도 수정 없이 이미 승인했다",
+      "설계가 잘못되었으니 PR을 즉시 닫으라는 요청"
     ],
     "answer": 0,
     "okMsg": "Nit는 비차단 사소 제안입니다.",
@@ -10390,10 +10390,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "설계 문서(RFC)에서 <code>Non-goals</code>와 <code>Trade-offs</code>의 역할은?",
     "choices": [
-      "커밋 해시 목록",
-      "범위 팽창 방지(Non-goals)와 얻는 것·포기하는 것 명시(Trade-offs)",
-      "설치 방법과 라이선스 안내",
-      "에러 스택트레이스 기록"
+      "이번 릴리스 배포에 포함될 커밋 해시와 작성자 목록 정리",
+      "범위 제한(Non-goals)과 득실 명시(Trade-offs)",
+      "라이브러리 초기 설치 절차와 오픈소스 라이선스 전문 안내",
+      "운영 장애 시 발생한 에러 스택트레이스와 원시 로그 기록"
     ],
     "answer": 1,
     "okMsg": "RFC의 핵심 의사결정 방패입니다.",
@@ -10403,10 +10403,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "질문글에서 <code>MRE</code>와 <code>sanitize</code>가 함께 필요한 이유는?",
     "choices": [
-      "에러를 숨기기 위해",
-      "최소 코드로 재현성을 높이면서 민감한 기밀 정보 유출을 막기 위해",
-      "질문을 자동으로 닫기 위해",
-      "코드를 길게 만들고 비밀번호를 공개하기 위해"
+      "질문글에서 불필요한 에러 메시지를 숨기기 위해",
+      "최소 코드로 재현성을 높이고 기밀 유출을 막기 위해",
+      "답변이 달리기 전에 질문을 자동으로 닫기 위해서다",
+      "전체 코드를 길게 올리고 비밀번호까지 공개하기 위해"
     ],
     "answer": 1,
     "okMsg": "재현성과 보안의 동시 확보입니다.",
@@ -10416,10 +10416,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "릴리스 노트에서 <code>Bug Fixes</code>와 <code>Breaking Changes</code>의 구분은?",
     "choices": [
-      "둘 다 임시 우회책",
-      "전자는 새 기능, 후자는 오타 수정",
-      "차이가 없다",
-      "전자는 수정된 버그 목록, 후자는 기존 코드 수정이 필요한 호환성 파괴 변경"
+      "두 섹션 모두 정식 패치 전 임시 우회책 목록이다",
+      "전자는 새 기능 추가, 후자는 문서 오타 수정 목록",
+      "표현만 다를 뿐 릴리스 노트에서 구분 차이가 없다",
+      "전자는 수정된 버그, 후자는 코드 수정이 필요한 변경"
     ],
     "answer": 3,
     "okMsg": "업그레이드 리스크 판단의 핵심 섹션입니다.",
@@ -10442,7 +10442,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "최종 릴리즈 체크리스트 문장의 의미로 가장 알맞은 것은?<br><blockquote><code>All breaking changes must be documented before tagging v2.0.</code></blockquote>",
     "choices": [
-      "v2.0 태그를 붙이기 전에 모든 하위 호환성 깨짐 변경 사항을 문서화해야 한다",
+      "v2.0 태그 전에 하위 호환성 깨짐 변경을 문서화해야 한다",
       "v2.0 태그를 붙인 뒤에는 모든 변경 사항 문서를 삭제해도 된다",
       "하위 호환성 변경 사항은 v2.0 이후 릴리즈로 자동 이관된다",
       "문서화되지 않은 변경 사항만 v2.0 태그에 포함할 수 있다"
@@ -10481,10 +10481,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>Trade-off: We trade memory for O(1) lookup; to mitigate OOM, we cap cache at 256MB.</code>의 분석은?",
     "choices": [
-      "OOM이 나야 캐시가 켜진다",
-      "캐시를 256MB 이상으로 무제한 늘린다",
-      "메모리를 0으로 줄이기 위해 O(1) 조회를 포기한다",
-      "O(1) 조회를 얻기 위해 메모리를 감수하되 256MB 상한으로 OOM 위험을 완화한다"
+      "메모리 부족(OOM)이 발생해야 비로소 캐시가 켜진다",
+      "조회 속도를 위해 캐시를 256MB 이상으로 무제한 늘린다",
+      "메모리를 0으로 줄이기 위해 O(1) 조회 성능을 포기한다",
+      "O(1) 조회를 얻으려 메모리를 쓰되 256MB로 OOM을 막는다"
     ],
     "answer": 3,
     "okMsg": "trade A for B + mitigate 위험 완화 결합입니다.",
@@ -10494,10 +10494,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>Release v3.0.0: Removed deprecated v1 API (Breaking change). Fixed O(n^2) leak (Closes #99).</code>를 보고 v1 사용자 팀이 해야 할 일은?",
     "choices": [
-      "이슈 #99를 수동으로 다시 연다",
-      "O(n^2) 누수를 유지하기 위해 테스트를 끈다",
-      "v1 API가 삭제되었으므로 v3.0.0 업그레이드 전에 v2/v3 API로 코드를 교체한다",
-      "하위 호환이 유지되므로 수정 없이 바로 업그레이드한다"
+      "해결된 이슈 #99를 확인을 위해 수동으로 다시 연다",
+      "O(n^2) 메모리 누수를 유지하기 위해 자동 테스트를 끈다",
+      "v1이 삭제되었으므로 업그레이드 전에 v2/v3로 교체한다",
+      "하위 호환이 유지되므로 코드 수정 없이 바로 업그레이드한다"
     ],
     "answer": 2,
     "okMsg": "Breaking change(v1 삭제) 대응이 필수입니다.",
@@ -10507,10 +10507,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>I've tried increasing pool size to 50, but connections still time out under 200 concurrent users.</code>가 좋은 질문인 이유는?",
     "choices": [
-      "XY Problem을 완벽히 구현했기 때문이다",
-      "민감한 DB 비밀번호를 포함했기 때문이다",
-      "구체적 시도(pool=50), 정확한 증상(timeout), 부하 조건(200 동시 사용자)이 모두 담겼기 때문이다",
-      "아무 시도 없이 해결책만 요구했기 때문이다"
+      "원하는 진짜 목표를 숨겨 XY Problem을 완벽히 구현했다",
+      "재현이 잘 되도록 민감한 DB 비밀번호까지 함께 포함했다",
+      "시도(pool=50)·증상(timeout)·부하(200명)가 다 담겼다",
+      "직접 해 본 시도 없이 해결책 코드만 간결하게 요구했다"
     ],
     "answer": 2,
     "okMsg": "구체적 시도·수치·증상이 완비된 모범 질문입니다.",
@@ -10520,10 +10520,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>In a nutshell, v2 cuts p99 latency by 70%; however, one caveat is that writes are no longer strictly atomic.</code>에서 도입 시 가장 주의할 점은?",
     "choices": [
-      "쓰기가 완벽히 원자적이라 어떤 장애도 없다",
-      "쓰기가 더 이상 엄격히 원자적이지 않으므로 결제·계좌 이체 같은 정합성 필수 구간엔 신중해야 한다",
-      "읽기 기능이 완전히 삭제되었다",
-      "p99 지연이 70% 늘어나므로 느려진다"
+      "쓰기가 완벽히 원자적이라 어떤 정합성 장애도 없다",
+      "원자성이 약화되므로 결제·이체 같은 구간엔 신중해야 한다",
+      "성능 최적화 과정에서 데이터 읽기 기능이 완전히 삭제되었다",
+      "p99 응답 지연이 70% 늘어나므로 전체 속도가 크게 느려진다"
     ],
     "answer": 1,
     "okMsg": "however + caveat + no longer atomic이 핵심 경고입니다.",
