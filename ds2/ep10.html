@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 양방향의 사슬, 이중 연결 리스트 — 붕괴 30일 전의 미궁 생태계</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds2" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 동적 연결의 미궁: 연결 리스트 · EP.10</div>
+      <h1>제10화. 양방향의 사슬, 이중 연결 리스트</h1>
+      <p class="ep-sub">Ch.10 · 이중 연결 리스트(DLL) · 양방향 삽입·삭제 · 헤더 노드와 메모리 트레이드오프</p>
+    </div>
+
+    <article class="story-card">
+      <p>붕괴 22일 전 오전 여덟 시, 지하 6층 심부 관제 회랑. 4번 수문 너머로 길게 뻗은 검은 석조 통로 양쪽 벽면에는 수만 개의 마나 릴레이 노드가 은빛 광섬유로 이어져 있었다. 광섬유 다발 속에서는 푸른 신호 펄스가 양방향으로 쉴 새 없이 교차하며 낮은 벌떼 소리 같은 진동을 냈다. 전날 밤부터 팽팽하게 대립해 온 안드로이드 카엘 K-04와 용족 세라핌이 홀로그램 테이블을 사이에 두고 서 있었고, 그 한가운데 공중에 고대 기록서 <strong>코덱스</strong>가 무겁게 책장을 펼친 채 떠 있었다. 양피지 가장자리에서 은은한 금빛 가루가 흩어지며 테이블 위로 정밀한 숫자 표를 투사했다.</p>
+      <p>“감정으로 싸우지 말고 숫자로 판정하자.” 코덱스가 차분한 목소리로 두 사람 앞에 메모리 계산표를 띄웠다. “카엘의 우려대로, 단방향 연결 리스트의 노드는 <code>[data | next]</code> 두 칸이지만, <strong>이중 연결 리스트</strong>의 노드는 왼쪽 선행 노드를 가리키는 <code>llink</code>와 오른쪽 후행 노드를 가리키는 <code>rlink</code>를 모두 품은 <code>[llink | data | rlink]</code> 세 칸이다. 포인터 공간이 정확히 두 배가 된다.”</p>
+      <p>카엘이 고개를 끄덕였다. “내 논점이 바로 그것이다. 노드 10만 개에 8바이트 포인터를 하나씩 더 달면 800킬로바이트가 추가로 소모된다.”</p>
+      <p>“하지만 여기 지하 6층 릴레이 노드 하나의 데이터 페이로드 크기가 얼마인지 보라.” 코덱스가 표의 둘째 줄을 빛냈다. “센서 상태와 마나 벡터를 합쳐 노드당 <strong>512바이트</strong>다. 512바이트 방에 8바이트 역방향 문고리 하나를 다는 비용은 전체 메모리의 고작 <strong>1.5퍼센트</strong>에 불과하다. 반면 그 1.5퍼센트를 아끼려다 단방향을 고집하면, 비상 시 특정 노드 <code>target</code> 하나를 삭제할 때마다 선행 노드를 찾느라 10만 개 노드를 처음부터 훑는 <strong>$O(n)$</strong> 지옥에 빠진다.”</p>
+      <p>카엘이 3초간 조용히 침묵하며 숫자를 재검산하더니, 깔끔하게 고개를 숙였다. “메모리 증가율 1.5퍼센트 대 삭제 연산 속도 10만 배 향상. 내 고집이 비합리적이었다. 세라핌의 양방향 설계안이 우월하다.”</p>
+      <p>세라핌이 의외라는 듯 눈을 깜박이다가 피식 웃었다. “오, 저 고집불통 안드로이드가 숫자로 설득되니까 깔끔하게 접네. 좋아, 강유진. 네가 말한 대로 1.5퍼센트 비용으로 양방향 $O(1)$ 삭제를 얻는 <strong>이중 연결 리스트</strong> 설계를 직접 짜 보지.”</p>
+      <p>강유진이 티타늄 왼손으로 홀로그램에 세 개의 노드 <code>A ↔ B ↔ C</code>를 띄웠다. “이중 연결 리스트는 앞으로도 갈 수 있고, <code>llink</code>를 타고 뒤로도 갈 수 있어. 그래서 삭제할 노드 <code>target</code>의 주소만 알면, 직전 노드 <code>prev</code>를 따로 찾지 않고도 <strong>정확히 $O(1)$</strong>에 자기 자신을 고리에서 깔끔하게 떼어 낼 수 있어.”</p>
+      <p>유진이 <code>B</code>를 삭제하는 단 두 줄의 코드를 띄웠다.<br>첫째: <code>B.llink.rlink = B.rlink</code> — 내 왼쪽 노드 <code>A</code>의 오른손이 내 오른쪽 노드 <code>C</code>를 잡게 한다.<br>둘째: <code>B.rlink.llink = B.llink</code> — 내 오른쪽 노드 <code>C</code>의 왼손이 내 왼쪽 노드 <code>A</code>를 잡게 한다.<br>그다음 <code>free(B)</code>로 메모리를 반납하면 <code>A ↔ C</code>가 완벽하게 이어진다!</p>
+      <p>원소 정령 이그니스가 휘파람을 불었다. “와, 단 두 줄! <code>B.llink.rlink</code> — ‘내 왼쪽 친구의 오른쪽 손’이라고 읽으니까 하나도 안 헷갈리네! 그럼 삽입은 몇 줄이야?”</p>
+      <p>“삽입은 새 노드의 양손과 기존 양쪽 노드의 손을 다 잡아야 해서 <strong>정확히 네 줄</strong>이야.” 유진이 노드 <code>A</code>와 <code>C</code> 사이에 새 노드 <code>X</code>를 끼워 넣는 장면을 슬로모션으로 보여 주었다. 허공에서 은빛 선 네 가닥이 정확한 박자로 하나씩 이어졌다.<br>① <code>X.llink = A</code> — 새 노드의 왼손이 <code>A</code>를 잡는다.<br>② <code>X.rlink = A.rlink</code> — 새 노드의 오른손이 기존 뒷노드 <code>C</code>를 먼저 잡는다.<br>③ <code>A.rlink.llink = X</code> — 기존 뒷노드 <code>C</code>의 왼손이 새 노드 <code>X</code>를 잡는다.<br>④ <code>A.rlink = X</code> — 마지막으로 <code>A</code>의 오른손이 새 노드 <code>X</code>를 잡는다.</p>
+      <p>슬라임 연구원 젤라가 메모장에 별표를 세 개나 치며 외쳤다. “잠깐! 여기서도 <strong>4번 줄 <code>A.rlink = X</code>를 절대 2번·3번보다 먼저 쓰면 안 되겠네요!</strong> 만약 <code>A.rlink</code>를 먼저 <code>X</code>로 바꿔 버리면 <code>C</code>로 가는 주소가 끊겨서 3번 줄에서 <code>C</code>를 못 찾게 되니까요!”</p>
+      <p>“정확해, 젤라.” 유진이 고개를 끄덕였다. “그런데 실무에서 이중 연결 리스트를 짤 때 개발자들이 제일 많이 터뜨리는 버그가 하나 더 있어. 바로 <strong>리스트가 비어 있을 때, 맨 앞 노드를 지울 때, 맨 뒤 노드를 지울 때 <code>llink</code>나 <code>rlink</code>가 <code>NULL</code>이라서 <code>NULL.rlink</code> 참조 오류로 뻗는 경계 조건</strong>이야.”</p>
+      <p>세라핌이 눈을 가늘게 떴다. “매번 <code>if (node.llink != NULL)</code>, <code>if (node.rlink != NULL)</code>을 덕지덕지 붙이면 코드가 지저분해지고, 급박한 재난 상황에서 분기 하나만 빼먹어도 전체 관제실이 멈추겠군.”</p>
+      <p>“그래서 고전 자료구조가 만든 가장 우아한 트릭이 바로 <strong>헤더 노드가 있는 원형 이중 연결 리스트</strong>야.” 유진이 홀로그램 맨 앞에 빈 데이터 방 <code>HEAD</code> 하나를 세우고, 리스트의 마지막 노드 <code>C</code>의 <code>rlink</code>를 다시 <code>HEAD</code>로, <code>HEAD</code>의 <code>llink</code>를 <code>C</code>로 이어 고리를 닫았다.</p>
+      <p>카엘이 감탄하듯 구조를 분석했다. “리스트가 완전히 비어 있을 때도 <code>HEAD.llink = HEAD</code>, <code>HEAD.rlink = HEAD</code>로 자기 자신을 가리킨다. 따라서 리스트 안의 그 어떤 노드도 <code>llink</code>나 <code>rlink</code>가 절대 <code>NULL</code>이 될 수 없다! 맨 앞이든, 중간이든, 맨 뒤든, 심지어 마지막 1개 원소를 지울 때도 <strong><code>if</code> 분기문 단 하나 없이 똑같은 2줄 삭제와 4줄 삽입 코드가 100퍼센트 동일하게 작동한다.</strong>”</p>
+      <p>세라핌이 홀로그램의 매끈한 원형 이중 고리를 바라보며 낮게 감탄했다. “<code>NULL</code>이라는 예외 자체를 구조로 없애 버렸군. 브라우저의 뒤로 가기·앞으로 가기, 운영체제의 LRU 캐시 교체 알고리즘도 전부 이 원형 이중 연결 리스트겠지. 최근 사용한 노드를 중간에서 $O(1)$에 뽑아내 맨 앞으로 옮기고, 가장 오래된 노드는 <code>HEAD.llink</code>에서 곧바로 $O(1)$에 내보내면 되니까.”</p>
+      <p>유진이 고개를 끄덕이며 웃었다. “정확해. <code>HEAD.rlink</code>가 첫 번째 노드고, <code>HEAD.llink</code>가 마지막 노드니까, 헤더 포인터 단 하나만 쥐고 있어도 맨 앞과 맨 뒤 삽입·삭제가 전부 $O(1)$에 끝나. 게다가 리눅스 커널 같은 대형 시스템에서도 이 헤더 노드 원형 이중 연결 리스트를 표준으로 써.”</p>
+      <p>이그니스가 공중에서 두 손을 모으며 중얼거렸다. “예외 분기를 코드로 막으려 들지 말고 자료구조 자체로 없애 버린다… 와, 오늘 배운 것 중에 제일 우아한데?”</p>
+      <p>카엘과 젤라가 20분 만에 지하 6층 심부 릴레이 10만 개를 헤더 노드 원형 이중 연결 리스트로 전환했다. 곧바로 역방향 비상 삭제 시뮬레이션을 5만 회 쏟아부었지만, 광섬유 다발의 푸른 펄스는 단 한 번도 끊기지 않았고 지연 시간은 0.05밀리초에서 미동도 하지 않았다. 회랑 양쪽 벽면의 경고등이 모두 꺼지며 안정된 청록빛이 복도 끝까지 물결쳤다. 세라핌이 카엘의 금속 어깨를 가볍게 두드리며 말했다. “아까는 내가 너무 날을 세웠군. 메모리 계산을 꼼꼼히 따져 준 덕분에 1.5퍼센트라는 확실한 근거를 얻었어.”</p>
+      <p>카엘이 짧게 고개를 끄덕였다. “합리적인 수정이었다. 상호 보완이 완료되었다.”</p>
+      <p>이그니스가 두 사람 사이를 빙글 돌며 웃었다. “이야, 우리 팀 드디어 진짜 팀워크가 나오네! 이제 지하 6층도 완전히 끝난 거지?”</p>
+      <p>하지만 유진의 시선은 기뻐하는 동료들 너머, 릴레이 삭제 로그 창 아래쪽에 쌓이고 있는 수상한 붉은 경고줄에 꽂혔다. 관제실 바닥 배수로 틈새에서 희미한 보랏빛 잔광이 안개처럼 피어오르고 있었다. 노드를 5만 번 생성하고 삭제하는 과정에서, 반납된 노드 메모리 조각들이 운영체제 힙으로 제대로 회수되지 못한 채 <strong>좀비 메모리 찌꺼기</strong>로 지하 6층 바닥에 겹겹이 쌓여 가고 있었다. 힙 단편화 지표가 실시간으로 68퍼센트에서 79퍼센트로 치솟았다.</p>
+      <p>“아직 지하 6층이 끝난 게 아니야.” 유진이 경고창을 확대하며 낮게 말했다. “우리가 <code>free()</code>로 버린 노드들을 미궁 메모리 관리자가 매번 새로 할당하고 버리느라 할당 오버헤드와 단편화가 다시 치솟고 있어. 이대로 두면 두 시간 안에 지하 6층 전체가 좀비 노드에 파묻혀 멎어 버려. 버려진 노드들을 재활용하는 <strong>가용 공간 리스트</strong>와 <strong>가비지 컬렉션</strong>으로 동적 메모리 순환 고리까지 닫아야 지하 6층이 진짜로 살아남아.”</p>
+
+      <details class="study-box">
+        <summary>📘 제10화 핵심 정리 노트 — 이중 연결 리스트(DLL) &amp; 원형 헤더 노드</summary>
+        <div class="study-content">
+          <h4>1. 이중 연결 리스트 (Doubly Linked List)</h4>
+          <ul>
+            <li><strong>노드 구조</strong>: <code>[llink(prev) | data | rlink(next)]</code> — 양방향 탐색 가능.</li>
+            <li><strong>삭제 ($O(1)$, 삭제 대상 <code>target</code>만 알면 직전 노드 탐색 불필요!)</strong>:
+              <pre>target.llink.rlink = target.rlink
+target.rlink.llink = target.llink</pre>
+            </li>
+            <li><strong>삽입 ($O(1)$, <code>p</code> 뒤에 <code>x</code> 삽입 — 4단계 순서 주의!)</strong>:
+              <pre>x.llink = p
+x.rlink = p.rlink
+p.rlink.llink = x
+p.rlink = x</pre>
+            </li>
+            <li><strong>트레이드오프</strong>: 포인터 1개 추가 메모리 비용 vs 역방향 탐색·임의 노드 $O(1)$ 삭제(실무 LRU 캐시·덱 구현의 핵심!).</li>
+          </ul>
+          <h4>2. 헤더 노드가 있는 원형 이중 연결 리스트</h4>
+          <ul>
+            <li>빈 상태: <code>HEAD.llink = HEAD</code>, <code>HEAD.rlink = HEAD</code>.</li>
+            <li>모든 노드에 <code>NULL</code> 링크가 존재하지 않으므로, 맨 앞·맨 뒤·빈 리스트 경계 조건 <code>if</code> 분기 없이 삽입·삭제 코드가 완전히 통일됩니다.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 헤더 노드 원형 이중 연결 리스트</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>NULL</code> 체크가 단 한 줄도 필요 없는 헤더 노드 기반 원형 이중 연결 리스트에서 <code>insert_after(p, val)</code>와 <code>delete_node(target)</code>을 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 초기화 시 <code>self.head = DNode(None)</code>을 만들고 <code>head.llink = head.rlink = head</code>로 연결</li>
+              <li>② <code>insert_after(p, val)</code>는 4줄 포인터 연결 순서를 정확히 지킬 것</li>
+              <li>③ <code>delete_node(target)</code>은 <code>target == self.head</code>만 방어하고 2줄로 삭제</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 빈 리스트에 <code>A, B, C</code> 삽입 → 가운데 <code>B</code> 삭제 → 맨 앞 <code>A</code> 삭제 → 맨 뒤 <code>C</code> 삭제 후 <code>head.rlink == head</code>이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class DNode:
+    def __init__(self, data=None):
+        self.data = data; self.llink = self.rlink = self
+def insert_after(p, val):
+    x = DNode(val)
+    x.llink = p; x.rlink = p.rlink
+    p.rlink.llink = x; p.rlink = x
+    return x
+def delete_node(t):
+    t.llink.rlink = t.rlink
+    t.rlink.llink = t.llink</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제10화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.10 하",
+    "stemHtml": "이중 연결 리스트(Doubly Linked List)의 각 노드가 기본적으로 포함하는 세 가지 필드는?",
+    "choices": [
+      "llink, data, rlink",
+      "행 번호(row), 열 번호(col), 값(val)의 3원소 쌍",
+      "배열 인덱스(idx), 해시값(hash), 버킷 크기(size)",
+      "부모 포인터(parent), 높이(height), 차수(degree)"
+    ],
+    "answer": 0,
+    "okMsg": "이중 연결 리스트 노드는 앞(llink/prev)과 뒤(rlink/next) 두 방향의 포인터와 데이터를 가집니다!",
+    "explanationHtml": "양방향 포인터 덕분에 앞뒤 어느 방향으로든 이동할 수 있습니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "이중 연결 리스트에서 삭제할 노드 <code>target</code>의 포인터만 주어졌을 때(직전 노드 탐색 없이) <code>target</code>을 삭제하는 시간 복잡도는?",
+    "choices": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": 0,
+    "okMsg": "target.llink로 직전 노드를 O(1)에 바로 알 수 있으므로, 포인터 2줄만 수정해 O(1)에 삭제합니다!",
+    "explanationHtml": "단순 연결 리스트에서는 <code>target</code>의 직전 노드를 찾느라 <code>O(n)</code>이 걸리지만, 이중 연결 리스트는 <code>O(1)</code>입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "이중 연결 리스트에서 가운데 노드 <code>t</code>를 삭제하기 위한 올바른 포인터 수정 2줄은?",
+    "choices": [
+      "t.llink.rlink = t.rlink; t.rlink.llink = t.llink",
+      "t.llink = t.rlink; t.rlink = t.llink",
+      "t.llink.llink = t.rlink; t.rlink.rlink = t.llink",
+      "t.rlink = NULL; t.llink = NULL"
+    ],
+    "answer": 0,
+    "okMsg": "왼쪽 노드(t.llink)의 rlink를 오른쪽(t.rlink)으로, 오른쪽 노드(t.rlink)의 llink를 왼쪽(t.llink)으로 연결합니다!",
+    "explanationHtml": "양쪽 이웃 노드가 <code>t</code>를 건너뛰고 서로를 직접 가리키게 만들면 <code>t</code>가 깔끔하게 분리됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "헤더 노드(<code>HEAD</code>)가 있는 원형 이중 연결 리스트가 <strong>완전히 비어 있는(Empty)</strong> 상태를 나타내는 조건은?",
+    "choices": [
+      "HEAD.llink == HEAD 이고 HEAD.rlink == HEAD",
+      "HEAD.llink == NULL 이고 HEAD.rlink == NULL",
+      "HEAD == NULL",
+      "HEAD.rlink == 0"
+    ],
+    "answer": 0,
+    "okMsg": "원형 이중 연결 리스트에서는 비어 있을 때 헤더 노드의 양쪽 링크가 모두 자기 자신(HEAD)을 가리킵니다!",
+    "explanationHtml": "덕분에 <code>NULL</code> 링크가 전혀 존재하지 않아 모든 삽입·삭제 코드가 경계 분기 없이 통일됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "단순 연결 리스트 대비 <strong>이중 연결 리스트의 단점(트레이드오프)</strong>으로 가장 알맞은 것은?",
+    "choices": [
+      "역방향 포인터 메모리와 갱신 포인터 수가 늘어난다",
+      "임의의 k번째 노드를 순차 탐색하는 시간이 O(n)에서 O(n²)으로 크게 악화된다",
+      "리스트의 맨 앞과 맨 뒤 노드에 새 원소를 삽입하는 연산이 불가능해진다",
+      "고정 크기 배열처럼 실행 도중 리스트의 전체 크기를 동적으로 늘릴 수 없게 된다"
+    ],
+    "answer": 0,
+    "okMsg": "추가 포인터 1개 공간과 포인터 갱신 횟수 증가가 단점이지만, 페이로드가 크면 메모리 비중은 매우 작습니다!",
+    "explanationHtml": "약간의 추가 메모리로 역방향 순회와 임의 노드 <code>O(1)</code> 삭제라는 강력한 이점을 얻습니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "이중 연결 리스트에서 노드 <code>p</code> 바로 뒤에 새 노드 <code>x</code>를 삽입할 때, 4개의 포인터 연결 문장 중 <strong>반드시 가장 마지막(또는 ②·③ 이후)에 실행되어야 하는</strong> 문장은?",
+    "choices": [
+      "x.llink = p",
+      "x.rlink = p.rlink",
+      "p.rlink.llink = x",
+      "p.rlink = x"
+    ],
+    "answer": 3,
+    "okMsg": "p.rlink = x를 먼저 실행하면 기존 뒷노드(p.rlink)의 주소를 잃어버려 x.rlink와 p.rlink.llink를 연결할 수 없게 됩니다!",
+    "explanationHtml": "반드시 기존 <code>p.rlink</code>를 참조하는 ②, ③번을 먼저 끝낸 뒤 마지막에 <code>p.rlink = x</code>를 실행해야 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "헤더 노드가 있는 <strong>원형 이중 연결 리스트</strong>를 실무에서 선호하는 가장 큰 이유는?",
+    "choices": [
+      "공백·양끝 경계의 NULL 분기가 사라져 코드가 통일된다",
+      "정렬된 데이터에서 이진 탐색(Binary Search)을 O(log n) 시간에 수행할 수 있기 때문이다",
+      "동적 할당된 모든 노드가 배열처럼 물리적 연속 메모리에 자동 정렬되기 때문이다",
+      "노드당 링크 포인터를 단 1개만 사용해도 앞뒤 양방향 이동이 모두 가능하기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "NULL 포인터 자체가 없어지므로 공백·맨 앞·맨 뒤 특수 케이스 분기가 통째로 사라집니다!",
+    "explanationHtml": "리눅스 커널의 <code>list_head</code>도 바로 이 헤더 노드 원형 이중 연결 리스트 패턴을 사용합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 중 <strong>이중 연결 리스트</strong>가 핵심 자료구조로 활용되는 대표적인 실무 응용은?",
+    "choices": [
+      "LRU 캐시 교체 알고리즘과 덱(Deque)",
+      "단순 괄호 짝 유효성 검사기와 후위 수식 계산기",
+      "크기가 고정된 2차원 이미지 픽셀 연속 메모리 버퍼",
+      "재귀 함수 호출 시 복귀 주소를 쌓는 시스템 호출 스택"
+    ],
+    "answer": 0,
+    "okMsg": "LRU 캐시는 해시 테이블 + 이중 연결 리스트를 결합해 최근 사용 노드를 O(1)에 맨 앞으로 옮기고 가장 오래된 노드를 O(1)에 제거합니다!",
+    "explanationHtml": "임의 위치 노드의 <code>O(1)</code> 분리와 맨 앞 이동이 필요한 LRU 캐시에서 이중 연결 리스트는 필수입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "노드당 데이터 크기가 <code>512바이트</code>이고 포인터 크기가 <code>8바이트</code>인 시스템에서, 단순 연결 리스트를 이중 연결 리스트로 변경할 때 노드당 전체 메모리 크기는 몇 바이트에서 몇 바이트로 증가하는가?",
+    "choices": [
+      "520바이트 → 528바이트 (약 1.5% 증가)",
+      "512바이트 → 1024바이트 (100% 증가)",
+      "520바이트 → 1040바이트 (100% 증가)",
+      "516바이트 → 520바이트 (약 0.8% 증가)"
+    ],
+    "answer": 0,
+    "okMsg": "단순: 512 + 8 = 520B, 이중: 512 + 8 + 8 = 528B! 증가폭은 8/520 ≈ 1.54%에 불과합니다!",
+    "explanationHtml": "포인터 자체는 2배(8B→16B)지만 데이터 페이로드가 크면 전체 메모리 오버헤드는 매우 미미합니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "원형 이중 연결 리스트에서 <code>HEAD</code> 바로 앞에 있는 노드(<code>HEAD.llink</code>)와 바로 뒤에 있는 노드(<code>HEAD.rlink</code>)는 각각 리스트의 어느 위치에 해당하는가?",
+    "choices": [
+      "HEAD.llink = 마지막 노드(tail) / HEAD.rlink = 첫 번째 노드(first)",
+      "HEAD.llink = 첫 번째 노드(first) / HEAD.rlink = 마지막 노드(tail)",
+      "HEAD.llink = 정중앙 노드 / HEAD.rlink = NULL",
+      "둘 다 항상 자기 자신(HEAD)만 가리킨다"
+    ],
+    "answer": 0,
+    "okMsg": "고리가 닫혀 있으므로 HEAD의 오른쪽(rlink)이 첫 노드, HEAD의 왼쪽(llink)이 마지막 노드(tail)입니다!",
+    "explanationHtml": "따라서 <code>HEAD</code> 포인터 하나만으로 맨 앞과 맨 뒤 삽입·삭제가 모두 <code>O(1)</code>에 가능합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

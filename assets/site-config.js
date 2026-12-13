@@ -23,12 +23,24 @@ window.SITE_CONFIG = {
       ready: true
     },
     {
+      id: "ds2",
+      course: "자료구조 · 신작",
+      shortCourse: "자료구조(신작 30화)",
+      title: "붕괴 30일 전의 미궁 생태계",
+      episodes: 30,
+      ready: true,
+      relatedId: "ds",
+      relatedLabel: "구작 자료구조 (20화) 보기"
+    },
+    {
       id: "ds",
-      course: "자료구조",
-      shortCourse: "자료구조",
+      course: "자료구조 · 구작",
+      shortCourse: "자료구조(구작 20화)",
       title: "스택과 트리의 미궁",
       episodes: 20,
-      ready: true
+      ready: true,
+      relatedId: "ds2",
+      relatedLabel: "신작 자료구조 (30화) 보기"
     },
     {
       id: "sim2",

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제9화. 끝없는 고리, 요세푸스의 수문 — 붕괴 30일 전의 미궁 생태계</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds2" data-page="ep" data-ep="9">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 동적 연결의 미궁: 연결 리스트 · EP.09</div>
+      <h1>제9화. 끝없는 고리, 요세푸스의 수문</h1>
+      <p class="ep-sub">Ch.09 · 원형 연결 리스트(Circular Linked List) · tail 포인터 $O(1)$ 연산 · 요세푸스 문제</p>
+    </div>
+
+    <article class="story-card">
+      <p>붕괴 23일 전 밤 아홉 시, 지하 6층 환형 수문실. 차가운 물안개가 자욱하게 깔린 거대한 원형 지하 호수를 둘러싸고 일곱 개의 청동 수문이 둥글게 원을 그리며 서 있었다. 1번 수문에서 시작된 마나 수로가 2번, 3번을 거쳐 7번 수문을 통과한 뒤, 끝없이 1번 수문으로 다시 이어지고 있었다. 어둠 속에서 붉은 비상등이 고리를 따라 시계 방향으로 회전할 때마다, 묵직한 철제 빗장이 하나씩 내려앉는 소리가 동굴 전체를 울렸다. 수면 위로 푸른 물보라가 치솟을 때마다 수문 벽면의 압력 게이지가 위험선 위로 훌쩍 뛰어올랐다.</p>
+      <p>“수문 봉쇄 데몬이 폭주하고 있어!” 원소 정령 이그니스가 고리 위를 날아다니며 외쳤다. “1번 수문부터 시계 방향으로 세면서 정확히 <strong>3번째 수문마다</strong> 자동으로 잠가 버리고 있어! 마지막에 딱 하나의 수문만 열려 남을 때까지 계속 도는 구조야. 만약 마지막에 남는 수문이 어딘지 미리 계산해서 거기에 압력 흡수기를 꽂지 못하면, 10만 차 공명파가 지하 7층으로 그대로 쏟아져 내려가!”</p>
+      <p>용족 세라핌이 호수 수면 위로 은빛 망토를 펄럭이며 내려섰다. “고대 미궁의 <strong>요세푸스 순환 봉쇄</strong>군. 끝이 <code>NULL</code>로 끊어지지 않고 마지막 노드가 다시 첫 번째 노드를 가리키는 <strong>원형 연결 리스트</strong> 구조야. 어느 수문에서 출발하든 고리를 따라 모든 수문에 도달할 수 있지.”</p>
+      <p>강유진이 티타늄 왼손으로 허공에 원형 수문 다이어그램을 펼쳤다. “원형 연결 리스트는 단순 연결 리스트에서 딱 하나만 바꾼 구조야. 마지막 노드의 <code>next</code>가 <code>NULL</code> 대신 <strong>첫 번째 노드</strong>를 가리키지. 단, 이 작은 변화 하나가 세 가지 강력한 차이를 만들어 내.”</p>
+      <p>카엘 K-04가 즉시 원형 연결 리스트의 설계 핵심을 짚었다. “첫째, 단순 연결 리스트는 <code>head</code>를 잡지만, 원형 연결 리스트에서는 <strong>마지막 노드 포인터 <code>tail</code></strong>을 잡는 것이 압도적으로 유리하다.”</p>
+      <p>이그니스가 고개를 갸웃했다. “어? 왜 맨 앞 <code>head</code>가 아니라 맨 뒤 <code>tail</code>을 잡아?”</p>
+      <p>유진이 고리의 7번 노드에 <code>tail</code> 표시를 찍으며 답했다. “<code>tail</code> 하나만 알고 있으면 <strong>맨 앞 노드는 <code>tail.next</code>로 $O(1)$에 바로 잡히고</strong>, <strong>맨 뒤 노드는 <code>tail</code> 자체로 $O(1)$에 바로 잡히거든</strong>. 그래서 포인터 딱 하나만으로 맨 앞 삽입도 $O(1)$, 맨 뒤 삽입도 $O(1)$에 끝나.”</p>
+      <p>유진이 두 연산의 포인터 순서를 홀로그램에 띄워 보였다. “맨 앞 삽입은 <code>new_node.next = tail.next; tail.next = new_node</code> 두 줄이면 끝. 맨 뒤 삽입은 거기에 딱 한 줄 <code>tail = new_node</code>만 추가하면 끝이야. 단순 연결 리스트에서 <code>head</code>만 잡고 있을 때 맨 뒤 삽입에 $O(n)$이 걸리던 문제가 포인터 하나로 해결되지.”</p>
+      <p>“게다가 두 개의 원형 연결 리스트 $A$와 $B$를 하나로 합치는 <strong>리스트 연결</strong>도 $O(1)$이야!” 슬라임 연구원 젤라가 메모장을 흔들며 거들었다. “단순 연결 리스트 두 개를 이으려면 $A$의 끝을 찾느라 $O(n)$ 동안 걸어가야 하잖아? 그런데 <code>tailA</code>와 <code>tailB</code>를 아는 두 원형 리스트는 <code>temp = tailA.next; tailA.next = tailB.next; tailB.next = temp</code> — 고리 두 군데만 톡 끊어서 교차로 이어 붙이면 노드 수가 100만 개여도 <strong>$O(1)$ 상수 시간</strong>에 한 덩어리로 합쳐져!”</p>
+      <p>세라핌이 날카롭게 한 가지 주의사항을 짚었다. “단, 원형 연결 리스트를 순회할 때는 <code>while cur != NULL</code>이라고 쓰면 어떻게 되지? 끝이 없으니 <strong>무한 루프</strong>에 빠져 영원히 갇혀 버려. 반드시 시작 노드로 다시 돌아왔는지 검사하는 <code>do-while</code> 구조나 <code>cur == start</code> 종료 조건을 걸어야 한다.”</p>
+      <p>“정확해.” 유진이 시계를 확인했다. 첫 번째 수문 봉쇄까지 남은 시간 90초. 호수 수면 아래에서 묵직한 기계 톱니가 맞물리는 소리가 울리기 시작했다. “자, 이제 일곱 개 수문에서 $k = 3$번째마다 닫히는 <strong>요세푸스 문제</strong>를 원형 연결 리스트로 즉시 시뮬레이션한다. <code>1 → 2 → 3 → 4 → 5 → 6 → 7 → 1</code>로 이어진 고리에서 1번부터 세어 보자.”</p>
+      <p>카엘이 홀로그램 고리 위에서 노드를 하나씩 제거하며 숫자를 읊었다. 제거된 수문 번호가 붉게 꺼질 때마다 고리의 화살표가 즉시 다음 노드로 건너뛰어 이어졌다.<br>1회전: 1, 2, <strong>3번 봉쇄!</strong> — 남은 고리: 4 → 5 → 6 → 7 → 1 → 2<br>2회전: 4, 5, <strong>6번 봉쇄!</strong> — 남은 고리: 7 → 1 → 2 → 4 → 5<br>3회전: 7, 1, <strong>2번 봉쇄!</strong> — 남은 고리: 4 → 5 → 7 → 1<br>4회전: 4, 5, <strong>7번 봉쇄!</strong> — 남은 고리: 1 → 4 → 5<br>5회전: 1, 4, <strong>5번 봉쇄!</strong> — 남은 고리: 1 → 4<br>6회전: 1, 4, <strong>1번 봉쇄!</strong></p>
+      <p>“최후에 살아남는 수문은 정확히 <strong>4번 수문</strong>이다!” 카엘이 선언했다. 제거 순서는 <code>3, 6, 2, 7, 5, 1</code>, 최후 생존 노드는 <code>4</code>! 7번 다음이 1번으로 끊김 없이 이어지는 원형 구조 덕분에, 노드 수가 줄어들수록 고리가 좁혀지며 정확히 4번 노드가 자기 자신을 가리키는 상태로 남았다.</p>
+      <p>유진이 망설이지 않고 묵직한 압력 흡수기를 둘러메고 4번 수문으로 달려갔다. 물안개로 미끄러운 석조 난간 위를 발끝으로 차고 나가는 사이, 3번 수문의 붉은 비상등이 맹렬히 점멸하기 시작했다. 세라핌이 은빛 날개를 펼쳐 수면 위를 가로지르며 유진보다 반 박자 먼저 4번 수문 제어반에 도착해 덮개를 열어젖혔다. 유진이 뛰어오르며 흡수기 커넥터를 정확히 꽂아 넣고 티타늄 왼손으로 잠금 레버를 꺾은 순간, 3번을 시작으로 6번, 2번, 7번, 5번, 1번 청동 수문이 천둥 같은 굉음을 내며 차례로 닫혔다. 빠져나갈 곳을 잃은 지하 호수의 모든 수압과 10만 차 공명파의 잔여 에너지가 유일하게 열린 4번 수문으로 한꺼번에 몰려들었다. 수문 기둥이 부서질 듯 흔들렸지만, 유진과 세라핌이 설치한 흡수기가 그 충격을 완벽하게 집어삼키며 눈부신 푸른 빛을 뿜었다.</p>
+      <p>격렬한 진동이 잦아들자, 수문실에 다시 고요가 찾아왔다. 호수 수면 위로 잔물결만 고르게 퍼져 나갔고, 천장 비상등도 천천히 꺼졌다. 세라핌이 4번 수문 난간에 기대어 숨을 고르며 유진을 바라보았다. “예측 오차 0. 이번엔 진짜로 아슬아슬했어. 솔직히 말해 봐, 강유진. 아까 4번 수문으로 뛸 때 내 눈빛 보자마자 바로 흡수기 던져 준 거—전에도 나랑 호흡 맞춰 본 적 있나?”</p>
+      <p>유진이 티타늄 왼손의 먼지를 털어 내며 짧게 답했다. “네가 4번 수문으로 먼저 뛸 거라는 걸 알았을 뿐이야. 넌 원칙주의자니까 가장 확실한 자리를 비워 두지 않거든.”</p>
+      <p>세라핌이 눈을 가늘게 뜨며 유진을 한참 쳐다보다가 피식 웃었다. 물방울이 맺힌 은빛 머리카락을 귀 뒤로 넘기며 낮게 중얼거렸다. “점점 더 수상한 사이보그네. 좋아, 언제까지 그 비밀을 숨기고 버티나 내가 끝까지 두 눈으로 지켜보지.”</p>
+      <p>바로 그때, 4번 수문 안쪽 통로를 점검하던 카엘과 세라핌 사이에 날카로운 의견 충돌이 터졌다. 수문실 너머 지하 6층 심부 관제 회랑은 앞뒤 양방향으로 수시로 역추적하며 노드를 삭제해야 하는 구역이었다.</p>
+      <p>카엘이 단호하게 말했다. “메모리 절약을 위해 지금의 단방향 원형 리스트를 유지해야 한다. 노드마다 역방향 포인터를 하나 더 달면 포인터 메모리가 두 배로 늘어난다.”</p>
+      <p>세라핌이 즉각 반박했다. “말도 안 되는 소리! 심부 회랑에서는 직전 노드로 되돌아가 삭제해야 하는 비상 상황이 초당 수천 번 일어나. 단방향 리스트로 직전 노드를 찾으려면 매번 고리 전체를 한 바퀴 돌아 $O(n)$이 걸리는데, 그 사이에 수맥이 터지면 메모리 아낀 게 무슨 소용이야!”</p>
+      <p>카엘의 광학 렌즈가 차갑게 수축했다. “하드웨어 여유 메모리는 유한하다. 검증되지 않은 포인터 증설은 오히려 전체 대역폭을 잠식한다.” 두 사람 사이로 싸늘한 기류가 흘렀고, 이그니스가 난감한 표정으로 유진의 소매를 슬쩍 잡아당겼다.</p>
+      <p>두 사람의 대립이 팽팽해지자, 허공에서 고대 기록서 <strong>코덱스</strong>가 천천히 펼쳐지며 두 사람 사이에 내려앉았다. 낡은 양피지 위로 은빛 숫자들이 일렬로 떠올랐다. “둘 다 반쪽만 보고 있다. 메모리 한 칸의 비용과 역방향 $O(1)$ 삭제의 가치—그 트레이드오프를 숫자로 겨뤄 보아야 결론이 난다. 지하 6층 심부 회랑의 정답은 앞뒤 양쪽을 모두 잇는 <strong>이중 연결 리스트</strong>다. 내일 아침, 정확한 바이트 계산표로 승부를 가리지.”</p>
+
+      <details class="study-box">
+        <summary>📘 제9화 핵심 정리 노트 — 원형 연결 리스트 &amp; 요세푸스 문제</summary>
+        <div class="study-content">
+          <h4>1. 원형 연결 리스트(Circular Linked List)의 핵심 특성</h4>
+          <ul>
+            <li><strong>구조</strong>: 마지막 노드의 <code>next</code>가 <code>NULL</code>이 아닌 <strong>첫 번째 노드</strong>를 가리키는 고리 구조.</li>
+            <li><strong><code>tail</code> 포인터 유지의 위력</strong>: <code>tail</code> 하나만으로 맨 앞(<code>tail.next</code>)과 맨 뒤(<code>tail</code>) 모두 $O(1)$ 접근 가능!
+              <ul>
+                <li>맨 앞 삽입: $O(1)$ / 맨 뒤 삽입: $O(1)$ / 맨 앞 삭제: $O(1)$</li>
+                <li><strong>두 원형 리스트 연결(Concatenate)</strong>: 두 <code>tail.next</code>를 서로 교환해 <strong>$O(1)$</strong>에 결합!</li>
+              </ul>
+            </li>
+            <li><strong>순회 주의</strong>: <code>NULL</code>이 없으므로 반드시 <code>cur == start</code> 종료 조건을 체크해야 무한 루프를 방지할 수 있음.</li>
+          </ul>
+          <h4>2. 요세푸스 문제 (Josephus Problem)</h4>
+          <ul>
+            <li>$N$명이 원형으로 둘러앉아 매 $k$번째 사람을 제거할 때의 제거 순서와 최후 생존자 찾기.</li>
+            <li>원형 연결 리스트에서 직전 노드 <code>prev</code>를 $k-1$칸 전진시킨 뒤 <code>prev.next = prev.next.next</code>로 삭제를 반복 ($O(Nk)$).</li>
+            <li>예: $N = 7, k = 3$ → 제거 순서 <code>3, 6, 2, 7, 5, 1</code>, 최후 생존자 <strong><code>4</code></strong>.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 원형 연결 리스트로 요세푸스 문제 풀기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>1..N</code>번 노드로 원형 연결 리스트를 만든 뒤, 매 <code>k</code>번째 노드를 제거해 제거 순서 리스트와 마지막 생존자 번호를 반환하는 <code>josephus(N, k)</code>를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>1 → 2 → ... → N → 1</code> 원형 연결 리스트 생성 (<code>prev</code>를 <code>N</code>번 노드에 위치)</li>
+              <li>② 노드가 1개 남을 때까지 <code>prev</code>를 <code>k - 1</code>번 전진시킨 뒤 <code>prev.next</code> 제거</li>
+              <li>③ 제거 순서와 마지막 남은 1개 노드 값 반환</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>josephus(7, 3)</code>의 제거 순서가 <code>[3, 6, 2, 7, 5, 1]</code>이고 생존자가 <code>4</code>이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class Node:
+    def __init__(self, v): self.v, self.next = v, None
+def josephus(N, k):
+    nodes = [Node(i) for i in range(1, N + 1)]
+    for i in range(N): nodes[i].next = nodes[(i + 1) % N]
+    prev, order = nodes[-1], []
+    while prev.next != prev:
+        for _ in range(k - 1): prev = prev.next
+        order.append(prev.next.v)
+        prev.next = prev.next.next
+    return order, prev.v</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제9화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.09 하",
+    "stemHtml": "원형 연결 리스트(Circular Linked List)가 일반 단순 연결 리스트와 다른 가장 핵심적인 구조적 특징은?",
+    "choices": [
+      "마지막 노드의 next가 첫 노드를 가리킨다",
+      "모든 노드가 반드시 물리적 메모리 연속 주소에 나란히 배치된다",
+      "노드 안에 데이터 필드가 없고 오직 링크 필드만 존재한다",
+      "삽입과 삭제 연산이 오직 리스트의 정중앙 노드에서만 허용된다"
+    ],
+    "answer": 0,
+    "okMsg": "마지막 노드의 next가 첫 번째 노드로 이어져 끝이 없는 고리를 이루는 것이 원형 연결 리스트입니다!",
+    "explanationHtml": "<code>NULL</code> 종단이 없으므로 어느 노드에서 시작해도 고리를 따라 모든 노드를 방문할 수 있습니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "원형 연결 리스트에서 <code>head</code> 대신 <strong>마지막 노드 포인터 <code>tail</code></strong>을 유지할 때 얻을 수 있는 가장 큰 장점은?",
+    "choices": [
+      "맨 앞(tail.next)과 맨 뒤(tail) 모두 O(1)에 접근·삽입한다",
+      "임의의 k번째 노드를 인덱스로 탐색하는 시간이 O(n)에서 O(1)로 빨라진다",
+      "각 노드가 저장해야 하는 링크 포인터 필드를 아예 없앨 수 있다",
+      "리스트 전체를 순회할 때 별도의 종료 조건을 검사할 필요가 없어진다"
+    ],
+    "answer": 0,
+    "okMsg": "tail 하나만 있으면 tail.next가 곧 head이므로 맨 앞 삽입과 맨 뒤 삽입 모두 O(1)에 가능합니다!",
+    "explanationHtml": "<code>tail</code> 기반 원형 연결 리스트는 단일 포인터로 큐의 <code>enqueue/dequeue</code>를 모두 <code>O(1)</code>에 구현할 수 있습니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "원형 연결 리스트를 순회할 때 <code>while (cur != NULL)</code> 조건을 그대로 사용하면 발생하는 치명적 버그는?",
+    "choices": [
+      "NULL이 없어 무한 루프에 빠진다",
+      "첫 번째 노드 하나만 읽고 곧바로 반복문이 정상 종료된다",
+      "고리의 마지막 노드가 메모리에서 자동으로 해제되어 삭제된다",
+      "포인터의 메모리 주소값이 오버플로로 인해 음수로 바뀐다"
+    ],
+    "answer": 0,
+    "okMsg": "원형 연결 리스트에는 NULL이 없으므로 반드시 시작 노드로 돌아왔는지(cur == start) 검사해야 합니다!",
+    "explanationHtml": "종료 조건을 잘못 걸면 영원히 고리를 맴도는 무한 루프가 발생합니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<code>tailA</code>와 <code>tailB</code> 포인터를 각각 가진 두 개의 원형 연결 리스트 A(길이 m)와 B(길이 n)를 하나의 원형 리스트로 <strong>연결(Concatenate)</strong>하는 시간 복잡도는?",
+    "choices": [
+      "O(1)",
+      "O(m)",
+      "O(m + n)",
+      "O(m × n)"
+    ],
+    "answer": 0,
+    "okMsg": "tailA.next와 tailB.next 두 포인터만 서로 맞바꾸면 리스트 길이와 무관하게 O(1)에 합쳐집니다!",
+    "explanationHtml": "단순 연결 리스트는 A의 끝을 찾느라 <code>O(m)</code>이 걸리지만, <code>tail</code>을 아는 원형 리스트는 <code>O(1)</code>입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "원형 연결 리스트가 실무·운영체제에서 가장 대표적으로 활용되는 사례는?",
+    "choices": [
+      "라운드 로빈 CPU 스케줄링 및 순환 재생 목록",
+      "중첩된 괄호 짝 검사 및 재귀 함수의 시스템 호출 스택",
+      "정렬된 배열에서의 이진 탐색 기반 O(log n) 고속 검색",
+      "2차원 희소행렬의 행우선 메모리 주소 계산과 빠른 전치"
+    ],
+    "answer": 0,
+    "okMsg": "여러 프로세스에 돌아가며 공평하게 CPU 시간을 배분하는 라운드 로빈 스케줄링이 원형 연결 리스트의 대표 응용입니다!",
+    "explanationHtml": "끝에서 다시 처음으로 자연스럽게 돌아가야 하는 순환 구조에 원형 연결 리스트가 최적화되어 있습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>N = 7</code>개의 노드가 원형으로 놓여 있고 1번부터 시계 방향으로 세어 매 <code>k = 3</code>번째 노드를 제거하는 <strong>요세푸스 문제</strong>에서, 최후에 남는 1개의 노드 번호는?",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "7"
+    ],
+    "answer": 2,
+    "okMsg": "제거 순서 3 → 6 → 2 → 7 → 5 → 1, 최후 생존 노드는 4번입니다!",
+    "explanationHtml": "고리를 따라 3번째마다 제거하면 <code>3, 6, 2, 7, 5, 1</code> 순으로 빠지고 <code>4</code>가 마지막에 남습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>tail</code> 포인터를 유지하는 비어 있지 않은 원형 연결 리스트의 <strong>맨 뒤</strong>에 새 노드 <code>node</code>를 삽입하는 올바른 코드 순서는?",
+    "choices": [
+      "node.next = tail.next; tail.next = node; tail = node",
+      "tail = node; node.next = tail.next; tail.next = node",
+      "tail.next = node; node.next = NULL; tail = node",
+      "node.next = tail; tail = node"
+    ],
+    "answer": 0,
+    "okMsg": "먼저 node.next가 첫 노드(tail.next)를 가리키고, 기존 tail.next가 node를 가리킨 뒤, tail을 node로 옮겨야 합니다!",
+    "explanationHtml": "마지막에 <code>tail = node</code>를 생략하면 맨 뒤 삽입이 아니라 맨 앞 삽입이 됩니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<code>N = 5</code>, <code>k = 2</code>인 요세푸스 문제(1번부터 시작해 매 2번째 제거)에서 <strong>세 번째로 제거되는 노드</strong>와 <strong>최후 생존자</strong>는?",
+    "choices": [
+      "세 번째 제거: 1 / 최후 생존자: 3",
+      "세 번째 제거: 5 / 최후 생존자: 1",
+      "세 번째 제거: 4 / 최후 생존자: 5",
+      "세 번째 제거: 2 / 최후 생존자: 4"
+    ],
+    "answer": 0,
+    "okMsg": "제거 순서: 2 → 4 → 1 → 5, 최후 생존자는 3번입니다!",
+    "explanationHtml": "<code>[1,2,3,4,5]</code>에서 2 제거 → 4 제거 → 1 제거(세 번째) → 5 제거 → <code>3</code> 생존!"
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "원형 연결 리스트에 원소가 <strong>딱 1개</strong> 남아 있을 때, 그 유일한 노드 <code>p</code>의 특징으로 올바른 것은?",
+    "choices": [
+      "p.next == p",
+      "p.next == NULL (리스트 종단 표시)",
+      "tail == NULL (비어 있는 상태 표시)",
+      "p.next == p.data (데이터와 주소 일치)"
+    ],
+    "answer": 0,
+    "okMsg": "유일한 1개 노드는 첫 번째이자 마지막 노드이므로 p.next == p로 자기 자신을 가리킵니다!",
+    "explanationHtml": "요세푸스 시뮬레이션에서도 <code>while prev.next != prev:</code>를 종료 조건으로 쓰면 원소가 1개 남을 때 정확히 멈춥니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<code>tail</code> 포인터를 유지하는 단방향 원형 연결 리스트에서 <strong>여전히 <code>O(n)</code> 시간이 걸리는 연산</strong>은?",
+    "choices": [
+      "맨 앞(head) 삽입",
+      "맨 뒤(tail) 삽입",
+      "맨 앞(head) 삭제",
+      "맨 뒤(tail) 삭제"
+    ],
+    "answer": 3,
+    "okMsg": "맨 뒤(tail) 노드를 삭제하려면 tail의 직전 노드를 찾아야 하는데, 단방향 고리에서는 한 바퀴 돌아야 하므로 O(n)이 걸립니다!",
+    "explanationHtml": "양방향 이동과 임의 노드 <code>O(1)</code> 삭제가 필요할 때 다음 화의 이중 연결 리스트(DLL)를 도입합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

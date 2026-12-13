@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제14화. 스택 없는 실타래, 스레드 이진 트리 — 붕괴 30일 전의 미궁 생태계</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds2" data-page="ep" data-ep="14">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 계층의 숲과 우선순위: 트리와 힙 · EP.14</div>
+      <h1>제14화. 스택 없는 실타래, 스레드 이진 트리</h1>
+      <p class="ep-sub">Ch.14 · 스레드 이진 트리(Threaded Binary Tree) · NULL 링크 재활용 · 스택 없는 $O(1)$ 공간 중위 순회</p>
+    </div>
+
+    <article class="story-card">
+      <p>붕괴 18일 전 오전 열 시, 지하 7층 말단 센서 회랑. 발광 결정수의 가장 바깥쪽 잔가지마다 손톱만 한 구형 엣지 센서 수천 개가 반딧불이처럼 주렁주렁 매달려 있었다. 회랑을 가득 채운 센서들의 LED는 일제히 주황색 경고등을 깜박이며 날카로운 비프음을 쏟아 내고 있었다. 내장 RAM이 고작 4킬로바이트뿐인 이 초소형 장치들은 트리가 조금만 깊어져도 중위 순회를 위한 재귀 호출 스택을 올리지 못한 채 스택 오버플로를 일으키며 그대로 뻗어 버렸다. 얇은 구리 기판 위로 희미한 열기가 피어오르고 있었다.</p>
+      <p>원소 정령 이그니스가 작은 센서 하나를 손바닥 위에 띄우며 투덜거렸다. 센서 표면의 붉은 메모리 게이지가 99퍼센트에서 바들바들 떨고 있었다. “아니, 스택도 못 쓰고 재귀도 못 쓰면 왼쪽 자식으로 내려갔다가 부모 노드로 도대체 어떻게 다시 올라와? 트리의 포인터는 위에서 아래로 내려가는 화살표만 있고, 아래에서 위로 되돌아 올라가는 화살표는 없잖아!”</p>
+      <p>고대 기록서 <strong>코덱스</strong>가 공중에서 은빛 실타래 문양이 그려진 페이지를 펼쳤다. 책장 사이로 미세한 황금빛 먼지가 흩어지며 허공에 기하학 도식을 그려 냈다. “바로 거기에 고대 설계자들의 발상 전환이 숨어 있다. 노드 $n$개짜리 이진 트리에는 전체 $2n$개의 링크 중 실제 부모-자식 간선으로 쓰이는 $n - 1$개를 뺀 나머지 <strong>$n + 1$개의 <code>NULL</code> 링크</strong>가 아무 일도 하지 않고 버려져 있다. 전체 링크의 절반 이상이 텅 빈 채 메모리만 차지하고 있는 셈이지. 예를 들어 노드가 20개뿐인 트리에서도 빈 링크가 무려 21개나 놀고 있다.”</p>
+      <p>강유진이 홀로그램 속 이진 트리의 모든 <code>NULL</code> 포인터를 노란색 점선 실로 바꾸어 띄웠다. “그 놀고 있는 <code>NULL</code> 링크들에 ‘중위 순회에서 내 바로 앞 노드’와 ‘내 바로 다음 노드’의 주소를 실처럼 꿰어 두는 거야. 이게 바로 <strong>스레드 이진 트리</strong>, 영어로 <em>Threaded Binary Tree</em>지.”</p>
+      <p>유진이 규칙을 또렷하게 정리했다. “중위 순회 순서가 <code>D → B → E → A → C</code>인 트리를 보자. 단말 노드 <code>D</code>의 오른쪽 링크는 원래 <code>NULL</code>이야. 거기에 <code>D</code>의 <strong>중위 후속자</strong>인 <code>B</code>의 주소를 점선 실로 꿰어 둬. 마찬가지로 <code>E</code>의 왼쪽 빈 링크에는 <strong>중위 선행자</strong>인 <code>B</code>를, 오른쪽 빈 링크에는 중위 후속자인 <code>A</code>를 꿰어 두는 거야.”</p>
+      <p>용족 세라핌이 팔짱을 낀 채 즉각 핵심 의문을 던졌다. “잠깐, 강유진. 그렇게 빈 링크를 실로 채워 놓으면, 나중에 코드를 돌릴 때 <code>node.right</code>가 진짜 오른쪽 <strong>자식 노드</strong>를 가리키는 건지, 아니면 중위 후속자로 올라가는 <strong>스레드 실</strong>인지 컴퓨터가 어떻게 구별하지? 잘못 따라가면 영원히 트리 안을 맴도는 무한 루프에 빠질 텐데.”</p>
+      <p>“정확한 지적이야.” 카엘 K-04가 즉시 노드 구조체 정의를 띄웠다. “그래서 스레드 이진 트리의 각 노드는 기존 3개 필드 외에 딱 1비트짜리 불리언 태그 두 개—<strong><code>left_thread</code></strong>와 <strong><code>right_thread</code></strong>를 추가로 가진다. 각 노드는 <code>[left_thread | left | data | right | right_thread]</code> 다섯 칸 구조다.”</p>
+      <p>카엘이 두 플래그의 의미를 명쾌하게 짚었다. “<code>right_thread == True</code>이면 <code>right</code> 포인터는 <strong>중위 후속자를 가리키는 스레드</strong>다. 반대로 <code>right_thread == False</code>이면 <code>right</code> 포인터는 평범한 <strong>오른쪽 자식 노드</strong>다. <code>left_thread</code>도 완전히 똑같이 <code>True</code>면 중위 선행자 스레드, <code>False</code>면 왼쪽 자식을 뜻한다.”</p>
+      <p>슬라임 연구원 젤라가 메모장을 펼치며 눈을 반짝였다. “와! 그럼 이제 스택 없이 임의의 노드 <code>p</code>에서 <strong>중위 후속자 <code>insucc(p)</code></strong>를 찾는 알고리즘이 엄청 단순해지겠는데요?”</p>
+      <p>“딱 두 갈래뿐이야.” 유진이 홀로그램 위에서 <code>insucc(p)</code>의 움직임을 빛줄기로 추적해 보였다.</p>
+      <p>“경우 1: <strong><code>p.right_thread == True</code></strong>인 경우. <code>p.right</code>가 이미 중위 후속자를 직접 가리키는 스레드 실이니까, 고민할 필요 없이 <strong><code>return p.right</code></strong> 한 번에 <strong>$O(1)$</strong>로 즉시 점프해!”</p>
+      <p>“경우 2: <strong><code>p.right_thread == False</code></strong>인 경우. <code>p</code>에게 진짜 오른쪽 서브트리가 있다는 뜻이야. 중위 순회 L-V-R에서 루트 <code>p</code>를 방문한 바로 다음 차례는 ‘오른쪽 서브트리에서 가장 왼쪽 끝에 있는 노드’지! 그러니까 <code>temp = p.right</code>로 오른쪽 자식에 한 칸 내려간 뒤, <strong><code>while not temp.left_thread: temp = temp.left</code></strong>로 왼쪽 자식 링크가 진짜 자식인 동안 끝까지 왼쪽으로 내려가면 바로 그 노드가 중위 후속자야.”</p>
+      <p>이그니스가 직접 손가락으로 <code>D → B → E → A → C</code>를 따라가 보았다. “<code>D</code>에서 <code>right_thread == True</code>니까 실 타고 <code>B</code>로 점프! <code>B</code>는 <code>right_thread == False</code>로 진짜 오른쪽 자식 <code>E</code>가 있으니까 오른쪽 내려가서 <code>E</code>! <code>E</code>는 <code>right_thread == True</code>니까 실 타고 루트 <code>A</code>로 직행! <code>A</code>는 오른쪽 자식 <code>C</code>로 내려가서 완료! 진짜 스택이 0바이트인데도 한 번도 안 막히고 쭉 흘러가네!”</p>
+      <p>세라핌이 마지막 경계 조건 하나를 날카롭게 짚었다. “잠깐. 중위 순회의 <strong>맨 첫 번째 노드 <code>D</code>의 왼쪽 스레드</strong>와, <strong>맨 마지막 노드 <code>C</code>의 오른쪽 스레드</strong>는 선행자도 후속자도 없잖아. 거기는 그냥 <code>NULL</code>로 남겨 두나?”</p>
+      <p>“원형 이중 연결 리스트에서 썼던 똑같은 해법—<strong>헤더 노드</strong>를 하나 세워 두면 훨씬 깔끔해져.” 유진이 트리 맨 위에 <code>HEAD</code> 노드를 하나 띄웠다. “헤더 노드의 왼쪽 자식이 실제 트리의 루트 <code>A</code>를 가리키고, 헤더의 오른쪽 링크는 자기 자신 <code>HEAD</code>를 가리키지. 그리고 맨 첫 노드 <code>D</code>의 왼쪽 스레드와 맨 끝 노드 <code>C</code>의 오른쪽 스레드가 모두 이 <code>HEAD</code>를 가리키게 묶어 두는 거야. 그러면 <code>cur = insucc(HEAD)</code>부터 시작해 <code>insucc(p)</code>를 반복하다가 다시 <code>HEAD</code>로 돌아오는 순간이 정확히 순회 종료 지점이 돼. <code>NULL</code> 예외 분기가 단 한 줄도 필요 없지.”</p>
+      <p>젤라가 고개를 끄덕이다가 갑자기 눈을 동그랗게 떴다. “그런데 리드님, 좋은 점만 있는 건 아니죠? 만약 순회 도중에 새로운 말단 센서 <code>r</code>을 기존 노드 <code>s</code>의 오른쪽 자식으로 끼워 넣으려면, 스레드 실도 전부 다시 묶어 줘야 하는 거 아니에요?”</p>
+      <p>“정확한 트레이드오프를 짚었어, 젤라.” 유진이 홀로그램 속 <code>s</code>의 오른쪽에 새 노드 <code>r</code>을 천천히 삽입해 보였다. “노드 <code>s</code>의 기존 오른쪽 서브트리를 <code>r</code>의 오른쪽 자식으로 넘겨줄 때, <code>r</code>의 링크와 플래그만 고치고 끝나면 안 돼. 만약 기존 <code>s</code>의 오른쪽 서브트리가 비어 있지 않았다면, 그 서브트리에서 가장 왼쪽 끝에 있던 노드—즉 <code>r</code>의 중위 후속자 <code>insucc(r)</code>—의 왼쪽 스레드가 예전에는 <code>s</code>를 가리키고 있었거든. 이제 그 앞자리에 <code>r</code>이 끼어들었으니 <code>insucc(r).left = r</code>로 스레드까지 반드시 갱신해 줘야 역방향 순회가 깨지지 않아.”</p>
+      <p>카엘이 보충했다. “따라서 스레드 이진 트리는 구조 변경이 잦은 동적 트리보다는, 한 번 트리를 세워 둔 뒤 제한된 메모리로 중위 순회를 수만 번씩 반복하는 지금 같은 엣지 센서 환경에서 가장 빛을 발한다.”</p>
+      <p>카엘이 4킬로바이트 초소형 말단 센서 수천 개에 스레드 이진 트리 순회 펌웨어를 배포했다. 재귀 스택 사용량이 1.8킬로바이트에서 <strong>0바이트—$O(1)$ 보조 공간</strong>으로 뚝 떨어졌고, 회랑을 메우던 날카로운 비프음이 거짓말처럼 멎었다. 주황빛으로 떨던 수천 개의 말단 센서 LED가 물결처럼 파도를 타며 일제히 차분한 푸른 정상광으로 바뀌었다. 전체 순회 시간 역시 모든 간선과 스레드를 정확히 상수 번만 밟아 <strong>$O(n)$</strong>을 완벽히 유지했다.</p>
+      <p>세라핌이 푸르게 빛나는 센서 잔가지를 바라보며 나지막이 말했다. 회랑 가득 은은한 청색 빛이 퍼져 나갔고, 방금 전까지 손끝을 찌르던 구리 기판의 과열도 서서히 식어 갔다. “버려져 있던 절반의 빈 링크를 실로 꿰어 스택을 없애 버렸군. 생태계에서 낭비되는 틈새가 하나도 없게 만드는 설계… 점점 마음에 들기 시작했어.”</p>
+      <p>유진이 티타늄 왼손을 내리며 짧게 답했다. “마음에 들기엔 아직 일러. 지하 7층 중앙 분배소에서 긴급 우선순위가 가장 높은 경보 노드부터 매 밀리초마다 꺼내야 하는 <strong>우선순위 큐</strong>가 지금 선형 탐색으로 뻗기 직전이야. 이미 경보 대기열이 수십만 건씩 밀려들고 있거든. 이제 완전 이진 트리 위에 우선순위의 피라미드를 세울 차례—<strong>힙</strong>이다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제14화 핵심 정리 노트 — 스레드 이진 트리(Threaded Binary Tree)</summary>
+        <div class="study-content">
+          <h4>1. 도입 배경과 구조</h4>
+          <ul>
+            <li>노드 $n$개인 이진 트리에는 $n + 1$개의 빈 <code>NULL</code> 링크가 낭비됩니다.</li>
+            <li>빈 왼쪽 링크 → <strong>중위 선행자(Inorder Predecessor)</strong>, 빈 오른쪽 링크 → <strong>중위 후속자(Inorder Successor)</strong>로 연결해 <strong>스택·재귀 없이 $O(1)$ 보조 공간</strong>으로 중위 순회를 수행합니다.</li>
+            <li>노드 구성: <code>[left_thread | left | data | right | right_thread]</code> (<code>True</code> = 스레드, <code>False</code> = 실제 자식).</li>
+          </ul>
+          <h4>2. 중위 후속자 탐색 <code>insucc(p)</code> 알고리즘</h4>
+          <ul>
+            <li>① <code>temp = p.right</code></li>
+            <li>② 만약 <code>p.right_thread == False</code>(실제 오른쪽 자식 존재)라면: <code>while not temp.left_thread: temp = temp.left</code></li>
+            <li>③ <code>return temp</code> (헤더 노드에 도달하면 순회 종료, 전체 시간 복잡도 <strong>$O(n)$</strong>, 보조 공간 <strong>$O(1)$</strong>)</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 스레드 이진 트리 <code>insucc(p)</code> &amp; 스택 없는 중위 순회</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>ThNode(data, left, right, l_th, r_th)</code>로 <code>D-B-E-A-C</code> 스레드 트리를 구성하고, 재귀와 스택을 일절 쓰지 않고 <code>insucc(p)</code> 반복문만으로 중위 순회 리스트를 반환해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 헤더 노드 <code>HEAD</code>를 두고 <code>D.left = HEAD</code>, <code>C.right = HEAD</code>로 스레드 연결</li>
+              <li>② <code>insucc(p)</code> 함수를 정확히 4줄 이내로 구현</li>
+              <li>③ <code>cur = insucc(HEAD)</code>부터 시작해 <code>cur == HEAD</code>가 될 때까지 방문</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 스택/재귀 없이 출력 결과가 정확히 <code>['D', 'B', 'E', 'A', 'C']</code>이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def insucc(p):
+    t = p.right
+    if not p.r_th:
+        while not t.l_th:
+            t = t.left
+    return t</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제14화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.14 하",
+    "stemHtml": "스레드 이진 트리(Threaded Binary Tree)를 도입하는 가장 핵심적인 목적은?",
+    "choices": [
+      "빈 NULL 링크를 재활용해 스택·재귀 없이 O(1) 공간으로 중위 순회하기 위해",
+      "모든 노드의 차수를 3 이상으로 확장해 트리의 높이를 항상 1 이하로 압축하기 위해",
+      "배열 인덱스 대신 연결 리스트만으로 해시 충돌을 상수 시간에 완전히 제거하기 위해",
+      "전위·중위·후위·레벨 순회 네 가지를 동시에 O(log n) 시간에 수행하기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "n + 1개의 빈 NULL 링크에 중위 선행자·후속자 주소를 꿰어 스택 없이 중위 순회를 수행합니다!",
+    "explanationHtml": "메모리가 극도로 제한된 환경에서 재귀 스택(<code>O(h)</code>) 없이 <code>O(1)</code> 보조 공간으로 순회할 수 있습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "스레드 이진 트리의 각 노드에 <code>left_thread</code>와 <code>right_thread</code> 불리언 플래그를 추가로 두는 이유는?",
+    "choices": [
+      "포인터가 실제 자식 노드인지 스레드 링크인지 구분하기 위해",
+      "노드에 저장된 키 값이 양수인지 음수인지 빠르게 판별하기 위해",
+      "삭제된 노드를 가비지 컬렉터가 즉시 회수할 수 있도록 표시하기 위해",
+      "현재 노드가 트리의 홀수 레벨인지 짝수 레벨인지 기록해 두기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "플래그가 없으면 실제 자식 포인터와 스레드 포인터를 구분할 수 없어 무한 루프에 빠집니다!",
+    "explanationHtml": "<code>True</code>면 스레드(선행자/후속자), <code>False</code>면 실제 자식 노드로 구분합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "중위 스레드 이진 트리에서 단말 노드의 <strong>빈 왼쪽 링크</strong>와 <strong>빈 오른쪽 링크</strong>가 각각 가리키는 대상은?",
+    "choices": [
+      "왼쪽: 중위 선행자(Predecessor) / 오른쪽: 중위 후속자(Successor)",
+      "왼쪽: 중위 후속자(Successor) / 오른쪽: 중위 선행자(Predecessor)",
+      "왼쪽: 항상 루트 노드 / 오른쪽: 항상 NULL",
+      "왼쪽: 부모 노드 / 오른쪽: 가장 깊은 리프 노드"
+    ],
+    "answer": 0,
+    "okMsg": "중위 순회(L-V-R)에서 왼쪽은 앞(선행자), 오른쪽은 뒤(후속자)를 가리킵니다!",
+    "explanationHtml": "덕분에 <code>right_thread == True</code>일 때 <code>p.right</code>로 중위 후속자에 <code>O(1)</code>에 점프할 수 있습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "노드가 <code>n = 20</code>개인 일반 이진 트리를 중위 스레드 이진 트리로 변환할 때, 스레드(또는 헤더 연결)로 재활용되는 기존 <code>NULL</code> 링크의 총 개수는?",
+    "choices": [
+      "19개",
+      "20개",
+      "21개",
+      "40개"
+    ],
+    "answer": 2,
+    "okMsg": "노드 n개 이진 트리의 빈 NULL 링크는 항상 n + 1 = 21개입니다!",
+    "explanationHtml": "전체 링크 <code>2n = 40</code>개 중 실제 자식 간선 <code>n - 1 = 19</code>개를 제외한 <code>21</code>개가 재활용 대상입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "스레드 이진 트리에서 스택을 쓰지 않고 전체 <code>n</code>개 노드를 중위 순회할 때의 <strong>시간 복잡도</strong>와 <strong>보조 공간 복잡도</strong>는?",
+    "choices": [
+      "시간 O(n), 보조 공간 O(1)",
+      "시간 O(n²), 보조 공간 O(1)",
+      "시간 O(n), 보조 공간 O(n)",
+      "시간 O(log n), 보조 공간 O(log n)"
+    ],
+    "answer": 0,
+    "okMsg": "모든 간선과 스레드를 상수 번만 통과하므로 시간 O(n), 스택 없이 포인터 변수만 쓰므로 공간 O(1)입니다!",
+    "explanationHtml": "재귀 중위 순회의 <code>O(h)</code> 스택 공간을 <code>O(1)</code>로 완전히 없앤 것이 핵심입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "스레드 이진 트리에서 현재 노드 <code>p</code>의 <strong><code>p.right_thread == False</code></strong>(실제 오른쪽 자식이 존재함)일 때, <code>p</code>의 중위 후속자(<code>insucc(p)</code>)를 찾는 올바른 방법은?",
+    "choices": [
+      "p.right로 이동한 뒤 left_thread가 True일 때까지 왼쪽으로 내려간다",
+      "p.right가 곧바로 중위 후속자이므로 더 이상 내려가지 않고 즉시 p.right를 반환한다",
+      "p.left로 한 칸 내려간 뒤 right_thread가 True가 될 때까지 오른쪽으로 끝까지 내려간다",
+      "헤더 노드나 루트 노드로 되돌아가서 처음부터 중위 순회를 다시 시작해 찾는다"
+    ],
+    "answer": 0,
+    "okMsg": "오른쪽 서브트리에서 가장 먼저 방문되는 노드, 즉 '오른쪽 서브트리의 맨 왼쪽 끝 노드'가 중위 후속자입니다!",
+    "explanationHtml": "<code>t = p.right; while not t.left_thread: t = t.left</code>가 중위 후속자 탐색의 핵심 코드입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "중위 순회 결과가 <code>D → B → E → A → C</code>인 이진 트리(루트 <code>A</code>, <code>A</code>의 좌 <code>B</code>·우 <code>C</code>, <code>B</code>의 좌 <code>D</code>·우 <code>E</code>)를 스레드 이진 트리로 만들었을 때, 단말 노드 <strong><code>E</code>의 왼쪽 스레드와 오른쪽 스레드</strong>가 가리키는 노드는 각각?",
+    "choices": [
+      "왼쪽: B / 오른쪽: A",
+      "왼쪽: D / 오른쪽: C",
+      "왼쪽: A / 오른쪽: B",
+      "왼쪽: HEAD / 오른쪽: C"
+    ],
+    "answer": 0,
+    "okMsg": "중위 순서 D → B → E → A → C에서 E의 바로 앞(선행자)은 B, 바로 뒤(후속자)는 A입니다!",
+    "explanationHtml": "중위 순회 나열에서 해당 노드의 직전 원소가 왼쪽 스레드, 직후 원소가 오른쪽 스레드입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "스레드 이진 트리의 단점(트레이드오프)으로 가장 알맞은 것은?",
+    "choices": [
+      "삽입·삭제 시 자식 링크 외에 인접 스레드와 플래그도 갱신해야 한다",
+      "스택을 쓰지 않는 대신 중위 순회의 전체 시간 복잡도가 O(n²)으로 크게 느려진다",
+      "스레드 플래그를 유지하기 위해 일반 이진 트리보다 재귀 호출 스택이 두 배 더 필요하다",
+      "단말 노드가 하나라도 존재하는 이진 트리에서는 스레드를 구성할 수 없다"
+    ],
+    "answer": 0,
+    "okMsg": "순회는 빠르고 메모리가 적게 들지만, 동적 삽입·삭제 시 스레드 포인터를 유지·갱신하는 비용과 복잡도가 올라갑니다!",
+    "explanationHtml": "따라서 트리 구조 변경이 잦지 않고 순회가 매우 빈번한 환경에 스레드 이진 트리가 적합합니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "헤더 노드(<code>HEAD</code>)를 둔 중위 스레드 이진 트리에서, <strong>중위 순회의 맨 첫 번째 노드</strong>의 왼쪽 스레드와 <strong>맨 마지막 노드</strong>의 오른쪽 스레드는 각각 어디를 가리키도록 연결하는가?",
+    "choices": [
+      "둘 다 헤더 노드(HEAD)를 가리킨다",
+      "둘 다 실제 트리의 루트 노드를 가리킨다",
+      "둘 다 NULL 포인터로 비워 둔다",
+      "서로 반대쪽 끝 단말 노드를 교차해 가리킨다"
+    ],
+    "answer": 0,
+    "okMsg": "양 끝 노드의 빈 스레드를 모두 HEAD로 연결해 두면 NULL 없이 HEAD 복귀 여부만으로 깔끔하게 순회를 종료합니다!",
+    "explanationHtml": "헤더 노드 원형 이중 연결 리스트와 동일한 아이디어로 <code>NULL</code> 예외 분기를 없앱니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "중위 스레드 이진 트리에서 임의의 노드 <code>s</code>의 <strong>오른쪽 자식 위치에 새 노드 <code>r</code>을 삽입</strong>할 때(기존 <code>s</code>의 오른쪽 서브트리를 <code>r</code>의 오른쪽 자식으로 넘김), 반드시 추가 갱신이 필요한 스레드는?",
+    "choices": [
+      "r의 중위 후속자(기존 오른쪽 서브트리의 맨 왼쪽 노드)의 왼쪽 스레드를 r로 갱신한다",
+      "기존 트리의 루트 노드가 가진 왼쪽 스레드와 오른쪽 스레드를 모두 r로 즉시 변경한다",
+      "새 노드가 삽입될 때마다 트리 전체의 모든 단말 노드 스레드를 처음부터 다시 계산한다",
+      "오른쪽 자식으로 삽입할 때는 기존 스레드 연결이 전혀 바뀌지 않으므로 추가 갱신이 없다"
+    ],
+    "answer": 0,
+    "okMsg": "r이 s와 기존 오른쪽 서브트리 사이에 끼어들었으므로, 그 오른쪽 서브트리 맨 왼쪽 끝 노드의 중위 선행자가 s에서 r로 바뀝니다!",
+    "explanationHtml": "<code>temp = insucc(r); temp.left = r</code> 한 줄을 놓치면 역방향 중위 순회가 깨지게 됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

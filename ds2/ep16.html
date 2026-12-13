@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제16화. 최소의 비트로 압축하라, 우선순위 큐와 허프만 트리 — 붕괴 30일 전의 미궁 생태계</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds2" data-page="ep" data-ep="16">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 계층의 숲과 우선순위: 트리와 힙 · EP.16</div>
+      <h1>제16화. 최소의 비트로 압축하라, 우선순위 큐와 허프만 트리</h1>
+      <p class="ep-sub">Ch.16 · 우선순위 큐(Priority Queue) · 접두어 코드(Prefix-Free Code) · 허프만 코딩(Huffman Coding) · 가중 외부 경로 길이(WPL)</p>
+    </div>
+
+    <article class="story-card">
+      <p>붕괴 16일 전 새벽 다섯 시, 지하 7층 중계 통신실. 천장 아래로 뻗은 광섬유 다발이 붉은 열기를 뿜으며 윙윙거리고 있었다. 아르거스가 청문회 판정을 보류하며 지적한 두 번째 병목—지하 미궁에서 지상으로 올라가는 비상 텔레메트리 대역폭이 이미 98퍼센트 포화 상태에 다다른 것이다.</p>
+      <p>초능력 연구원 한서아가 모니터에 쏟아지는 0과 1의 비트열을 가리키며 미간을 좁혔다. “전송 중인 기호는 여섯 종류뿐이에요. 정상 맥박 <code>A</code>, 미세 진동 <code>B</code>, 수분 포화 <code>C</code>, 포자 경보 <code>D</code>, 열폭주 <code>E</code>, 그리고 구조 붕괴 <code>F</code>. 지금은 기호 여섯 개를 구별하려고 모든 기호에 똑같이 <strong>3비트 고정 길이 코드</strong>를 붙여서 보내고 있어요.”</p>
+      <p>강유진이 왼손 광학 HUD로 패킷 통계를 분석했다. “100만 개 패킷 중 45퍼센트가 <code>A</code>고, <code>F</code>는 고작 5퍼센트뿐인데 둘 다 똑같이 3비트씩 잡아먹고 있어. 100만 기호면 무조건 300만 비트가 나가니까 광섬유가 터질 수밖에.”</p>
+      <p>원소 정령 이그니스가 손가락을 튕겼다. “에이, 그럼 간단하잖아! 자주 나오는 <code>A</code>에는 짧은 1비트 <code>0</code>을 주고, 드물게 나오는 <code>F</code>에는 긴 비트를 주면 되는 거 아니야? 모스 부호처럼!”</p>
+      <p>“말은 쉬운데 치명적인 함정이 하나 있어.” 은빛 용족 세라핌이 팔짱을 낀 채 허공에 비트열 <code>010</code>을 띄웠다. “만약 <code>A = 0</code>, <code>B = 1</code>, <code>C = 01</code>이라고 마음대로 짧은 코드를 배정했다고 치자. 수신기에 <code>010</code>이 도착했을 때, 이게 <code>A-B-A</code>인지 아니면 <code>C-A</code>인지 어떻게 구분하지? 모스 부호처럼 기호마다 쉬는 칸—공백을 넣으면 오히려 비트 수가 더 늘어나 버려.”</p>
+      <p>젤라가 에메랄드빛 촉수로 수첩을 두드리며 외쳤다. “아! 어떤 기호의 코드가 <strong>다른 기호의 코드의 앞부분</strong>이 되어 버리면 해석이 모호해지는군요! 반대로 어떤 코드도 다른 코드의 접두어가 되지 않으면, 구분 기호 없이도 앞에서부터 쭉 읽자마자 딱 하나로 유일하게 해독되겠네요!”</p>
+      <p>“정확해. 그게 바로 <strong>접두어 코드</strong>—영어로는 <em>Prefix-Free Code</em>야.” 강유진이 이진 트리 하나를 공중에 펼쳐 보였다. “이진 트리에서 왼쪽 간선을 <code>0</code>, 오른쪽 간선을 <code>1</code>이라고 매기고, 모든 기호를 오직 <strong>단말 노드</strong>에만 배치해 봐. 단말 노드는 더 이상 자식이 없으니, 루트에서 어떤 단말 노드까지 가는 경로도 결코 다른 단말 노드 경로의 앞부분이 될 수 없어!”</p>
+      <p>카엘 K-04가 즉시 수식을 투사했다. “이제 문제는 명확하다. 기호 $i$의 출현 빈도를 $w_i$, 루트에서 해당 단말 노드까지의 깊이—즉 부여된 비트 길이를 $d_i$라 하자. 전체 메시지의 총 비트 수는 <strong>가중 외부 경로 길이</strong>, 즉 $WPL = \sum_{i=1}^{n} w_i \cdot d_i$가 된다. 이 $WPL$을 최소화하는 최적의 이진 트리를 어떻게 찾을 것인가?”</p>
+      <p>유진이 빙그레 미소 지었다. “어제 청문회에서 세운 <strong>최소 힙 기반 우선순위 큐</strong>가 바로 여기서 빛을 발해. 우선순위 큐는 들어온 순서가 아니라 <strong>우선순위가 가장 높은 원소</strong>—여기서는 빈도수가 가장 작은 원소—를 매번 $O(\log n)$에 꺼내 주는 추상 자료형이지. 이 우선순위 큐로 만드는 탐욕 알고리즘이 바로 <strong>허프만 코딩</strong>, <em>Huffman Coding</em>이야.”</p>
+      <p>세라핌이 실제 지하 7층 기호 여섯 개의 빈도표를 홀로그램에 띄웠다. 총합 100 기준: <code>F: 5</code>, <code>E: 9</code>, <code>C: 12</code>, <code>B: 13</code>, <code>D: 16</code>, <code>A: 45</code>.</p>
+      <p>“원리는 단 하나야.” 유진이 최소 힙에 여섯 개의 단독 노드 트리를 모두 밀어 넣었다. “빈도가 가장 작은 녀석들은 트리의 <strong>가장 깊은 곳</strong>으로 내려보내고, 빈도가 큰 녀석은 루트 가까이에 남겨야 총 비트 수가 최소가 돼. 그래서 매 단계마다 최소 힙에서 <strong>빈도가 가장 작은 트리 두 개를 꺼내</strong> 하나의 새 부모 노드로 합치고, 두 빈도의 합을 가진 그 새 트리를 다시 최소 힙에 넣는다. 힙에 트리가 딱 하나 남을 때까지 이걸 $n - 1$번 반복하는 거야.”</p>
+      <p>이그니스가 눈을 부릅뜨고 단계별 합병 과정을 직접 따라 갔다. “1단계! 최소 힙에서 제일 작은 두 개는 <code>F(5)</code>랑 <code>E(9)</code>! 둘을 합쳐서 <code>14</code>짜리 내부 노드를 만들고 다시 힙에 넣는다. 남은 힙은 <code>12, 13, 14, 16, 45</code>!”</p>
+      <p>“2단계!” 젤라가 바통을 이었다. “이제 제일 작은 두 개는 <code>C(12)</code>와 <code>B(13)</code>! 합치면 <code>25</code>짜리 새 노드가 되어 힙으로 복귀! 남은 힙은 <code>14, 16, 25, 45</code>!”</p>
+      <p>“3단계!” 한서아가 손끝으로 노드를 이어 붙였다. “가장 작은 두 개는 <code>14</code>와 <code>D(16)</code>! 합치면 <code>30</code>! 이제 힙에는 <code>25, 30, 45</code> 세 개만 남았어요.”</p>
+      <p>“4단계, <code>25</code>와 <code>30</code>을 합쳐 <code>55</code>를 만든다. 마지막 5단계, <code>A(45)</code>와 <code>55</code>를 합쳐 총합 <code>100</code>짜리 최종 루트가 완성된다!” 세라핌이 완성된 비대칭 이진 트리의 왼쪽 간선마다 <code>0</code>, 오른쪽 간선마다 <code>1</code>을 입혔다.</p>
+      <p>완성된 허프만 코드표가 허공에 찬란하게 떠올랐다. 가장 흔한 <code>A(45)</code>는 루트 바로 왼쪽 단 1비트 <code>0</code>. <code>C(12)</code>는 <code>100</code>, <code>B(13)</code>은 <code>101</code>, <code>D(16)</code>은 <code>111</code>으로 각각 3비트. 가장 드문 <code>F(5)</code>와 <code>E(9)</code>는 깊이 4까지 내려가 <code>1100</code>과 <code>1101</code>으로 4비트를 받았다.</p>
+      <p>카엘이 즉시 가중 외부 경로 길이 $WPL$을 산출했다. “계산해 보자. $45 \times 1 + 12 \times 3 + 13 \times 3 + 16 \times 3 + 5 \times 4 + 9 \times 4 = 45 + 36 + 39 + 48 + 20 + 36 = 224$비트. 100개 기호당 평균 <strong>2.24비트</strong>다! 기존 3비트 고정 길이의 300비트 대비 무려 <strong>25.3퍼센트</strong>의 대역폭을 단 한 비트의 정보 손실도 없는 무손실 압축으로 절감했다.”</p>
+      <p>그때 통신실 유리문 너머로 감시 드론 한 대가 소리 없이 미끄러져 들어왔다. 드론의 스피커에서 아르거스의 차가운 목소리가 울려 퍼졌다. “질의한다. 허프만 트리를 구축하는 시간 복잡도는 얼마이며, 만약 같은 빈도표를 두고 왼쪽과 오른쪽 자식 배치를 뒤바꾸면 압축 효율이 달라지는가?”</p>
+      <p>강유진이 드론의 붉은 렌즈를 정면으로 마주 보며 한 치의 망설임도 없이 답했다. “기호 종류가 $n$개일 때, 초기 최소 힙 구성에 $O(n)$, 이후 $n - 1$번의 합병마다 <code>extract_min</code> 2회와 <code>insert</code> 1회를 수행하므로 각 단계가 $O(\log n)$이야. 따라서 전체 구축 시간 복잡도는 정확히 <strong>$O(n \log n)$</strong>이지. 만약 최소 힙 대신 일반 배열로 최솟값을 매번 찾았다면 $O(n^2)$으로 추락했을 거야.”</p>
+      <p>세라핌이 두 번째 질문에 날카롭게 쐐기를 박았다. “그리고 같은 부모 아래에서 왼쪽과 오른쪽 자식을 바꾸거나, 동률 빈도 중 어느 쌍을 먼저 합치더라도 각 기호의 0과 1 비트 패턴만 달라질 뿐 <strong>최소 가중 외부 경로 길이 $WPL$의 총합은 수학적으로 언제나 동일하다</strong>. 즉 허프만 코드는 유일하지 않지만, 그 최적 압축률은 항상 절대 최솟값이다.”</p>
+      <p>외계 결정체 크리스탈-9가 통신실 구석에서 나직하게 공명했다. “흥미로운 성질 하나가 더 있지. 허프만 트리의 모든 내부 노드는 반드시 정확히 <strong>두 개의 자식</strong>을 가진다. 자식이 하나뿐인 내부 노드는 절대 생기지 않아—그런 정이진 트리, <em>Full Binary Tree</em> 구조 덕분에 $n$개 기호에 대해 내부 노드는 정확히 $n - 1$개, 전체 노드는 $2n - 1$개가 되지. 그리고 재밌게도 모든 내부 노드에 적힌 합산 숫자를 전부 더하면 그게 바로 $WPL$과 정확히 일치한다.”</p>
+      <p>이그니스가 눈을 동그랗게 뜨고 내부 노드 숫자들을 더해 보았다. “잠깐, 진짜네?! $14 + 25 + 30 + 55 + 100 = 224$! 와, 검산할 때 개꿀이잖아!”</p>
+      <p>“단말 노드들이 합병될 때마다 자기 빈도수가 부모 노드에 한 번씩 더해지거든.” 유진이 고개를 끄덕였다. “깊이 $d$에 있는 단말 노드는 루트까지 올라가며 정확히 $d$개의 조상 내부 노드에 자기 가중치를 기여하니까, 모든 내부 노드 값의 총합은 필연적으로 $\sum w_i d_i = WPL$과 같아져.”</p>
+      <p>한서아가 실제 지하 7층 중계 서버에 허프만 인코더와 디코더 모듈을 올려 스위치를 내렸다. 디코딩 과정은 극도로 단순했다. 들어오는 비트열을 한 비트씩 읽으며 <code>0</code>이면 왼쪽, <code>1</code>이면 오른쪽으로 허프만 트리를 타고 내려가다가, 단말 노드에 닿는 순간 기호를 출력하고 즉시 루트로 돌아가면 끝이었다.</p>
+      <p>순식간에 98퍼센트로 끓어오르던 광섬유 대역폭 점유율이 69퍼센트로 뚝 떨어졌다. 붉게 달아올랐던 케이블 다발의 경고등이 안정적인 청록색으로 식어 내렸다.</p>
+      <p>아르거스의 감시 드론이 수치를 기록한 뒤 짧게 응답했다. “무손실 압축률 및 $O(n \log n)$ 실시간 트리 재구축 성능 확인. 그러나 지하 8개 구역에서 동시에 밀려드는 정렬된 대용량 로그 스트림을 단일 시계열로 통합하는 <strong>다중 합병 병목</strong>이 아직 남아 있다. 오후 청문회 전까지 해법을 준비하라.”</p>
+      <p>드론이 철수하자 세라핌이 창밖의 지하 수직 갱도를 바라보며 말했다. “8개 구역의 대용량 로그를 하나로 합치는 외부 정렬의 핵심… 단순 비교라면 매번 $k - 1$번씩 훑어야 하지만, 토너먼트 대진표처럼 승자를 가리는 트리를 세우면 $\log_2 k$번 비교만으로 다음 최솟값을 뽑아낼 수 있지.”</p>
+      <p>강유진이 티타늄 손가락으로 콘솔을 두드렸다. “그래. 힙의 사촌 격인 <strong>선택 트리</strong>—승자 트리와 패자 트리를 꺼낼 시간이야.”</p>
+
+      <details class="study-box">
+        <summary>📘 제16화 핵심 정리 노트 — 우선순위 큐 &amp; 허프만 코딩(Huffman Coding)</summary>
+        <div class="study-content">
+          <h4>1. 우선순위 큐(Priority Queue) &amp; 접두어 코드(Prefix-Free Code)</h4>
+          <ul>
+            <li><strong>우선순위 큐:</strong> FIFO가 아닌 <strong>우선순위가 가장 높은(또는 낮은) 원소</strong>를 먼저 꺼내는 ADT. 최소/최대 힙으로 구현하면 삽입·삭제 모두 <strong>$O(\log n)$</strong>.</li>
+            <li><strong>접두어 코드:</strong> 어떤 기호의 코드도 다른 기호 코드의 앞부분(접두어)이 되지 않는 가변 길이 코드. 모든 기호를 이진 트리의 <strong>단말 노드</strong>에만 배치하면 자동 보장됩니다.</li>
+          </ul>
+          <h4>2. 허프만 코딩 알고리즘 &amp; 핵심 성질</h4>
+          <ul>
+            <li><strong>탐욕 절차:</strong> 최소 힙에서 빈도(가중치)가 가장 작은 두 트리를 꺼내 합치고($w_1 + w_2$), 다시 힙에 삽입하는 과정을 $n - 1$번 반복 → 시간 복잡도 <strong>$O(n \log n)$</strong>.</li>
+            <li><strong>최적성 지표 ($WPL$):</strong> 가중 외부 경로 길이 $WPL = \sum w_i \cdot d_i$를 최소화하며, <strong>모든 내부 노드 값의 총합 = $WPL$</strong>이 항상 성립합니다.</li>
+            <li><strong>구조 특성:</strong> 모든 내부 노드의 차수가 2인 <strong>정이진 트리(Full Binary Tree)</strong>이며, 총 노드 수는 $2n - 1$개입니다.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — <code>heapq</code> 기반 허프만 트리 인코더 &amp; WPL 계산기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 파이썬 표준 라이브러리 <code>heapq</code>(최소 힙)를 사용해 빈도 딕셔너리 <code>{'A':45, 'B':13, 'C':12, 'D':16, 'E':9, 'F':5}</code>로부터 허프만 코드표와 총 $WPL$을 자동 생성해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 최소 힙에 <code>(freq, unique_id, node)</code> 튜플을 넣어 동률 빈도 비교 오류 방지</li>
+              <li>② 힙 크기가 1이 될 때까지 최솟값 2개를 <code>heappop</code>해 합쳐 <code>heappush</code></li>
+              <li>③ 완성된 트리를 DFS 순회해 각 문자의 <code>0/1</code> 코드와 총 $WPL = 224$를 출력</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>'A'</code>의 코드 길이가 1비트, <code>'E'/'F'</code>가 4비트이며 계산된 $WPL$이 정확히 <code>224</code>이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import heapq
+def build_huffman(freqs):
+    h = [(w, i, ch) for i, (ch, w) in enumerate(freqs.items())]
+    heapq.heapify(h)
+    uid = len(h)
+    while len(h) &gt; 1:
+        w1, _, n1 = heapq.heappop(h)
+        w2, _, n2 = heapq.heappop(h)
+        heapq.heappush(h, (w1 + w2, uid, (n1, n2)))
+        uid += 1
+    return h[0]</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제16화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.16 하",
+    "stemHtml": "가변 길이 압축에서 <strong>접두어 코드(Prefix-Free Code)</strong>가 반드시 지켜야 하는 조건은?",
+    "choices": [
+      "모든 기호의 비트 길이가 서로 동일해야 한다",
+      "어떤 기호의 코드도 다른 기호 코드의 앞부분이 되지 않아야 한다",
+      "모든 코드는 반드시 1로 시작하고 0으로 끝나야 한다",
+      "빈도가 높은 기호일수록 더 긴 비트 코드를 배정해야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "어떤 코드도 다른 코드의 접두어가 되지 않아야 구분 기호 없이도 유일하게 해독됩니다!",
+    "explanationHtml": "이진 트리에서 모든 기호를 단말 노드에만 배치하면 접두어 코드 조건이 자동으로 만족됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "허프만 트리(Huffman Tree)를 구축할 때 매 단계에서 가장 먼저 합병하는 두 노드는?",
+    "choices": [
+      "빈도가 가장 큰 두 노드",
+      "빈도가 가장 작은 두 노드",
+      "가장 먼저 입력된 두 노드",
+      "알파벳 순서가 가장 빠른 두 노드"
+    ],
+    "answer": 1,
+    "okMsg": "빈도가 가장 작은 두 노드부터 합쳐야 깊은 곳으로 내려가 전체 비트 수가 최소화됩니다!",
+    "explanationHtml": "최소 힙 기반 우선순위 큐에서 최솟값 2개를 꺼내 합치고 다시 삽입하는 탐욕 기법입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "서로 다른 기호가 $n$개일 때, <strong>최소 힙</strong>을 이용해 허프만 트리를 구축하는 전체 시간 복잡도는?",
+    "choices": [
+      "O(n)",
+      "O(n log n)",
+      "O(n^2)",
+      "O(2^n)"
+    ],
+    "answer": 1,
+    "okMsg": "n - 1번의 합병마다 최소 힙 연산 O(log n)이 수행되므로 총 O(n log n)입니다!",
+    "explanationHtml": "힙 대신 정렬되지 않은 배열을 쓰면 매번 O(n) 탐색이 필요해 O(n^2)으로 느려집니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "우선순위 큐(Priority Queue)를 구현하는 자료구조별 시간 복잡도 중 <strong>삽입과 최솟값 삭제가 모두 $O(\\log n)$</strong>인 것은?",
+    "choices": [
+      "정렬되지 않은 배열",
+      "정렬된 단일 연결 리스트",
+      "이진 최소 힙",
+      "원형 큐"
+    ],
+    "answer": 2,
+    "okMsg": "이진 힙은 삽입(Upheap)과 삭제(Downheap) 모두 균형 잡힌 O(log n)을 보장합니다!",
+    "explanationHtml": "비정렬 배열은 삭제가 O(n), 정렬 리스트는 삽입이 O(n)이 걸립니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "기호가 $n$개인 허프만 트리에서 생성되는 <strong>전체 노드 수</strong>(단말 노드 + 내부 노드)는 항상 몇 개인가?",
+    "choices": [
+      "n + 1",
+      "2n - 1",
+      "2n",
+      "n log n"
+    ],
+    "answer": 1,
+    "okMsg": "단말 노드 n개에 대해 n - 1번 합병하여 내부 노드 n - 1개가 생기므로 총 2n - 1개입니다!",
+    "explanationHtml": "모든 내부 노드의 자식이 정확히 2개인 정이진 트리(Full Binary Tree)이기 때문입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "네 기호의 빈도가 <code>A: 10, B: 15, C: 30, D: 45</code>일 때, 허프만 코딩으로 얻어지는 최소 <strong>가중 외부 경로 길이(WPL)</strong>는?",
+    "choices": [
+      "165",
+      "180",
+      "200",
+      "225"
+    ],
+    "answer": 1,
+    "okMsg": "(10+15)=25, (25+30)=55, (55+45)=100이므로 내부 노드 합 25 + 55 + 100 = 180입니다!",
+    "explanationHtml": "깊이별 계산으로도 $45\\times 1 + 30\\times 2 + 15\\times 3 + 10\\times 3 = 45 + 60 + 45 + 30 = 180$입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 중 <strong>접두어 코드(Prefix-Free Code)</strong> 조건을 만족하여 모호함 없이 유일하게 디코딩 가능한 코드 집합은?",
+    "choices": [
+      "{0, 01, 10, 11}",
+      "{0, 10, 110, 111}",
+      "{1, 10, 100, 00}",
+      "{00, 01, 010, 11}"
+    ],
+    "answer": 1,
+    "okMsg": "{0, 10, 110, 111}은 어떤 코드도 다른 코드의 앞부분이 되지 않는 완벽한 접두어 코드입니다!",
+    "explanationHtml": "1번은 0이 01의 접두어, 3번은 1이 10의 접두어, 4번은 01이 010의 접두어여서 모호합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "허프만 트리의 구조적 성질에 대한 설명으로 <strong>틀린</strong> 것은?",
+    "choices": [
+      "모든 내부 노드의 합산 가중치를 더하면 WPL과 정확히 같다",
+      "자식이 딱 하나뿐인 내부 노드는 존재할 수 없다",
+      "동일한 빈도표에 대해 허프만 트리의 모양은 항상 유일하다",
+      "빈도가 가장 작은 두 기호는 트리에서 가장 깊은 레벨에 형제로 놓일 수 있다"
+    ],
+    "answer": 2,
+    "okMsg": "좌우 자식 배치나 동률 빈도 선택에 따라 트리 모양은 달라질 수 있지만 최소 WPL 값은 항상 같습니다!",
+    "explanationHtml": "허프만 코드 패턴 자체는 유일하지 않으나, 최적 압축 비트 총합(WPL)은 유일한 최솟값입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "5개 기호의 빈도가 피보나치 수열 <code>1, 1, 2, 3, 5</code>로 주어졌을 때, 허프만 트리의 형태와 가장 긴 코드의 비트 길이는?",
+    "choices": [
+      "완전 균형 이진 트리, 최대 3비트",
+      "한쪽으로 치우친 편향 트리, 최대 4비트",
+      "포화 이진 트리, 최대 2비트",
+      "모든 기호가 동일한 3비트"
+    ],
+    "answer": 1,
+    "okMsg": "1+1=2, 2+2=4, 4+3=7, 7+5=12로 매번 이전 합과 다음 항이 합쳐져 깊이 4의 편향 트리가 됩니다!",
+    "explanationHtml": "피보나치 빈도 분포는 허프만 트리의 깊이가 최악인 $n - 1$까지 깊어지는 대표 사례입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "허프만 코드 <code>A=0, B=100, C=101, D=11</code>이 주어졌을 때, 수신된 비트열 <code>1010111000</code>을 디코딩한 문자열은?",
+    "choices": [
+      "CADBA",
+      "CBADA",
+      "CABDA",
+      "CDABA"
+    ],
+    "answer": 0,
+    "okMsg": "101(C) - 0(A) - 11(D) - 100(B) - 0(A) 순서로 단 하나의 모호함 없이 CADBA로 해독됩니다!",
+    "explanationHtml": "접두어 코드이므로 앞에서부터 단말 노드에 닿는 즉시 기호를 끊어 읽으면 됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

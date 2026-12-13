@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제28화. 최단 시간 탈출을 계산하라, 다익스트라와 플로이드-워셜 — 붕괴 30일 전의 미궁 생태계</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="ds2" data-page="ep" data-ep="28">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 대재난 D-Day: 그래프와 최종 정렬 · EP.28</div>
+      <h1>제28화. 최단 시간 탈출을 계산하라, 다익스트라와 플로이드-워셜</h1>
+      <p class="ep-sub">Ch.28 · 단일 출발점 최단 경로: 다익스트라(Dijkstra · 간선 완화 · 음수 간선 한계) · 모든 쌍 최단 경로: 플로이드-워셜 $O(V^3)$</p>
+    </div>
+
+    <article class="story-card">
+      <p>붕괴 5일 전 오전 열한 시, 지하 10층 대피 유도 통제실. 8개 발전소의 전력이 MST 전력망으로 복구되자, 지하 미궁 전역의 비상 유도등과 고속 환승 셔틀 레일이 일제히 가동되었다. 이제 남은 임무는 캠퍼스 지하에 분산된 연구원 1,200명을 가장 짧은 시간 안에 지상 안전 구역으로 빼내는 <strong>최단 시간 탈출 경로</strong>를 계산하는 것이었다.</p>
+      <p>원소 정령 이그니스가 가중치 터널 지도를 띄우며 팔을 걷어붙였다. “어제 8개 발전소 전력망 복구할 때 보니까, 터널마다 통과 시간이 2분, 7분, 15분으로 전부 제각각이잖아! 무가중치 BFS로는 ‘터널 2개지만 총 30분 걸리는 길’보다 ‘터널 4개지만 총 9분 걸리는 길’을 못 골라내지!”</p>
+      <p>“정확해. 간선마다 통과 시간이라는 양의 가중치가 붙어 있는 그래프에서, 중앙 출발 정점 $s$로부터 다른 모든 정점까지의 최단 거리를 구하는 대표 알고리즘이 바로 <strong>다익스트라 알고리즘</strong>—<em>Dijkstra's Algorithm</em>이야.” 강유진이 중앙 관제소 정점 <code>S</code>의 거리를 <code>0</code>으로, 나머지 모든 정점의 거리를 무한대 <code>∞</code>로 초기화했다.</p>
+      <p>은빛 용족 세라핌이 어제 배운 프림 알고리즘과 다익스트라를 나란히 비교하며 핵심을 짚었다. “다익스트라는 생김새가 프림 알고리즘과 쌍둥이처럼 닮아 있지만, 단 하나의 결정적 차이가 있다. 프림은 현재 트리에서 뻗어 나가는 <strong>단일 간선 가중치 $w(u, v)$</strong>만 보고 가장 싼 간선을 골랐지. 반면 다익스트라는 <strong>출발점 $s$에서부터 $u$를 거쳐 $v$까지 쌓인 누적 거리 <code>dist[u] + w(u, v)</code></strong>가 가장 작은 정점을 매번 선택한다.”</p>
+      <p>카엘 K-04가 다익스트라의 심장부인 <strong>간선 완화</strong>—<em>Edge Relaxation</em>—공식을 홀로그램에 띄웠다.</p>
+      <p>$$\text{if } \text{dist}[u] + w(u, v) < \text{dist}[v] \implies \text{dist}[v] \leftarrow \text{dist}[u] + w(u, v)$$</p>
+      <p>“절차는 극도로 깔끔하다.” 카엘이 최소 힙 우선순위 큐를 가동했다. “1단계, <code>dist[s] = 0</code>으로 두고 최소 힙에 <code>(0, s)</code>를 넣는다. 2단계, 최소 힙에서 <strong>현재 누적 거리가 가장 짧은 정점 $u$</strong>를 꺼낸다. 만약 이미 더 짧은 거리로 확정된 낡은 힙 항목이라면 무시하고 넘긴다. 3단계, $u$의 모든 이웃 $v$에 대해 <code>dist[u] + w(u, v) &lt; dist[v]</code>가 성립하면 <code>dist[v]</code>를 더 짧은 값으로 갱신하고 최소 힙에 <code>(dist[v], v)</code>를 밀어 넣는다. 힙이 빌 때까지 반복!”</p>
+      <p>슬라임 연구원 젤라가 메모를 적으며 시간 복잡도를 확인했다. “어제 프림과 똑같이 최소 힙과 인접 리스트를 쓰면 각 간선이 최대 한 번씩 완화되어 힙에 들어가니까 <strong>$O((|V| + |E|) \log |V|)$</strong>—보통 <strong>$O(|E| \log |V|)$</strong>—이고, 단순 배열로 최솟값을 찾으면 <strong>$O(|V|^2)$</strong>가 되겠네요!”</p>
+      <p>그때, 초능력 연구원 한서아가 지하 9층 지열 가속 레일 구간의 데이터를 보며 깜짝 놀라 손을 들었다. “잠깐만요, 팀장님! 누군가 지열 가속 슈트 구간에 ‘진입하면 시간이 3분 단축된다’고 가중치를 <strong><code>-3</code> 음수</strong>로 입력해 뒀어요! 이거 그대로 다익스트라 돌리면 어떻게 되나요?”</p>
+      <p>“즉시 멈춰! <strong>다익스트라 알고리즘은 음수 가중치 간선이 단 하나라도 있으면 절대 쓸 수 없어!</strong>” 강유진이 3개 정점 반례 <code>S→A(5), S→B(2), B→A(-10)</code>—아니, 더 정확히는 <code>S→A(2), S→B(5), B→A(-4)</code>—를 공중에 띄웠다.</p>
+      <p>“잘 봐. 출발점 <code>S</code>에서 <code>A</code>가 거리 <code>2</code>, <code>B</code>가 거리 <code>5</code>야. 다익스트라는 거리가 더 짧은 <code>A(2)</code>를 힙에서 먼저 꺼내는 순간 <strong>‘앞으로 어떤 길을 돌아가도 양수만 더해질 테니 <code>A</code>의 최단 거리는 2로 영원히 확정이다!’</strong>라고 탐욕적으로 못을 박아 버려. 그런데 나중에 <code>B(5)</code>를 꺼냈을 때 <code>B → A</code>로 <code>-4</code>짜리 음수 간선을 타면 <code>5 + (-4) = 1</code>로 이미 확정했던 <code>A</code>보다 더 짧아져 버리지! 다익스트라의 탐욕 전제가 완전히 깨지는 거야.”</p>
+      <p>외계 결정체 크리스탈-9가 낮게 공명하며 대안을 덧붙였다. “만약 정말로 음수 가중치 간선이 존재하는 그래프라면 다익스트라 대신 모든 간선을 $|V| - 1$번 반복 완화하는 <strong>벨만-포드 알고리즘</strong>—시간 복잡도 <strong>$O(|V||E|)$</strong>—을 써야 한다. 벨만-포드는 음수 간선도 정확히 처리하고, $|V|$번째 완화에서도 거리가 또 줄어들면 <strong>음수 사이클</strong> 존재 여부까지 판별해 내지.”</p>
+      <p>한서아가 지열 가속 구간의 시간 표기를 물리적으로 올바른 양의 소요 시간 <code>+1</code>분으로 즉시 교정했다. 다익스트라 엔진이 0.03초 만에 중앙 관제소에서 지하 10만 개 격실까지의 최단 대피 시간을 완벽하게 산출해 냈다.</p>
+      <p>하지만 곧바로 두 번째 요구가 들어왔다. 지상 대피소 50곳과 지하 50개 거점 대피 벙커 사이에서, 특정 한 출발점이 아니라 <strong>임의의 대피 벙커 $i$에서 임의의 다른 대피 벙커 $j$까지 가는 모든 쌍의 최단 거리표</strong>가 한꺼번에 필요해진 것이다.</p>
+      <p>이그니스가 머리를 긁적였다. “어… 그럼 정점 50개 전부에 대해 다익스트라를 50번 돌리면 되나? 아니면 더 간단한 방법 있어?”</p>
+      <p>“정점이 50개처럼 수백 개 이하로 작고 모든 쌍의 최단 거리를 깔끔한 2차원 행렬로 한 번에 구하고 싶다면, <strong>플로이드-워셜 알고리즘</strong>—<em>Floyd-Warshall Algorithm</em>—이 단 네 줄로 끝나는 예술이야.” 세라핌이 동적 계획법 점화식을 허공에 띄웠다.</p>
+      <p>$$D[i][j] = \min\Big(D[i][j],\; D[i][k] + D[k][j]\Big)$$</p>
+      <p>세라핌이 명쾌하게 설명했다. “출발지 $i$에서 목적지 $j$로 갈 때, 중간에 <strong>경유지 정점 $k$를 거쳐 가는 길 <code>D[i][k] + D[k][j]</code></strong>가 기존 직통 거리 <code>D[i][j]</code>보다 짧으면 갱신한다! 이걸 경유지 $k = 1$부터 $|V|$까지 하나씩 허용해 가며 3중 반복문을 돌리면, 마침내 모든 정점 쌍 $(i, j)$의 최단 거리 행렬이 완성된다.”</p>
+      <p>강유진이 코드에서 초보자가 가장 자주 틀리는 치명적 실수 하나를 붉은 밑줄로 강조했다. “플로이드-워셜 3중 <code>for</code>문을 짤 때, <strong>반드시 경유지 <code>k</code> 루프가 맨 바깥쪽</strong>에 와야 해! <code>for k → for i → for j</code> 순서야. 만약 <code>i, j</code>를 바깥에 두고 <code>k</code>를 맨 안쪽에 넣으면, 아직 갱신되지 않은 미래의 경유지 경로를 반영하지 못해 오답이 나와!”</p>
+      <p>카엘이 플로이드-워셜의 스펙을 최종 보고했다. “시간 복잡도는 3중 루프이므로 정확히 <strong>$O(|V|^3)$</strong>, 공간 복잡도는 인접 행렬 크기인 <strong>$O(|V|^2)$</strong>다. 정점 50개면 $50^3 = 125{,}000$회 연산으로 1밀리초도 안 걸린다. 게다가 다익스트라와 달리 <strong>음수 가중치 간선도 정상 처리</strong>하며, 종료 후 대각선 원소 <code>D[i][i] &lt; 0</code>이 하나라도 발견되면 <strong>음수 사이클</strong>이 존재한다는 사실까지 즉시 잡아낸다. 반대로 정점이 1,000개인데 간선이 3,000개뿐인 양의 가중치 희소 그래프에서 모든 쌍 최단 거리를 구해야 한다면, 플로이드-워셜의 $O(|V|^3) \approx 10^9$보다 모든 정점에서 최소 힙 다익스트라를 $|V|$번 돌리는 $O(|V||E|\log|V|) \approx 3 \times 10^7$ 쪽이 훨씬 빠르니 그래프 밀도에 맞춰 골라 쓰면 된다.”</p>
+      <p>50개 핵심 대피 벙커 간의 전수 최단 거리표가 순식간에 완성되어 캠퍼스 전역의 비상 유도등에 전송되었다. 복도 천장의 화살표들이 녹색 빛을 내며 1,200명의 연구원들을 가장 빠른 지상 출구로 안내하기 시작했고, 아르거스마저 만족한 듯 붉은 렌즈를 안정 상태로 전환했다.</p>
+      <p>바로 그 순간, 통제실의 무거운 철문이 거칠게 열리며 사이보그 의무관 한 명과 슬라임 정찰병 한 명이 회색 암반 먼지를 잔뜩 뒤집어쓴 채 뛰어들어왔다. 의무관의 어깨 장갑에는 낙석에 긁힌 깊은 자국이 나 있었고, 두 사람의 손에는 붕괴된 지하 10층 구석 암반 틈에서 방금 파낸 <strong>초대 캠퍼스 설립자들의 봉인된 지질 설계 원판</strong>이 들려 있었다. 청동빛 원판 표면에는 고대 회로 문양이 희미하게 맥동하고 있었다. 두 사람은 숨을 몰아쉬며 원판을 즉시 중립 기록서 <strong>코덱스</strong>에게 넘겼다.</p>
+      <p>코덱스가 원판을 스캔하자마자, 통제실 전체가 숨을 삼킬 만한 충격적인 진실이 홀로그램으로 떠올랐다. 지하 미궁의 붕괴를 근본적으로 멈추는 열두 개의 지열 안정화 밸브는 <strong>아무 순서로나 열면 폭발하며</strong>, 반드시 설립자들이 설계해 둔 <strong>엄격한 선후 의존 순서—사이클 없는 방향 그래프 DAG</strong>—를 따라 정확히 정렬해 열어야만 했던 것이다!</p>
+      <p>강유진의 눈빛이 타올랐다. 붕괴까지 4일. 중립 기록서 코덱스가 해독해 준 설립자의 비밀 설계도 덕분에 드디어 미궁을 근본적으로 살릴 마지막 열쇠가 손에 들어왔다. 이제 <strong>위상 정렬</strong>과 <strong>핵심 정렬 알고리즘 총결산</strong>으로 열두 개의 안정화 밸브를 완벽한 순서로 열어젖힐 차례였다.</p>
+
+      <details class="study-box">
+        <summary>📘 제28화 핵심 정리 노트 — 최단 경로: 다익스트라 &amp; 플로이드-워셜</summary>
+        <div class="study-content">
+          <h4>1. 다익스트라(Dijkstra) — 단일 출발점 최단 경로</h4>
+          <ul>
+            <li><strong>전제 조건:</strong> 모든 간선의 가중치가 <strong>0 이상(음수 가중치 불가!)</strong>.</li>
+            <li><strong>핵심 연산 (간선 완화):</strong> 최소 힙에서 누적 거리 <code>dist[u]</code>가 최소인 정점 $u$를 꺼내 <code>dist[u] + w(u, v) &lt; dist[v]</code>이면 갱신.</li>
+            <li><strong>시간 복잡도:</strong> 최소 힙 + 인접 리스트 <strong>$O((|V|+|E|)\log |V|)$</strong> / 배열 <strong>$O(|V|^2)$</strong>.</li>
+            <li><strong>음수 간선 대안:</strong> <strong>벨만-포드(Bellman-Ford)</strong> — $O(|V||E|)$, 음수 가중치 허용 및 음수 사이클 검출 가능.</li>
+          </ul>
+          <h4>2. 플로이드-워셜(Floyd-Warshall) — 모든 쌍 최단 경로</h4>
+          <ul>
+            <li><strong>점화식 (DP):</strong> $D[i][j] = \min(D[i][j],\; D[i][k] + D[k][j])$.</li>
+            <li><strong>필수 루프 순서:</strong> 반드시 <strong>경유지 <code>k</code>가 맨 바깥 루프</strong> (<code>for k → for i → for j</code>).</li>
+            <li><strong>시간·공간 복잡도:</strong> 시간 <strong>$O(|V|^3)$</strong>, 공간 <strong>$O(|V|^2)$</strong>. 음수 간선 허용(음수 사이클 없을 때), <code>D[i][i] &lt; 0</code>이면 음수 사이클 존재.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 최소 힙 다익스트라 &amp; 4줄 플로이드-워셜</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 방향 가중치 그래프 <code>0→1(2), 0→2(5), 1→2(1), 1→3(4), 2→3(1)</code>에서 (1) <code>heapq</code> 기반 다익스트라로 <code>0</code>에서 모든 정점까지의 최단 거리를 구하고, (2) 플로이드-워셜의 <code>D[0]</code> 행과 일치하는지 교차 검증해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 다익스트라에서 <code>if d &gt; dist[u]: continue</code>로 낡은 힙 항목 스킵 처리</li>
+              <li>② 플로이드-워셜에서 <code>for k in range(V): for i in range(V): for j in range(V):</code> 순서 엄수</li>
+              <li>③ 두 알고리즘이 구한 <code>0 → 3</code> 최단 거리가 모두 <code>4</code> (<code>0→1→2→3</code>)인지 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>dist == [0, 2, 3, 4]</code>가 다익스트라와 플로이드-워셜 양쪽에서 100% 일치하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import heapq
+def dijkstra(adj, s):
+    dist = [float('inf')] * len(adj)
+    dist[s] = 0
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]: continue
+        for v, w in adj[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제28화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.28 하",
+    "stemHtml": "<strong>다익스트라(Dijkstra) 알고리즘</strong>이 올바른 최단 경로를 보장하기 위해 그래프의 간선 가중치가 반드시 만족해야 하는 조건은?",
+    "choices": [
+      "그래프 내 모든 간선의 가중치가 서로 다른 고유값이어야 한다",
+      "모든 간선의 가중치가 0 이상이어야 한다",
+      "그래프 내 모든 간선의 가중치가 1로 똑같이 고정되어야 한다",
+      "방향 그래프 내부에 어떤 사이클도 전혀 존재하지 않아야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "다익스트라는 한 번 확정된 정점의 거리가 이후 더 짧아지지 않는다는 탐욕 전제 때문에 음수 가중치가 없어야 합니다!",
+    "explanationHtml": "음수 가중치가 존재할 때는 벨만-포드(O(|V||E|))나 플로이드-워셜(O(|V|^3))을 사용해야 합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "인접 리스트와 <strong>최소 힙 우선순위 큐</strong>를 이용해 다익스트라 알고리즘을 구현했을 때의 시간 복잡도는?",
+    "choices": [
+      "O(|V| + |E|) 선형 시간",
+      "O((|V| + |E|) log |V|)",
+      "O(|V|^3) 삼차 시간",
+      "O(|V| * |E|) 곱셈 시간"
+    ],
+    "answer": 1,
+    "okMsg": "각 정점과 간선이 힙 연산 O(log |V|)을 거쳐 처리되므로 총 O((|V| + |E|) log |V|)입니다!",
+    "explanationHtml": "단순 배열로 최솟값을 찾으면 O(|V|^2)가 걸립니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "<strong>모든 정점 쌍(All-Pairs)</strong> 사이의 최단 경로를 동적 계획법으로 한 번에 구하는 <strong>플로이드-워셜(Floyd-Warshall)</strong> 알고리즘의 시간 복잡도와 공간 복잡도는?",
+    "choices": [
+      "시간 O(|V|^2), 공간 O(|V|)",
+      "시간 O(|V|^3), 공간 O(|V|^2)",
+      "시간 O(|E| log |V|), 공간 O(|V| + |E|)",
+      "시간 O(|V| * |E|), 공간 O(|V|^2)"
+    ],
+    "answer": 1,
+    "okMsg": "3중 반복문(k, i, j)을 수행하므로 시간 O(|V|^3), 2차원 거리 행렬을 유지하므로 공간 O(|V|^2)입니다!",
+    "explanationHtml": "구현이 매우 간결해 정점 수가 수백 개 이하일 때 모든 쌍 최단 거리를 구하는 데 최적화되어 있습니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "플로이드-워셜 알고리즘의 3중 반복문에서 <strong>반드시 맨 바깥쪽 루프</strong>에 위치해야 하는 반복 변수는?",
+    "choices": [
+      "출발 정점 i",
+      "도착 정점 j",
+      "경유지 정점 k",
+      "세 변수의 순서는 아무렇게나 바꿔도 결과는 같다"
+    ],
+    "answer": 2,
+    "okMsg": "경유지 k를 1부터 |V|까지 단계적으로 허용하며 DP 테이블을 갱신해야 하므로 반드시 k가 맨 바깥 루프여야 합니다!",
+    "explanationHtml": "i, j를 바깥에 두고 k를 안쪽에 넣으면 다중 경유 경로가 반영되지 않아 잘못된 답이 나옵니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "<strong>프림(Prim) MST 알고리즘</strong>과 <strong>다익스트라(Dijkstra) 최단 경로 알고리즘</strong>의 가장 핵심적인 선택 기준 차이는?",
+    "choices": [
+      "프림은 단일 간선 w(u,v) 최소, 다익스트라는 누적 거리 dist[u]+w(u,v) 최소",
+      "프림은 깊이 우선 스택을 핵심으로 쓰고, 다익스트라는 너비 우선 큐를 핵심으로 쓴다",
+      "프림은 방향 그래프 전용 알고리즘이고, 다익스트라는 무방향 그래프 전용 알고리즘이다",
+      "프림은 음수 가중치가 있으면 실패하고, 다익스트라는 음수 가중치에서도 항상 성공한다"
+    ],
+    "answer": 0,
+    "okMsg": "둘 다 최소 힙을 쓰지만 프림은 개별 간선 가중치, 다익스트라는 시작점에서의 누적 경로 길이를 기준으로 삼습니다!",
+    "explanationHtml": "오히려 프림은 음수 가중치에서도 정상 동작하지만, 다익스트라는 음수 가중치에서 실패합니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "방향 그래프 <code>0→1(2), 0→2(5), 1→2(1), 1→3(4), 2→3(1)</code>에서 정점 <code>0</code>을 출발점으로 다익스트라를 수행했을 때, <code>0</code>에서 각 정점 <code>[0, 1, 2, 3]</code>까지의 최단 거리 배열은?",
+    "choices": [
+      "[0, 2, 5, 6]",
+      "[0, 2, 3, 4]",
+      "[0, 2, 3, 6]",
+      "[0, 1, 3, 4]"
+    ],
+    "answer": 1,
+    "okMsg": "0->1(2) 확정 후 2가 2+1=3으로 완화, 3이 2+4=6으로 완화 -> 2(3) 확정 후 3이 3+1=4로 재완화되어 [0, 2, 3, 4]입니다!",
+    "explanationHtml": "0 -> 1 -> 2 -> 3 경로의 총 비용이 2 + 1 + 1 = 4로 직통 경로들보다 짧습니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<strong>음수 가중치 간선</strong>이 포함된 방향 그래프에서 단일 출발점 최단 경로를 구하고 <strong>음수 사이클</strong> 존재 여부까지 판별할 수 있는 표준 알고리즘과 시간 복잡도는?",
+    "choices": [
+      "다익스트라(Dijkstra), O(|E| log |V|)",
+      "벨만-포드, O(|V| |E|)",
+      "너비 우선 탐색(BFS), O(|V| + |E|)",
+      "크루스칼(Kruskal), O(|E| log |E|)"
+    ],
+    "answer": 1,
+    "okMsg": "벨만-포드는 모든 간선을 |V| - 1번 완화하여 음수 간선을 처리하며, |V|번째 완화에서 갱신이 일어나면 음수 사이클을 탐지합니다!",
+    "explanationHtml": "최단 단순 경로는 최대 |V| - 1개의 간선만 거치기 때문에 |V|번째에도 거리가 줄면 음수 사이클이 존재합니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "플로이드-워셜 알고리즘 수행이 모두 끝난 직후, 2차원 최단 거리 행렬 <code>D</code>를 보고 그래프 내에 <strong>음수 사이클(Negative Cycle)</strong>이 존재하는지 판별하는 방법은?",
+    "choices": [
+      "2차원 거리 행렬의 모든 원소를 합한 값이 0보다 작은지 확인한다",
+      "주대각선 원소 D[i][i] 중 음수가 있는지 확인한다",
+      "행렬 안에서 가장 큰 원소 값이 무한대(INF)로 남아 있는지 확인한다",
+      "플로이드-워셜 알고리즘은 그래프 내 음수 사이클 존재 여부를 판별할 수 없다"
+    ],
+    "answer": 1,
+    "okMsg": "자기 자신 i에서 출발해 i로 돌아오는 최단 거리 D[i][i]가 음수가 되었다면 i를 지나는 음수 사이클이 존재한다는 뜻입니다!",
+    "explanationHtml": "초기에는 모든 D[i][i] = 0으로 시작하므로, 음수 사이클이 없다면 D[i][i]는 결코 음수가 되지 않습니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "방향 그래프 <code>S→A(2), S→B(5), B→A(-4)</code>에서 출발점 <code>S</code>로 <strong>다익스트라(방문 확정 시 재방문 안 함)</strong>를 돌렸을 때 다익스트라가 잘못 출력하는 <code>A</code>의 거리와, 실제 최단 거리의 차이는?",
+    "choices": [
+      "다익스트라 2 vs 실제 최단 1 (오차 1)",
+      "다익스트라 1 vs 실제 최단 2 (오차 1)",
+      "다익스트라 5 vs 실제 최단 1 (오차 4)",
+      "다익스트라와 실제 최단 거리 모두 1로 일치한다"
+    ],
+    "answer": 0,
+    "okMsg": "다익스트라는 A(2)를 먼저 꺼내 확정해 버리므로 나중에 B(5) -> A(-4) = 1 경로를 반영하지 못해 오답 2를 냅니다!",
+    "explanationHtml": "이처럼 음수 간선이 단 하나만 있어도 다익스트라의 탐욕적 확정 가정이 무너집니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "정점이 $|V| = 1{,}000$개이고 간선이 $|E| = 3{,}000$개인 <strong>양의 가중치 희소 그래프</strong>에서 <strong>모든 정점 쌍</strong>의 최단 거리를 구해야 한다. 플로이드-워셜 1회와 모든 정점에서 다익스트라 $|V|$회 수행의 시간 복잡도를 비교하면?",
+    "choices": [
+      "플로이드 O(V^3) vs 다익스트라 V회 O(V E log V) -> 다익스트라가 빠름",
+      "플로이드 O(V^2) ≈ 10^6 vs 다익스트라 V회 O(V^3) ≈ 10^9 -> 플로이드가 훨씬 빠름",
+      "희소 그래프에서도 두 알고리즘은 정확히 동일한 연산 횟수가 걸린다",
+      "다익스트라는 단일 출발점 전용이라 모든 정점 쌍 최단 경로에는 아예 쓸 수 없다"
+    ],
+    "answer": 0,
+    "okMsg": "희소 그래프(|E| = O(|V|))에서는 각 정점에서 최소 힙 다익스트라를 |V|번 돌리는 O(V E log V)가 O(V^3)보다 훨씬 빠릅니다!",
+    "explanationHtml": "반면 밀집 그래프(|E| ≈ |V|^2)에서는 플로이드-워셜 O(V^3)이 더 간결하고 빠릅니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

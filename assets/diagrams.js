@@ -490,6 +490,171 @@
         '<path d="M 242 108 Q 190 152 138 108" fill="none" stroke="#e05a6d" stroke-width="2.2"/>' +
         '<text x="190" y="152" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">← 상태 s\', 보상 r</text>'
       )
+    },
+    "ds2:6": {
+      title: "원형 큐 (Circular Queue) 모듈러 순환 구조",
+      tex: "\\text{next} = (\\text{idx} + 1) \\bmod M,\\quad \\text{Full}: (\\text{rear}+1)\\bmod M = \\text{front}",
+      svg: svgBox(
+        '<circle cx="190" cy="96" r="62" fill="none" stroke="var(--border)" stroke-width="22"/>' +
+        '<circle cx="190" cy="96" r="62" fill="none" stroke="var(--accent)" stroke-width="22" stroke-dasharray="195 200" stroke-dashoffset="-40" opacity="0.55"/>' +
+        '<circle cx="190" cy="96" r="51" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
+        '<text x="190" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">Circular Queue</text>' +
+        '<text x="190" y="109" text-anchor="middle" fill="var(--muted)" font-size="10">최대 M - 1개 저장</text>' +
+        '<text x="278" y="64" fill="#2563eb" font-size="11" font-weight="800">front (삭제)</text>' +
+        '<text x="270" y="142" fill="#e05a6d" font-size="11" font-weight="800">rear (삽입)</text>' +
+        '<text x="58" y="96" fill="var(--muted)" font-size="10" font-weight="700">빈 1칸 (구분)</text>'
+      )
+    },
+    "ds2:10": {
+      title: "이중 연결 리스트 (Doubly Linked List) 양방향 링크",
+      tex: "X.\\text{prev} = A,\\; X.\\text{next} = C,\\; C.\\text{prev} = X,\\; A.\\text{next} = X",
+      svg: svgBox(
+        '<rect x="26" y="72" width="84" height="44" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="68" y="99" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">prev | A | next</text>' +
+        '<rect x="148" y="72" width="84" height="44" rx="8" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="190" y="99" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">prev | X | next</text>' +
+        '<rect x="270" y="72" width="84" height="44" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="312" y="99" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">prev | C | next</text>' +
+        '<path d="M 110 84 L 146 84" stroke="#2563eb" stroke-width="2.2"/><path d="M 146 104 L 110 104" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<path d="M 232 84 L 268 84" stroke="#2563eb" stroke-width="2.2"/><path d="M 268 104 L 232 104" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<text x="190" y="148" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">파랑: next →  |  빨강: ← prev  (위치 알면 O(1) 삽입·삭제)</text>'
+      )
+    },
+    "ds2:14": {
+      title: "스레드 이진 트리 (Threaded Binary Tree) 중위 후속자 실",
+      tex: "\\text{NULL 링크 } (n + 1)\\text{개 재활용} \\implies \\text{스택 없이 } O(1)\\text{ 공간, } O(n)\\text{ 중위 순회}",
+      svg: svgBox(
+        '<circle cx="190" cy="40" r="18" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="190" y="45" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">A</text>' +
+        '<circle cx="120" cy="96" r="18" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="120" y="101" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">B</text>' +
+        '<circle cx="260" cy="96" r="18" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="260" y="101" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">C</text>' +
+        '<circle cx="76" cy="150" r="17" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="76" y="155" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">D</text>' +
+        '<circle cx="164" cy="150" r="17" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="164" y="155" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">E</text>' +
+        '<line x1="176" y1="52" x2="134" y2="84" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="204" y1="52" x2="246" y2="84" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="108" y1="110" x2="88" y2="136" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="132" y1="110" x2="152" y2="136" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<path d="M 92 145 Q 112 132 118 114" fill="none" stroke="#e05a6d" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<path d="M 176 138 Q 192 98 190 58" fill="none" stroke="#e05a6d" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="292" y="155" text-anchor="middle" fill="#e05a6d" font-size="10" font-weight="800">점선: 중위 후속자 스레드</text>'
+      )
+    },
+    "ds2:15": {
+      title: "최대 힙 (Max Heap) 완전 이진 트리 & 1-based 배열 인덱스",
+      tex: "\\text{parent}(i)=\\lfloor i/2 \\rfloor,\\; \\text{left}(i)=2i,\\; \\text{right}(i)=2i+1",
+      svg: svgBox(
+        '<circle cx="190" cy="36" r="18" fill="var(--accent)" opacity="0.22" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="190" y="41" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">95</text>' +
+        '<circle cx="122" cy="88" r="17" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="122" y="93" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">75</text>' +
+        '<circle cx="258" cy="88" r="17" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="258" y="93" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">90</text>' +
+        '<circle cx="88" cy="138" r="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="88" y="143" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">40</text>' +
+        '<circle cx="156" cy="138" r="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="156" y="143" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">60</text>' +
+        '<circle cx="224" cy="138" r="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="224" y="143" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">50</text>' +
+        '<circle cx="292" cy="138" r="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="292" y="143" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">80</text>' +
+        '<line x1="176" y1="48" x2="136" y2="76" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<line x1="204" y1="48" x2="244" y2="76" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<line x1="112" y1="102" x2="96" y2="124" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<line x1="132" y1="102" x2="148" y2="124" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<line x1="248" y1="102" x2="232" y2="124" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<line x1="268" y1="102" x2="284" y2="124" stroke="var(--text)" stroke-width="1.6"/>' +
+        '<text x="190" y="176" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">H[1..7] = [ 95, 75, 90, 40, 60, 50, 80 ]</text>'
+      )
+    },
+    "ds2:20": {
+      title: "AVL 트리 LL 불균형(BF=+2) → 단순 우회전 복구",
+      tex: "BF(v) = h(v_L) - h(v_R) \\in \\{-1, 0, +1\\},\\quad h < 1.44\\log_2(n+2)",
+      svg: svgBox(
+        '<circle cx="106" cy="40" r="16" fill="#e05a6d" opacity="0.22" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="106" y="45" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">30</text>' +
+        '<circle cx="72" cy="92" r="16" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="72" y="97" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">20</text>' +
+        '<circle cx="38" cy="144" r="16" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="38" y="149" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">10</text>' +
+        '<line x1="96" y1="53" x2="82" y2="79" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="62" y1="105" x2="48" y2="131" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<text x="136" y="44" fill="#e05a6d" font-size="10" font-weight="800">BF=+2</text>' +
+        '<path d="M 164 92 L 214 92" stroke="#2563eb" stroke-width="2.5"/>' +
+        '<text x="189" y="82" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="800">우회전 →</text>' +
+        '<circle cx="286" cy="60" r="17" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="286" y="65" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">20</text>' +
+        '<circle cx="244" cy="124" r="16" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="244" y="129" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">10</text>' +
+        '<circle cx="328" cy="124" r="16" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="328" y="129" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">30</text>' +
+        '<line x1="274" y1="74" x2="254" y2="110" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="298" y1="74" x2="318" y2="110" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<text x="286" y="162" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="800">모든 노드 BF = 0 (중위 순회 보존)</text>'
+      )
+    },
+    "ds2:22": {
+      title: "B-트리 오버플로 중앙값 승진 분할 (Split)",
+      tex: "\\text{최소 키} = \\lceil m/2 \\rceil - 1,\\quad \\text{최대 키} = m - 1,\\quad h = O(\\log_m n)",
+      svg: svgBox(
+        '<rect x="34" y="68" width="114" height="40" rx="8" fill="#e05a6d" opacity="0.18" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="91" y="93" text-anchor="middle" fill="#e05a6d" font-size="12" font-weight="800">10 | 20 | 30</text>' +
+        '<text x="91" y="128" text-anchor="middle" fill="#e05a6d" font-size="10" font-weight="700">Overflow (m=3)</text>' +
+        '<path d="M 158 88 L 204 88" stroke="#2563eb" stroke-width="2.4"/>' +
+        '<text x="181" y="78" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="800">Split →</text>' +
+        '<rect x="256" y="34" width="60" height="34" rx="7" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="286" y="56" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">20</text>' +
+        '<rect x="216" y="112" width="56" height="34" rx="7" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="244" y="134" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">10</text>' +
+        '<rect x="300" y="112" width="56" height="34" rx="7" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="328" y="134" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">30</text>' +
+        '<line x1="274" y1="68" x2="248" y2="112" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="298" y1="68" x2="324" y2="112" stroke="var(--text)" stroke-width="1.8"/>'
+      )
+    },
+    "ds2:26": {
+      title: "그래프 탐색: DFS(깊이·스택) vs BFS(너비·큐 최단경로)",
+      tex: "\\text{인접 리스트}: O(|V| + |E|),\\quad \\text{인접 행렬}: O(|V|^2)",
+      svg: svgBox(
+        '<rect x="28" y="30" width="144" height="128" rx="12" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="100" y="54" text-anchor="middle" fill="#e05a6d" font-size="12" font-weight="800">DFS (깊이 우선)</text>' +
+        '<text x="100" y="76" text-anchor="middle" fill="var(--text)" font-size="11">스택 / 재귀 · 백트래킹</text>' +
+        '<text x="100" y="102" text-anchor="middle" fill="var(--muted)" font-size="10.5">0 → 1 → 3 → 4 → 2</text>' +
+        '<text x="100" y="132" text-anchor="middle" fill="#e05a6d" font-size="10.5" font-weight="700">연결 요소 · 사이클 판별</text>' +
+        '<rect x="208" y="30" width="144" height="128" rx="12" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="280" y="54" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">BFS (너비 우선)</text>' +
+        '<text x="280" y="76" text-anchor="middle" fill="var(--text)" font-size="11">큐(FIFO) · 동심원 확장</text>' +
+        '<text x="280" y="102" text-anchor="middle" fill="var(--muted)" font-size="10.5">0 → (1, 2) → (3, 4)</text>' +
+        '<text x="280" y="132" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="700">무가중치 최단 경로 보장!</text>'
+      )
+    },
+    "ds2:28": {
+      title: "다익스트라 간선 완화(Relaxation) & 플로이드-워셜 DP",
+      tex: "\\text{dist}[v] = \\min(\\text{dist}[v],\\; \\text{dist}[u] + w(u,v)),\\quad O((|V|+|E|)\\log |V|)",
+      svg: svgBox(
+        '<circle cx="62" cy="96" r="18" fill="var(--accent)" opacity="0.22" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="62" y="101" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">0</text>' +
+        '<circle cx="176" cy="48" r="18" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="176" y="53" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">1</text>' +
+        '<circle cx="176" cy="144" r="18" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="176" y="149" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">2</text>' +
+        '<circle cx="308" cy="96" r="18" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="308" y="101" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">3</text>' +
+        '<line x1="78" y1="88" x2="158" y2="54" stroke="#0d9488" stroke-width="2.6"/>' +
+        '<text x="114" y="62" fill="#0d9488" font-size="11" font-weight="800">2</text>' +
+        '<line x1="78" y1="104" x2="158" y2="138" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<text x="114" y="138" fill="var(--muted)" font-size="10.5">5</text>' +
+        '<line x1="176" y1="66" x2="176" y2="126" stroke="#0d9488" stroke-width="2.6"/>' +
+        '<text x="190" y="100" fill="#0d9488" font-size="11" font-weight="800">1</text>' +
+        '<line x1="194" y1="54" x2="290" y2="88" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<text x="246" y="62" fill="var(--muted)" font-size="10.5">4</text>' +
+        '<line x1="194" y1="138" x2="290" y2="104" stroke="#0d9488" stroke-width="2.6"/>' +
+        '<text x="246" y="138" fill="#0d9488" font-size="11" font-weight="800">1</text>' +
+        '<text x="190" y="178" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="800">최단 경로: 0 → 1 → 2 → 3 (총 비용 4)</text>'
+      )
     }
   };
 
