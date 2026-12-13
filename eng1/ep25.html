@@ -186,9 +186,9 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "기술 블로그 맨 아래의 <code>Key Takeaways</code> 섹션에서 독자가 얻을 수 있는 정보는?",
     "choices": [
-      "이 글을 읽고 반드시 기억하고 가져가야 할 핵심 교훈·요점",
+      "이 글을 읽고 반드시 기억할 핵심 교훈·요점",
       "글 작성 도중 삭제되어 버려진 옛 코드 조각 목록",
-      "서버에서 강제로 회수(revoke)된 인증 토큰 목록 — 문맥상 부적절한 선택",
+      "서버에서 강제로 회수(revoke)된 인증 토큰 목록",
       "블로그 댓글창에 올라온 스팸 광고 필터링 규칙"
     ],
     "answer": 0,
@@ -212,10 +212,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "새로운 오픈소스 라이브러리를 팀 프로젝트에 도입하기 전, 10분 안에 영문 공식 블로그와 문서를 검토해야 한다면 <strong>가장 효율적인 속독 순서</strong>는?",
     "choices": [
-      "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 문서 제목 확인",
-      "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 필요 API 정독",
-      "모든 단어를 사전에 검색해 한국어로 100% 번역한 뒤 첫 단락만 정독하기",
-      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 전부 건너뛰기 — 문맥상 부적절한 선택"
+      "라이선스 전문 정독 → 커밋 로그 1000개 정독 → 마지막에 제목 확인",
+      "TL;DR·초록 Skimming → Benchmarks·Caveats Scanning → 정독",
+      "모든 단어를 사전에 검색해 한국어로 번역한 뒤 첫 단락만 정독하기",
+      "성능 장점(Pros) 문단만 골라 읽고 However와 Caveat 문단은 건너뛰기"
     ],
     "answer": 1,
     "okMsg": "TL;DR·초록으로 숲을 보고(Skimming), 벤치마크와 한계·주의점(Caveats)을 스캔(Scanning)한 뒤 필요한 API만 정독하는 것이 최상입니다!",
@@ -394,10 +394,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>Outperforms baseline by 3x</code>의 뜻은?",
     "choices": [
-      "기존 기준 모델(baseline)보다 3배 더 뛰어난 성능을 낸다",
-      "기존 모델을 3번 재실행한다",
-      "기존 모델보다 3배 느리다",
-      "기존 모델과 성능이 같다"
+      "기존 기준 모델(baseline)보다 3배 뛰어난 성능을 낸다",
+      "정확도 검증을 위해 기존 모델을 3번 반복 재실행한다",
+      "부가 비용 때문에 기존 기준 모델보다 속도가 3배 느리다",
+      "알고리즘은 다르지만 기존 기준 모델과 성능이 거의 같다"
     ],
     "answer": 0,
     "okMsg": "outperform = ~보다 뛰어난 성능을 내다입니다.",
@@ -407,10 +407,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 중",
     "stemHtml": "<code>Skimming</code>과 <code>Scanning</code>을 함께 쓰는 가장 이상적인 순서는?",
     "choices": [
-      "참고문헌부터 거꾸로 정독한다",
-      "결론만 읽고 제목과 한계는 절대 보지 않는다",
-      "처음부터 끝까지 단어 하나씩 사전 찾으며 읽는다",
-      "먼저 Skimming으로 전체 구조를 파악하고, 필요한 부분만 Scanning해 정독한다"
+      "참고문헌 목록부터 거꾸로 올라가며 본문을 정독한다",
+      "결론 문단만 먼저 읽고 제목과 한계점은 절대 보지 않는다",
+      "처음부터 끝까지 단어 하나씩 사전을 찾으며 정독한다",
+      "Skimming으로 구조를 잡고 필요한 부분만 Scanning한다"
     ],
     "answer": 3,
     "okMsg": "숲(Skimming) → 키워드(Scanning) → 핵심 정독 순입니다.",
@@ -433,10 +433,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "초록 <code>We cut memory by 60%; however, cold-start latency increases by 120ms.</code>에서 기술 도입 전 반드시 검토해야 할 리스크는?",
     "choices": [
-      "메모리가 60% 늘어나 OOM이 난다",
-      "콜드 스타트 지연이 120ms 늘어나므로 실시간 짧은 요청 서비스에 맞는지 확인해야 한다",
-      "지연이 120ms 줄어들어 너무 빠르다",
-      "아무런 단점이 없으므로 즉시 도입한다"
+      "메모리 사용량이 60% 늘어나 OOM 장애가 발생한다",
+      "콜드 스타트 지연 120ms 증가가 서비스에 맞는지 검토한다",
+      "초기 지연이 120ms 줄어들어 응답이 지나치게 빠르다",
+      "메모리가 줄었고 단점이 없으므로 검토 없이 바로 도입한다"
     ],
     "answer": 1,
     "okMsg": "however 뒤의 120ms 콜드 스타트 증가가 핵심 트레이드오프입니다.",
@@ -446,10 +446,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "<code>Evaluated on synthetic benchmarks; real-world workloads may vary.</code>라는 주의 문구의 실무적 의미는?",
     "choices": [
-      "합성 데이터에서만 작동하고 실제 데이터에선 크래시가 난다",
-      "벤치마크가 실패해 결과가 없다",
-      "인위적 벤치마크에서 측정한 결과이므로 실제 운영 워크로드에서는 성능이 다를 수 있다",
-      "실제 운영 환경에서 100% 동일한 성능이 보장된다"
+      "합성 데이터에서만 동작하고 실제 데이터에선 크래시가 난다",
+      "벤치마크 실행 자체가 실패해 신뢰할 수 있는 결과가 없다",
+      "인위적 벤치마크 결과라 실제 운영 성능은 다를 수 있다",
+      "어떤 실제 운영 환경에서도 100% 동일한 성능이 보장된다"
     ],
     "answer": 2,
     "okMsg": "synthetic(인위적/합성) vs real-world(실제 운영)의 한계 명시입니다.",
@@ -472,10 +472,10 @@ window.QUIZ_POOL = [
     "source": "EP.25 상",
     "stemHtml": "<code>In a nutshell, zero-copy parsing doubles throughput, provided that input is valid UTF-8.</code>의 핵심 요약과 전제 조건은?",
     "choices": [
-      "요약: 모든 인코딩에서 2배 빠름 / 전제: 없음",
-      "요약: UTF-8을 삭제함 / 전제: 처리량이 절반일 때",
-      "요약: 처리량이 2배 줄어듦 / 전제: 인코딩 무관",
-      "요약: 제로카피 파싱이 처리량을 2배로 높임 / 전제: 입력이 유효한 UTF-8일 때만"
+      "요약: 모든 인코딩에서 2배 빠름 / 전제: 별도 조건 없음",
+      "요약: UTF-8 문자열을 삭제함 / 전제: 처리량이 절반일 때",
+      "요약: 전체 처리량이 2배 줄어듦 / 전제: 입력 인코딩 무관",
+      "요약: 제로카피 파싱으로 처리량 2배 / 전제: 유효한 UTF-8"
     ],
     "answer": 3,
     "okMsg": "In a nutshell(요약) + provided that(조건)의 결합입니다.",

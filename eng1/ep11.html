@@ -95,10 +95,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "다음 문장에서 <code>hardly</code>의 올바른 의미와 해석은?<br><blockquote><code>Modern tools can hardly isolate legacy kernel hooks.</code></blockquote>",
     "choices": [
-      "표준 스펙상 열심히 — 최신 도구는 레거시 커널 훅을 열심히 격리할 수 있다",
-      "거의 ~않다 — 최신 도구는 레거시 커널 훅을 거의 격리할 수 없다",
+      "열심히 — 최신 도구는 레거시 커널 훅을 열심히 격리할 수 있다",
+      "거의 ~않다 — 최신 도구는 레거시 커널 훅을 거의 격리 못 한다",
       "반드시 — 최신 도구는 레거시 커널 훅을 반드시 격리해야 한다",
-      "빠르게 — 최신 도구는 레거시 커널 훅을 빠르게 격리한다"
+      "빠르게 — 최신 도구는 레거시 커널 훅을 지연 없이 빠르게 격리한다"
     ],
     "answer": 1,
     "okMsg": "hardly는 '열심히'가 아니라 '거의 ~하지 않는다'라는 준부정 부사입니다!",
@@ -147,8 +147,8 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "다음 부분 부정 문장 <code>Not all traces are recoverable.</code>의 정확한 의미는?",
     "choices": [
-      "표준 스펙상 모든 흔적이 예외 없이 전부 복구 불가능한 상태가 된다",
-      "모든 흔적이 다 복구 가능한 것은 아니다(일부 복구 불가)",
+      "모든 흔적이 단 하나의 예외도 없이 전부 복구 불가능하다",
+      "모든 흔적이 다 복구 가능한 것은 아니다(일부 불가)",
       "모든 흔적이 관리자 개입 없이 자동으로 완벽히 복구된다",
       "흔적이 하나도 남아 있지 않아 별도의 복구가 불필요하다"
     ],
@@ -199,10 +199,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "다음 영문 기술 문장에는 부정 표현의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The legacy script cannot hardly run without administrator privileges.</code></blockquote>",
     "choices": [
-      "cannot hardly에서 not을 빼고 can hardly로 고쳐 이중 부정을 없앤다",
+      "cannot hardly를 can hardly로 고쳐 이중 부정을 없앤다",
       "without을 with로 바꾸어 관리자 권한이 없어도 항상 실행되게 고친다",
       "run을 running으로 고쳐 문장 전체를 행위자 없는 수동태로 전환한다",
-      "표준 스펙상 hardly를 rarely로 교체하고 조동사 cannot은 원래 그대로 유지한다"
+      "hardly를 rarely로 교체하고 부정 조동사 cannot은 원래대로 유지한다"
     ],
     "answer": 0,
     "okMsg": "hardly 자체가 이미 부정 의미를 가지므로 cannot과 함께 쓰면 이중 부정 오류가 됩니다! can hardly가 맞습니다!",
@@ -251,10 +251,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>Neither A nor B passed.</code>의 뜻은?",
     "choices": [
-      "A와 B 둘 다 통과했다",
-      "표준 스펙상 A만 통과하고 B는 실패했다",
+      "A와 B 두 항목 모두 정상 통과했다",
+      "A만 통과하고 B는 검증에 실패했다",
       "A도 B도 둘 다 통과하지 못했다",
-      "A와 B 중 하나는 통과했다"
+      "A와 B 중 적어도 하나는 통과했다"
     ],
     "answer": 2,
     "okMsg": "Neither A nor B는 양쪽 전체 부정입니다.",
@@ -264,10 +264,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>The script runs only if root is active.</code>의 뜻은?",
     "choices": [
-      "실무 문서 기준 root가 꺼져 있어도 항상 실행된다",
+      "root가 꺼져 있어도 스크립트가 항상 실행된다",
       "오직 root가 활성화된 경우에만 실행된다",
-      "root가 활성화되면 실행이 중단된다",
-      "root와 무관하게 실행된다"
+      "root가 활성화되면 스크립트 실행이 중단된다",
+      "root 권한 여부와 무관하게 자동으로 실행된다"
     ],
     "answer": 1,
     "okMsg": "only if는 엄격한 필요조건입니다.",
@@ -277,10 +277,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 하",
     "stemHtml": "<code>Not all warnings are critical.</code>의 뜻은?",
     "choices": [
-      "단 하나의 경고도 치명적이지 않다",
-      "모든 경고가 예외 없이 치명적이다",
-      "모든 경고가 치명적인 것은 아니다(일부만 치명적)",
-      "경고가 아예 발생하지 않는다"
+      "단 하나의 경고도 시스템에 치명적이지 않다",
+      "발생한 모든 경고가 예외 없이 전부 치명적이다",
+      "모든 경고가 치명적인 것은 아니다(일부만 해당)",
+      "운영 환경에서는 경고가 아예 발생하지 않는다"
     ],
     "answer": 2,
     "okMsg": "Not all은 부분 부정입니다.",
@@ -368,10 +368,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 중",
     "stemHtml": "<code>None of the tests passed.</code> vs <code>Not all of the tests passed.</code> 차이는?",
     "choices": [
-      "전자는 0개 통과, 후자는 일부만 통과(전부는 아님)",
-      "차이가 없다",
+      "전자는 0개 통과, 후자는 일부만 통과",
+      "두 문장의 의미 차이가 전혀 없다",
       "전자는 일부 통과, 후자는 0개 통과",
-      "둘 다 100% 통과"
+      "두 문장 모두 100% 전체 통과를 뜻한다"
     ],
     "answer": 0,
     "okMsg": "None(전체 부정) vs Not all(부분 부정)입니다.",
@@ -433,10 +433,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "오류를 고친 것은?<br><blockquote><code>This tool doesn't rarely crash under load.</code></blockquote>",
     "choices": [
-      "doesn't rarely를 rarely로 고쳐 이중 부정을 제거한다",
-      "under를 on으로 고친다",
-      "rarely를 hardly로 바꾸고 doesn't는 유지한다 by default",
-      "crash를 crashing으로 고친다"
+      "doesn't rarely를 rarely로 고쳐 이중 부정을 뺀다",
+      "전치사 under를 on으로 고쳐 부하 조건을 바꾼다",
+      "rarely를 hardly로 바꾸고 조동사 doesn't는 유지한다",
+      "본동사 crash를 현재분사 crashing으로 바꾸어 쓴다"
     ],
     "answer": 0,
     "okMsg": "rarely는 부정 의미라 doesn't와 결합할 수 없습니다.",
@@ -446,10 +446,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "<code>Neither default mode nor debug mode enables encryption; data is encrypted only if TLS_STRICT=1.</code>에서 암호화가 켜지는 경우는?",
     "choices": [
-      "일반적으로 어떤 설정에서도 켜지지 않는다",
-      "기본 모드에서 자동으로 켜진다",
+      "어떤 모드나 설정에서도 절대 켜지지 않는다",
+      "별도 설정 없이 기본 모드에서 자동으로 켜진다",
       "TLS_STRICT=1일 때만 켜진다",
-      "디버그 모드에서 켜진다"
+      "개발용 디버그 모드에서 자동으로 켜진다"
     ],
     "answer": 2,
     "okMsg": "Neither ~ nor로 둘 다 꺼짐, only if TLS_STRICT=1일 때만 켜집니다.",
@@ -459,10 +459,10 @@ window.QUIZ_POOL = [
     "source": "EP.11 상",
     "stemHtml": "<code>Not every timeout results from network loss.</code>에서 추론 가능한 사실은?",
     "choices": [
-      "표준 스펙상 네트워크 손실은 절대 타임아웃을 일으키지 않는다",
-      "타임아웃은 더 이상 발생하지 않는다",
-      "네트워크 손실 외의 다른 원인으로 타임아웃이 날 수도 있다",
-      "모든 타임아웃은 100% 네트워크 손실 때문이다"
+      "네트워크 손실은 어떤 경우에도 타임아웃을 일으키지 않는다",
+      "패치 이후에는 타임아웃 오류가 더 이상 발생하지 않는다",
+      "네트워크 손실 외 다른 원인으로 타임아웃이 날 수 있다",
+      "발생하는 모든 타임아웃은 100% 네트워크 손실 때문이다"
     ],
     "answer": 2,
     "okMsg": "부분 부정(Not every)은 예외 원인의 존재를 시사합니다.",
@@ -473,9 +473,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Barely 2% of packets hit the fallback path.</code>의 해석은?",
     "choices": [
       "겨우 2% 남짓한 패킷만 폴백 경로를 탔다",
-      "폴백 경로가 완전히 비활성화됐다",
-      "실무 문서 기준 2%를 초과하는 패킷은 모두 삭제됐다",
-      "98%의 패킷이 폴백 경로를 탔다"
+      "설정에 의해 폴백 경로가 완전히 비활성화됐다",
+      "전체의 2%를 초과하는 패킷은 모두 폐기됐다",
+      "전체 중 98%의 패킷이 폴백 경로로 우회했다"
     ],
     "answer": 0,
     "okMsg": "Barely + 수치는 '겨우 ~에 불과한'입니다.",

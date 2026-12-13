@@ -192,9 +192,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 <strong>동작 차이</strong>를 올바르게 비교한 것은?<br><blockquote>(A) <code>The cache stores at least 10 items.</code><br>(B) <code>The cache stores at most 10 items.</code></blockquote>",
     "choices": [
       "(A)는 10개 이하만 저장하고, (B)는 10개 이상을 저장한다",
-      "(A)는 최소 10개 이상(≥ 10)을 저장하고, (B)는 최대 10개 이하(≤ 10)만 저장한다",
+      "(A)는 10개 이상(≥10), (B)는 10개 이하(≤10)를 저장한다",
       "(A)와 (B) 모두 정확히 10개만 저장한다는 동일한 제약이다",
-      "(A)는 10개 미만이고, (B)는 10개 초과를 뜻한다"
+      "(A)는 10개 미만(≤9)이고, (B)는 10개 초과(≥11)를 뜻한다"
     ],
     "answer": 1,
     "okMsg": "at least는 하한(>= 10), at most는 상한(<= 10)으로 방향이 정반대입니다!",
@@ -204,9 +204,9 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "다음 영문 가이드에는 <code>instead of</code>의 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>Instead of use plain HTTP, enable TLS for all internal API calls.</code></blockquote>",
     "choices": [
-      "use를 using으로 고쳐 전치사 of 뒤에 동명사가 오게 맞춘다",
-      "Instead of를 Whereas로 고쳐 대조 절을 만든다",
-      "enable을 enabling으로 고쳐 본동사를 없앤다",
+      "use를 using으로 고쳐 of 뒤 동명사를 맞춘다",
+      "Instead of를 접속사 Whereas로 고쳐 대조 절을 만든다",
+      "명령문 동사 enable을 enabling으로 고쳐 본동사를 없앤다",
       "all internal API calls를 under API calls로 바꾼다"
     ],
     "answer": 0,
@@ -297,7 +297,7 @@ window.QUIZ_POOL = [
     "choices": [
       "JSON과 XML을 둘 다 버려라",
       "XML보다는 JSON을 사용하라",
-      "JSON 대신 XML만 사용하라",
+      "JSON 대신 XML만 단독으로 사용하라",
       "JSON을 XML로 변환하라"
     ],
     "answer": 1,
@@ -360,10 +360,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>Memory must not exceed 256MB.</code>에서 256MB 사용은?",
     "choices": [
-      "메모리를 0으로 비워야 한다",
+      "메모리를 즉시 0으로 비워야 한다",
       "허용된다 (256MB 초과만 금지)",
-      "256MB 이상이어야 한다",
-      "표준 스펙상 위반이다 (255MB까지만 허용)"
+      "최소 256MB 이상을 써야 한다",
+      "위반이다 (255MB까지만 허용)"
     ],
     "answer": 1,
     "okMsg": "not exceed 256 = ≤ 256입니다.",
@@ -386,10 +386,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>more than 10</code>과 <code>at least 10</code>의 차이는?",
     "choices": [
-      "차이가 없다",
-      "둘 다 10 이하를 뜻한다",
-      "전자는 10 불포함(11부터), 후자는 10 포함(10부터)",
-      "전자는 10 포함, 후자는 10 불포함"
+      "두 표현 사이에 수치상 차이가 전혀 없다",
+      "두 표현 모두 10 이하의 범위만을 뜻한다",
+      "전자는 10 불포함(11~), 후자는 10 포함(10~)",
+      "전자는 10 포함(10~), 후자는 10 불포함(11~)"
     ],
     "answer": 2,
     "okMsg": "more than(>10) vs at least(≥10)입니다.",
@@ -399,10 +399,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 중",
     "stemHtml": "<code>The parser skips comments rather than failing.</code>의 해석은?",
     "choices": [
-      "주석이 없으면 파서가 멈춘다",
-      "파서가 주석을 코드로 실행한다",
+      "주석이 없으면 파서 실행이 즉시 멈춘다",
+      "파서가 주석 문자열을 코드로 직접 실행한다",
       "파서는 실패하기보다는 주석을 건너뛴다",
-      "일반적으로 파서가 주석을 만나면 즉시 실패한다"
+      "파서가 주석을 만나면 예외를 던지고 실패한다"
     ],
     "answer": 2,
     "okMsg": "A rather than B 구조입니다.",
@@ -451,7 +451,7 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "규칙 <code>Reject if size exceeds 10MB, items are under 1, or retries are at least 5.</code>에 걸려 <strong>거절되는</strong> 요청은?",
     "choices": [
-      "크기 10MB, 항목 1개, 재시도 4회",
+      "크기 9MB, 항목 1개, 재시도 4회",
       "크기 10MB, 항목 10개, 재시도 4회",
       "크기 10MB, 항목 2개, 재시도 5회",
       "크기 9MB, 항목 5개, 재시도 0회"
@@ -477,10 +477,10 @@ window.QUIZ_POOL = [
     "source": "EP.10 상",
     "stemHtml": "<code>While v1 buffered up to 4KB, v2 streams chunks rather than buffering.</code>의 핵심 변화는?",
     "choices": [
-      "v1과 v2 모두 버퍼링을 금지한다",
-      "v2는 버퍼 크기를 4KB에서 8KB로 늘렸다",
-      "v2는 스트리밍 대신 4KB 버퍼링을 강제한다",
-      "v1은 최대 4KB까지 버퍼링했지만 v2는 버퍼링 대신 청크 스트리밍을 쓴다"
+      "v1과 v2 모두 메모리 버퍼링 자체를 전면 금지한다",
+      "v2는 최대 버퍼 크기를 기존 4KB에서 8KB로 늘렸다",
+      "v2는 스트리밍 대신 4KB 고정 버퍼링을 강제한다",
+      "v1은 최대 4KB 버퍼링, v2는 청크 스트리밍을 쓴다"
     ],
     "answer": 3,
     "okMsg": "While 대조 + rather than 대체를 정확히 읽어야 합니다.",

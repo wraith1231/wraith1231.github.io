@@ -101,9 +101,9 @@ window.QUIZ_POOL = [
     "stemHtml": "영문 기술 문서나 시스템 로그에서 <code>by ~</code> 없는 <strong>수동태</strong>가 자주 쓰이는 가장 큰 이유는?",
     "choices": [
       "영어 문법상 주어가 사물일 때는 능동태를 쓸 수 없기 때문이다",
-      "행위자보다 처리 대상인 데이터나 시스템 상태가 더 중요하기 때문이다",
-      "수동태를 쓰면 문장의 길이가 항상 절반 이하로 줄어들기 때문이다",
-      "컴퓨터 로그에는 과거시제 동사를 직접 표기할 수 없기 때문이다"
+      "행위자보다 처리 대상 데이터나 시스템 상태가 중요하기 때문이다",
+      "수동태를 쓰면 기술 문장의 길이가 항상 절반 이하로 줄기 때문이다",
+      "컴퓨터 로그에는 과거시제 능동 동사를 직접 표기할 수 없기 때문이다"
     ],
     "answer": 1,
     "okMsg": "기술 문서에서는 '누가 했는가'보다 '어떤 객체·데이터가 어떻게 처리되는가'가 핵심입니다!",
@@ -205,8 +205,8 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 보안 감사 로그 문장에는 수동태 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>All user passwords must encrypted before they are stored in the database.</code></blockquote>",
     "choices": [
       "must encrypted를 must be encrypted로 고친다",
-      "are stored를 storing으로 고쳐 능동태로 바꾼다",
-      "before를 by로 바꾸어 행위자를 명시한다",
+      "are stored를 storing으로 고쳐 능동태 형태로 바꾼다",
+      "before를 전치사 by로 바꾸어 암호화 행위자를 명시한다",
       "All user passwords를 단수형으로 바꾸고 must를 삭제한다"
     ],
     "answer": 0,
@@ -218,9 +218,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장을 비교했을 때, 장애 조사 보고서에서 <strong>(B) 문장이 (A)보다 더 강력한 증거가 되는 이유</strong>는?<br><blockquote>(A) <code>The routing table was altered at 00:01:30.</code><br>(B) <code>The routing table has been altered by an external proxy since 00:01:30.</code></blockquote>",
     "choices": [
       "(B)는 변조가 이미 자동 복구되어 현재는 안전함을 보장하기 때문이다",
-      "(B)는 변조 주체(by ~)와 현재까지 변조 상태가 지속됨을 함께 명시하기 때문이다",
-      "(B)는 수동태가 아닌 능동태로 쓰여 문장 길이가 훨씬 간결하기 때문이다",
-      "(A)는 과거 시점을 알 수 없지만 (B)는 미래의 예정된 패치를 설명하기 때문이고 잘못 해석하는 경우다"
+      "(B)는 행위자(by ~)와 현재까지 변조 상태가 지속됨을 함께 밝히기 때문이다",
+      "(B)는 수동태가 아닌 능동태로 쓰여 보고서 문장이 훨씬 간결하기 때문이다",
+      "(A)는 과거 시점을 알 수 없지만 (B)는 향후 예정된 패치를 설명하기 때문이다"
     ],
     "answer": 1,
     "okMsg": "현재완료 수동태(has been altered)로 현재 지속 상태를, by an external proxy로 행위자까지 특정했기 때문입니다!",
@@ -295,10 +295,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>Raw passwords should not be stored in logs.</code>의 해석은?",
     "choices": [
-      "일반적으로 원본 비밀번호를 반드시 로그에 저장해야 한다",
-      "원본 비밀번호는 로그에 저장되지 않는 것이 권장된다",
-      "원본 비밀번호가 이미 로그에서 복구되었다",
-      "로그가 비밀번호를 자동으로 암호화한다"
+      "보안 감사를 위해 원본 비밀번호를 반드시 로그에 저장해야 한다",
+      "원본 비밀번호는 로그에 저장하지 않는 것이 권장된다",
+      "원본 비밀번호가 이미 로그 파일에서 안전하게 복구되었다",
+      "로그 시스템이 저장 시 비밀번호를 자동으로 암호화한다"
     ],
     "answer": 1,
     "okMsg": "should not be + p.p.는 비권장 수동태입니다.",
@@ -308,10 +308,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>The connection was dropped due to timeout.</code>에서 <code>by ~</code>가 생략된 이유는?",
     "choices": [
-      "영어 문법상 timeout 앞에는 by를 못 쓰기 때문이다",
-      "과거시제에서는 by를 절대 쓸 수 없기 때문이다",
-      "연결이 스스로 자신을 끊은 능동태이기 때문이다",
-      "행위자보다 연결이 끊긴 사건 자체가 중요하기 때문이다"
+      "영어 문법상 timeout 앞에는 by를 쓸 수 없기 때문이다",
+      "단순 과거시제 문장에서는 by를 생략해야 하기 때문이다",
+      "연결이 스스로 자신을 끊어 낸 능동태 문장이기 때문이다",
+      "행위자보다 연결이 끊긴 사건이 중요하기 때문이다"
     ],
     "answer": 3,
     "okMsg": "기술 로그는 행위자보다 처리 대상을 강조합니다.",
@@ -322,9 +322,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>All inputs are sanitized before parsing.</code>의 해석은?",
     "choices": [
       "모든 입력은 파싱 전에 정화(살균)된다",
-      "파싱이 끝난 뒤 입력이 삭제된다",
-      "실무 문서 기준 입력 중 일부만 선택적으로 무시된다",
-      "모든 입력이 파서를 직접 수정한다"
+      "파싱이 끝난 뒤에 입력이 모두 삭제된다",
+      "들어온 입력 중 일부만 선택적으로 무시된다",
+      "모든 입력이 파서 설정을 직접 수정한다"
     ],
     "answer": 0,
     "okMsg": "are sanitized는 현재 수동태 규칙입니다.",
@@ -334,10 +334,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 하",
     "stemHtml": "<code>The memory can be freed manually.</code>의 해석은?",
     "choices": [
-      "메모리가 자동으로 두 배 확장된다",
-      "메모리는 절대 해제할 수 없다",
+      "할당된 메모리가 자동으로 두 배 확장된다",
+      "할당된 메모리는 절대 수동 해제할 수 없다",
       "메모리는 수동으로 해제될 수 있다",
-      "메모리가 부팅 시 강제로 잠긴다"
+      "메모리가 시스템 부팅 시 강제로 잠긴다"
     ],
     "answer": 2,
     "okMsg": "can be + p.p.는 가능 수동태입니다.",
@@ -386,10 +386,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 중",
     "stemHtml": "<code>The audit log was altered.</code> vs <code>The audit log has been altered.</code>의 차이는?",
     "choices": [
-      "전자는 미래 예고, 후자는 과거 완료다",
-      "두 문장은 시제와 뉘앙스가 완전히 같다",
-      "전자는 능동태, 후자는 수동태다",
-      "전자는 과거 사건 기록, 후자는 지금도 변조된 상태임을 강조한다"
+      "전자는 미래의 변경 예고, 후자는 단순 과거 완료다",
+      "두 문장은 시제와 현재 상태 뉘앙스가 완전히 같다",
+      "전자는 행위자 중심 능동태, 후자는 대상 중심 수동태다",
+      "전자는 과거 기록, 후자는 지금도 변조된 상태임을 뜻한다"
     ],
     "answer": 3,
     "okMsg": "현재완료 수동태(has been p.p.)는 현재까지 유지되는 상태를 강조합니다.",
@@ -412,10 +412,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 중",
     "stemHtml": "다음 문장 <code>The job was aborted by the scheduler.</code>에서 동작을 당한 대상과 행위자는?",
     "choices": [
-      "대상: The job / 행위자: 없음",
+      "대상: The job / 행위자: 문장에 명시 없음",
       "대상: the scheduler / 행위자: The job",
       "대상: The job / 행위자: the scheduler",
-      "대상: aborted / 행위자: The job"
+      "대상: aborted / 행위자: The job(주어)"
     ],
     "answer": 2,
     "okMsg": "주어가 대상, by 뒤가 행위자입니다.",
@@ -426,9 +426,9 @@ window.QUIZ_POOL = [
     "stemHtml": "기술 문서에서 <code>The port is bound at startup.</code>의 <code>bound</code> 원형과 뜻은?",
     "choices": [
       "bind — 포트가 시작 시 묶인다(할당된다)",
-      "실무 문서 기준 break — 포트가 시작 시 깨진다",
-      "bounce — 포트가 튕겨 나간다",
-      "build — 포트가 새로 빌드된다"
+      "break — 포트가 시작 시 충돌해 끊긴다",
+      "bounce — 포트가 재시작하며 튕겨 나간다",
+      "build — 포트가 실행 전에 새로 빌드된다"
     ],
     "answer": 0,
     "okMsg": "bind의 과거분사가 bound입니다.",
@@ -439,9 +439,9 @@ window.QUIZ_POOL = [
     "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>All temporary files should deleted after the build finishes.</code></blockquote>",
     "choices": [
       "should deleted를 should be deleted로 고친다",
-      "All temporary files를 단수로 바꾼다 by default",
-      "finishes를 finished로 고친다",
-      "after를 by로 고친다"
+      "All temporary files를 단수형 명사로 바꾸어 맞춘다",
+      "finishes를 과거형 finished로 고쳐 시제를 맞춘다",
+      "접속사 after를 전치사 by로 고쳐 행위자를 나타낸다"
     ],
     "answer": 0,
     "okMsg": "조동사 뒤 수동태에는 반드시 be가 필요합니다.",
@@ -451,10 +451,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 상",
     "stemHtml": "문법 오류가 있는 곳을 바르게 고친 것은?<br><blockquote><code>The session token has altered by an unknown proxy since midnight.</code></blockquote>",
     "choices": [
-      "since를 for로 고쳐 기간을 나타낸다",
-      "has altered를 has been altered로 고쳐 수동태를 맞춘다",
-      "by를 with로 고쳐 도구를 나타낸다",
-      "altered를 altering으로 고친다"
+      "since를 전치사 for로 고쳐 지속 기간을 나타낸다",
+      "has altered를 has been altered로 고친다",
+      "행위자 by를 도구 전치사 with로 고쳐 문맥을 맞춘다",
+      "과거분사 altered를 현재분사 altering으로 고친다"
     ],
     "answer": 1,
     "okMsg": "토큰이 변조를 당하고 뒤에 by 행위자가 있으므로 has been altered여야 합니다.",
@@ -464,10 +464,10 @@ window.QUIZ_POOL = [
     "source": "EP.03 상",
     "stemHtml": "다음 감사 보고서 문장이 <strong>책임 소재를 특정할 수 있는 이유</strong>는?<br><blockquote><code>The whitelist rule was overwritten by service-account-04 at 03:12.</code></blockquote>",
     "choices": [
-      "행위자를 의도적으로 생략했기 때문이다",
-      "by 뒤에 행위자(service-account-04)와 시각이 명시되어 있기 때문이다",
-      "수동태 대신 능동태로 쓰였기 때문이다",
-      "현재완료 시제로 미래 동작을 예고했기 때문이다"
+      "보안을 위해 행위자를 의도적으로 생략했기 때문이다",
+      "by 뒤의 행위자(service-account-04)와 시각이 명시됐다",
+      "수동태 대신 책임 주체가 드러나는 능동태로 쓰였기 때문이다",
+      "현재완료 시제를 사용해 향후 덮어쓰기 동작을 예고했기 때문이다"
     ],
     "answer": 1,
     "okMsg": "by service-account-04로 행위자를 명시했습니다.",
@@ -478,9 +478,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server closed the socket.</code><br>(B) <code>The socket was closed.</code></blockquote>",
     "choices": [
       "(A)는 클라이언트가 닫았음을, (B)는 서버가 닫았음을 뜻한다",
-      "(A)는 미래 예고, (B)는 상시 규칙이다",
-      "(A)는 서버가 닫았음을 명시하고, (B)는 누가 닫았는지 밝히지 않은 채 닫힌 사실만 알린다",
-      "(A)는 아직 열려 있고, (B)는 닫혀 있다"
+      "(A)는 미래의 종료 예고이고, (B)는 항상 적용되는 규칙이다",
+      "(A)는 서버를 행위자로 밝히고, (B)는 닫힌 사실만 알린다",
+      "(A)는 소켓이 아직 열려 있고, (B)는 이미 닫혀 있음을 뜻한다"
     ],
     "answer": 2,
     "okMsg": "능동태는 행위자를 밝히고, by 없는 수동태는 결과 사실만 기술합니다.",

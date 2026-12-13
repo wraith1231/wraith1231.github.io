@@ -116,10 +116,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "기술 문서에서 <code>The gateway validates every token before routing.</code>처럼 <strong>현재시제</strong>를 쓰는 주된 이유는?",
     "choices": [
-      "어제 발생한 일회성 장애를 기록하기 위해",
-      "항상 성립하는 시스템의 동작 규칙을 설명하기 위해",
-      "향후 업데이트에서 삭제될 기능을 예고하기 위해",
-      "사용자에게 명령을 내리는 명령문을 만들기 위해"
+      "어제 발생한 일회성 장애 이력을 기록하기 위해",
+      "항상 성립하는 시스템 동작 규칙을 설명하기 위해",
+      "향후 업데이트에서 삭제될 구버전 기능을 예고하기 위해",
+      "사용자에게 직접 명령을 내리는 명령문을 만들기 위해"
     ],
     "answer": 1,
     "okMsg": "기술 명세서에서 현재시제는 변하지 않는 시스템의 기본 동작 규칙(스펙)을 나타냅니다!",
@@ -142,10 +142,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "다음 중 <code>deprecate</code>의 실무적 의미로 가장 알맞은 것은?",
     "choices": [
-      "새 기능을 정식으로 출시해 기본값으로 설정하다",
-      "구버전 기능의 사용을 권장하지 않고 향후 폐기 예정으로 표시하다",
-      "서버의 CPU 사용량을 절반 이하로 최적화하다",
-      "데이터베이스의 백업 본을 다른 리전으로 복제하다"
+      "새 기능을 정식으로 출시해 기본 옵션으로 설정하다",
+      "구버전 사용을 비권장하고 향후 폐기 예정으로 표시하다",
+      "서버의 CPU와 메모리 사용량을 절반 이하로 최적화하다",
+      "데이터베이스의 백업 본을 다른 리전 서버로 복제하다"
     ],
     "answer": 1,
     "okMsg": "deprecated는 당장 에러가 안 나더라도 곧 사라질 구버전 기능이니 쓰지 말라는 경고입니다!",
@@ -155,10 +155,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 하",
     "stemHtml": "다음 문장의 <code>will overwrite</code>가 전달하는 뉘앙스로 가장 알맞은 것은?<br><blockquote><code>Calling reset will overwrite the audit buffer.</code></blockquote>",
     "choices": [
-      "리셋을 호출하면 감사 버퍼가 덮어써지는 확정적 결과가 발생한다",
+      "리셋 호출 시 감사 버퍼가 덮어써지는 확정적 결과다",
       "과거에 리셋을 호출했을 때 감사 버퍼가 복구된 적이 있다",
       "감사 버퍼가 가득 차면 리셋 기능이 자동으로 비활성화된다",
-      "리셋을 호출하더라도 감사 버퍼의 기존 데이터는 안전하다"
+      "리셋을 호출하더라도 감사 버퍼의 기존 데이터는 유지된다"
     ],
     "answer": 0,
     "okMsg": "기술 문서의 will은 특정 동작 실행 시 반드시 뒤따르는 결과·경고를 나타냅니다!",
@@ -195,9 +195,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 로그 문장의 <strong>시제 차이</strong>를 올바르게 해석한 것은?<br><blockquote>(A) <code>The server cached the expired key at 00:01.</code><br>(B) <code>The server has already cached the expired key.</code></blockquote>",
     "choices": [
       "(A)는 현재도 캐시에 남아 있음을 강조하고, (B)는 과거 시점의 단순 기록이다",
-      "(A)는 특정 과거 시점의 사건 기록이고, (B)는 그 결과가 현재 상태까지 유지됨을 강조한다",
-      "시스템 동작상 (A)는 앞으로 캐시될 예정임을 뜻하고, (B)는 캐시 기능 자체가 삭제되었음을 뜻한다",
-      "(A)와 (B)는 시제 표기만 다를 뿐 시스템의 현재 상태를 동일하게 나타낸다"
+      "(A)는 과거 시점의 사건 기록이고, (B)는 그 결과가 현재까지 유지됨을 뜻한다",
+      "(A)는 앞으로 캐시될 예정임을 뜻하고, (B)는 캐시 기능 자체가 삭제되었음을 뜻한다",
+      "(A)와 (B)는 시제 표기만 다를 뿐 시스템의 현재 캐시 상태를 동일하게 나타낸다"
     ],
     "answer": 1,
     "okMsg": "과거시제(cached)는 과거 사건 기록, 현재완료(has cached)는 과거에 캐시되어 지금도 그 상태임을 강조합니다!",
@@ -234,9 +234,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 영문 경고문에서 <strong>시제와 동사 의미의 조합</strong>으로 인해 개발자가 즉시 취해야 할 가장 적절한 조치는?<br><blockquote><code>This migration tool has already initialized the schema, and running it again will overwrite existing records.</code></blockquote>",
     "choices": [
       "스키마가 아직 초기화되지 않았으므로 도구를 한 번 더 실행해 초기화를 완료한다",
-      "이미 초기화가 끝난 상태이며 재실행 시 기존 레코드가 덮어써지므로 재실행을 중단한다",
+      "이미 초기화가 끝났고 재실행 시 기존 레코드가 덮어써지므로 실행을 중단한다",
       "기존 레코드가 자동으로 백업된 뒤 새 레코드가 끝에 덧붙여지므로 안심하고 재실행한다",
-      "도구가 폐기 예정 상태이므로 스키마 초기화 자체가 무시되니 로그만 삭제한다"
+      "도구가 폐기 예정 상태라 스키마 초기화 자체가 무시되므로 로그만 정리하고 끝낸다"
     ],
     "answer": 1,
     "okMsg": "has already initialized(이미 초기화 완료) + will overwrite(재실행 시 덮어쓰기 경고)이므로 재실행을 멈춰야 합니다!",
@@ -376,10 +376,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "시제 감각상 <code>The worker has already revoked the token.</code>이 전달하는 현재 상태는?",
     "choices": [
-      "토큰이 매시간 반복적으로 재발급된다",
-      "표준 스펙상 토큰이 취소되기 직전이라 지금은 유효하다",
-      "토큰이 내일 오전에 취소될 예정이다",
-      "토큰이 이미 취소되어 지금 이 순간에도 무효 상태다"
+      "토큰이 매시간 정각마다 반복적으로 재발급된다",
+      "토큰이 취소되기 직전이라 지금은 아직 유효하다",
+      "토큰이 내일 오전 정기 점검 때 취소될 예정이다",
+      "토큰이 이미 취소되어 현재도 무효 상태다"
     ],
     "answer": 3,
     "okMsg": "현재완료(has revoked)는 과거 동작이 현재 상태까지 이어짐을 강조합니다!",
@@ -390,9 +390,9 @@ window.QUIZ_POOL = [
     "stemHtml": "로그 <code>The daemon crashed at 02:14:09.</code>에 단순 과거시제를 쓴 이유는?",
     "choices": [
       "특정 과거 시각에 발생해 끝난 사건 기록이기 때문이다",
-      "실무 문서 기준 항상 성립하는 시스템 기본 규칙을 설명하기 때문이다",
-      "앞으로 발생할 확정적 경고를 예고하기 때문이다",
-      "현재도 충돌이 무한 반복 중임을 강조하기 때문이다"
+      "항상 성립하는 시스템 기본 동작 규칙이기 때문이다",
+      "앞으로 발생할 확정적 오류 경고를 예고하기 때문이다",
+      "현재 시점까지도 충돌이 무한 반복 중임을 강조하기 때문이다"
     ],
     "answer": 0,
     "okMsg": "타임스탬프와 함께 쓰이는 과거형은 특정 시점의 로그 사건 기록입니다!",
@@ -402,10 +402,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "문서 경고 <code>Running flush will discard uncommitted writes.</code>에서 <code>will</code>의 기능은?",
     "choices": [
-      "이미 버퍼가 비워져 있음을 보고한다",
-      "과거에 발생했던 일회성 오류를 회상한다",
-      "명령 실행 시 반드시 뒤따르는 확정적 결과를 경고한다",
-      "시스템 동작상 사용자의 선택적 희망 사항을 정중히 묻는다"
+      "이미 버퍼가 깨끗하게 비워져 있음을 보고한다",
+      "과거 실행에서 발생했던 일회성 오류를 회상한다",
+      "실행 시 반드시 뒤따르는 확정적 결과를 경고한다",
+      "사용자의 선택적 희망 사항을 정중하게 확인한다"
     ],
     "answer": 2,
     "okMsg": "기술 문서의 will은 특정 동작 실행 시 발생하는 확정적 결과·경고입니다!",
@@ -441,10 +441,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 중",
     "stemHtml": "문장 <code>The service validates every signature before forwarding.</code>의 시제 의미는?",
     "choices": [
-      "다음 버전부터 새로 도입될 미래 기능이다",
-      "실무 문서 기준 어젯밤 딱 한 번 실행되고 끝난 임시 작업이다",
-      "이미 폐기되어 더 이상 실행되지 않는 규칙이다",
-      "시점과 무관하게 항상 적용되는 시스템 동작 규칙이다"
+      "다음 메이저 버전부터 새로 도입될 미래 기능이다",
+      "어젯밤 딱 한 번 실행되고 종료된 임시 작업이다",
+      "이미 폐기되어 더 이상 실행되지 않는 구버전 규칙이다",
+      "시점과 무관하게 항상 적용되는 동작 규칙이다"
     ],
     "answer": 3,
     "okMsg": "기술 문서의 현재시제는 항상 성립하는 스펙·규칙을 나타냅니다!",
@@ -454,10 +454,10 @@ window.QUIZ_POOL = [
     "source": "EP.02 상",
     "stemHtml": "다음 문장의 시제 오류를 고친 것으로 가장 알맞은 것은?<br><blockquote><code>The server deprecated the v1 key since March 2024.</code></blockquote>",
     "choices": [
-      "deprecated를 allocates로 바꾸어 의미를 반전한다 by default",
-      "since를 will로 바꾸어 미래 시제로 통일한다",
-      "deprecated를 has deprecated로 고쳐 현재까지 지속됨을 나타낸다",
-      "March 2024를 at runtime으로 바꾼다"
+      "deprecated를 allocates로 바꾸어 키 할당 의미로 고친다",
+      "since를 will로 바꾸어 미래 시제 문장으로 통일한다",
+      "deprecated를 has deprecated로 고쳐 현재 지속을 맞춘다",
+      "March 2024를 at runtime으로 바꾸어 시점을 지운다"
     ],
     "answer": 2,
     "okMsg": "since + 과거 시점은 현재완료(has deprecated)와 짝을 이뤄야 합니다!",
@@ -493,9 +493,9 @@ window.QUIZ_POOL = [
     "source": "EP.02 상",
     "stemHtml": "다음 로그 3줄을 보고 현재 시스템 상태를 가장 정확히 진단한 것은?<br><blockquote><code>1. Config initialized at 01:00.<br>2. Admin has revoked key-A.<br>3. Calling sync will flush the queue.</code></blockquote>",
     "choices": [
-      "key-A는 아직 유효하며 1시에 큐가 이미 비워졌다",
-      "key-A가 앞으로 취소될 예정이며 sync는 큐를 보존한다",
-      "설정은 1시에 초기화됐고 key-A는 현재 무효이며, sync 호출 시 큐가 비워진다",
+      "key-A는 아직 유효하며 1시에 대기 큐가 이미 비워졌다",
+      "key-A가 곧 취소될 예정이며 sync는 기존 큐를 보존한다",
+      "1시에 초기화됐고 key-A는 무효며 sync 시 큐가 비워진다",
       "설정이 아직 초기화되지 않아 sync를 호출해야 초기화된다"
     ],
     "answer": 2,

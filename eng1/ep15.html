@@ -256,9 +256,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Volatile</code> / <code>Ephemeral</code>의 뜻은?",
     "choices": [
       "전원·세션 종료 시 사라지는 휘발성·임시성",
-      "표준 스펙상 여러 코어에서 병렬 실행되는 성질",
-      "디스크에 영구 보존되는 성질",
-      "원자적으로 롤백되는 성질"
+      "멀티 코어에서 동시에 병렬로 실행되는 성질",
+      "전원이 꺼져도 디스크에 영구 보존되는 성질",
+      "실패 시 이전 상태로 전부 되돌리는 원자적 성질"
     ],
     "answer": 0,
     "okMsg": "volatile/ephemeral ↔ persistent입니다.",
@@ -281,10 +281,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Parallelism</code>의 뜻은?",
     "choices": [
-      "단일 코어에서 작업을 번갈아 처리",
-      "데이터베이스 롤백",
-      "멀티 코어에서 여러 작업을 물리적으로 동시 실행",
-      "시스템 동작상 같은 요청을 여러 번 보내도 결과 동일"
+      "단일 코어에서 작업을 번갈아 처리함",
+      "트랜잭션 실패 시 되돌리는 롤백 기능",
+      "멀티 코어에서 작업을 물리적으로 동시 실행함",
+      "같은 요청을 여러 번 보내도 결과가 항상 같음"
     ],
     "answer": 2,
     "okMsg": "Parallelism = 물리적 병렬 실행입니다.",
@@ -295,8 +295,8 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Concurrency</code>의 뜻은?",
     "choices": [
       "여러 작업을 번갈아 다루는 논리적 구조",
-      "지연 시간을 측정하는 단위",
-      "파일을 영구 저장하는 방식",
+      "요청 처리 지연 시간의 측정 단위",
+      "파일을 디스크에 영구 저장하는 방식",
       "반드시 멀티 코어가 필요한 물리적 동시 실행"
     ],
     "answer": 0,
@@ -320,9 +320,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 하",
     "stemHtml": "<code>Atomic</code>의 뜻은?",
     "choices": [
-      "실무 문서 기준 여러 단계로 나눠 일부만 커밋하는 연산",
-      "선형 시간에 끝나는 정렬",
-      "휘발성 메모리에만 쓰는 연산",
+      "작업을 나눠 일부만 부분 커밋하는 연산",
+      "입력 크기에 비례해 선형 시간에 끝나는 정렬",
+      "재시작 시 사라지는 메모리에만 쓰는 연산",
       "전부 성공하거나 전부 실패하는 불가분 연산"
     ],
     "answer": 3,
@@ -373,9 +373,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>DB disk IO is the main bottleneck.</code>의 뜻은?",
     "choices": [
       "DB 디스크 입출력이 전체 성능의 주된 병목이다",
-      "실무 문서 기준 DB 디스크가 영구 저장을 지원한다",
-      "DB 디스크가 오버헤드를 없앤다",
-      "DB 디스크가 멱등성을 보장한다"
+      "DB 디스크가 재부팅 후에도 데이터를 영구 보존한다",
+      "DB 디스크가 요청당 오버헤드를 없앤다",
+      "DB 디스크가 중복 요청의 멱등성을 보장한다"
     ],
     "answer": 0,
     "okMsg": "main bottleneck = 주된 병목입니다.",
@@ -386,9 +386,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>Encryption adds 3ms of overhead per request.</code>의 뜻은?",
     "choices": [
       "암호화가 요청당 3ms의 부가 비용을 추가한다",
-      "시스템 동작상 암호화가 지연을 3ms 줄여 준다",
-      "암호화가 처리량을 3배 늘린다",
-      "암호화가 3ms 후 자동 해제된다"
+      "암호화가 전체 네트워크 지연을 3ms 줄여 준다",
+      "암호화가 초당 처리량을 기존보다 3배 높여 준다",
+      "암호화 세션이 3ms 뒤에 자동으로 만료·해제된다"
     ],
     "answer": 0,
     "okMsg": "adds overhead = 부가 비용 추가입니다.",
@@ -398,10 +398,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>Non-idempotent endpoints require an idempotency key.</code>의 이유는?",
     "choices": [
-      "지연 시간을 0ms로 줄이기 위해",
-      "메모리를 휘발성으로 바꾸기 위해",
-      "단일 코어를 멀티 코어로 늘리기 위해",
-      "네트워크 재시도 시 중복 결제·중복 생성을 막기 위해"
+      "모든 API 요청의 지연 시간을 0ms로 줄이기 위해",
+      "서버의 영구 저장소를 휘발성 메모리로 바꾸기 위해",
+      "단일 코어 환경을 멀티 코어 병렬 구조로 늘리기 위해",
+      "재시도 시 중복 결제·중복 생성을 막기 위해"
     ],
     "answer": 3,
     "okMsg": "재시도 중복 방지용 키입니다.",
@@ -411,10 +411,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>The transfer must be atomic.</code>를 어긴 장애 사례는?",
     "choices": [
-      "A 계좌에서 출금만 되고 B 계좌 입금은 실패한 채 끝났다",
-      "이체 요청이 10ms 만에 완료되었다",
-      "입금 실패 시 출금도 함께 롤백되었다",
-      "출금과 입금이 모두 성공했다"
+      "A 출금만 되고 B 입금은 실패한 채 끝났다",
+      "계좌 이체 요청이 10ms 만에 정상 완료되었다",
+      "입금 실패 시 A 계좌 출금도 함께 롤백되었다",
+      "출금과 입금이 하나의 트랜잭션으로 성공했다"
     ],
     "answer": 0,
     "okMsg": "부분 성공(출금만 성공)이 원자성 위반입니다.",
@@ -424,9 +424,9 @@ window.QUIZ_POOL = [
     "source": "EP.15 중",
     "stemHtml": "<code>Ephemeral containers lose local files on restart.</code>의 뜻은?",
     "choices": [
-      "컨테이너는 재시작해도 로컬 파일을 영구 보존한다",
-      "로컬 파일이 자동으로 백업된다",
-      "컨테이너는 재시작할 수 없다",
+      "컨테이너가 재시작해도 로컬 파일을 영구 보존한다",
+      "재시작 직전에 로컬 파일이 외부로 자동 백업된다",
+      "임시 컨테이너는 한 번 실행하면 재시작할 수 없다",
       "임시 컨테이너는 재시작 시 로컬 파일을 잃는다"
     ],
     "answer": 3,
@@ -437,10 +437,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Batching increases throughput at the cost of slightly higher latency.</code>의 정확한 해석은?",
     "choices": [
-      "배치 처리는 오버헤드를 완전히 제거한다",
-      "시스템 동작상 배치 처리는 지연을 0으로 만들고 처리량을 줄인다",
-      "배치 처리는 약간의 지연 증가를 대가로 처리량을 높인다",
-      "배치 처리는 처리량과 지연을 둘 다 악화시킨다"
+      "배치 처리는 시스템의 모든 부가 비용을 제거한다",
+      "배치 처리는 지연을 0으로 만드는 대신 처리량을 줄인다",
+      "배치 처리는 지연 증가를 대가로 처리량을 높인다",
+      "배치 처리는 처리량과 지연 시간을 모두 악화시킨다"
     ],
     "answer": 2,
     "okMsg": "at the cost of ~ = ~을 대가로입니다.",
@@ -463,10 +463,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Making the webhook handler idempotent prevented duplicate charges during the retry storm.</code>의 의미는?",
     "choices": [
-      "웹훅 핸들러가 재시도를 전면 차단해 모든 결제가 실패했다",
-      "웹훅 핸들러가 데이터를 휘발성 메모리에 버렸다",
-      "웹훅 핸들러를 멱등하게 만든 덕분에 재시도 폭풍 중 이중 청구를 막았다",
-      "재시도 폭풍 때문에 멱등성이 깨져 이중 청구가 났다"
+      "웹훅 핸들러가 모든 재시도를 차단해 결제가 실패했다",
+      "웹훅 핸들러가 결제 이력을 휘발성 메모리에 버렸다",
+      "멱등한 핸들러 덕분에 재시도 중 이중 청구를 막았다",
+      "재시도 폭풍으로 멱등성이 깨져 중복 청구가 발생했다"
     ],
     "answer": 2,
     "okMsg": "idempotent 설계로 중복 청구를 방지했습니다.",
@@ -476,10 +476,10 @@ window.QUIZ_POOL = [
     "source": "EP.15 상",
     "stemHtml": "<code>Persistent volume vs Ephemeral disk</code> 선택 기준 중 옳은 것은?",
     "choices": [
-      "실무 문서 기준 데이터베이스 파일은 Ephemeral, 임시 캐시는 Persistent를 쓴다",
-      "둘 다 재부팅 시 데이터가 영구 삭제된다",
-      "둘 다 영구 저장이므로 차이가 없다",
-      "데이터베이스 파일은 Persistent, 임시 캐시·빌드 산출물은 Ephemeral을 쓴다"
+      "DB 파일은 Ephemeral, 임시 캐시는 Persistent를 쓴다",
+      "두 스토리지 모두 재부팅하면 저장된 데이터가 영구 삭제된다",
+      "두 스토리지 모두 디스크 영구 저장이라 실무상 차이가 없다",
+      "DB 파일은 Persistent, 임시 캐시는 Ephemeral을 쓴다"
     ],
     "answer": 3,
     "okMsg": "영구 데이터는 Persistent, 임시 데이터는 Ephemeral입니다.",

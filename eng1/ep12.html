@@ -188,7 +188,7 @@ window.QUIZ_POOL = [
       "변수명을 isEnabled로 바꾸고 if (!isEnabled)로 쓴다",
       "변수명을 isDisabled로 바꾸고 if (!isDisabled)로 쓴다",
       "변수명을 isEnabled로 바꾸고 if (isEnabled)로 쓴다",
-      "변수명을 flag1로 바꾸고 주석을 세 줄 추가한다"
+      "변수명을 flag1로 바꾸고 의미를 설명하는 주석을 세 줄 단다"
     ],
     "answer": 0,
     "okMsg": "isNotDisabled = 활성화됨(isEnabled)이므로, !isNotDisabled는 if (!isEnabled)와 논리적으로 완전히 동일합니다!",
@@ -354,10 +354,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "<code>validateAndSaveAndEmail()</code> 같은 함수명이 나쁜 신호인 이유는?",
     "choices": [
-      "함수명이 20자를 넘으면 컴파일 에러가 나기 때문이다",
-      "영어 문법상 And를 두 번 쓸 수 없기 때문이다",
-      "동사 원형으로 시작하지 않았기 때문이다",
-      "한 함수가 세 가지 책임을 떠안아 단일 책임 원칙을 어겼음을 드러낸다"
+      "함수명이 20자를 넘으면 컴파일러가 문법 에러를 내기 때문이다",
+      "영어 네이밍 문법상 접속사 And를 두 번 이상 쓸 수 없기 때문이다",
+      "함수명이 동사 원형이 아닌 명사 형태로 잘못 시작되었기 때문이다",
+      "한 함수가 세 가지 책임을 맡아 단일 책임 원칙을 어기기 때문이다"
     ],
     "answer": 3,
     "okMsg": "And가 반복되면 함수 분리가 필요하다는 신호입니다.",
@@ -367,10 +367,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 중",
     "stemHtml": "<code>fetchConfig()</code>와 <code>getConfig()</code>의 실무 뉘앙스 차이는?",
     "choices": [
-      "아무 차이가 없다",
-      "fetch는 네트워크/DB 원격 조회, get은 메모리 로컬 조회",
-      "fetch는 로컬, get은 원격",
-      "fetch는 삭제, get은 생성"
+      "실무 네이밍에서 두 접두사의 의미 차이는 전혀 없다",
+      "fetch는 원격(네트워크/DB) 조회, get은 로컬 조회",
+      "fetch는 메모리 로컬 조회, get은 원격 서버 조회",
+      "fetch는 기존 설정 삭제, get은 새 설정 생성"
     ],
     "answer": 1,
     "okMsg": "fetch는 지연·실패 가능성이 있는 원격 조회를 암시합니다.",
@@ -432,10 +432,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "시그니처 <code>User fetchUsers(id)</code>의 네이밍 모순은?",
     "choices": [
-      "단일 User를 반환하면서 함수명은 복수 fetchUsers로 지어 오해를 부른다",
-      "fetch는 DB 조회에 쓸 수 없다",
-      "id는 예약어라 매개변수로 못 쓴다",
-      "User는 소문자로 써야 한다"
+      "단일 User를 반환하는데 함수명이 복수 fetchUsers다",
+      "fetch 접두사는 데이터베이스 조회 함수에 쓸 수 없다",
+      "매개변수 id는 언어 예약어라 함수 인자로 못 쓴다",
+      "반환 타입 User는 관례상 전부 소문자로 써야 한다"
     ],
     "answer": 0,
     "okMsg": "단수 반환이면 fetchUser(id)로 맞춰야 합니다.",
@@ -445,10 +445,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "변수명 <code>delay = 5000</code>에서 발생할 수 있는 실무 버그와 해결 네이밍은?",
     "choices": [
-      "delay는 불리언이므로 isDelay로 고친다",
-      "5000은 상수이므로 delayList로 고친다",
-      "초인지 밀리초인지 헷갈려 5000초 대기할 수 있으므로 delayMs로 단위를 명시한다",
-      "단어를 줄여 d로 고쳐야 안전하다"
+      "delay는 참·거짓 불리언이므로 isDelay로 고쳐야 한다",
+      "5000은 고정된 상수 목록이므로 delayList로 고쳐야 한다",
+      "초·밀리초 혼동 위험이 있어 delayMs로 단위를 명시한다",
+      "변수 길이를 줄이기 위해 한 글자 d로 고쳐야 안전하다"
     ],
     "answer": 2,
     "okMsg": "단위를 변수명에 포함(delayMs)하면 단위 착각 버그를 막습니다.",
@@ -471,10 +471,10 @@ window.QUIZ_POOL = [
     "source": "EP.12 상",
     "stemHtml": "<code>shouldEncryptPayload</code>와 <code>encryptPayload()</code>의 역할 구분은?",
     "choices": [
-      "전자는 함수, 후자는 상수",
-      "둘 다 문자열을 반환하는 변수",
-      "전자는 암호화 여부를 뜻하는 불리언, 후자는 실제 암호화를 실행하는 함수",
-      "차이가 없다"
+      "전자는 암호화를 실행하는 함수, 후자는 고정된 상수다",
+      "둘 다 암호화된 문자열 결과를 반환하는 일반 변수다",
+      "전자는 암호화 여부 불리언, 후자는 암호화 실행 함수다",
+      "두 식별자는 괄호 표기만 다를 뿐 역할 차이가 없다"
     ],
     "answer": 2,
     "okMsg": "should~는 불리언 상태, 동사+명사는 실행 함수입니다.",

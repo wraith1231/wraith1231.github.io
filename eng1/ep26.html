@@ -206,9 +206,9 @@ window.QUIZ_POOL = [
     "stemHtml": "코드 리뷰 댓글에서 <code>LGTM</code>과 <code>Nit:</code>이 각각 뜻하는 조합으로 옳은 것은?",
     "choices": [
       "LGTM: 승인함 / Nit: 사소한 제안(머지 안 막음)",
-      "LGTM: 치명적 오류 / Nit: 즉시 병합 승인",
-      "LGTM: 재현 불가 / Nit: 임시 우회책",
-      "시스템 동작상 LGTM: 하위 호환 파괴 / Nit: 필수 보안 수정"
+      "LGTM: 치명적 오류 / Nit: 검토 없이 즉시 병합 승인",
+      "LGTM: 버그 재현 불가 / Nit: 임시 우회책 적용 요청",
+      "LGTM: 하위 호환 파괴 / Nit: 배포 전 필수 보안 수정"
     ],
     "answer": 0,
     "okMsg": "LGTM(Looks Good To Me = 승인) / Nit(nitpick = 사소한 제안, 비차단)!",
@@ -231,7 +231,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "다음 문장에서 진짜 <strong>주절의 본동사</strong>와 <strong>수식어 덩어리</strong>를 올바르게 찾은 것은?<br><blockquote><code>The payload returned by the legacy node triggered a timeout.</code></blockquote>",
     "choices": [
-      "본동사: returned / 수식어: triggered a timeout (not applicable here)",
+      "본동사: returned / 수식어: triggered a timeout",
       "본동사: triggered / 수식어: returned by the legacy node",
       "본동사: legacy / 수식어: The payload returned",
       "본동사: timeout / 수식어: by the legacy node"
@@ -400,10 +400,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "수동태 <code>Memory must be freed.</code>의 해석은?",
     "choices": [
-      "실무 문서 기준 메모리를 해제하면 안 된다",
-      "메모리가 스스로 할당한다",
+      "할당된 메모리를 임의로 해제하면 안 된다",
+      "운영체제 없이 메모리가 스스로 할당한다",
       "메모리는 반드시 해제되어야 한다",
-      "메모리가 이미 비었다"
+      "이미 모든 메모리가 비어 있는 상태다"
     ],
     "answer": 2,
     "okMsg": "must be + p.p. 의무 수동태입니다.",
@@ -465,10 +465,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 하",
     "stemHtml": "<code>Retry unless the error is 400.</code>의 뜻은?",
     "choices": [
-      "400 에러를 무시하라",
-      "시스템 동작상 에러가 400일 때만 재시도하라",
+      "발생한 400 에러를 로그 없이 무시하라",
+      "응답 에러가 400일 때만 요청을 재시도하라",
       "에러가 400이 아닌 한 재시도하라",
-      "절대 재시도하지 마라"
+      "어떤 에러가 나도 절대 재시도하지 마라"
     ],
     "answer": 2,
     "okMsg": "unless = if not입니다.",
@@ -635,9 +635,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>signed with key-A by auth-node</code>에서 도구와 행위자는?",
     "choices": [
       "도구: auth-node / 행위자: key-A",
-      "둘 다 도구",
+      "key-A와 auth-node 둘 다 서명 도구",
       "도구: key-A / 행위자: auth-node",
-      "둘 다 행위자"
+      "key-A와 auth-node 둘 다 서명 행위자"
     ],
     "answer": 2,
     "okMsg": "with=도구, by=행위자입니다.",
@@ -661,9 +661,9 @@ window.QUIZ_POOL = [
     "stemHtml": "<code>result in</code>과 <code>result from</code>의 화살표 방향 쌍은?",
     "choices": [
       "result in: 결과←원인 / result from: 원인→결과",
-      "둘 다 원인→결과",
+      "result in과 result from 둘 다 원인→결과 방향",
       "result in: 원인→결과 / result from: 결과←원인",
-      "둘 다 결과←원인"
+      "result in과 result from 둘 다 결과←원인 방향"
     ],
     "answer": 2,
     "okMsg": "in은 결과로, from은 원인으로부터입니다.",
@@ -686,10 +686,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "<code>Not all errors are fatal.</code>과 <code>None of the errors are fatal.</code>의 차이는?",
     "choices": [
-      "전자는 전체 부정, 후자는 부분 부정",
-      "전자는 부분 부정(일부는 치명적), 후자는 전체 부정(0건 치명적)",
-      "둘 다 모두 치명적",
-      "차이가 없다"
+      "전자는 전체 부정(0건), 후자는 부분 부정(일부)을 뜻한다",
+      "전자는 부분 부정(일부 치명적), 후자는 전체 부정(0건)",
+      "두 문장 모두 모든 에러가 치명적이라는 강한 긍정이다",
+      "강조 어감만 다를 뿐 논리적 의미 차이는 전혀 없다"
     ],
     "answer": 1,
     "okMsg": "Not all(부분) vs None(전체)입니다.",
@@ -699,10 +699,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "<code>Concurrency</code>와 <code>Parallelism</code>의 핵심 차이는?",
     "choices": [
-      "동시성은 여러 작업을 다루는 구조, 병렬성은 물리적 동시 실행",
-      "동시성은 멀티코어 필수, 병렬성은 단일코어",
-      "둘 다 저장 방식 용어",
-      "차이가 없다"
+      "동시성은 작업 처리 구조, 병렬성은 물리적 동시 실행",
+      "동시성은 멀티코어 필수, 병렬성은 단일코어 전용 개념",
+      "두 용어 모두 디스크 영구 저장 방식을 가리키는 말이다",
+      "문맥상 표현만 다를 뿐 기술적 의미 차이는 전혀 없다"
     ],
     "answer": 0,
     "okMsg": "dealing with vs executing simultaneously입니다.",
@@ -712,10 +712,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "PR 본문에 <code>Closes #42</code>를 쓰는 이유는?",
     "choices": [
-      "이슈 #42를 삭제하기 위해",
-      "PR을 Draft로 바꾸기 위해",
-      "테스트를 생략하기 위해",
-      "PR 병합 시 이슈 #42를 자동 종료하고 링크로 연결하기 위해"
+      "병합과 동시에 이슈 #42를 저장소에서 삭제하기 위해",
+      "검토가 끝나지 않은 PR을 Draft 상태로 바꾸기 위해",
+      "연결된 이슈가 있으면 CI 테스트를 생략하기 위해서다",
+      "PR 병합 시 이슈 #42를 자동 종료하고 연결하기 위해"
     ],
     "answer": 3,
     "okMsg": "자동 이슈 종료 및 추적 연결입니다.",
@@ -726,9 +726,9 @@ window.QUIZ_POOL = [
     "stemHtml": "코드 리뷰 <code>Nit: Could we rename x?</code>의 의미는?",
     "choices": [
       "사소한 네이밍 제안이며 머지를 막지 않는다",
-      "시스템 동작상 치명적 버그라 머지를 차단한다",
-      "이미 승인했다",
-      "PR을 즉시 닫아라"
+      "치명적 버그가 발견되어 머지를 차단한다는 뜻",
+      "리뷰를 마쳤고 별도 수정 없이 이미 승인했다",
+      "설계가 잘못되었으니 PR을 즉시 닫으라는 요청"
     ],
     "answer": 0,
     "okMsg": "Nit는 비차단 사소 제안입니다.",
@@ -738,10 +738,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "설계 문서(RFC)에서 <code>Non-goals</code>와 <code>Trade-offs</code>의 역할은?",
     "choices": [
-      "커밋 해시 목록",
-      "범위 팽창 방지(Non-goals)와 얻는 것·포기하는 것 명시(Trade-offs)",
-      "설치 방법과 라이선스 안내",
-      "에러 스택트레이스 기록"
+      "이번 릴리스 배포에 포함될 커밋 해시와 작성자 목록 정리",
+      "범위 제한(Non-goals)과 득실 명시(Trade-offs)",
+      "라이브러리 초기 설치 절차와 오픈소스 라이선스 전문 안내",
+      "운영 장애 시 발생한 에러 스택트레이스와 원시 로그 기록"
     ],
     "answer": 1,
     "okMsg": "RFC의 핵심 의사결정 방패입니다.",
@@ -751,10 +751,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "질문글에서 <code>MRE</code>와 <code>sanitize</code>가 함께 필요한 이유는?",
     "choices": [
-      "에러를 숨기기 위해",
-      "최소 코드로 재현성을 높이면서 민감한 기밀 정보 유출을 막기 위해",
-      "질문을 자동으로 닫기 위해",
-      "코드를 길게 만들고 비밀번호를 공개하기 위해"
+      "질문글에서 불필요한 에러 메시지를 숨기기 위해",
+      "최소 코드로 재현성을 높이고 기밀 유출을 막기 위해",
+      "답변이 달리기 전에 질문을 자동으로 닫기 위해서다",
+      "전체 코드를 길게 올리고 비밀번호까지 공개하기 위해"
     ],
     "answer": 1,
     "okMsg": "재현성과 보안의 동시 확보입니다.",
@@ -764,10 +764,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 중",
     "stemHtml": "릴리스 노트에서 <code>Bug Fixes</code>와 <code>Breaking Changes</code>의 구분은?",
     "choices": [
-      "둘 다 임시 우회책",
-      "전자는 새 기능, 후자는 오타 수정",
-      "차이가 없다",
-      "전자는 수정된 버그 목록, 후자는 기존 코드 수정이 필요한 호환성 파괴 변경"
+      "두 섹션 모두 정식 패치 전 임시 우회책 목록이다",
+      "전자는 새 기능 추가, 후자는 문서 오타 수정 목록",
+      "표현만 다를 뿐 릴리스 노트에서 구분 차이가 없다",
+      "전자는 수정된 버그, 후자는 코드 수정이 필요한 변경"
     ],
     "answer": 3,
     "okMsg": "업그레이드 리스크 판단의 핵심 섹션입니다.",
@@ -790,7 +790,7 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "최종 릴리즈 체크리스트 문장의 의미로 가장 알맞은 것은?<br><blockquote><code>All breaking changes must be documented before tagging v2.0.</code></blockquote>",
     "choices": [
-      "v2.0 태그를 붙이기 전에 모든 하위 호환성 깨짐 변경 사항을 문서화해야 한다",
+      "v2.0 태그 전에 하위 호환성 깨짐 변경을 문서화해야 한다",
       "v2.0 태그를 붙인 뒤에는 모든 변경 사항 문서를 삭제해도 된다",
       "하위 호환성 변경 사항은 v2.0 이후 릴리즈로 자동 이관된다",
       "문서화되지 않은 변경 사항만 v2.0 태그에 포함할 수 있다"
@@ -829,10 +829,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>Trade-off: We trade memory for O(1) lookup; to mitigate OOM, we cap cache at 256MB.</code>의 분석은?",
     "choices": [
-      "OOM이 나야 캐시가 켜진다",
-      "캐시를 256MB 이상으로 무제한 늘린다",
-      "메모리를 0으로 줄이기 위해 O(1) 조회를 포기한다",
-      "O(1) 조회를 얻기 위해 메모리를 감수하되 256MB 상한으로 OOM 위험을 완화한다"
+      "메모리 부족(OOM)이 발생해야 비로소 캐시가 켜진다",
+      "조회 속도를 위해 캐시를 256MB 이상으로 무제한 늘린다",
+      "메모리를 0으로 줄이기 위해 O(1) 조회 성능을 포기한다",
+      "O(1) 조회를 얻으려 메모리를 쓰되 256MB로 OOM을 막는다"
     ],
     "answer": 3,
     "okMsg": "trade A for B + mitigate 위험 완화 결합입니다.",
@@ -842,10 +842,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>Release v3.0.0: Removed deprecated v1 API (Breaking change). Fixed O(n^2) leak (Closes #99).</code>를 보고 v1 사용자 팀이 해야 할 일은?",
     "choices": [
-      "이슈 #99를 수동으로 다시 연다",
-      "O(n^2) 누수를 유지하기 위해 테스트를 끈다",
-      "v1 API가 삭제되었으므로 v3.0.0 업그레이드 전에 v2/v3 API로 코드를 교체한다",
-      "하위 호환이 유지되므로 수정 없이 바로 업그레이드한다"
+      "해결된 이슈 #99를 확인을 위해 수동으로 다시 연다",
+      "O(n^2) 메모리 누수를 유지하기 위해 자동 테스트를 끈다",
+      "v1이 삭제되었으므로 업그레이드 전에 v2/v3로 교체한다",
+      "하위 호환이 유지되므로 코드 수정 없이 바로 업그레이드한다"
     ],
     "answer": 2,
     "okMsg": "Breaking change(v1 삭제) 대응이 필수입니다.",
@@ -855,10 +855,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>I've tried increasing pool size to 50, but connections still time out under 200 concurrent users.</code>가 좋은 질문인 이유는?",
     "choices": [
-      "XY Problem을 완벽히 구현했기 때문이다",
-      "민감한 DB 비밀번호를 포함했기 때문이다",
-      "구체적 시도(pool=50), 정확한 증상(timeout), 부하 조건(200 동시 사용자)이 모두 담겼기 때문이다",
-      "아무 시도 없이 해결책만 요구했기 때문이다"
+      "원하는 진짜 목표를 숨겨 XY Problem을 완벽히 구현했다",
+      "재현이 잘 되도록 민감한 DB 비밀번호까지 함께 포함했다",
+      "시도(pool=50)·증상(timeout)·부하(200명)가 다 담겼다",
+      "직접 해 본 시도 없이 해결책 코드만 간결하게 요구했다"
     ],
     "answer": 2,
     "okMsg": "구체적 시도·수치·증상이 완비된 모범 질문입니다.",
@@ -868,10 +868,10 @@ window.QUIZ_POOL = [
     "source": "EP.26 상",
     "stemHtml": "<code>In a nutshell, v2 cuts p99 latency by 70%; however, one caveat is that writes are no longer strictly atomic.</code>에서 도입 시 가장 주의할 점은?",
     "choices": [
-      "쓰기가 완벽히 원자적이라 어떤 장애도 없다",
-      "쓰기가 더 이상 엄격히 원자적이지 않으므로 결제·계좌 이체 같은 정합성 필수 구간엔 신중해야 한다",
-      "읽기 기능이 완전히 삭제되었다",
-      "p99 지연이 70% 늘어나므로 느려진다"
+      "쓰기가 완벽히 원자적이라 어떤 정합성 장애도 없다",
+      "원자성이 약화되므로 결제·이체 같은 구간엔 신중해야 한다",
+      "성능 최적화 과정에서 데이터 읽기 기능이 완전히 삭제되었다",
+      "p99 응답 지연이 70% 늘어나므로 전체 속도가 크게 느려진다"
     ],
     "answer": 1,
     "okMsg": "however + caveat + no longer atomic이 핵심 경고입니다.",

@@ -112,7 +112,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 기술 명세에서 <code>provided that</code>의 의미로 가장 알맞은 것은?<br><blockquote><code>Engineers can inspect raw logs, provided that the audit ticket is approved.</code></blockquote>",
     "choices": [
       "감사 티켓이 승인된 경우에만 (조건하에)",
-      "감사 티켓이 승인되지 않았음에도 불구하고",
+      "감사 티켓이 아직 승인되지 않았음에도 불구하고",
       "감사 티켓을 엔지니어에게 미리 제공한 뒤에",
       "감사 티켓이 승인되기 전에 미리 취소하여"
     ],
@@ -125,7 +125,7 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 문장에서 <code>otherwise</code>의 역할과 해석으로 가장 적절한 것은?<br><blockquote><code>Verify the signature first; otherwise, drop the payload.</code></blockquote>",
     "choices": [
       "그리고 동시에 — 서명 검증과 페이로드 삭제를 병렬 실행한다",
-      "그렇지 않으면(else) — 서명 검증이 안 되면 페이로드를 버린다",
+      "그렇지 않으면 — 서명 검증 실패 시 페이로드를 버린다",
       "그 결과로 — 서명이 검증되었으므로 페이로드를 즉시 버린다",
       "마찬가지로 — 페이로드도 서명과 똑같은 방식으로 암호화한다"
     ],
@@ -202,10 +202,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 영문 스펙에는 조건문 접속사 오용이 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The worker retries three times in case of the connection drops unexpectedly.</code></blockquote>",
     "choices": [
-      "in case of를 in case(또는 if)로 고쳐 뒤에 주어+동사 절이 오게 맞춘다",
-      "retries를 retrying으로 고쳐 분사구문으로 바꾼다",
-      "drops를 dropped로 고쳐 수동태로 바꾼다",
-      "three times를 unless three times로 바꾼다"
+      "in case of를 in case(if)로 고쳐 절이 오게 맞춘다",
+      "주절 동사 retries를 retrying으로 고쳐 분사로 바꾼다",
+      "동사 drops를 dropped로 고쳐 수동태 구조로 바꾼다",
+      "반복 횟수 three times 앞에 조건 접속사 unless를 붙인다"
     ],
     "answer": 0,
     "okMsg": "in case of 뒤에는 명사만 올 수 있고, 주어+동사 절(the connection drops) 앞에는 of를 뺀 in case(또는 if)를 써야 합니다!",
@@ -215,9 +215,9 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 두 문장을 종합했을 때, <strong>최종적으로 403 에러가 반환되는 상황</strong>은?<br><blockquote><code>Access is granted provided that the token is valid. Otherwise, the server returns 403 unless the request originates from an internal health-check IP.</code></blockquote>",
     "choices": [
-      "토큰이 유효하고 외부 IP에서 요청이 들어온 경우",
-      "토큰이 무효하지만 내부 헬스체크 IP에서 요청이 들어온 경우",
-      "토큰이 무효하고 내부 헬스체크 IP가 아닌 곳에서 요청이 들어온 경우",
+      "토큰이 유효하고 외부 IP에서 요청이 정상적으로 들어온 경우",
+      "토큰이 무효하지만 내부 헬스체크 IP에서 요청이 온 경우",
+      "토큰이 무효하고 헬스체크 IP도 아닌 곳에서 요청이 온 경우",
       "토큰이 유효하고 내부 헬스체크 IP에서 요청이 들어온 경우"
     ],
     "answer": 2,
@@ -293,10 +293,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>Do not retry unless the error is 503.</code>의 해석은?",
     "choices": [
-      "모든 에러에서 무조건 재시도하라",
+      "에러 코드와 무관하게 무조건 재시도하라",
       "에러가 503이 아닌 한 재시도하지 마라",
-      "에러가 503일 때 절대 재시도하지 마라",
-      "503 에러를 무시하고 종료하라"
+      "에러가 503일 때 재시도하지 마라",
+      "503 에러가 나면 무시하고 즉시 종료하라"
     ],
     "answer": 1,
     "okMsg": "503일 때만 재시도하라는 뜻입니다.",
@@ -306,10 +306,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>The cache stays valid provided that TTL has not elapsed.</code>의 해석은?",
     "choices": [
-      "TTL이 지나야만 캐시가 유효해진다",
-      "TTL과 무관하게 캐시가 영구 유지된다",
-      "TTL이 지나지 않은 조건하에 캐시가 유효하게 유지된다",
-      "캐시가 만료되면 TTL이 늘어난다"
+      "TTL이 모두 지나야만 캐시가 유효해진다",
+      "TTL 만료와 무관하게 캐시가 영구 유지된다",
+      "TTL이 지나지 않은 조건하에 캐시가 유지된다",
+      "캐시가 만료되면 TTL 값이 자동으로 늘어난다"
     ],
     "answer": 2,
     "okMsg": "provided that = ~인 조건하에입니다.",
@@ -319,10 +319,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 하",
     "stemHtml": "<code>Close the file handle; otherwise, a leak occurs.</code>의 해석은?",
     "choices": [
-      "누수가 발생해야 파일 핸들이 닫힌다",
-      "파일 핸들을 닫아라; 그렇지 않으면 누수가 발생한다",
-      "파일 핸들은 자동으로 닫힌다",
-      "파일 핸들을 닫으면 누수가 발생한다"
+      "메모리 누수가 발생해야 파일 핸들이 닫힌다",
+      "파일 핸들을 닫아라; 아니면 누수가 발생한다",
+      "사용이 끝난 파일 핸들은 자동으로 안전하게 닫힌다",
+      "파일 핸들을 명시적으로 닫으면 누수가 발생한다"
     ],
     "answer": 1,
     "okMsg": "otherwise = 그렇지 않으면입니다.",
@@ -397,10 +397,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 중",
     "stemHtml": "<code>You may skip SSL verification, provided that you are on localhost.</code>에서 운영 서버에 적용하면?",
     "choices": [
-      "운영 서버에서도 자유롭게 생략 가능하다",
-      "localhost에서는 SSL 검증이 필수다",
-      "localhost가 아니므로 SSL 검증을 생략할 수 없다",
-      "SSL 검증 기능이 영구 삭제된다"
+      "운영 서버에서도 원하면 자유롭게 생략 가능하다",
+      "로컬호스트 환경에서만 SSL 검증이 필수 조건이다",
+      "로컬호스트가 아니므로 SSL 검증을 생략할 수 없다",
+      "운영 서버 배포 시 SSL 검증 기능이 영구 삭제된다"
     ],
     "answer": 2,
     "okMsg": "provided that 조건이 깨지므로 생략 불가입니다.",
@@ -436,10 +436,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "문법 오류를 바르게 수정한 것은?<br><blockquote><code>Enable fallback in case of the primary database becomes unreachable.</code></blockquote>",
     "choices": [
-      "Enable을 Enabled로 고친다",
-      "in case of를 in case(또는 if)로 고친다",
-      "becomes를 becoming으로 고친다 by default",
-      "unreachable을 reach로 고친다"
+      "명령문 동사 Enable을 과거분사 Enabled로 고친다",
+      "in case of를 in case(if)로 고친다",
+      "동사 becomes를 현재분사 becoming으로 고친다",
+      "형용사 unreachable을 동사 reach로 바꾸어 쓴다"
     ],
     "answer": 1,
     "okMsg": "뒤에 주어+동사 절이 왔으므로 of를 빼야 합니다.",
@@ -449,10 +449,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "다음 정책에서 <strong>캐시가 무효화(invalidated)되는</strong> 경우는?<br><blockquote><code>The cache remains active unless a write occurs; otherwise, it is invalidated unless locked by admin.</code></blockquote>",
     "choices": [
-      "관리자가 잠갔고 쓰기도 없을 때",
+      "관리자가 잠갔고 별도 쓰기도 없을 때",
       "쓰기가 발생했고 관리자가 잠그지 않았을 때",
-      "일반적으로 쓰기가 발생했고 관리자가 잠갔을 때",
-      "쓰기가 발생하지 않았을 때"
+      "쓰기가 발생했지만 관리자가 잠가 두었을 때",
+      "쓰기가 전혀 발생하지 않고 조회만 될 때"
     ],
     "answer": 1,
     "okMsg": "write 발생 → otherwise 진입 → !locked_by_admin일 때 무효화됩니다.",
@@ -462,10 +462,10 @@ window.QUIZ_POOL = [
     "source": "EP.08 상",
     "stemHtml": "<code>The API returns 200 provided that auth passes; otherwise 401, unless the path is /health.</code>에서 미인증 상태로 <code>/health</code>를 호출하면?",
     "choices": [
-      "500 서버 에러가 반환된다",
-      "무조건 401 에러가 반환된다",
-      "표준 스펙상 인증이 통과된 것으로 기록되고 403이 뜬다",
-      "401이 반환되지 않고 예외적으로 통과(200)된다"
+      "내부 오류로 500 서버 에러가 반환된다",
+      "경로와 무관하게 무조건 401 에러가 반환된다",
+      "인증이 통과된 것으로 기록되고 403이 뜬다",
+      "401 대신 예외적으로 통과(200)된다"
     ],
     "answer": 3,
     "okMsg": "unless the path is /health가 401의 예외 조건입니다.",

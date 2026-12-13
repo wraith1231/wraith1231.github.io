@@ -109,9 +109,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 영문 기술 문장의 <strong>동사(V)</strong>와 <strong>목적어(O)</strong>를 올바르게 짝지은 것은?<br><blockquote><code>This API requires a valid key in every header.</code></blockquote>",
     "choices": [
-      "동사: API / 목적어: header",
+      "동사: This API / 목적어: in every header",
       "동사: requires / 목적어: a valid key",
-      "동사: valid / 목적어: every header",
+      "동사: valid key / 목적어: every header",
       "동사: requires / 목적어: in every header"
     ],
     "answer": 1,
@@ -148,10 +148,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장에서 밑줄 친 <u>visible</u>의 문법적 역할과 해석으로 알맞은 것은?<br><blockquote><code>The debug flag makes the token buffer <u>visible</u>.</code></blockquote>",
     "choices": [
-      "주어 — 보이는 디버그 플래그가 작동한다",
+      "주어 — 눈에 보이는 디버그 플래그가 직접 작동한다",
       "목적격 보어 — 토큰 버퍼를 보이는 상태로 만든다",
-      "간접목적어 — 토큰 버퍼에게 화면을 전달한다",
-      "전치사구 — 외부 모니터의 위치를 설명한다"
+      "간접목적어 — 토큰 버퍼에 출력 화면을 전달한다",
+      "전치사구 — 외부 모니터의 출력 위치를 설명한다"
     ],
     "answer": 1,
     "okMsg": "make + 목적어 + 형용사(목적격 보어)는 '목적어를 ~한 상태로 만들다'라는 5형식입니다!",
@@ -200,10 +200,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 영문 API 문서를 한국어 번역기가 <em>“이 설정은 세션을 유지합니다”</em>라고만 번역했다. 원문과 대조했을 때 <strong>가장 치명적으로 누락된 핵심 정보</strong>는?<br><blockquote><code>This setting keeps the session active even after logout without encryption.</code></blockquote>",
     "choices": [
-      "세션의 기본 타임아웃 시간이 30분으로 고정된다는 점",
-      "로그아웃 이후에도 암호화 없이 세션이 활성 상태로 남는다는 점",
+      "세션의 기본 만료 시간이 30분으로 고정되어 변경할 수 없다는 점",
+      "로그아웃 후에도 암호화 없이 세션이 활성 상태로 남는다는 점",
       "사용자가 직접 세션을 종료할 수 있는 버튼이 비활성화된다는 점",
-      "이 설정은 관리자 계정에서만 예외적으로 적용된다는 점"
+      "이 설정은 일반 사용자 없이 관리자 계정에서만 적용된다는 점"
     ],
     "answer": 1,
     "okMsg": "even after logout(로그아웃 후에도) + without encryption(암호화 없이)이라는 보안 핵심 조건이 통째로 빠졌습니다!",
@@ -213,8 +213,8 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 영문 문장에는 5형식 문법 오류가 1곳 숨어 있다. 올바르게 수정한 것은?<br><blockquote><code>The retry policy forces the worker thread reconnects immediately.</code></blockquote>",
     "choices": [
-      "forces를 requires로 바꾸고 reconnects를 그대로 둔다",
-      "reconnects를 to reconnect로 고쳐 목적격 보어 형태를 맞춘다",
+      "forces를 requires로 바꾸고 reconnects는 현재형 그대로 둔다",
+      "reconnects를 to reconnect로 고쳐 목적격 보어를 맞춘다",
       "the worker thread 앞에 전치사 to를 추가해 4형식으로 바꾼다",
       "immediately를 문장 맨 앞으로 이동시켜 주어 자리에 배치한다"
     ],
@@ -227,8 +227,8 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 두 문장의 의미 차이로 가장 정확한 것은?<br><blockquote>(A) <code>The server sends the proxy an alert.</code><br>(B) <code>The server makes the proxy an alert monitor.</code></blockquote>",
     "choices": [
       "(A)와 (B) 모두 프록시에게 경고 메시지를 전송하는 동일한 4형식이다",
-      "(A)는 프록시가 경고 모니터가 된다는 5형식이고, (B)는 경고를 보내는 4형식이다",
-      "(A)는 프록시에게 경고를 전달하는 4형식이고, (B)는 프록시를 경고 모니터로 만드는 5형식이다",
+      "(A)는 프록시가 경고 모니터가 되는 5형식, (B)는 경고를 보내는 4형식이다",
+      "(A)는 경고를 보내는 4형식, (B)는 프록시를 경고 모니터로 만드는 5형식이다",
       "(A)와 (B) 모두 목적어가 하나뿐인 3형식 문장에 전치사구가 생략된 형태이다"
     ],
     "answer": 2,
@@ -266,9 +266,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The load balancer distributes incoming traffic across nodes.</code></blockquote>",
     "choices": [
       "동사: distributes / 목적어: incoming traffic",
-      "동사: incoming / 목적어: across nodes",
-      "동사: distributes / 목적어: across nodes on every request",
-      "동사: across / 목적어: incoming traffic"
+      "동사: load balancer / 목적어: across nodes",
+      "동사: distributes / 목적어: across nodes",
+      "동사: across nodes / 목적어: incoming traffic"
     ],
     "answer": 0,
     "okMsg": "핵심 뼈대는 distributes + incoming traffic입니다!",
@@ -291,10 +291,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 기술 문장에서 <strong>동사(V)와 목적어(O)</strong>의 짝으로 옳은 것은?<br><blockquote><code>The CLI tool generates a signed token for testing.</code></blockquote>",
     "choices": [
-      "동사: a / 목적어: for testing",
+      "동사: CLI tool / 목적어: for testing",
       "동사: generates / 목적어: a signed token",
-      "동사: for / 목적어: a signed token",
-      "동사: generates / 목적어: for testing by default"
+      "동사: for testing / 목적어: a signed token",
+      "동사: generates / 목적어: for testing"
     ],
     "answer": 1,
     "okMsg": "핵심 뼈대는 generates + a signed token입니다!",
@@ -317,9 +317,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The policy forces every node to encrypt logs.</code></blockquote>",
     "choices": [
-      "정책이 로그 파일의 크기를 측정한다",
-      "표준 스펙상 모든 노드가 로그를 선택적으로 남긴다",
-      "모든 노드의 로그 암호화를 해제한다",
+      "정책이 모든 노드의 로그 파일 크기를 측정한다",
+      "모든 노드가 로그를 선택적으로만 남기도록 한다",
+      "모든 노드의 기존 로그 암호화 설정을 해제한다",
       "모든 노드가 로그를 암호화하게 강제한다"
     ],
     "answer": 3,
@@ -330,10 +330,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>This patch makes the endpoint idempotent.</code></blockquote>",
     "choices": [
-      "실무 문서 기준 이 패치는 엔드포인트의 포트를 바꾼다",
-      "이 패치는 엔드포인트를 삭제한다",
+      "이 패치는 엔드포인트의 기본 포트를 변경한다",
+      "이 패치는 사용하지 않는 엔드포인트를 삭제한다",
       "이 패치는 엔드포인트를 멱등하게 만든다",
-      "이 패치는 엔드포인트에 키를 전달한다"
+      "이 패치는 엔드포인트에 새 인증 키를 전달한다"
     ],
     "answer": 2,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -344,9 +344,9 @@ window.QUIZ_POOL = [
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The wrapper leaves the original buffer intact.</code></blockquote>",
     "choices": [
       "래퍼는 원본 버퍼를 손대지 않고 그대로 둔다",
-      "래퍼는 원본 버퍼를 디스크로 내보낸다",
-      "래퍼는 원본 버퍼를 즉시 덮어쓴다",
-      "시스템 동작상 래퍼는 원본 버퍼의 크기를 절반으로 줄인다"
+      "래퍼는 원본 버퍼를 외부 디스크로 내보낸다",
+      "래퍼는 원본 버퍼를 새 데이터로 즉시 덮어쓴다",
+      "래퍼는 원본 버퍼의 할당 크기를 절반으로 줄인다"
     ],
     "answer": 0,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -356,10 +356,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 하",
     "stemHtml": "다음 5형식 문장의 가장 자연스러운 해석은?<br><blockquote><code>The config allows clients to skip local caching.</code></blockquote>",
     "choices": [
-      "이 설정은 클라이언트가 로컬 캐싱을 생략하게 허용한다",
-      "이 설정은 로컬 캐시를 자동으로 암호화한다",
-      "이 설정은 클라이언트의 캐싱을 강제한다",
-      "이 설정은 클라이언트의 연결을 차단한다"
+      "클라이언트가 로컬 캐싱을 생략하게 허용한다",
+      "클라이언트의 로컬 캐시를 자동으로 암호화한다",
+      "클라이언트가 로컬 캐싱을 반드시 쓰게 강제한다",
+      "로컬 캐시가 없는 클라이언트의 연결을 차단한다"
     ],
     "answer": 0,
     "okMsg": "5형식(S+V+O+OC)으로 목적어의 상태나 동작을 설명합니다!",
@@ -434,9 +434,9 @@ window.QUIZ_POOL = [
     "source": "EP.01 중",
     "stemHtml": "다음 문장 <code>The hook renders the signature invalid.</code>에서 <code>render</code>의 실무적 의미는?",
     "choices": [
-      "실무 문서 기준 서명을 데이터베이스에서 조회하다",
-      "서명을 네트워크로 전송하다",
-      "화면에 3D 그래픽을 출력하다",
+      "서명 데이터를 데이터베이스에서 조회하다",
+      "검증된 서명을 원격 서버로 전송하다",
+      "화면에 3D 그래픽 객체를 출력하다",
       "~한 상태로 만들다(make와 유사)"
     ],
     "answer": 3,
@@ -447,7 +447,7 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The strict rule makes the proxy drops unsigned packets.</code></blockquote>",
     "choices": [
-      "drops를 drop으로 고쳐 사역동사 make 뒤 동사원형을 맞춘다",
+      "drops를 drop으로 고쳐 사역동사 뒤 원형을 맞춘다",
       "the proxy 앞에 전치사 to를 넣어 4형식으로 바꾼다",
       "makes를 requires로 고치고 drops를 그대로 유지한다",
       "unsigned packets를 주어 자리로 이동시켜 수동태로 만든다"
@@ -460,10 +460,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 5형식 문장의 문법 오류를 바르게 고친 것은?<br><blockquote><code>The config allows the worker thread skips validation.</code></blockquote>",
     "choices": [
-      "the worker thread를 생략해 3형식으로 만든다",
-      "skips를 skipping으로 고쳐 진행형으로 바꾼다",
-      "skips를 to skip으로 고쳐 allow의 목적격 보어 형태를 맞춘다",
-      "allows를 makes로 바꾸고 skips를 그대로 둔다"
+      "the worker thread를 생략해 단순 3형식 문장으로 만든다",
+      "skips를 skipping으로 고쳐 현재진행형 구조로 바꾼다",
+      "skips를 to skip으로 고쳐 allow의 보어를 맞춘다",
+      "allows를 사역동사 makes로 바꾸고 skips를 그대로 둔다"
     ],
     "answer": 2,
     "okMsg": "allow + 목적어 + to부정사(to skip)가 올바른 5형식입니다!",
@@ -473,10 +473,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "다음 두 문장의 구조 차이로 옳은 것은?<br><blockquote>(A) <code>The API gives the app a warning.</code><br>(B) <code>The API considers the app untrusted.</code></blockquote>",
     "choices": [
-      "(A)와 (B) 모두 4형식 전달 동사 문장이다",
-      "(A)는 4형식(전달)이고, (B)는 5형식(앱=신뢰불가 상태)이다",
-      "(A)와 (B) 모두 목적어가 1개인 3형식이다",
-      "(A)는 5형식이고, (B)는 4형식이다"
+      "(A)와 (B) 모두 대상에게 값을 보내는 4형식이다",
+      "(A)는 4형식(전달), (B)는 5형식(신뢰불가 상태)이다",
+      "(A)와 (B) 모두 목적어가 하나뿐인 3형식 문장이다",
+      "(A)는 상태를 뜻하는 5형식, (B)는 전달 4형식이다"
     ],
     "answer": 1,
     "okMsg": "gives는 4형식(app ≠ warning), considers는 5형식(app = untrusted)입니다!",
@@ -486,10 +486,10 @@ window.QUIZ_POOL = [
     "source": "EP.01 상",
     "stemHtml": "번역기가 <code>The debug mode leaves sensitive tokens exposed in plain logs.</code>를 ‘디버그 모드가 로그를 남깁니다’라고 번역했다. 누락된 핵심 보안 위협은?",
     "choices": [
-      "실무 문서 기준 디버그 모드가 5초 후 로그를 자동 삭제한다는 점",
-      "민감한 토큰이 평문 로그에 노출된 상태로 방치된다는 점",
-      "디버그 모드가 로그 파일을 자동 암호화한다는 점",
-      "민감한 토큰이 메모리에서만 임시 보관된다는 점"
+      "디버그 모드가 5초 후 생성된 로그를 자동 삭제한다는 점",
+      "민감한 토큰이 평문 로그에 노출된 채 방치된다는 점",
+      "디버그 모드가 기록된 로그 파일을 자동 암호화한다는 점",
+      "민감한 토큰이 디스크 없이 메모리에만 임시 보관된다는 점"
     ],
     "answer": 1,
     "okMsg": "leave + O(sensitive tokens) + OC(exposed) = 노출된 상태로 방치하다!",
