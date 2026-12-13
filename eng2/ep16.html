@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제16화. 계약서 작은 글씨의 함정 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="16">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 런던: 위기와 협상 · EP.16</div>
+      <h1>제16화. 계약서 작은 글씨의 함정</h1>
+      <p class="ep-sub">Ch.16 · 계약서·SLA·NDA·면책 조항 핵심 독해 · deliverables · liability · uptime · termination</p>
+    </div>
+
+    <article class="story-card">
+      <p>수요일 밤 여덟 시, 런던 사우스워크 호텔 회의실. 창밖으로 템스 강 너머 시티 오브 런던의 불빛이 안개 속에 번져 있었다. 테이블 중앙에는 클레어 헨더슨이 가져온 42페이지짜리 영문 계약서 초안과 서비스 수준 협약서 SLA, 그리고 비밀유지계약서 NDA가 펼쳐져 있었다. 내일 오전 열 시 샌프란시스코행 비행기를 타기 전에, 이 42페이지 속에 숨은 위험 조항이 없는지 마지막으로 훑어야 했다.</p>
+      <p>박지호가 계약서 첫 페이지를 넘기더니 곧장 혀를 내둘렀다. “야, 이건 코드보다 더하네. <em>hereby</em>, <em>hereinafter</em>, <em>indemnify</em>… 변호사들도 일부러 어렵게 쓰는 거 아니야?”</p>
+      <p>“쫄지 마, 지호 씨.” 서채린이 형광펜 세 자루를 테이블에 탁 내려놓으며 웃었다. “변호사들이 쓰는 장식 단어에 휘말릴 필요 없어. 실무자가 영문 계약서 검토할 때 눈 부릅뜨고 봐야 할 핵심 조항은 딱 <strong>다섯 개</strong>뿐이야. <strong>Deliverables, SLA Uptime, Liability Cap, NDA, Termination</strong>.”</p>
+      <p>클레어도 따뜻한 홍차 잔을 들며 고개를 끄덕였다. “맞아요. 우리 법무팀도 표준 시립 양식을 그대로 복사해서 붙였기 때문에, 악의가 없어도 엔지니어링 현실과 어긋나는 조항이 섞여 있을 수 있습니다. 오늘 밤 같이 빨간 펜으로 짚어 두면 내일 아침에 바로 수정본으로 서명할 수 있어요.”</p>
+      <p>도윤이 먼저 제2조 <strong>Deliverables</strong>와 <strong>Acceptance Criteria</strong>에 노란 형광펜을 그었다. “첫 번째, <em>Deliverables</em> — ‘우리가 정확히 무엇을 납품해야 완료인가’ 하는 인도물 목록이야. 여기 보니까 ‘120개 교차로 엣지 컨트롤러 설치 및 37밀리초 로컬 페일오버 검증’으로 깔끔하게 떨어졌네. 그리고 아까 거절한 보행자 AI는 별지 <em>Phase 2 Optional Exhibit</em>로 완전히 분리됐어. 통과!”</p>
+      <p>“두 번째는 제4조 <strong>SLA Uptime</strong>이랑 <strong>Liability Cap</strong>이야.” 채린이 14페이지를 펼쳤다. “우리가 싱가포르 PoC에서 40밀리초 시연으로 따낸 수정안이 제대로 들어갔나 보자.”</p>
+      <p>도윤이 조항을 소리 내어 읽었다. <em>“Vendor guarantees 99.95% monthly software uptime, excluding scheduled maintenance windows and external telecom carrier outages. Aggregate financial liability under this Agreement shall be capped at 5% of total contract value, except in cases of gross negligence. Neither party shall be liable for delays caused by Force Majeure.”</em></p>
+      <p>“오, 완벽하게 들어갔네!” 지호가 눈을 반짝였다. “월간 소프트웨어 가용성 99.95퍼센트 보장이되, 정기 점검 시간과 외부 통신사 장애는 제외! 그리고 <strong>Liability Cap</strong> — 배상 책임 상한선은 총 계약액의 5퍼센트로 제한되고, 천재지변이나 전쟁 같은 <strong>Force Majeure</strong>, 즉 불가항력 사유는 면책! 단, <em>gross negligence</em> — 중대한 과실은 예외로 둔 거네.”</p>
+      <p>클레어가 미소 지으며 고개를 끄덕였다. “약속대로 제가 런던 법무팀에 직접 들어가서 제4조를 고쳐 놓았어요. 이제 세 번째 <strong>NDA</strong>, 비밀유지 조항을 보시죠.”</p>
+      <p>채린이 21페이지를 빠르게 훑었다. “<em>Confidential Information shall not be disclosed to any third party for a period of five years</em> — 5년간 제3자 공개 금지. 그리고 예외 조항으로 이미 공개된 정보나 법원 명령에 의한 제출은 제외. 표준적이고 공정해.”</p>
+      <p>모두가 안도의 숨을 내쉬며 마지막 페이지로 넘어가려던 바로 그 찰나—도윤의 시선이 37페이지 맨 아래 <strong>제19조 Termination, 즉 계약 해지 조항</strong>의 작은 글씨 두 줄에 딱 멈춰 섰다.</p>
+      <p>“잠깐만요, 클레어.” 도윤이 빨간 형광펜으로 두 줄에 선을 그었다. “여기 19조 2항 보시겠어요? <em>Termination for Convenience: Client may terminate this Agreement at any time for any reason upon seven (7) days' written notice, with no reimbursement for in-transit hardware.</em>”</p>
+      <p>회의실이 순간 조용해졌다. 채린의 눈이 크게 뜨였다. “어머, 도윤아! 진짜 큰일 날 뻔했다! <strong>Termination for Convenience</strong> — ‘귀책 사유가 없어도 고객사 편의에 따라 일방 해지할 수 있는 조항’인데, 사전 통보 기간이 겨우 7일이고, 심지어 이미 생산해서 배송 중인 하드웨어 비용도 보전해 주지 않는다고 되어 있잖아!”</p>
+      <p>지호도 37페이지를 들여다보며 혀를 찼다. “와, 120대 컨트롤러 공장에서 찍어서 배에 실어 보냈는데, 런던 시의회 예산 사정이 바뀌었다고 7일 전에 통보하고 ‘돈은 못 줍니다’ 해 버리면 우리 회사 그대로 휘청거리겠는데? 법률 영어 어렵다고 대충 넘겼으면 큰일 날 뻔했네.”</p>
+      <p>클레어가 37페이지를 자기 쪽으로 당겨 읽더니 이마를 짚으며 작게 탄식했다. <em>“Oh, good catch, Doyoon—my apologies! That's boilerplate from our software-only consulting template. For a hardware-heavy contract, seven days with zero reimbursement for shipped controllers is completely unfair.”</em></p>
+      <p>도윤은 클레어가 일부러 함정을 판 것이 아님을 알았기에, 탓하는 기색 없이 담백하게 수정안을 제시했다. “귀책 사유로 인한 해지인 <em>Termination for Cause</em>에는 <strong>30-day cure period</strong> — 즉 ‘위반 통보 후 30일간의 시정 기간’이 들어가 있어서 공정합니다. 그러니 <em>Termination for Convenience</em>도 사전 통보 기간을 <strong>30일</strong>로 늘리고, 해지 시점까지 이미 제작·선적된 하드웨어 실비는 정산해 주는 문구로 고쳐 주실 수 있을까요?”</p>
+      <p>채린도 옆에서 부드럽게 거들었다. “<em>full reimbursement for delivered or in-transit hardware</em> — 이미 납품됐거나 운송 중인 하드웨어 실비 전액 정산 문구 한 줄만 들어가면, 서울 본사 법무팀도 내일 아침 바로 승인 도장을 찍어 줄 겁니다.”</p>
+      <p>클레어가 즉시 빨간 만년필로 37페이지 여백에 수정 문구를 적고 이니셜을 서명했다. <em>“30 days' prior written notice, plus full reimbursement for delivered or in-transit hardware upon termination for convenience. Completely reasonable—I'll have legal send the clean PDF by 8:00 AM GMT before your flight.”</em></p>
+      <p>지호가 의자 등받이에 기대며 진심으로 감탄했다. “와, 만약 아까 ‘변호사들이 알아서 잘 썼겠지’ 하고 대충 서명했으면 나중에 120대 하드웨어 싣고 가다가 한 방에 날릴 뻔했네. <em>Termination for Cause</em>랑 <em>Termination for Convenience</em>, 그리고 <em>cure period</em>는 평생 안 잊어버리겠다.”</p>
+      <p>도윤이 형광펜 뚜껑을 닫으며 미소 지었다. “결국 계약서도 코드랑 똑같아. 남이 복사해서 붙여 넣은 보일러플레이트 코드 안에 치명적인 버그가 숨어 있듯이, 계약서 표준 상용구 안에도 우리 현실과 안 맞는 조항이 숨어 있거든. 핵심 다섯 조항만 직접 읽으면 얼마든지 잡아낼 수 있어.”</p>
+      <p>다음 날 아침 아홉 시, 런던 히드로 공항 탑승 게이트 앞. 클레어가 보낸 깔끔한 최종 수정본 PDF가 도윤의 태블릿에 도착했고, 서울 오태준 차장과 런던 법무팀의 가승인 도장이 나란히 찍혔다. 런던의 폭풍과 협상을 모두 뚫어 낸 순간이었다.</p>
+      <p>탑승 안내 방송이 울렸다. <em>Now boarding Flight BA285 to San Francisco.</em> 세 사람은 캐리어를 끌며 대서양 너머 네 번째 도시—최종 투자심의위원회와 글로벌 파트너십이 기다리는 샌프란시스코행 비행기에 몸을 실었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제16화 핵심 정리 노트 — 영문 계약서·SLA·NDA 핵심 조항 5선</summary>
+        <div class="study-content">
+          <h4>1. 실무자가 반드시 확인해야 할 계약서 5대 조항</h4>
+          <ul>
+            <li><strong>① <code>Deliverables &amp; Acceptance Criteria</code> (인도물 &amp; 검수 기준)</strong>: 무엇을 어떤 기준으로 납품하면 완료인지 명시</li>
+            <li><strong>② <code>SLA (Service Level Agreement) &amp; Uptime</code></strong>: 월간 가용성(예: <code>99.95% uptime</code>) 및 제외 항목(<code>excluding scheduled maintenance and third-party outages</code>)</li>
+            <li><strong>③ <code>Liability Cap &amp; Force Majeure</code> (배상 상한 &amp; 불가항력)</strong>:
+              <ul>
+                <li><code>Liability shall be capped at 5% of total contract value.</code> (배상 책임 상한을 계약액의 5%로 제한)</li>
+                <li><code>Force Majeure</code>: 천재지변·전쟁 등 통제 불가능한 불가항력 면책</li>
+                <li><code>gross negligence</code>: 중대한 과실 (보통 면책·상한 예외)</li>
+              </ul>
+            </li>
+            <li><strong>④ <code>NDA (Non-Disclosure Agreement) / Confidentiality</code></strong>: 비밀유지 기간(예: 5년)과 예외 범위</li>
+            <li><strong>⑤ <code>Termination (계약 해지)</code></strong>:
+              <ul>
+                <li><code>Termination for Cause</code>: 계약 위반(귀책 사유)으로 인한 해지 + <strong><code>30-day cure period</code></strong> (30일 시정 기회 부여 필수!)</li>
+                <li><code>Termination for Convenience</code>: 사유 없는 임의 해지 → 충분한 사전 통보(30일+) 및 기납품 비용 정산(<code>reimbursement</code>) 조항 필수!</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 계약서 독소 조항 수정 요청하기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 계약서 초안에 “배상 책임 무제한(unlimited liability)”과 “시정 기간 없는 즉시 해지”가 들어 있을 때, 배상 상한(<code>capped at 10%</code>)과 30일 시정 기간(<code>30-day cure period</code>)을 요청하는 2문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>capped at</code> 사용해 배상 상한 요청</li>
+              <li>② <code>30-day cure period</code> 사용해 시정 기간 추가 요청</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 정중한 질문형(<code>Would it be possible to ...?</code>)과 두 법률 용어가 정확히 들어갔으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Would it be possible to revise Section 8 so that aggregate liability is capped at 10% of the total contract value?
+Also, under Termination for Cause, could we include a standard 30-day cure period before termination takes effect?</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제16화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.16 하",
+    "stemHtml": "영문 계약서에서 <strong>“공급자가 납품해야 하는 구체적 결과물(인도물)”</strong>을 뜻하는 용어는?",
+    "choices": [
+      "Deliverables",
+      "Confidentiality",
+      "Force Majeure",
+      "Termination"
+    ],
+    "answer": 0,
+    "okMsg": "Deliverables는 계약상 납품·인도해야 할 산출물 목록을 뜻하는 핵심 계약 용어입니다!",
+    "explanationHtml": "프로젝트 계약서에서는 <code>Deliverables</code>(인도물)와 <code>Acceptance Criteria</code>(검수 기준)가 범위의 뼈대가 됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "계약서 조항 <code>Aggregate financial liability shall be capped at 5% of total contract value.</code>의 정확한 해석은?",
+    "choices": [
+      "총 금전적 배상 책임은 전체 계약 금액의 5%를 상한선으로 제한한다",
+      "공급자는 매년 전체 계약 금액의 5%를 보너스로 추가 지급받는다",
+      "계약서 페이지 수의 5% 이상은 반드시 비밀로 유지해야 한다 (실무 표준 기준)",
+      "서버 가동률이 5% 이하로 떨어져도 아무 책임을 지지 않는다"
+    ],
+    "answer": 0,
+    "okMsg": "liability(배상 책임) + capped at ~(상한선을 ~로 제한하다)는 계약서 리스크 방어의 핵심 문장입니다!",
+    "explanationHtml": "<code>cap</code>은 모자처럼 위를 덮어 상한선을 씌운다는 뜻으로, 무제한 배상 리스크를 막는 필수 조항입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "천재지변·전쟁·대규모 재난 등 당사자가 통제할 수 없는 <strong>‘불가항력’</strong>으로 인한 지연·불이행을 면책하는 계약 용어는?",
+    "choices": [
+      "Force Majeure",
+      "Scope Creep",
+      "Gross Negligence",
+      "Bottom Line"
+    ],
+    "answer": 0,
+    "okMsg": "Force Majeure(불가항력)는 프랑스어에서 유래한 국제 영문 계약서 표준 법률 용어입니다!",
+    "explanationHtml": "지진·태풍·전쟁 같은 불가항력 사유로 납기가 늦어질 때 책임을 면제해 주는 조항이 <code>Force Majeure</code>입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "계약 위반(귀책 사유)이 발생했을 때 곧바로 계약을 파기하지 않고, 문제를 고칠 수 있도록 부여하는 <strong>‘시정 기간’</strong>을 뜻하는 표현은?",
+    "choices": [
+      "cure period",
+      "hard stop",
+      "small talk",
+      "walkthrough"
+    ],
+    "answer": 0,
+    "okMsg": "cure period(보통 30-day cure period)는 위반 사항을 치유·시정할 기회를 주는 공정 계약 필수 조항입니다!",
+    "explanationHtml": "<code>cure</code>는 '치유하다/시정하다'라는 뜻으로, <code>Termination for Cause</code> 조항에 반드시 포함되어야 안전합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "약어 <strong>SLA</strong>와 <strong>NDA</strong>의 뜻이 올바르게 짝지어진 것은?",
+    "choices": [
+      "SLA: 서비스 수준 협약서 / NDA: 비밀유지계약서",
+      "SLA: 비밀유지계약서 / NDA: 서비스 수준 협약서",
+      "SLA: 단가 할인 쿠폰 / NDA: 직원 근태 기록부",
+      "SLA: 세관 통관 신고서 / NDA: 항공편 예약 확인서"
+    ],
+    "answer": 0,
+    "okMsg": "SLA(Service Level Agreement, 서비스 수준 협약) / NDA(Non-Disclosure Agreement, 비밀유지계약)!",
+    "explanationHtml": "IT·글로벌 B2B 계약에서 가장 먼저 마주치는 두 가지 핵심 문서가 <code>NDA</code>와 <code>SLA</code>입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "계약 해지 조항 중 <strong>Termination for Cause</strong>와 <strong>Termination for Convenience</strong>의 핵심 차이점은?",
+    "choices": [
+      "for Cause는 상대방의 중대한 계약 위반(귀책 사유) 시 해지, for Convenience는 특별한 위반이 없어도 편의상 일방 해지",
+      "공식 비즈니스 상황에서 for Cause는 고객사만 해지 가능, for Convenience는 공급자만 해지 가능 — 서면 확인 절차 포함",
+      "for Cause는 무료 해지, for Convenience는 무조건 소송으로만 해지",
+      "두 표현은 완전히 같은 뜻으로 문체만 다르다"
+    ],
+    "answer": 0,
+    "okMsg": "for Cause(귀책 사유 해지) vs for Convenience(사유 없는 임의 해지)의 구분은 계약서 검토의 생명입니다!",
+    "explanationHtml": "특히 <code>Termination for Convenience</code>에는 충분한 사전 통보 기간과 기투입 비용 정산(<code>reimbursement</code>)이 필수입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "클레어가 37페이지의 부당한 해지 조항을 두고 <code>That's boilerplate from our consulting template.</code>라고 말했을 때, <code>boilerplate</code>의 뜻은?",
+    "choices": [
+      "여러 계약서에 관행적으로 복사해 붙여 넣는 표준 상용구·기본 문구",
+      "하드웨어 과열을 막아 주는 금속 방열판 부품",
+      "일부러 상대방을 속이기 위해 새로 작성한 비밀 함정 조항 — 공식 합의 기준",
+      "계약서 맨 앞에 붙이는 회사 로고 이미지"
+    ],
+    "answer": 0,
+    "okMsg": "boilerplate는 법률·계약서·코드에서 매번 복사해 쓰는 '표준 상용구/틀에 박힌 기본 문구'를 뜻합니다!",
+    "explanationHtml": "상대방이 악의가 없어도 <code>boilerplate</code>를 그대로 복사하다가 불리한 조항이 섞일 수 있어 반드시 직접 읽어야 합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "배상 책임 상한(Liability Cap) 조항에서 흔히 예외로 명시되는 <code>except in cases of gross negligence</code>의 뜻은?",
+    "choices": [
+      "중대한 과실(고의에 가까운 심각한 부주의)이 있는 경우는 예외로 한다",
+      "천재지변이 발생한 경우는 배상액을 두 배로 늘린다",
+      "정기 점검 시간 동안의 중단은 중대한 과실로 간주한다 (글로벌 협업 원칙)",
+      "계약 금액이 5% 미만인 소액 거래는 예외로 한다"
+    ],
+    "answer": 0,
+    "okMsg": "gross negligence(중과실)는 일반 실수와 달리 심각한 부주의를 뜻하며, 보통 배상 상한 예외로 둡니다!",
+    "explanationHtml": "<code>negligence</code>는 과실, <code>gross negligence</code>는 중대한 과실을 뜻하는 계약 필수 법률 용어입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "하드웨어 납품이 포함된 대형 계약서에서 <code>Termination for Convenience upon 7 days' notice, with no reimbursement for in-transit hardware</code> 조항이 공급자에게 치명적인 이유는?",
+    "choices": [
+      "공급자가 아무 잘못을 하지 않아도 고객사가 7일 전 통보만으로 계약을 해지할 수 있고, 이미 제작·운송 중인 막대한 하드웨어 실비도 돌려받지 못하기 때문이다",
+      "사전 통보 기간이 7일로 너무 길어서 고객사가 계약을 해지할 수 없기 때문이다",
+      "하드웨어가 세관을 통과하지 못할 때만 적용되는 조항이기 때문이다",
+      "비밀유지 기간이 5년에서 7일로 줄어들기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "임의 해지(for Convenience) 시 짧은 통보 기간 + 기투입/운송 중 실비 미보전(no reimbursement)은 반드시 수정해야 할 독소 조항입니다!",
+    "explanationHtml": "따라서 도윤처럼 사전 통보 기간을 30일로 늘리고 기납품·운송 중 실비 정산(<code>full reimbursement</code>)을 추가해야 합니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 SLA 문장에서 <strong>공급자가 면책(가동률 계산에서 제외)받는 두 가지 항목</strong>은?<br><blockquote><code>Vendor guarantees 99.95% monthly uptime, excluding scheduled maintenance windows and external telecom carrier outages.</code></blockquote>",
+    "choices": [
+      "사전 예정된 정기 점검 시간과 외부 통신사 회선 장애",
+      "공급자 내부 소프트웨어 버그와 잘못된 펌웨어 배포",
+      "월간 가동률 99.95% 미만 구간 전체와 하드웨어 고장",
+      "고객사 직원의 휴가 기간과 주말 공휴일 전체"
+    ],
+    "answer": 0,
+    "okMsg": "excluding 뒤에 오는 scheduled maintenance windows(정기 점검 시간)와 external telecom carrier outages(외부 통신사 장애)가 제외 항목입니다!",
+    "explanationHtml": "계약서에서 <code>excluding</code>(제외)과 <code>including</code>(포함) 뒤의 목록은 책임 경계를 가르는 핵심 독해 포인트입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Deliverables</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "공급자가 계약상 납품해야 할 구체적 산출물·인도물",
+      "임의 해지 통보 기간",
+      "불가항력 면책 사유",
+      "해외 파트너 협업 시 비밀유지 대상 정보 (해외 협업 시 표준)"
+    ],
+    "answer": 0,
+    "okMsg": "Deliverables = 공급자가 계약상 납품해야 할 구체적 산출물·인도물!",
+    "explanationHtml": "실무 예문: <code>Phase 1 deliverables cover 120 edge controllers.</code> — <code>Deliverables</code>은(는) ‘공급자가 계약상 납품해야 할 구체적 산출물·인도물’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Liability Cap</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "해외 파트너 협업 시 월간 가동률 목표 — 공식 합의 문서 적용",
+      "배상 책임의 최대 한도를 계약액의 일정 비율로 제한",
+      "정기 점검 제외 시간",
+      "무제한 손해배상 조항"
+    ],
+    "answer": 1,
+    "okMsg": "Liability Cap = 배상 책임의 최대 한도를 계약액의 일정 비율로 제한!",
+    "explanationHtml": "실무 예문: <code>Aggregate liability shall be capped at 5% of total value.</code> — <code>Liability Cap</code>은(는) ‘배상 책임의 최대 한도를 계약액의 일정 비율로 제한’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Force Majeure</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "중대한 과실에 대한 처벌",
+      "천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항",
+      "임시 우회 조치",
+      "글로벌 실무 기준으로 무리한 기능 추가 요구 (해외 협업 시 표준)"
+    ],
+    "answer": 1,
+    "okMsg": "Force Majeure = 천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항!",
+    "explanationHtml": "실무 예문: <code>Neither party is liable for delays caused by Force Majeure.</code> — <code>Force Majeure</code>은(는) ‘천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>cure period</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "세관 통관 대기 시간",
+      "임의 해지 후 환불 기간",
+      "계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간",
+      "글로벌 실무 기준으로 비밀유지 5년 기간 — 서면 확인 절차 포함"
+    ],
+    "answer": 2,
+    "okMsg": "cure period = 계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간!",
+    "explanationHtml": "실무 예문: <code>Termination for Cause includes a 30-day cure period.</code> — <code>cure period</code>은(는) ‘계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Termination for Convenience</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "귀책 사유 없이 고객사 편의로 일방 해지하는 조항",
+      "쌍방 합의 연장",
+      "중대한 계약 위반으로 인한 해지",
+      "계약 기간 만료에 따른 자동 종료 — 공식 합의 문서 적용"
+    ],
+    "answer": 0,
+    "okMsg": "Termination for Convenience = 귀책 사유 없이 고객사 편의로 일방 해지하는 조항!",
+    "explanationHtml": "실무 예문: <code>Convenience termination requires 30 days' notice plus reimbursement.</code> — <code>Termination for Convenience</code>은(는) ‘귀책 사유 없이 고객사 편의로 일방 해지하는 조항’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>boilerplate</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "맞춤형 신규 협상 조항",
+      "공식 비즈니스 상황에서 하드웨어 방열 부품 (글로벌 실무 기준)",
+      "계약서에 관행적으로 복사해 넣는 표준 상용구 문구",
+      "최종 승인 서명"
+    ],
+    "answer": 2,
+    "okMsg": "boilerplate = 계약서에 관행적으로 복사해 넣는 표준 상용구 문구!",
+    "explanationHtml": "실무 예문: <code>That 7-day clause was boilerplate from a software template.</code> — <code>boilerplate</code>은(는) ‘계약서에 관행적으로 복사해 넣는 표준 상용구 문구’을 뜻합니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>공급자가 계약상 납품해야 할 구체적 산출물·인도물</blockquote>",
+    "choices": [
+      "Would you be open to",
+      "Would you mind -ing",
+      "There is no excuse for",
+      "Deliverables"
+    ],
+    "answer": 3,
+    "okMsg": "'공급자가 계약상 납품해야 할 구체적 산출물·인도물'에 해당하는 핵심 표현은 Deliverables입니다!",
+    "explanationHtml": "<code>Deliverables</code>은(는) 실무에서 <code>Phase 1 deliverables cover 120 edge controllers.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>배상 책임의 최대 한도를 계약액의 일정 비율로 제한</blockquote>",
+    "choices": [
+      "on the same page",
+      "Secured",
+      "Liability Cap",
+      "EOD"
+    ],
+    "answer": 2,
+    "okMsg": "'배상 책임의 최대 한도를 계약액의 일정 비율로 제한'에 해당하는 핵심 표현은 Liability Cap입니다!",
+    "explanationHtml": "<code>Liability Cap</code>은(는) 실무에서 <code>Aggregate liability shall be capped at 5% of total value.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항</blockquote>",
+    "choices": [
+      "when things went sideways",
+      "Force Majeure",
+      "speak the same language",
+      "keep ... intact"
+    ],
+    "answer": 1,
+    "okMsg": "'천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항'에 해당하는 핵심 표현은 Force Majeure입니다!",
+    "explanationHtml": "<code>Force Majeure</code>은(는) 실무에서 <code>Neither party is liable for delays caused by Force Majeure.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간</blockquote>",
+    "choices": [
+      "pull up",
+      "keep ... intact",
+      "operating at a Senior scope",
+      "cure period"
+    ],
+    "answer": 3,
+    "okMsg": "'계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간'에 해당하는 핵심 표현은 cure period입니다!",
+    "explanationHtml": "<code>cure period</code>은(는) 실무에서 <code>Termination for Cause includes a 30-day cure period.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Deliverables</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Phase 1 deliverables cover 120 edge controllers.</code></blockquote>",
+    "choices": [
+      "공급자가 계약상 납품해야 할 구체적 산출물·인도물",
+      "불가항력 면책 사유",
+      "비밀유지 대상 정보",
+      "임의 해지 통보 기간"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 Deliverables은(는) '공급자가 계약상 납품해야 할 구체적 산출물·인도물'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Phase 1 deliverables cover 120 edge controllers.</code>에서 <code>Deliverables</code>은 ‘공급자가 계약상 납품해야 할 구체적 산출물·인도물’의 역할을 합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Liability Cap</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Aggregate liability shall be capped at 5% of total value.</code></blockquote>",
+    "choices": [
+      "정기 점검 제외 시간",
+      "배상 책임의 최대 한도를 계약액의 일정 비율로 제한",
+      "월간 가동률 목표",
+      "무제한 손해배상 조항"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 Liability Cap은(는) '배상 책임의 최대 한도를 계약액의 일정 비율로 제한'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Aggregate liability shall be capped at 5% of total value.</code>에서 <code>Liability Cap</code>은 ‘배상 책임의 최대 한도를 계약액의 일정 비율로 제한’의 역할을 합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Force Majeure</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Neither party is liable for delays caused by Force Majeure.</code></blockquote>",
+    "choices": [
+      "천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항",
+      "임시 우회 조치",
+      "중대한 과실에 대한 처벌",
+      "무리한 기능 추가 요구"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 Force Majeure은(는) '천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Neither party is liable for delays caused by Force Majeure.</code>에서 <code>Force Majeure</code>은 ‘천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항’의 역할을 합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>cure period</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Termination for Cause includes a 30-day cure period.</code></blockquote>",
+    "choices": [
+      "비밀유지 5년 기간",
+      "계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간",
+      "임의 해지 후 환불 기간",
+      "세관 통관 대기 시간"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 cure period은(는) '계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Termination for Cause includes a 30-day cure period.</code>에서 <code>cure period</code>은 ‘계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간’의 역할을 합니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Deliverables</code> &nbsp;&nbsp; ㄴ. <code>Liability Cap</code> &nbsp;&nbsp; ㄷ. <code>Force Majeure</code></blockquote>",
+    "choices": [
+      "ㄱ-천재지변·전쟁 등 통제 불가능한  / ㄴ-배상 책임의 최대 한도를 계약액의 / ㄷ-공급자가 계약상 납품해야 할 구체",
+      "ㄱ-공급자가 계약상 납품해야 할 구체 / ㄴ-배상 책임의 최대 한도를 계약액의 / ㄷ-천재지변·전쟁 등 통제 불가능한 ",
+      "ㄱ-공급자가 계약상 납품해야 할 구체 / ㄴ-천재지변·전쟁 등 통제 불가능한  / ㄷ-배상 책임의 최대 한도를 계약액의",
+      "ㄱ-배상 책임의 최대 한도를 계약액의 / ㄴ-공급자가 계약상 납품해야 할 구체 / ㄷ-천재지변·전쟁 등 통제 불가능한 "
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(Deliverables), ㄴ(Liability Cap), ㄷ(Force Majeure)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Deliverables</code>=공급자가 계약상 납품해야 할 구체적 산출물·인도물, <code>Liability Cap</code>=배상 책임의 최대 한도를 계약액의 일정 비율로 제한, <code>Force Majeure</code>=천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>cure period</code> &nbsp;&nbsp; ㄴ. <code>Termination for Convenience</code> &nbsp;&nbsp; ㄷ. <code>boilerplate</code></blockquote>",
+    "choices": [
+      "ㄱ-계약서에 관행적으로 복사해 넣는  / ㄴ-귀책 사유 없이 고객사 편의로 일 / ㄷ-계약 위반 시 즉시 해지 대신 문",
+      "ㄱ-귀책 사유 없이 고객사 편의로 일 / ㄴ-계약 위반 시 즉시 해지 대신 문 / ㄷ-계약서에 관행적으로 복사해 넣는 ",
+      "ㄱ-계약 위반 시 즉시 해지 대신 문 / ㄴ-귀책 사유 없이 고객사 편의로 일 / ㄷ-계약서에 관행적으로 복사해 넣는 ",
+      "ㄱ-계약 위반 시 즉시 해지 대신 문 / ㄴ-계약서에 관행적으로 복사해 넣는  / ㄷ-귀책 사유 없이 고객사 편의로 일"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(cure period), ㄴ(Termination for Convenience), ㄷ(boilerplate)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>cure period</code>=계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간, <code>Termination for Convenience</code>=귀책 사유 없이 고객사 편의로 일방 해지하는 조항, <code>boilerplate</code>=계약서에 관행적으로 복사해 넣는 표준 상용구 문구입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 공급자가 계약상 납품해야 할 구체적 산출물·인도물</blockquote>",
+    "choices": [
+      "Phase 1 deliverables cover 120 edge controllers.",
+      "One transparent risk to flag is a rival price match.",
+      "Guilty as charged! In London we wrap red alerts in velvet.",
+      "Customs hold puts setup 24 hours behind schedule."
+    ],
+    "answer": 0,
+    "okMsg": "'공급자가 계약상 납품해야 할 구체적 산출물·인도물' 상황에는 Phase 1 deliverables cover 120 edge controllers.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>Deliverables</code>가 자연스럽게 녹아 있는 <code>Phase 1 deliverables cover 120 edge controllers.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Liability Cap</code>은(는) ‘배상 책임의 최대 한도를 계약액의 일정 비율로 제한’을 뜻한다.<br>ㄴ. <code>Force Majeure</code>은(는) ‘중대한 과실에 대한 처벌’을 뜻한다.<br>ㄷ. <code>Neither party is liable for delays caused by Force Majeure.</code>는 ‘천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 Force Majeure의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>Force Majeure</code>의 올바른 뜻은 ‘천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항</blockquote>",
+    "choices": [
+      "I'll walk you through our Singapore PoC timeline.",
+      "Just to confirm we're all on the same page on next steps.",
+      "Neither party is liable for delays caused by Force Majeure.",
+      "Latency remained stable at 38 milliseconds."
+    ],
+    "answer": 2,
+    "okMsg": "'천재지변·전쟁 등 통제 불가능한 불가항력 면책 조항' 상황에는 Neither party is liable for delays caused by Force Majeure.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>Force Majeure</code>가 자연스럽게 녹아 있는 <code>Neither party is liable for delays caused by Force Majeure.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>cure period</code>은(는) ‘계약 위반 시 즉시 해지 대신 문제를 고칠 시정 기간’을 뜻한다.<br>ㄴ. <code>Termination for Convenience</code>은(는) ‘중대한 계약 위반으로 인한 해지’을 뜻한다.<br>ㄷ. <code>Convenience termination requires 30 days' notice plus reimbursement.</code>는 ‘귀책 사유 없이 고객사 편의로 일방 해지하는 조항’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 Termination for Convenience의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>Termination for Convenience</code>의 올바른 뜻은 ‘귀책 사유 없이 고객사 편의로 일방 해지하는 조항’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

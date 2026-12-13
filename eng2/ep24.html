@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제24화. 정전 속에서 서명된 합의서 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="24">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 최종 결전: 프레젠테이션과 합의 · EP.24</div>
+      <h1>제24화. 정전 속에서 서명된 합의서</h1>
+      <p class="ep-sub">Ch.24 · 최종 계약 클로징·합의 확인과 축배 영어 · wrap up · sign off · on the same page · toast</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 열 시 십팔 분, 샌프란시스코 40층 이사회 대회의실. 라이브 크로스-리전 시연이 시작된 지 정확히 3분 만이었다. 박지호가 막 가상 패킷 지연을 주입하려던 바로 그 찰나—천장 매립등이 한 번 <em>깜박</em>하더니 회의실 와이파이와 메인 광회선 상태 표시등이 일제히 붉게 변했다.</p>
+      <p>복도 쪽에서 건물 시설 관리팀 직원이 다급히 문을 열고 외쳤다. <em>“Apologies, everyone—a street utility crew downstairs just nicked our building's primary fiber line! Backup cellular routing is spinning up, give us about fifteen seconds!”</em></p>
+      <p>외부 공사 팀의 실제 회선 절단 사고였다. 40층 회의실 전체의 메인 인터넷이 진짜로 끊어져 버린 것이다. 이사회 위원 열두 명이 동시에 숨을 들이켰고, 마야 첸의 노트북 클라우드 창에도 <em>[WAN UPLINK LOST]</em>라는 붉은 배너가 떴다.</p>
+      <p>그런데 단 한 곳—테이블 한가운데 놓인 서울-런던 합작 엣지 컨트롤러의 로컬 오실로스코프와 유선 미러 모니터만큼은 단 1초도 흔들리지 않았다.</p>
+      <p>도윤은 환하게 웃으며 테이블 중앙의 녹색 LED를 가리켰다. <em>“Well, ladies and gentlemen—we didn't even have to unplug the cable ourselves! Look at the live hardware monitor right in front of you: the real building fiber just went dark, and our deterministic guardrail took over in 37.1 milliseconds. Zero red-light collisions, zero unhandled exceptions, and 100-percent human-override ready.”</em></p>
+      <p>이사회 위원 네 명이 아예 자리에서 일어나 테이블 앞으로 다가와 하드웨어 오실로스코프를 직접 들여다보았다. 14초 뒤, 건물의 보조 셀룰러 라우팅이 복구되자마자, 대형 스크린에 <em>[BUFFER FLUSH COMPLETE: 1,420 PACKETS RESYNCED IN 1.6s — 0% LOSS]</em>라는 초록색 메시지가 떴다.</p>
+      <p>볼프강 크라우스 위원이 감탄하며 안경을 벗었다. <em>“You cannot stage a real street utility fiber cut. Seeing 37.1 milliseconds and zero-loss resync under an actual unplanned outage—that settles every technical question in this room.”</em></p>
+      <p>놀랍게도 회의실 뒤편에 앉아 있던 경쟁사 <em>NordicSignal</em>의 헨릭마저 자리에서 일어나 정중하게 박수를 보냈다. 싱가포르 로비에서 했던 말 그대로였다. <em>May the best architecture win.</em></p>
+      <p>마커스 린 위원장이 에스프레소 잔을 내려놓고 열두 명의 위원을 차례로 둘러보았다. 그리고 묵직하고 또렷한 목소리로 <strong>최종 합의와 서명(Sign-off)</strong>을 선언했다.</p>
+      <p><em>“Board members, we have seen the 5-year TCO numbers, London's revised legal framework, SF Cloud's zero-cost integration, and an unscripted live failover right before our eyes. Are we ready to officially sign off on the 13.6-million-dollar Horizon-Grid agreement? All in favor?”</em></p>
+      <p>열두 개의 손이 단 한 명의 반대도 없이 일제히 올라갔다. 만장일치(Unanimous approval)였다!</p>
+      <p><em>“Motion carried unanimously,”</em> 마커스가 환한 미소로 도윤과 클레어, 서채린을 바라보았다. <em>“Congratulations, Horizon-Grid team. Let's wrap up the formalities right here so we are all on the same page on next steps.”</em></p>
+      <p>도윤은 벅찬 마음을 꾹 누르고, 끝까지 프로답게 <strong>계약 클로징과 최종 확인 멘트(Closing &amp; Alignment)</strong>를 깔끔하게 정리했다.</p>
+      <p><em>“Thank you so much for your trust, Marcus and board members. Just to confirm we're all on the same page on next steps: London legal and Seoul HQ will countersign the clean PDF by Monday at 5:00 PM GMT, kickoff for the 120-intersection rollout begins on the first of next month, and I will send Mr. Takahashi the verified 2027 EU carbon certification sheet by 5:00 PM PST today as promised.”</em></p>
+      <p>타카하시 위원이 기분 좋게 고개를 끄덕였다. 끝까지 약속한 사소한 후속 조치 하나까지 놓치지 않는 완벽한 클로징이었다. 마커스가 계약서 표지에 최종 서명을 마친 뒤 도윤에게 악수를 건넸다. <em>“We look forward to a long and successful partnership, Doyoon. You've grown into a remarkable technical leader.”</em></p>
+      <p>그날 저녁 일곱 시, 샌프란시스코 만이 한눈에 내려다보이는 루프톱 레스토랑. 서울의 오태준 차장까지 태블릿 화상으로 연결해 테이블 한가운데 세워 둔 채, 여섯 사람이 잔을 채웠다. 클레어 헨더슨이 먼저 미소 지으며 잔을 들어 올렸다.</p>
+      <p><em>“Before we eat, I'd like to propose a quick toast.”</em> 클레어가 도윤, 채린, 지호, 마야, 그리고 화면 속 오태준을 차례로 바라보았다. <em>“Two weeks ago, I thought speed and safety were enemies. Tonight, we proved they can be partners. Here's to Seoul, Singapore, London, and San Francisco—and to the team that never pointed fingers when things went sideways. Cheers!”</em></p>
+      <p><em>“Cheers!”</em> 여섯 개의 잔이 유쾌하게 부딪쳤다. 도윤도 잔을 들어 한 마디 보탰다. <em>“And I'd like to raise a glass to all of you—thank you for teaching me that great business English isn't about sounding like a native speaker. It's about clarity, honesty, and keeping every single promise. To Horizon-Grid!”</em></p>
+      <p>박지호가 감격한 표정으로 마야 첸과 잔을 부딪치며 웃었다. “야, 도윤아! 아까 건물 외부 광회선 끊어졌을 때 나 솔직히 1초 동안 심장 멎는 줄 알았는데, 네가 웃으면서 ‘우리가 직접 뽑을 필요도 없네요’ 하고 오실로스코프 가리킬 때 진짜 소름 돋았어. 클레어랑 마커스 위원장님 표정 봤지?”</p>
+      <p>서채린도 와인 잔을 내려놓으며 미소 지었다. “서울에서 첫 메일 다섯 줄 쓰던 날이 엊그제 같은데, 싱가포르 스콜이랑 런던 48볼트 차단기랑 샌프란시스코 정전까지 다 뚫고 만장일치 서명까지 받았네. 우리 넷이, 아니 화면 속 오 차장님까지 다섯이 진짜 한 팀이 됐어.”</p>
+      <p>화상 화면 속 오태준 차장이 머그잔을 들어 올리며 어색하지만 환하게 웃었다. “다들 고생 많았다. 계약서 최종 서명 끝나면 도윤이, 채린이, 지호 셋 다 서울 돌아와서 다음 주 <strong>연간 성과 리뷰랑 글로벌 리드 승진 인터뷰</strong> 준비해. 이번 4개 도시 실적을 영문 이력서랑 STAR 기법으로 제대로 정리해 올려야지!”</p>
+      <p>네 개 도시를 횡단한 14일의 출장 생존기가 마침내 1,360만 달러 만장일치 계약으로 막을 내렸다. 이제 서울로 돌아가 이 값진 경험을 자신의 커리어 언어로 새겨 넣을 차례였다.</p>
+
+      <details class="study-box">
+        <summary>📘 제24화 핵심 정리 노트 — 최종 계약 클로징 · 합의 확인 · 축배(Toast) 영어</summary>
+        <div class="study-content">
+          <h4>1. 최종 계약 클로징 &amp; 합의 확인 4대 표현</h4>
+          <ul>
+            <li><strong>공식 승인·서명</strong>: <code>officially sign off on the agreement</code> / <code>countersign the contract</code> (쌍방 최종 서명)</li>
+            <li><strong>만장일치 통과</strong>: <code>Motion carried unanimously.</code> (안건이 만장일치로 통과되었습니다)</li>
+            <li><strong>마지막 합의 확인</strong>: <code>Just to confirm we're all on the same page on next steps: ...</code></li>
+            <li><strong>파트너십 감사 마무리</strong>: <code>Thank you for your trust—we look forward to a long and successful partnership.</code></li>
+          </ul>
+          <h4>2. 글로벌 만찬·축배(Toast) 영어 공식</h4>
+          <ul>
+            <li><strong>건배 제의 시작</strong>: <code>I'd like to propose a quick toast.</code> / <code>I'd like to raise a glass to [대상].</code></li>
+            <li><strong>건배사 핵심</strong>: <code>Here's to [성과/팀/파트너십]!</code> (~을 위하여!)</li>
+            <li><strong>마무리</strong>: <code>Cheers!</code></li>
+            <li><strong><code>when things went sideways</code></strong>: 상황이 예상과 다르게 꼬이고 위기가 닥쳤을 때</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 계약 클로징 &amp; 축배사 3문장 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 대형 프로젝트 계약을 막 마무리한 자리에서 ① 신뢰에 대한 감사 및 <code>partnership</code> 인사 → ② <code>on the same page</code>로 다음 주 킥오프 일정 확인 → ③ 저녁 식사 건배사(<code>raise a glass to / Here's to</code>) 3문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>look forward to a ... partnership</code> 포함</li>
+              <li>② <code>on the same page</code> 포함</li>
+              <li>③ <code>raise a glass to</code> 또는 <code>Here's to ... Cheers!</code> 포함</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 공식 클로징의 단정함과 건배사의 따뜻함이 자연스럽게 살아나면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Thank you for your trust—we look forward to a long and successful partnership together.
+Just to confirm we're all on the same page, we will countersign the final PDF Monday and kick off rollout next week.
+And tonight, I'd like to raise a glass to both teams—here's to a seamless launch ahead. Cheers!</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제24화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.24 하",
+    "stemHtml": "회의나 계약 협상을 마무리하며 <strong>“다음 단계에 대해 모두가 정확히 같은 이해를 공유하고 있는지 확인하겠습니다”</strong>를 뜻하는 관용 표현은?",
+    "choices": [
+      "Just to confirm we're all on the same page on next steps.",
+      "Just to confirm we're all reading different books today.",
+      "Just to confirm we're all tearing out the same page. (글로벌 협업 원칙)",
+      "Just to confirm we're all off the same page."
+    ],
+    "answer": 0,
+    "okMsg": "be on the same page는 같은 페이지를 펼쳐 보고 있듯 '서로 완전히 같은 이해·합의를 공유하다'라는 필수 표현입니다!",
+    "explanationHtml": "계약 클로징이나 회의 마무리에서 <code>make sure we're on the same page</code>는 오해를 없애는 핵심 안전장치입니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "계약 체결 후 상대 파트너에게 건네는 가장 격식 있고 따뜻한 파트너십 마무리 인사는?",
+    "choices": [
+      "We look forward to a long and successful partnership.",
+      "We look backward to an old and broken partnership. (글로벌 협업 원칙)",
+      "We never want to see your team again after today.",
+      "Please pay the invoice and stop emailing us."
+    ],
+    "answer": 0,
+    "okMsg": "We look forward to a long and successful partnership은 계약 성사 후 메일·구두 클로징의 정석 표현입니다!",
+    "explanationHtml": "<code>look forward to + 명사(-ing)</code> 구조를 사용해 향후 협업에 대한 기대와 신뢰를 전합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "글로벌 비즈니스 만찬에서 <strong>짧은 건배사(축배)를 제의할 때</strong> 쓰는 자연스러운 표현은?",
+    "choices": [
+      "I'd like to propose a quick toast. Here's to our team—Cheers!",
+      "I'd like to bake a quick toast in the oven—Cheers! — 서면 확인 포함",
+      "I'd like to cancel our dinner right now—Cheers!",
+      "I'd like to sign off on the menu—Cheers!"
+    ],
+    "answer": 0,
+    "okMsg": "propose a toast / raise a glass to ~ + Here's to ~, Cheers!가 글로벌 만찬 건배사의 황금 공식입니다!",
+    "explanationHtml": "<code>toast</code>는 비즈니스 사교 자리에서 '축배/건배사'를 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "이사회 표결에서 <code>Motion carried unanimously.</code>가 선언되었을 때의 정확한 의미는?",
+    "choices": [
+      "안건이 만장일치로 가결·통과되었다",
+      "안건이 전원 반대로 부결되었다",
+      "안건 표결을 다음 분기로 연기했다",
+      "이사회 위원 절반이 자리를 비웠다"
+    ],
+    "answer": 0,
+    "okMsg": "Motion carried(안건 통과) + unanimously(만장일치로)는 공식 이사회·위원회 표결의 표준 표현입니다!",
+    "explanationHtml": "<code>unanimous approval</code>은 단 한 명의 반대도 없는 만장일치 승인을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "계약서 최종 절차에서 양측 당사자가 모두 서명하여 법적 효력을 완성하는 것을 뜻하는 동사는?",
+    "choices": [
+      "countersign",
+      "deprioritize",
+      "fluctuate",
+      "escalate"
+    ],
+    "answer": 0,
+    "okMsg": "countersign은 한쪽이 서명한 계약서에 상대방이 최종 맞서명(쌍방 서명)하여 완료한다는 뜻입니다!",
+    "explanationHtml": "<code>London legal and Seoul HQ will countersign the clean PDF by Monday.</code>처럼 계약 완료 단계에서 씁니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "클레어의 건배사 속 <code>the team that never pointed fingers when things went sideways</code>에서 <code>go sideways</code>의 의미는?",
+    "choices": [
+      "상황이 계획대로 되지 않고 예상 밖으로 꼬이거나 위기가 닥치다",
+      "프로젝트가 원래 계획보다 두 배 빠르게 순항하다 (실무 표준 기준)",
+      "팀원들이 모두 옆으로 나란히 줄을 서서 걸어가다",
+      "예산이 남아서 추가 보너스가 지급되다"
+    ],
+    "answer": 0,
+    "okMsg": "things go sideways는 일이 뜻대로 안 풀리고 옆으로 삐끗하며 위기가 터졌을 때 쓰는 원어민 실무 표현입니다!",
+    "explanationHtml": "위기 상황(<code>when things went sideways</code>)에서도 남 탓(<code>point fingers</code>)하지 않은 팀의 품격을 칭찬한 건배사입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "볼프강 크라우스 위원의 감탄 <code>You cannot stage a real street utility fiber cut.</code>에서 동사 <code>stage</code>의 문맥 의미는?",
+    "choices": [
+      "미리 짜고 연출·조작하다",
+      "무대 조명을 설치하다",
+      "단계별로 일정을 나누다",
+      "케이블을 땅속에 매설하다"
+    ],
+    "answer": 0,
+    "okMsg": "You can't stage that!은 '저건 절대 미리 짜고 연출할 수 없는 진짜 실력 증명이다!'라는 극찬입니다!",
+    "explanationHtml": "예고 없는 실제 외부 회선 절단(<code>unplanned outage</code>) 속에서 37.1ms 절체가 증명되어 모든 의심을 종식시켰습니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "계약 승인 직후 도윤이 기뻐하기만 하지 않고 <code>I will send Mr. Takahashi the verified 2027 EU carbon certification sheet by 5:00 PM PST today as promised.</code>라고 덧붙인 행동의 의미는?",
+    "choices": [
+      "계약이 통과된 뒤에도 Q&A에서 했던 사소한 회신 약속까지 끝까지 지키는 일관된 신뢰를 보여 주었다",
+      "글로벌 실무 기준으로 계약이 이미 끝났으므로 타카하시 위원에게 자료를 보내지 않겠다는 뜻을 전했다 (글로벌 실무 기준)",
+      "계약 금액을 다시 협상하자는 신호를 보냈다",
+      "발표 시간이 남아서 아무 일정이나 즉흥적으로 만들어 냈다"
+    ],
+    "answer": 0,
+    "okMsg": "승인 이후에도 작은 약속(as promised)을 챙기는 태도가 단발성 거래를 장기 파트너십으로 바꿉니다!",
+    "explanationHtml": "도윤의 건배사 <code>clarity, honesty, and keeping every single promise</code>가 실제 행동으로 증명된 장면입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "도윤이 건배사에서 강조한 비즈니스 영어의 본질 <code>great business English isn't about sounding like a native speaker; it's about clarity, honesty, and keeping every single promise</code>가 전달하는 핵심 메시지는?",
+    "choices": [
+      "원어민 같은 완벽한 발음이나 화려한 수식어보다, 명확한 의도 전달·정직한 소통·약속 이행이 글로벌 신뢰의 본질이다",
+      "발음과 문법은 아예 틀려도 상관없으므로 영어 공부를 전혀 할 필요가 없다",
+      "원어민과 대화할 때는 무조건 짧은 단어 세 개만 말해야 한다",
+      "실제 업무 문서에서 비즈니스 영어는 만찬 건배사에서만 중요하고 이메일에서는 중요하지 않다 — 서면 확인 절차 포함"
+    ],
+    "answer": 0,
+    "okMsg": "명확성(clarity), 정직함(honesty), 약속 이행(keeping promises) — 이것이 토익 500대에서도 글로벌 리더로 통하는 진짜 비즈니스 영어의 힘입니다!",
+    "explanationHtml": "완벽한 억양에 대한 강박을 버리고, 명확한 구조와 책임 있는 태도로 소통하는 것이 실전 비즈니스의 핵심입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "다음 중 <strong>계약 최종 클로징(Closing) 자리에서 쓰기에 가장 적절한 종합 마무리 발언</strong>은?",
+    "choices": [
+      "Yay, we won! Bye everyone, see you maybe next year!",
+      "Thank you for your trust—we look forward to a long partnership. Just to confirm we're on the same page, we'll countersign the PDF Monday and kick off rollout on the 1st.",
+      "We finally beat NordicSignal, so please transfer the cash to my account today.",
+      "I'm not sure what happens next, so please email me whenever you feel like it."
+    ],
+    "answer": 1,
+    "okMsg": "감사 + 장기 파트너십 인사 + on the same page 합의 확인 + 구체적 쌍방 서명·착수 일정까지 완벽한 클로징입니다!",
+    "explanationHtml": "계약이 확정되는 순간일수록 다음 단계와 서명 일정을 차분하고 명확하게 못 박아 두어야 합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>on the same page</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "각자 다른 문서를 보고 있음",
+      "합의가 결렬된 상태",
+      "다음 단계와 합의 사항을 모두가 정확히 같이 이해함",
+      "글로벌 실무 기준으로 회의록을 삭제함 (해외 협업 시 표준)"
+    ],
+    "answer": 2,
+    "okMsg": "on the same page = 다음 단계와 합의 사항을 모두가 정확히 같이 이해함!",
+    "explanationHtml": "실무 예문: <code>Just to confirm we're all on the same page on next steps.</code> — <code>on the same page</code>은(는) ‘다음 단계와 합의 사항을 모두가 정확히 같이 이해함’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>sign off on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "계약을 해지하다",
+      "이사회·의사결정권자가 공식적으로 최종 승인·서명하다",
+      "회의를 중도 포기하다",
+      "실제 업무 문서에서 일정을 미루다 (해외 협업 시 표준)"
+    ],
+    "answer": 1,
+    "okMsg": "sign off on = 이사회·의사결정권자가 공식적으로 최종 승인·서명하다!",
+    "explanationHtml": "실무 예문: <code>Are we ready to officially sign off on the $13.6M deal?</code> — <code>sign off on</code>은(는) ‘이사회·의사결정권자가 공식적으로 최종 승인·서명하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>countersign</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "쌍방이 모두 서명하여 계약의 법적 효력을 완성하다",
+      "실제 업무 문서에서 초안을 보류하다 (해외 협업 시 표준)",
+      "계약서에 이의를 제기하다",
+      "서명을 취소하다"
+    ],
+    "answer": 0,
+    "okMsg": "countersign = 쌍방이 모두 서명하여 계약의 법적 효력을 완성하다!",
+    "explanationHtml": "실무 예문: <code>London legal and Seoul HQ will countersign by Monday.</code> — <code>countersign</code>은(는) ‘쌍방이 모두 서명하여 계약의 법적 효력을 완성하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Motion carried unanimously</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "글로벌 실무 기준으로 표결이 다음 달로 연기됨 (글로벌 실무 기준)",
+      "반대 의견이 과반을 넘음",
+      "안건이 부결됨",
+      "이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨"
+    ],
+    "answer": 3,
+    "okMsg": "Motion carried unanimously = 이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨!",
+    "explanationHtml": "실무 예문: <code>All in favor? Motion carried unanimously!</code> — <code>Motion carried unanimously</code>은(는) ‘이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>propose a toast</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "만찬·축하 자리에서 짧은 건배사를 제의하다",
+      "공식 비즈니스 상황에서 회의를 시작하다 (해외 협업 시 표준)",
+      "계약 조항을 수정 제안하다",
+      "식사 메뉴를 주문하다"
+    ],
+    "answer": 0,
+    "okMsg": "propose a toast = 만찬·축하 자리에서 짧은 건배사를 제의하다!",
+    "explanationHtml": "실무 예문: <code>I'd like to propose a quick toast—here's to our team!</code> — <code>propose a toast</code>은(는) ‘만찬·축하 자리에서 짧은 건배사를 제의하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>when things went sideways</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때",
+      "모든 일이 완벽히 순항할 때 (글로벌 실무 기준)",
+      "휴가를 떠났을 때",
+      "예산이 남았을 때"
+    ],
+    "answer": 0,
+    "okMsg": "when things went sideways = 상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때!",
+    "explanationHtml": "실무 예문: <code>To the team that never pointed fingers when things went sideways.</code> — <code>when things went sideways</code>은(는) ‘상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때’을 뜻합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>다음 단계와 합의 사항을 모두가 정확히 같이 이해함</blockquote>",
+    "choices": [
+      "unblock",
+      "The floor is yours",
+      "Owner & Due Date",
+      "on the same page"
+    ],
+    "answer": 3,
+    "okMsg": "'다음 단계와 합의 사항을 모두가 정확히 같이 이해함'에 해당하는 핵심 표현은 on the same page입니다!",
+    "explanationHtml": "<code>on the same page</code>은(는) 실무에서 <code>Just to confirm we're all on the same page on next steps.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>이사회·의사결정권자가 공식적으로 최종 승인·서명하다</blockquote>",
+    "choices": [
+      "sign off on",
+      "bottom line",
+      "What we CAN do",
+      "Let me be candid"
+    ],
+    "answer": 0,
+    "okMsg": "'이사회·의사결정권자가 공식적으로 최종 승인·서명하다'에 해당하는 핵심 표현은 sign off on입니다!",
+    "explanationHtml": "<code>sign off on</code>은(는) 실무에서 <code>Are we ready to officially sign off on the $13.6M deal?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>쌍방이 모두 서명하여 계약의 법적 효력을 완성하다</blockquote>",
+    "choices": [
+      "Subject Line",
+      "jump in",
+      "piggyback on",
+      "countersign"
+    ],
+    "answer": 3,
+    "okMsg": "'쌍방이 모두 서명하여 계약의 법적 효력을 완성하다'에 해당하는 핵심 표현은 countersign입니다!",
+    "explanationHtml": "<code>countersign</code>은(는) 실무에서 <code>London legal and Seoul HQ will countersign by Monday.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨</blockquote>",
+    "choices": [
+      "Motion carried unanimously",
+      "early heads-up",
+      "One-Pager",
+      "upward feedback"
+    ],
+    "answer": 0,
+    "okMsg": "'이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨'에 해당하는 핵심 표현은 Motion carried unanimously입니다!",
+    "explanationHtml": "<code>Motion carried unanimously</code>은(는) 실무에서 <code>All in favor? Motion carried unanimously!</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>on the same page</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Just to confirm we're all on the same page on next steps.</code></blockquote>",
+    "choices": [
+      "각자 다른 문서를 보고 있음",
+      "회의록을 삭제함",
+      "공식 비즈니스 상황에서 합의가 결렬된 상태 — 서면 확인 절차 포함",
+      "다음 단계와 합의 사항을 모두가 정확히 같이 이해함"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 on the same page은(는) '다음 단계와 합의 사항을 모두가 정확히 같이 이해함'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Just to confirm we're all on the same page on next steps.</code>에서 <code>on the same page</code>은 ‘다음 단계와 합의 사항을 모두가 정확히 같이 이해함’의 역할을 합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>sign off on</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Are we ready to officially sign off on the $13.6M deal?</code></blockquote>",
+    "choices": [
+      "계약을 해지하다",
+      "이사회·의사결정권자가 공식적으로 최종 승인·서명하다",
+      "일정을 미루다",
+      "회의를 중도 포기하다"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 sign off on은(는) '이사회·의사결정권자가 공식적으로 최종 승인·서명하다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Are we ready to officially sign off on the $13.6M deal?</code>에서 <code>sign off on</code>은 ‘이사회·의사결정권자가 공식적으로 최종 승인·서명하다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>countersign</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>London legal and Seoul HQ will countersign by Monday.</code></blockquote>",
+    "choices": [
+      "쌍방이 모두 서명하여 계약의 법적 효력을 완성하다",
+      "계약서에 이의를 제기하다",
+      "서명을 취소하다",
+      "초안을 보류하다"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 countersign은(는) '쌍방이 모두 서명하여 계약의 법적 효력을 완성하다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>London legal and Seoul HQ will countersign by Monday.</code>에서 <code>countersign</code>은 ‘쌍방이 모두 서명하여 계약의 법적 효력을 완성하다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Motion carried unanimously</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>All in favor? Motion carried unanimously!</code></blockquote>",
+    "choices": [
+      "반대 의견이 과반을 넘음",
+      "이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨",
+      "안건이 부결됨",
+      "표결이 다음 달로 연기됨"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 Motion carried unanimously은(는) '이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>All in favor? Motion carried unanimously!</code>에서 <code>Motion carried unanimously</code>은 ‘이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨’의 역할을 합니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>on the same page</code> &nbsp;&nbsp; ㄴ. <code>sign off on</code> &nbsp;&nbsp; ㄷ. <code>countersign</code></blockquote>",
+    "choices": [
+      "ㄱ-쌍방이 모두 서명하여 계약의 법적 / ㄴ-이사회·의사결정권자가 공식적으로  / ㄷ-다음 단계와 합의 사항을 모두가 ",
+      "ㄱ-다음 단계와 합의 사항을 모두가  / ㄴ-쌍방이 모두 서명하여 계약의 법적 / ㄷ-이사회·의사결정권자가 공식적으로 ",
+      "ㄱ-다음 단계와 합의 사항을 모두가  / ㄴ-이사회·의사결정권자가 공식적으로  / ㄷ-쌍방이 모두 서명하여 계약의 법적",
+      "ㄱ-이사회·의사결정권자가 공식적으로  / ㄴ-다음 단계와 합의 사항을 모두가  / ㄷ-쌍방이 모두 서명하여 계약의 법적"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(on the same page), ㄴ(sign off on), ㄷ(countersign)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>on the same page</code>=다음 단계와 합의 사항을 모두가 정확히 같이 이해함, <code>sign off on</code>=이사회·의사결정권자가 공식적으로 최종 승인·서명하다, <code>countersign</code>=쌍방이 모두 서명하여 계약의 법적 효력을 완성하다입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Motion carried unanimously</code> &nbsp;&nbsp; ㄴ. <code>propose a toast</code> &nbsp;&nbsp; ㄷ. <code>when things went sideways</code></blockquote>",
+    "choices": [
+      "ㄱ-이사회 안건이 단 한 명의 반대  / ㄴ-만찬·축하 자리에서 짧은 건배사를 / ㄷ-상황이 계획대로 안 풀리고 예상 ",
+      "ㄱ-이사회 안건이 단 한 명의 반대  / ㄴ-상황이 계획대로 안 풀리고 예상  / ㄷ-만찬·축하 자리에서 짧은 건배사를",
+      "ㄱ-만찬·축하 자리에서 짧은 건배사를 / ㄴ-이사회 안건이 단 한 명의 반대  / ㄷ-상황이 계획대로 안 풀리고 예상 ",
+      "ㄱ-상황이 계획대로 안 풀리고 예상  / ㄴ-만찬·축하 자리에서 짧은 건배사를 / ㄷ-이사회 안건이 단 한 명의 반대 "
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(Motion carried unanimously), ㄴ(propose a toast), ㄷ(when things went sideways)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Motion carried unanimously</code>=이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨, <code>propose a toast</code>=만찬·축하 자리에서 짧은 건배사를 제의하다, <code>when things went sideways</code>=상황이 계획대로 안 풀리고 예상 밖으로 꼬였을 때입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 다음 단계와 합의 사항을 모두가 정확히 같이 이해함</blockquote>",
+    "choices": [
+      "Would you be open to a hybrid guardrail approach?",
+      "Please share an update by EOD SGT.",
+      "Just to confirm we're all on the same page on next steps.",
+      "Guardrail cycles accounted for 18% of the total."
+    ],
+    "answer": 2,
+    "okMsg": "'다음 단계와 합의 사항을 모두가 정확히 같이 이해함' 상황에는 Just to confirm we're all on the same page on next steps.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>on the same page</code>가 자연스럽게 녹아 있는 <code>Just to confirm we're all on the same page on next steps.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>sign off on</code>은(는) ‘이사회·의사결정권자가 공식적으로 최종 승인·서명하다’을 뜻한다.<br>ㄴ. <code>countersign</code>은(는) ‘계약서에 이의를 제기하다’을 뜻한다.<br>ㄷ. <code>London legal and Seoul HQ will countersign by Monday.</code>는 ‘쌍방이 모두 서명하여 계약의 법적 효력을 완성하다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 countersign의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>countersign</code>의 올바른 뜻은 ‘쌍방이 모두 서명하여 계약의 법적 효력을 완성하다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 쌍방이 모두 서명하여 계약의 법적 효력을 완성하다</blockquote>",
+    "choices": [
+      "If I could piggyback on Claire's point...",
+      "Just to make sure I'm following, is that post-resync?",
+      "Would you mind sending the updated file by 5 PM?",
+      "London legal and Seoul HQ will countersign by Monday."
+    ],
+    "answer": 3,
+    "okMsg": "'쌍방이 모두 서명하여 계약의 법적 효력을 완성하다' 상황에는 London legal and Seoul HQ will countersign by Monday.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>countersign</code>가 자연스럽게 녹아 있는 <code>London legal and Seoul HQ will countersign by Monday.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Motion carried unanimously</code>은(는) ‘이사회 안건이 단 한 명의 반대 없이 만장일치 통과됨’을 뜻한다.<br>ㄴ. <code>propose a toast</code>은(는) ‘계약 조항을 수정 제안하다’을 뜻한다.<br>ㄷ. <code>I'd like to propose a quick toast—here's to our team!</code>는 ‘만찬·축하 자리에서 짧은 건배사를 제의하다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 propose a toast의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>propose a toast</code>의 올바른 뜻은 ‘만찬·축하 자리에서 짧은 건배사를 제의하다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

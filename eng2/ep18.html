@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제18화. 대역폭과 병목, 세 팀을 하나로 묶다 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="18">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 샌프란시스코: 파트너십과 리더십 · EP.18</div>
+      <h1>제18화. 대역폭과 병목, 세 팀을 하나로 묶다</h1>
+      <p class="ep-sub">Ch.18 · 크로스팀 협업 요청과 우선순위 조율 · bandwidth · bottleneck · dependency · unblock</p>
+    </div>
+
+    <article class="story-card">
+      <p>화요일 오전 아홉 시, 샌프란시스코 다운타운 오피스. 대형 모니터에는 런던의 클레어 헨더슨, 서울의 오태준 차장, 그리고 마야 첸과 미국 클라우드 보안팀 리드 데이비드까지 네 개의 창이 나란히 떠 있었다. 금요일 최종 컨소시엄 이사회에서 선보일 공동 클라우드-엣지 아키텍처를 단 사흘 안에 통합해야 하는 크로스팀 회의였다.</p>
+      <p>분위기는 협력적이었지만, 시작 5분 만에 현실적인 벽이 드러났다. 미국 클라우드 보안팀의 데이비드가 피곤한 표정으로 머리를 긁적이며 입을 열었다.</p>
+      <p><em>“Hey everyone, I love the joint demo idea, but to be honest, my security team doesn't have the bandwidth for a full OAuth2 penetration audit before Friday. We're already stretched thin on two other enterprise launches, and waiting on London's GDPR certificate is creating a bottleneck.”</em></p>
+      <p>옆자리의 박지호가 도윤에게 작게 속삭였다. “어, <em>bandwidth</em>가 네트워크 대역폭 아니야? 보안팀 사람이 왜 자기들한테 대역폭이 없대?”</p>
+      <p>“비즈니스 영어에서 <strong>bandwidth</strong>는 ‘팀이나 개인의 시간적·업무적 여력’을 뜻해.” 도윤이 웃으며 낮게 답했다. “<em>stretched thin</em>은 반죽을 너무 얇게 민 것처럼 ‘인력이 여기저기 쪼개져 빠듯하다’는 뜻이고, <em>bottleneck</em>은 병목, 그러니까 전체 흐름이 막혀 있는 지점이야.”</p>
+      <p>바로 이런 크로스팀 협업에서 초보 리드는 “그래도 금요일까지 꼭 좀 해 주세요!”라고 떼를 쓰다가 상대 팀의 반발만 산다. 대신 프로 리드는 <strong>우선순위 정렬 → 선행 의존성 분리 → 막힌 지점 뚫어 주기(Unblock)</strong> 세 가지 질문으로 판을 푼다.</p>
+      <p>도윤이 마이크를 켜고 차분하게 데이비드를 바라보았다.</p>
+      <p><em>“Totally hear you, David—we don't want to overload your team when you're already stretched thin. Let's align on what's strictly on the critical path for Friday's board demo, and deprioritize everything else to next month.”</em></p>
+      <p>데이비드의 눈빛이 조금 누그러졌다. <em>critical path</em> — 전체 마감을 결정짓는 필수 핵심 경로만 남기고 나머지는 과감히 우선순위에서 빼겠다는(<em>deprioritize</em>) 제안이었다. 도윤이 곧바로 핵심 질문 두 개를 던졌다.</p>
+      <p><em>“First, we don't need a full production pen-test for Friday—just a scoped sandbox token review. Second, you mentioned London's GDPR certificate is a dependency causing a bottleneck. How can our team help unblock you today?”</em></p>
+      <p><em>How can we help unblock you?</em> — ‘어떻게 도와드리면 막힌 병목을 뚫어 드릴 수 있을까요?’ 크로스팀 협업에서 상대방의 마음을 단번에 여는 최고의 마법 문장이었다.</p>
+      <p>데이비드가 의자를 당겨 앉으며 반색했다. <em>“Oh, if we only need a scoped sandbox token check instead of full production sign-off, that cuts our effort from three days down to four hours! The only thing blocking me is the standardized schema table from London.”</em></p>
+      <p>화면 왼쪽 위의 클레어가 즉시 만년필을 들어 메모장을 확인했다. <em>“I already have the municipal GDPR schema table approved from last week—I'll drop it in your Slack channel right after this call to unblock your team immediately.”</em></p>
+      <p>서채린이 웃으며 박수를 두 번 쳤다. <em>“Look at that—three days down to four hours, and zero bottlenecks left! David, does four hours fit your team's bandwidth by Wednesday afternoon?”</em></p>
+      <p><em>“Easily,”</em> 데이비드가 환하게 웃으며 답했다. <em>“Thanks for scoping it cleanly, Doyoon. Count us in for Friday's joint demo.”</em></p>
+      <p>크로스팀 협업이 완벽하게 맞물려 돌아가기 시작한 바로 그 순간—화면 오른쪽 아래 서울 창에 있던 오태준 차장이 갑자기 안경을 고쳐 쓰며 손바닥을 들어 올렸다. 서울 시간은 이미 새벽 한 시를 넘긴 시각이었지만, 그는 여전히 원격 스테이징 모니터링 대시보드를 열어 두고 있었다.</p>
+      <p>“잠깐, 다들 끊기 전에 1분만 봐. 방금 샌프란시스코 샌드박스 노드로 테스트 패킷 10만 건 흘려보냈는데, 이상한 경고가 하나 떴어.” 오태준이 화면을 공유하며 붉은 로그 한 줄을 가리켰다. <em>“Heads-up, everyone—our Seoul staging monitor just caught a silent timestamp drift between London GMT and San Francisco PDT daylight-saving headers. One out of every 500 packets was silently dropped during cross-region ingestion.”</em></p>
+      <p>회의실에 짧은 탄성이 터졌다. 박지호와 마야 첸이 동시에 로그를 확대해 보았다. 미국 서부 서머타임 오프셋이 런던의 UTC 제로 기준과 맞물릴 때, 500건당 1건씩 타임스탬프가 1시간 어긋나며 조용히 드롭되는 치명적인 크로스-리전 버그였다. 만약 금요일 이사회 실시간 시연 중에 터졌더라면 세 팀 모두가 식은땀을 흘릴 뻔한 지뢰였다.</p>
+      <p>마야 첸이 진심으로 감탄하며 오태준에게 엄지를 치켜세웠다. <em>“What a lifesaver, Tae-joon! Catching a cross-region DST drift three days before the board demo is pure gold. Jiho, shall we pair-program the UTC normalization patch right now? Twenty minutes and we're completely immune.”</em></p>
+      <p>오태준이 어색하게 헛기침을 한 번 하더니 퉁명스럽지만 다정하게 답했다. “별일 아니야. 나는 원래 마감 전에 로그 한 줄이라도 찝찝한 걸 못 참거든. 자, 빨리 고치고 다들 잠 좀 자. 도윤이 너도 샌프란시스코 시차 적응 안 됐을 텐데 밤새우지 마.”</p>
+      <p>화면이 꺼지고, 샌프란시스코 오피스 안에는 기분 좋은 활기가 돌았다. 지호와 마야는 곧바로 나란히 앉아 20분 만에 UTC 정규화 패치를 끝냈고, 클레어가 보낸 GDPR 스키마 덕분에 데이비드의 보안팀도 오후 3시에 ‘All Clear’를 띄웠다. 서울·런던·샌프란시스코 세 팀이 진짜 하나의 원팀으로 움직이기 시작한 순간이었다.</p>
+      <p>저녁 무렵, 채린이 커피 두 잔을 들고 도윤 옆으로 다가와 조용히 말했다. “도윤아, 오늘 크로스팀 조율 진짜 멋졌어. 근데 하나만 챙기자. 지호가 런던 사고 이후로 자기 실수할까 봐 며칠째 과하게 긴장해서 밤잠을 설치고 있거든. 리드로서 오늘 저녁에 지호랑 15분만 <strong>1:1 피드백 면담</strong> 한 번 하는 게 어때? 칭찬과 개선점을 균형 있게 건네는 리더십 영어도 겸사겸사 익힐 겸.”</p>
+      <p>도윤이 창밖에서 아직 노트북을 붙잡고 있는 지호의 뒷모습을 바라보며 고개를 끄덕였다. “좋은 생각이야. 기술만 챙기는 게 아니라 팀원의 숨통을 틔워 주는 것도 리드의 일이니까. 오늘 오 차장님이 새벽에 깨어서 우리 버그 잡아 주신 것처럼, 나도 내 옆 사람 컨디션부터 챙겨야지. 채린아, 고마워—퇴근 전 15분만 지호랑 페리 빌딩 쪽 잠깐 걸어 갔다 올게.”</p>
+
+      <details class="study-box">
+        <summary>📘 제18화 핵심 정리 노트 — 크로스팀 협업 &amp; 우선순위 조율 영어</summary>
+        <div class="study-content">
+          <h4>1. 크로스팀 협업 6대 필수 키워드</h4>
+          <ul>
+            <li><strong><code>bandwidth</code></strong>: 팀·개인의 시간적/업무적 여력 (<code>Do you have the bandwidth to...?</code> / <code>We don't have the bandwidth this week.</code>)</li>
+            <li><strong><code>stretched thin</code></strong>: 인력과 시간이 여기저기 쪼개져 매우 빠듯한 상태</li>
+            <li><strong><code>bottleneck</code></strong>: 전체 업무 흐름을 막고 있는 병목 지점</li>
+            <li><strong><code>dependency</code></strong>: 앞 작업이 끝나야 뒤 작업을 시작할 수 있는 선행 의존성</li>
+            <li><strong><code>unblock</code></strong>: 막힌 병목·장애물을 치워 상대 팀이 진행할 수 있게 뚫어 주다 (<code>How can we help unblock you?</code>)</li>
+            <li><strong><code>critical path / deprioritize</code></strong>: 마감에 직결되는 핵심 경로 / 덜 급한 일을 우선순위에서 뒤로 빼다</li>
+          </ul>
+          <h4>2. 협업 요청을 성사시키는 3단 질문</h4>
+          <ul>
+            <li>① 여력 존중: <code>We don't want to overload your team when you're stretched thin.</code></li>
+            <li>② 범위 축소·정렬: <code>Let's align on what's on the critical path and deprioritize the rest.</code></li>
+            <li>③ 지원 제안: <code>What's blocking you right now, and how can we help unblock you?</code></li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 바쁜 타 팀에 협업 요청하기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 바쁜 데이터 팀(Alex)에게 이번 주 핵심 지표 쿼리 1개만 먼저 도와줄 여력이 있는지 묻고, 우리가 미리 스키마를 정리해 막힌 부분을 뚫어 주겠다고 제안하는 3문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>bandwidth</code> 사용</li>
+              <li>② <code>critical path</code> 또는 <code>deprioritize</code> 사용</li>
+              <li>③ <code>unblock</code> 사용</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 일방적 독촉 없이 상대 여력 배려 + 범위 축소 + 지원 제안이 담겼으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Hi Alex, do you have the bandwidth to help with just one KPI query on our critical path this week?
+We can deprioritize the remaining dashboard charts to next month so we don't overload your team.
+Let me know what data specs you need—I'd love to prep them today to help unblock you!</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제18화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.18 하",
+    "stemHtml": "비즈니스 협업에서 <code>My team doesn't have the bandwidth this week.</code>의 <code>bandwidth</code>가 뜻하는 바는?",
+    "choices": [
+      "사무실 와이파이 인터넷 회선 속도",
+      "추가 업무를 감당할 수 있는 시간적·인력적 여력",
+      "회의실 프로젝터 화면의 가로 해상도 (글로벌 협업 원칙)",
+      "회사가 보유한 현금성 자산의 총액"
+    ],
+    "answer": 1,
+    "okMsg": "업무 문맥에서 bandwidth는 '시간적·정신적·인력적 여력(capacity)'을 뜻하는 실리콘밸리 최빈출 단어입니다!",
+    "explanationHtml": "<code>Do you have the bandwidth to review this?</code>는 ‘이걸 검토할 시간적 여력이 되시나요?’라는 정중한 질문입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "타 팀과 협업할 때 <strong>“어떻게 도와드리면 막혀 있는 부분을 뚫어 드릴 수 있을까요?”</strong>를 표현하는 가장 효과적인 문장은?",
+    "choices": [
+      "How can we help unblock your team today?",
+      "How can we block your team's schedule today?",
+      "Why is your team always so slow today?",
+      "Please unblock our work without asking questions."
+    ],
+    "answer": 0,
+    "okMsg": "unblock은 막힌 장애물(blocker)을 치워 상대가 일을 진행할 수 있게 뚫어 준다는 협업 핵심 동사입니다!",
+    "explanationHtml": "<code>How can I help unblock you?</code>는 크로스팀 협업에서 상대방의 협조를 이끌어내는 최고의 질문입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "전체 프로젝트 진행 속도를 가로막고 있는 <strong>‘병목 지점’</strong>을 뜻하는 비즈니스 용어는?",
+    "choices": [
+      "bottleneck",
+      "takeaway",
+      "workaround",
+      "ballpark"
+    ],
+    "answer": 0,
+    "okMsg": "bottleneck은 병의 좁은 목처럼 전체 흐름이 정체되는 핵심 병목 지점을 뜻합니다!",
+    "explanationHtml": "<code>identify and remove the bottleneck</code>(병목을 찾아 제거하다)은 프로젝트 관리의 기본 표현입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "일정이 빠듯할 때 덜 급한 업무를 <strong>우선순위에서 뒤로 미루거나 제외하다</strong>를 뜻하는 동사는?",
+    "choices": [
+      "deprioritize",
+      "escalate",
+      "reconvene",
+      "champion"
+    ],
+    "answer": 0,
+    "okMsg": "deprioritize는 de-(내리다) + prioritize(우선순위를 두다)로, 덜 급한 과제를 과감히 뒤로 빼는 것을 뜻합니다!",
+    "explanationHtml": "중요한 일에 집중하려면 무엇을 <code>deprioritize</code>할지 함께 합의하는 것이 핵심입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "팀 인력이 여러 프로젝트에 쪼개져 <strong>매우 빠듯하고 여유가 없는 상태</strong>를 비유하는 표현은?",
+    "choices": [
+      "stretched thin",
+      "loud and clear",
+      "apples to apples",
+      "spot-on"
+    ],
+    "answer": 0,
+    "okMsg": "stretched thin은 반죽이나 자원을 너무 얇게 펼쳐 놓은 것처럼 '인력·여력이 아슬아슬하게 빠듯하다'는 뜻입니다!",
+    "explanationHtml": "<code>Our team is stretched thin this sprint</code>처럼 업무 과부하 상태를 부드럽게 설명할 때 씁니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "프로젝트 관리에서 <strong>dependency</strong>와 <strong>critical path</strong>의 의미가 올바르게 짝지어진 것은?",
+    "choices": [
+      "dependency: 선행 작업에 대한 의존성 / critical path: 전체 마감일을 결정짓는 필수 핵심 경로",
+      "dependency: 독립적인 자유 작업 / critical path: 생략해도 되는 선택 과제 — 서면 확인 포함",
+      "dependency: 예산 초과 위약금 / critical path: 회의실 비상 대피 경로",
+      "dependency: 비밀유지 계약 / critical path: 고객사 불만 접수 창구"
+    ],
+    "answer": 0,
+    "okMsg": "dependency(선행 의존성)와 critical path(마감을 좌우하는 필수 핵심 경로)는 크로스팀 일정 조율의 양대 축입니다!",
+    "explanationHtml": "핵심 경로(<code>critical path</code>) 위의 의존성(<code>dependency</code>)부터 해결해야 전체 프로젝트가 지연되지 않습니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "마야 첸이 오태준의 버그 조기 발견에 건넨 칭찬 <code>What a lifesaver, Tae-joon!</code>의 문맥상 의미는?",
+    "choices": [
+      "정말 큰 위기에서 우리를 구해 준 은인이시네요!",
+      "수영장 안전요원 자격증을 가지고 계시네요!",
+      "이번 프로젝트에서 제외되셔서 다행이네요! (글로벌 협업 원칙)",
+      "배터리 수명을 절약하는 모드를 켜셨네요!"
+    ],
+    "answer": 0,
+    "okMsg": "You're a lifesaver! / What a lifesaver!는 동료가 결정적 도움을 주었을 때 진심으로 감사하는 최고의 칭찬 표현입니다!",
+    "explanationHtml": "실무에서 누군가 큰 문제를 막아 주거나 급한 일을 도와주었을 때 매우 자연스럽게 쓰입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "데이비드가 마지막에 말한 <code>Count us in for Friday's joint demo.</code>의 의미로 알맞은 것은?",
+    "choices": [
+      "금요일 공동 시연에 우리 팀도 확실히 함께 참여하겠습니다",
+      "금요일 공동 시연 참석자 명단에서 우리 팀을 빼 주세요",
+      "금요일 공동 시연까지 남은 시간을 초 단위로 세어 주세요",
+      "금요일 공동 시연 예산을 우리 팀이 다시 계산하겠습니다"
+    ],
+    "answer": 0,
+    "okMsg": "Count me/us in!은 '나도/우리도 꼭 끼워 줘(함께 참여할게)!'라는 적극적 동참 표현입니다!",
+    "explanationHtml": "반대 표현은 <code>Count me out</code>(나는 빼 줘)입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "도윤이 보안팀 데이비드의 3일짜리 작업을 <strong>4시간</strong>으로 단축시키고 흔쾌한 협조를 이끌어 낸 핵심 소통 전략은?",
+    "choices": [
+      "상대 팀의 빠듯한 여력(bandwidth)을 인정하고, 금요일 핵심 경로(critical path)에 꼭 필요한 최소 범위로 축소한 뒤, 런던 선행 자료(dependency)를 즉시 연결해 병목을 뚫어 주었다",
+      "상대 팀 매니저에게 에스컬레이션하겠다고 위협해 야근을 강요했다",
+      "보안 검토를 아예 생략하고 프로덕션에 무단 배포하자고 설득했다",
+      "금요일 이사회 발표를 다음 달로 연기하자고 마커스에게 요청했다"
+    ],
+    "answer": 0,
+    "okMsg": "여력 존중 + 핵심 경로 범위 축소 + 선행 병목 해제(unblock)가 크로스팀 협업의 정석입니다!",
+    "explanationHtml": "무리하게 '전부 다 해 달라'고 밀어붙이기보다 꼭 필요한 범위(<code>scoped check</code>)로 쪼개면 협업 속도가 몇 배 빨라집니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 <설명>과 가장 잘 어울리는 협업 영어 단어를 순서대로 고른 것은?<br><blockquote>ㄱ. 팀의 업무 여력 &nbsp; ㄴ. 전체 흐름을 막는 지점 &nbsp; ㄷ. 막힌 장애물을 치워 주다</blockquote>",
+    "choices": [
+      "ㄱ-bandwidth / ㄴ-bottleneck / ㄷ-unblock",
+      "ㄱ-bottleneck / ㄴ-bandwidth / ㄷ-deprioritize",
+      "ㄱ-unblock / ㄴ-dependency / ㄷ-bandwidth",
+      "ㄱ-critical path / ㄴ-unblock / ㄷ-bottleneck"
+    ],
+    "answer": 0,
+    "okMsg": "여력(bandwidth) · 병목(bottleneck) · 막힌 곳 뚫기(unblock)!",
+    "explanationHtml": "세 단어는 글로벌 IT·비즈니스 팀의 스탠드업 미팅과 슬랙에서 매일 등장하는 핵심 어휘입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>bandwidth</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "계약 금액 상한선",
+      "추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력",
+      "해외 파트너 협업 시 회의실 와이파이 비밀번호 — 서면 확인 절차 포함",
+      "서버 저장 용량"
+    ],
+    "answer": 1,
+    "okMsg": "bandwidth = 추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력!",
+    "explanationHtml": "실무 예문: <code>My team doesn't have the bandwidth this week.</code> — <code>bandwidth</code>은(는) ‘추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>stretched thin</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "실제 업무 문서에서 프로젝트가 끝난 상태 — 공식 합의 문서 적용",
+      "인력이 남아도는 여유로운 상태",
+      "인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함",
+      "예산이 풍부한 상태"
+    ],
+    "answer": 2,
+    "okMsg": "stretched thin = 인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함!",
+    "explanationHtml": "실무 예문: <code>We're already stretched thin on two other launches.</code> — <code>stretched thin</code>은(는) ‘인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>bottleneck</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "업무 속도를 높이는 도구 — 서면 확인 절차 포함",
+      "최종 승인 단계",
+      "여유 완충 시간",
+      "전체 업무 흐름을 가로막고 있는 핵심 병목 지점"
+    ],
+    "answer": 3,
+    "okMsg": "bottleneck = 전체 업무 흐름을 가로막고 있는 핵심 병목 지점!",
+    "explanationHtml": "실무 예문: <code>Waiting on the GDPR certificate is creating a bottleneck.</code> — <code>bottleneck</code>은(는) ‘전체 업무 흐름을 가로막고 있는 핵심 병목 지점’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>unblock</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "일정을 무기한 보류하다",
+      "해외 파트너 협업 시 회의를 취소하다 — 공식 합의 문서 적용",
+      "막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다",
+      "상대 팀의 접근 권한을 막다"
+    ],
+    "answer": 2,
+    "okMsg": "unblock = 막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다!",
+    "explanationHtml": "실무 예문: <code>How can our team help unblock you today?</code> — <code>unblock</code>은(는) ‘막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>critical path</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "비상 대피 통로",
+      "예산 절감 항목",
+      "공식 비즈니스 상황에서 생략해도 되는 선택 과제 — 서면 확인 절차 포함",
+      "전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로"
+    ],
+    "answer": 3,
+    "okMsg": "critical path = 전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로!",
+    "explanationHtml": "실무 예문: <code>Let's align on what's strictly on the critical path.</code> — <code>critical path</code>은(는) ‘전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>deprioritize</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "상위 임원에게 보고하다",
+      "덜 급한 과제를 과감히 우선순위에서 뒤로 빼다",
+      "해외 파트너 협업 시 계약을 해지하다 (글로벌 실무 기준)",
+      "모든 과제를 최우선으로 올리다"
+    ],
+    "answer": 1,
+    "okMsg": "deprioritize = 덜 급한 과제를 과감히 우선순위에서 뒤로 빼다!",
+    "explanationHtml": "실무 예문: <code>Let's deprioritize non-essential features to next month.</code> — <code>deprioritize</code>은(는) ‘덜 급한 과제를 과감히 우선순위에서 뒤로 빼다’을 뜻합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력</blockquote>",
+    "choices": [
+      "FYI",
+      "transparent risk",
+      "bandwidth",
+      "Secured"
+    ],
+    "answer": 2,
+    "okMsg": "'추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력'에 해당하는 핵심 표현은 bandwidth입니다!",
+    "explanationHtml": "<code>bandwidth</code>은(는) 실무에서 <code>My team doesn't have the bandwidth this week.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함</blockquote>",
+    "choices": [
+      "stretched thin",
+      "root cause",
+      "transparent risk",
+      "on your end"
+    ],
+    "answer": 0,
+    "okMsg": "'인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함'에 해당하는 핵심 표현은 stretched thin입니다!",
+    "explanationHtml": "<code>stretched thin</code>은(는) 실무에서 <code>We're already stretched thin on two other launches.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>전체 업무 흐름을 가로막고 있는 핵심 병목 지점</blockquote>",
+    "choices": [
+      "vendor lock-in",
+      "Signposting",
+      "remained stable at",
+      "bottleneck"
+    ],
+    "answer": 3,
+    "okMsg": "'전체 업무 흐름을 가로막고 있는 핵심 병목 지점'에 해당하는 핵심 표현은 bottleneck입니다!",
+    "explanationHtml": "<code>bottleneck</code>은(는) 실무에서 <code>Waiting on the GDPR certificate is creating a bottleneck.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다</blockquote>",
+    "choices": [
+      "BLUF",
+      "a very brave proposal",
+      "vendor lock-in",
+      "unblock"
+    ],
+    "answer": 3,
+    "okMsg": "'막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다'에 해당하는 핵심 표현은 unblock입니다!",
+    "explanationHtml": "<code>unblock</code>은(는) 실무에서 <code>How can our team help unblock you today?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>bandwidth</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>My team doesn't have the bandwidth this week.</code></blockquote>",
+    "choices": [
+      "서버 저장 용량",
+      "추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력",
+      "회의실 와이파이 비밀번호",
+      "글로벌 실무 기준으로 계약 금액 상한선 (글로벌 실무 기준)"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 bandwidth은(는) '추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>My team doesn't have the bandwidth this week.</code>에서 <code>bandwidth</code>은 ‘추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력’의 역할을 합니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>stretched thin</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>We're already stretched thin on two other launches.</code></blockquote>",
+    "choices": [
+      "프로젝트가 끝난 상태",
+      "인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함",
+      "예산이 풍부한 상태",
+      "인력이 남아도는 여유로운 상태"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 stretched thin은(는) '인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>We're already stretched thin on two other launches.</code>에서 <code>stretched thin</code>은 ‘인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함’의 역할을 합니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>bottleneck</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Waiting on the GDPR certificate is creating a bottleneck.</code></blockquote>",
+    "choices": [
+      "업무 속도를 높이는 도구",
+      "최종 승인 단계",
+      "여유 완충 시간",
+      "전체 업무 흐름을 가로막고 있는 핵심 병목 지점"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 bottleneck은(는) '전체 업무 흐름을 가로막고 있는 핵심 병목 지점'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Waiting on the GDPR certificate is creating a bottleneck.</code>에서 <code>bottleneck</code>은 ‘전체 업무 흐름을 가로막고 있는 핵심 병목 지점’의 역할을 합니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>unblock</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>How can our team help unblock you today?</code></blockquote>",
+    "choices": [
+      "회의를 취소하다",
+      "상대 팀의 접근 권한을 막다",
+      "일정을 무기한 보류하다",
+      "막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 unblock은(는) '막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>How can our team help unblock you today?</code>에서 <code>unblock</code>은 ‘막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>bandwidth</code> &nbsp;&nbsp; ㄴ. <code>stretched thin</code> &nbsp;&nbsp; ㄷ. <code>bottleneck</code></blockquote>",
+    "choices": [
+      "ㄱ-추가 업무를 감당할 수 있는 팀· / ㄴ-전체 업무 흐름을 가로막고 있는  / ㄷ-인력과 시간이 여러 과제에 쪼개져",
+      "ㄱ-추가 업무를 감당할 수 있는 팀· / ㄴ-인력과 시간이 여러 과제에 쪼개져 / ㄷ-전체 업무 흐름을 가로막고 있는 ",
+      "ㄱ-전체 업무 흐름을 가로막고 있는  / ㄴ-인력과 시간이 여러 과제에 쪼개져 / ㄷ-추가 업무를 감당할 수 있는 팀·",
+      "ㄱ-인력과 시간이 여러 과제에 쪼개져 / ㄴ-추가 업무를 감당할 수 있는 팀· / ㄷ-전체 업무 흐름을 가로막고 있는 "
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(bandwidth), ㄴ(stretched thin), ㄷ(bottleneck)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>bandwidth</code>=추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력, <code>stretched thin</code>=인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함, <code>bottleneck</code>=전체 업무 흐름을 가로막고 있는 핵심 병목 지점입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>unblock</code> &nbsp;&nbsp; ㄴ. <code>critical path</code> &nbsp;&nbsp; ㄷ. <code>deprioritize</code></blockquote>",
+    "choices": [
+      "ㄱ-막힌 장애물·선행 요건을 치워 상 / ㄴ-덜 급한 과제를 과감히 우선순위에 / ㄷ-전체 마감일을 좌우하는 반드시 끝",
+      "ㄱ-막힌 장애물·선행 요건을 치워 상 / ㄴ-전체 마감일을 좌우하는 반드시 끝 / ㄷ-덜 급한 과제를 과감히 우선순위에",
+      "ㄱ-덜 급한 과제를 과감히 우선순위에 / ㄴ-전체 마감일을 좌우하는 반드시 끝 / ㄷ-막힌 장애물·선행 요건을 치워 상",
+      "ㄱ-전체 마감일을 좌우하는 반드시 끝 / ㄴ-막힌 장애물·선행 요건을 치워 상 / ㄷ-덜 급한 과제를 과감히 우선순위에"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(unblock), ㄴ(critical path), ㄷ(deprioritize)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>unblock</code>=막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다, <code>critical path</code>=전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로, <code>deprioritize</code>=덜 급한 과제를 과감히 우선순위에서 뒤로 빼다입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력</blockquote>",
+    "choices": [
+      "Speaking of coffee, shall we head to the lab?",
+      "My team doesn't have the bandwidth this week.",
+      "Just two quick housekeeping items before we dive in.",
+      "8:00 AM GMT is a bit tight due to a briefing."
+    ],
+    "answer": 1,
+    "okMsg": "'추가 업무를 감당할 수 있는 팀·개인의 시간·인력 여력' 상황에는 My team doesn't have the bandwidth this week.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>bandwidth</code>가 자연스럽게 녹아 있는 <code>My team doesn't have the bandwidth this week.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>stretched thin</code>은(는) ‘인력과 시간이 여러 과제에 쪼개져 아슬아슬하게 빠듯함’을 뜻한다.<br>ㄴ. <code>bottleneck</code>은(는) ‘업무 속도를 높이는 도구’을 뜻한다.<br>ㄷ. <code>Waiting on the GDPR certificate is creating a bottleneck.</code>는 ‘전체 업무 흐름을 가로막고 있는 핵심 병목 지점’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 bottleneck의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>bottleneck</code>의 올바른 뜻은 ‘전체 업무 흐름을 가로막고 있는 핵심 병목 지점’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 전체 업무 흐름을 가로막고 있는 핵심 병목 지점</blockquote>",
+    "choices": [
+      "We have already rolled back the firmware image.",
+      "Waiting on the GDPR certificate is creating a bottleneck.",
+      "I have serious reservations about black-box models.",
+      "There is no excuse for pushing an unverified config."
+    ],
+    "answer": 1,
+    "okMsg": "'전체 업무 흐름을 가로막고 있는 핵심 병목 지점' 상황에는 Waiting on the GDPR certificate is creating a bottleneck.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>bottleneck</code>가 자연스럽게 녹아 있는 <code>Waiting on the GDPR certificate is creating a bottleneck.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>unblock</code>은(는) ‘막힌 장애물·선행 요건을 치워 상대 팀 진행을 뚫어 주다’을 뜻한다.<br>ㄴ. <code>critical path</code>은(는) ‘생략해도 되는 선택 과제’을 뜻한다.<br>ㄷ. <code>Let's align on what's strictly on the critical path.</code>는 ‘전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 critical path의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>critical path</code>의 올바른 뜻은 ‘전체 마감일을 좌우하는 반드시 끝내야 할 핵심 경로’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

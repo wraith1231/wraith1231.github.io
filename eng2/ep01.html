@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제1화. 첫 메일의 다섯 줄 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="1">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 서울: 출장 전초전 · EP.01</div>
+      <h1>제1화. 첫 메일의 다섯 줄</h1>
+      <p class="ep-sub">Ch.01 · 비즈니스 이메일의 5단 골격 · Subject · Opening · Purpose · CTA · Closing</p>
+    </div>
+
+    <article class="story-card">
+      <p>인천공항으로 향하는 리무진 버스 시간표가 서울 여의도 사무실 유리벽에 붙어 있었다. 출발까지 정확히 사흘. 한도윤은 32인치 모니터 옆에 놓인 낡은 사원증과 방금 발급받은 새 명함을 나란히 내려다보았다. 2년 전 바벨-링크 사태 당시에는 이름 밑에 ‘주니어 백엔드 개발자’라고 찍혀 있었는데, 오늘 인쇄된 명함에는 영문으로 <em>Technical Lead — Global Smart City TF</em>라는 굵은 글씨가 박혀 있었다.</p>
+      <p>도윤이 명함 모서리를 엄지로 톡톡 두드리며 입꼬리를 살짝 올렸다. “기술 리드라니, 명함만 보면 꽤 그럴듯하네. 정작 비행기 표 예약 확인 메일 읽는 데도 5분 걸렸으면서.”</p>
+      <p>“어, 그 명함 한 장만 줘 봐. 액자에 넣게.”</p>
+      <p>파티션 너머에서 텀블러를 든 서채린이 걸어왔다. 아이스 아메리카노가 절반쯤 비어 있었고, 손목에는 정확히 오후 6시 퇴근 알람이 맞춰진 스마트워치가 채워져 있었다. 글로벌 세일즈와 사업개발을 맡은 그녀는 도윤의 명함을 받아 들더니 햇빛에 비춰 보며 장난스레 휘파람을 불었다.</p>
+      <p>“축하해, 한 리드. 이제 코드만 잘 짜서 되는 자리가 아니야. 서울에서 시작해서 싱가포르, 런던, 샌프란시스코까지 네 개 도시를 돌면서 유럽-아시아 스마트시티 교통 관제 컨소시엄 최종 계약을 따내야 하거든. 계약 규모만 1,200만 달러.”</p>
+      <p>“1,200만 달러면 초당 트래픽이 몇 건이나 감당돼야 본전이지?” 도윤이 곧바로 암산하듯 손가락을 까딱였다. “싱가포르 PoC 구간에서 신호 지연 80밀리초 이하, 런던 안전 기준 가용성 99.95퍼센트. 숫자 자체는 우리 아키텍처로 충분히 맞출 수 있어.”</p>
+      <p>“거봐, 벌써 숫자로 들어가네.” 채린이 웃으며 도윤 옆 의자를 끌어당겼다. “근데 도윤아, 기술 스펙보다 먼저 넘어야 할 벽이 있어. 런던 총괄 PM 클레어 헨더슨한테 보낼 킥오프 첫 메일. 방금 오태준 차장님이 초안 써서 슬랙에 올려두셨는데… 잠깐 볼래?”</p>
+      <p>그 순간 회의실 문이 덜컥 열리며 시스템 아키텍트 박지호가 텀블러 두 개를 양손에 들고 나왔다. 하나는 자기 것, 하나는 도윤 몫이었다. “어, 채린 씨. 나도 방금 그 메일 초안 봤는데. 오 차장님 성격 그대로더라. 군더더기 없이 딱 세 줄. 근데 왠지 런던 사람이 읽으면 싸우자는 걸로 들릴 것 같은데.”</p>
+      <p>도윤이 슬랙 창을 열었다. 본사 시니어 PM 오태준이 십 분 전에 올린 영문 메일 초안이 화면 중앙에 떠 있었다.</p>
+      <p><em>Subject: Hello</em></p>
+      <p><em>Dear Claire,</em></p>
+      <p><em>How are you? I am Oh Tae-joon from Seoul team. We want to start the Horizon-Grid project soon. Please check the attached file and reply fast. Thanks.</em></p>
+      <p>사무실에 잠시 정적이 흘렀다. 도윤이 표정을 전혀 바꾸지 않은 채 화면을 응시하다가 천천히 고개를 끄덕였다. “오 차장님답네. 10분짜리 회의도 3분 만에 끝내시는 분이니까. 근데 채린아, 이거 이대로 보내면 뭐가 문제야?”</p>
+      <p>“문제점이 한두 개가 아니야.” 채린이 텀블러 빨대를 꾹 깨물더니 노트북을 도윤 쪽으로 돌렸다. “클레어 헨더슨은 하루에 메일을 200통 넘게 받는 런던 본부 총괄 PM이야. 첫째, 제목이 <em>Hello</em>잖아. 스팸 필터에 걸리거나, 아예 열어보지도 않고 뒤로 밀려. 제목만 보고도 ‘무슨 프로젝트인지, 나한테 뭘 원하는지’가 1초 만에 나와야 해.”</p>
+      <p>“그렇지, 코드 커밋 메시지 제목을 <em>update</em>라고만 써 올리는 거랑 똑같네.” 지호가 도윤의 모니터를 가리키며 거들었다. “PR 제목에 <em>fix: auth timeout</em>처럼 목적을 박듯이, 이메일 제목에도 프로젝트명과 행동 요청이 들어가야 하는 거잖아.”</p>
+      <p>“정확해!” 채린이 손가락을 딱 튕겼다. “게다가 마지막 줄 봐. <em>reply fast</em>. 한국어로 ‘빠른 회신 부탁드립니다’를 직역하신 건데, 영어 원어민 귀에는 ‘빨리 답장해’라는 명령조에 가깝게 꽂혀. 오 차장님이 악의가 있어서가 아니라, 한국식 완곡함이 직역되면서 톤이 날카로워진 거야.”</p>
+      <p>바로 그때 복도 끝에서 묵직한 발소리가 다가왔다. 오태준이 서류철을 옆구리에 낀 채 도윤의 자리 뒤에 섰다. 그는 어색하게 헛기침을 한 번 하더니 도윤의 모니터를 내려다보았다.</p>
+      <p>“내가 올린 초안 봤나? 영어가 좀 딱딱하지. 불필요한 말 길게 늘이는 걸 내가 질색해서 핵심만 적었는데, 채린 씨 표정 보니까 그대로 보내면 안 되겠구먼.”</p>
+      <p>채린이 살짝 머쓱하게 웃으며 손을 저었다. “아, 차장님! 핵심은 완벽하게 들어가 있었어요. 제가 괜히 깐깐하게 굴었나—아니, 그게 아니라 런던 쪽 PM이 워낙 문서 형식에 민감한 분이라서요. 이번 프로젝트 첫인상을 도윤 씨 이름으로 보내면 좋겠다고 본부장님도 그러셨고, 저희가 다섯 단락 구조로 깔끔하게 다듬어 보겠습니다.”</p>
+      <p>오태준이 도윤의 어깨를 짧게 한 번 툭 쳤다. “도윤아, 이제 이 TF 기술 리드는 너야. 내가 뒤에서 일정이랑 본사 예산은 막아 줄 테니까, 해외 파트너랑 주고받는 첫 공식 메일은 네 이름으로 직접 써서 보내 봐. 단, 오늘 오후 5시 런던 오전 8시 전에 도착하게.”</p>
+      <p>오태준이 자리로 돌아가자, 도윤은 숨을 길게 내쉬었다. 이제 더 이상 선배 뒤에 숨어 로그만 읽던 주니어가 아니었다. 자신의 이름과 직함으로 1,200만 달러짜리 국제 프로젝트의 첫 문을 열어야 했다.</p>
+      <p>“좋아, 해 보자.” 도윤이 키보드 위에 손을 올리며 채린을 바라보았다. “채린아, 영문 비즈니스 이메일의 표준 설계도가 어떻게 돼? 공학 문서에 5형식 뼈대가 있었듯이, 비즈니스 메일에도 공식 같은 구조가 있을 거 아니야.”</p>
+      <p>“당연히 있지. 실무에서는 딱 <strong>다섯 블록</strong>만 지키면 토익 점수랑 상관없이 프로처럼 보여.” 채린이 도윤 옆 화이트보드에 큼지막하게 숫자 1에서 5까지를 적었다.</p>
+      <p>“첫 번째 블록은 <strong>Subject Line</strong>, 즉 제목이야. 절대 <em>Hello</em>나 <em>Question</em>처럼 뭉뚱그려 쓰지 마. 대괄호로 프로젝트명이나 말머리를 달고, 구체적인 주제와 필요하면 기한까지 한 줄에 압축하는 거야. 예를 들면 <em>[Horizon-Grid] Kickoff Prep &amp; Architecture Review — Feedback Needed by Thu</em>처럼.”</p>
+      <p>“오, 제목만 봐도 프로젝트 이름, 안건, 마감일까지 다 들어오네.” 도윤이 고개를 끄덕이며 메모장에 받아 적었다. “그럼 두 번째 블록은?”</p>
+      <p>“두 번째는 <strong>Opening</strong>, 인사말이야. <em>Dear Claire,</em>처럼 정중한 호칭 뒤에, 첫 메일이라면 <em>I hope this email finds you well.</em> 혹은 조금 더 담백하게 <em>Hope your week is going smoothly.</em> 한 줄만 가볍게 얹어. <em>How are you?</em>는 친한 사이나 구어체에서는 괜찮지만, 공식 첫 메일에서는 뜬금없이 질문형으로 끊기는 느낌이 나거든.”</p>
+      <p>지호가 옆에서 커피를 홀짝이며 물었다. “그럼 세 번째가 본론이겠네? 한국 메일은 앞에 배경 설명을 길게 깔고 맨 끝에 결론을 말하잖아. 영어도 그래?”</p>
+      <p>“정반대야.” 채린이 단호하게 고개를 저었다. “세 번째 블록 <strong>Purpose</strong>는 첫 문장에 곧장 결론과 용건을 박아야 해. <em>I am writing to share our technical proposal for the Horizon-Grid kickoff.</em>처럼 ‘내가 이 메일을 왜 보냈는지’를 두괄식으로 선언하는 거지. 그다음에야 세부 항목 두세 개를 불릿 포인트로 정리해 주면 읽는 사람이 10초 만에 파악해.”</p>
+      <p>도윤의 눈이 반짝였다. “아, 함수 시그니처부터 보여주고 구현 세부 사항을 아래에 적는 거랑 똑같네. 그러면 네 번째 블록은?”</p>
+      <p>“네 번째가 제일 중요한 <strong>CTA</strong>, 즉 <em>Call to Action</em>이야. 상대방이 정확히 언제까지 무엇을 해 주길 원하는지 명확하게 적는 구간이지. 아까 오 차장님이 쓰신 <em>Please reply fast</em> 대신에, 구체적인 행동과 날짜·시간대를 넣어 주는 거야. <em>Could you please review the attached document and share your feedback by Thursday, 5:00 PM GMT?</em> 이렇게.”</p>
+      <p>“<em>fast</em>라는 모호한 부사를 빼고 <em>by Thursday, 5:00 PM GMT</em>로 숫자와 시간대를 못 박으니까, 훨씬 정중하면서도 오히려 확실하게 답장을 받아낼 수 있네.” 도윤이 무릎을 쳤다. “마지막 다섯 번째 블록은 맺음말인가?”</p>
+      <p>“응, <strong>Closing &amp; Sign-off</strong>. <em>Please let me know if you have any questions.</em>처럼 여지를 열어 두고, <em>Best regards,</em>나 <em>Kind regards,</em> 뒤에 이름·직함·소속을 붙이면 완성이야. 처음 연락하는 영국 파트너한테는 <em>Best regards,</em>가 가장 안전하고 품격 있어.”</p>
+      <p>도윤은 화이트보드의 다섯 블록을 한 번 훑고 곧장 키보드를 두드리기 시작했다. 불필요한 미사여구 없이, 그러나 상대방의 시간을 존중하는 다섯 블록의 문장이 화면에 차곡차곡 쌓였다.</p>
+      <p><em>Subject: [Horizon-Grid] Kickoff Proposal &amp; Technical Scope — Review Requested by Thu</em></p>
+      <p><em>Dear Claire,</em></p>
+      <p><em>I hope this email finds you well. My name is Doyoon Han, Technical Lead for the Seoul engineering team on the Horizon-Grid project.</em></p>
+      <p><em>I am writing to share our initial system architecture proposal ahead of next week's kickoff meeting. Please find the detailed specification attached, covering our latency targets and failover design.</em></p>
+      <p><em>Could you please review the attached document and share any initial comments by Thursday at 5:00 PM GMT? This will help us finalize the agenda before our Singapore PoC trip.</em></p>
+      <p><em>Please let me know if you have any questions or need additional details.</em></p>
+      <p><em>Best regards,</em><br><em>Doyoon Han</em><br><em>Technical Lead, Horizon-Grid TF</em></p>
+      <p>채린이 화면 너머로 문장을 끝까지 읽더니 진심으로 감탄한 듯 박수를 두 번 쳤다. “와, 한 리드. 내가 괜히 걱정했네. 2년 전에 바벨-링크 번역기 쳐다보던 그 주니어 맞아? 불필요한 변명도 없고, 런던 시간대 GMT까지 챙겼고, 목적과 행동 요청이 칼같이 떨어져.”</p>
+      <p>“나도 하나만 체크할게.” 지호가 첨부파일 아이콘을 가리켰다. “<em>attached</em>라고 써 놓고 파일 안 붙이는 실수가 제일 많대. PDF 파일명도 한글 빼고 <em>HorizonGrid_TechSpec_v1.0.pdf</em>로 깔끔하게 바꿨어. 자, 발송 버튼 누르자.”</p>
+      <p>도윤이 발송 버튼을 눌렀다. 메일 클라이언트에 ‘전송 완료’ 표시가 뜨자마자, 도윤은 왠지 모르게 손바닥에 맺혔던 미세한 땀을 바지춤에 슬쩍 닦았다. 첫 관문은 무사히 넘겼다.</p>
+      <p>하지만 한 시간 뒤, 오후 4시 58분. 런던의 아침 7시 58분에 맞춰 클레어 헨더슨의 답장이 예상보다 훨씬 빠르게 도착했다. 메일함 알림 소리에 도윤과 채린, 지호의 시선이 동시에 모니터로 쏠렸다.</p>
+      <p>클레어의 답장은 흠잡을 데 없이 정중하고 간결했다. 하지만 세 번째 문단 맨 끝, 굵은 글씨도 없이 담담하게 적힌 한 줄이 세 사람의 표정을 굳게 만들었다.</p>
+      <p><em>Thank you for the clear overview, Doyoon. Before we align on the kickoff agenda, our legal and compliance team flagged one critical concern regarding Section 4: the proposed failover penalty cap and third-party audit scope do not currently meet London municipal standards. Let us address this first.</em></p>
+      <p>예산과 계약 조항 이견이었다. 아직 비행기에도 오르지 않았는데, 런던의 깐깐한 파트너가 첫 답장부터 핵심 조건에 브레이크를 걸어 온 것이다. 도윤은 침착하게 안경을 밀어 올리며 미소 지었다. “좋아, 첫 메일이 스팸함으로 안 가고 정확히 핵심을 찔렀다는 증거네. 자, 두 번째 답장은 톤앤매너부터 제대로 맞춰서 써 보자.”</p>
+
+      <details class="study-box">
+        <summary>📘 제1화 핵심 정리 노트 — 비즈니스 이메일의 5단 골격</summary>
+        <div class="study-content">
+          <h4>1. 프로의 영문 비즈니스 이메일 5블록 공식</h4>
+          <ul>
+            <li><strong>① Subject Line (제목)</strong>: <code>[프로젝트명] 핵심 주제 — 행동 요청/기한</code> 형식으로 1초 만에 파악되게 작성 (<code>Hello</code>, <code>Question</code> 금지).</li>
+            <li><strong>② Opening (인사)</strong>: 첫 공식 연락은 <code>Dear [이름],</code> + <code>I hope this email finds you well.</code> 또는 <code>Hope your week is going smoothly.</code></li>
+            <li><strong>③ Purpose (용건 · 두괄식)</strong>: 첫 문장에 바로 목적 선언! <code>I am writing to share / confirm / request ...</code></li>
+            <li><strong>④ CTA (Call to Action · 행동 요청)</strong>: <em>fast / ASAP</em> 같은 모호한 명령조 대신, <code>Could you please [동사] by [요일/시간/시간대]?</code>로 구체적 기한 제시.</li>
+            <li><strong>⑤ Closing &amp; Sign-off (맺음말)</strong>: <code>Please let me know if you have any questions.</code> + <code>Best regards,</code> + 영문 이름/직함.</li>
+          </ul>
+          <h4>2. 자주 하는 한국식 직역 실수 vs 실전 교정</h4>
+          <ul>
+            <li>❌ <code>Please check the file and reply fast.</code> (명령조·모호함) → ✅ <code>Could you please review the attached file and share your feedback by Thursday at 5:00 PM GMT?</code></li>
+            <li>❌ <code>Subject: Hello</code> (스팸 취급) → ✅ <code>Subject: [Horizon-Grid] Kickoff Proposal — Review Needed by Thu</code></li>
+            <li>❌ <code>I attach the file.</code> → ✅ <code>Please find the detailed specification attached.</code> / <code>I have attached ... for your review.</code></li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 첫 공식 이메일 5줄 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 해외 파트너(Alex)에게 다음 주 회의 안건 파일을 첨부해 보내고, 수요일 오후 3시(KST)까지 검토를 요청하는 5블록 이메일을 직접 작성해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 제목에 <code>[프로젝트명]</code> + 안건 + 기한(by Wed)을 포함할 것</li>
+              <li>② 두괄식 용건 문장(<code>I am writing to ...</code>)으로 시작할 것</li>
+              <li>③ <code>reply fast</code> 대신 <code>Could you please ... by Wednesday at 3:00 PM KST?</code> 형태로 CTA를 작성할 것</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> Subject / Opening / Purpose / CTA / Closing 5개 블록이 빠짐없이 들어가고, 시간대(KST/GMT 등)가 명시되었으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Subject: [Alpha-App] Next Week's Meeting Agenda — Review Needed by Wed
+
+Dear Alex,
+I hope this email finds you well.
+I am writing to share the draft agenda for next week's meeting. Please find the file attached for your review.
+Could you please review the document and share any comments by Wednesday at 3:00 PM KST?
+Please let me know if you have any questions.
+
+Best regards,
+Doyoon Han</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제1화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.01 하",
+    "stemHtml": "비즈니스 이메일의 5단 골격에서 <strong>Subject Line(제목)</strong>으로 가장 적절한 것은?",
+    "choices": [
+      "Hello",
+      "Question about work",
+      "[Horizon-Grid] Kickoff Proposal — Review Needed by Thu",
+      "Please reply fast!!"
+    ],
+    "answer": 2,
+    "okMsg": "프로젝트명, 핵심 안건, 마감 기한이 한눈에 보이는 제목이 가장 프로페셔널합니다!",
+    "explanationHtml": "이메일 제목은 수신자가 열어보기 전에도 프로젝트, 주제, 행동 요청 기한을 즉시 파악할 수 있게 구체적으로 써야 합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "영문 비즈니스 이메일에서 용건(Purpose)을 두괄식으로 밝힐 때 가장 자주 쓰이는 정석 표현은?",
+    "choices": [
+      "I am writing to share our technical proposal.",
+      "I will tell you why I wrote this at the end.",
+      "Do you remember what I want to say today?",
+      "This email has many stories before the point."
+    ],
+    "answer": 0,
+    "okMsg": "I am writing to + 동사원형은 비즈니스 이메일 용건 선언의 표준 공식입니다!",
+    "explanationHtml": "영문 비즈니스 메일은 <code>I am writing to share / confirm / request ...</code>로 첫 문장에 목적을 바로 밝히는 두괄식이 원칙입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "비즈니스 이메일에서 <strong>CTA(Call to Action)</strong> 블록의 역할로 알맞은 것은?",
+    "choices": [
+      "발신자의 개인 취미와 날씨 이야기를 적는 구간 — 공식 합의 기준",
+      "수신자가 언제까지 무엇을 해 주길 원하는지 명확히 요청하는 구간",
+      "회사 연혁과 모든 팀원의 경력을 길게 소개하는 구간",
+      "첨부파일을 암호화하는 보안 키를 생성하는 구간"
+    ],
+    "answer": 1,
+    "okMsg": "CTA는 수신자의 구체적인 행동과 마감 시한을 명확히 제시하는 구간입니다!",
+    "explanationHtml": "CTA(행동 요청)가 명확해야 수신자가 무엇을 언제까지 회신해야 할지 헷갈리지 않습니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 중 처음 연락하는 해외 비즈니스 파트너에게 쓰는 <strong>맺음말(Sign-off)</strong>로 가장 안전하고 격식 있는 표현은?",
+    "choices": [
+      "See ya!",
+      "Best regards,",
+      "Bye bye,",
+      "Later,"
+    ],
+    "answer": 1,
+    "okMsg": "Best regards, 또는 Kind regards,가 공식 비즈니스 이메일의 가장 안전한 표준 맺음말입니다!",
+    "explanationHtml": "<code>See ya!</code>, <code>Later,</code> 등은 친한 친구 사이의 구어체이므로 공식 메일에서는 <code>Best regards,</code>를 사용합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "이메일에 파일을 첨부했음을 알리는 자연스러운 비즈니스 표현은?",
+    "choices": [
+      "Please find the detailed specification attached.",
+      "Please search the hidden file inside my computer.",
+      "I glued the specification under this sentence.",
+      "The file is running away in the attachment."
+    ],
+    "answer": 0,
+    "okMsg": "Please find [파일명] attached.는 비즈니스 이메일 첨부 안내의 정석 표현입니다!",
+    "explanationHtml": "<code>Please find ... attached.</code> 또는 <code>I have attached ... for your review.</code>가 가장 자연스럽습니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "한국어 <em>“첨부 파일 확인 후 빠른 회신 부탁드립니다”</em>를 <code>Please check the file and reply fast.</code>로 직역했을 때 발생하는 실무 문제로 가장 알맞은 것은?",
+    "choices": [
+      "문법적으로 동사가 빠져서 문장이 아예 성립하지 않는다",
+      "명령조에 가깝고 기한이 모호해 무례하거나 불명확하게 들린다",
+      "첨부파일 용량이 자동으로 압축되어 깨질 위험이 커진다",
+      "영국식 영어에서는 reply라는 단어를 공식적으로 쓰지 않는다"
+    ],
+    "answer": 1,
+    "okMsg": "reply fast는 원어민에게 '빨리 답장해'라는 명령조로 들리며, 구체적 마감 시한도 빠져 있습니다!",
+    "explanationHtml": "<code>Could you please review the attached file and share your feedback by Thursday at 5:00 PM GMT?</code>처럼 정중한 의문문과 구체적 시간대를 제시해야 합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 이메일의 5단 골격 순서를 올바르게 배열한 것은?<br><blockquote>(가) Closing &amp; Sign-off &nbsp; (나) Subject Line &nbsp; (다) CTA(행동 요청) &nbsp; (라) Opening(인사) &nbsp; (마) Purpose(용건)</blockquote>",
+    "choices": [
+      "(나) → (라) → (마) → (다) → (가)",
+      "(라) → (나) → (다) → (마) → (가)",
+      "(나) → (마) → (라) → (가) → (다)",
+      "(마) → (나) → (라) → (다) → (가)"
+    ],
+    "answer": 0,
+    "okMsg": "제목(Subject) → 인사(Opening) → 용건(Purpose) → 행동 요청(CTA) → 맺음말(Closing) 순입니다!",
+    "explanationHtml": "이메일은 제목 → 인사말 → 두괄식 용건 → 구체적 행동 요청 → 맺음말 및 서명의 5단 흐름으로 작성합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 중 해외 파트너와 기한을 정할 때 오해를 막기 위해 반드시 함께 표기해야 하는 요소는?",
+    "choices": [
+      "발신자의 개인 전화번호와 집 주소 — 공식 합의 기준",
+      "기준 시간대(예: GMT, KST, SGT, UTC)",
+      "이메일 작성에 걸린 소요 시간(분)",
+      "수신자의 현지 날씨와 평균 기온"
+    ],
+    "answer": 1,
+    "okMsg": "시차가 있는 글로벌 협업에서는 5:00 PM GMT처럼 시간대를 명시해야 마감 오해가 없습니다!",
+    "explanationHtml": "서울(KST)과 런던(GMT/BST)은 8~9시간 차이가 나므로 시간대(Time Zone) 명시는 필수입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 중 <strong>두괄식 Purpose + 구체적 CTA + 정중한 톤</strong> 세 조건을 모두 충족하는 문장은?",
+    "choices": [
+      "I am writing to share the v1 spec; could you send your comments by Fri 4 PM GMT?",
+      "I hope you are fine, so please read everything quickly and answer me right now.",
+      "Before I say my point, let me explain our history and wait for your fast reply. (글로벌 협업 원칙)",
+      "Check the attached PDF and tell me if anything is wrong as soon as possible."
+    ],
+    "answer": 0,
+    "okMsg": "I am writing to~(두괄식 용건) + could you~(정중한 요청) + by Fri 4 PM GMT(구체적 기한·시간대) 3박자가 완벽합니다!",
+    "explanationHtml": "나머지 선지들은 명령조(<code>Check</code>, <code>answer me right now</code>)이거나 모호한 기한(<code>as soon as possible</code>), 미괄식 구조를 쓰고 있습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "클레어의 답장 속 <code>our legal team flagged one critical concern regarding Section 4</code>에서 동사 <code>flagged</code>의 비즈니스 문맥 의미로 가장 알맞은 것은?",
+    "choices": [
+      "해당 조항을 별도 검토 없이 최종 승인 처리했다",
+      "주의가 필요한 핵심 쟁점·문제로 표시해 제기했다",
+      "문서에서 4절 전체를 영구적으로 삭제해 버렸다",
+      "다음 달 회의로 안건을 자동 연기하기로 합의했다"
+    ],
+    "answer": 1,
+    "okMsg": "비즈니스 영어에서 flag는 '문제·리스크가 있는 항목에 깃발을 꽂아 주의를 환기하다(제기하다)'라는 핵심 실무 동사입니다!",
+    "explanationHtml": "<code>flag an issue / concern</code>은 회의나 이메일에서 ‘검토가 필요한 쟁점을 짚어 올리다’라는 뜻으로 매우 자주 쓰입니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Subject Line</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "이메일 핵심 주제와 기한을 압축하는 제목줄",
+      "수신 거부 링크",
+      "서명 블록",
+      "글로벌 실무 기준으로 첨부파일 암호 — 공식 합의 문서 적용"
+    ],
+    "answer": 0,
+    "okMsg": "Subject Line = 이메일 핵심 주제와 기한을 압축하는 제목줄!",
+    "explanationHtml": "실무 예문: <code>[Alpha] Q3 Proposal — Review Needed by Thu</code> — <code>Subject Line</code>은(는) ‘이메일 핵심 주제와 기한을 압축하는 제목줄’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>I am writing to share</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "두괄식으로 이메일 용건을 밝히는 표준 시작구",
+      "회의를 끝낼 때 쓰는 마무리 인사",
+      "첨부파일을 삭제할 때 쓰는 문구",
+      "휴가 중 자동 응답 제목 (글로벌 실무 기준)"
+    ],
+    "answer": 0,
+    "okMsg": "I am writing to share = 두괄식으로 이메일 용건을 밝히는 표준 시작구!",
+    "explanationHtml": "실무 예문: <code>I am writing to share our updated rollout schedule.</code> — <code>I am writing to share</code>은(는) ‘두괄식으로 이메일 용건을 밝히는 표준 시작구’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Call to Action (CTA)</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "회사 연혁 요약 블록",
+      "발신자의 취미 소개 문단 — 공식 합의 문서 적용",
+      "스팸 필터 설정 메뉴",
+      "수신자에게 원하는 구체적 행동과 기한 요청"
+    ],
+    "answer": 3,
+    "okMsg": "Call to Action (CTA) = 수신자에게 원하는 구체적 행동과 기한 요청!",
+    "explanationHtml": "실무 예문: <code>Could you share your feedback by Fri 4 PM GMT?</code> — <code>Call to Action (CTA)</code>은(는) ‘수신자에게 원하는 구체적 행동과 기한 요청’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Please find attached</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "첨부를 취소하겠다는 통보",
+      "파일 첨부를 격식 있게 안내하는 표현",
+      "비밀번호를 알려 달라는 질문",
+      "파일을 직접 검색해 달라는 요청 (글로벌 실무 기준)"
+    ],
+    "answer": 1,
+    "okMsg": "Please find attached = 파일 첨부를 격식 있게 안내하는 표현!",
+    "explanationHtml": "실무 예문: <code>Please find the revised specification attached.</code> — <code>Please find attached</code>은(는) ‘파일 첨부를 격식 있게 안내하는 표현’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Best regards</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "친구 사이의 가벼운 구어체 작별",
+      "긴급 경보 발령 시 제목 말머리 — 서면 확인 절차 포함",
+      "이메일 용건 두괄식 시작구",
+      "공식 첫 비즈니스 이메일의 안전한 맺음말"
+    ],
+    "answer": 3,
+    "okMsg": "Best regards = 공식 첫 비즈니스 이메일의 안전한 맺음말!",
+    "explanationHtml": "실무 예문: <code>Best regards, Doyoon Han</code> — <code>Best regards</code>은(는) ‘공식 첫 비즈니스 이메일의 안전한 맺음말’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>flag a concern</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "쟁점을 검토 없이 자동 승인하다",
+      "회의 일정을 취소하다",
+      "문서 전체를 영구 삭제하다 (글로벌 실무 기준)",
+      "검토가 필요한 핵심 쟁점·우려를 짚어 제기하다"
+    ],
+    "answer": 3,
+    "okMsg": "flag a concern = 검토가 필요한 핵심 쟁점·우려를 짚어 제기하다!",
+    "explanationHtml": "실무 예문: <code>Our legal team flagged a concern in Section 4.</code> — <code>flag a concern</code>은(는) ‘검토가 필요한 핵심 쟁점·우려를 짚어 제기하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>이메일 핵심 주제와 기한을 압축하는 제목줄</blockquote>",
+    "choices": [
+      "boilerplate",
+      "Subject Line",
+      "WIP",
+      "don't take our word for it"
+    ],
+    "answer": 1,
+    "okMsg": "'이메일 핵심 주제와 기한을 압축하는 제목줄'에 해당하는 핵심 표현은 Subject Line입니다!",
+    "explanationHtml": "<code>Subject Line</code>은(는) 실무에서 <code>[Alpha] Q3 Proposal — Review Needed by Thu</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>두괄식으로 이메일 용건을 밝히는 표준 시작구</blockquote>",
+    "choices": [
+      "Would it be possible to",
+      "put a pin in",
+      "I am writing to share",
+      "Streamlined"
+    ],
+    "answer": 2,
+    "okMsg": "'두괄식으로 이메일 용건을 밝히는 표준 시작구'에 해당하는 핵심 표현은 I am writing to share입니다!",
+    "explanationHtml": "<code>I am writing to share</code>은(는) 실무에서 <code>I am writing to share our updated rollout schedule.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>수신자에게 원하는 구체적 행동과 기한 요청</blockquote>",
+    "choices": [
+      "Have you had a chance to",
+      "jump in",
+      "on your end",
+      "Call to Action (CTA)"
+    ],
+    "answer": 3,
+    "okMsg": "'수신자에게 원하는 구체적 행동과 기한 요청'에 해당하는 핵심 표현은 Call to Action (CTA)입니다!",
+    "explanationHtml": "<code>Call to Action (CTA)</code>은(는) 실무에서 <code>Could you share your feedback by Fri 4 PM GMT?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.01 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>파일 첨부를 격식 있게 안내하는 표현</blockquote>",
+    "choices": [
+      "coaching question",
+      "when things went sideways",
+      "live-demo gremlins",
+      "Please find attached"
+    ],
+    "answer": 3,
+    "okMsg": "'파일 첨부를 격식 있게 안내하는 표현'에 해당하는 핵심 표현은 Please find attached입니다!",
+    "explanationHtml": "<code>Please find attached</code>은(는) 실무에서 <code>Please find the revised specification attached.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Subject Line</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>[Alpha] Q3 Proposal — Review Needed by Thu</code></blockquote>",
+    "choices": [
+      "수신 거부 링크",
+      "첨부파일 암호",
+      "서명 블록",
+      "이메일 핵심 주제와 기한을 압축하는 제목줄"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 Subject Line은(는) '이메일 핵심 주제와 기한을 압축하는 제목줄'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>[Alpha] Q3 Proposal — Review Needed by Thu</code>에서 <code>Subject Line</code>은 ‘이메일 핵심 주제와 기한을 압축하는 제목줄’의 역할을 합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>I am writing to share</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I am writing to share our updated rollout schedule.</code></blockquote>",
+    "choices": [
+      "휴가 중 자동 응답 제목",
+      "두괄식으로 이메일 용건을 밝히는 표준 시작구",
+      "회의를 끝낼 때 쓰는 마무리 인사",
+      "첨부파일을 삭제할 때 쓰는 문구"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 I am writing to share은(는) '두괄식으로 이메일 용건을 밝히는 표준 시작구'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>I am writing to share our updated rollout schedule.</code>에서 <code>I am writing to share</code>은 ‘두괄식으로 이메일 용건을 밝히는 표준 시작구’의 역할을 합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Call to Action (CTA)</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Could you share your feedback by Fri 4 PM GMT?</code></blockquote>",
+    "choices": [
+      "발신자의 취미 소개 문단",
+      "회사 연혁 요약 블록",
+      "스팸 필터 설정 메뉴",
+      "수신자에게 원하는 구체적 행동과 기한 요청"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 Call to Action (CTA)은(는) '수신자에게 원하는 구체적 행동과 기한 요청'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Could you share your feedback by Fri 4 PM GMT?</code>에서 <code>Call to Action (CTA)</code>은 ‘수신자에게 원하는 구체적 행동과 기한 요청’의 역할을 합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Please find attached</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Please find the revised specification attached.</code></blockquote>",
+    "choices": [
+      "첨부를 취소하겠다는 통보",
+      "파일을 직접 검색해 달라는 요청",
+      "파일 첨부를 격식 있게 안내하는 표현",
+      "비밀번호를 알려 달라는 질문"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 Please find attached은(는) '파일 첨부를 격식 있게 안내하는 표현'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Please find the revised specification attached.</code>에서 <code>Please find attached</code>은 ‘파일 첨부를 격식 있게 안내하는 표현’의 역할을 합니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Subject Line</code> &nbsp;&nbsp; ㄴ. <code>I am writing to share</code> &nbsp;&nbsp; ㄷ. <code>Call to Action (CTA)</code></blockquote>",
+    "choices": [
+      "ㄱ-수신자에게 원하는 구체적 행동과  / ㄴ-두괄식으로 이메일 용건을 밝히는  / ㄷ-이메일 핵심 주제와 기한을 압축하",
+      "ㄱ-이메일 핵심 주제와 기한을 압축하 / ㄴ-수신자에게 원하는 구체적 행동과  / ㄷ-두괄식으로 이메일 용건을 밝히는 ",
+      "ㄱ-두괄식으로 이메일 용건을 밝히는  / ㄴ-이메일 핵심 주제와 기한을 압축하 / ㄷ-수신자에게 원하는 구체적 행동과 ",
+      "ㄱ-이메일 핵심 주제와 기한을 압축하 / ㄴ-두괄식으로 이메일 용건을 밝히는  / ㄷ-수신자에게 원하는 구체적 행동과 "
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(Subject Line), ㄴ(I am writing to share), ㄷ(Call to Action (CTA))의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Subject Line</code>=이메일 핵심 주제와 기한을 압축하는 제목줄, <code>I am writing to share</code>=두괄식으로 이메일 용건을 밝히는 표준 시작구, <code>Call to Action (CTA)</code>=수신자에게 원하는 구체적 행동과 기한 요청입니다."
+  },
+  {
+    "source": "EP.01 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Please find attached</code> &nbsp;&nbsp; ㄴ. <code>Best regards</code> &nbsp;&nbsp; ㄷ. <code>flag a concern</code></blockquote>",
+    "choices": [
+      "ㄱ-공식 첫 비즈니스 이메일의 안전한 / ㄴ-파일 첨부를 격식 있게 안내하는  / ㄷ-검토가 필요한 핵심 쟁점·우려를 ",
+      "ㄱ-검토가 필요한 핵심 쟁점·우려를  / ㄴ-공식 첫 비즈니스 이메일의 안전한 / ㄷ-파일 첨부를 격식 있게 안내하는 ",
+      "ㄱ-파일 첨부를 격식 있게 안내하는  / ㄴ-공식 첫 비즈니스 이메일의 안전한 / ㄷ-검토가 필요한 핵심 쟁점·우려를 ",
+      "ㄱ-파일 첨부를 격식 있게 안내하는  / ㄴ-검토가 필요한 핵심 쟁점·우려를  / ㄷ-공식 첫 비즈니스 이메일의 안전한"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(Please find attached), ㄴ(Best regards), ㄷ(flag a concern)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Please find attached</code>=파일 첨부를 격식 있게 안내하는 표현, <code>Best regards</code>=공식 첫 비즈니스 이메일의 안전한 맺음말, <code>flag a concern</code>=검토가 필요한 핵심 쟁점·우려를 짚어 제기하다입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 이메일 핵심 주제와 기한을 압축하는 제목줄</blockquote>",
+    "choices": [
+      "[Alpha] Q3 Proposal — Review Needed by Thu",
+      "TL;DR: Root cause found; fix deploys at 4 PM.",
+      "To the team that never pointed fingers when things went sideways.",
+      "Doyoon placed a crisp One-Pager in front of Marcus."
+    ],
+    "answer": 0,
+    "okMsg": "'이메일 핵심 주제와 기한을 압축하는 제목줄' 상황에는 [Alpha] Q3 Proposal — Review Needed by Thu가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>Subject Line</code>가 자연스럽게 녹아 있는 <code>[Alpha] Q3 Proposal — Review Needed by Thu</code>가 정답입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>I am writing to share</code>은(는) ‘두괄식으로 이메일 용건을 밝히는 표준 시작구’을 뜻한다.<br>ㄴ. <code>Call to Action (CTA)</code>은(는) ‘발신자의 취미 소개 문단’을 뜻한다.<br>ㄷ. <code>Could you share your feedback by Fri 4 PM GMT?</code>는 ‘수신자에게 원하는 구체적 행동과 기한 요청’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 Call to Action (CTA)의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>Call to Action (CTA)</code>의 올바른 뜻은 ‘수신자에게 원하는 구체적 행동과 기한 요청’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 수신자에게 원하는 구체적 행동과 기한 요청</blockquote>",
+    "choices": [
+      "Could you share your feedback by Fri 4 PM GMT?",
+      "Are we ready to officially sign off on the $13.6M deal?",
+      "Spot-on recap, Doyoon! Nothing missed.",
+      "Immediate workaround: rolled back and isolated port."
+    ],
+    "answer": 0,
+    "okMsg": "'수신자에게 원하는 구체적 행동과 기한 요청' 상황에는 Could you share your feedback by Fri 4 PM GMT?가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>Call to Action (CTA)</code>가 자연스럽게 녹아 있는 <code>Could you share your feedback by Fri 4 PM GMT?</code>가 정답입니다."
+  },
+  {
+    "source": "EP.01 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Please find attached</code>은(는) ‘파일 첨부를 격식 있게 안내하는 표현’을 뜻한다.<br>ㄴ. <code>Best regards</code>은(는) ‘친구 사이의 가벼운 구어체 작별’을 뜻한다.<br>ㄷ. <code>Best regards, Doyoon Han</code>는 ‘공식 첫 비즈니스 이메일의 안전한 맺음말’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 Best regards의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>Best regards</code>의 올바른 뜻은 ‘공식 첫 비즈니스 이메일의 안전한 맺음말’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

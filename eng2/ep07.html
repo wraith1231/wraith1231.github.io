@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화. 말허리를 자르지 않고 발언권 잡기 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 싱가포르: 스몰토크와 PoC · EP.07</div>
+      <h1>제7화. 말허리를 자르지 않고 발언권 잡기</h1>
+      <p class="ep-sub">Ch.07 · 회의 중 발언권 잡기·끼어들기·되묻기 · jump in · piggyback · clarify · circle back</p>
+    </div>
+
+    <article class="story-card">
+      <p>오후 두 시, 마리나 베이 테스트 허브 4층 유리 회의실. 에어컨 냉기가 뺨을 스칠 만큼 서늘했다. 긴 원탁 테이블 한쪽에는 서울-런던 합작 팀 다섯 명이 앉았고, 맞은편에는 싱가포르 육상교통청 LTA에서 나온 수석 감독관 탄 위안과 보조 엔지니어 두 명이 자리했다. 테이블 끝 상석에는 런던에서 막 도착한 마커스 린 위원장이 에스프레소 잔을 앞에 둔 채 조용히 앉아 있었다.</p>
+      <p>회의가 시작되자마자 탄 감독관이 두꺼운 평가 시트를 펼치며 빠른 속도로 말을 쏟아내기 시작했다. 싱가포르 특유의 리듬감 있는 영어 억양에 기술 약어까지 섞이자, 옆자리에 앉은 박지호의 눈이 점점 커졌다.</p>
+      <p><em>“So given the NordicSignal morning run, LTA is adding a tropical squall attenuation profile to Section B—we'll inject 18-decibel signal loss plus bursty jitter for 90 seconds, and any node dropping telemetry above 0.5 percent fails the gate automatically, and on top of that we also need to check cabinet thermal dissipation before Friday...”</em></p>
+      <p>탄 감독관의 말은 마침표 없이 폭포수처럼 흘러갔다. 지호가 도윤의 노트북 화면 옆에 포스트잇을 쓱 밀어 넣었다. 거기에는 굵은 펜으로 딱 두 줄이 적혀 있었다. <em>‘잠깐! 18데시벨 손실은 아예 통신 단절인데 텔레메트리 드롭 0.5퍼센트랑 모순임! 그리고 케이스 방열 테스트는 오늘 범위 밖!’</em></p>
+      <p>도윤도 정확히 같은 문제를 포착했다. 하지만 한국에서 익숙한 방식대로 조용히 손만 들고 기다리다가는, 탄 감독관이 이 모순된 조건을 평가표에 그대로 확정해 버릴 판이었다. 그렇다고 <em>Wait! Stop!</em> 하고 말허리를 툭 자르면 무례한 인상을 남긴다.</p>
+      <p>도윤은 호흡을 한 번 고른 뒤, 탄 감독관이 숨을 들이켜는 0.5초의 틈을 정확히 파고들었다. 손바닥을 테이블 위로 살짝 들어 올리며 부드럽고 또렷하게 말했다.</p>
+      <p><em>“Sorry to interrupt, Mr. Tan—mind if I jump in for a quick second on the 18-decibel attenuation spec?”</em></p>
+      <p>탄 감독관이 고개를 들고 도윤을 바라보았다. 말투가 전혀 공격적이지 않았기에 표정이 굳지 않았다. <em>“Sure, go ahead, Doyoon.”</em></p>
+      <p><strong>발언권 획득 성공!</strong> <em>Sorry to interrupt</em>로 쿠션을 깔고, <em>mind if I jump in for a quick second?</em>로 짧게 끼어들겠다는 허락을 구한 것이다. 도윤은 곧바로 두 번째 기술—<strong>모호하거나 모순된 조건을 되물어 명확히 하기(Clarify)</strong>를 꺼내 들었다.</p>
+      <p><em>“Just to make sure I'm following correctly: when we inject an 18-decibel link loss, is the 0.5-percent telemetry threshold measured in real time during the blackout, or after our local edge buffer resyncs once the link recovers?”</em></p>
+      <p>지호가 옆에서 속으로 쾌재를 불렀다. 한국식 회의였다면 “그건 말도 안 되는데요”라고 부딪쳤을 문제를, 도윤은 <em>Just to make sure I'm following correctly</em> — ‘제가 제대로 이해하고 있는지 확인 차 여쭙겠습니다’라는 질문형으로 바꾼 것이다. 질문을 던진 순간, 탄 감독관 스스로가 18데시벨 단절 중에 실시간 전송을 요구하는 모순을 깨닫고 눈을 깜박였다.</p>
+      <p><em>“Ah—good catch,”</em> 탄 감독관이 안경을 고쳐 쓰며 평가 시트를 다시 들여다보았다. <em>“During a full 18-decibel fade, real-time uplink obviously pauses. What we care about is zero data loss once the buffer flushes after recovery. Could you clarify how long your buffer holds telemetry?”</em></p>
+      <p><em>“Up to 72 hours locally, and full resync completes within 3 seconds of link restoration,”</em> 도윤이 한 치의 망설임도 없이 숫자로 답했다.</p>
+      <p>바로 그때, 클레어 헨더슨이 만년필을 내려놓으며 도윤의 발언 위로 매끄럽게 올라탔다. <em>“If I could piggyback on Doyoon's point—under London municipal rules, buffered post-recovery resync is actually the gold standard, because retrying aggressively during a storm floods the tower.”</em></p>
+      <p>채린이 도윤의 노트에 조용히 단어 하나를 적어 주었다. <strong>piggyback on ~</strong> — 목마를 타듯 ‘앞사람의 의견에 덧붙여 힘을 실어 주다’라는 회의 필수 표현이었다. 클레어가 서울 팀의 아키텍처에 런던 표준이라는 강력한 방패를 덧씌워 준 순간이었다.</p>
+      <p>탄 감독관이 고개를 끄덕이며 시트에 수정 표시를 하려던 찰나, 보조 엔지니어가 다시 아까 나왔던 케이스 방열 테스트 얘기를 꺼냈다. <em>“Also, regarding the outdoor cabinet thermal test—should we run a 4-hour heat chamber check today?”</em></p>
+      <p>오늘 오후에 4시간짜리 방열 챔버 테스트까지 끼어들면 정작 핵심인 40밀리초 케이블 단절 시연이 내일로 밀려 버린다. 도윤은 주제를 쳐내는 대신, 비즈니스 회의의 고급 정리 기술—<strong>잠시 보류하고 나중에 다시 돌아오기(Circle back / Put a pin in it)</strong>를 정확히 사용했다.</p>
+      <p><em>“Thermal validation is definitely important, and we have the lab certification ready. Since today's session is focused on signal failover, could we put a pin in the thermal test for now and circle back to it right after tomorrow's benchmark?”</em></p>
+      <p>잠시 침묵이 흐른 뒤, 상석의 마커스 린 위원장이 에스프레소 잔을 내려놓으며 조용히 입을 열었다. <em>“I agree with Doyoon. Let's keep today's PoC apples-to-apples with NordicSignal's morning run: 18-decibel attenuation with buffered zero-loss resync, plus the 40-millisecond cable-unplug test. We'll circle back to thermal compliance on Thursday morning. Mr. Tan, does that align with LTA's checklist?”</em></p>
+      <p><em>apples-to-apples</em> — 사과와 사과를 비교하듯 ‘동일한 공정 기준으로 비교하자’는 마커스의 한마디에, 탄 감독관이 시원하게 고개를 끄덕였다. <em>“Completely fair. Apples-to-apples it is. Let's lock this spec.”</em></p>
+      <p>회의가 끝나고 복도로 나오자, 지호가 숨을 길게 내쉬며 도윤의 등을 툭 쳤다. “야, 너 방금 <em>mind if I jump in</em>부터 <em>put a pin in it</em>까지 진짜 프로 진행자 같더라. 나 같으면 못 알아듣고 그냥 고개만 끄덕이다가 4시간짜리 방열 테스트까지 떠안았을 텐데.”</p>
+      <p>“못 알아들었을 때 고개만 끄덕이는 게 제일 위험해.” 채린이 웃으며 텀블러를 들었다. “<em>Just to make sure I'm following</em>이나 <em>Could you clarify that?</em>이라고 되묻는 건 영어를 못해서가 아니라, 스펙을 정확히 챙기는 유능한 리드라는 증거거든.”</p>
+      <p>그때 클레어가 가죽 메모장을 덮으며 도윤 옆에 나란히 섰다. 표정은 차분했지만 눈빛에는 여전히 양보 없는 기준이 담겨 있었다. “도윤 씨, 방금 LTA 기준 정리는 훌륭했어요. 다만 한 가지—내일 시연할 40밀리초 전환 알고리즘 말인데, 서울 팀이 넣은 예측 기반 스위칭 방식에는 아직 제가 동의할 수 없는 부분이 있습니다. 저녁 식사 전 30분만 따로 얘기하죠.”</p>
+      <p>싱가포르의 진짜 승부는 이제 막 시작되고 있었다. 아군끼리의 철학 충돌—속도와 효율을 중시하는 서울 팀과, 보수적 안정성을 중시하는 클레어의 정면 대화가 코앞으로 다가왔다.</p>
+
+      <details class="study-box">
+        <summary>📘 제7화 핵심 정리 노트 — 회의 중 발언권 잡기·되묻기·주제 보류</summary>
+        <div class="study-content">
+          <h4>1. 회의 중 흐름을 장악하는 4대 핵심 스킬</h4>
+          <ul>
+            <li><strong>① 예의 바르게 끼어들기 (Interrupt / Jump in)</strong>:
+              <ul>
+                <li><code>Sorry to interrupt—mind if I jump in for a quick second?</code> (잠시 말씀 끊어 죄송하지만, 잠깐 한 말씀 보태도 될까요?)</li>
+                <li><code>May I add something here?</code> (여기에 한 가지 덧붙여도 될까요?)</li>
+              </ul>
+            </li>
+            <li><strong>② 못 알아듣거나 모호할 때 되묻기 (Clarify)</strong>:
+              <ul>
+                <li><code>Just to make sure I'm following correctly, ...</code> (제가 정확히 이해했는지 확인 차 여쭙자면, ...)</li>
+                <li><code>Could you clarify what you mean by [용어/조건]?</code> (~가 정확히 어떤 뜻인지 설명해 주실 수 있을까요?)</li>
+              </ul>
+            </li>
+            <li><strong>③ 앞사람 의견에 힘 실어 덧붙이기 (Build on / Piggyback)</strong>:
+              <ul>
+                <li><code>To piggyback on Claire's point, ...</code> / <code>Building on what Doyoon just said, ...</code></li>
+              </ul>
+            </li>
+            <li><strong>④ 벗어난 주제를 부드럽게 보류하기 (Park / Circle back)</strong>:
+              <ul>
+                <li><code>Could we put a pin in that for now and circle back to it tomorrow?</code> (그 건은 일단 보류해 두고 내일 다시 논의할까요?)</li>
+                <li><code>Let's keep it apples-to-apples.</code> (동일한 조건으로 공정하게 비교합시다)</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 회의 중 끼어들어 확인하고 주제 보류하기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 회의 중 상대방이 새 기능을 오늘 일정에 슬쩍 끼워 넣으려 할 때, ① 정중히 끼어들기(<code>jump in</code>) → ② 조건 확인(<code>clarify</code>) → ③ 다음 주 회의로 보류(<code>circle back</code>)하는 3문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Mind if I jump in ...?</code> 사용</li>
+              <li>② <code>Just to make sure I'm following</code> 또는 <code>clarify</code> 사용</li>
+              <li>③ <code>put a pin in</code> 또는 <code>circle back</code> 사용</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 공격적 단어(<code>Stop / No / Impossible</code>) 없이 3단계 흐름이 매끄럽게 이어지면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Sorry to interrupt—mind if I jump in for a second?
+Just to make sure I'm following, are we including the new dashboard feature in this week's release?
+Since our priority today is the payment fix, could we put a pin in the dashboard and circle back to it next Monday?</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제7화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.07 하",
+    "stemHtml": "회의 중 상대방의 말을 무례하게 끊지 않고 <strong>잠시 발언권을 요청할 때</strong> 가장 자연스러운 표현은?",
+    "choices": [
+      "Sorry to interrupt—mind if I jump in for a quick second?",
+      "Stop talking right now because it is my turn.",
+      "Be quiet for a minute and listen to my idea.",
+      "You are talking too fast, so finish immediately. (글로벌 협업 원칙)"
+    ],
+    "answer": 0,
+    "okMsg": "Sorry to interrupt + mind if I jump in for a quick second?가 회의 끼어들기의 황금 공식입니다!",
+    "explanationHtml": "<code>jump in</code>은 대화 흐름에 잠시 합류한다는 뜻으로, <code>mind if I ...?</code>와 결합해 매우 공손하게 발언권을 잡을 수 있습니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "회의에서 앞사람의 의견에 덧붙여 보충 설명할 때 쓰는 표현 <code>To piggyback on Claire's point, ...</code>의 뜻은?",
+    "choices": [
+      "클레어의 의견에 전면적으로 반대하자면",
+      "클레어가 방금 한 말에 덧붙여 말씀드리자면",
+      "클레어의 발언을 회의록에서 삭제하자면",
+      "클레어 대신 내가 모든 업무를 떠맡자면 (실무 표준 기준)"
+    ],
+    "answer": 1,
+    "okMsg": "piggyback on(또는 build on)은 앞사람 의견 위에 내 의견을 자연스럽게 얹어 덧붙인다는 뜻입니다!",
+    "explanationHtml": "<code>piggyback on ~</code>은 목마를 타듯 상대의 논점 위에 추가 근거나 아이디어를 얹는 회의 필수 표현입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "회의 중 안건에서 벗어난 주제를 잠시 미뤄 두고 <strong>나중에 다시 논의하자</strong>고 할 때 쓰는 표현은?",
+    "choices": [
+      "Let's circle back to that after the benchmark.",
+      "Let's throw that into the trash forever.",
+      "Let's kick off that topic five times today. — 공식 합의 기준",
+      "Let's never mention that subject again."
+    ],
+    "answer": 0,
+    "okMsg": "circle back to ~는 '나중에 다시 돌아와 논의하다'라는 회의 시간 관리의 핵심 표현입니다!",
+    "explanationHtml": "<code>put a pin in it</code>(핀을 꽂아 잠시 보류하다)과 <code>circle back to it</code>(나중에 다시 돌아오다)은 자주 함께 쓰입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "상대방의 설명이 모호하거나 빨라서 <strong>정확한 뜻을 되물어 확인할 때</strong> 가장 프로페셔널한 표현은?",
+    "choices": [
+      "Just to make sure I'm following correctly, could you clarify ...?",
+      "Your English is too confusing, repeat everything slowly. (실무 표준 기준)",
+      "I didn't listen at all, so start from the beginning.",
+      "Say that again, it makes zero sense to anyone."
+    ],
+    "answer": 0,
+    "okMsg": "Just to make sure I'm following correctly로 자기 확인 프레임을 씌워 되물으면 매우 유능하고 정중하게 들립니다!",
+    "explanationHtml": "상대를 탓하지 않고 '내가 정확히 따라가고 있는지 확인하려는 것'으로 프레이밍하는 것이 글로벌 회의의 매너입니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "회의 중 <code>Let's put a pin in the thermal test for now.</code>의 의미로 알맞은 것은?",
+    "choices": [
+      "방열 테스트는 일단 잠시 보류해 두고 나중에 다시 다루자",
+      "방열 테스트를 지금 즉시 4시간 동안 강행하자",
+      "방열 테스트 항목을 계약서에서 영구 삭제하자",
+      "방열 테스트 장비를 핀으로 고정해 수리하자 — 공식 합의 기준"
+    ],
+    "answer": 0,
+    "okMsg": "put a pin in ~는 게시판에 핀을 꽂아 두듯 '잊지 않되 일단 잠시 보류해 두다'라는 뜻입니다!",
+    "explanationHtml": "시간이 부족할 때 중요하지만 지금 안건이 아닌 주제를 깔끔하게 보류할 때 <code>put a pin in it</code>을 씁니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "마커스 린의 발언 <code>Let's keep today's PoC apples-to-apples with NordicSignal's morning run.</code>에서 <code>apples-to-apples</code>의 뜻은?",
+    "choices": [
+      "서로 다른 두 회사의 제품을 임의로 섞어서 테스트하다",
+      "동일한 조건과 기준으로 공정하게 비교하다",
+      "점심 식사로 신선한 과일을 회의실에 준비하다",
+      "경쟁사보다 두 배 더 까다로운 페널티를 적용하다"
+    ],
+    "answer": 1,
+    "okMsg": "apples-to-apples는 사과와 사과를 비교하듯 '동일 조건의 공정 비교'를 뜻하는 비즈니스 관용구입니다!",
+    "explanationHtml": "반대 표현인 <code>apples-to-oranges</code>는 기준이 달라 공정하게 비교할 수 없는 상황을 뜻합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "회의 중 상대방이 내가 짚어 준 모순이나 누락을 인정하며 <code>Ah—good catch!</code>라고 말했을 때, 이 표현의 의미는?",
+    "choices": [
+      "놓칠 뻔한 중요한 포인트를 잘 잡아냈다",
+      "공을 아주 멀리 잘 던졌다",
+      "회의 시간이 너무 길어져서 지루하다",
+      "그 의견은 이번 회의와 전혀 관련이 없다"
+    ],
+    "answer": 0,
+    "okMsg": "Good catch!는 문서·코드·조건의 오류나 누락을 예리하게 발견했을 때 칭찬하는 필수 실무 표현입니다!",
+    "explanationHtml": "코드 리뷰나 스펙 회의에서 빈틈을 짚었을 때 <code>Good catch!</code> 또는 <code>Great catch!</code>라고 화답합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 <상황>과 그에 맞는 회의 표현을 올바르게 짝지은 것은?<br><blockquote>ㄱ. 앞사람 의견에 보충하기 &nbsp; ㄴ. 주제 잠시 보류하기 &nbsp; ㄷ. 발언권 요청하기</blockquote>",
+    "choices": [
+      "ㄱ-piggyback on / ㄴ-put a pin in / ㄷ-jump in",
+      "ㄱ-jump in / ㄴ-piggyback on / ㄷ-put a pin in",
+      "ㄱ-put a pin in / ㄴ-jump in / ㄷ-piggyback on",
+      "ㄱ-circle back / ㄴ-jump in / ㄷ-piggyback on"
+    ],
+    "answer": 0,
+    "okMsg": "보충(piggyback on) · 보류(put a pin in) · 끼어들기(jump in)!",
+    "explanationHtml": "세 동사구는 글로벌 회의에서 매번 쓰이는 기본 운영 도구입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "글로벌 회의에서 상대의 빠른 영어 설명을 놓쳤을 때 <strong>가장 피해야 할 행동</strong>과 <strong>가장 권장되는 행동</strong>의 조합은?",
+    "choices": [
+      "피할 행동: 이해한 척 고개만 끄덕이기 / 권장 행동: Just to make sure I'm following으로 핵심 조건 되묻기",
+      "피할 행동: 핵심 조건 되묻기 / 권장 행동: 회의 내내 침묵하다가 나중에 이메일로 전면 거부하기",
+      "공식 비즈니스 상황에서 피할 행동: 메모하기 / 권장 행동: 상대의 말이 끝날 때까지 모든 스펙을 무조건 수락하기 (해외 협업 시 표준)",
+      "피할 행동: 질문하기 / 권장 행동: 말허리를 자르며 Stop이라고 외치기"
+    ],
+    "answer": 0,
+    "okMsg": "이해한 척 고개를 끄덕였다가 잘못된 스펙을 떠안는 것이 최악이며, 정중히 되묻는 것이 프로 리드의 태도입니다!",
+    "explanationHtml": "글로벌 협업에서는 모호한 조건을 그 자리에서 <code>clarify</code>해 두어야 나중에 일정·계약 사고를 막을 수 있습니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 중 회의에서 <strong>상대방의 모순된 요구를 감정적 충돌 없이 스스로 깨닫게 유도하는</strong> 가장 세련된 질문은?",
+    "choices": [
+      "Your 18dB rule and 0.5% rule contradict each other—that's impossible.",
+      "Just to make sure I'm following, is the 0.5% threshold measured during the blackout or after buffer resync?",
+      "Why did you write such a silly requirement in Section B?",
+      "We refuse to follow Section B because it makes no engineering sense."
+    ],
+    "answer": 1,
+    "okMsg": "선택지 A(단절 중) vs B(복구 후 재동기화) 형태로 확인 질문을 던지면 상대가 체면을 구기지 않고 스스로 수정하게 됩니다!",
+    "explanationHtml": "정면으로 '모순이다'라고 공격하기보다 <code>is it A or B?</code> 형태의 명료화 질문이 훨씬 높은 합의를 끌어냅니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>jump in</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "회의실을 갑자기 나가다",
+      "안건을 완전히 삭제하다 — 공식 합의 문서 적용",
+      "발표를 종료하다",
+      "회의 중 예의 바르게 발언권을 얻어 끼어들다"
+    ],
+    "answer": 3,
+    "okMsg": "jump in = 회의 중 예의 바르게 발언권을 얻어 끼어들다!",
+    "explanationHtml": "실무 예문: <code>Mind if I jump in for a quick second?</code> — <code>jump in</code>은(는) ‘회의 중 예의 바르게 발언권을 얻어 끼어들다’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Just to make sure I'm following</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "못 알아듣거나 모호할 때 자기 확인 형태로 되묻기",
+      "상대 영어가 틀렸다고 지적하기",
+      "공식 비즈니스 상황에서 질문 없이 무조건 수락하기 (글로벌 실무 기준)",
+      "회의를 취소하자고 제안하기"
+    ],
+    "answer": 0,
+    "okMsg": "Just to make sure I'm following = 못 알아듣거나 모호할 때 자기 확인 형태로 되묻기!",
+    "explanationHtml": "실무 예문: <code>Just to make sure I'm following, is that post-resync?</code> — <code>Just to make sure I'm following</code>은(는) ‘못 알아듣거나 모호할 때 자기 확인 형태로 되묻기’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>piggyback on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "발언 순서를 건너뛰다",
+      "앞사람의 의견에 정면 반대하다",
+      "앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다",
+      "해외 파트너 협업 시 주제를 보류하다 (해외 협업 시 표준)"
+    ],
+    "answer": 2,
+    "okMsg": "piggyback on = 앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다!",
+    "explanationHtml": "실무 예문: <code>If I could piggyback on Claire's point...</code> — <code>piggyback on</code>은(는) ‘앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>put a pin in</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "안건에서 벗어난 주제를 잊지 않되 잠시 보류하다",
+      "실제 업무 문서에서 그 주제를 영구 폐기하다 (글로벌 실무 기준)",
+      "지금 당장 4시간 논의하다",
+      "최종 서명을 완료하다"
+    ],
+    "answer": 0,
+    "okMsg": "put a pin in = 안건에서 벗어난 주제를 잊지 않되 잠시 보류하다!",
+    "explanationHtml": "실무 예문: <code>Could we put a pin in the thermal test for now?</code> — <code>put a pin in</code>은(는) ‘안건에서 벗어난 주제를 잊지 않되 잠시 보류하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>circle back to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "예산을 삭감하다",
+      "논의를 영구 중단하다",
+      "보류했던 주제로 나중에 다시 돌아와 논의하다",
+      "처음부터 다시 회의실에 입장하다 — 서면 확인 절차 포함"
+    ],
+    "answer": 2,
+    "okMsg": "circle back to = 보류했던 주제로 나중에 다시 돌아와 논의하다!",
+    "explanationHtml": "실무 예문: <code>Let's circle back to that after the benchmark.</code> — <code>circle back to</code>은(는) ‘보류했던 주제로 나중에 다시 돌아와 논의하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>apples-to-apples</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "점심 메뉴를 고르는 표현 — 서면 확인 절차 포함",
+      "동일한 공정 기준과 조건으로 비교하는 방식",
+      "서로 다른 기준으로 불공정 비교",
+      "계약 금액을 반으로 나누는 방식"
+    ],
+    "answer": 1,
+    "okMsg": "apples-to-apples = 동일한 공정 기준과 조건으로 비교하는 방식!",
+    "explanationHtml": "실무 예문: <code>Let's keep today's PoC apples-to-apples.</code> — <code>apples-to-apples</code>은(는) ‘동일한 공정 기준과 조건으로 비교하는 방식’을 뜻합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>회의 중 예의 바르게 발언권을 얻어 끼어들다</blockquote>",
+    "choices": [
+      "key takeaway",
+      "Would it be possible to",
+      "jump in",
+      "There is no excuse for"
+    ],
+    "answer": 2,
+    "okMsg": "'회의 중 예의 바르게 발언권을 얻어 끼어들다'에 해당하는 핵심 표현은 jump in입니다!",
+    "explanationHtml": "<code>jump in</code>은(는) 실무에서 <code>Mind if I jump in for a quick second?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>못 알아듣거나 모호할 때 자기 확인 형태로 되묻기</blockquote>",
+    "choices": [
+      "Just to make sure I'm following",
+      "I'm afraid",
+      "Termination for Convenience",
+      "Going forward"
+    ],
+    "answer": 0,
+    "okMsg": "'못 알아듣거나 모호할 때 자기 확인 형태로 되묻기'에 해당하는 핵심 표현은 Just to make sure I'm following입니다!",
+    "explanationHtml": "<code>Just to make sure I'm following</code>은(는) 실무에서 <code>Just to make sure I'm following, is that post-resync?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다</blockquote>",
+    "choices": [
+      "piggyback on",
+      "I am writing to share",
+      "out of scope",
+      "rather than guessing"
+    ],
+    "answer": 0,
+    "okMsg": "'앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다'에 해당하는 핵심 표현은 piggyback on입니다!",
+    "explanationHtml": "<code>piggyback on</code>은(는) 실무에서 <code>If I could piggyback on Claire's point...</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>안건에서 벗어난 주제를 잊지 않되 잠시 보류하다</blockquote>",
+    "choices": [
+      "bounce back",
+      "That said",
+      "put a pin in",
+      "operating at a Senior scope"
+    ],
+    "answer": 2,
+    "okMsg": "'안건에서 벗어난 주제를 잊지 않되 잠시 보류하다'에 해당하는 핵심 표현은 put a pin in입니다!",
+    "explanationHtml": "<code>put a pin in</code>은(는) 실무에서 <code>Could we put a pin in the thermal test for now?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>jump in</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Mind if I jump in for a quick second?</code></blockquote>",
+    "choices": [
+      "발표를 종료하다",
+      "안건을 완전히 삭제하다",
+      "회의 중 예의 바르게 발언권을 얻어 끼어들다",
+      "회의실을 갑자기 나가다"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 jump in은(는) '회의 중 예의 바르게 발언권을 얻어 끼어들다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Mind if I jump in for a quick second?</code>에서 <code>jump in</code>은 ‘회의 중 예의 바르게 발언권을 얻어 끼어들다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Just to make sure I'm following</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Just to make sure I'm following, is that post-resync?</code></blockquote>",
+    "choices": [
+      "못 알아듣거나 모호할 때 자기 확인 형태로 되묻기",
+      "질문 없이 무조건 수락하기",
+      "회의를 취소하자고 제안하기",
+      "상대 영어가 틀렸다고 지적하기"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 Just to make sure I'm following은(는) '못 알아듣거나 모호할 때 자기 확인 형태로 되묻기'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Just to make sure I'm following, is that post-resync?</code>에서 <code>Just to make sure I'm following</code>은 ‘못 알아듣거나 모호할 때 자기 확인 형태로 되묻기’의 역할을 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>piggyback on</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>If I could piggyback on Claire's point...</code></blockquote>",
+    "choices": [
+      "앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다",
+      "주제를 보류하다",
+      "앞사람의 의견에 정면 반대하다",
+      "발언 순서를 건너뛰다"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 piggyback on은(는) '앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>If I could piggyback on Claire's point...</code>에서 <code>piggyback on</code>은 ‘앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>put a pin in</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Could we put a pin in the thermal test for now?</code></blockquote>",
+    "choices": [
+      "최종 서명을 완료하다",
+      "지금 당장 4시간 논의하다",
+      "안건에서 벗어난 주제를 잊지 않되 잠시 보류하다",
+      "그 주제를 영구 폐기하다"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 put a pin in은(는) '안건에서 벗어난 주제를 잊지 않되 잠시 보류하다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Could we put a pin in the thermal test for now?</code>에서 <code>put a pin in</code>은 ‘안건에서 벗어난 주제를 잊지 않되 잠시 보류하다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>jump in</code> &nbsp;&nbsp; ㄴ. <code>Just to make sure I'm following</code> &nbsp;&nbsp; ㄷ. <code>piggyback on</code></blockquote>",
+    "choices": [
+      "ㄱ-회의 중 예의 바르게 발언권을 얻 / ㄴ-못 알아듣거나 모호할 때 자기 확 / ㄷ-앞사람의 의견 위에 내 의견을 덧",
+      "ㄱ-앞사람의 의견 위에 내 의견을 덧 / ㄴ-못 알아듣거나 모호할 때 자기 확 / ㄷ-회의 중 예의 바르게 발언권을 얻",
+      "ㄱ-못 알아듣거나 모호할 때 자기 확 / ㄴ-회의 중 예의 바르게 발언권을 얻 / ㄷ-앞사람의 의견 위에 내 의견을 덧",
+      "ㄱ-회의 중 예의 바르게 발언권을 얻 / ㄴ-앞사람의 의견 위에 내 의견을 덧 / ㄷ-못 알아듣거나 모호할 때 자기 확"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(jump in), ㄴ(Just to make sure I'm following), ㄷ(piggyback on)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>jump in</code>=회의 중 예의 바르게 발언권을 얻어 끼어들다, <code>Just to make sure I'm following</code>=못 알아듣거나 모호할 때 자기 확인 형태로 되묻기, <code>piggyback on</code>=앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다입니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>put a pin in</code> &nbsp;&nbsp; ㄴ. <code>circle back to</code> &nbsp;&nbsp; ㄷ. <code>apples-to-apples</code></blockquote>",
+    "choices": [
+      "ㄱ-동일한 공정 기준과 조건으로 비교 / ㄴ-보류했던 주제로 나중에 다시 돌아 / ㄷ-안건에서 벗어난 주제를 잊지 않되",
+      "ㄱ-보류했던 주제로 나중에 다시 돌아 / ㄴ-안건에서 벗어난 주제를 잊지 않되 / ㄷ-동일한 공정 기준과 조건으로 비교",
+      "ㄱ-안건에서 벗어난 주제를 잊지 않되 / ㄴ-보류했던 주제로 나중에 다시 돌아 / ㄷ-동일한 공정 기준과 조건으로 비교",
+      "ㄱ-안건에서 벗어난 주제를 잊지 않되 / ㄴ-동일한 공정 기준과 조건으로 비교 / ㄷ-보류했던 주제로 나중에 다시 돌아"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(put a pin in), ㄴ(circle back to), ㄷ(apples-to-apples)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>put a pin in</code>=안건에서 벗어난 주제를 잊지 않되 잠시 보류하다, <code>circle back to</code>=보류했던 주제로 나중에 다시 돌아와 논의하다, <code>apples-to-apples</code>=동일한 공정 기준과 조건으로 비교하는 방식입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 회의 중 예의 바르게 발언권을 얻어 끼어들다</blockquote>",
+    "choices": [
+      "Verified mitigation: boot-time voltage-handshake gate.",
+      "Mind if I jump in for a quick second?",
+      "Bottom line up front: we are ready for sign-off at $13.6M.",
+      "Secured unanimous board sign-off for a $13.6M contract."
+    ],
+    "answer": 1,
+    "okMsg": "'회의 중 예의 바르게 발언권을 얻어 끼어들다' 상황에는 Mind if I jump in for a quick second?가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>jump in</code>가 자연스럽게 녹아 있는 <code>Mind if I jump in for a quick second?</code>가 정답입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Just to make sure I'm following</code>은(는) ‘못 알아듣거나 모호할 때 자기 확인 형태로 되묻기’을 뜻한다.<br>ㄴ. <code>piggyback on</code>은(는) ‘앞사람의 의견에 정면 반대하다’을 뜻한다.<br>ㄷ. <code>If I could piggyback on Claire's point...</code>는 ‘앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 piggyback on의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>piggyback on</code>의 올바른 뜻은 ‘앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다</blockquote>",
+    "choices": [
+      "Doyoon, the floor is yours.",
+      "I am writing to share our updated rollout schedule.",
+      "How can our team help unblock you today?",
+      "If I could piggyback on Claire's point..."
+    ],
+    "answer": 3,
+    "okMsg": "'앞사람의 의견 위에 내 의견을 덧붙여 힘을 싣다' 상황에는 If I could piggyback on Claire's point...가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>piggyback on</code>가 자연스럽게 녹아 있는 <code>If I could piggyback on Claire's point...</code>가 정답입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>put a pin in</code>은(는) ‘안건에서 벗어난 주제를 잊지 않되 잠시 보류하다’을 뜻한다.<br>ㄴ. <code>circle back to</code>은(는) ‘처음부터 다시 회의실에 입장하다’을 뜻한다.<br>ㄷ. <code>Let's circle back to that after the benchmark.</code>는 ‘보류했던 주제로 나중에 다시 돌아와 논의하다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 circle back to의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>circle back to</code>의 올바른 뜻은 ‘보류했던 주제로 나중에 다시 돌아와 논의하다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

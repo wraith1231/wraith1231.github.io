@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화. 변명 없는 사과, 책임의 무게 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 런던: 위기와 협상 · EP.12</div>
+      <h1>제12화. 변명 없는 사과, 책임의 무게</h1>
+      <p class="ep-sub">Ch.12 · 품격 있는 사과와 책임 인정 · apologize for · take full ownership · 변명 금지 + 재발 방지</p>
+    </div>
+
+    <article class="story-card">
+      <p>월요일 오전 열 시 십이 분, 런던 사우스워크에 위치한 시립 교통 관제 테스트베드. 벽면 가득 들어찬 1990년대식 회색 철제 릴레이 캐비닛 앞에서 박지호가 마지막 시리얼 케이블을 꽂았다. 바로 뒤에서는 클레어 헨더슨과 런던 시 안전 감독관 두 명이 팔짱을 낀 채 전압 계측기를 지켜보고 있었다.</p>
+      <p>“전원 인가합니다.” 지호가 스위치를 올렸다.</p>
+      <p><em>탁— 삐이이이익!</em></p>
+      <p>경쾌한 부팅음 대신, 낡은 철제 캐비닛 안에서 묵직한 차단기 떨어지는 소리가 울렸다. 테스트베드 벽면의 모의 교차로 신호등 여섯 개가 일제히 붉은 경고등을 깜박이더니, 안전 잠금 모드인 황색 점멸 상태로 굳어 버렸다. 모니터 우측 상단에는 붉은 글씨로 <em>[FAULT 0x48: 48V RELAY DEBOUNCE MISMATCH — HARDWARE LOCK ENGAGED]</em>가 찍혔다.</p>
+      <p>테스트베드 안의 공기가 단숨에 얼어붙었다. 런던 시 안전 감독관이 즉시 비상 수동 복구 키를 꽂아 4분 만에 모의 신호등을 원상 복구했지만, 클레어의 얼굴에서 핏기가 싸악 가셨다. 싱가포르 카페에서 그녀가 털어놓았던 맨체스터 트램 정지 사고의 기억이 정확히 겹치는 순간이었다.</p>
+      <p>감독관들이 기록을 마치고 복도로 나가자, 클레어가 가죽 메모장을 세게 덮으며 도윤 앞으로 두 걸음 다가섰다. 그녀의 목소리는 떨리지 않았지만 얼음장처럼 날카로웠다.</p>
+      <p><em>“Doyoon, explain to me right now how an unverified 24-volt debounce profile just got pushed onto a 48-volt London municipal cabinet. We agreed on a dry-run wiring check, not a blind firmware drop. If this had happened on a live Westminster junction, we'd be on the evening news!”</em></p>
+      <p>박지호가 노트북 터미널의 커밋 로그를 보더니 얼굴이 창백해져 입을 열었다. “잠깐… 도윤아, 이거 내가 어제 올린 빌드 아니야! 서울 야간 지원팀에서 오 차장님 지시로 통관 지연 대비 핫픽스 올리다가, 기본 전압 설정 파일을 싱가포르 24볼트용으로 덮어쓴 거야! 클레어한테 당장 서울 쪽 실수라고 말해야—”</p>
+      <p><em>“지호야, 멈춰.”</em></p>
+      <p>도윤의 목소리가 낮고 단단하게 지호의 말을 잘랐다. 지호가 놀라 도윤을 쳐다보았다. 도윤의 눈빛은 흔들리지 않았다. 2년 전 주니어였다면 “제 코드가 아니라 다른 팀 실수입니다”라고 억울함을 호소했을 것이다. 하지만 지금 도윤의 명함에는 <em>Technical Lead</em>가 박혀 있었다. 팀의 이름 아래 나간 빌드의 실수를 하위 담당자 탓으로 돌리는 순간, 리더의 자격도, 팀을 향한 신뢰도 영원히 끝난다.</p>
+      <p>그리고 도윤은 서채린에게 배운 비즈니스 사과의 절대 금기 한 가지를 떠올렸다. <strong>절대 <em>I'm sorry, but...</em> — ‘죄송하지만 ~ 때문이었다’라는 변명 붙이기 금지!</strong> 변명이 붙는 순간, 앞의 사과는 100퍼센트 지워진다.</p>
+      <p>도윤은 클레어의 눈을 정면으로 마주 보며 한 걸음 앞으로 나섰다. 그리고 프로의 사과 4단 공식—<strong>직접적 사과 → 전적인 책임 인정 → 즉각적 봉쇄 조치 → 구체적 재발 방지</strong>를 한 마디의 변명도 없이 또박또박 건넸다.</p>
+      <p><em>“Claire, I sincerely apologize for tripping the safety lock on your testbed today. There is no excuse for pushing an unverified voltage configuration onto London municipal hardware.”</em></p>
+      <p>클레어가 말을 끊지 않고 도윤을 응시했다. 도윤은 흔들림 없이 두 번째 문장을 이어 갔다.</p>
+      <p><em>“As Technical Lead, I take full ownership of this oversight. Our pre-flight release gate failed to catch the 24-volt versus 48-volt profile mismatch before deployment, and that responsibility stops with me.”</em></p>
+      <p><em>I take full ownership of this oversight</em> — ‘이 누락에 대한 전적인 책임을 제가 지겠습니다.’ 그리고 <em>that responsibility stops with me</em> — ‘그 책임은 여기서, 저에게서 멈춥니다.’ 팀원을 방패 삼지 않고 자신이 모든 화살을 정면으로 받아내는 리드의 언어였다.</p>
+      <p>도윤은 곧장 세 번째와 네 번째 단계—즉각적 봉쇄와 재발 방지책으로 넘어갔다.</p>
+      <p><em>“Here is what we are doing immediately: first, Jiho has already rolled back the firmware image and isolated the test port so no further pulses can hit your cabinet. Second, going forward, we are adding an automated voltage-handshake check to our boot sequence—if the cabinet voltage does not match the profile, the unit will refuse to arm automatically.”</em></p>
+      <p>테스트베드 안에 5초간의 무거운 침묵이 흘렀다. 채린은 숨을 죽였고, 지호는 죄책감과 경외감이 뒤섞인 눈으로 도윤의 등을 바라보았다. 마침내 클레어가 길게 숨을 내쉬며 굳게 쥐고 있던 만년필을 메모장 사이에 끼워 넣었다.</p>
+      <p><em>“Thank you for not making excuses or blaming your offshore engineers, Doyoon. Honestly, most vendors I've worked with would have spent twenty minutes pointing fingers.”</em> 클레어의 목소리에서 날 선 분노는 가라앉았지만, 단호한 기준은 여전히 살아 있었다. <em>“That said, an apology alone does not clear a municipal safety incident. I need a formal Incident Report—root cause, impact, mitigation, and your automated handshake verification—on my desk and copied to Marcus within four hours. Until then, hardware integration is paused.”</em></p>
+      <p>긴장은 풀리지 않았다. 하지만 최악의 파국—계약 파기와 신뢰 붕괴—는 변명 없는 정면 책임 인정 덕분에 가까스로 막아 냈다.</p>
+      <p><em>“Understood, Claire. You will have the complete root-cause report and verified fix in your inbox by 2:30 PM GMT,”</em> 도윤이 단정하게 답했다.</p>
+      <p>클레어가 테스트베드를 떠나자, 지호가 두 손으로 얼굴을 감싸며 털썩 의자에 주저앉았다. “도윤아, 미안해… 나도 커밋 해시 한 번만 더 확인했으면 막았을 텐데. 그리고 방금 서울 쪽 탓하려는 거 막아 줘서 진짜 고마워. 나 순간 부끄러워서 죽는 줄 알았어.”</p>
+      <p>“미안해할 시간 없어, 지호야.” 도윤이 지호의 어깨를 꽉 한 번 쥐었다가 놓으며 노트북을 펼쳤다. “실수는 누구나 해. 근데 리드가 그걸 밑으로 떠넘기는 순간 팀은 깨져. 서울 오 차장님한테도 방금 상황 팩트만 공유했고, 야간 담당자 자책하지 말라고 전해 달랬어. 우리한테 남은 시간은 딱 네 시간. 지금부터 마커스 위원장님이랑 클레어 책상에 올릴 <strong>공식 장애 원인 보고서와 에스컬레이션 리포트</strong>를 한 글자도 허투루 쓰지 말고 완성하자.”</p>
+      <p>최고조로 치솟았던 런던의 폭풍이 지나가고, 이제 차분하고 냉정한 분석의 시간이 찾아왔다. 채린이 따뜻한 블랙티 세 잔을 들고 들어오며 조용히 말했다. “잘 버텼어, 한 리드. 방금 <em>I take full ownership</em> 한 마디로 런던 계약을 살려 냈어. 클레어도 표정 보니까 도망칠 팀이 아니라는 걸 딱 알았을 거야. 자, 이제 4시간 안에 완벽한 장애 보고서로 뒤집자.”</p>
+
+      <details class="study-box">
+        <summary>📘 제12화 핵심 정리 노트 — 변명 없는 품격 있는 사과 4단 공식</summary>
+        <div class="study-content">
+          <h4>1. 신뢰를 되살리는 프로의 사과 4단계 (A-O-C-P)</h4>
+          <ul>
+            <li><strong>① 직접적 사과 (Apologize clearly — <code>but</code> 금지!)</strong>:
+              <ul>
+                <li><code>I sincerely apologize for [구체적 실수/피해].</code> (구체적으로 무엇에 대해 사과하는지 명시)</li>
+                <li><code>There is no excuse for [실수].</code> (~에 대해서는 변명의 여지가 없습니다)</li>
+              </ul>
+            </li>
+            <li><strong>② 전적인 책임 인정 (Take Full Ownership)</strong>:
+              <ul>
+                <li><code>As Technical Lead, I take full ownership of this oversight.</code> (기술 리드로서 이 누락의 전적인 책임을 집니다)</li>
+                <li><code>That responsibility stops with me.</code> (책임은 남에게 미루지 않고 저에게 있습니다)</li>
+              </ul>
+            </li>
+            <li><strong>③ 즉각적 수습·봉쇄 (Immediate Containment)</strong>:
+              <ul>
+                <li><code>Here is what we are doing immediately: we have already rolled back ...</code></li>
+              </ul>
+            </li>
+            <li><strong>④ 구체적 재발 방지 (Prevention — Going forward)</strong>:
+              <ul>
+                <li><code>Going forward, we are adding an automated check so this cannot happen again.</code> (앞으로는 재발하지 않도록 자동 검증을 추가하겠습니다)</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 절대 피해야 할 최악의 가짜 사과 (Non-apologies)</h4>
+          <ul>
+            <li>❌ <code>I'm sorry, <strong>but</strong> the Seoul team pushed the wrong file.</code> (남 탓·변명)</li>
+            <li>❌ <code>I'm sorry <strong>if you felt</strong> upset.</code> (상대방 감정 탓으로 돌리는 최악의 표현)</li>
+            <li><strong><code>point fingers</code></strong>: 남에게 손가락질하며 책임을 떠넘기다</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 변명 없는 4단 사과 메일 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 고객사에 잘못된 견적서 버전을 첨부해 보낸 실수를 저질렀습니다. <code>but</code>이나 남 탓 없이, ① 사과 → ② 책임 인정(<code>ownership</code>) → ③ 올바른 파일 즉시 재전송 → ④ 발송 전 체크리스트 도입(<code>Going forward</code>) 4문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>I sincerely apologize for ...</code> 사용</li>
+              <li>② <code>take full ownership</code> 사용</li>
+              <li>③ <code>Going forward, ...</code>로 재발 방지 약속</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 문장 어디에도 <code>but</code>, <code>because someone else</code>, <code>if you felt</code>가 없으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>I sincerely apologize for sending the outdated pricing sheet earlier today.
+I take full ownership of this oversight—there is no excuse for not verifying the version before sending.
+Please find the corrected v2.1 quote attached immediately for your review.
+Going forward, I am adding a mandatory version-check step before any external email goes out.</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제12화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.12 하",
+    "stemHtml": "비즈니스 현장에서 실수나 장애가 발생했을 때 <strong>“이 누락에 대한 전적인 책임을 제가 지겠습니다”</strong>를 표현하는 가장 프로페셔널한 문장은?",
+    "choices": [
+      "I take full ownership of this oversight.",
+      "I give full ownership to my junior engineer.",
+      "I deny any ownership of this problem.",
+      "I forgot who owns this oversight."
+    ],
+    "answer": 0,
+    "okMsg": "take full ownership of ~는 '책임을 회피하지 않고 전적으로 인수·책임지다'라는 리더십의 핵심 표현입니다!",
+    "explanationHtml": "<code>oversight</code>는 실수·누락을 뜻하며, <code>take full ownership of this oversight</code>는 가장 신뢰받는 책임 인정 문장입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "사과한 뒤 <strong>“앞으로는 이런 일이 재발하지 않도록 ~하겠습니다”</strong>라고 재발 방지책을 꺼낼 때 말머리에 붙이는 표현은?",
+    "choices": [
+      "Going forward, ...",
+      "Going backward, ...",
+      "Looking down, ...",
+      "Pointing fingers, ..."
+    ],
+    "answer": 0,
+    "okMsg": "Going forward, ...(앞으로는 / 향후에는)은 재발 방지와 개선 계획을 제시하는 표준 비즈니스 전환어입니다!",
+    "explanationHtml": "<code>Going forward, we are adding an automated check...</code>처럼 미래 지향적 해결책을 제시할 때 씁니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "클레어의 말 <code>most vendors would have spent twenty minutes pointing fingers</code>에서 <code>point fingers</code>의 의미는?",
+    "choices": [
+      "문제를 해결하기 위해 화이트보드를 가리키며 설명하다 — 공식 합의 기준",
+      "자기 잘못을 인정하지 않고 남에게 손가락질하며 책임을 떠넘기다",
+      "우수한 성과를 낸 동료를 칭찬하며 추천하다",
+      "하드웨어 배선 위치를 손가락으로 꼼꼼히 점검하다"
+    ],
+    "answer": 1,
+    "okMsg": "point fingers(또는 play the blame game)는 '남 탓하며 책임 전가하다'라는 뜻입니다!",
+    "explanationHtml": "위기 상황에서 <code>pointing fingers</code> 대신 <code>taking ownership</code>을 택하는 팀이 장기적 신뢰를 얻습니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "다음 중 비즈니스 영어에서 <strong>가장 피해야 할 ‘가짜 사과(Non-apology)’</strong>에 해당하는 것은?",
+    "choices": [
+      "I sincerely apologize for the configuration error today.",
+      "There is no excuse for pushing an unverified build.",
+      "I'm sorry if you felt upset, but it was actually our night team's fault.",
+      "Going forward, we will enforce an automated pre-flight check. — 공식 합의 기준"
+    ],
+    "answer": 2,
+    "okMsg": "I'm sorry if you felt~(상대 감정 탓) + but it was X's fault(남 탓)는 사과의 신뢰를 완전히 무너뜨립니다!",
+    "explanationHtml": "진정한 사과는 <code>but</code>이나 조건절(<code>if you felt</code>) 없이 자신의 책임과 구체적 사실만 담백하게 인정해야 합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "문제가 발생한 직후 <strong>“즉각적인 조치로 이미 펌웨어를 이전 버전으로 되돌렸습니다”</strong>를 뜻하는 동사구는?",
+    "choices": [
+      "rolled back the firmware",
+      "kicked off the firmware",
+      "penciled in the firmware",
+      "walked through the firmware"
+    ],
+    "answer": 0,
+    "okMsg": "roll back은 소프트웨어나 설정을 문제가 없던 이전 정상 버전으로 되돌린다는 핵심 기술·비즈니스 동사구입니다!",
+    "explanationHtml": "장애 발생 시 <code>We have already rolled back the release and isolated the port.</code>로 즉각적 봉쇄를 알립니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "비즈니스 사과에서 <strong>신뢰를 되살리는 4단 공식</strong>의 올바른 순서는?",
+    "choices": [
+      "직접적 사과 → 전적인 책임 인정 → 즉각적 봉쇄·수습 → 구체적 재발 방지",
+      "긴 변명 나열 → 담당자 실명 공개 → 사과 생략 → 침묵 유지 — 공식 합의 기준",
+      "재발 방지 약속 → 상대방 과실 지적 → 가벼운 농담 → 회의 종료",
+      "즉각적 수습 → 책임 회피 → 조건부 사과 → 예산 증액 요구"
+    ],
+    "answer": 0,
+    "okMsg": "사과(Apologize) → 책임 인정(Ownership) → 즉각 봉쇄(Containment) → 재발 방지(Prevention) 4단계가 정석입니다!",
+    "explanationHtml": "이 4단 구조를 따르면 감정적 분노를 가라앉히고 곧바로 문제 해결과 신뢰 회복으로 넘어갈 수 있습니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "도윤의 발언 <code>that responsibility stops with me</code>와 같은 의미로 쓰이는 유명한 리더십 영문 관용구는?",
+    "choices": [
+      "The buck stops here.",
+      "Let's pass the buck.",
+      "Let's cut corners here.",
+      "Let's sweep it under the rug."
+    ],
+    "answer": 0,
+    "okMsg": "The buck stops here(책임은 여기서 멈춘다 — 내가 최종 책임을 진다)! 반대로 pass the buck은 '책임을 떠넘기다'입니다!",
+    "explanationHtml": "<code>pass the buck</code>은 책임 전가, <code>The buck stops here</code>는 리더의 최종 책임 수용을 뜻합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "클레어의 발언 <code>an apology alone does not clear a municipal safety incident</code>에서 동사 <code>clear</code>의 문맥 의미는?",
+    "choices": [
+      "사과만으로 시립 안전 사고 기록을 공식적으로 해소·통과 처리할 수는 없다",
+      "사과를 하면 테스트베드 바닥을 깨끗하게 청소할 수 있다 — 공식 합의 기준",
+      "사과를 하지 않으면 날씨가 맑아지지 않는다",
+      "사과 한 번으로 모든 감사 절차가 자동 면제된다"
+    ],
+    "answer": 0,
+    "okMsg": "clear an incident / clear customs처럼 clear는 공식 절차나 이슈를 '해소·통과시키다'라는 뜻으로 쓰입니다!",
+    "explanationHtml": "진심 어린 사과는 신뢰의 출발점이며, 그 뒤에 반드시 공식 원인 보고서와 기술적 검증이 뒤따라야 합니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "도윤이 <code>I apologize for this oversight</code>라고 했을 때, <code>mistake</code> 대신 <code>oversight</code>를 선택한 비즈니스 어휘 뉘앙스로 가장 알맞은 것은?",
+    "choices": [
+      "악의적 고의가 아니라 '검토 과정에서의 누락·간과'임을 격식 있게 표현한다",
+      "자신에게 아무런 잘못이 없음을 법률적으로 선언한다",
+      "감독관의 감시가 지나치게 심하다는 불만을 우회적으로 드러낸다 (실무 표준 기준)",
+      "실수가 사소하므로 보고서를 쓸 필요가 없음을 암시한다"
+    ],
+    "answer": 0,
+    "okMsg": "oversight는 '검토 과정에서 놓친 누락/실수'를 뜻하는 정중하고 프로페셔널한 비즈니스 어휘입니다!",
+    "explanationHtml": "<code>an oversight on our part</code>는 책임을 분명히 인정하면서도 감정을 덜고 객관적 검토 누락을 지칭할 때 쓰입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 <상황>에서 기술 리드가 고객사 PM에게 건네는 사과로 <strong>4단 공식을 가장 완벽하게 충족하는</strong> 것은?<br><blockquote>상황: 우리 팀의 야간 배포 실수로 고객사 테스트 서버가 10분간 중단되었다. 이미 롤백을 마쳤고, 앞으로 자동 스키마 검증을 넣을 예정이다.</blockquote>",
+    "choices": [
+      "I'm sorry if that bothered you, but our night developer forgot to check the schema.",
+      "I sincerely apologize for the 10-minute test outage. I take full ownership of this oversight. We've already rolled back the release, and going forward we're adding automated schema validation before every deploy.",
+      "Sorry about the outage! It happens to everyone sometimes, so let's just move on to tomorrow's demo.",
+      "We apologize, although your test server was also quite old and hard to configure."
+    ],
+    "answer": 1,
+    "okMsg": "구체적 사과 + 전적 책임 인정 + 즉각 롤백 + Going forward 재발 방지까지 4단계가 완벽하게 갖춰졌습니다!",
+    "explanationHtml": "나머지 선지는 남 탓(1), 축소·무마(3), 고객사 장비 탓(4)으로 신뢰를 떨어뜨리는 최악의 대응입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>take full ownership</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "계약을 일방 해지하다 — 서면 확인 절차 포함",
+      "하위 담당자에게 책임을 넘기다",
+      "남 탓 없이 실수나 사고의 전적인 책임을 지다",
+      "실수를 부인하고 숨기다"
+    ],
+    "answer": 2,
+    "okMsg": "take full ownership = 남 탓 없이 실수나 사고의 전적인 책임을 지다!",
+    "explanationHtml": "실무 예문: <code>As Technical Lead, I take full ownership of this oversight.</code> — <code>take full ownership</code>은(는) ‘남 탓 없이 실수나 사고의 전적인 책임을 지다’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>oversight</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "글로벌 실무 기준으로 장기 파트너십 (해외 협업 시 표준)",
+      "의도적인 사기 행위",
+      "완벽한 사전 검증",
+      "악의가 아닌 검토 과정에서의 누락·간과(격식 표현)"
+    ],
+    "answer": 3,
+    "okMsg": "oversight = 악의가 아닌 검토 과정에서의 누락·간과(격식 표현)!",
+    "explanationHtml": "실무 예문: <code>I sincerely apologize for this oversight.</code> — <code>oversight</code>은(는) ‘악의가 아닌 검토 과정에서의 누락·간과(격식 표현)’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>point fingers</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "핵심 지표를 가리켜 설명하다 (글로벌 실무 기준)",
+      "동료를 칭찬하다",
+      "남에게 손가락질하며 책임을 전가하다",
+      "합의안에 서명하다"
+    ],
+    "answer": 2,
+    "okMsg": "point fingers = 남에게 손가락질하며 책임을 전가하다!",
+    "explanationHtml": "실무 예문: <code>Most vendors would spend twenty minutes pointing fingers.</code> — <code>point fingers</code>은(는) ‘남에게 손가락질하며 책임을 전가하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Going forward</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구",
+      "일정을 미룰 때",
+      "회의를 시작할 때",
+      "해외 파트너 협업 시 과거 실수를 변명할 때 — 서면 확인 절차 포함"
+    ],
+    "answer": 0,
+    "okMsg": "Going forward = 사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구!",
+    "explanationHtml": "실무 예문: <code>Going forward, we are adding an automated voltage check.</code> — <code>Going forward</code>은(는) ‘사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>roll back</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "계약 금액을 인상하다",
+      "문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구",
+      "해외 파트너 협업 시 새 버전을 강제 배포하다 (글로벌 실무 기준)",
+      "서버를 영구 폐기하다"
+    ],
+    "answer": 1,
+    "okMsg": "roll back = 문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구!",
+    "explanationHtml": "실무 예문: <code>We have already rolled back the firmware image.</code> — <code>roll back</code>은(는) ‘문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>There is no excuse for</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "상대방 과실을 지적하는 문구",
+      "지연을 정당화하는 변명",
+      "조건부로 사과를 철회하는 문구 (글로벌 실무 기준)",
+      "변명의 여지 없이 실수를 정면 인정하는 단호한 사과"
+    ],
+    "answer": 3,
+    "okMsg": "There is no excuse for = 변명의 여지 없이 실수를 정면 인정하는 단호한 사과!",
+    "explanationHtml": "실무 예문: <code>There is no excuse for pushing an unverified config.</code> — <code>There is no excuse for</code>은(는) ‘변명의 여지 없이 실수를 정면 인정하는 단호한 사과’을 뜻합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>남 탓 없이 실수나 사고의 전적인 책임을 지다</blockquote>",
+    "choices": [
+      "on the same page",
+      "take full ownership",
+      "vendor lock-in",
+      "under pressure"
+    ],
+    "answer": 1,
+    "okMsg": "'남 탓 없이 실수나 사고의 전적인 책임을 지다'에 해당하는 핵심 표현은 take full ownership입니다!",
+    "explanationHtml": "<code>take full ownership</code>은(는) 실무에서 <code>As Technical Lead, I take full ownership of this oversight.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>악의가 아닌 검토 과정에서의 누락·간과(격식 표현)</blockquote>",
+    "choices": [
+      "propose a toast",
+      "if I missed anything",
+      "line-by-line breakdown",
+      "oversight"
+    ],
+    "answer": 3,
+    "okMsg": "'악의가 아닌 검토 과정에서의 누락·간과(격식 표현)'에 해당하는 핵심 표현은 oversight입니다!",
+    "explanationHtml": "<code>oversight</code>은(는) 실무에서 <code>I sincerely apologize for this oversight.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>남에게 손가락질하며 책임을 전가하다</blockquote>",
+    "choices": [
+      "Scope Creep",
+      "vendor lock-in",
+      "point fingers",
+      "propose a toast"
+    ],
+    "answer": 2,
+    "okMsg": "'남에게 손가락질하며 책임을 전가하다'에 해당하는 핵심 표현은 point fingers입니다!",
+    "explanationHtml": "<code>point fingers</code>은(는) 실무에서 <code>Most vendors would spend twenty minutes pointing fingers.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구</blockquote>",
+    "choices": [
+      "Secured",
+      "FYI",
+      "Going forward",
+      "remained stable at"
+    ],
+    "answer": 2,
+    "okMsg": "'사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구'에 해당하는 핵심 표현은 Going forward입니다!",
+    "explanationHtml": "<code>Going forward</code>은(는) 실무에서 <code>Going forward, we are adding an automated voltage check.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>take full ownership</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>As Technical Lead, I take full ownership of this oversight.</code></blockquote>",
+    "choices": [
+      "실수를 부인하고 숨기다",
+      "계약을 일방 해지하다",
+      "남 탓 없이 실수나 사고의 전적인 책임을 지다",
+      "하위 담당자에게 책임을 넘기다 — 공식 합의 문서 적용"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 take full ownership은(는) '남 탓 없이 실수나 사고의 전적인 책임을 지다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>As Technical Lead, I take full ownership of this oversight.</code>에서 <code>take full ownership</code>은 ‘남 탓 없이 실수나 사고의 전적인 책임을 지다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>oversight</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I sincerely apologize for this oversight.</code></blockquote>",
+    "choices": [
+      "악의가 아닌 검토 과정에서의 누락·간과(격식 표현)",
+      "공식 비즈니스 상황에서 의도적인 사기 행위 (글로벌 실무 기준)",
+      "장기 파트너십",
+      "완벽한 사전 검증"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 oversight은(는) '악의가 아닌 검토 과정에서의 누락·간과(격식 표현)'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>I sincerely apologize for this oversight.</code>에서 <code>oversight</code>은 ‘악의가 아닌 검토 과정에서의 누락·간과(격식 표현)’의 역할을 합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>point fingers</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Most vendors would spend twenty minutes pointing fingers.</code></blockquote>",
+    "choices": [
+      "핵심 지표를 가리켜 설명하다",
+      "동료를 칭찬하다",
+      "남에게 손가락질하며 책임을 전가하다",
+      "합의안에 서명하다"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 point fingers은(는) '남에게 손가락질하며 책임을 전가하다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Most vendors would spend twenty minutes pointing fingers.</code>에서 <code>point fingers</code>은 ‘남에게 손가락질하며 책임을 전가하다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Going forward</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Going forward, we are adding an automated voltage check.</code></blockquote>",
+    "choices": [
+      "일정을 미룰 때",
+      "회의를 시작할 때",
+      "사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구",
+      "과거 실수를 변명할 때"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 Going forward은(는) '사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Going forward, we are adding an automated voltage check.</code>에서 <code>Going forward</code>은 ‘사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구’의 역할을 합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>take full ownership</code> &nbsp;&nbsp; ㄴ. <code>oversight</code> &nbsp;&nbsp; ㄷ. <code>point fingers</code></blockquote>",
+    "choices": [
+      "ㄱ-남에게 손가락질하며 책임을 전가하 / ㄴ-악의가 아닌 검토 과정에서의 누락 / ㄷ-남 탓 없이 실수나 사고의 전적인",
+      "ㄱ-악의가 아닌 검토 과정에서의 누락 / ㄴ-남 탓 없이 실수나 사고의 전적인 / ㄷ-남에게 손가락질하며 책임을 전가하",
+      "ㄱ-남 탓 없이 실수나 사고의 전적인 / ㄴ-남에게 손가락질하며 책임을 전가하 / ㄷ-악의가 아닌 검토 과정에서의 누락",
+      "ㄱ-남 탓 없이 실수나 사고의 전적인 / ㄴ-악의가 아닌 검토 과정에서의 누락 / ㄷ-남에게 손가락질하며 책임을 전가하"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(take full ownership), ㄴ(oversight), ㄷ(point fingers)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>take full ownership</code>=남 탓 없이 실수나 사고의 전적인 책임을 지다, <code>oversight</code>=악의가 아닌 검토 과정에서의 누락·간과(격식 표현), <code>point fingers</code>=남에게 손가락질하며 책임을 전가하다입니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Going forward</code> &nbsp;&nbsp; ㄴ. <code>roll back</code> &nbsp;&nbsp; ㄷ. <code>There is no excuse for</code></blockquote>",
+    "choices": [
+      "ㄱ-사과 후 '앞으로는 재발하지 않도 / ㄴ-변명의 여지 없이 실수를 정면 인 / ㄷ-문제 발생 시 소프트웨어·설정을 ",
+      "ㄱ-변명의 여지 없이 실수를 정면 인 / ㄴ-문제 발생 시 소프트웨어·설정을  / ㄷ-사과 후 '앞으로는 재발하지 않도",
+      "ㄱ-사과 후 '앞으로는 재발하지 않도 / ㄴ-문제 발생 시 소프트웨어·설정을  / ㄷ-변명의 여지 없이 실수를 정면 인",
+      "ㄱ-문제 발생 시 소프트웨어·설정을  / ㄴ-사과 후 '앞으로는 재발하지 않도 / ㄷ-변명의 여지 없이 실수를 정면 인"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(Going forward), ㄴ(roll back), ㄷ(There is no excuse for)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Going forward</code>=사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구, <code>roll back</code>=문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구, <code>There is no excuse for</code>=변명의 여지 없이 실수를 정면 인정하는 단호한 사과입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 남 탓 없이 실수나 사고의 전적인 책임을 지다</blockquote>",
+    "choices": [
+      "Let's kick off right on time.",
+      "Here is a quick recap of our key decisions.",
+      "As Technical Lead, I take full ownership of this oversight.",
+      "Imagine a sudden storm hitting 120 intersections..."
+    ],
+    "answer": 2,
+    "okMsg": "'남 탓 없이 실수나 사고의 전적인 책임을 지다' 상황에는 As Technical Lead, I take full ownership of this oversight.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>take full ownership</code>가 자연스럽게 녹아 있는 <code>As Technical Lead, I take full ownership of this oversight.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>oversight</code>은(는) ‘악의가 아닌 검토 과정에서의 누락·간과(격식 표현)’을 뜻한다.<br>ㄴ. <code>point fingers</code>은(는) ‘핵심 지표를 가리켜 설명하다’을 뜻한다.<br>ㄷ. <code>Most vendors would spend twenty minutes pointing fingers.</code>는 ‘남에게 손가락질하며 책임을 전가하다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 point fingers의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>point fingers</code>의 올바른 뜻은 ‘남에게 손가락질하며 책임을 전가하다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 남에게 손가락질하며 책임을 전가하다</blockquote>",
+    "choices": [
+      "Let's circle back to that after the benchmark.",
+      "Most vendors would spend twenty minutes pointing fingers.",
+      "US Silicon Valley tends to be low-context and direct.",
+      "Open API hooks ensure zero vendor lock-in."
+    ],
+    "answer": 1,
+    "okMsg": "'남에게 손가락질하며 책임을 전가하다' 상황에는 Most vendors would spend twenty minutes pointing fingers.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>point fingers</code>가 자연스럽게 녹아 있는 <code>Most vendors would spend twenty minutes pointing fingers.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Going forward</code>은(는) ‘사과 후 '앞으로는 재발하지 않도록 ~하겠다' 전환구’을 뜻한다.<br>ㄴ. <code>roll back</code>은(는) ‘새 버전을 강제 배포하다’을 뜻한다.<br>ㄷ. <code>We have already rolled back the firmware image.</code>는 ‘문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 roll back의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>roll back</code>의 올바른 뜻은 ‘문제 발생 시 소프트웨어·설정을 이전 정상 버전으로 복구’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

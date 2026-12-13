@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제17화. 회의는 후속 메일로 완성된다 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="17">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 샌프란시스코: 파트너십과 리더십 · EP.17</div>
+      <h1>제17화. 회의는 후속 메일로 완성된다</h1>
+      <p class="ep-sub">Ch.17 · 미팅 후속 메일(Follow-up)과 회의록(Minutes) · key takeaways · owner · due date · next steps</p>
+    </div>
+
+    <article class="story-card">
+      <p>금문교 위로 짙은 태평양 아침 안개가 서서히 걷히고 있었다. 런던에서 11시간을 날아 샌프란시스코 다운타운의 컨소시엄 합동 오피스에 도착한 세 사람은, 시차 피로가 채 가시기도 전에 미국 현지 클라우드 인프라 파트너 팀과 첫 번째 기술 연계 미팅을 마쳤다.</p>
+      <p>한 시간 동안 오간 논의는 말 그대로 핑퐁 경기 같았다. 미국 파트너 엔지니어링 디렉터 마야 첸과 세 명의 아키텍트가 엣지-클라우드 텔레메트리 스트리밍 스펙을 두고 빠르게 아이디어를 쏟아냈고, 박지호가 화이트보드 가득 아키텍처 화살표를 그려 가며 스펙 충돌을 깔끔하게 조율해 냈다.</p>
+      <p>회의실 문이 닫히고 미국 팀이 복도로 빠져나가자, 지호가 두 팔을 쭉 뻗으며 기지개를 켰다. “휴, 미국 팀은 진짜 말도 빠르고 결정도 빠르네! 방금 API 인증 방식을 OAuth2 토큰 갱신으로 바꾸고, Phase 2용 GPU 클러스터 테스트 계정도 열어 주기로 합의했으니까 이제 점심 먹으러 갈까?”</p>
+      <p>“잠깐, 지호 씨. 점심 먹기 전에 딱 10분만!” 서채린이 노트북 덮개를 닫으려던 지호의 손을 가볍게 막았다. “미국 실리콘밸리에서 제일 무서운 말이 뭔지 알아? <strong>‘If it isn't in writing, it never happened.’</strong> — 글로 남기지 않은 회의 합의는 아예 없었던 일과 같다는 뜻이야. 방금 한 시간 동안 아무리 기가 막히게 합의했어도, 오늘 안에 <strong>후속 메일(Follow-up Email)과 회의록(Minutes)</strong>을 안 보내면 다음 주에 ‘우리 그런 얘기 한 적 없는데요?’로 돌아가.”</p>
+      <p>도윤이 곧바로 고개를 끄덕이며 노트북을 다시 열었다. “맞아. 특히 방금 마야 첸 팀이 Phase 2용 GPU 테스트 크레딧을 지원해 주겠다고 구두로 던진 제안까지 있었잖아. 그걸 공식 <strong>Follow-up Email</strong>에 박아 둬야 진짜 우리 카드가 되지.”</p>
+      <p>도윤이 화이트보드에 찍어 둔 사진을 보며 물었다. “채린아, 후속 메일 쓸 때 회의 내용을 처음부터 끝까지 시간순으로 다 받아 적는 건 하수지?”</p>
+      <p>“당연하지! 녹취록처럼 길게 쓰면 아무도 안 읽어.” 채린이 손가락 네 개를 차례로 접었다. “프로의 <strong>미팅 후속 메일 4단 공식</strong>은 딱 네 블록이야.”</p>
+      <p>“① <strong>Thank-you &amp; Context</strong> — <em>Thanks everyone for a productive session today!</em> 한 줄로 감사와 회의 맥락 열기.<br>② <strong>Key Takeaways / Decisions Made</strong> — 오늘 회의에서 확정된 핵심 결정 사항 2~3개만 불릿으로 요약.<br>③ <strong>Action Items (Owner + Due Date)</strong> — 누가, 무엇을, 언제까지 할지 <code>[담당자] 할 일 — 기한</code> 형식으로 못 박기. 담당자 없는 할 일은 절대 실행 안 돼!<br>④ <strong>Open Questions / Next Steps</strong> — 아직 보류된 질문과 다음 미팅 일정 확인.”</p>
+      <p>지호가 감탄하며 메모장을 꺼냈다. “오, 특히 <strong>Owner</strong>랑 <strong>Due Date</strong>를 대괄호로 묶어서 적는 게 핵심이네! 그냥 ‘테스트 계정을 발급한다’가 아니라 <em>[Maya / Cloud Team] Provision staging GPU sandbox — by Tue 5:00 PM PST</em>처럼 주체와 날짜를 묶어 놓으니까 책임이 한눈에 보이잖아.”</p>
+      <p>“게다가 마지막에 마법의 안전장치 한 문장을 꼭 붙여야 해.” 채린이 눈을 반짝이며 읊었다. “<strong>Please let me know if I missed anything or if any details need adjusting.</strong> — ‘혹시 제가 놓친 부분이나 수정할 내용이 있으면 알려 주세요.’ 이 한 줄을 적어 두면, 상대방이 반박하지 않는 순간 이 회의록이 <strong>양측 공식 합의 기록</strong>으로 확정되는 거야.”</p>
+      <p>도윤이 곧바로 키보드를 두드려, 방금 끝난 샌프란시스코 파트너십 미팅의 후속 메일을 8분 만에 완성했다. 런던의 클레어와 마커스 린 위원장까지 참조란에 깔끔하게 포함해, 3개 거점 모두가 같은 그림을 보게 만들었다.</p>
+      <p><em>Subject: [Horizon-Grid] Follow-Up &amp; Action Items — SF Cloud Integration Sync</em></p>
+      <p><em>Hi Maya and team,</em></p>
+      <p><em>Thank you all for a super productive session today—it was great aligning on the edge-to-cloud telemetry spec. Here is a quick recap of our key decisions and next steps:</em></p>
+      <p><em>Key Decisions Made:</em><br><em>- Standardized edge-to-cloud authentication on short-lived OAuth2 tokens to resolve the legacy handshake conflict.</em><br><em>- Agreed to align our Phase 1 open API hook directly with your cloud ingestion schema for seamless Phase 2 pedestrian AI rollout.</em></p>
+      <p><em>Action Items (Owner / Due Date):</em><br><em>- [Jiho / Seoul] Push updated OAuth2 client spec to the shared repo — by Mon 5:00 PM PST.</em><br><em>- [Maya / SF Cloud] Provision staging GPU sandbox credits for Phase 2 pilot testing — by Tue 5:00 PM PST.</em><br><em>- [Doyoon / TF Lead] Share end-to-end latency test results ahead of Thursday's executive board briefing — by Wed 3:00 PM PST.</em></p>
+      <p><em>Next Steps: We will reconvene on Wednesday at 10:00 AM PST to review sandbox test results.</em></p>
+      <p><em>Please let me know if I missed anything or if any details need adjusting!</em></p>
+      <p><em>Best regards,</em><br><em>Doyoon Han</em></p>
+      <p>도윤이 발송 버튼을 누르고 세 사람이 근처 샌드위치 가게로 걸어가던 길, 채 20분도 지나지 않아 마야 첸에게서 <em>Reply All</em> 답장이 날아왔다.</p>
+      <p><em>Spot-on recap, Doyoon! Nothing missed. In fact, after sharing your Phase 1 API hook summary with our VP of Partnerships, we'd like to propose co-presenting a joint cloud-edge reference architecture at your consortium board on Friday—at our own engineering expense. Shall we sync with your cross-functional teams tomorrow morning?</em></p>
+      <p>세 사람이 길 한가운데서 동시에 발걸음을 멈췄다. 채린이 스마트폰 화면을 두 번이나 다시 읽으며 환호성을 질렀다. “야, 대박! 도윤이가 깔끔하게 정리해서 보낸 후속 메일을 마야가 자기네 파트너십 부사장한테 그대로 포워드했대! 그랬더니 금요일 최종 이사회 발표에 미국 클라우드 본사가 <strong>자체 엔지니어링 비용으로 공동 파트너십 아키텍처를 함께 발표해 주겠다</strong>는 거야!”</p>
+      <p>지호가 믿기지 않는다는 듯 웃었다. “회의록 하나 제때 보냈을 뿐인데, 실리콘밸리 클라우드 본사가 우리 우군으로 올라타 버렸네! <em>If it isn't in writing, it never happened</em>가 아니라, 글로 남겼더니 판이 두 배로 커졌어. 이제 경쟁사 헨릭 쪽이 가격으로 밀어붙여도, 우리가 실리콘밸리 클라우드 본사랑 공동 아키텍처까지 들고나오면 완전히 다른 체급이 되겠는데?”</p>
+      <p>도윤이 샌드위치 가게 문을 열며 미소 지었다. “자, 이제 미국 클라우드 팀, 런던 안전 팀, 서울 코어 팀까지 세 조직이 한꺼번에 맞물려 돌아가야 해. 각자 자기네 스프린트 일정도 꽉 차 있을 텐데, 내일 아침부터는 부서 간 우선순위와 리소스를 맞추는 <strong>크로스팀 협업 영어</strong>가 진짜 시험대가 되겠네. 일단 샌드위치부터 든든하게 먹자.”</p>
+
+      <details class="study-box">
+        <summary>📘 제17화 핵심 정리 노트 — 미팅 후속 메일(Follow-up) &amp; 회의록(Minutes)</summary>
+        <div class="study-content">
+          <h4>1. 프로의 미팅 후속 메일 4단 공식</h4>
+          <ul>
+            <li><strong>① 감사 &amp; 맥락 (Thank-you &amp; Recap)</strong>: <code>Thank you all for a productive session today. Here is a quick recap of our key takeaways and next steps:</code></li>
+            <li><strong>② 핵심 결정 사항 (Key Decisions Made)</strong>: 시간순 녹취 금지! 합의된 결론 2~3줄만 불릿 요약</li>
+            <li><strong>③ 담당자 &amp; 기한 (Action Items: Owner + Due Date)</strong>: <code>[담당자] 동사원형 + 목표 — by [요일/시간/시간대]</code></li>
+            <li><strong>④ 확인 안전장치 (Confirmation)</strong>: <code>Please let me know if I missed anything or if any details need adjusting.</code></li>
+          </ul>
+          <h4>2. 회의록 필수 표현</h4>
+          <ul>
+            <li><strong><code>recap</code></strong>: 핵심 요약 정리 (<code>Spot-on recap!</code> = 딱 정확하게 요약했네요!)</li>
+            <li><strong><code>reconvene</code></strong>: (다음 회의를 위해) 다시 모이다</li>
+            <li><strong><code>Owner</code></strong>: 특정 Action Item의 최종 실행 책임자</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 미팅 후속 메일 4블록 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 디자인 팀과 회의해 ‘다크 모드 기본 적용’을 결정했고, 디자이너(Mia)는 화요일까지 시안 공유, 본인(Me)은 목요일까지 CSS 구현을 맡기로 했습니다. 4단 공식으로 짧은 Follow-up 메일을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Key Decisions</code> 1줄 + <code>Action Items</code> 2줄(Owner &amp; Due Date 명시)</li>
+              <li>② 마지막에 <code>Please let me know if I missed anything.</code> 안전장치 포함</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 누가 무엇을 언제까지 할지(Owner + Due Date)가 대괄호/표 형태로 한눈에 보이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Subject: [UI Revamp] Follow-Up &amp; Action Items — Design Sync
+
+Hi Mia and team,
+Thanks for a productive session today! Here is a quick recap:
+Key Decision: Agreed to ship dark mode as a default theme option in v2.
+Action Items:
+- [Mia] Share final dark-mode color tokens — by Tue 5:00 PM KST.
+- [Me] Implement CSS variables and verify contrast — by Thu 5:00 PM KST.
+Please let me know if I missed anything or if any details need adjusting!
+Best regards,</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제17화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.17 하",
+    "stemHtml": "미팅 후속 메일(Follow-up Email)에서 <strong>Action Item</strong>을 작성할 때 반드시 함께 명시해야 하는 두 가지 핵심 요소는?",
+    "choices": [
+      "담당자(Owner)와 마감 기한(Due Date)",
+      "회의실 면적과 커피 주문 내역",
+      "참석자의 입사 연도와 생년월일 — 서면 확인 포함",
+      "발언 횟수와 회의 중 웃은 횟수"
+    ],
+    "answer": 0,
+    "okMsg": "담당자(Owner)와 마감 기한(Due Date)이 빠진 Action Item은 아무도 실행하지 않게 됩니다!",
+    "explanationHtml": "<code>[Jiho] Push OAuth2 spec — by Mon 5:00 PM PST</code>처럼 누가 언제까지 할지 못 박아야 실행력이 생깁니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "후속 메일 맨 끝에 붙여, 상대가 수정 요청을 하지 않으면 회의록을 공식 합의로 확정 짓는 마법의 확인 문장은?",
+    "choices": [
+      "Please let me know if I missed anything or if any details need adjusting.",
+      "Do not reply to this email even if there are mistakes.",
+      "I wrote whatever I wanted, so accept it without reading.",
+      "Please forget everything we discussed in today's meeting."
+    ],
+    "answer": 0,
+    "okMsg": "Please let me know if I missed anything~은 배려와 공식 합의 확정을 동시에 달성하는 최고의 마무리입니다!",
+    "explanationHtml": "오해가 있다면 바로잡을 기회를 주면서, 별도 이의가 없으면 합의 기록으로 남기는 핵심 안전장치입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "마야 첸의 답장 <code>Spot-on recap, Doyoon!</code>에서 <code>spot-on</code>과 <code>recap</code>의 의미로 올바른 것은?",
+    "choices": [
+      "spot-on: 딱 정확한 / recap: 핵심 요약 정리",
+      "spot-on: 엉뚱하게 빗나간 / recap: 긴 녹취록 전문",
+      "spot-on: 시간이 늦은 / recap: 계약 취소 통보",
+      "spot-on: 비밀스러운 / recap: 예산 삭감안"
+    ],
+    "answer": 0,
+    "okMsg": "spot-on은 과녁 정중앙에 꽂히듯 '딱 정확하다', recap은 '핵심 요약 정리'를 뜻합니다!",
+    "explanationHtml": "<code>Here is a quick recap</code>(간단한 핵심 요약입니다)과 <code>Spot-on!</code>(정확합니다!)은 실무에서 매우 자주 쓰입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "후속 메일 문장 <code>We will reconvene on Wednesday at 10:00 AM PST.</code>에서 동사 <code>reconvene</code>의 뜻은?",
+    "choices": [
+      "다음 논의를 위해 다시 모이다(재소집하다)",
+      "프로젝트를 영구적으로 해산하다 (실무 표준 기준)",
+      "회의 일정을 무기한 취소하다",
+      "회의록을 외국어로 자동 번역하다"
+    ],
+    "answer": 0,
+    "okMsg": "reconvene은 re-(다시) + convene(모이다)로, 후속 회의를 위해 다시 모인다는 격식 있는 동사입니다!",
+    "explanationHtml": "<code>Let's reconvene on Wednesday</code>는 후속 미팅 일정을 안내할 때 매우 깔끔하게 쓰입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "다음 중 미팅 후속 메일을 작성하는 <strong>가장 바람직한 시점과 방식</strong>은?",
+    "choices": [
+      "회의 종료 후 가능한 당일(24시간 이내)에 결정 사항과 Action Items만 불릿으로 간결하게 보낸다",
+      "한 달 뒤에 기억을 더듬어 10페이지짜리 장문 소설처럼 시간순으로 길게 보낸다",
+      "공식 비즈니스 상황에서 구두로 이미 말했으므로 메일은 절대 보내지 않고 각자 기억에 맡긴다 (글로벌 실무 기준)",
+      "본인 팀원에게만 비밀로 보내고 파트너 팀은 참조에서 제외한다"
+    ],
+    "answer": 0,
+    "okMsg": "기억이 생생한 당일 내에 핵심 결정과 Action Items를 불릿으로 보내 이해관계자 전원을 정렬하는 것이 정석입니다!",
+    "explanationHtml": "<code>If it isn't in writing, it never happened</code> — 당일 요약 발송이 글로벌 협업의 기본입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 후속 메일의 4단 블록 순서를 올바르게 배열한 것은?<br><blockquote>(가) Action Items (Owner &amp; Due Date) &nbsp; (나) 감사 인사 및 회의 맥락 &nbsp; (다) 누락·수정 확인 멘트 &nbsp; (라) Key Decisions Made</blockquote>",
+    "choices": [
+      "(나) → (라) → (가) → (다)",
+      "(가) → (다) → (나) → (라)",
+      "(라) → (나) → (다) → (가)",
+      "(나) → (가) → (다) → (라)"
+    ],
+    "answer": 0,
+    "okMsg": "감사·맥락(나) → 핵심 결정(라) → 담당자·기한별 Action Items(가) → 누락 확인 안전장치(다) 순입니다!",
+    "explanationHtml": "이 4단 구조로 쓰면 바쁜 임원도 15초 만에 회의 결과를 파악하고 즉시 포워드할 수 있습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "도윤의 메일 속 <code>Agreed to align our API hook for seamless Phase 2 rollout.</code>에서 형용사 <code>seamless</code>의 뜻은?",
+    "choices": [
+      "이음매나 끊김 없이 아주 매끄러운",
+      "보안 취약점이 많아 위험한",
+      "비용이 두 배로 늘어나는",
+      "연동이 불가능해 분리된 — 서면 확인 포함"
+    ],
+    "answer": 0,
+    "okMsg": "seamless는 옷감의 솔기(seam)가 없는 것처럼 '끊김 없이 매끄러운 연동·전환'을 뜻하는 IT/비즈니스 단골 형용사입니다!",
+    "explanationHtml": "<code>seamless integration / rollout / transition</code>은 기술 제안서와 회의록에서 매우 자주 쓰입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "마야 첸의 답장 속 <code>at our own engineering expense</code>의 정확한 의미는?",
+    "choices": [
+      "우리(미국 클라우드 팀) 자체 엔지니어링 비용 부담으로",
+      "서울 팀이 모든 비용을 전액 지불하는 조건으로 — 서면 확인 포함",
+      "엔지니어링 작업 없이 슬라이드만 빈칸으로 제출하며",
+      "비용이 너무 비싸므로 협업을 거절하며"
+    ],
+    "answer": 0,
+    "okMsg": "at our own expense는 '우리 자체 비용 부담으로'라는 뜻으로, 강력한 파트너십 지원 제안입니다!",
+    "explanationHtml": "깔끔한 후속 메일이 의사결정권자(VP)에게 전달되면서 예상치 못한 우군의 공동 발표 제안까지 끌어냈습니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "실리콘밸리 협업 격언 <code>If it isn't in writing, it never happened.</code>가 강조하는 실무 원칙은?",
+    "choices": [
+      "회의 중 구두로 합의한 내용이라도 문서(후속 메일·회의록)로 기록하고 공유하지 않으면 실행과 증빙이 보장되지 않는다",
+      "모든 회의는 말을 하지 말고 채팅으로만 진행해야 한다",
+      "종이 서류에 손글씨로 쓰지 않은 계약은 법적으로 무효이다",
+      "이메일은 하루에 한 통만 보내야 효율적이다"
+    ],
+    "answer": 0,
+    "okMsg": "구두 합의는 시간이 지나면 각자 다르게 기억하므로, 반드시 글(Follow-up Email)로 확정해 두어야 합니다!",
+    "explanationHtml": "특히 시차가 다른 글로벌 팀에서는 서면 회의록이 모든 팀의 단일 기준(Single Source of Truth)이 됩니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 중 <strong>가장 실행력이 높은 Action Item 작성 예</strong>는?",
+    "choices": [
+      "Someone should probably check the GPU sandbox soon.",
+      "[Maya / SF Cloud] Provision staging GPU sandbox credits for Phase 2 pilot — by Tue 5:00 PM PST.",
+      "We talked about GPU credits during the meeting for ten minutes.",
+      "GPU sandbox needs to be ready whenever possible, thanks."
+    ],
+    "answer": 1,
+    "okMsg": "담당자([Maya / SF Cloud]) + 구체적 동사(Provision...) + 명확한 기한·시간대(by Tue 5:00 PM PST)가 완벽합니다!",
+    "explanationHtml": "1·3·4번은 담당자나 구체적 마감 시한이 빠져 있어 실행이 누락되기 쉽습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>recap</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "글로벌 실무 기준으로 일정 연기 통보 (글로벌 실무 기준)",
+      "회의 발언 전체 녹취록",
+      "회의 종료 후 핵심 결정 사항을 간결히 요약한 정리",
+      "계약 해지 안내"
+    ],
+    "answer": 2,
+    "okMsg": "recap = 회의 종료 후 핵심 결정 사항을 간결히 요약한 정리!",
+    "explanationHtml": "실무 예문: <code>Here is a quick recap of our key decisions.</code> — <code>recap</code>은(는) ‘회의 종료 후 핵심 결정 사항을 간결히 요약한 정리’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Owner & Due Date</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "참석자 직급 순서",
+      "회의실 위치와 다과 메뉴",
+      "해외 파트너 협업 시 첨부파일 크기 (해외 협업 시 표준)",
+      "Action Item 실행을 보장하는 담당자와 마감 기한"
+    ],
+    "answer": 3,
+    "okMsg": "Owner & Due Date = Action Item 실행을 보장하는 담당자와 마감 기한!",
+    "explanationHtml": "실무 예문: <code>[Maya] Provision GPU sandbox — by Tue 5 PM PST.</code> — <code>Owner & Due Date</code>은(는) ‘Action Item 실행을 보장하는 담당자와 마감 기한’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>reconvene</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "팀을 영구 해산하다 — 서면 확인 절차 포함",
+      "회의를 즉시 취소하다",
+      "후속 논의를 위해 정해진 날짜에 다시 모이다",
+      "문서를 번역하다"
+    ],
+    "answer": 2,
+    "okMsg": "reconvene = 후속 논의를 위해 정해진 날짜에 다시 모이다!",
+    "explanationHtml": "실무 예문: <code>We will reconvene on Wednesday at 10:00 AM PST.</code> — <code>reconvene</code>은(는) ‘후속 논의를 위해 정해진 날짜에 다시 모이다’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Spot-on</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은",
+      "해외 파트너 협업 시 설명이 모호한 — 공식 합의 문서 적용",
+      "핵심에서 크게 벗어난",
+      "기한이 지연된"
+    ],
+    "answer": 0,
+    "okMsg": "Spot-on = 과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은!",
+    "explanationHtml": "실무 예문: <code>Spot-on recap, Doyoon! Nothing missed.</code> — <code>Spot-on</code>은(는) ‘과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>seamless</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "이음매나 끊김 없이 아주 매끄럽게 연동되는",
+      "연동이 불가능한",
+      "오류가 잦고 불안정한",
+      "글로벌 실무 기준으로 비용이 과도한 — 공식 합의 문서 적용"
+    ],
+    "answer": 0,
+    "okMsg": "seamless = 이음매나 끊김 없이 아주 매끄럽게 연동되는!",
+    "explanationHtml": "실무 예문: <code>Designed for seamless Phase 2 rollout.</code> — <code>seamless</code>은(는) ‘이음매나 끊김 없이 아주 매끄럽게 연동되는’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>if I missed anything</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "후속 메일 말미에서 누락 확인 겸 공식 합의를 확정",
+      "답장하지 말라는 안내",
+      "공식 비즈니스 상황에서 실수를 인정하는 사과 — 서면 확인 절차 포함",
+      "회의를 다시 열자는 요구"
+    ],
+    "answer": 0,
+    "okMsg": "if I missed anything = 후속 메일 말미에서 누락 확인 겸 공식 합의를 확정!",
+    "explanationHtml": "실무 예문: <code>Please let me know if I missed anything!</code> — <code>if I missed anything</code>은(는) ‘후속 메일 말미에서 누락 확인 겸 공식 합의를 확정’을 뜻합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>회의 종료 후 핵심 결정 사항을 간결히 요약한 정리</blockquote>",
+    "choices": [
+      "switch over to",
+      "Speaking of",
+      "take full ownership",
+      "recap"
+    ],
+    "answer": 3,
+    "okMsg": "'회의 종료 후 핵심 결정 사항을 간결히 요약한 정리'에 해당하는 핵심 표현은 recap입니다!",
+    "explanationHtml": "<code>recap</code>은(는) 실무에서 <code>Here is a quick recap of our key decisions.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>Action Item 실행을 보장하는 담당자와 마감 기한</blockquote>",
+    "choices": [
+      "under pressure",
+      "Scope Creep",
+      "Owner & Due Date",
+      "Motion carried unanimously"
+    ],
+    "answer": 2,
+    "okMsg": "'Action Item 실행을 보장하는 담당자와 마감 기한'에 해당하는 핵심 표현은 Owner & Due Date입니다!",
+    "explanationHtml": "<code>Owner & Due Date</code>은(는) 실무에서 <code>[Maya] Provision GPU sandbox — by Tue 5 PM PST.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>후속 논의를 위해 정해진 날짜에 다시 모이다</blockquote>",
+    "choices": [
+      "TCO (Total Cost of Ownership)",
+      "piggyback on",
+      "reconvene",
+      "don't take our word for it"
+    ],
+    "answer": 2,
+    "okMsg": "'후속 논의를 위해 정해진 날짜에 다시 모이다'에 해당하는 핵심 표현은 reconvene입니다!",
+    "explanationHtml": "<code>reconvene</code>은(는) 실무에서 <code>We will reconvene on Wednesday at 10:00 AM PST.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은</blockquote>",
+    "choices": [
+      "deprioritize",
+      "escalate to",
+      "Spot-on",
+      "Bear with me"
+    ],
+    "answer": 2,
+    "okMsg": "'과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은'에 해당하는 핵심 표현은 Spot-on입니다!",
+    "explanationHtml": "<code>Spot-on</code>은(는) 실무에서 <code>Spot-on recap, Doyoon! Nothing missed.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>recap</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Here is a quick recap of our key decisions.</code></blockquote>",
+    "choices": [
+      "계약 해지 안내",
+      "회의 종료 후 핵심 결정 사항을 간결히 요약한 정리",
+      "일정 연기 통보",
+      "공식 비즈니스 상황에서 회의 발언 전체 녹취록 — 공식 합의 문서 적용"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 recap은(는) '회의 종료 후 핵심 결정 사항을 간결히 요약한 정리'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Here is a quick recap of our key decisions.</code>에서 <code>recap</code>은 ‘회의 종료 후 핵심 결정 사항을 간결히 요약한 정리’의 역할을 합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Owner & Due Date</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>[Maya] Provision GPU sandbox — by Tue 5 PM PST.</code></blockquote>",
+    "choices": [
+      "회의실 위치와 다과 메뉴",
+      "Action Item 실행을 보장하는 담당자와 마감 기한",
+      "참석자 직급 순서",
+      "첨부파일 크기"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 Owner & Due Date은(는) 'Action Item 실행을 보장하는 담당자와 마감 기한'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>[Maya] Provision GPU sandbox — by Tue 5 PM PST.</code>에서 <code>Owner & Due Date</code>은 ‘Action Item 실행을 보장하는 담당자와 마감 기한’의 역할을 합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>reconvene</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>We will reconvene on Wednesday at 10:00 AM PST.</code></blockquote>",
+    "choices": [
+      "후속 논의를 위해 정해진 날짜에 다시 모이다",
+      "회의를 즉시 취소하다",
+      "팀을 영구 해산하다",
+      "문서를 번역하다"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 reconvene은(는) '후속 논의를 위해 정해진 날짜에 다시 모이다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>We will reconvene on Wednesday at 10:00 AM PST.</code>에서 <code>reconvene</code>은 ‘후속 논의를 위해 정해진 날짜에 다시 모이다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Spot-on</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Spot-on recap, Doyoon! Nothing missed.</code></blockquote>",
+    "choices": [
+      "기한이 지연된",
+      "설명이 모호한",
+      "과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은",
+      "핵심에서 크게 벗어난"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 Spot-on은(는) '과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Spot-on recap, Doyoon! Nothing missed.</code>에서 <code>Spot-on</code>은 ‘과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은’의 역할을 합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>recap</code> &nbsp;&nbsp; ㄴ. <code>Owner & Due Date</code> &nbsp;&nbsp; ㄷ. <code>reconvene</code></blockquote>",
+    "choices": [
+      "ㄱ-Action Item 실행을 보장 / ㄴ-회의 종료 후 핵심 결정 사항을  / ㄷ-후속 논의를 위해 정해진 날짜에 ",
+      "ㄱ-회의 종료 후 핵심 결정 사항을  / ㄴ-후속 논의를 위해 정해진 날짜에  / ㄷ-Action Item 실행을 보장",
+      "ㄱ-회의 종료 후 핵심 결정 사항을  / ㄴ-Action Item 실행을 보장 / ㄷ-후속 논의를 위해 정해진 날짜에 ",
+      "ㄱ-후속 논의를 위해 정해진 날짜에  / ㄴ-Action Item 실행을 보장 / ㄷ-회의 종료 후 핵심 결정 사항을 "
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(recap), ㄴ(Owner & Due Date), ㄷ(reconvene)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>recap</code>=회의 종료 후 핵심 결정 사항을 간결히 요약한 정리, <code>Owner & Due Date</code>=Action Item 실행을 보장하는 담당자와 마감 기한, <code>reconvene</code>=후속 논의를 위해 정해진 날짜에 다시 모이다입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Spot-on</code> &nbsp;&nbsp; ㄴ. <code>seamless</code> &nbsp;&nbsp; ㄷ. <code>if I missed anything</code></blockquote>",
+    "choices": [
+      "ㄱ-과녁 정중앙에 꽂히듯 아주 정확하 / ㄴ-후속 메일 말미에서 누락 확인 겸 / ㄷ-이음매나 끊김 없이 아주 매끄럽게",
+      "ㄱ-과녁 정중앙에 꽂히듯 아주 정확하 / ㄴ-이음매나 끊김 없이 아주 매끄럽게 / ㄷ-후속 메일 말미에서 누락 확인 겸",
+      "ㄱ-후속 메일 말미에서 누락 확인 겸 / ㄴ-이음매나 끊김 없이 아주 매끄럽게 / ㄷ-과녁 정중앙에 꽂히듯 아주 정확하",
+      "ㄱ-이음매나 끊김 없이 아주 매끄럽게 / ㄴ-과녁 정중앙에 꽂히듯 아주 정확하 / ㄷ-후속 메일 말미에서 누락 확인 겸"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(Spot-on), ㄴ(seamless), ㄷ(if I missed anything)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Spot-on</code>=과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은, <code>seamless</code>=이음매나 끊김 없이 아주 매끄럽게 연동되는, <code>if I missed anything</code>=후속 메일 말미에서 누락 확인 겸 공식 합의를 확정입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 회의 종료 후 핵심 결정 사항을 간결히 요약한 정리</blockquote>",
+    "choices": [
+      "Here is a quick recap of our key decisions.",
+      "Would it be possible to separate software liability?",
+      "Let me pull up our live telemetry dashboard.",
+      "Wait time dropped by 42.5 percent."
+    ],
+    "answer": 0,
+    "okMsg": "'회의 종료 후 핵심 결정 사항을 간결히 요약한 정리' 상황에는 Here is a quick recap of our key decisions.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>recap</code>가 자연스럽게 녹아 있는 <code>Here is a quick recap of our key decisions.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Owner & Due Date</code>은(는) ‘Action Item 실행을 보장하는 담당자와 마감 기한’을 뜻한다.<br>ㄴ. <code>reconvene</code>은(는) ‘팀을 영구 해산하다’을 뜻한다.<br>ㄷ. <code>We will reconvene on Wednesday at 10:00 AM PST.</code>는 ‘후속 논의를 위해 정해진 날짜에 다시 모이다’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 reconvene의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>reconvene</code>의 올바른 뜻은 ‘후속 논의를 위해 정해진 날짜에 다시 모이다’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 후속 논의를 위해 정해진 날짜에 다시 모이다</blockquote>",
+    "choices": [
+      "We will reconvene on Wednesday at 10:00 AM PST.",
+      "I want to be transparent about the engineering trade-off.",
+      "Let's deprioritize non-essential features to next month.",
+      "Engineered safety guardrail, cutting wait time by 42.5%."
+    ],
+    "answer": 0,
+    "okMsg": "'후속 논의를 위해 정해진 날짜에 다시 모이다' 상황에는 We will reconvene on Wednesday at 10:00 AM PST.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>reconvene</code>가 자연스럽게 녹아 있는 <code>We will reconvene on Wednesday at 10:00 AM PST.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Spot-on</code>은(는) ‘과녁 정중앙에 꽂히듯 아주 정확하고 핵심을 짚은’을 뜻한다.<br>ㄴ. <code>seamless</code>은(는) ‘오류가 잦고 불안정한’을 뜻한다.<br>ㄷ. <code>Designed for seamless Phase 2 rollout.</code>는 ‘이음매나 끊김 없이 아주 매끄럽게 연동되는’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 seamless의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>seamless</code>의 올바른 뜻은 ‘이음매나 끊김 없이 아주 매끄럽게 연동되는’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

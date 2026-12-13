@@ -110,7 +110,19 @@ window.SITE_CONFIG = {
       shortCourse: "공학 영어(1부 26화)",
       title: "원문 없는 번역망",
       episodes: 26,
-      ready: true
+      ready: true,
+      relatedId: "eng2",
+      relatedLabel: "2부 비즈니스 영어 보기"
+    },
+    {
+      id: "eng2",
+      course: "비즈니스 영어 (2부)",
+      shortCourse: "비즈니스 영어(2부 26화)",
+      title: "시차 너머의 합의서",
+      episodes: 26,
+      ready: true,
+      relatedId: "eng1",
+      relatedLabel: "1부 공학 영어 보기"
     }
   ]
 };

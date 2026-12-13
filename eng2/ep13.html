@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제13화. 네 시간의 원인 보고서 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="13">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 런던: 위기와 협상 · EP.13</div>
+      <h1>제13화. 네 시간의 원인 보고서</h1>
+      <p class="ep-sub">Ch.13 · 장애 에스컬레이션과 상태 보고 · root cause · mitigation · workaround · post-mortem</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 열 시 사십 분, 런던 사우스워크 테스트베드 옆 작은 임시 회의실. 조금 전까지 팽팽하게 치솟았던 위기의 열기는 어느새 가라앉고, 창밖으로 내리는 조용한 빗소리와 키보드 타건음만이 방 안을 채웠다. 클레어가 준 마감 시각은 오후 두 시 삼십 분. 정확히 3시간 50분이 남아 있었다.</p>
+      <p>박지호는 멀티미터와 노트북을 나란히 연결해 두고, 부팅 직전 릴레이 캐비닛의 전압을 0.2초 만에 자동 감지하는 전압 핸드셰이크 모듈을 코딩하기 시작했다. “도윤아, 코드 구현이랑 24볼트·48볼트 교차 모의 검증까지 두 시간 반이면 끝나. 대신 내가 코딩하는 동안 너랑 채린이가 마커스 위원장님이랑 클레어한테 올릴 공식 인시던트 리포트 써 줄래?”</p>
+      <p>“당연하지.” 도윤이 블랙티를 한 모금 마시고 새 문서를 열었다. “채린아, 장애 보고서랑 에스컬레이션 보고에서 글로벌 팀이 제일 중요하게 보는 원칙이 뭐야?”</p>
+      <p>“딱 두 가지야.” 채린이 노트북 옆에 붉은 펜으로 두 단어를 적었다. “첫째, <strong>Blameless Post-Mortem</strong> — 즉 ‘사람을 비난하지 않는 사후 분석’. 누구의 실수였는지 이름을 적는 게 아니라, 어떤 시스템과 프로세스 구멍 때문에 사고가 통과했는지를 적어. 둘째, <strong>다섯 가지 필수 키워드</strong>를 한눈에 보이게 구조화하는 거야.”</p>
+      <p>채린이 다섯 개의 영문 키워드를 차례대로 짚어 주었다.</p>
+      <p>“① <strong>Impact &amp; Severity</strong> — 피해 범위와 심각도. 이번 건은 실제 도로가 아니라 테스트베드 내부에 국한됐고, 4분 만에 복구됐지? 이걸 <em>No live traffic impact; isolated to testbed (4-minute duration)</em>이라고 정확히 못 박아야 마커스 위원장님이 안심해.”</p>
+      <p>“② <strong>Root Cause</strong> — 근본 원인. 아까 전압 설정 파일이 24볼트 기본값으로 덮어씌워진 걸 사람 탓 없이 <em>Unvalidated regional voltage profile overwritten during merge</em>라고 객관적으로 쓰는 거구나.” 도윤이 고개를 끄덕이며 타이핑했다.</p>
+      <p>“③ <strong>Workaround vs. Permanent Fix</strong> — 이 두 단어 구분이 진짜 중요해!” 채린이 펜 끝으로 종이를 톡 두드렸다. “<strong>Workaround</strong>는 당장 급한 불을 끄는 ‘임시 우회 조치’야. 방금 지호가 펌웨어를 롤백하고 포트를 격리한 게 바로 <em>immediate containment / workaround</em>지. 반면에 지금 지호가 짜고 있는 자동 전압 핸드셰이크 부팅 게이트가 근본적인 <strong>Permanent Fix</strong>, 그리고 재발 위험을 낮추는 <strong>Mitigation</strong>이야.”</p>
+      <p>지호가 멀티미터 화면에서 눈을 떼지 않은 채 거들었다. “오, <em>workaround</em>랑 <em>mitigation</em>! 슬랙 장애 채널에서 맨날 보던 단어들이 이제 정확히 머리에 들어오네. 그럼 <em>ETA for fix</em>는 ‘영구 수정 완료 예정 시각’이겠네?”</p>
+      <p>“정확해!” 채린이 웃으며 다섯 번째 항목을 가리켰다. “그리고 만약 더 높은 직급이나 보안팀에 보고를 올려야 할 때는 <strong>Escalate to [대상]</strong>이라고 써. 반대로 모든 점검이 끝나고 정상 복귀가 확인됐을 때는 <strong>All clear / Resolved</strong>를 선언하는 거지.”</p>
+      <p>두 시간 반이 고요하고 밀도 높게 흘러갔다. 오후 한 시 십 분, 지호가 테스트 리그에서 24볼트 입력을 48볼트 프로파일에 강제로 물려 보았다. 이전 같았으면 차단기가 떨어졌을 상황—하지만 이번에는 제어기 화면에 <em>[SAFE ABORT: Voltage Mismatch 24V != 48V — Relay Arming Blocked]</em>라는 경고가 뜨며 하드웨어를 완벽하게 보호했다. 이어서 올바른 48볼트 프로파일을 넣자 0.18초 만에 초록색 정상 점등이 켜졌다.</p>
+      <p>“통과! 테스트 로그랑 오실로스코프 캡처까지 다 뽑았어.” 지호가 파일을 도윤에게 넘기며 안도의 숨을 내쉬었다. 바로 그 타이밍에 서울 본사 오태준 차장에게서 반가운 슬랙 알림이 울렸다. <em>@doyoon 히드로 세관 통관 완료 떴다! 예비 컨트롤러 랙 2대 방금 특송 트럭에 실려서 사우스워크 테스트베드로 출발했어. 오후 3시 반 도착 예정.</em></p>
+      <p>도윤은 지호의 검증 로그를 첨부하고, 마감 시각보다 15분 이른 오후 2시 15분에 클레어와 마커스 린에게 공식 인시던트 리포트를 발송했다.</p>
+      <p><em>Subject: [Horizon-Grid] Incident Post-Mortem &amp; Verified Fix — London Testbed Relay Lock (Resolved)</em></p>
+      <p><em>Dear Claire and Marcus,</em></p>
+      <p><em>Please find below our blameless post-mortem and verified mitigation for this morning's testbed fault.</em></p>
+      <p><em>- Severity &amp; Impact: P3 (Testbed-only). Zero impact on live municipal traffic; cleared in 4 minutes.</em><br><em>- Root Cause: A 24V regional default profile overwrote the 48V London config during an automated merge, and our boot sequence lacked a hardware voltage check.</em><br><em>- Immediate Workaround: Rolled back firmware and isolated the test port within 2 minutes.</em><br><em>- Permanent Fix &amp; Mitigation: Implemented a mandatory boot-time voltage-handshake gate (verified across 50 fault-injection runs; logs attached) plus CI config-schema enforcement.</em><br><em>- Status &amp; Next Step: All clear on our end. Backup racks have also cleared Heathrow customs (ETA 3:30 PM GMT). Ready to resume dual-rack integration tomorrow at 10:00 AM GMT upon your sign-off.</em></p>
+      <p><em>Best regards,</em><br><em>Doyoon Han</em></p>
+      <p>15분 뒤, 테스트베드 유리문이 열리며 클레어 헨더슨이 직접 걸어 들어왔다. 그녀의 손에는 도윤의 리포트가 출력되어 있었고, 표정은 아침의 얼음장 같던 긴장에서 벗어나 차분하고 단단한 신뢰로 돌아와 있었다.</p>
+      <p><em>“I just got off the phone with Marcus,”</em> 클레어가 출력물 상단에 ‘APPROVED TO RESUME’라고 직접 서명하며 말했다. <em>“He called this the cleanest blameless post-mortem he has seen from a vendor all year. You didn't hide the merge gap, you separated workaround from permanent fix, and you backed it up with 50 fault-injection logs. Integration pause is officially lifted.”</em></p>
+      <p>세 사람의 얼굴에 비로소 안도의 미소가 번졌다. 위기를 숨기지 않고 정면으로 책임지고, 네 시간 만에 투명한 보고서와 검증된 코드로 증명해 낸 결과였다.</p>
+      <p>하지만 클레어가 자리에서 돌아서기 직전, 살짝 난처한 표정으로 스마트폰 화면을 도윤에게 보여 주었다. “그런데 한 가지 예상 밖의 변수가 생겼어요. 방금 런던 시의회 디지털 인프라 부국장실에서 메일이 왔습니다. 내일 화요일 테스트를 통과하면 계약 조건에 <strong>실시간 보행자 CCTV 혼잡도 AI 분석 기능</strong>을 추가 비용 없이 이번 계약 범위에 포함해 줄 수 있냐고 물어보네요.”</p>
+      <p>지호가 눈을 동그랗게 떴다. “네?! 보행자 CCTV AI 분석이요? 그건 아예 별도 GPU 서버랑 6개월 개발이 필요한 완전히 다른 프로젝트잖아요! 그걸 공짜로 끼워 넣어 달라고요?”</p>
+      <p>채린이 한숨 대신 날카롭게 웃었다. “드디어 올 게 왔네. 글로벌 B2B 계약에서 제일 흔한 함정—<strong>Scope Creep</strong>, 즉 무리한 범위 추가 요구야. 도윤아, 이걸 무작정 ‘안 됩니다’로 자르면 부국장실 기분이 상하고, 그렇다고 덜컥 받으면 우리 팀이 적자 나고 망해. 내일 아침까지 품격 있게 거절하고 2단계 유료 옵션으로 돌리는 협상 답장부터 설계하자.”</p>
+
+      <details class="study-box">
+        <summary>📘 제13화 핵심 정리 노트 — 장애 에스컬레이션 &amp; 상태 보고 핵심 어휘</summary>
+        <div class="study-content">
+          <h4>1. 글로벌 장애 보고서(Incident Report) 5대 필수 항목</h4>
+          <ul>
+            <li><strong>① <code>Severity &amp; Impact</code> (심각도 &amp; 피해 범위)</strong>: <code>P1(치명)~P3(경미)</code>, <code>Zero impact on live traffic; isolated to testbed.</code></li>
+            <li><strong>② <code>Root Cause</code> (근본 원인)</strong>: 사람 비난 없이(<code>Blameless Post-Mortem</code>) 시스템·프로세스 원인만 객관적으로 서술</li>
+            <li><strong>③ <code>Workaround</code> (임시 우회 조치)</strong>: 당장 피해를 막는 응급 처치 (<code>Immediate containment / rollback</code>)</li>
+            <li><strong>④ <code>Permanent Fix &amp; Mitigation</code> (영구 수정 &amp; 재발 방지)</strong>: 근본 해결책 + 재발 위험을 낮추는 안전장치</li>
+            <li><strong>⑤ <code>Status &amp; ETA</code> (상태 &amp; 완료 예정)</strong>: <code>Investigating → Mitigated → All clear / Resolved</code></li>
+          </ul>
+          <h4>2. 에스컬레이션(Escalation) 실무 표현</h4>
+          <ul>
+            <li><code>We need to escalate this to the security team immediately.</code> (이 건을 보안팀에 즉시 상향 보고해야 합니다)</li>
+            <li><code>What is the current ETA for a permanent fix?</code> (영구 수정 완료 예정 시각은 언제인가요?)</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 4줄 장애 상태 보고서 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 결제 서버 지연 장애(P2)가 발생해 캐시 재시작으로 임시 우회(<code>workaround</code>)했고, 근본 원인(<code>root cause</code>)은 메모리 누수이며, 영구 패치 <code>ETA</code>는 오늘 오후 5시 KST임을 4줄로 보고해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Root Cause</code>, <code>Workaround</code>, <code>Permanent Fix</code>, <code>ETA</code> 4개 항목 명시</li>
+              <li>② 특정 개발자 이름 비난 금지(Blameless)</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 임시 우회 조치와 영구 수정이 명확히 분리되고 시간대가 표기되었으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>- Impact: P2 latency spike on checkout API (no data loss).
+- Root Cause: Memory leak in the session cache pool under peak load.
+- Workaround: Restarted cache nodes; latency is currently back to normal.
+- Permanent Fix &amp; ETA: Patching the pool cleanup logic (ETA: 5:00 PM KST today).</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제13화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.13 하",
+    "stemHtml": "장애 보고서에서 근본 해결책이 나오기 전까지 당장 급한 피해를 막기 위해 적용하는 <strong>‘임시 우회 조치’</strong>를 뜻하는 단어는?",
+    "choices": [
+      "workaround",
+      "root cause",
+      "sign-off",
+      "housekeeping"
+    ],
+    "answer": 0,
+    "okMsg": "workaround는 근본 수정(permanent fix) 전에 문제를 임시로 우회·봉쇄하는 응급 조치를 뜻합니다!",
+    "explanationHtml": "장애 보고서에서는 <code>Workaround</code>(임시 우회)와 <code>Permanent Fix</code>(영구 수정)를 명확히 구분해 적어야 합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "장애의 표면적 증상이 아니라 문제가 발생한 <strong>‘근본 원인’</strong>을 가리키는 표준 비즈니스·엔지니어링 용어는?",
+    "choices": [
+      "root cause",
+      "small talk",
+      "hard stop",
+      "ballpark"
+    ],
+    "answer": 0,
+    "okMsg": "root cause(근본 원인)를 밝히는 보고서를 Root Cause Analysis(RCA) 또는 Post-Mortem이라고 합니다!",
+    "explanationHtml": "<code>Root cause identified</code>는 장애의 근본 원인을 찾아냈다는 핵심 상태 표현입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "장애 대응에서 <strong>Blameless Post-Mortem</strong>의 핵심 원칙으로 올바른 것은?",
+    "choices": [
+      "실수한 개인을 찾아 공개적으로 문책하고 징계하는 데 집중한다",
+      "개인을 비난하지 않고 시스템·프로세스의 허점을 분석해 재발을 막는 데 집중한다",
+      "장애가 발생했다는 사실 자체를 고객사와 경영진에게 숨긴다",
+      "원인 분석을 생략하고 서버만 재부팅한 뒤 보고서를 쓰지 않는다 (글로벌 협업 원칙)"
+    ],
+    "answer": 1,
+    "okMsg": "Blameless Post-Mortem은 사람 탓 대신 시스템과 검증 프로세스의 빈틈을 고치는 글로벌 엔지니어링 문화입니다!",
+    "explanationHtml": "개인을 비난하면 구성원이 실수를 숨기게 되므로, 시스템적 재발 방지에 초점을 맞추는 것이 핵심입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "문제가 담당 팀 선에서 해결하기 어렵거나 심각도가 높아 <strong>상위 의사결정자·전문 팀으로 상향 보고하다</strong>를 뜻하는 동사는?",
+    "choices": [
+      "escalate",
+      "plateau",
+      "fluctuate",
+      "reschedule"
+    ],
+    "answer": 0,
+    "okMsg": "escalate to ~는 에스컬레이터처럼 문제를 상위 단계나 전문 팀으로 올려 대응을 요청한다는 뜻입니다!",
+    "explanationHtml": "<code>We need to escalate this issue to the security team.</code>처럼 사용합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "장애 조치가 모두 끝나고 정상 상태로 복귀했음을 알릴 때 쓰는 간결한 표현은?",
+    "choices": [
+      "All clear / Resolved",
+      "WIP / Pending",
+      "Behind schedule — 공식 합의 기준",
+      "Out of office"
+    ],
+    "answer": 0,
+    "okMsg": "All clear 또는 Resolved는 모든 위험이 해소되고 정상 복구되었음을 알리는 표준 표현입니다!",
+    "explanationHtml": "장애 상태 흐름은 보통 <code>Investigating → Identified → Mitigated → Resolved (All clear)</code>로 진행됩니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 중 장애 보고서 용어 <code>Mitigation</code>의 의미로 가장 알맞은 것은?",
+    "choices": [
+      "장애의 피해 영향이나 재발 위험을 완화·차단하기 위한 조치",
+      "장애로 인해 발생한 손해배상금을 고객사에게 청구하는 절차 (실무 표준 기준)",
+      "장애 대응 회의를 다음 달로 무기한 연기하는 결정",
+      "테스트베드 장비를 경쟁사 제품으로 교체하는 계약"
+    ],
+    "answer": 0,
+    "okMsg": "mitigation(완화·위험 저감 조치)은 현재 피해를 줄이거나 향후 재발 위험을 차단하는 대책을 뜻합니다!",
+    "explanationHtml": "<code>risk mitigation</code>, <code>verified mitigation</code>은 장애 보고서와 프로젝트 리스크 관리의 핵심 단어입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "클레어의 말 <code>Integration pause is officially lifted.</code>에서 동사 <code>lifted</code>의 문맥 의미는?",
+    "choices": [
+      "통합 작업 일시 중단 조치가 공식적으로 해제되었다",
+      "통합 작업 일시 중단 기간이 두 배로 연장되었다",
+      "하드웨어 랙을 크레인으로 들어 올려 철수했다",
+      "통합 테스트 결과가 불합격 처리되었다 (실무 표준 기준)"
+    ],
+    "answer": 0,
+    "okMsg": "lift a pause / lift a ban / lift a restriction은 중단·금지·제한 조치를 '공식 해제하다'라는 뜻입니다!",
+    "explanationHtml": "<code>The pause is lifted</code>는 보류 상태가 풀리고 작업을 재개할 수 있게 되었다는 표현입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 <설명>과 그에 해당하는 장애 보고서 항목을 올바르게 짝지은 것은?<br><blockquote>ㄱ. 펌웨어 롤백 및 포트 격리 &nbsp; ㄴ. 부팅 시 자동 전압 체크 게이트 추가 &nbsp; ㄷ. 테스트베드 한정 4분 지속, 실제 도로 피해 0건</blockquote>",
+    "choices": [
+      "ㄱ-Workaround / ㄴ-Permanent Fix / ㄷ-Severity & Impact",
+      "ㄱ-Root Cause / ㄴ-Workaround / ㄷ-Permanent Fix",
+      "ㄱ-Severity & Impact / ㄴ-Root Cause / ㄷ-Workaround",
+      "ㄱ-Permanent Fix / ㄴ-Severity & Impact / ㄷ-Root Cause"
+    ],
+    "answer": 0,
+    "okMsg": "임시 롤백(Workaround) · 근본 검증 게이트(Permanent Fix) · 피해 범위(Severity & Impact)!",
+    "explanationHtml": "이 세 항목을 분리해 보고하면 이해관계자가 현재 안전 여부와 재발 방지 수준을 즉시 신뢰할 수 있습니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "장애 원인 보고서에서 <strong>Blameless(비난 없는) 원칙</strong>을 가장 잘 지킨 Root Cause 문장은?",
+    "choices": [
+      "Junior developer Kim carelessly pushed the wrong Singapore file at midnight.",
+      "A 24V default profile overwrote the 48V config during merge, and our boot sequence lacked an automated voltage check.",
+      "The Seoul night team didn't pay attention and ruined our London demo.",
+      "Someone in engineering made a stupid typo in the configuration file."
+    ],
+    "answer": 1,
+    "okMsg": "사람의 실수나 이름을 비난하지 않고, 설정 덮어쓰기와 자동 검증 게이트 부재라는 시스템적 원인을 정확히 짚었습니다!",
+    "explanationHtml": "시스템적 구멍(<code>lacked an automated voltage check</code>)을 원인으로 적어야 구조적인 재발 방지책이 나옵니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "에피소드 마지막에 등장한 프로젝트 관리 용어 <strong>Scope Creep</strong>의 정확한 의미는?",
+    "choices": [
+      "계약된 초기 범위 밖의 추가 기능이나 요구사항이 비용·일정 조정 없이 슬금슬금 불어나는 현상",
+      "프로젝트 일정이 예상보다 너무 빨리 끝나 팀원들이 할 일이 없어지는 현상 — 서면 확인 포함",
+      "개발팀이 고객사 허락 없이 핵심 기능을 임의로 삭제해 버리는 현상",
+      "서버 트래픽이 밤사이 자동으로 0으로 떨어지는 현상"
+    ],
+    "answer": 0,
+    "okMsg": "Scope Creep은 원래 합의된 계약 범위(Scope) 밖의 요구가 공짜로 슬금슬금(Creep) 기어들어오는 현상입니다!",
+    "explanationHtml": "Scope Creep을 방치하면 일정 지연과 적자로 직결되므로, 정중한 거절과 별도 단계(Phase 2) 분리가 필수입니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>root cause</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "임시 응급 우회 조치",
+      "해외 파트너 협업 시 대략적 비용 추정치 (해외 협업 시 표준)",
+      "표면 증상이 아니라 장애가 발생한 근본 원인",
+      "최종 승인 서명"
+    ],
+    "answer": 2,
+    "okMsg": "root cause = 표면 증상이 아니라 장애가 발생한 근본 원인!",
+    "explanationHtml": "실무 예문: <code>Root cause: unvalidated 24V profile overwrote 48V.</code> — <code>root cause</code>은(는) ‘표면 증상이 아니라 장애가 발생한 근본 원인’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>workaround</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "해외 파트너 협업 시 근본 원인 분석 — 서면 확인 절차 포함",
+      "계약 해지 통보",
+      "영구적인 아키텍처 개선",
+      "근본 수정 전 급한 피해를 막는 임시 우회 조치"
+    ],
+    "answer": 3,
+    "okMsg": "workaround = 근본 수정 전 급한 피해를 막는 임시 우회 조치!",
+    "explanationHtml": "실무 예문: <code>Immediate workaround: rolled back and isolated port.</code> — <code>workaround</code>은(는) ‘근본 수정 전 급한 피해를 막는 임시 우회 조치’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>mitigation</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "장애를 악화시키는 요인",
+      "일정 연기 요청",
+      "해외 파트너 협업 시 위약금 청구 절차 (글로벌 실무 기준)",
+      "피해 영향이나 재발 위험을 완화·차단하는 조치"
+    ],
+    "answer": 3,
+    "okMsg": "mitigation = 피해 영향이나 재발 위험을 완화·차단하는 조치!",
+    "explanationHtml": "실무 예문: <code>Verified mitigation: boot-time voltage-handshake gate.</code> — <code>mitigation</code>은(는) ‘피해 영향이나 재발 위험을 완화·차단하는 조치’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Blameless Post-Mortem</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석",
+      "사전 견적서 검토",
+      "실수한 직원을 징계하는 청문회",
+      "공식 비즈니스 상황에서 장애를 은폐하는 내부 메모 — 공식 합의 문서 적용"
+    ],
+    "answer": 0,
+    "okMsg": "Blameless Post-Mortem = 개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석!",
+    "explanationHtml": "실무 예문: <code>He called this the cleanest blameless post-mortem.</code> — <code>Blameless Post-Mortem</code>은(는) ‘개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>escalate to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "공식 비즈니스 상황에서 회의를 취소하다 — 공식 합의 문서 적용",
+      "심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고",
+      "이슈를 낮은 순위로 미루다",
+      "장애를 정상 복구 선언하다"
+    ],
+    "answer": 1,
+    "okMsg": "escalate to = 심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고!",
+    "explanationHtml": "실무 예문: <code>We need to escalate this P1 outage to security.</code> — <code>escalate to</code>은(는) ‘심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>All clear / Resolved</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "장애 점검이 끝나고 정상 상태로 복귀했음을 선언",
+      "현재 원인 조사 중",
+      "해외 파트너 협업 시 추가 장애 발생 경보 (글로벌 실무 기준)",
+      "부재중 상태"
+    ],
+    "answer": 0,
+    "okMsg": "All clear / Resolved = 장애 점검이 끝나고 정상 상태로 복귀했음을 선언!",
+    "explanationHtml": "실무 예문: <code>Status: All clear on our end; ready to resume.</code> — <code>All clear / Resolved</code>은(는) ‘장애 점검이 끝나고 정상 상태로 복귀했음을 선언’을 뜻합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>표면 증상이 아니라 장애가 발생한 근본 원인</blockquote>",
+    "choices": [
+      "circle back to",
+      "root cause",
+      "a tiny tweak",
+      "false choice"
+    ],
+    "answer": 1,
+    "okMsg": "'표면 증상이 아니라 장애가 발생한 근본 원인'에 해당하는 핵심 표현은 root cause입니다!",
+    "explanationHtml": "<code>root cause</code>은(는) 실무에서 <code>Root cause: unvalidated 24V profile overwrote 48V.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>근본 수정 전 급한 피해를 막는 임시 우회 조치</blockquote>",
+    "choices": [
+      "workaround",
+      "ETA",
+      "take full ownership",
+      "FYI"
+    ],
+    "answer": 0,
+    "okMsg": "'근본 수정 전 급한 피해를 막는 임시 우회 조치'에 해당하는 핵심 표현은 workaround입니다!",
+    "explanationHtml": "<code>workaround</code>은(는) 실무에서 <code>Immediate workaround: rolled back and isolated port.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>피해 영향이나 재발 위험을 완화·차단하는 조치</blockquote>",
+    "choices": [
+      "operating at a Senior scope",
+      "when things went sideways",
+      "mitigation",
+      "Just to clarify"
+    ],
+    "answer": 2,
+    "okMsg": "'피해 영향이나 재발 위험을 완화·차단하는 조치'에 해당하는 핵심 표현은 mitigation입니다!",
+    "explanationHtml": "<code>mitigation</code>은(는) 실무에서 <code>Verified mitigation: boot-time voltage-handshake gate.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석</blockquote>",
+    "choices": [
+      "surge / spike",
+      "human-in-the-loop",
+      "critical path",
+      "Blameless Post-Mortem"
+    ],
+    "answer": 3,
+    "okMsg": "'개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석'에 해당하는 핵심 표현은 Blameless Post-Mortem입니다!",
+    "explanationHtml": "<code>Blameless Post-Mortem</code>은(는) 실무에서 <code>He called this the cleanest blameless post-mortem.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>root cause</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Root cause: unvalidated 24V profile overwrote 48V.</code></blockquote>",
+    "choices": [
+      "대략적 비용 추정치",
+      "최종 승인 서명",
+      "표면 증상이 아니라 장애가 발생한 근본 원인",
+      "임시 응급 우회 조치"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 root cause은(는) '표면 증상이 아니라 장애가 발생한 근본 원인'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Root cause: unvalidated 24V profile overwrote 48V.</code>에서 <code>root cause</code>은 ‘표면 증상이 아니라 장애가 발생한 근본 원인’의 역할을 합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>workaround</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Immediate workaround: rolled back and isolated port.</code></blockquote>",
+    "choices": [
+      "근본 원인 분석",
+      "근본 수정 전 급한 피해를 막는 임시 우회 조치",
+      "영구적인 아키텍처 개선",
+      "계약 해지 통보"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 workaround은(는) '근본 수정 전 급한 피해를 막는 임시 우회 조치'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Immediate workaround: rolled back and isolated port.</code>에서 <code>workaround</code>은 ‘근본 수정 전 급한 피해를 막는 임시 우회 조치’의 역할을 합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>mitigation</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Verified mitigation: boot-time voltage-handshake gate.</code></blockquote>",
+    "choices": [
+      "피해 영향이나 재발 위험을 완화·차단하는 조치",
+      "위약금 청구 절차",
+      "장애를 악화시키는 요인",
+      "일정 연기 요청"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 mitigation은(는) '피해 영향이나 재발 위험을 완화·차단하는 조치'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Verified mitigation: boot-time voltage-handshake gate.</code>에서 <code>mitigation</code>은 ‘피해 영향이나 재발 위험을 완화·차단하는 조치’의 역할을 합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Blameless Post-Mortem</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>He called this the cleanest blameless post-mortem.</code></blockquote>",
+    "choices": [
+      "장애를 은폐하는 내부 메모",
+      "사전 견적서 검토",
+      "실수한 직원을 징계하는 청문회",
+      "개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 Blameless Post-Mortem은(는) '개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>He called this the cleanest blameless post-mortem.</code>에서 <code>Blameless Post-Mortem</code>은 ‘개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석’의 역할을 합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>root cause</code> &nbsp;&nbsp; ㄴ. <code>workaround</code> &nbsp;&nbsp; ㄷ. <code>mitigation</code></blockquote>",
+    "choices": [
+      "ㄱ-표면 증상이 아니라 장애가 발생한 / ㄴ-피해 영향이나 재발 위험을 완화· / ㄷ-근본 수정 전 급한 피해를 막는 ",
+      "ㄱ-피해 영향이나 재발 위험을 완화· / ㄴ-근본 수정 전 급한 피해를 막는  / ㄷ-표면 증상이 아니라 장애가 발생한",
+      "ㄱ-근본 수정 전 급한 피해를 막는  / ㄴ-표면 증상이 아니라 장애가 발생한 / ㄷ-피해 영향이나 재발 위험을 완화·",
+      "ㄱ-표면 증상이 아니라 장애가 발생한 / ㄴ-근본 수정 전 급한 피해를 막는  / ㄷ-피해 영향이나 재발 위험을 완화·"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(root cause), ㄴ(workaround), ㄷ(mitigation)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>root cause</code>=표면 증상이 아니라 장애가 발생한 근본 원인, <code>workaround</code>=근본 수정 전 급한 피해를 막는 임시 우회 조치, <code>mitigation</code>=피해 영향이나 재발 위험을 완화·차단하는 조치입니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>Blameless Post-Mortem</code> &nbsp;&nbsp; ㄴ. <code>escalate to</code> &nbsp;&nbsp; ㄷ. <code>All clear / Resolved</code></blockquote>",
+    "choices": [
+      "ㄱ-심각도가 높거나 해결이 어려워 상 / ㄴ-개인 비난 없이 시스템·프로세스  / ㄷ-장애 점검이 끝나고 정상 상태로 ",
+      "ㄱ-개인 비난 없이 시스템·프로세스  / ㄴ-장애 점검이 끝나고 정상 상태로  / ㄷ-심각도가 높거나 해결이 어려워 상",
+      "ㄱ-장애 점검이 끝나고 정상 상태로  / ㄴ-심각도가 높거나 해결이 어려워 상 / ㄷ-개인 비난 없이 시스템·프로세스 ",
+      "ㄱ-개인 비난 없이 시스템·프로세스  / ㄴ-심각도가 높거나 해결이 어려워 상 / ㄷ-장애 점검이 끝나고 정상 상태로 "
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(Blameless Post-Mortem), ㄴ(escalate to), ㄷ(All clear / Resolved)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>Blameless Post-Mortem</code>=개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석, <code>escalate to</code>=심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고, <code>All clear / Resolved</code>=장애 점검이 끝나고 정상 상태로 복귀했음을 선언입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 표면 증상이 아니라 장애가 발생한 근본 원인</blockquote>",
+    "choices": [
+      "Wait time dropped by 42.5 percent.",
+      "I want to share verified lab data rather than guessing.",
+      "Root cause: unvalidated 24V profile overwrote 48V.",
+      "I wanted to check in on something I've noticed."
+    ],
+    "answer": 2,
+    "okMsg": "'표면 증상이 아니라 장애가 발생한 근본 원인' 상황에는 Root cause: unvalidated 24V profile overwrote 48V.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>root cause</code>가 자연스럽게 녹아 있는 <code>Root cause: unvalidated 24V profile overwrote 48V.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>workaround</code>은(는) ‘근본 수정 전 급한 피해를 막는 임시 우회 조치’을 뜻한다.<br>ㄴ. <code>mitigation</code>은(는) ‘장애를 악화시키는 요인’을 뜻한다.<br>ㄷ. <code>Verified mitigation: boot-time voltage-handshake gate.</code>는 ‘피해 영향이나 재발 위험을 완화·차단하는 조치’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 mitigation의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>mitigation</code>의 올바른 뜻은 ‘피해 영향이나 재발 위험을 완화·차단하는 조치’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 피해 영향이나 재발 위험을 완화·차단하는 조치</blockquote>",
+    "choices": [
+      "Just to clarify, our scope covers the software layer only.",
+      "Verified mitigation: boot-time voltage-handshake gate.",
+      "Could we align on the audit scope before Wednesday?",
+      "Thank you for the clear line-by-line breakdown."
+    ],
+    "answer": 1,
+    "okMsg": "'피해 영향이나 재발 위험을 완화·차단하는 조치' 상황에는 Verified mitigation: boot-time voltage-handshake gate.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>mitigation</code>가 자연스럽게 녹아 있는 <code>Verified mitigation: boot-time voltage-handshake gate.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Blameless Post-Mortem</code>은(는) ‘개인 비난 없이 시스템·프로세스 개선에 집중하는 사후 분석’을 뜻한다.<br>ㄴ. <code>escalate to</code>은(는) ‘이슈를 낮은 순위로 미루다’을 뜻한다.<br>ㄷ. <code>We need to escalate this P1 outage to security.</code>는 ‘심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 escalate to의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>escalate to</code>의 올바른 뜻은 ‘심각도가 높거나 해결이 어려워 상위·전문 팀에 상향 보고’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

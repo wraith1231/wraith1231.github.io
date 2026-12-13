@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제14화. 품격 있게 ‘아니오’라고 말하는 법 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="14">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 런던: 위기와 협상 · EP.14</div>
+      <h1>제14화. 품격 있게 ‘아니오’라고 말하는 법</h1>
+      <p class="ep-sub">Ch.14 · 무리한 요구(Scope Creep) 거절하기 · out of scope · trade-off · phase 2 · pushback</p>
+    </div>
+
+    <article class="story-card">
+      <p>화요일 오전 열 시 삼십 분, 런던 사우스워크 테스트베드. 히드로 세관을 통과해 어제 오후 도착한 예비 컨트롤러 랙 두 대가 48볼트 런던 레거시 제어반에 나란히 연결되어 있었다. 부팅 직전 전압 핸드셰이크 게이트가 0.16초 만에 녹색 신호를 띄웠고, 이어진 이중화 절체 테스트 역시 36.8밀리초로 완벽하게 통과했다.</p>
+      <p>런던 시 안전 감독관이 서류에 최종 통과 도장을 찍자, 클레어 헨더슨이 가죽 메모장에 체크 표시를 크게 그리며 짧게 고개를 끄덕였다. “어제 4시간 만에 완벽하게 반등했군요. 이걸로 런던 하드웨어 통합 관문은 통과입니다.”</p>
+      <p>하지만 숨 돌릴 틈도 없이, 회의실 유리문 너머로 은발의 신사 한 명이 서류 가방을 들고 걸어 들어왔다. 런던 시의회 디지털 인프라 부국장 리처드 그레이엄이었다. 어제 클레어에게 ‘실시간 보행자 CCTV 혼잡도 AI 분석 기능을 무료로 끼워 넣어 달라’는 메일을 보낸 당사자였다.</p>
+      <p>짧은 악수가 끝나자마자, 그레이엄 부국장은 환한 미소로 테이블에 앉아 본론을 꺼냈다. <em>“Splendid test run, team! Honestly, seeing how fast your edge box responds gave our council committee an exciting idea. Since you're already installing controllers at 120 intersections, could you also bundle real-time pedestrian CCTV crowd analytics into the Phase 1 deliverable at the current contract price? It would make our press release truly shine.”</em></p>
+      <p>옆에 앉은 박지호의 입술이 살짝 떨렸다. 120개 교차로에 실시간 영상 추론용 GPU 모듈과 보행자 비전 AI 파이프라인을 얹는 건, 원가만 250만 달러가 더 들고 개발 기간도 최소 넉 달이 늘어나는 초대형 별도 사업이었다. 게다가 공짜로 1단계에 끼워 달라는 건, 받아들이는 순간 프로젝트 전체가 적자와 일정 붕괴로 가라앉는 독배였다.</p>
+      <p>하지만 상대는 최종 계약에 강한 발언권을 가진 런던 시의회 부국장이었다. 여기서 <em>No, that's impossible!</em>이라고 딱 잘라 말하면 분위기가 얼어붙고, 반대로 <em>We'll try our best...</em>라고 애매하게 얼버무리면 나중에 계약서에 슬쩍 묶여 버린다.</p>
+      <p>도윤은 눈빛으로 서채린과 짧게 호흡을 맞췄다. 어젯밤 호텔 방에서 두 사람이 연습해 둔 <strong>품격 있는 거절(Diplomatic Pushback) 3단 공식 — 비전 공감 → 경계선과 트레이드오프(Trade-off) 명시 → 2단계(Phase 2) 및 대안 제시</strong>를 꺼내 들 순간이었다.</p>
+      <p>도윤이 먼저 그레이엄 부국장의 아이디어 자체를 진심으로 존중하며 입을 열었다.</p>
+      <p><em>“Thank you, Deputy Director Graham—and I love that vision. Real-time pedestrian analytics would definitely add huge safety value for central London.”</em></p>
+      <p>그레이엄 부국장의 표정이 밝아졌다. 바로 그 순간, 도윤은 단호하지만 차분한 어조로 2단계—<strong>범위 경계(Out of Scope)와 트레이드오프(Trade-off)</strong>를 정확히 꺼내 놓았다.</p>
+      <p><em>“That said, I want to be completely transparent about the engineering trade-off. Real-time video AI is currently out of scope for Phase 1—it requires dedicated GPU hardware and separate privacy compliance, which would push back our core traffic launch by at least four months and add significant hardware cost. Protecting your Q3 traffic go-live date is our top priority, and I don't think either of us wants to put that milestone at risk.”</em></p>
+      <p><em>out of scope</em> — ‘현재 계약 범위 밖입니다.’ 그리고 <em>engineering trade-off</em> — ‘이걸 넣으면 Q3 핵심 개통 일정이 4개월 밀리는 맞교환이 발생합니다.’ 단순히 “싫습니다, 비쌉니다”가 아니라, <strong>상대방이 가장 중요하게 여기는 목표인 3분기 정시 개통을 지키기 위해 거절한다</strong>는 프레임이었다. 박지호도 테이블 아래로 조용히 주먹을 쥐며 고개를 끄덕였다. 감정을 뺀 숫자와 일정의 논리 앞에서, 누구도 그 거절을 억지라고 부를 수 없었다.</p>
+      <p>그레이엄 부국장이 잠시 턱을 문지르며 고개를 끄덕였다. “음… 3분기 핵심 교통 관제 개통이 4개월 밀리는 건 의회 일정상 절대 안 되지. 그건 맞네.”</p>
+      <p>바로 그 틈에 서채린이 3단계—<strong>‘안 되는 것’ 대신 ‘지금 당장 해 줄 수 있는 것(What we CAN do)’과 2단계(Phase 2) 분리 제안</strong>으로 쐐기를 박았다.</p>
+      <p><em>“So here is what we CAN do right now at zero extra cost: we will build a clean, documented API hook into our Phase 1 edge controllers so they are 'CCTV-ready' from day one. Then, once core traffic control goes live in Q3, we can scope pedestrian analytics cleanly as a dedicated Phase 2 add-on—giving you a second headline launch without risking Phase 1.”</em></p>
+      <p><em>What we CAN do right now</em> — 거절의 끝을 ‘못 한다’가 아니라 ‘우리가 지금 해 줄 수 있는 대안’으로 닫는 세일즈·협상의 마법이었다. 클레어가 옆에서 만년필로 메모장을 두드리며 <em>“As London PM, I strongly second that. Separating Phase 1 and Phase 2 keeps our safety audit clean and protects Q3 go-live.”</em>라고 힘을 실어 주었다.</p>
+      <p>그레이엄 부국장이 시원하게 웃으며 서류 가방을 닫았다. <em>“Fair pushback, Doyoon and Chaerin—I appreciate a partner who tells me the real trade-offs instead of over-promising and missing Q3. An API hook in Phase 1 and a clean Phase 2 add-on actually gives the Mayor two press announcements instead of one!”</em></p>
+      <p>부국장이 자리에서 일어나며 채린을 바라보았다. <em>“Before you fly to San Francisco for the final consortium board, could you send over a ballpark cost breakdown—both for the revised Section 4 core contract and for the optional Phase 2 module? Let's talk numbers tomorrow afternoon.”</em></p>
+      <p><em>ballpark cost breakdown</em> — 대략적인 비용 세부 내역! 무리한 무료 추가 요구를 품격 있게 거절했을 뿐인데, 오히려 2단계 유료 추가 계약의 문까지 열려 버렸다.</p>
+      <p>부국장이 나가자 지호가 두 주먹을 불끈 쥐었다. “와… 나 방금 소름 돋았어. 공짜 요구를 딱 거절했는데 상대방이 오히려 ‘정직한 파트너’라고 칭찬하면서 2단계 견적서까지 달래! <em>Fair pushback</em>이라는 말이 이렇게 기분 좋은 거였구나.”</p>
+      <p>“자, 기뻐할 시간은 딱 10분!” 채린이 노트북을 펼치며 엑셀 견적 시트를 띄웠다. “내일 오후는 진짜 <strong>예산·견적 협상</strong>이야. 런던 재무팀은 분명히 단가를 10퍼센트 깎자고 나올 텐데, 무조건 깎아 주지 않고 조건부 양보로 방어하는 영어부터 오늘 밤 완벽하게 짜 두자.”</p>
+
+      <details class="study-box">
+        <summary>📘 제14화 핵심 정리 노트 — 무리한 요구(Scope Creep) 거절 3단 공식</summary>
+        <div class="study-content">
+          <h4>1. 관계를 지키며 거절하는 Diplomatic Pushback 3단계</h4>
+          <ul>
+            <li><strong>① 1단계 · 의도/비전 공감 (Appreciate)</strong>:
+              <ul>
+                <li><code>I love that vision—it would add huge value.</code> (좋은 방향이고 큰 가치가 있습니다)</li>
+              </ul>
+            </li>
+            <li><strong>② 2단계 · 범위 경계 &amp; 트레이드오프 명시 (Out of Scope &amp; Trade-off)</strong>:
+              <ul>
+                <li><code>That feature is currently out of scope for Phase 1.</code> (그 기능은 현재 1단계 계약 범위 밖입니다)</li>
+                <li><code>I want to be transparent about the trade-off: adding it now would push back our launch by 4 months.</code> (트레이드오프를 투명하게 말씀드리면, 지금 넣으면 출시가 4개월 밀립니다)</li>
+              </ul>
+            </li>
+            <li><strong>③ 3단계 · 지금 가능한 대안 &amp; 2단계 분리 (What we CAN do / Phase 2)</strong>:
+              <ul>
+                <li><code>Here is what we CAN do right now at zero extra cost: ...</code> (지금 추가 비용 없이 해 드릴 수 있는 건 ~입니다)</li>
+                <li><code>We can scope that cleanly as a dedicated Phase 2 add-on.</code> (2단계 별도 추가 옵션으로 깔끔하게 구성할 수 있습니다)</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 실무 핵심 어휘</h4>
+          <ul>
+            <li><strong><code>pushback</code></strong>: 무리한 요구에 대한 정당한 이의 제기·거절 (<code>Fair pushback!</code> = 타당한 지적이네요)</li>
+            <li><strong><code>trade-off</code></strong>: 하나를 얻기 위해 다른 하나(일정·비용·품질)를 포기해야 하는 맞교환 관계</li>
+            <li><strong><code>over-promise</code></strong>: 감당 못 할 약속을 과장해서 남발하다</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — Scope Creep 거절하고 Phase 2로 돌리기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 클라이언트가 출시 1주일 전에 “다크 모드랑 다국어 번역도 무료로 같이 넣어 달라”고 요청했습니다. ① 좋은 아이디어 공감 → ② <code>out of scope</code> 및 출시 지연 <code>trade-off</code> 설명 → ③ <code>Phase 2</code> 분리를 3문장으로 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>out of scope</code> 포함</li>
+              <li>② <code>trade-off</code>와 일정 영향 명시</li>
+              <li>③ <code>What we can do</code> 또는 <code>Phase 2</code> 대안 제시</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>No / Impossible / Too expensive</code> 같은 거친 표현 없이 명확히 거절했으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>I love the idea of dark mode and multi-language support—users will really appreciate both.
+That said, those features are currently out of scope for Phase 1, and the trade-off would be pushing back next week's launch by three weeks.
+What we can do right now is protect next week's launch and scope both features cleanly as a dedicated Phase 2 release.</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제14화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.14 하",
+    "stemHtml": "클라이언트가 계약에 없는 추가 기능을 요구할 때 <strong>“그 기능은 현재 1단계 계약 범위 밖입니다”</strong>를 뜻하는 표준 비즈니스 표현은?",
+    "choices": [
+      "That feature is currently out of scope for Phase 1.",
+      "That feature is currently out of office for Phase 1.",
+      "That feature is currently on track for Phase 1.",
+      "That feature is currently loud and clear for Phase 1."
+    ],
+    "answer": 0,
+    "okMsg": "out of scope는 합의된 프로젝트 범위(Scope) 밖의 요구임을 명확히 선 긋는 핵심 표현입니다!",
+    "explanationHtml": "반대말은 <code>in scope</code>(계약 범위 내)이며, 범위 외 요청은 <code>out of scope</code>로 분명히 구분해야 합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "하나의 요구를 수용하면 일정 지연이나 비용 증가 같은 다른 가치를 포기해야 하는 <strong>‘맞교환 관계’</strong>를 뜻하는 비즈니스 용어는?",
+    "choices": [
+      "trade-off",
+      "sign-off",
+      "kick-off",
+      "wrap-up"
+    ],
+    "answer": 0,
+    "okMsg": "trade-off는 기능·일정·비용 사이의 현실적 맞교환 관계를 설명할 때 쓰는 필수 어휘입니다!",
+    "explanationHtml": "단순 거절 대신 <code>the engineering trade-off</code>를 설명하면 상대가 합리적으로 납득하게 됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "무리한 요구나 비현실적인 일정에 대해 실무자가 건네는 <strong>정당한 이의 제기·거절</strong>을 뜻하는 명사는?",
+    "choices": [
+      "pushback",
+      "piggyback",
+      "rollback",
+      "callback"
+    ],
+    "answer": 0,
+    "okMsg": "pushback은 부당한 요구에 대한 합리적 저항/거절을 뜻하며, Fair pushback은 '타당한 지적이네요'라는 칭찬입니다!",
+    "explanationHtml": "<code>push back on a request</code>(요구에 정중히 선을 긋다)에서 나온 명사가 <code>pushback</code>입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "거절할 때 ‘안 된다’로 끝내지 않고 대안을 제시하는 <strong>“지금 당장 추가 비용 없이 해 드릴 수 있는 것은 ~입니다”</strong> 표현은?",
+    "choices": [
+      "Here is what we CAN do right now at zero extra cost: ...",
+      "Here is what we NEVER do for any client: ...",
+      "Here is why your idea is completely wrong: ... — 공식 합의 기준",
+      "Here is why we quit the contract today: ..."
+    ],
+    "answer": 0,
+    "okMsg": "안 되는 것(can't) 대신 지금 해 줄 수 있는 대안(what we CAN do)으로 닫으면 협상 분위기가 완전히 달라집니다!",
+    "explanationHtml": "거절 후 <code>What we CAN do is ...</code> + <code>Phase 2 add-on</code>으로 전환하는 것이 최고의 비즈니스 화법입니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "그레이엄 부국장이 마지막에 말한 <code>over-promising and missing Q3</code>에서 <code>over-promise</code>의 뜻은?",
+    "choices": [
+      "감당하기 어려운 약속을 무리하게 과장해서 남발하다",
+      "약속한 기능보다 두 배 더 일찍 완료해 납품하다",
+      "계약서 서명 전에 약속을 모두 취소하다 — 서면 확인 포함",
+      "예산을 절약해 고객사에게 환불해 주다"
+    ],
+    "answer": 0,
+    "okMsg": "over-promise(과장 약속하다) — 비즈니스 격언 'Under-promise and over-deliver'와 함께 꼭 알아둘 표현입니다!",
+    "explanationHtml": "감당 못 할 요구를 덜컥 받았다가 마감을 놓치는(<code>over-promise and under-deliver</code>) 것이 최악의 실수입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "무리한 Scope Creep 요구를 거절할 때 <strong>가장 효과적인 3단 공식</strong>의 올바른 순서는?",
+    "choices": [
+      "비전·의도 공감 → 범위 경계(out of scope) 및 트레이드오프 설명 → 지금 가능한 대안 및 Phase 2 분리 제안",
+      "즉시 No 선언 → 가격 2배 인상 통보 → 회의 종료",
+      "일단 무료 수락 → 마감 직전 지연 통보 → 사과 메일 발송",
+      "상대 아이디어 비판 → 경쟁사 험담 → 침묵 유지"
+    ],
+    "answer": 0,
+    "okMsg": "공감(Appreciate) → 경계·트레이드오프(Out of scope & Trade-off) → 대안·2단계 분리(Phase 2)가 황금 공식입니다!",
+    "explanationHtml": "상대의 목표(예: Q3 개통 일정 보호)를 기준으로 트레이드오프를 설명하면 거절이 오히려 신뢰를 높입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "클레어의 발언 <code>As London PM, I strongly second that.</code>에서 동사 <code>second</code>의 회의 문맥 의미는?",
+    "choices": [
+      "방금 나온 제안에 전적으로 동의하고 지지한다",
+      "그 제안을 두 번째 우선순위로 뒤로 미룬다",
+      "회의를 2초 뒤에 즉시 종료하자고 요청한다",
+      "방금 제안과 정반대되는 두 번째 안을 낸다 (글로벌 협업 원칙)"
+    ],
+    "answer": 0,
+    "okMsg": "I second that!은 회의에서 앞사람의 제안에 '저도 적극 찬성·지지합니다!'라고 동의하는 격식 있는 표현입니다!",
+    "explanationHtml": "의회·이사회 회의에서 동의안을 지지할 때 쓰는 <code>second a motion</code>에서 유래한 실무 표현입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "그레이엄 부국장의 요청 <code>could you send over a ballpark cost breakdown?</code>에서 <code>ballpark</code>의 의미는?",
+    "choices": [
+      "정밀 최종 감사 전의 '대략적인(개략적 추정치)'",
+      "야구장 건설에만 적용되는 특수 할인율 — 서면 확인 포함",
+      "단 1센트도 오차가 없는 법적 확정 금액",
+      "예산을 전혀 쓰지 않는 무료 봉사 견적"
+    ],
+    "answer": 0,
+    "okMsg": "ballpark figure / ballpark estimate는 '대략적인 어림 추정치'를 뜻하는 비즈니스 협상 필수 단어입니다!",
+    "explanationHtml": "<code>cost breakdown</code>(비용 세부 내역)과 결합해 대략적인 항목별 견적을 요청할 때 자주 씁니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "도윤이 무료 추가 요구를 거절하면서 <code>Protecting your Q3 go-live date is our top priority</code>라고 강조한 협상 전략의 핵심은?",
+    "choices": [
+      "거절의 이유를 '우리 팀이 힘들어서'가 아니라 '고객사가 가장 중시하는 목표(Q3 정시 개통)를 지키기 위함'으로 프레이밍했다",
+      "고객사가 3분기 일정을 신경 쓰지 않는다는 점을 이용해 압박했다",
+      "기술적으로 불가능한 기능이라고 거짓말을 해서 요구를 막았다",
+      "비용을 깎아 주는 대신 품질 테스트를 생략하자고 유도했다"
+    ],
+    "answer": 0,
+    "okMsg": "거절의 근거를 '내 편의'가 아니라 '상대의 핵심 이익 보호'에 두면, 상대방이 거부감 없이 수긍하게 됩니다!",
+    "explanationHtml": "고객사 중심의 트레이드오프 설명은 거절을 대립이 아닌 파트너십 조언으로 전환합니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 중 <strong>Scope Creep 거절 + 대안 제시</strong>로서 비즈니스 품격이 가장 뛰어난 문장은?",
+    "choices": [
+      "No, video AI is way too expensive and we don't do free work for anyone.",
+      "Sure, we will try our best to add video AI for free before Q3 somehow.",
+      "Video AI is a great idea, though it's out of scope for Phase 1 and would risk Q3 go-live. What we can do now is include an API hook at no extra cost and scope video AI cleanly as Phase 2.",
+      "We can't do video AI because our engineers are too tired after the Singapore trip."
+    ],
+    "answer": 2,
+    "okMsg": "공감 + out of scope + Q3 리스크(trade-off) + 지금 가능한 대안(API hook) + Phase 2 분리까지 완벽합니다!",
+    "explanationHtml": "1·4번은 감정적·비전문적이며, 2번은 무리한 과장 약속(<code>over-promise</code>)으로 프로젝트를 위험에 빠뜨립니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>out of scope</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "합의된 현재 계약·프로젝트 범위 밖의 요구",
+      "이미 완료된 작업",
+      "공식 비즈니스 상황에서 부재중 상태 — 공식 합의 문서 적용",
+      "계약에 기본 포함된 항목"
+    ],
+    "answer": 0,
+    "okMsg": "out of scope = 합의된 현재 계약·프로젝트 범위 밖의 요구!",
+    "explanationHtml": "실무 예문: <code>Real-time video AI is currently out of scope for Phase 1.</code> — <code>out of scope</code>은(는) ‘합의된 현재 계약·프로젝트 범위 밖의 요구’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>trade-off</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "조건 없는 무료 혜택",
+      "쌍방 최종 서명",
+      "하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환",
+      "공식 비즈니스 상황에서 회의 종료 인사 — 공식 합의 문서 적용"
+    ],
+    "answer": 2,
+    "okMsg": "trade-off = 하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환!",
+    "explanationHtml": "실무 예문: <code>I want to be transparent about the engineering trade-off.</code> — <code>trade-off</code>은(는) ‘하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>pushback</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "일방적 책임 전가",
+      "회의 발언 보류",
+      "해외 파트너 협업 시 무조건적인 수락 — 서면 확인 절차 포함",
+      "무리한 요구에 대한 합리적 이의 제기·정중한 거절"
+    ],
+    "answer": 3,
+    "okMsg": "pushback = 무리한 요구에 대한 합리적 이의 제기·정중한 거절!",
+    "explanationHtml": "실무 예문: <code>Fair pushback—I appreciate knowing the real trade-offs.</code> — <code>pushback</code>은(는) ‘무리한 요구에 대한 합리적 이의 제기·정중한 거절’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>What we CAN do</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기",
+      "가격을 두 배로 올리는 통보",
+      "공식 비즈니스 상황에서 협상을 전면 중단하는 선언 — 공식 합의 문서 적용",
+      "상대 아이디어를 비판하는 말"
+    ],
+    "answer": 0,
+    "okMsg": "What we CAN do = 거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기!",
+    "explanationHtml": "실무 예문: <code>Here is what we CAN do right now at zero extra cost.</code> — <code>What we CAN do</code>은(는) ‘거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Scope Creep</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "예산이 남는 현상",
+      "일정이 앞당겨지는 현상",
+      "비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상",
+      "공식 비즈니스 상황에서 팀원이 늘어나는 현상 — 서면 확인 절차 포함"
+    ],
+    "answer": 2,
+    "okMsg": "Scope Creep = 비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상!",
+    "explanationHtml": "실무 예문: <code>Managing scope creep protects our Q3 launch.</code> — <code>Scope Creep</code>은(는) ‘비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>over-promise</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "감당하기 어려운 약속을 무리하게 과장해서 남발하다",
+      "계약을 서면으로 확정하다",
+      "글로벌 실무 기준으로 약속보다 더 일찍 납품하다 (글로벌 실무 기준)",
+      "리스크를 사전에 알리다"
+    ],
+    "answer": 0,
+    "okMsg": "over-promise = 감당하기 어려운 약속을 무리하게 과장해서 남발하다!",
+    "explanationHtml": "실무 예문: <code>Better to be honest than over-promise and miss Q3.</code> — <code>over-promise</code>은(는) ‘감당하기 어려운 약속을 무리하게 과장해서 남발하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>합의된 현재 계약·프로젝트 범위 밖의 요구</blockquote>",
+    "choices": [
+      "out of scope",
+      "kick off",
+      "line-by-line breakdown",
+      "on your end"
+    ],
+    "answer": 0,
+    "okMsg": "'합의된 현재 계약·프로젝트 범위 밖의 요구'에 해당하는 핵심 표현은 out of scope입니다!",
+    "explanationHtml": "<code>out of scope</code>은(는) 실무에서 <code>Real-time video AI is currently out of scope for Phase 1.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환</blockquote>",
+    "choices": [
+      "Loud and clear",
+      "propose a toast",
+      "piggyback on",
+      "trade-off"
+    ],
+    "answer": 3,
+    "okMsg": "'하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환'에 해당하는 핵심 표현은 trade-off입니다!",
+    "explanationHtml": "<code>trade-off</code>은(는) 실무에서 <code>I want to be transparent about the engineering trade-off.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>무리한 요구에 대한 합리적 이의 제기·정중한 거절</blockquote>",
+    "choices": [
+      "TCO (Total Cost of Ownership)",
+      "With the greatest respect",
+      "pushback",
+      "a very brave proposal"
+    ],
+    "answer": 2,
+    "okMsg": "'무리한 요구에 대한 합리적 이의 제기·정중한 거절'에 해당하는 핵심 표현은 pushback입니다!",
+    "explanationHtml": "<code>pushback</code>은(는) 실무에서 <code>Fair pushback—I appreciate knowing the real trade-offs.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기</blockquote>",
+    "choices": [
+      "operating at a Senior scope",
+      "meet you halfway",
+      "What we CAN do",
+      "kick off"
+    ],
+    "answer": 2,
+    "okMsg": "'거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기'에 해당하는 핵심 표현은 What we CAN do입니다!",
+    "explanationHtml": "<code>What we CAN do</code>은(는) 실무에서 <code>Here is what we CAN do right now at zero extra cost.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>out of scope</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Real-time video AI is currently out of scope for Phase 1.</code></blockquote>",
+    "choices": [
+      "계약에 기본 포함된 항목 — 서면 확인 절차 포함",
+      "합의된 현재 계약·프로젝트 범위 밖의 요구",
+      "부재중 상태",
+      "이미 완료된 작업"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 out of scope은(는) '합의된 현재 계약·프로젝트 범위 밖의 요구'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Real-time video AI is currently out of scope for Phase 1.</code>에서 <code>out of scope</code>은 ‘합의된 현재 계약·프로젝트 범위 밖의 요구’의 역할을 합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>trade-off</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>I want to be transparent about the engineering trade-off.</code></blockquote>",
+    "choices": [
+      "회의 종료 인사",
+      "조건 없는 무료 혜택",
+      "글로벌 실무 기준으로 쌍방 최종 서명 — 서면 확인 절차 포함",
+      "하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 trade-off은(는) '하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>I want to be transparent about the engineering trade-off.</code>에서 <code>trade-off</code>은 ‘하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환’의 역할을 합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>pushback</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Fair pushback—I appreciate knowing the real trade-offs.</code></blockquote>",
+    "choices": [
+      "무리한 요구에 대한 합리적 이의 제기·정중한 거절",
+      "일방적 책임 전가",
+      "회의 발언 보류",
+      "공식 비즈니스 상황에서 무조건적인 수락 (글로벌 실무 기준)"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 pushback은(는) '무리한 요구에 대한 합리적 이의 제기·정중한 거절'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Fair pushback—I appreciate knowing the real trade-offs.</code>에서 <code>pushback</code>은 ‘무리한 요구에 대한 합리적 이의 제기·정중한 거절’의 역할을 합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>What we CAN do</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Here is what we CAN do right now at zero extra cost.</code></blockquote>",
+    "choices": [
+      "상대 아이디어를 비판하는 말",
+      "협상을 전면 중단하는 선언",
+      "가격을 두 배로 올리는 통보",
+      "거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 What we CAN do은(는) '거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Here is what we CAN do right now at zero extra cost.</code>에서 <code>What we CAN do</code>은 ‘거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기’의 역할을 합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>out of scope</code> &nbsp;&nbsp; ㄴ. <code>trade-off</code> &nbsp;&nbsp; ㄷ. <code>pushback</code></blockquote>",
+    "choices": [
+      "ㄱ-합의된 현재 계약·프로젝트 범위  / ㄴ-하나를 얻으면 일정·비용 등 다른 / ㄷ-무리한 요구에 대한 합리적 이의 ",
+      "ㄱ-무리한 요구에 대한 합리적 이의  / ㄴ-하나를 얻으면 일정·비용 등 다른 / ㄷ-합의된 현재 계약·프로젝트 범위 ",
+      "ㄱ-하나를 얻으면 일정·비용 등 다른 / ㄴ-합의된 현재 계약·프로젝트 범위  / ㄷ-무리한 요구에 대한 합리적 이의 ",
+      "ㄱ-합의된 현재 계약·프로젝트 범위  / ㄴ-무리한 요구에 대한 합리적 이의  / ㄷ-하나를 얻으면 일정·비용 등 다른"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(out of scope), ㄴ(trade-off), ㄷ(pushback)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>out of scope</code>=합의된 현재 계약·프로젝트 범위 밖의 요구, <code>trade-off</code>=하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환, <code>pushback</code>=무리한 요구에 대한 합리적 이의 제기·정중한 거절입니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>What we CAN do</code> &nbsp;&nbsp; ㄴ. <code>Scope Creep</code> &nbsp;&nbsp; ㄷ. <code>over-promise</code></blockquote>",
+    "choices": [
+      "ㄱ-비용·일정 조정 없이 계약 밖 요 / ㄴ-거절 후 '안 되는 것' 대신 지 / ㄷ-감당하기 어려운 약속을 무리하게 ",
+      "ㄱ-거절 후 '안 되는 것' 대신 지 / ㄴ-비용·일정 조정 없이 계약 밖 요 / ㄷ-감당하기 어려운 약속을 무리하게 ",
+      "ㄱ-감당하기 어려운 약속을 무리하게  / ㄴ-비용·일정 조정 없이 계약 밖 요 / ㄷ-거절 후 '안 되는 것' 대신 지",
+      "ㄱ-거절 후 '안 되는 것' 대신 지 / ㄴ-감당하기 어려운 약속을 무리하게  / ㄷ-비용·일정 조정 없이 계약 밖 요"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(What we CAN do), ㄴ(Scope Creep), ㄷ(over-promise)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>What we CAN do</code>=거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기, <code>Scope Creep</code>=비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상, <code>over-promise</code>=감당하기 어려운 약속을 무리하게 과장해서 남발하다입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 합의된 현재 계약·프로젝트 범위 밖의 요구</blockquote>",
+    "choices": [
+      "I wanted to check in on something I've noticed.",
+      "Real-time video AI is currently out of scope for Phase 1.",
+      "You don't have to take our word for it—watch it live!",
+      "Could you please share the compliance checklist?"
+    ],
+    "answer": 1,
+    "okMsg": "'합의된 현재 계약·프로젝트 범위 밖의 요구' 상황에는 Real-time video AI is currently out of scope for Phase 1.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>out of scope</code>가 자연스럽게 녹아 있는 <code>Real-time video AI is currently out of scope for Phase 1.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>trade-off</code>은(는) ‘하나를 얻으면 일정·비용 등 다른 것을 포기해야 하는 맞교환’을 뜻한다.<br>ㄴ. <code>pushback</code>은(는) ‘무조건적인 수락’을 뜻한다.<br>ㄷ. <code>Fair pushback—I appreciate knowing the real trade-offs.</code>는 ‘무리한 요구에 대한 합리적 이의 제기·정중한 거절’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 pushback의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>pushback</code>의 올바른 뜻은 ‘무리한 요구에 대한 합리적 이의 제기·정중한 거절’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 무리한 요구에 대한 합리적 이의 제기·정중한 거절</blockquote>",
+    "choices": [
+      "Now that is a compromise I can stand behind.",
+      "Fair pushback—I appreciate knowing the real trade-offs.",
+      "Verified mitigation: boot-time voltage-handshake gate.",
+      "To the team that never pointed fingers when things went sideways."
+    ],
+    "answer": 1,
+    "okMsg": "'무리한 요구에 대한 합리적 이의 제기·정중한 거절' 상황에는 Fair pushback—I appreciate knowing the real trade-offs.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>pushback</code>가 자연스럽게 녹아 있는 <code>Fair pushback—I appreciate knowing the real trade-offs.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>What we CAN do</code>은(는) ‘거절 후 '안 되는 것' 대신 지금 가능한 대안으로 닫기’을 뜻한다.<br>ㄴ. <code>Scope Creep</code>은(는) ‘예산이 남는 현상’을 뜻한다.<br>ㄷ. <code>Managing scope creep protects our Q3 launch.</code>는 ‘비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 Scope Creep의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>Scope Creep</code>의 올바른 뜻은 ‘비용·일정 조정 없이 계약 밖 요구가 슬금슬금 불어나는 현상’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

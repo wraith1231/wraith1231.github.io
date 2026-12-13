@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제3화. 슬랙 채널의 세 글자 암호 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="3">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 서울: 출장 전초전 · EP.03</div>
+      <h1>제3화. 슬랙 채널의 세 글자 암호</h1>
+      <p class="ep-sub">Ch.03 · 슬랙·팀즈 실무 채팅과 비동기 보고 · FYI · EOD · ETA · Action Item · Ping</p>
+    </div>
+
+    <article class="story-card">
+      <p>출국 이틀 전 아침 아홉 시, 서울 사무실의 공기는 어제보다 한층 바쁘게 돌아가고 있었다. 도윤이 자리에 앉아 노트북 덮개를 열자마자, 슬랙 아이콘 위로 빨간 숫자 ‘14’가 반짝였다. 어젯밤 새로 열린 싱가포르 PoC 공용 채널 <em>#horizon-grid-sg-poc</em>에서 현지 엔지니어들과 런던 지원팀이 남긴 메시지가 밤새 쌓여 있었다.</p>
+      <p>도윤이 커피 한 모금을 마시기도 전에 박지호가 옆자리에서 의자를 굴려 다가왔다. 그의 손에는 어제와 똑같은 대형 아메리카노 텀블러가 들려 있었고, 표정은 묘하게 억울해 보였다.</p>
+      <p>“도윤아, 이것 좀 봐. 내가 어젯밤에 잠깐 테스트 패치 올리고 잤거든? 근데 싱가포르 현지 엔지니어 케빈이 아침부터 세 글자 암호를 폭격해 놨어. <em>FYI</em>는 알겠는데, <em>ETA</em>, <em>EOD</em>, <em>WIP</em>, <em>OOO</em>, <em>TL;DR</em>… 무슨 군사 작전 암호문도 아니고.”</p>
+      <p>도윤이 화면을 스크롤하며 웃음을 터뜨렸다. “잠깐, 내가 읽어 볼게. 첫 줄은 이거네. <em>@doyoon FYI, sensor feed is still unstable. Any ETA on the patch? Need an update by EOD SGT.</em> 그 밑에 런던 쪽에서도 달았네. <em>Will be OOO tomorrow morning, please ping me on this thread if blockers pop up.</em>”</p>
+      <p>“아, 내가 10초 만에 해석해 줄게.” 서채린이 갓 내린 드립 커피 향을 풍기며 두 사람 사이에 섰다. 그녀가 손가락을 하나씩 접으며 또박또박 짚어 주었다. “글로벌 슬랙은 이메일이랑 달라. 인삿말 <em>Dear</em>나 <em>Best regards</em>를 다 빼고, 시차가 다른 사람들이 스레드만 쓱 훑어도 5초 만에 상황을 파악하게 쓰는 <strong>비동기 채팅 언어</strong>야.”</p>
+      <p>채린이 화이트보드 구석에 알파벳 약어 여섯 개를 세로로 쭉 적었다.</p>
+      <p>“첫째, <strong>FYI</strong> — <em>For Your Information</em>. ‘참고로 알려드립니다’야. 당장 답장이나 행동이 필요하지 않을 때, 정보 공유용으로 말머리에 붙여. 둘째, <strong>ETA</strong> — <em>Estimated Time of Arrival</em>. 원래 항공편 도착 예정 시각인데, 개발·비즈니스에서는 ‘작업 완료 예정 시각’을 뜻해. <em>Any ETA on the patch?</em>는 ‘패치 언제쯤 끝날 예정인가요?’라는 뜻이지.”</p>
+      <p>지호가 고개를 끄덕이며 무릎을 쳤다. “아, 그래서 <em>ETA: 3 PM KST</em>라고 쓰면 ‘한국 시간 오후 3시 완료 예정’이 되는 거구나! 그럼 <em>EOD</em>는?”</p>
+      <p>“셋째, <strong>EOD</strong> — <em>End of Day</em>. ‘오늘 업무 마감 전까지’야. 보통 오후 5시나 6시 퇴근 전을 가리켜. 그래서 <em>by EOD SGT</em>는 ‘싱가포르 시간으로 오늘 퇴근 전까지’라는 뜻이지. 한국은 싱가포르보다 한 시간 빠르니까, 우리 시간으로 오후 7시 전까지 업데이트를 달라는 소리야.”</p>
+      <p>“그럼 <em>WIP</em>, <em>OOO</em>, <em>Ping</em>은?” 도윤이 메모장에 빠르게 받아 적으며 물었다.</p>
+      <p>“<strong>WIP</strong>는 <em>Work in Progress</em> — ‘현재 작업 중, 아직 미완성’이라는 표시고, <strong>OOO</strong>는 <em>Out of Office</em> — ‘부재중, 휴가·출장 중’이야. 마지막으로 <strong>Ping</strong>은 네트워크 신호를 핑 보내듯 ‘메신저로 톡 쳐서 알려 달라’는 동사지. <em>Ping me when it's ready</em> — ‘준비되면 메신저로 알려 줘’!”</p>
+      <p>바로 그때, 오태준 차장이 슬랙 알림을 보고 자기 자리에서 벌떡 일어나 도윤의 파티션 앞으로 걸어왔다. 그의 미간에는 깊게 주름이 잡혀 있었다. “잠깐, 싱가포르 센서 피드가 불안정하다고? 지호 씨, 어젯밤에 테스트 서버에 올린 패치가 아직 불안정하면 지금 당장 화상 회의 잡아서 싱가포르 쪽이랑 붙어야지, 왜 텍스트로만 주고받고 있어?”</p>
+      <p>지호가 텀블러를 책상에 내려놓으며 단호하게 고개를 저었다. “차장님, 지금 화상 회의 잡으면 1시간이 통째로 날아갑니다. 원인 로그는 이미 80퍼센트 잡았거든요. 센서 타임스탬프가 밀리초 단위에서 가끔 중복 들어오는 문제라, 제가 두 시간만 코드 고치면 끝나요. 회의할 시간에 코딩하는 게 훨씬 빠릅니다.”</p>
+      <p>오태준의 목소리가 낮고 묵직해졌다. “아니, 나는 쓸데없는 회의를 누구보다 싫어하는 사람이야. 하지만 해외 고객사 PoC를 이틀 앞두고 장애가 떴으면, 당장 완료 시각을 확실하게 못 박고 책임 소재를 정리해야지. ‘두 시간이면 끝난다’고 대충 던졌다가 못 맞추면 런던 클레어 팀한테 신뢰가 한 번에 깎여.”</p>
+      <p>지호도 물러서지 않았다. “그러니까 무작정 ‘오늘 안에 완벽히 해결한다’고 거짓 약속을 못 하겠다는 겁니다. 슬랙에 <em>WIP</em>로 올려 두고, 일단 임시 필터부터 적용한 뒤에 싱가포르 현장에서 최종 검증하겠다고 솔직하게 쓰는 게 맞잖아요.”</p>
+      <p>사무실 공기가 순간 팽팽하게 얼어붙었다. 오태준은 완벽한 마감과 확실한 약속을 중시했고, 지호는 불확실한 과장 대신 현실적인 작업 진척을 지키려 했다. 둘 다 팀을 생각해서 하는 말이었지만, 방향이 정면으로 부딪쳤다.</p>
+      <p>채린이 도윤에게 눈짓을 보냈다. 이제 기술 리드가 교통정리를 해야 할 순간이었다. 도윤은 표정을 흐트러뜨리지 않은 채 두 사람 사이에서 천천히 고개를 끄덕였다.</p>
+      <p>“차장님 말씀도 맞고, 지호 말도 맞습니다.” 도윤이 노트북 화면을 두 사람 쪽으로 돌려 보였다. “지호 말대로 지금 1시간짜리 화상 회의를 열면 코드 고칠 시간이 줄어들어요. 대신 차장님 우려대로 모호하게 ‘작업 중’이라고만 쓰면 싱가포르랑 런던이 불안해하겠죠.”</p>
+      <p>도윤이 화이트보드에 짧은 구조 하나를 그려 넣었다. “그래서 글로벌 팀들이 쓰는 <strong>비동기 상태 보고 3단 포맷</strong>으로 슬랙에 올리겠습니다. 첫 줄에 <strong>TL;DR</strong> — <em>Too Long; Didn't Read</em>, 한 줄 결론을 박고, 둘째 줄에 현재 상태와 <strong>ETA</strong>, 셋째 줄에 담당자별 <strong>Action Item</strong>을 정확히 쪼개서 적는 겁니다.”</p>
+      <p>지호가 눈썹을 치켜올렸다. “오, <em>Action Item</em>으로 ‘오늘 서울에서 끝낼 1차 패치’랑 ‘싱가포르 현지에서 검증할 2차 항목’을 아예 분리해서 적어 버리면, 과장 약속도 안 하고 완료 시각도 숫자로 딱 떨어지네.”</p>
+      <p>오태준이 팔짱을 낀 채 잠시 도윤을 바라보았다. “숫자와 기한, 담당자가 한눈에 들어가면 나도 회의 안 열어도 돼. 좋아, 도윤이가 직접 초안 써 봐.”</p>
+      <p>도윤이 곧장 슬랙 스레드 입력창에 손가락을 올렸다. 이메일처럼 길게 늘이지 않되, 굵은 글씨와 불릿 포인트로 5초 만에 읽히는 완벽한 비동기 보고를 작성했다.</p>
+      <p><em>@kevin Thanks for the heads-up! Here is a quick status update:</em></p>
+      <p><em>TL;DR: Root cause identified (duplicate millisecond timestamps). A hotfix is WIP and on track for today.</em></p>
+      <p><em>ETA: 4:00 PM SGT (5:00 PM KST) today for v1.2 patch deployment.</em></p>
+      <p><em>Action Items:</em><br><em>- [Seoul / @jiho] Deploy deduplication filter to staging by 4:00 PM SGT.</em><br><em>- [Singapore / @kevin] Run a 15-min smoke test after deployment and ping this thread.</em><br><em>- [London / @claire] FYI only — no action needed while OOO tomorrow morning.</em></p>
+      <p><em>Let me know if anything is unclear, otherwise we can skip an ad-hoc call and keep async on this thread!</em></p>
+      <p>도윤이 엔터 키를 누르자 메시지가 채널에 깔끔하게 올라갔다. 오태준이 화면을 가만히 들여다보더니 입꼬리를 아주 살짝 올렸다. “클레어가 내일 아침 부재중이라는 것까지 <em>FYI only — no action needed</em>로 챙겨 줬군. 그리고 <em>skip an ad-hoc call</em> — 불필요한 즉흥 회의는 생략하자고 선까지 그어 놨어. 마음에 든다.”</p>
+      <p>채린도 고개를 끄덕이며 엄지를 치켜세웠다. “와, 특히 <em>Thanks for the heads-up!</em> — ‘미리 알려 줘서 고마워요’라는 표현이 슬랙 분위기를 확 살려 줬어. 그리고 <em>on track</em>, 즉 ‘일정대로 순항 중’이라는 말이 들어가니까 상대가 안심하지.”</p>
+      <p>불과 3분 뒤, 슬랙 메시지 아래에 이모지 반응이 줄줄이 달리기 시작했다. 싱가포르의 케빈이 로켓 이모지와 함께 <em>Awesome, standing by for 4 PM SGT!</em>라고 답장을 달았고, 곧이어 <strong>마커스 린</strong> 위원장이 직접 체크 표시 이모지와 짧은 댓글을 남겼다.</p>
+      <p><em>Clean async breakdown, Doyoon. This just saved three time zones an unnecessary 1-hour call. Keep it up.</em></p>
+      <p>오태준과 지호가 동시에 피식 웃으며 서로를 바라보았다. 마커스의 중립적 칭찬 한 줄에, 방금 전까지 팽팽하던 두 사람의 긴장이 눈 녹듯 풀렸다. 지호가 키보드를 두드리며 말했다. “좋아, 4시 SGT까지 칼같이 끝낸다. 도윤아, 커피 한 잔만 더 내려 주면 3시 반에 끝내 줄게.”</p>
+      <p>“콜. 대신 나도 할 일이 하나 남았어.” 도윤이 캘린더 창을 열었다. 서울, 싱가포르, 런던, 샌프란시스코 네 개 시간대가 겹치는 붉은 선들이 모니터를 가로지르고 있었다. “내일 출발 전에 최종 킥오프 화상 회의 시간을 잡아야 해. 4개 도시 시차 사이에서 딱 겹치는 30분을 찾아내야 하는데… 이거 고차 방정식 푸는 것보다 어렵네.”</p>
+
+      <details class="study-box">
+        <summary>📘 제3화 핵심 정리 노트 — 슬랙·팀즈 비동기 채팅 필수 약어 &amp; 포맷</summary>
+        <div class="study-content">
+          <h4>1. 글로벌 메신저에서 매일 쓰는 핵심 약어 7선</h4>
+          <ul>
+            <li><strong><code>FYI</code></strong> (For Your Information): 참고 공유용 — 당장 행동이나 답장이 불필요할 때</li>
+            <li><strong><code>ETA</code></strong> (Estimated Time of Arrival): 작업 완료 예정 시각 (예: <code>Any ETA on the patch?</code>)</li>
+            <li><strong><code>EOD</code></strong> (End of Day): 오늘 업무 마감 전까지 (반드시 시간대 병기: <code>by EOD SGT</code>)</li>
+            <li><strong><code>WIP</code></strong> (Work in Progress): 현재 작업 중 / 미완성 초안</li>
+            <li><strong><code>OOO</code></strong> (Out of Office): 부재중 / 휴가·출장 중</li>
+            <li><strong><code>TL;DR</code></strong> (Too Long; Didn't Read): 긴 글의 맨 위에 적는 1줄 핵심 요약</li>
+            <li><strong><code>Ping</code></strong> (동사): 메신저로 짧게 알림을 보내다 (예: <code>Please ping me when it's ready.</code>)</li>
+          </ul>
+          <h4>2. 회의를 줄여 주는 비동기 상태 보고 3단 포맷</h4>
+          <ul>
+            <li><strong>① 1줄 결론 (TL;DR)</strong>: <code>Root cause identified. Hotfix is WIP and on track.</code></li>
+            <li><strong>② 기한 (ETA)</strong>: <code>ETA: 4:00 PM SGT (5:00 PM KST) today.</code></li>
+            <li><strong>③ 담당자별 할 일 (Action Items)</strong>: <code>[담당자] 동사원형 + 기한</code> 형태로 쪼개어 명시</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 슬랙 비동기 상태 보고 쓰기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 해외 동료(Sam)가 API 문서 수정이 언제 끝나는지 물었을 때, <code>TL;DR</code>, <code>WIP</code>, <code>ETA</code>, <code>Ping</code>을 모두 활용해 4줄짜리 슬랙 답장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 현재 수정 작업 중이며 오늘 한국 시간 오후 6시 완료 예정임을 밝힐 것</li>
+              <li>② 완료되면 스레드에 멘션(ping)하겠다고 적을 것</li>
+              <li>③ <code>Dear / Best regards</code> 같은 이메일 격식은 과감히 뺄 것</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>WIP</code>, <code>ETA</code>, 시간대(<code>KST</code>), <code>ping</code> 4가지 요소가 모두 자연스럽게 들어갔으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>@sam Thanks for checking in!
+TL;DR: API doc update is currently WIP and on track.
+ETA: 6:00 PM KST (EOD today).
+I'll ping you on this thread as soon as it's merged!</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제3화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.03 하",
+    "stemHtml": "글로벌 슬랙 채팅에서 <code>Any ETA on the patch?</code>라는 질문의 정확한 의미는?",
+    "choices": [
+      "패치 파일의 용량이 몇 메가바이트인가요?",
+      "패치 작업이 언제쯤 완료될 예정인가요?",
+      "패치를 담당하는 개발자의 이메일 주소가 무엇인가요?",
+      "패치를 적용한 뒤 서버를 재부팅해야 하나요?"
+    ],
+    "answer": 1,
+    "okMsg": "ETA(Estimated Time of Arrival)는 실무에서 '작업 완료 예정 시각'을 뜻합니다!",
+    "explanationHtml": "<code>Any ETA on ...?</code>는 작업이나 전달물의 예상 완료 시각을 묻는 가장 흔한 비즈니스 채팅 표현입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 약어와 그 의미가 <strong>올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. FYI &nbsp;&nbsp; ㄴ. EOD &nbsp;&nbsp; ㄷ. OOO</blockquote>",
+    "choices": [
+      "ㄱ-참고 공유 / ㄴ-오늘 업무 마감 전까지 / ㄷ-부재중",
+      "ㄱ-긴급 요청 / ㄴ-작업 진행 중 / ㄷ-한 줄 요약",
+      "ㄱ-부재중 / ㄴ-참고 공유 / ㄷ-오늘 업무 마감 전까지",
+      "ㄱ-완료 예정 시각 / ㄴ-부재중 / ㄷ-참고 공유"
+    ],
+    "answer": 0,
+    "okMsg": "FYI(For Your Information), EOD(End of Day), OOO(Out of Office)!",
+    "explanationHtml": "<code>FYI</code>는 참고용, <code>EOD</code>는 당일 업무 마감, <code>OOO</code>는 휴가·출장 등 부재중을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "슬랙에서 <code>Please ping me when the test finishes.</code>의 동사 <code>ping</code>이 뜻하는 바는?",
+    "choices": [
+      "테스트 서버의 전원을 완전히 차단하다",
+      "메신저로 짧게 알림을 보내 알려주다",
+      "긴 공식 보고서를 인쇄해서 우편으로 보내다",
+      "테스트 결과를 외부 블로그에 공개 게시하다"
+    ],
+    "answer": 1,
+    "okMsg": "실무 채팅에서 ping은 '메신저로 톡 쳐서 알려주다'라는 뜻의 동사로 쓰입니다!",
+    "explanationHtml": "<code>Ping me on Slack / on this thread</code>는 상대방에게 완료나 이슈 발생 시 메신저로 알려 달라는 뜻입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "아직 완성되지 않고 현재 작업이 진행 중인 문서나 코드 앞에 붙이는 표준 약어는?",
+    "choices": [
+      "WIP",
+      "OOO",
+      "EOD",
+      "FAQ"
+    ],
+    "answer": 0,
+    "okMsg": "WIP(Work in Progress)는 '현재 작업 중, 미완성 초안'을 뜻합니다!",
+    "explanationHtml": "공유 중인 PR이나 문서 제목 앞에 <code>[WIP]</code>를 붙이면 아직 검토 완료 단계가 아님을 명확히 알릴 수 있습니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "긴 스레드나 보고 글의 맨 위에 <strong>핵심 한 줄 요약</strong>을 달 때 쓰는 약어는?",
+    "choices": [
+      "TL;DR",
+      "ASAP",
+      "TBD",
+      "NDA"
+    ],
+    "answer": 0,
+    "okMsg": "TL;DR(Too Long; Didn't Read)은 바쁜 동료가 5초 만에 결론을 읽게 해 주는 한 줄 요약입니다!",
+    "explanationHtml": "비동기 업무에서는 긴 설명 앞에 <code>TL;DR:</code>로 결론을 먼저 적어 주는 것이 핵심 매너입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "싱가포르 동료가 <code>Need an update by EOD SGT.</code>라고 보냈을 때, 서울(KST, 싱가포르보다 1시간 빠름)에 있는 담당자가 이해해야 할 마감 시점은? (현지 업무 마감 18:00 기준)",
+    "choices": [
+      "한국 시간 오늘 오후 5시 전까지",
+      "한국 시간 오늘 오후 7시 전까지",
+      "한국 시간 내일 오전 9시 전까지",
+      "한국 시간 오늘 정오 12시 전까지"
+    ],
+    "answer": 1,
+    "okMsg": "싱가포르(SGT) 오후 6시는 1시간 빠른 서울(KST) 기준 오후 7시입니다!",
+    "explanationHtml": "<code>EOD SGT</code>는 싱가포르 업무 마감(보통 18:00 SGT)이므로, KST(UTC+9) 기준으로는 19:00 전까지입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 중 슬랙 비동기 상태 보고에서 <strong>상대방에게 불필요한 행동을 요구하지 않음</strong>을 가장 명확히 전달하는 표현은?",
+    "choices": [
+      "FYI only — no action needed on your side.",
+      "Please drop everything and review this ASAP.",
+      "Can we jump on a 1-hour call right now?",
+      "Action required from everyone by EOD."
+    ],
+    "answer": 0,
+    "okMsg": "FYI only — no action needed를 적어 주면 수신자가 부담 없이 참고만 하고 넘어갈 수 있습니다!",
+    "explanationHtml": "부재중(OOO)이거나 단순 공유 대상인 동료에게는 <code>FYI only — no action needed</code>로 행동 불필요를 명시하는 것이 배려입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "슬랙 보고 문장 <code>The hotfix is on track for today, so we can skip an ad-hoc call.</code>에서 <code>on track</code>과 <code>ad-hoc call</code>의 의미로 올바른 것은?",
+    "choices": [
+      "on track: 일정이 지연된 / ad-hoc call: 매주 고정된 정기 회의",
+      "on track: 일정대로 순항 중인 / ad-hoc call: 필요에 따라 급히 잡는 즉흥 회의",
+      "on track: 취소 확정된 / ad-hoc call: 공식 이사회 결산 보고 — 공식 합의 기준",
+      "on track: 담당자가 없는 / ad-hoc call: 자동 녹음 음성 안내"
+    ],
+    "answer": 1,
+    "okMsg": "on track은 '계획대로 순조롭게 진행 중', ad-hoc call은 '임시/즉흥 화상회의'를 뜻합니다!",
+    "explanationHtml": "일정이 정상 궤도에 있을 때 <code>on track</code>, 예정에 없던 긴급·임시 회의를 <code>ad-hoc call</code>이라고 합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 중 <strong>비동기 채팅(Slack/Teams) 에티켓</strong>에 대한 설명으로 <u>틀린</u> 것은?",
+    "choices": [
+      "상대가 시차가 다른 지역에 있을 때는 마감 시각 옆에 시간대(KST/SGT/GMT)를 함께 적는다",
+      "단순히 'Hi' 한 단어만 보내고 답장을 기다리기보다, 한 메시지에 용건과 배경을 함께 적는다 — 공식 합의 기준",
+      "모든 슬랙 메시지에도 공식 이메일처럼 Dear와 Best regards, 서명 블록을 반드시 넣는다",
+      "여러 명이 얽힌 업무는 Action Items로 담당자와 기한을 항목별로 쪼개어 명시한다"
+    ],
+    "answer": 2,
+    "okMsg": "슬랙/팀즈 같은 채팅에서는 Dear/Best regards를 생략하고 간결하게 핵심·기한·담당자를 적는 것이 원칙입니다!",
+    "explanationHtml": "이메일의 격식(<code>Dear</code>, <code>Best regards</code>)을 슬랙에 매번 붙이면 오히려 가독성이 떨어지고 어색합니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "아래 <상황>에 가장 알맞은 비동기 슬랙 메시지를 고르시오.<br><blockquote>상황: 버그 원인을 파악했고 현재 수정 중이다. 오늘 한국 시간 오후 5시 완료 예정이며, 완료되면 런던 팀에 알릴 테니 지금 긴급 회의는 생략하자고 제안하려 한다.</blockquote>",
+    "choices": [
+      "TL;DR: Root cause found & fix is WIP (ETA: 5 PM KST). I'll ping here once deployed—we can skip an ad-hoc call.",
+      "Dear London team, I hope this chat finds you well. Maybe we will fix it later, please wait fast.",
+      "Hi! Are you there? Please reply to me first before I tell you what happened to the bug.",
+      "FYI: Everything is broken and I have no ETA, so let's schedule a 2-hour call right now."
+    ],
+    "answer": 0,
+    "okMsg": "TL;DR + WIP + ETA(시간대 포함) + ping + 불필요 회의 생략까지 비동기 보고의 교과서입니다!",
+    "explanationHtml": "1번만 핵심 결론, 진행 상태, 구체적 완료 예정 시각, 후속 알림 방식, 회의 생략 제안을 한 번에 깔끔하게 담았습니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>FYI</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "즉시 승인 요청",
+      "작업 완료 예정 시각",
+      "실제 업무 문서에서 부재중 자동 알림 (해외 협업 시 표준)",
+      "참고 공유용 — 당장 행동·답장이 필요 없을 때"
+    ],
+    "answer": 3,
+    "okMsg": "FYI = 참고 공유용 — 당장 행동·답장이 필요 없을 때!",
+    "explanationHtml": "실무 예문: <code>FYI: the staging server restarts at midnight.</code> — <code>FYI</code>은(는) ‘참고 공유용 — 당장 행동·답장이 필요 없을 때’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>ETA</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "현재 작업 진행 중 표시 (글로벌 실무 기준)",
+      "긴 글의 한 줄 요약",
+      "작업이나 전달물의 완료 예정 시각",
+      "당일 업무 마감 시각"
+    ],
+    "answer": 2,
+    "okMsg": "ETA = 작업이나 전달물의 완료 예정 시각!",
+    "explanationHtml": "실무 예문: <code>Any ETA on the deduplication patch?</code> — <code>ETA</code>은(는) ‘작업이나 전달물의 완료 예정 시각’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>EOD</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "참고용 정보 공유",
+      "오늘 업무 마감 전까지(반드시 시간대 병기)",
+      "임시 화상 회의",
+      "해외 파트너 협업 시 부재중 휴가 알림 — 공식 합의 문서 적용"
+    ],
+    "answer": 1,
+    "okMsg": "EOD = 오늘 업무 마감 전까지(반드시 시간대 병기)!",
+    "explanationHtml": "실무 예문: <code>Please share an update by EOD SGT.</code> — <code>EOD</code>은(는) ‘오늘 업무 마감 전까지(반드시 시간대 병기)’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>WIP</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "최종 승인 완료 상태",
+      "현재 작업 중이며 아직 미완성 초안 상태",
+      "영구 취소된 작업",
+      "부재중 휴가 상태 — 공식 합의 문서 적용"
+    ],
+    "answer": 1,
+    "okMsg": "WIP = 현재 작업 중이며 아직 미완성 초안 상태!",
+    "explanationHtml": "실무 예문: <code>[WIP] Draft API schema for review</code> — <code>WIP</code>은(는) ‘현재 작업 중이며 아직 미완성 초안 상태’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>OOO</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "일정대로 순항 중 (글로벌 실무 기준)",
+      "즉흥 화상 회의",
+      "한 줄 핵심 요약",
+      "휴가·출장 등으로 인한 부재중 상태"
+    ],
+    "answer": 3,
+    "okMsg": "OOO = 휴가·출장 등으로 인한 부재중 상태!",
+    "explanationHtml": "실무 예문: <code>I will be OOO tomorrow morning.</code> — <code>OOO</code>은(는) ‘휴가·출장 등으로 인한 부재중 상태’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>TL;DR</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "담당자별 세부 할 일 목록",
+      "완료 예정 시각 질문",
+      "긴 보고·스레드 맨 위의 한 줄 핵심 요약",
+      "부재중 자동 응답 — 공식 합의 문서 적용"
+    ],
+    "answer": 2,
+    "okMsg": "TL;DR = 긴 보고·스레드 맨 위의 한 줄 핵심 요약!",
+    "explanationHtml": "실무 예문: <code>TL;DR: Root cause found; fix deploys at 4 PM.</code> — <code>TL;DR</code>은(는) ‘긴 보고·스레드 맨 위의 한 줄 핵심 요약’을 뜻합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>참고 공유용 — 당장 행동·답장이 필요 없을 때</blockquote>",
+    "choices": [
+      "Action Verb + Quantified Impact",
+      "get back to you",
+      "FYI",
+      "a bit tight"
+    ],
+    "answer": 2,
+    "okMsg": "'참고 공유용 — 당장 행동·답장이 필요 없을 때'에 해당하는 핵심 표현은 FYI입니다!",
+    "explanationHtml": "<code>FYI</code>은(는) 실무에서 <code>FYI: the staging server restarts at midnight.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>작업이나 전달물의 완료 예정 시각</blockquote>",
+    "choices": [
+      "have reservations about",
+      "see where you're coming from",
+      "on short notice",
+      "ETA"
+    ],
+    "answer": 3,
+    "okMsg": "'작업이나 전달물의 완료 예정 시각'에 해당하는 핵심 표현은 ETA입니다!",
+    "explanationHtml": "<code>ETA</code>은(는) 실무에서 <code>Any ETA on the deduplication patch?</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>오늘 업무 마감 전까지(반드시 시간대 병기)</blockquote>",
+    "choices": [
+      "Loud and clear",
+      "on your end",
+      "One-Pager",
+      "EOD"
+    ],
+    "answer": 3,
+    "okMsg": "'오늘 업무 마감 전까지(반드시 시간대 병기)'에 해당하는 핵심 표현은 EOD입니다!",
+    "explanationHtml": "<code>EOD</code>은(는) 실무에서 <code>Please share an update by EOD SGT.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>현재 작업 중이며 아직 미완성 초안 상태</blockquote>",
+    "choices": [
+      "To wrap up",
+      "WIP",
+      "stretched thin",
+      "Action Verb + Quantified Impact"
+    ],
+    "answer": 1,
+    "okMsg": "'현재 작업 중이며 아직 미완성 초안 상태'에 해당하는 핵심 표현은 WIP입니다!",
+    "explanationHtml": "<code>WIP</code>은(는) 실무에서 <code>[WIP] Draft API schema for review</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>FYI</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>FYI: the staging server restarts at midnight.</code></blockquote>",
+    "choices": [
+      "즉시 승인 요청",
+      "부재중 자동 알림",
+      "참고 공유용 — 당장 행동·답장이 필요 없을 때",
+      "작업 완료 예정 시각"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 FYI은(는) '참고 공유용 — 당장 행동·답장이 필요 없을 때'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>FYI: the staging server restarts at midnight.</code>에서 <code>FYI</code>은 ‘참고 공유용 — 당장 행동·답장이 필요 없을 때’의 역할을 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>ETA</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Any ETA on the deduplication patch?</code></blockquote>",
+    "choices": [
+      "현재 작업 진행 중 표시",
+      "당일 업무 마감 시각",
+      "긴 글의 한 줄 요약",
+      "작업이나 전달물의 완료 예정 시각"
+    ],
+    "answer": 3,
+    "okMsg": "예문 속 ETA은(는) '작업이나 전달물의 완료 예정 시각'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Any ETA on the deduplication patch?</code>에서 <code>ETA</code>은 ‘작업이나 전달물의 완료 예정 시각’의 역할을 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>EOD</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Please share an update by EOD SGT.</code></blockquote>",
+    "choices": [
+      "임시 화상 회의",
+      "오늘 업무 마감 전까지(반드시 시간대 병기)",
+      "부재중 휴가 알림",
+      "참고용 정보 공유"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 EOD은(는) '오늘 업무 마감 전까지(반드시 시간대 병기)'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Please share an update by EOD SGT.</code>에서 <code>EOD</code>은 ‘오늘 업무 마감 전까지(반드시 시간대 병기)’의 역할을 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>WIP</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>[WIP] Draft API schema for review</code></blockquote>",
+    "choices": [
+      "최종 승인 완료 상태",
+      "영구 취소된 작업",
+      "현재 작업 중이며 아직 미완성 초안 상태",
+      "부재중 휴가 상태"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 WIP은(는) '현재 작업 중이며 아직 미완성 초안 상태'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>[WIP] Draft API schema for review</code>에서 <code>WIP</code>은 ‘현재 작업 중이며 아직 미완성 초안 상태’의 역할을 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>FYI</code> &nbsp;&nbsp; ㄴ. <code>ETA</code> &nbsp;&nbsp; ㄷ. <code>EOD</code></blockquote>",
+    "choices": [
+      "ㄱ-참고 공유용 — 당장 행동·답장이 / ㄴ-작업이나 전달물의 완료 예정 시각 / ㄷ-오늘 업무 마감 전까지(반드시 시",
+      "ㄱ-참고 공유용 — 당장 행동·답장이 / ㄴ-오늘 업무 마감 전까지(반드시 시 / ㄷ-작업이나 전달물의 완료 예정 시각",
+      "ㄱ-오늘 업무 마감 전까지(반드시 시 / ㄴ-작업이나 전달물의 완료 예정 시각 / ㄷ-참고 공유용 — 당장 행동·답장이",
+      "ㄱ-작업이나 전달물의 완료 예정 시각 / ㄴ-참고 공유용 — 당장 행동·답장이 / ㄷ-오늘 업무 마감 전까지(반드시 시"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(FYI), ㄴ(ETA), ㄷ(EOD)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>FYI</code>=참고 공유용 — 당장 행동·답장이 필요 없을 때, <code>ETA</code>=작업이나 전달물의 완료 예정 시각, <code>EOD</code>=오늘 업무 마감 전까지(반드시 시간대 병기)입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>WIP</code> &nbsp;&nbsp; ㄴ. <code>OOO</code> &nbsp;&nbsp; ㄷ. <code>TL;DR</code></blockquote>",
+    "choices": [
+      "ㄱ-현재 작업 중이며 아직 미완성 초 / ㄴ-휴가·출장 등으로 인한 부재중 상 / ㄷ-긴 보고·스레드 맨 위의 한 줄 ",
+      "ㄱ-현재 작업 중이며 아직 미완성 초 / ㄴ-긴 보고·스레드 맨 위의 한 줄  / ㄷ-휴가·출장 등으로 인한 부재중 상",
+      "ㄱ-긴 보고·스레드 맨 위의 한 줄  / ㄴ-휴가·출장 등으로 인한 부재중 상 / ㄷ-현재 작업 중이며 아직 미완성 초",
+      "ㄱ-휴가·출장 등으로 인한 부재중 상 / ㄴ-현재 작업 중이며 아직 미완성 초 / ㄷ-긴 보고·스레드 맨 위의 한 줄 "
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(WIP), ㄴ(OOO), ㄷ(TL;DR)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>WIP</code>=현재 작업 중이며 아직 미완성 초안 상태, <code>OOO</code>=휴가·출장 등으로 인한 부재중 상태, <code>TL;DR</code>=긴 보고·스레드 맨 위의 한 줄 핵심 요약입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 참고 공유용 — 당장 행동·답장이 필요 없을 때</blockquote>",
+    "choices": [
+      "Neither party is liable for delays caused by Force Majeure.",
+      "FYI: the staging server restarts at midnight.",
+      "Are we ready to officially sign off on the $13.6M deal?",
+      "Our specific ask today is a 15-minute live-demo slot."
+    ],
+    "answer": 1,
+    "okMsg": "'참고 공유용 — 당장 행동·답장이 필요 없을 때' 상황에는 FYI: the staging server restarts at midnight.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>FYI</code>가 자연스럽게 녹아 있는 <code>FYI: the staging server restarts at midnight.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>ETA</code>은(는) ‘작업이나 전달물의 완료 예정 시각’을 뜻한다.<br>ㄴ. <code>EOD</code>은(는) ‘부재중 휴가 알림’을 뜻한다.<br>ㄷ. <code>Please share an update by EOD SGT.</code>는 ‘오늘 업무 마감 전까지(반드시 시간대 병기)’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 EOD의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>EOD</code>의 올바른 뜻은 ‘오늘 업무 마감 전까지(반드시 시간대 병기)’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 오늘 업무 마감 전까지(반드시 시간대 병기)</blockquote>",
+    "choices": [
+      "Root cause: unvalidated 24V profile overwrote 48V.",
+      "Sounds like a plan. Lead the way!",
+      "Please share an update by EOD SGT.",
+      "Let's deprioritize non-essential features to next month."
+    ],
+    "answer": 2,
+    "okMsg": "'오늘 업무 마감 전까지(반드시 시간대 병기)' 상황에는 Please share an update by EOD SGT.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>EOD</code>가 자연스럽게 녹아 있는 <code>Please share an update by EOD SGT.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>WIP</code>은(는) ‘현재 작업 중이며 아직 미완성 초안 상태’을 뜻한다.<br>ㄴ. <code>OOO</code>은(는) ‘일정대로 순항 중’을 뜻한다.<br>ㄷ. <code>I will be OOO tomorrow morning.</code>는 ‘휴가·출장 등으로 인한 부재중 상태’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 OOO의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>OOO</code>의 올바른 뜻은 ‘휴가·출장 등으로 인한 부재중 상태’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

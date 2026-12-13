@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 광케이블을 뽑는 40밀리초 — 시차 너머의 합의서</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="eng2" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 싱가포르: 스몰토크와 PoC · EP.10</div>
+      <h1>제10화. 광케이블을 뽑는 40밀리초</h1>
+      <p class="ep-sub">Ch.10 · 라이브 데모·제품 시연 영어와 돌발 상황 넘기기 · pull up · bear with me · backup console</p>
+    </div>
+
+    <article class="story-card">
+      <p>오전 열 시 정각, 마리나 베이 스마트시티 테스트 랩. 천장까지 닿는 대형 관제 모니터 아래, 교차로 신호 제어기 랙 네 대가 웅웅거리며 돌아가고 있었다. 투명한 관람 유리 너머에서는 경쟁사 <em>NordicSignal</em>의 헨릭이 팔짱을 낀 채 시연 장면을 지켜보고 있었다. 테이블 앞줄에는 LTA 수석 감독관 탄 위안, 런던 PM 클레어 헨더슨, 그리고 에스프레소 잔을 내려놓은 마커스 린 위원장이 나란히 앉았다.</p>
+      <p>박지호가 제어기 옆에서 노란색 메인 광케이블 커넥터를 두 손가락으로 쥔 채 도윤에게 고개를 끄덕였다. 채린은 보조 노트북으로 로컬 감사 로그 미러를 띄워 두었다. 도윤이 무선 마이크를 켜고 대형 스크린 앞으로 걸어 나왔다.</p>
+      <p><em>“Good morning, everyone. Today, instead of showing you pre-recorded slides, let me pull up our live telemetry dashboard and run the failover test right here in real time.”</em></p>
+      <p><em>pull up</em> — 화면이나 창을 ‘불러와 띄우다’라는 시연 필수 동사구였다. 도윤이 포인터로 스크린 왼쪽과 오른쪽을 차례로 가리키며 청중의 시선을 정확히 안내했다.</p>
+      <p><em>“What you're looking at on the left is live traffic telemetry from our simulated Marina Bay corridor under 18-decibel storm attenuation. On the right, you can see our deterministic guardrail monitor—every safety boundary is currently green. Now, watch what happens to the switchover timer when Jiho physically unplugs the primary fiber link.”</em></p>
+      <p>도윤이 지호에게 손짓을 보냈다. 지호가 망설임 없이 노란색 광케이블을 <em>딸깍</em> 뽑아 위로 들어 올렸다.</p>
+      <p>랩 안의 모든 시선이 제어기 LED와 대형 스크린으로 쏠렸다. 제어기 본체의 로컬 자율 모드 녹색 램프는 단 한 번도 꺼지지 않고 곧바로 점등되었다. 옆에 붙은 하드웨어 오실로스코프 숫자는 정확히 <strong>37.4밀리초</strong>에서 멈춰 섰다. 약속했던 40밀리초보다 2.6밀리초나 빠른 수치였다.</p>
+      <p>클레어가 메모장에 빠르게 숫자를 적으려던 바로 그 찰나—예상치 못한 돌발 변수가 터졌다.</p>
+      <p>대형 프로젝터 스크린의 오른쪽 감사 로그 창이 하얗게 멈춰 버린 것이다. 마우스 커서도 움직이지 않았고, 우측 상단에 <em>HDMI Signal Lost — Reconnecting</em>이라는 회색 박스가 떴다. 관람 유리 너머의 헨릭이 슬쩍 미소를 지었다.</p>
+      <p>상석의 마커스 린이 차분하지만 날카로운 눈빛으로 스크린을 가리키며 물었다. <em>“Doyoon, the hardware LED stayed green, which is promising. However, your audit log stream just froze on the main screen. Did the logging daemon crash during the switchover?”</em></p>
+      <p>시연 위기였다. 이런 순간에 당황해서 <em>Oh no, it's broken! Sorry, I don't know why!</em>라고 내뱉는 순간, 아무리 하드웨어가 완벽해도 신뢰는 반 토막 난다. 도윤의 표정은 조금도 흔들리지 않았다. 지호가 어댑터를 확인하는 2초 사이, 도윤은 라이브 데모 위기 대응의 3단 정석—<strong>침착한 시간 벌기 → 증상과 원인 사실 분리 → 백업 플랜 전환</strong>을 곧바로 꺼내 들었다.</p>
+      <p><em>“Bear with me for just a second, Marcus—classic live-demo gremlins!”</em> 도윤이 여유로운 미소로 긴장을 가볍게 풀어낸 뒤, 곧장 정확한 사실을 분리해 설명했다. <em>“Notice that the physical controller and oscilloscope on the rack stayed green at 37.4 milliseconds—what froze is only the wireless HDMI caster to the ceiling projector, not the logging daemon. Let me switch over to our wired backup console right here so you can inspect the exact millisecond audit log.”</em></p>
+      <p>채린이 미리 준비해 둔 유선 백업 노트북의 HDMI 케이블을 3초 만에 꽂았다. 사실 어젯밤 호텔 방에서 도윤이 “무선 프로젝터는 현장에서 열 번 중 두 번은 꼭 끊긴다”며 지호와 함께 미리 유선 미러링 콘솔을 세팅해 둔 덕분이었다. 대형 스크린이 한 번 깜박이더니, 단 1밀리초의 누락도 없이 기록된 로컬 감사 로그 스트림이 선명하게 떠올랐다. <em>[10:04:12.008] LINK_DOWN → [10:04:12.045] LOCAL_GUARDRAIL_ACTIVE (37ms) → ZERO_PACKET_DROP</em>.</p>
+      <p>관람 유리 너머에서 팔짱을 끼고 있던 헨릭의 미소가 서서히 사라졌다. 도윤은 흔들림 없는 목소리로 청중의 시선을 다시 로그 타임스탬프로 끌어왔다. <em>“As you can see on the third line, every single deterministic guardrail check fired within 4 milliseconds of link loss, and the audit hash remained intact throughout the entire outage.”</em></p>
+      <p>도윤이 지호에게 눈짓해 광케이블을 다시 꽂게 했다. <em>“Now let's plug the fiber back in—and as you can see in real time, the edge buffer flushes all 72 seconds of queued telemetry in 1.8 seconds with zero loss.”</em></p>
+      <p>탄 감독관이 자리에서 일어나 직접 유선 콘솔 앞으로 걸어와 타임스탬프와 해시 로그를 눈으로 대조했다. 몇 초의 정적 끝에 탄 감독관이 오실로스코프와 유선 콘솔 로그를 번갈아 확인하더니, 평가 시트에 굵은 녹색 펜으로 체크 표시를 그었다. <em>“37.4 milliseconds switchover, 1.8 seconds resync, zero packet drop under 18-decibel attenuation. Horizon-Grid officially passes the Singapore LTA technical gate.”</em></p>
+      <p>랩 안에 짧은 박수가 터졌다. 클레어가 가죽 메모장을 덮으며 도윤에게 다가왔다. <em>“Impressive recovery under pressure, Doyoon. You didn't panic when the projector froze, and the wired audit log proves the guardrail held. As promised, I will champion the Section 4 revision with London legal.”</em></p>
+      <p>마커스 린 위원장도 자리에서 일어나 도윤과 악수를 나누었다. 다만 그의 표정에는 축하와 함께 여전히 신중한 긴장감이 남아 있었다. <em>“Strong showing in Singapore. That said, Singapore was a controlled lab—next week in London, you'll be running live integration tests against municipal legacy hardware. Keep your backup plans just as sharp.”</em></p>
+      <p>싱가포르 PoC 통과! 하지만 마커스의 말대로 승부는 끝나지 않았다. 랩 밖 복도로 나오자마자, 도윤의 스마트폰에 서울 본사 오태준 차장의 긴급 슬랙 알림이 울렸다.</p>
+      <p><em>@doyoon 런던 세관 통관 지연 떴다. 다음 주 월요일 런던 현장 통합 테스트용 예비 컨트롤러 랙 2대가 히드로 화물 터미널에 묶였어. 일정 이틀 밀릴 수도 있으니, 런던 도착하기 전에 클레어한테 선제적으로 지연 가능성부터 보고해.</em></p>
+      <p>도윤이 화면을 들여다보며 짧게 숨을 들이켰다. 싱가포르의 환호가 채 식기도 전에, 런던발 일정 지연이라는 거대한 파도가 덮쳐 오고 있었다. “채린아, 지호야. 비행기 타기 전에 런던으로 보낼 <strong>선제적 일정 지연 통보 메일</strong>부터 써야겠다. 다음 무대 런던은 시작부터 만만치 않겠는데.”</p>
+
+      <details class="study-box">
+        <summary>📘 제10화 핵심 정리 노트 — 라이브 데모 시연 &amp; 돌발 상황 수습 영어</summary>
+        <div class="study-content">
+          <h4>1. 라이브 데모(Live Demo) 3단계 내레이션</h4>
+          <ul>
+            <li><strong>① 화면 불러오기</strong>: <code>Let me pull up our live telemetry dashboard.</code> (실시간 대시보드를 띄워 보겠습니다)</li>
+            <li><strong>② 시선 가이드</strong>: <code>What you're looking at on the left is ...</code> (왼쪽에 보시는 화면이 ~입니다) / <code>Watch what happens when we ...</code> (~할 때 무슨 일이 일어나는지 주목해 보세요)</li>
+            <li><strong>③ 실시간 결과 확인</strong>: <code>As you can see in real time, ...</code> (실시간으로 보시는 것처럼, ...)</li>
+          </ul>
+          <h4>2. 시연 중 돌발 장애(Demo Freeze) 수습 3단 멘트</h4>
+          <ul>
+            <li><strong>① 침착하게 시간 벌기</strong>: <code>Bear with me for just a second.</code> (잠시만 기다려 주시겠어요?) / <code>Classic live-demo gremlins!</code> (라이브 시연 단골 장난이네요—가벼운 유머)</li>
+            <li><strong>② 사실과 증상 분리</strong>: <code>What froze is only the HDMI caster, not the backend service.</code> (멈춘 건 화면 전송기뿐이지 백엔드가 아닙니다)</li>
+            <li><strong>③ 백업 플랜 전환</strong>: <code>Let me switch over to our wired backup console.</code> (유선 백업 콘솔로 바로 전환하겠습니다)</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">✍️ 5분 실전 영작 챌린지 — 데모 화면이 멈췄을 때 3문장 수습하기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 제품 라이브 시연 중 와이파이 끊김으로 화면이 멈췄을 때, ① <code>Bear with me</code>로 시간 벌기 → ② 앱이 아니라 회의실 와이파이 문제임을 밝히기 → ③ 미리 녹화해 둔 백업 영상/핫스팟으로 전환하는 3문장을 써 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Bear with me for just a second.</code> 포함</li>
+              <li>② <code>not the app itself</code> 형태로 사실 분리</li>
+              <li>③ <code>Let me switch over to ...</code>로 백업 전환</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>Oh no / broken / sorry I failed</code> 같은 패닉 표현 없이 침착하게 3단계가 이어지면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 모범 답안</summary>
+              <pre>Bear with me for just a second—looks like we hit a minor live-demo hiccup.
+The app itself is still running fine; it's just the conference room Wi-Fi dropping out.
+Let me switch over to my mobile hotspot and pull up the live screen again.</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제10화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.10 하",
+    "stemHtml": "라이브 데모나 화상 회의 중 화면·대시보드를 불러와 띄울 때 쓰는 가장 자연스러운 동사구는?",
+    "choices": [
+      "Let me pull up our live dashboard.",
+      "Let me push down our live dashboard.",
+      "Let me throw out our live dashboard.",
+      "Let me cut off our live dashboard."
+    ],
+    "answer": 0,
+    "okMsg": "pull up은 컴퓨터 화면에 파일·웹페이지·대시보드를 '띄우다/불러오다'라는 필수 실무 표현입니다!",
+    "explanationHtml": "<code>Let me pull up the slide / dashboard / log</code>는 화면 공유와 시연에서 매일 쓰입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "시연 중 화면 로딩이나 연결에 몇 초가 걸릴 때, 청중에게 <strong>“잠시만 양해하고 기다려 주세요”</strong>라고 침착하게 말하는 관용 표현은?",
+    "choices": [
+      "Bear with me for just a second.",
+      "Run away from me for just a second.",
+      "Fight with me for just a second.",
+      "Forget about me for just a second."
+    ],
+    "answer": 0,
+    "okMsg": "Bear with me(잠시만 참고 기다려 주세요)는 발표·데모·통화 중 돌발 지연을 프로페셔널하게 넘기는 황금 표현입니다!",
+    "explanationHtml": "<code>Sorry, it's broken!</code> 대신 <code>Bear with me for just a second</code>라고 말하면 신뢰감을 유지할 수 있습니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "데모 화면의 특정 영역으로 청중의 시선을 유도할 때 가장 자연스러운 표현은?",
+    "choices": [
+      "What you're looking at on the left is live traffic telemetry.",
+      "You must guess what is on the left by yourself.",
+      "Don't look at the left because it is too complicated. — 공식 합의 기준",
+      "The left side has something I forgot to explain."
+    ],
+    "answer": 0,
+    "okMsg": "What you're looking at on the left/right is ~는 화면 속 핵심 영역으로 시선을 딱 모아 주는 시연 공식입니다!",
+    "explanationHtml": "청중이 화면 어디를 봐야 할지 헤매지 않도록 <code>What you're looking at on the left is...</code>로 가이드해야 합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "주 시스템이나 디스플레이에 문제가 생겨 <strong>백업 장치로 전환하겠다</strong>고 안내하는 표현은?",
+    "choices": [
+      "Let me switch over to our wired backup console.",
+      "Let me cancel the entire project permanently.",
+      "Let me turn off all backup consoles right now. (글로벌 협업 원칙)",
+      "Let me walk out of the lab without a demo."
+    ],
+    "answer": 0,
+    "okMsg": "switch over to ~는 다른 화면·장치·플랜으로 매끄럽게 전환한다는 뜻입니다!",
+    "explanationHtml": "<code>switch over to our backup console / mobile hotspot</code>으로 당황하지 않고 대안을 즉시 실행합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "시연 중 청중에게 곧 일어날 핵심 동작에 집중하도록 이끄는 표현은?",
+    "choices": [
+      "Watch what happens when we unplug the primary fiber link.",
+      "Close your eyes when we unplug the primary fiber link.",
+      "Ignore what happens when we unplug the primary fiber link.",
+      "Never look at what happens when we unplug the fiber link."
+    ],
+    "answer": 0,
+    "okMsg": "Watch what happens when ~는 라이브 시연의 하이라이트 직전에 청중의 몰입도를 끌어올리는 표현입니다!",
+    "explanationHtml": "핵심 기능을 시연하기 직전에 <code>Watch what happens when...</code>을 쓰면 청중의 시선이 정확히 포인트에 모입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "도윤이 시연 화면이 멈췄을 때 쓴 표현 <code>classic live-demo gremlins!</code>의 뉘앙스로 가장 알맞은 것은?",
+    "choices": [
+      "라이브 시연 때면 으레 생기는 사소한 기계 장난이라며 가벼운 유머로 긴장을 푸는 표현",
+      "경쟁사가 몰래 장비를 망가뜨렸다고 공식적으로 고발하는 표현",
+      "소프트웨어에 치명적 바이러스가 감염되었음을 시인하는 표현",
+      "해외 파트너 협업 시 청중이 질문하지 못하도록 대화를 강제로 끊는 표현 — 공식 합의 문서 적용"
+    ],
+    "answer": 0,
+    "okMsg": "tech/demo gremlins는 원인 불명의 사소한 기계 오작동을 유머러스하게 부르는 영미권 실무 표현입니다!",
+    "explanationHtml": "돌발 상황에서 가볍고 침착한 유머 한 마디는 청중의 불안을 가라앉히고 발표자의 여유를 보여 줍니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "마커스 린이 시연 후 건넨 조언 <code>Singapore was a controlled lab—next week in London, you'll be running live integration tests against legacy hardware.</code>의 의미는?",
+    "choices": [
+      "싱가포르는 통제된 실험실 환경이었지만, 다음 주 런던에서는 기존 레거시 장비와 맞물리는 실전 통합 테스트가 기다린다",
+      "싱가포르 시연이 실패했으므로 런던 테스트는 전면 취소되었다",
+      "런던에는 오래된 장비가 전혀 없으므로 시연이 훨씬 쉬울 것이다",
+      "싱가포르 실험실 장비를 런던으로 가져가지 않아도 자동으로 통과된다"
+    ],
+    "answer": 0,
+    "okMsg": "controlled lab(통제된 실험실) vs live integration against legacy hardware(레거시 장비 대상 실전 통합)의 대비입니다!",
+    "explanationHtml": "싱가포르 PoC 통과를 인정하면서도 런던 현장의 더 높은 난이도를 예고하는 신중한 평가입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "라이브 데모 중 화면이 멈췄을 때 <strong>가장 프로페셔널한 수습 3단계 순서</strong>는?",
+    "choices": [
+      "Bear with me로 시간 벌기 → 멈춘 범위(화면 전송기 vs 본체) 사실 분리 → 백업 콘솔로 즉시 전환",
+      "글로벌 실무 기준으로 패닉하며 계속 사과하기 → 청중에게 와이파이 고쳐 달라 요청하기 → 시연 포기하기 (해외 협업 시 표준)",
+      "화면이 안 보인다는 사실을 무시하기 → 없는 그래프를 말로만 설명하기 → 질문 안 받기",
+      "장비 제조사 탓하기 → 10분간 침묵하며 재부팅 기다리기 → 회의 강제 종료하기"
+    ],
+    "answer": 0,
+    "okMsg": "침착한 시간 벌기 → 증상/원인 사실 분리 → 미리 준비한 백업 전환이 라이브 시연 생존의 3원칙입니다!",
+    "explanationHtml": "문제가 생겼을 때 '무엇은 정상이고 무엇만 문제인지' 명확히 분리해 주면 청중의 신뢰가 오히려 올라갑니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "클레어의 칭찬 <code>Impressive recovery under pressure, Doyoon.</code>에서 <code>under pressure</code>의 뜻과 문맥상 의미는?",
+    "choices": [
+      "높은 압박감과 돌발 위기 속에서도 흔들리지 않고 훌륭하게 수습했다",
+      "기압이 낮은 지하 실험실에서 장비가 잘 작동했다 (글로벌 협업 원칙)",
+      "상대방을 강하게 압박해서 계약을 억지로 따냈다",
+      "압력 센서의 수치가 기준치를 초과해 경보가 울렸다"
+    ],
+    "answer": 0,
+    "okMsg": "under pressure는 '압박감/긴장된 위기 상황 속에서'라는 뜻으로, 위기 대처 능력을 칭찬할 때 자주 쓰입니다!",
+    "explanationHtml": "<code>stay calm under pressure</code>, <code>impressive recovery under pressure</code>는 리더십 평가의 핵심 칭찬 표현입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 중 데모 장애 발생 시 <strong>사실 분리(핵심 기능 정상 vs 표시 장치 오류)</strong>를 가장 정확하고 신뢰감 있게 전달하는 문장은?",
+    "choices": [
+      "Everything crashed and I think our server is completely dead right now.",
+      "Notice that the controller itself stayed green at 37ms—what froze is only the wireless HDMI caster, not the logging daemon.",
+      "I have no idea what happened, maybe my colleague forgot to plug something in.",
+      "Please pretend the screen didn't freeze and just trust my slide numbers."
+    ],
+    "answer": 1,
+    "okMsg": "하드웨어 정상(37ms)과 무선 HDMI 전송기 멈춤을 명확히 분리해 주면, 청중은 기술 자체의 안정성을 신뢰합니다!",
+    "explanationHtml": "원인 불명 패닉이나 동료 탓 대신, 눈으로 확인 가능한 정상 지표와 국한된 오류 범위를 정확히 분리하는 것이 핵심입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>pull up</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "실제 업무 문서에서 파일을 영구 삭제하다 (글로벌 실무 기준)",
+      "케이블을 뽑다",
+      "화면 공유나 시연 중 대시보드·파일을 불러와 띄우다",
+      "회의를 종료하다"
+    ],
+    "answer": 2,
+    "okMsg": "pull up = 화면 공유나 시연 중 대시보드·파일을 불러와 띄우다!",
+    "explanationHtml": "실무 예문: <code>Let me pull up our live telemetry dashboard.</code> — <code>pull up</code>은(는) ‘화면 공유나 시연 중 대시보드·파일을 불러와 띄우다’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>Bear with me</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "시연을 즉시 포기하다",
+      "상대에게 화를 내다",
+      "공식 비즈니스 상황에서 질문을 차단하다 — 공식 합의 문서 적용",
+      "시연 지연·로딩 중 침착하게 잠시 양해를 구하다"
+    ],
+    "answer": 3,
+    "okMsg": "Bear with me = 시연 지연·로딩 중 침착하게 잠시 양해를 구하다!",
+    "explanationHtml": "실무 예문: <code>Bear with me for just a second!</code> — <code>Bear with me</code>은(는) ‘시연 지연·로딩 중 침착하게 잠시 양해를 구하다’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>What you're looking at</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "발표를 끝내기",
+      "청중의 질문을 거절하기",
+      "화면 속 특정 영역으로 청중의 시선을 안내하기",
+      "해외 파트너 협업 시 오류를 숨기기 — 공식 합의 문서 적용"
+    ],
+    "answer": 2,
+    "okMsg": "What you're looking at = 화면 속 특정 영역으로 청중의 시선을 안내하기!",
+    "explanationHtml": "실무 예문: <code>What you're looking at on the left is live telemetry.</code> — <code>What you're looking at</code>은(는) ‘화면 속 특정 영역으로 청중의 시선을 안내하기’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>switch over to</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "일정을 취소하다",
+      "전체 시스템을 종료하다",
+      "장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환",
+      "실제 업무 문서에서 원래 상태로 돌아가다 (해외 협업 시 표준)"
+    ],
+    "answer": 2,
+    "okMsg": "switch over to = 장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환!",
+    "explanationHtml": "실무 예문: <code>Let me switch over to our wired backup console.</code> — <code>switch over to</code>은(는) ‘장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>under pressure</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "여유로운 휴가 중에",
+      "사전 리허설 없이",
+      "저가 예산으로 (해외 협업 시 표준)",
+      "높은 압박감과 돌발 위기 상황 속에서"
+    ],
+    "answer": 3,
+    "okMsg": "under pressure = 높은 압박감과 돌발 위기 상황 속에서!",
+    "explanationHtml": "실무 예문: <code>Impressive recovery under pressure, Doyoon.</code> — <code>under pressure</code>은(는) ‘높은 압박감과 돌발 위기 상황 속에서’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "실전 비즈니스 영어 표현 <code>live-demo gremlins</code>의 정확한 실무 의미로 가장 알맞은 것은?",
+    "choices": [
+      "치명적 보안 해킹 공격",
+      "실제 업무 문서에서 경쟁사의 법적 소송 — 공식 합의 문서 적용",
+      "라이브 시연 때 으레 생기는 사소한 기계 장난(유머)",
+      "계약 위반 위약금"
+    ],
+    "answer": 2,
+    "okMsg": "live-demo gremlins = 라이브 시연 때 으레 생기는 사소한 기계 장난(유머)!",
+    "explanationHtml": "실무 예문: <code>Bear with me—classic live-demo gremlins!</code> — <code>live-demo gremlins</code>은(는) ‘라이브 시연 때 으레 생기는 사소한 기계 장난(유머)’을 뜻합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>화면 공유나 시연 중 대시보드·파일을 불러와 띄우다</blockquote>",
+    "choices": [
+      "account for",
+      "false choice",
+      "Bridge Back",
+      "pull up"
+    ],
+    "answer": 3,
+    "okMsg": "'화면 공유나 시연 중 대시보드·파일을 불러와 띄우다'에 해당하는 핵심 표현은 pull up입니다!",
+    "explanationHtml": "<code>pull up</code>은(는) 실무에서 <code>Let me pull up our live telemetry dashboard.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>시연 지연·로딩 중 침착하게 잠시 양해를 구하다</blockquote>",
+    "choices": [
+      "account for",
+      "bottleneck",
+      "Bear with me",
+      "a very brave proposal"
+    ],
+    "answer": 2,
+    "okMsg": "'시연 지연·로딩 중 침착하게 잠시 양해를 구하다'에 해당하는 핵심 표현은 Bear with me입니다!",
+    "explanationHtml": "<code>Bear with me</code>은(는) 실무에서 <code>Bear with me for just a second!</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>화면 속 특정 영역으로 청중의 시선을 안내하기</blockquote>",
+    "choices": [
+      "FYI",
+      "What you're looking at",
+      "Sounds like a plan",
+      "Call to Action (CTA)"
+    ],
+    "answer": 1,
+    "okMsg": "'화면 속 특정 영역으로 청중의 시선을 안내하기'에 해당하는 핵심 표현은 What you're looking at입니다!",
+    "explanationHtml": "<code>What you're looking at</code>은(는) 실무에서 <code>What you're looking at on the left is live telemetry.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "다음 설명에 해당하는 비즈니스 영어 표현은?<br><blockquote>장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환</blockquote>",
+    "choices": [
+      "housekeeping items",
+      "switch over to",
+      "Low-Context Culture",
+      "when things went sideways"
+    ],
+    "answer": 1,
+    "okMsg": "'장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환'에 해당하는 핵심 표현은 switch over to입니다!",
+    "explanationHtml": "<code>switch over to</code>은(는) 실무에서 <code>Let me switch over to our wired backup console.</code>처럼 활용됩니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>pull up</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Let me pull up our live telemetry dashboard.</code></blockquote>",
+    "choices": [
+      "해외 파트너 협업 시 케이블을 뽑다 — 서면 확인 절차 포함",
+      "화면 공유나 시연 중 대시보드·파일을 불러와 띄우다",
+      "파일을 영구 삭제하다",
+      "회의를 종료하다"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 pull up은(는) '화면 공유나 시연 중 대시보드·파일을 불러와 띄우다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Let me pull up our live telemetry dashboard.</code>에서 <code>pull up</code>은 ‘화면 공유나 시연 중 대시보드·파일을 불러와 띄우다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>Bear with me</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Bear with me for just a second!</code></blockquote>",
+    "choices": [
+      "질문을 차단하다",
+      "시연 지연·로딩 중 침착하게 잠시 양해를 구하다",
+      "시연을 즉시 포기하다",
+      "상대에게 화를 내다"
+    ],
+    "answer": 1,
+    "okMsg": "예문 속 Bear with me은(는) '시연 지연·로딩 중 침착하게 잠시 양해를 구하다'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Bear with me for just a second!</code>에서 <code>Bear with me</code>은 ‘시연 지연·로딩 중 침착하게 잠시 양해를 구하다’의 역할을 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>What you're looking at</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>What you're looking at on the left is live telemetry.</code></blockquote>",
+    "choices": [
+      "화면 속 특정 영역으로 청중의 시선을 안내하기",
+      "오류를 숨기기",
+      "발표를 끝내기",
+      "청중의 질문을 거절하기"
+    ],
+    "answer": 0,
+    "okMsg": "예문 속 What you're looking at은(는) '화면 속 특정 영역으로 청중의 시선을 안내하기'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>What you're looking at on the left is live telemetry.</code>에서 <code>What you're looking at</code>은 ‘화면 속 특정 영역으로 청중의 시선을 안내하기’의 역할을 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 예문에서 핵심 표현 <code>switch over to</code>이(가) 전달하는 의도로 가장 알맞은 것은?<br><blockquote><code>Let me switch over to our wired backup console.</code></blockquote>",
+    "choices": [
+      "전체 시스템을 종료하다",
+      "일정을 취소하다",
+      "장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환",
+      "원래 상태로 돌아가다"
+    ],
+    "answer": 2,
+    "okMsg": "예문 속 switch over to은(는) '장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환'이라는 실무 의도를 정확히 전달합니다!",
+    "explanationHtml": "<code>Let me switch over to our wired backup console.</code>에서 <code>switch over to</code>은 ‘장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환’의 역할을 합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>pull up</code> &nbsp;&nbsp; ㄴ. <code>Bear with me</code> &nbsp;&nbsp; ㄷ. <code>What you're looking at</code></blockquote>",
+    "choices": [
+      "ㄱ-화면 속 특정 영역으로 청중의 시 / ㄴ-시연 지연·로딩 중 침착하게 잠시 / ㄷ-화면 공유나 시연 중 대시보드·파",
+      "ㄱ-화면 공유나 시연 중 대시보드·파 / ㄴ-시연 지연·로딩 중 침착하게 잠시 / ㄷ-화면 속 특정 영역으로 청중의 시",
+      "ㄱ-화면 공유나 시연 중 대시보드·파 / ㄴ-화면 속 특정 영역으로 청중의 시 / ㄷ-시연 지연·로딩 중 침착하게 잠시",
+      "ㄱ-시연 지연·로딩 중 침착하게 잠시 / ㄴ-화면 공유나 시연 중 대시보드·파 / ㄷ-화면 속 특정 영역으로 청중의 시"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ(pull up), ㄴ(Bear with me), ㄷ(What you're looking at)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>pull up</code>=화면 공유나 시연 중 대시보드·파일을 불러와 띄우다, <code>Bear with me</code>=시연 지연·로딩 중 침착하게 잠시 양해를 구하다, <code>What you're looking at</code>=화면 속 특정 영역으로 청중의 시선을 안내하기입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 비즈니스 표현과 그 뜻이 <strong>모두 올바르게 짝지어진</strong> 것은?<br><blockquote>ㄱ. <code>switch over to</code> &nbsp;&nbsp; ㄴ. <code>under pressure</code> &nbsp;&nbsp; ㄷ. <code>live-demo gremlins</code></blockquote>",
+    "choices": [
+      "ㄱ-장애 시 준비된 백업 장치·플랜으 / ㄴ-라이브 시연 때 으레 생기는 사소 / ㄷ-높은 압박감과 돌발 위기 상황 속",
+      "ㄱ-높은 압박감과 돌발 위기 상황 속 / ㄴ-장애 시 준비된 백업 장치·플랜으 / ㄷ-라이브 시연 때 으레 생기는 사소",
+      "ㄱ-장애 시 준비된 백업 장치·플랜으 / ㄴ-높은 압박감과 돌발 위기 상황 속 / ㄷ-라이브 시연 때 으레 생기는 사소",
+      "ㄱ-라이브 시연 때 으레 생기는 사소 / ㄴ-높은 압박감과 돌발 위기 상황 속 / ㄷ-장애 시 준비된 백업 장치·플랜으"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(switch over to), ㄴ(under pressure), ㄷ(live-demo gremlins)의 의미가 정확히 짝지어졌습니다!",
+    "explanationHtml": "<code>switch over to</code>=장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환, <code>under pressure</code>=높은 압박감과 돌발 위기 상황 속에서, <code>live-demo gremlins</code>=라이브 시연 때 으레 생기는 사소한 기계 장난(유머)입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 화면 공유나 시연 중 대시보드·파일을 불러와 띄우다</blockquote>",
+    "choices": [
+      "Let's deprioritize non-essential features to next month.",
+      "Let me pull up our live telemetry dashboard.",
+      "All in favor? Motion carried unanimously!",
+      "To the team that never pointed fingers when things went sideways."
+    ],
+    "answer": 1,
+    "okMsg": "'화면 공유나 시연 중 대시보드·파일을 불러와 띄우다' 상황에는 Let me pull up our live telemetry dashboard.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>pull up</code>가 자연스럽게 녹아 있는 <code>Let me pull up our live telemetry dashboard.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>Bear with me</code>은(는) ‘시연 지연·로딩 중 침착하게 잠시 양해를 구하다’을 뜻한다.<br>ㄴ. <code>What you're looking at</code>은(는) ‘청중의 질문을 거절하기’을 뜻한다.<br>ㄷ. <code>What you're looking at on the left is live telemetry.</code>는 ‘화면 속 특정 영역으로 청중의 시선을 안내하기’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 What you're looking at의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>What you're looking at</code>의 올바른 뜻은 ‘화면 속 특정 영역으로 청중의 시선을 안내하기’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 <실무 상황>에서 가장 프로페셔널하게 사용할 수 있는 영문 표현은?<br><blockquote>상황: 화면 속 특정 영역으로 청중의 시선을 안내하기</blockquote>",
+    "choices": [
+      "Most vendors would spend twenty minutes pointing fingers.",
+      "What you're looking at on the left is live telemetry.",
+      "Wait time dropped by 42.5%, down to 54 seconds.",
+      "Let me hand it over to Chaerin for TCO."
+    ],
+    "answer": 1,
+    "okMsg": "'화면 속 특정 영역으로 청중의 시선을 안내하기' 상황에는 What you're looking at on the left is live telemetry.가 가장 정확하고 자연스럽습니다!",
+    "explanationHtml": "핵심 표현 <code>What you're looking at</code>가 자연스럽게 녹아 있는 <code>What you're looking at on the left is live telemetry.</code>가 정답입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 비즈니스 영어 설명 중 <strong>옳은 것만</strong>을 모두 고른 것은?<br><blockquote>ㄱ. <code>switch over to</code>은(는) ‘장애 시 준비된 백업 장치·플랜으로 매끄럽게 전환’을 뜻한다.<br>ㄴ. <code>under pressure</code>은(는) ‘여유로운 휴가 중에’을 뜻한다.<br>ㄷ. <code>Impressive recovery under pressure, Doyoon.</code>는 ‘높은 압박감과 돌발 위기 상황 속에서’ 상황에서 자연스럽게 쓰인다.</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ은 참, ㄴ은 under pressure의 의미를 잘못 설명한 거짓입니다!",
+    "explanationHtml": "<code>under pressure</code>의 올바른 뜻은 ‘높은 압박감과 돌발 위기 상황 속에서’이므로 ㄴ은 틀렸고, ㄱ과 ㄷ만 옳습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
