@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제6화. 생성을 위임하는 주조소, 심플 팩토리와 팩토리 메서드 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="6">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 생성의 공방: 팩토리·추상 팩토리·싱글턴·빌더·프로토타입 · EP.06</div>
+      <h1>제6화. 생성을 위임하는 주조소, 심플 팩토리와 팩토리 메서드</h1>
+      <p class="ep-sub">Ch.06 · 심플 팩토리(Simple Factory) · 팩토리 메서드 패턴(Factory Method) · 객체 생성 캡슐화 · 의존성 역전 원칙(DIP)</p>
+    </div>
+
+    <article class="story-card">
+      <p>검은 아치 다리를 건너 들어선 고딕 성채 《오브젝트빌》의 중앙 주조 공방 지구. 사방에서 붉은 쇳물이 굉음을 내며 쏟아졌고, 천장에는 수십 개의 거대한 청동 용광로가 쇠사슬에 매달려 흔들리고 있었다. 뜨거운 열기와 유황 섞인 쇳가루 냄새가 공방 안을 자욱하게 채웠고, 쇠망치가 모루를 내리칠 때마다 주황빛 불티가 검은 석벽 위로 비처럼 흩어졌다. 북부 구역과 남부 구역, 그리고 동부 외곽 지점마다 제각기 다른 파수꾼 기체를 찍어 내는 대형 생산 라인이 시커먼 증기를 뿜고 있었다.</p>
+      <p>검은 외투 깃을 세운 베르너 카인이 중앙 배급소 터미널을 열자, 화면 가득 <code>new NorthGargoyle()</code>, <code>new SouthGargoyle()</code>, <code>new EastIronKnight()</code> 같은 직접 생성 코드가 수십 군데나 흩어져 박혀 있었다. 베르너가 천천히 고개를 돌려, 화면 너머—이 문장을 읽는 당신의 정면—를 향해 싸늘한 눈웃음을 지었다.</p>
+      <p>“자, 보십시오. 상층 귀족 길드는 인터페이스를 흉내 낸다며 <code>Automaton unit;</code>이라고 변수 타입만 그럴듯하게 선언해 놓고는, 바로 아랫줄에서 <code>unit = new NorthGargoyle();</code>를 주문 함수마다 일일이 박아 넣었습니다. <code>new</code> 연산자는 구체 클래스에 코드를 용접해 버리는 가장 끈적한 접착제인데 말이죠.”</p>
+      <p>주조 공방 입구를 지키고 있던 수인 감찰관 <strong>레오나르</strong>가 은색 제복을 펄럭이며 사자 갈기를 세우고 수다스럽게 쏘아붙였다. “흥, 하층 아키텍트! 광장에서 운 좋게 한 번 이겼다고 주조 공방까지 넘보나? 어차피 파수꾼을 만들려면 어딘가에서는 반드시 <code>new</code>를 호출해야 하잖아! <code>new</code> 없이 객체를 공중에서 마법으로 뽑아낼 셈이야?”</p>
+      <p>마르쿠스가 기름 묻은 장갑을 탁탁 털며 능청스럽게 받아쳤다. “어딘가에서 <code>new</code>를 호출해야 하는 건 맞지. 문제는 그 <strong>변하는 생성 코드</strong>가 주문·조립·검수·포장 로직이 들어 있는 핵심 클래스 안에 뒤섞여 있다는 거야. 새 파수꾼 모델이 나올 때마다 핵심 주문서 코드를 매번 뜯어고쳐야 하니까.”</p>
+      <p>베르너가 강철 손가락으로 화면의 <code>if-else</code> 생성 덩어리를 뚝 잘라내어 별도의 상자 안으로 옮겼다. “가장 먼저 배우는 1단계 기법이 바로 <strong>심플 팩토리</strong>—<em>Simple Factory</em>—야. 엄밀히 말해 GoF 23대 정식 패턴이라기보다는 실무 관용구에 가깝지. 흩어져 있던 <code>new</code> 생성 분기문을 <code>SimpleAutomatonFactory.create(type)</code>라는 <strong>전담 공장 클래스 한 곳</strong>으로 몰아넣고, 주문 로직은 그 공장에게 ‘기체 하나 만들어 줘’라고 요청만 하는 거야.”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 팔짱을 낀 채 불친절하게 지적했다. “하지만 심플 팩토리만으로는 이 거대한 성채의 지점별 차이를 감당 못 해. 지금 북부 지점은 방한 장갑이 붙은 <code>NorthGargoyle</code>을 찍어 내고, 남부 지점은 내열 코팅이 된 <code>SouthGargoyle</code>을 찍어 내야 하잖아? 지점이 열 곳으로 늘어나면 심플 팩토리 하나가 또 거대한 분기 괴물로 비대해질 뿐이야.”</p>
+      <p>구체관절 도자기 인형 <strong>포르셀라</strong>가 단호하게 고개를 끄덕였다. “게다가 각 지점이 멋대로 공장을 따로 쓰면, ‘조립 → 열처리 → 안전 검수 → 출고’라는 성채 공통 품질 절차마저 제각각 망가져 버려.”</p>
+      <p>“바로 그 두 마리 토끼를 한 방에 잡는 정식 GoF 생성 패턴이 <strong>팩토리 메서드 패턴</strong>—<em>Factory Method Pattern</em>—이다.” 베르너가 공중에 붉은 홀로그램 설계도 두 층을 깔끔하게 세웠다.</p>
+      <p>베르너의 목소리가 용광로 굉음을 뚫고 또렷하게 울렸다. “팩토리 메서드 패턴의 정의는 정확하다. <strong>객체를 생성하기 위한 추상 인터페이스를 부모 클래스에 정의하되, 실제로 어떤 구체 클래스의 인스턴스를 만들지는 서브클래스가 결정하도록 위임하는 패턴</strong>이지.”</p>
+      <p>베르너가 추상 부모 클래스 <code>FoundryStore</code>를 펼쳤다. “잘 봐라. 부모 클래스 <code>FoundryStore</code>에는 절대 바뀌지 않는 표준 주문 절차 <code>order_unit(unit_type)</code>이 들어 있다. 1단계 <code>unit = self.create_unit(unit_type)</code>로 기체를 생성하고, 2단계 <code>unit.assemble()</code>, 3단계 <code>unit.test_safety()</code>, 4단계 <code>unit.ship()</code>을 순서대로 실행해. 그런데 여기서 핵심은 <strong><code>create_unit(unit_type)</code>이 추상 메서드—바로 팩토리 메서드</strong>라는 점이야!”</p>
+      <p>마르쿠스의 눈이 번쩍 뜨였다. “아! 부모 클래스 <code>FoundryStore</code>는 <code>create_unit()</code>이 북부 기체를 돌려줄지 남부 기체를 돌려줄지 전혀 모르고, 오직 <strong>추상 제품 인터페이스 <code>Automaton</code></strong>만 받아서 조립·검수·출고 절차를 수행하는구나! 그리고 실제 생성 결정은 자식 클래스인 <code>NorthFoundry</code>와 <code>SouthFoundry</code>가 <code>create_unit()</code>을 오버라이드해서 각자 책임지는 거네!”</p>
+      <p>“완벽해!” 솔라리스가 은빛 손끝으로 의존성 화살표의 방향을 공중에 그려 보였다. “이제 화살표가 어떻게 뒤집혔는지 봐. 예전에는 고수준 모듈인 <code>FoundryStore</code>가 <code>NorthGargoyle</code>, <code>SouthGargoyle</code>, <code>EastKnight</code> 같은 저수준 구체 클래스 열 개를 직접 가리키며 의존하고 있었어. 하지만 팩토리 메서드를 적용한 순간—고수준 <code>FoundryStore</code>도 <strong>추상 <code>Automaton</code> 인터페이스</strong>를 가리키고, 저수준 구체 제품들도 <strong>추상 <code>Automaton</code> 인터페이스</strong>를 가리키게 돼!”</p>
+      <p>베르너가 레오나르를 정면으로 내려다보며 선언했다. “이게 바로 우리가 초반에 세운 다섯 번째 석주, <strong>DIP—의존성 역전 원칙</strong>—의 실전 구현이다. <strong>고수준 구성 요소와 저수준 구성 요소가 모두 추상화에 의존하게 만들어, 구체 클래스로부터 완벽히 해방시키는 것.</strong> 내일 서부 지점이 새로 생겨도 <code>FoundryStore</code>의 기존 주문 코드는 단 한 줄도 건드리지 않고 <code>WestFoundry</code> 서브클래스 하나만 추가하면 끝이야.”</p>
+      <p>레오나르가 당황해 털을 곤두세우며 따졌다. “말도 안 돼! 그렇다면 내 중앙 주조 감찰 인장이 찍힌 기존 단일 생성 라인은 어떻게 되는 거냐?! 지점마다 <code>create_unit()</code>으로 각자 기체를 뽑으면 내 독점 승인권이 날아가잖아!”</p>
+      <p>“정확히 파악했군, 감찰관.” 베르너가 가식적인 미소를 띠며 터미널의 배포 키를 눌렀다. “네가 독점하던 거대 <code>if-else</code> 중앙 라인은 방금 폐기되었다. 이제 북부·남부 지점이 표준 <code>FoundryStore</code> 규격만 지키면 독자적으로 기체를 생산하면서도, 품질 검수 단계는 단 하나도 빠짐없이 통일된다.”</p>
+      <p>순식간에 주조 공방의 두 생산 라인이 붉은 경고등을 끄고 매끄러운 청록빛 가동 모드로 전환되었다. 거대한 쇠사슬 도르래가 일정한 박자로 돌아가며 쇳물을 거푸집에 부어 넣었고, 북부 라인에서는 서리가 낀 듯 창백한 방한 장갑 가고일이, 남부 라인에서는 흑요석처럼 검붉은 내열 코팅 가고일이 단 한 줄의 중복 검수 코드도 없이 완벽한 표준 절차대로 출고되기 시작했다. 포르셀라가 출고 컨베이어 끝에 서서 기체 관절의 이음새를 손끝으로 확인하더니 짧게 고개를 끄덕였다.</p>
+      <p>레오나르는 현장에서 자신의 주조 독점 감찰 인장 권한을 잃고 분통을 터뜨리며 은색 제복 자락을 거칠게 휘두른 채 공방 밖으로 물러났다. 그 작은 패배 덕분에 베르너와 마르쿠스 팀은 북부·남부 주조 공방 전체의 공식 출입 권한을 손에 넣었다.</p>
+      <p>마르쿠스가 출고되는 가고일 기체를 흐뭇하게 바라보며 물었다. “그런데 베르너, 한 가지 찝찝한 게 있어. 방금 북부 지점 창고에 들어가 봤더니, 북부 가고일을 조립하면서 실수로 <strong>남부 전용 합금 장갑</strong>이랑 <strong>동부 전용 냉각 엔진</strong>을 섞어 끼워 놔서 조립 라인에서 불꽃이 튀더라. 기체 한 개를 찍어 내는 건 팩토리 메서드로 해결했는데, <strong>서로 궁합이 맞아야 하는 부품 세트 전체—장갑·엔진·센서 제품군—를 통째로 일관되게 공급</strong>하려면 어떻게 해야 해?”</p>
+      <p>베르너의 은빛 의안이 주조 공방 안쪽의 거대한 부품 창고를 향했다. “좋은 관찰력이야, 마르쿠스. 상속 기반의 <strong>팩토리 메서드</strong>가 단일 제품 하나를 서브클래스에 위임해 만드는 칼날이라면, 서로 맞물려야 하는 <strong>관련 부품 제품군 전체를 구성으로 묶어 일괄 생산</strong>하는 상위 칼날이 따로 있지.”</p>
+      <p>베르너가 강철 손가락으로 안쪽 부품 창고 문을 가리켰다. “다음 공방에서는 팩토리 메서드의 쌍둥이이자 제품군 일관성의 수호자—<strong>추상 팩토리 패턴</strong>—으로 불량 부품 혼용을 원천 차단한다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제6화 핵심 정리 노트 — 심플 팩토리 &amp; 팩토리 메서드 패턴 (Factory Method)</summary>
+        <div class="study-content">
+          <h4>1. 심플 팩토리 vs 팩토리 메서드 패턴</h4>
+          <ul>
+            <li><strong>심플 팩토리 (관용구):</strong> <code>new</code> 생성 분기문을 전담 공장 클래스 한 곳에 모아 캡슐화. 단순하지만 분기가 계속 커지면 공장 클래스 자체를 수정해야 합니다.</li>
+            <li><strong>팩토리 메서드 패턴 (GoF 생성 패턴):</strong> 부모 추상 클래스(<code>Creator</code>)에 <strong>추상 팩토리 메서드 <code>createProduct()</code></strong>를 정의하고, 실제 어떤 구체 제품(<code>ConcreteProduct</code>)을 만들지는 <strong>서브클래스(<code>ConcreteCreator</code>)가 오버라이드해 결정</strong>합니다.</li>
+          </ul>
+          <h4>2. 의존성 역전 원칙(DIP)과의 연결</h4>
+          <ul>
+            <li>고수준 <code>Creator</code>의 공통 비즈니스 로직(<code>orderUnit()</code>)은 구체 제품이 아닌 <strong>추상 <code>Product</code> 인터페이스</strong>에만 의존합니다.</li>
+            <li><strong>DIP 3가지 가이드라인:</strong> ① 어떤 변수에도 구체 클래스의 참조를 직접 저장하지 않기 ② 구체 클래스에서 유도된 클래스를 만들지 않기 ③ 베이스 클래스에 이미 구현된 메서드를 오버라이드하지 않기 (항상 절대 규칙이 아니라 지향할 설계 나침반!).</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 지점별 파수꾼 주조소 팩토리 메서드</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 추상 클래스 <code>FoundryStore</code>에 공통 절차 <code>order_unit(kind)</code>와 추상 메서드 <code>create_unit(kind)</code>를 두고, <code>NorthFoundry</code>와 <code>SouthFoundry</code>가 각 지역 특화 기체를 생성하도록 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>FoundryStore.order_unit(kind)</code>는 <code>create_unit</code> 호출 후 <code>assemble() → test()</code> 순서로 공통 실행</li>
+              <li>② <code>NorthFoundry</code>는 <code>NorthGargoyle</code>, <code>SouthFoundry</code>는 <code>SouthGargoyle</code> 반환</li>
+              <li>③ 기존 <code>FoundryStore</code> 수정 없이 새 <code>WestFoundry</code>를 추가해 OCP 동작 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>FoundryStore</code> 내부에 구체 클래스 이름(<code>NorthGargoyle</code> 등)이 0번 등장하고, 각 지점이 자기 지역 기체를 정상 출고하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>from abc import ABC, abstractmethod
+class FoundryStore(ABC):
+    def order_unit(self, kind):
+        u = self.create_unit(kind)
+        u.assemble(); u.test()
+        return u
+    @abstractmethod
+    def create_unit(self, kind): pass</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제6화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.06 하",
+    "stemHtml": "<strong>팩토리 메서드 패턴(Factory Method Pattern)</strong>의 핵심 정의로 가장 알맞은 것은?",
+    "choices": [
+      "부모에 생성 인터페이스를 두고 실제 인스턴스 결정은 서브클래스에 위임한다",
+      "전역에서 단 하나의 인스턴스만 생성되도록 생성자를 private으로 영구 봉쇄한다",
+      "기존 객체의 내부 상태가 바뀔 때마다 등록된 모든 구독자에게 알림을 전파한다",
+      "기존 객체의 겉을 동일한 타입의 래퍼로 감싸서 실행 중에 기능을 여러 겹 덧붙인다"
+    ],
+    "answer": 0,
+    "okMsg": "팩토리 메서드는 객체 생성 메서드를 부모에 추상화하고 구체 클래스 결정을 서브클래스에 맡깁니다!",
+    "explanationHtml": "2번은 싱글턴, 3번은 옵저버, 4번은 데코레이터 패턴의 정의입니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "<strong>심플 팩토리(Simple Factory)</strong>에 대한 설명으로 가장 정확한 것은?",
+    "choices": [
+      "GoF 23대 정식 패턴 중 가장 복잡한 구조 패턴으로 다중 상속이 필수적이다",
+      "정식 GoF 패턴은 아니지만 객체 생성 코드를 별도 클래스로 모으는 실무 관용구다",
+      "객체를 생성하지 않고 이미 만들어진 객체의 인터페이스를 변환해 주는 전용 어댑터다",
+      "서브클래스 오버라이드만으로 동작하므로 내부에 if-else 분기문이 절대 들어갈 수 없다"
+    ],
+    "answer": 1,
+    "okMsg": "심플 팩토리는 GoF 정식 패턴은 아니지만 new 생성 로직을 한곳에 모아 결합도를 낮추는 유용한 관용구입니다!",
+    "explanationHtml": "단순한 경우에는 심플 팩토리만으로 충분하며, 지역·제품군별 확장이 필요할 때 팩토리 메서드로 발전시킵니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "팩토리 메서드 패턴이 고수준 <code>Creator</code>와 저수준 <code>ConcreteProduct</code> 모두 추상 <code>Product</code>에 의존하게 만들어 실현하는 SOLID 원칙은?",
+    "choices": [
+      "DIP (의존성 역전 원칙)",
+      "ISP (인터페이스 분리 원칙)",
+      "LSP (리스코프 치환 원칙)",
+      "SRP (단일 책임 원칙)"
+    ],
+    "answer": 0,
+    "okMsg": "고수준 Creator와 저수준 구체 제품 모두가 추상 Product 인터페이스에 의존하므로 DIP의 교과서적 구현입니다!",
+    "explanationHtml": "새 제품과 지점을 추가해도 Creator의 공통 주문 로직을 고치지 않으므로 OCP도 함께 충족됩니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "팩토리 메서드 패턴의 추상 부모 클래스 <code>FoundryStore</code> 안에 구현된 공통 메서드 <code>order_unit()</code>이 알고 있는 대상은?",
+    "choices": [
+      "북부·남부 지점의 모든 구체 제품 클래스 이름과 내부 생성자 매개변수 목록",
+      "추상 제품 인터페이스와 자기 자신의 추상 create_unit() 메서드뿐이다",
+      "프로그램 전체에서 실행 중인 모든 스레드의 메모리 주소와 전역 변수 테이블",
+      "클라이언트가 나중에 추가할 미래의 모든 구체 서브클래스 파일 경로 목록"
+    ],
+    "answer": 1,
+    "okMsg": "부모 Creator는 구체 제품을 전혀 모르고 오직 추상 Product 인터페이스와 create_unit() 규약만 압니다!",
+    "explanationHtml": "덕분에 어떤 지점의 구체 제품이 반환되든 동일한 조립·검수·출고 절차를 재사용할 수 있습니다."
+  },
+  {
+    "source": "EP.06 하",
+    "stemHtml": "클라이언트 코드 곳곳에 <code>new ConcreteClass()</code> 호출이 흩어져 있을 때 발생하는 가장 직접적인 문제는?",
+    "choices": [
+      "코드가 구체 구현체에 강하게 결합되어 새 구현체 추가 시 여러 파일을 수정해야 한다",
+      "객체지향 언어의 가비지 컬렉터가 new로 만든 객체를 전혀 회수하지 못하게 된다",
+      "인터페이스에 선언된 모든 메서드가 컴파일 타임에 자동으로 삭제되어 호출이 실패한다",
+      "구체 클래스의 상속 깊이가 2단계 이상이면 런타임에 무조건 스택 오버플로가 터진다"
+    ],
+    "answer": 0,
+    "okMsg": "new는 구체 클래스에 코드를 직접 묶는 접착제이므로, 변화가 잦은 생성 코드는 팩토리로 캡슐화해야 합니다!",
+    "explanationHtml": "단, String이나 절대 바뀔 일 없는 안정된 값 객체까지 억지로 팩토리로 감쌀 필요는 없습니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<code>FoundryStore</code>에 새 지점 <strong><code>WestFoundry</code></strong>와 새 제품 <strong><code>WestGargoyle</code></strong>을 추가하려 한다. 팩토리 메서드 패턴이 올바르게 적용되어 있다면 수정해야 하는 기존 파일의 범위는?",
+    "choices": [
+      "기존 FoundryStore와 모든 지점 클래스를 열어 분기문을 하나씩 추가해야 한다",
+      "기존 FoundryStore 코드는 수정하지 않고 새 지점과 새 제품 클래스만 추가한다",
+      "기존 Automaton 인터페이스를 삭제하고 새로운 최상위 상속 트리를 처음부터 만든다",
+      "기존 NorthFoundry 내부의 create_unit() 메서드에 서부 지점 생성 코드를 합쳐 넣는다"
+    ],
+    "answer": 1,
+    "okMsg": "기존 Creator 코드는 전혀 건드리지 않고 새 ConcreteCreator와 ConcreteProduct만 추가하면 확장이 끝납니다!",
+    "explanationHtml": "이것이 바로 팩토리 메서드 패턴이 OCP와 DIP를 동시에 만족시키는 이유입니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "<strong>심플 팩토리</strong>와 <strong>팩토리 메서드</strong>의 핵심 구조 차이를 바르게 비교한 것은?",
+    "choices": [
+      "심플 팩토리는 별도 공장 객체에 위임하고, 팩토리 메서드는 서브클래스 오버라이드로 생성을 위임한다",
+      "심플 팩토리는 상속을 통해서만 동작하고, 팩토리 메서드는 상속을 전혀 쓰지 않고 정적 함수만 쓴다",
+      "심플 팩토리는 런타임에 객체를 생성하지만, 팩토리 메서드는 컴파일 타임에 객체를 미리 고정한다",
+      "심플 팩토리는 인터페이스 반환이 불가능하고, 팩토리 메서드는 구체 클래스 반환만 문법적으로 허용한다"
+    ],
+    "answer": 0,
+    "okMsg": "심플 팩토리는 공장 객체에 생성을 일임하고, 팩토리 메서드는 Creator의 서브클래스가 생성을 결정합니다!",
+    "explanationHtml": "따라서 팩토리 메서드는 공통 처리 골격(Creator)을 유지하면서 생성 단계만 지점별로 유연하게 갈아 끼우는 데 강합니다."
+  },
+  {
+    "source": "EP.06 중",
+    "stemHtml": "Head First Design Patterns에서 제시하는 <strong>의존성 역전 원칙(DIP) 준수 가이드라인</strong>에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "변수에 구체 클래스의 참조를 직접 저장하는 습관을 피하고 팩토리 등을 활용한다",
+      "구체 클래스에서 직접 상속받아 파생 클래스를 만드는 설계를 가급적 피한다",
+      "베이스 클래스에 이미 구현된 메서드를 서브클래스에서 무분별하게 덮어쓰지 않는다",
+      "모든 변수 타입을 Object 하나로 통일해 컴파일 타임 타입 검사를 완전히 제거한다"
+    ],
+    "answer": 3,
+    "okMsg": "DIP는 추상 인터페이스에 의존하라는 원칙이지, 모든 타입을 Object로 뭉개 타입 안전성을 버리라는 뜻이 아닙니다!",
+    "explanationHtml": "1, 2, 3번은 DIP를 실천하기 위한 대표적 3대 가이드라인이며, 절대 규칙이 아니라 지향해야 할 기준입니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "팩토리 메서드 패턴을 도입할 때 개발자가 경계해야 하는 <strong>대표적인 트레이드오프(단점)</strong>로 가장 알맞은 것은?",
+    "choices": [
+      "제품이 늘 때마다 대응 Creator 서브클래스도 함께 늘어나는 폭발이 생긴다",
+      "서브클래스에서 구체 제품을 생성하므로 다형성과 인터페이스 기반 설계를 전혀 활용할 수 없게 된다",
+      "부모 클래스의 공통 주문 로직을 모든 자식 클래스마다 복사해 붙여 넣어야 하는 중복이 반드시 생긴다",
+      "생성된 제품 객체는 실행 도중에 메서드 호출이 불가능한 읽기 전용 불변 객체로 강제 고정된다"
+    ],
+    "answer": 0,
+    "okMsg": "단일 제품 계층마다 Creator 서브클래스도 함께 늘어나 클래스 수가 많아지는 점이 팩토리 메서드의 대표 단점입니다!",
+    "explanationHtml": "생성할 제품이 단순하거나 계층이 필요 없다면 정적 팩토리 메서드나 심플 팩토리가 더 간결할 수 있습니다."
+  },
+  {
+    "source": "EP.06 상",
+    "stemHtml": "다음 중 <strong>팩토리 메서드 패턴</strong>의 4대 참여자 역할이 올바르게 짝지어진 것은?<br><blockquote>ㄱ. <code>FoundryStore</code> — <code>order_unit()</code>과 추상 <code>create_unit()</code> 선언<br>ㄴ. <code>NorthFoundry</code> — <code>create_unit()</code>을 구현해 북부 기체 반환<br>ㄷ. <code>Automaton</code> — 모든 파수꾼이 따르는 공통 인터페이스<br>ㄹ. <code>NorthGargoyle</code> — 북부 방한 파수꾼의 실제 구현체</blockquote>",
+    "choices": [
+      "ㄱ: Creator / ㄴ: ConcreteCreator / ㄷ: Product / ㄹ: ConcreteProduct",
+      "ㄱ: Product / ㄴ: ConcreteProduct / ㄷ: Creator / ㄹ: ConcreteCreator",
+      "ㄱ: Context / ㄴ: Strategy / ㄷ: Subject / ㄹ: Observer",
+      "ㄱ: AbstractFactory / ㄴ: Builder / ㄷ: Prototype / ㄹ: Singleton"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ은 추상 생성자(Creator), ㄴ은 구체 생성자(ConcreteCreator), ㄷ은 추상 제품(Product), ㄹ은 구체 제품(ConcreteProduct)입니다!",
+    "explanationHtml": "팩토리 메서드는 이 네 역할이 병렬 계층(Creator 계층 ↔ Product 계층)을 이루는 것이 특징입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

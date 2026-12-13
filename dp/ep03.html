@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제3화. 바뀔 때만 울리는 종탑, 옵저버 패턴 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="3">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 상속 계급의 붕괴: SOLID·전략·옵저버·데코레이터 · EP.03</div>
+      <h1>제3화. 바뀔 때만 울리는 종탑, 옵저버 패턴</h1>
+      <p class="ep-sub">Ch.03 · 옵저버 패턴(Observer Pattern) · 1:N 발행-구독 구조 · 느슨한 결합(Loose Coupling) · Push vs Pull · 메모리 누수 주의</p>
+    </div>
+
+    <article class="story-card">
+      <p>고딕 성채 《오브젝트빌》 중앙 기상 종탑. 뾰족한 아치형 천장 아래로 스무 개의 놋쇠 계기판이 거미줄처럼 전선으로 얽혀 있었다. 계기판마다 매 0.1초마다 중앙 기압계에 전류를 쏘아 대며 “기압 바뀌었어? 온도 바뀌었어? 습도 바뀌었어?” 하고 끊임없이 물어보는 바람에, 종탑 전체의 구리 배선이 벌겋게 달아올라 타는 냄새를 풍기고 있었다. 천장 들보에 매달린 낡은 납추들은 과열된 공기에 흔들리며 불길한 쇳소리를 냈고, 계기판 유리 너머의 검은 바늘들은 아무런 변화가 없는 와중에도 신경질적으로 덜덜 떨고 있었다.</p>
+      <p>베르너 카인이 검은 외투 자락으로 코를 살짝 가린 채, 허공 너머—당신의 시선—을 향해 피식 웃었다. “보십시오. 신문 구독 신청을 안 해 놓고 1분마다 신문사 본사에 전화해서 ‘오늘 신문 나왔어요?’라고 묻는 미친 짓을, 이 성채의 상층 길드는 200년 동안 자랑스럽게 운영해 왔습니다. 그리고 그 반대편—기압계가 직접 20개 계기판 클래스를 하드코딩으로 일일이 호출하는 코드도 똑같이 끔찍하죠.”</p>
+      <p>마르쿠스가 중앙 기압계 <code>WeatherTower</code>의 기존 코드를 터미널에 띄우고 혀를 내둘렀다. “어휴, 진짜네. <code>measurementsChanged()</code> 함수 안에 <code>currentDisplay.update()</code>, <code>statsDisplay.update()</code>, <code>forecastDisplay.update()</code>가 스무 줄이나 구체 클래스 이름으로 박혀 있잖아! 어제 지하 하수구팀이 새 경보 계기판 하나 달겠다고 했다가, 중앙 기압계 코드를 뜯어고치느라 성채 시계탑 전체가 3시간 멈췄다던데.”</p>
+      <p>“바로 그 강한 결합을 끊어 내는 두 번째 패턴이 <strong>옵저버 패턴</strong>—<em>Observer Pattern</em>이야.” 베르너가 공중에 <strong>1 대 다</strong>—1:N—관계도를 띄웠다. “신문사와 독자의 관계와 완전히 똑같아. 정보를 생산하는 <strong>주제 객체</strong>—<em>Subject</em> 또는 발행자—가 하나 있고, 그 변화를 알고 싶은 여러 <strong>옵저버 객체</strong>—<em>Observer</em> 또는 구독자—가 존재하지.”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 은빛 손끝으로 두 개의 깔끔한 인터페이스를 허공에 그려 냈다. “규칙은 단 두 인터페이스뿐이다. 첫째, <code>Subject</code> 인터페이스는 딱 세 메서드만 가진다—구독 신청을 받는 <code>registerObserver(o)</code>, 구독을 해지하는 <code>removeObserver(o)</code>, 그리고 상태가 바뀔 때 등록된 모든 옵저버에게 종을 울려 알리는 <code>notifyObservers()</code>.”</p>
+      <p>“둘째, <code>Observer</code> 인터페이스는 알림을 받는 단 하나의 메서드 <code>update()</code>만 가진다!” 구체관절 도자기 인형 <strong>포르셀라</strong>가 종탑의 작은 은종을 땡 울리며 단호하게 이어받았다. “이제 중앙 기압계는 스무 개 계기판이 어떤 구체 클래스인지, 화면을 어떻게 그리는지 전혀 알 필요가 없어. 오직 <strong>‘<code>Observer</code> 인터페이스를 구현한 녀석들의 목록’</strong>만 들고 있다가, 기압이 실제로 변했을 때만 반복문으로 <code>o.update()</code>를 호출하면 끝이야!”</p>
+      <p>마르쿠스가 눈을 반짝이며 감탄했다. “와, 그러면 내일 하수구팀이 21번째 계기판을 추가하고 싶어도 중앙 기압계 <code>WeatherTower</code> 코드는 단 한 줄도 고칠 필요가 없네! 그냥 새 계기판이 <code>Observer</code> 인터페이스를 구현해서 런타임에 <code>registerObserver(self)</code>만 호출하면 그 순간부터 자동으로 알림을 받겠잖아!”</p>
+      <p>“그게 바로 객체지향 설계의 황금 원칙 중 하나인 <strong>느슨한 결합</strong>—<em>Loose Coupling</em>—이야.” 베르너가 냉정하게 쐐기를 박았다. “상호작용하는 객체 사이에는 가능하면 느슨하게 결합된 디자인을 써야 해. 주제 객체와 옵저버 객체는 서로의 내부 구현을 전혀 모르니, 한쪽을 뜯어고쳐도 다른 쪽이 연쇄적으로 부서지지 않지. 게다가 구독자와 발행자를 각각 독립적으로 재사용할 수도 있어.”</p>
+      <p>바로 그때, 종탑 아래 계단에서 대집사 아르콘의 부하이자 낡은 자아를 가진 거대 시계 <strong>크로노스</strong>가 톱니를 거칠게 갈며 들이닥쳤다. 포악하고 냉소적인 금속 음성이 울렸다. “하층 쥐새끼들! 감히 종탑의 신성한 계기판 배선을 뜯어고치다니! 그래, 옵저버인지 나발인지 멋대로 바꿔 봐라. 그런데 내 22번째 특수 습도 계기판은 온도나 기압 따위는 관심 없고 <strong>오직 습도 값 딱 하나</strong>만 필요한데, 매번 <code>update(temp, humidity, pressure, wind, dust)</code>로 쓸데없는 인자 열 개를 다 떠넘길 셈이냐?”</p>
+      <p>마르쿠스가 순간 멈칫했다. “어… 그러네? 중앙 기압계에 ‘미세먼지 농도’ 필드가 하나 추가될 때마다 모든 옵저버의 <code>update(...)</code> 매개변수 시그니처를 싹 다 뜯어고쳐야 하면 또 결합도가 올라가잖아!”</p>
+      <p>베르너의 입가에 기다렸다는 듯 서늘한 미소가 번졌다. “좋은 급소를 찔렀군, 고철 시계. 그래서 옵저버 패턴에는 데이터를 전달하는 두 가지 방식—<strong>푸시 방식</strong>과 <strong>풀 방식</strong>—이 존재한다.”</p>
+      <p>베르너가 두 방식을 나란히 공중에 띄웠다. “방금 네가 트집 잡은 게 <strong>푸시 방식</strong>—<em>Push Model</em>—이야. 주제 객체가 <code>update(temp, humidity, pressure)</code>처럼 모든 데이터를 인자로 직접 밀어 넣어 주는 거지. 단순하지만 항목이 늘어날수록 모든 옵저버의 메서드 시그니처가 깨지는 단점이 있어.”</p>
+      <p>“반면 우리가 지금 이 종탑에 적용할 건 <strong>풀 방식</strong>—<em>Pull Model</em>—이야!” 솔라리스가 은빛 손가락으로 코드를 갈아 끼웠다. “주제 객체는 <code>update(self)</code>처럼 ‘값이 바뀌었다’는 신호와 자기 참조만 가볍게 보내고, 알림을 받은 각 옵저버가 <code>subject.getHumidity()</code>처럼 <strong>자기에게 꼭 필요한 게터 메서드만 골라서 직접 당겨 가는</strong> 방식이지! 그러면 나중에 기압계에 항목이 백 개 추가되어도 기존 습도 계기판 코드는 단 한 글자도 수정할 필요가 없어!”</p>
+      <p>크로노스가 톱니를 삐걱이며 할 말을 잃고 뒤로 물러섰다. 그의 낡은 황동 진자가 불쾌한 굉음을 내며 벽면을 긁고 지나간 자리에 녹슨 쇳가루가 흩날렸다. 베르너가 완성된 풀 방식 옵저버 엔진을 종탑 메인 보드에 배포하자, 0.1초마다 불꽃을 튀기던 배선이 거짓말처럼 식어 내렸다. 붉게 달아올랐던 구리 코일이 서서히 본래의 어두운 청동빛을 되찾았고, 소음으로 가득하던 종탑 내부에 빗방울 떨어지는 소리까지 들릴 만큼 청명한 정적이 내려앉았다. 이윽고 바깥 바람이 살짝 바뀌어 기압이 실제로 0.1헥토파스칼 변하자, 맑은 은종 소리가 단 한 번 울려 퍼지며 스물두 개 계기판이 일제히 우아하게 바늘을 움직였다. 포르셀라가 유리 덮개 위로 도자기 손가락을 살짝 대어 보며 만족스럽게 고개를 끄덕였고, 마르쿠스는 기름 묻은 소매로 이마의 땀을 훔치며 휘파람을 불었다.</p>
+      <p>그런데 오 분 뒤, 종탑 한쪽 구석에서 베르너의 하층 아지트 소속 스켈레톤 정비공 하나가 임시 진단 계기판을 열었다가 닫기를 백 번 반복하더니 갑자기 메모리 경보등이 붉게 울렸다!</p>
+      <p>포르셀라가 단호하게 스켈레톤의 뼈 손목을 붙잡았다. “잠깐! 임시 계기판 창을 닫을 때 <strong><code>removeObserver(self)</code></strong>를 호출하지 않았잖아!”</p>
+      <p>베르너가 붉은 메모리 프로파일러를 마르쿠스에게 보여 주었다. “옵저버 패턴을 실무에서 쓸 때 가장 자주 터지는 치명적 함정이 바로 저 <strong>잊힌 리스너 문제</strong>—<em>Lapsed Listener Problem</em>—야. 옵저버 객체는 더 이상 안 쓰여서 닫혔는데, 주제 객체의 <code>observers</code> 리스트가 그 참조를 계속 붙들고 있으면 가비지 컬렉터가 메모리를 회수하지 못해 <strong>메모리 누수</strong>가 터지고, 이미 죽은 유령 객체에 계속 <code>update()</code>가 호출되지. 따라서 옵저버 수명이 끝나면 반드시 <code>removeObserver()</code>로 구독을 해지하거나 약한 참조를 써야 해.”</p>
+      <p>“그리고 한 가지 더!” 솔라리스가 덧붙였다. “옵저버들은 절대로 <strong>‘내가 다른 옵저버보다 먼저 알림을 받을 것이다’라는 특정 알림 순서에 의존해서는 안 돼</strong>. 순서에 의존하는 순간 느슨한 결합이 깨지고 미묘한 버그가 터지거든.”</p>
+      <p>스켈레톤 정비공이 황급히 <code>removeObserver()</code>를 추가하자 메모리 사용량이 즉시 바닥으로 안정되었다. 종탑 전체가 단 한 번의 지연도 없이 완벽한 1:N 이벤트 네트워크로 살아 숨 쉬기 시작했다.</p>
+      <p>종탑을 내려온 베르너 일행 앞에, 이번에는 상층 귀족 전용 ‘스타버즈 고딕 찻집’의 아수라장이 펼쳐져 있었다. 커피와 약초차에 설탕·우유·모카·은가루 토핑을 조합하려다 <code>DarkRoastWithMilkAndMochaAndSilverDust</code> 같은 클래스가 무려 <strong>삼백 개</strong>나 폭발해 버린 것이다.</p>
+      <p>베르너가 강철 코트를 휘날리며 허공 너머를 향해 눈을 찡긋했다. “자, 다음은 클래스 폭발의 악몽을 양파 껍질처럼 동적으로 감싸 해결하는 마법—<strong>데코레이터 패턴</strong>과 <strong>개방-폐쇄 원칙</strong>의 진수를 보여 드릴 차례입니다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제3화 핵심 정리 노트 — 옵저버 패턴 (Observer Pattern)</summary>
+        <div class="study-content">
+          <h4>1. 옵저버 패턴의 정의와 느슨한 결합(Loose Coupling)</h4>
+          <ul>
+            <li><strong>정의:</strong> 한 객체(<strong>Subject / 발행자</strong>)의 상태가 바뀌면 그 객체에 의존하는 여러 객체(<strong>Observer / 구독자</strong>)들에게 자동으로 알림이 가도록 하는 <strong>1:N 의존성</strong> 패턴.</li>
+            <li><strong>느슨한 결합의 힘:</strong> Subject는 Observer가 공통 <code>Observer</code> 인터페이스를 구현한다는 사실만 알 뿐 구체 클래스를 모르므로, 실행 중에 자유롭게 옵저버를 추가·제거해도 Subject 코드를 수정할 필요가 없습니다(<strong>OCP 준수</strong>).</li>
+          </ul>
+          <h4>2. Push vs Pull 모델 &amp; 실무 주의사항</h4>
+          <ul>
+            <li><strong>Push 방식:</strong> Subject가 변경된 모든 데이터를 <code>update(a, b, c)</code> 인자로 밀어줌 → 데이터 항목이 늘면 시그니처 수정 필요.</li>
+            <li><strong>Pull 방식:</strong> Subject가 <code>update(subject)</code>로 알림만 보내고, 각 Observer가 필요한 getter만 당겨 옴 → 훨씬 유연하고 확장성 우수!</li>
+            <li><strong>실무 함정 2가지:</strong> ① 수명이 끝난 옵저버를 <code>removeObserver()</code>로 해지하지 않으면 <strong>메모리 누수(Lapsed Listener Problem)</strong> 발생 ② 옵저버 간 <strong>특정 알림 순서에 절대 의존 금지</strong>.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — Pull 방식 기상 종탑 옵저버 시스템</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>WeatherTower</code>(Subject)와 <code>TempDisplay</code>, <code>AlertDisplay</code>(Observers)를 Pull 방식으로 구현하고, <code>remove_observer</code> 후 더 이상 알림이 가지 않는지 검증해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>WeatherTower</code>에 <code>register</code>, <code>remove</code>, <code>notify</code>, <code>set_temp(t)</code> 구현</li>
+              <li>② 각 Observer의 <code>update(tower)</code>가 <code>tower.temp</code>를 Pull 방식으로 읽어 출력</li>
+              <li>③ <code>TempDisplay</code>를 <code>remove</code>한 뒤 <code>set_temp(42)</code> 호출 시 <code>AlertDisplay</code>만 반응하는지 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 구독 해지 후 삭제된 옵저버가 호출되지 않고 남은 옵저버만 정확히 경보를 출력하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class WeatherTower:
+    def __init__(self): self._obs, self.temp = [], 0
+    def register(self, o): self._obs.append(o)
+    def remove(self, o): self._obs.remove(o)
+    def set_temp(self, t):
+        self.temp = t
+        for o in list(self._obs): o.update(self)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제3화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.03 하",
+    "stemHtml": "<strong>옵저버 패턴(Observer Pattern)</strong>이 표현하는 객체 간의 관계 구조로 가장 알맞은 것은?",
+    "choices": [
+      "한 주제 객체의 상태 변화를 여러 옵저버에게 알리는 1:N 관계",
+      "두 개의 호환되지 않는 인터페이스를 중간에서 1:1로 변환해 주는 래퍼 관계",
+      "여러 계층의 부모-자식 상속을 거쳐 단일 메서드를 강제로 덮어쓰는 수직 관계",
+      "복잡한 객체의 생성 단계를 순서대로 분리해 최종 인스턴스를 조립하는 빌더 관계"
+    ],
+    "answer": 0,
+    "okMsg": "옵저버 패턴은 발행자(Subject) 1개와 구독자(Observer) N개 사이의 자동 통지 1:N 의존성 패턴입니다!",
+    "explanationHtml": "이벤트 리스너, UI 바인딩, 메시지 브로커(Pub-Sub) 등의 핵심 기반 구조입니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "옵저버 패턴에서 주제(Subject) 인터페이스에 기본적으로 포함되는 핵심 메서드 3가지 조합은?",
+    "choices": [
+      "registerObserver, removeObserver, notifyObservers",
+      "createInstance, cloneObject, destroyInstance",
+      "setStrategy, executeAlgorithm, rollbackState",
+      "openConnection, readStream, closeSocket"
+    ],
+    "answer": 0,
+    "okMsg": "옵저버 등록(register), 해지(remove), 일괄 통지(notify) 세 가지가 Subject의 기본 규약입니다!",
+    "explanationHtml": "각 Observer 객체는 통지를 수신하는 update() 메서드를 구현합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "옵저버 패턴이 실현하는 <strong>느슨한 결합(Loose Coupling)</strong>의 장점으로 가장 정확한 것은?",
+    "choices": [
+      "주제 객체가 옵저버의 구체 클래스를 몰라 새 옵저버를 추가해도 주제 코드를 고치지 않는다",
+      "옵저버 객체가 주제 객체의 private 변수를 직접 수정하므로 게터 메서드가 전혀 필요 없다",
+      "주제 객체와 옵저버 객체가 같은 파일에 합쳐져 컴파일 시 단일 함수로 인라인 최적화된다",
+      "모든 옵저버가 항상 알파벳 이름 순서대로만 실행되도록 컴파일러가 실행 순서를 강제한다"
+    ],
+    "answer": 0,
+    "okMsg": "Subject는 오직 Observer 인터페이스만 알기 때문에 구체 구현이 바뀌거나 추가되어도 수정이 필요 없습니다!",
+    "explanationHtml": "서로의 내부 구현을 모르므로 독립적인 확장과 재사용이 가능해집니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "옵저버 패턴에서 데이터 전달 방식인 <strong>Push 모델</strong>과 <strong>Pull 모델</strong>의 차이로 옳은 것은?",
+    "choices": [
+      "Push는 주제가 데이터를 인자로 밀어주고, Pull은 옵저버가 필요한 값만 직접 조회한다",
+      "Push는 옵저버가 주기적으로 폴링하고, Pull은 주제가 강제로 옵저버를 삭제한다",
+      "Push는 단일 스레드 전용이고, Pull은 데이터베이스 트랜잭션 전용 전달 방식이다",
+      "Push는 인터페이스를 쓰지 않고, Pull은 반드시 다중 상속을 써야만 구현할 수 있다"
+    ],
+    "answer": 0,
+    "okMsg": "Push는 update(a, b, c)로 밀어주는 방식, Pull은 알림 후 옵저버가 getter로 필요한 데이터만 당겨 오는 방식입니다!",
+    "explanationHtml": "Pull 방식은 주제의 데이터 필드가 늘어나도 기존 옵저버의 update 시그니처를 깨뜨리지 않아 더 유연합니다."
+  },
+  {
+    "source": "EP.03 하",
+    "stemHtml": "옵저버 패턴에서 <strong>구독 중인 옵저버 객체의 수명이 끝났는데 <code>removeObserver()</code>를 호출하지 않았을 때</strong> 발생하는 대표적 실무 문제는?",
+    "choices": [
+      "주제가 참조를 붙들고 있어 메모리 회수가 막히는 누수가 생긴다",
+      "주제 객체의 모든 상태 변수가 자동으로 0으로 초기화되어 데이터가 손실된다",
+      "남아 있는 정상 옵저버들까지 한꺼번에 구독 해지되어 알림이 완전히 중단된다",
+      "컴파일 단계에서 순환 참조 오류가 발생해 프로그램 빌드 자체가 실패한다"
+    ],
+    "answer": 0,
+    "okMsg": "주제 객체가 죽은 옵저버의 참조를 놓지 않아 메모리가 새는 현상을 잊힌 리스너 문제(Lapsed Listener Problem)라 합니다!",
+    "explanationHtml": "객체 소멸 시 반드시 removeObserver()를 호출하거나 약한 참조(WeakReference)를 활용해야 합니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "중앙 기상 관측기 <code>WeatherTower</code>에 기존 3개 항목(온도·습도·기압) 외에 <strong>‘미세먼지’와 ‘풍속’ 항목이 새로 추가</strong>될 예정이다. 기존 옵저버들의 코드를 단 한 줄도 수정하지 않으려면 어떤 방식을 택해야 하는가?",
+    "choices": [
+      "Push 모델로 update()의 매개변수를 3개에서 5개로 확장해 모든 옵저버를 일괄 변경한다",
+      "Pull 모델로 update(subject)만 부르고 필요한 getter만 조회한다",
+      "WeatherTower를 상속하는 WeatherTowerV2 클래스를 만들고 모든 계기판을 새로 복제한다",
+      "옵저버 패턴을 포기하고 각 계기판이 0.1초마다 기압계를 직접 폴링하도록 되돌린다"
+    ],
+    "answer": 1,
+    "okMsg": "Pull 모델에서는 새 getter만 추가하면 기존 옵저버 시그니처가 전혀 바뀌지 않아 OCP가 깔끔히 지켜집니다!",
+    "explanationHtml": "Push 모델은 update 인자 목록이 바뀔 때마다 모든 구현체를 수정해야 하는 부담이 큽니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "옵저버 패턴을 설계할 때 지켜야 하는 올바른 원칙으로 <strong>틀린</strong> 것은?",
+    "choices": [
+      "실행 도중에도 언제든지 새로운 옵저버를 등록하거나 기존 옵저버를 해지할 수 있다",
+      "옵저버들은 특정 옵저버가 다른 옵저버보다 먼저 통지받는다는 알림 순서에 의존하면 안 된다",
+      "주제 객체는 등록된 옵저버가 내부적으로 화면을 어떻게 렌더링하는지 알 필요가 없다",
+      "한 옵저버 객체는 반드시 단 하나의 주제 객체만 구독할 수 있고 여러 주제를 구독할 수 없다"
+    ],
+    "answer": 3,
+    "okMsg": "한 옵저버는 필요에 따라 여러 주제(Subject)를 동시에 구독할 수 있으며, Pull 시 어느 주제에서 왔는지 구분해 처리합니다!",
+    "explanationHtml": "1, 2, 3번은 모두 옵저버 패턴의 정석 원칙입니다."
+  },
+  {
+    "source": "EP.03 중",
+    "stemHtml": "주제 객체의 <code>notifyObservers()</code> 반복문 안에서 <strong>특정 옵저버가 자기 자신을 <code>removeObserver(self)</code>로 즉시 해지</strong>하는 상황이 발생했다. 이때 <code>ConcurrentModificationException</code>이나 순회 누락 버그를 막는 안전한 구현법은?",
+    "choices": [
+      "원본 대신 목록 복사본을 만들어 안전하게 순회하며 알림을 보낸다",
+      "옵저버가 실행 도중에 구독 해지를 호출하지 못하도록 removeObserver 메서드를 삭제한다",
+      "알림을 보낼 때마다 모든 옵저버를 먼저 비운 뒤 처음부터 다시 등록하도록 강제한다",
+      "반복문 대신 재귀 호출을 사용해 리스트의 맨 뒤 원소만 1개씩 알림을 보낸다"
+    ],
+    "answer": 0,
+    "okMsg": "순회 도중 리스트 크기가 변하는 문제를 막기 위해 복사본(스냅샷)을 순회하는 것이 실무 정석입니다!",
+    "explanationHtml": "파이썬의 <code>for o in list(self._obs):</code>나 자바의 <code>CopyOnWriteArrayList</code>가 대표적 해법입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "고전 <strong>옵저버 패턴(Observer)</strong>과 대규모 분산 시스템의 <strong>발행-구독 패턴(Pub-Sub with Broker)</strong>의 구조적 차이를 바르게 설명한 것은?",
+    "choices": [
+      "옵저버는 주제와 옵저버가 서로 참조를 알지만, 브로커 기반 Pub-Sub은 중간 이벤트 버스로 완전히 분리된다",
+      "옵저버는 항상 비동기 네트워크로만 동작하고, 브로커 기반 Pub-Sub은 항상 동기 함수 호출로만 동작한다",
+      "옵저버는 1:N 관계만 지원하고, 브로커 기반 Pub-Sub은 오직 1:1 통신만 지원하도록 제한된다",
+      "두 패턴은 이름만 다를 뿐 중간 매개체(브로커)의 존재 여부까지 100% 동일한 구조다"
+    ],
+    "answer": 0,
+    "okMsg": "고전 옵저버는 Subject가 Observer 목록을 직접 관리하지만, Pub-Sub은 중간 브로커(토픽/큐)를 두어 발행자와 구독자가 서로를 전혀 모릅니다!",
+    "explanationHtml": "Kafka, RabbitMQ, Redis Pub/Sub 같은 메시지 브로커가 바로 옵저버 패턴을 분산 환경으로 확장한 형태입니다."
+  },
+  {
+    "source": "EP.03 상",
+    "stemHtml": "기압 센서가 1초에 1,000번 미세한 노이즈(0.0001 단위)로 흔들릴 때마다 20개 UI 옵저버에게 <code>notifyObservers()</code>를 전부 호출해 화면이 버벅거리고 있다. 옵저버 패턴의 느슨한 결합을 해치지 않으면서 이를 해결하는 가장 적절한 개선책은?",
+    "choices": [
+      "Subject에 변화 임계치나 스로틀링 조건을 두어 기준 이상일 때만 알린다",
+      "20개 UI 옵저버 클래스를 모두 삭제하고 Subject 클래스 안에 화면 렌더링 코드를 직접 합친다",
+      "모든 옵저버가 Subject를 구독 해지하고 1초에 한 번씩 직접 폴링하도록 아키텍처를 되돌린다",
+      "Push 모델의 매개변수 개수를 10개로 늘려 UI가 매번 모든 데이터를 강제로 다시 그리게 만든다"
+    ],
+    "answer": 0,
+    "okMsg": "Subject가 setChanged() 같은 변경 임계치·스로틀링 조건을 걸어 유의미한 변화가 있을 때만 notify하면 결합도를 유지하며 성능을 잡습니다!",
+    "explanationHtml": "과도한 알림 폭풍(Notification Storm)을 막기 위해 실무에서는 임계치 필터링, 디바운싱, 배치 통지를 자주 결합합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -87,6 +87,14 @@ window.SITE_CONFIG = {
       ready: true
     },
     {
+      id: "dp",
+      course: "디자인 패턴",
+      shortCourse: "디자인 패턴(26화)",
+      title: "상속 계급의 고딕 성채",
+      episodes: 26,
+      ready: true
+    },
+    {
       id: "math1",
       course: "기초수학 · 기초미적분 (1부)",
       shortCourse: "기초수학(1부 36화)",

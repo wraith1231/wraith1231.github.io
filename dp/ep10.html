@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 시제품을 복제하라, 프로토타입 패턴과 깊은 복사 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 생성의 공방: 팩토리·추상 팩토리·싱글턴·빌더·프로토타입 · EP.10</div>
+      <h1>제10화. 시제품을 복제하라, 프로토타입 패턴과 깊은 복사</h1>
+      <p class="ep-sub">Ch.10 · 프로토타입 패턴(Prototype) · clone() 기반 고속 복제 · 얕은 복사 vs 깊은 복사 · 프로토타입 레지스트리 · 생성 패턴 5종 정리</p>
+    </div>
+
+    <article class="story-card">
+      <p>주조 공방 지구 맨 끝, 천장까지 푸른 냉각수가 유리관을 타고 흐르는 제3 복제소. 차가운 물안개가 발목까지 깔린 거대한 석조 홀 안에는 일만 개의 빈 조립 슬롯이 끝도 없이 줄지어 늘어서 있었고, 정면 대형 전광판 위에서 노란색 진행률 막대가 끔찍하게 느린 속도로 기어가고 있었다. <code>[기체 생성 중: 42 / 10,000 — 예상 잔여 시간: 3시간 58분]</code>. 냉각수 펌프가 웅웅거리는 저음 속에서, 홀 구석의 정비공들은 팔짱을 낀 채 하염없이 전광판만 올려다보고 있었다.</p>
+      <p>마르쿠스가 기름 묻은 이마를 짚으며 한숨을 내쉬었다. “베르너, 어제 만든 빌더 패턴으로 조립 안전성은 완벽해졌는데… 정작 공성 골렘을 1만 기 배치하려니 4시간이나 걸려! 기체 1기를 새로 만들 때마다 지하 아카이브 DB에서 200메가바이트짜리 3D 지형 메쉬랑 전투 신경망 가중치를 매번 처음부터 다시 읽어서 초기화하고 있거든!”</p>
+      <p>베르너 카인이 검은 외투 깃을 세우며, 느리게 기어가는 진행률 막대 너머—당신의 정면—를 향해 냉정하게 고개를 저었다. “보십시오. 똑같은 설계도로 1만 개의 기체를 찍어 내야 하는데, 매번 광산에서 철광석을 캐고 제련하는 과정부터 1만 번 반복하는 어리석은 짓입니다. 완벽하게 초기화된 <strong>원본 시제품 1기</strong>를 먼저 만들어 둔 뒤, 나머지 9,999기는 메모리에서 통째로 <strong>복제</strong>하면 0.3초면 끝날 일인데 말이죠.”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 은빛 손가락으로 공중에 <code>Prototype</code> 인터페이스와 단 하나의 메서드 <code>clone()</code>을 띄웠다. 차가운 냉각수 빛이 반사된 허공 위로 복제 도면이 선명하게 떠올랐다. “생성 패턴 5대장 중 마지막 칼날—<strong>프로토타입 패턴</strong>, 영어로는 <em>Prototype Pattern</em>이다.”</p>
+      <p>베르너가 정의를 또렷하게 새겼다. “프로토타입 패턴은 <strong>새 객체를 생성자 <code>new</code>로 처음부터 초기화하는 대신, 이미 만들어진 원본 인스턴스—프로토타입—를 복제(<code>clone</code>)하여 새 객체를 찍어 내는 생성 패턴</strong>이야. 초기화 비용이 극도로 비싸거나, 복잡한 내부 상태를 그대로 이어받은 사본이 필요할 때, 혹은 클라이언트가 구체 클래스를 모른 채 레지스트리에서 이름만으로 객체를 복사해 받고 싶을 때 압도적인 위력을 발휘하지.”</p>
+      <p>구체관절 도자기 인형 <strong>포르셀라</strong>가 <code>PrototypeRegistry</code> 캐시 테이블을 홀로그램에 열었다. 푸른 냉각수 불빛을 받은 도자기 손끝이 슬롯 목록 위로 매끄럽게 미끄러졌다. “먼저 비용이 비싼 <code>EliteGolem</code> 원본 시제품 딱 1기만 DB에서 읽어 와 <code>registry.register("elite", base_golem)</code>으로 등록해 둬. 이제 1만 기가 필요할 때는 <code>new</code> 대신 <code>registry.get_clone("elite")</code>만 1만 번 호출하면 돼! DB 조회도, 무거운 연산도 0회—순수 메모리 복제만으로 순식간에 끝나지. 게다가 나중에 새로운 특화 기체가 필요해지면 원본 레지스트리에 시제품 하나만 더 등록해 두면 끝이야.”</p>
+      <p>마르쿠스가 신이 나서 곧바로 <code>copy.copy(self)</code>로 <code>clone()</code> 메서드를 구현해 1만 기의 공성 골렘을 0.2초 만에 찍어 냈다. 조립실 천장의 푸른 냉각등이 일제히 번쩍이더니, 끝없이 이어진 일만 개 슬롯 위로 강철 골렘들이 동시에 푸른 눈을 뜨며 묵직한 기계음과 함께 일어섰다! 바닥 석판이 거대한 공명으로 흔들리는 가운데, 마르쿠스가 환호성을 질렀다. “와! 4시간 걸리던 게 0.2초 만에 끝났어! 자, 이제 1번 선봉대 골렘에만 특별히 ‘화염방사기’를 장비 목록에 추가하고, 나머지 9,999기는 기본 창만 들게 하자!”</p>
+      <p>마르쿠스가 터미널에 <code>golem_1.weapons.append("Flamethrower")</code> 한 줄을 입력한 바로 그 순간—</p>
+      <p><strong>철컥! 철컥! 철컥!</strong></p>
+      <p>조립실 전체에 서 있던 <strong>1만 기의 공성 골렘 전원이 일제히 화염방사기를 꺼내 들며 붉은 불꽃을 뿜기 시작했다!</strong> 순식간에 차갑던 물안개가 뜨거운 수증기로 증발해 버렸고, 만 갈래의 주황빛 화염이 고딕 아치 천장을 벌겋게 달구며 복제소 전체를 거대한 용광로처럼 물들였다. 놀란 마르쿠스가 기름 묻은 장갑으로 얼굴을 가리며 “어, 어?! 1번 골렘 무기 리스트만 건드렸는데 왜 1만 기가 전부 화염방사기를 들고 난리야?!” 하고 뒷걸음질 쳤다. 포르셀라가 도자기 팔을 펼쳐 냉각수 밸브를 틀어 불길을 막아 세우는 사이, 베르너가 즉각 비상 차단 키를 눌러 화염을 잠재웠다.</p>
+      <p>베르너가 차가운 눈빛으로 마르쿠스의 <code>copy.copy(self)</code> 한 줄을 가리켰다. “프로토타입 패턴에서 10명 중 9명이 빠지는 가장 악명 높은 함정—<strong>얕은 복사</strong>와 <strong>깊은 복사</strong>의 차이를 정통으로 밟았군.”</p>
+      <p>솔라리스가 공중에 붉은빛 메모리 참조 그래프를 띄웠다. 만 개의 골렘 객체에서 뻗어 나온 붉은 화살표 일만 개가 단 하나의 <code>weapons</code> 리스트 메모리 주소에 거미줄처럼 한꺼번에 꽂혀 있었다. “네가 쓴 <code>copy.copy()</code>는 <strong>얕은 복사</strong>—<em>Shallow Copy</em>—야. 겉껍데기 골렘 객체와 숫자·문자열 같은 기본 필드만 새로 복사하고, 내부에 들어 있는 가변 참조 객체—바로 <code>weapons</code> 리스트—는 새로 안 만들고 <strong>원본과 1만 개의 사본이 똑같은 메모리 주소 하나를 공동으로 가리키게</strong> 복사해 버린 거지! 그러니 1번 골렘의 <code>weapons</code> 리스트에 화염방사기를 넣는 순간, 같은 리스트 주소를 공유하던 나머지 9,999기까지 전부 바뀐 거야!”</p>
+      <p>“반대로 <strong>깊은 복사</strong>—<em>Deep Copy</em>—는 겉껍데기 객체뿐만 아니라 그 안에 중첩된 <code>weapons</code> 리스트, 내부 딕셔너리, 하위 부품 객체들까지 재귀적으로 <strong>모두 새로운 메모리에 독립적으로 복제</strong>한다!” 포르셀라가 단호하게 <code>copy.copy(self)</code>를 <strong><code>copy.deepcopy(self)</code></strong>로 고쳐 썼다. “물론 깊은 복사는 순환 참조가 있는 복잡한 객체 그래프를 복사할 때 주의가 필요하고 얕은 복사보다 비용이 조금 더 들지만, 사본끼리 가변 상태를 오염시키지 않으려면 가변 필드는 반드시 깊은 복사로 분리해야 해.”</p>
+      <p>마르쿠스가 깊은 복사로 고친 프로토타입 엔진을 다시 돌리자, 1만 기의 골렘이 0.35초 만에 완벽하게 생성되었고 1번 골렘의 무기 목록을 바꿔도 나머지 9,999기는 단 하나도 오염되지 않았다. 차분한 푸른빛을 띤 강철 대열이 일사불란하게 대기 자세를 취하는 장관 앞에서 정비공들이 일제히 탄성을 질렀다. 게다가 불변 객체인 200메가바이트 3D 지형 메쉬 데이터는 읽기 전용으로 공유하고, 가변적인 무기·체력 상태만 깊은 복사하는 하이브리드 <code>clone()</code>으로 최적화하자 메모리 사용량까지 99퍼센트 절감되었다!</p>
+      <p>베르너가 검은 외투를 정리하며 주조 공방 지구 전체를 내려다보았다. 창문 너머로 붉은 용광로 굴뚝들이 이제는 폭주 없이 규칙적인 숨결처럼 연기를 뿜어 올리고 있었다. 팩토리 메서드, 추상 팩토리, 싱글턴, 빌더, 프로토타입—객체 생성을 지배하는 <strong>GoF 5대 생성 패턴</strong>이 모두 그의 손안에 들어온 것이다.</p>
+      <p>마르쿠스가 환하게 웃으며 기름 묻은 손가락을 하나씩 접어 5대 생성 패턴을 차분히 정리했다. “야, 이제 생성 패턴 다섯 개가 머릿속에서 완전히 정리됐어! <strong>팩토리 메서드</strong>는 서브클래스에 단일 객체 생성 위임, <strong>추상 팩토리</strong>는 호환되는 제품군 세트 일괄 생성, <strong>싱글턴</strong>은 전역 유일 인스턴스 1개 보장, <strong>빌더</strong>는 복잡한 단일 객체의 단계별 안전한 조립, 그리고 <strong>프로토타입</strong>은 비싼 시제품의 <code>clone()</code> 고속 복제! 다섯 개가 전부 한눈에 들어오네.”</p>
+      <p>그때, 공방 출입구 너머 고딕 성채의 심장부—거대한 <strong>구조 연결망 회랑</strong> 쪽에서 요란한 쇠사슬 마찰음과 함께 붉은 경보등이 켜졌다. 베르너의 옆구리에 차고 있던 자아를 가진 검 <strong>글라디우스</strong>가 칼집 안에서 요란하게 떨며 조급하게 소리쳤다. “베르너! 상층 본성으로 올라가는 주 전원 플러그가 전부 구식 220볼트 규격이라 우리가 만든 신형 모듈이 하나도 안 꽂혀! 규격이 안 맞아서 문 자체가 안 열린다고! 빨리 와서 어떻게 좀 해 봐!”</p>
+      <p>베르너의 은빛 의안이 본성으로 이어지는 웅장한 고딕 아치 회랑을 응시했다. 어둠 너머로 낡은 구식 배전반과 신형 마력 케이블이 서로 엉킨 채 불꽃을 튀기는 모습이 어렴풋이 비쳤다. “생성 공방은 끝났다. 이제 서로 맞물리지 않는 낡은 레거시와 신형 모듈을 연결하고, 복잡한 서브시스템을 숨기고, 트리 계층과 메모리를 지배하는 <strong>구조의 연결망</strong>—그 첫 관문인 <strong>어댑터 패턴</strong>으로 상층 본성의 문을 비틀어 연다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제10화 핵심 정리 노트 — 프로토타입 패턴 (Prototype) &amp; 생성 패턴 5종 총정리</summary>
+        <div class="study-content">
+          <h4>1. 프로토타입 패턴 &amp; 얕은 복사 vs 깊은 복사</h4>
+          <ul>
+            <li><strong>정의:</strong> 생성자(<code>new</code>)로 처음부터 무겁게 초기화하는 대신, 완성된 원본 객체(프로토타입)를 <strong><code>clone()</code>으로 복제</strong>해 새 인스턴스를 만드는 생성 패턴.</li>
+            <li><strong>얕은 복사 (Shallow Copy):</strong> 최상위 객체만 복사하고 내부 가변 참조(리스트·딕셔너리 등)는 원본과 공유 → 사본 수정 시 원본·타 사본이 함께 오염되는 버그 주의!</li>
+            <li><strong>깊은 복사 (Deep Copy):</strong> 중첩된 가변 하위 객체까지 재귀적으로 새 메모리에 독립 복제 (파이썬 <code>copy.deepcopy</code>). 불변 공유 자원은 참조를 유지하고 가변 상태만 깊은 복사하는 하이브리드가 실전 최강!</li>
+          </ul>
+          <h4>2. GoF 5대 생성 패턴(Creational Patterns) 한눈에 비교</h4>
+          <ul>
+            <li><strong>팩토리 메서드:</strong> 상속(서브클래스)으로 단일 제품 생성 위임.</li>
+            <li><strong>추상 팩토리:</strong> 구성(공장 주입)으로 호환되는 관련 <strong>제품군 세트</strong> 일괄 생성.</li>
+            <li><strong>싱글턴:</strong> 전역 유일 인스턴스 1개 보장 (동시성 DCL/Enum 주의, DI 대안 권장).</li>
+            <li><strong>빌더:</strong> 옵션 많은 복잡한 단일 객체를 단계별 조립 + 불변 검증.</li>
+            <li><strong>프로토타입:</strong> 무거운 시제품 인스턴스를 <code>clone()</code>으로 고속 복제.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 얕은 복사 버그 재현 &amp; 깊은 복사 <code>PrototypeRegistry</code></div>
+            <p class="practice-box-goal"><strong>목표:</strong> 가변 리스트 <code>weapons</code>를 가진 <code>Golem</code> 클래스에서 <code>copy.copy</code>(얕은 복사)와 <code>copy.deepcopy</code>(깊은 복사)의 차이를 직접 실험하고, <code>PrototypeRegistry</code>를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Golem(name, weapons=["Spear"])</code>에 <code>clone()</code> 메서드를 <code>copy.deepcopy(self)</code>로 구현</li>
+              <li>② <code>g1 = reg.get_clone("elite"); g2 = reg.get_clone("elite")</code> 생성 후 <code>g1.weapons.append("Flame")</code></li>
+              <li>③ <code>g1.weapons</code>에는 <code>"Flame"</code>이 있고, <code>g2.weapons</code>와 원본은 여전히 <code>["Spear"]</code>인지 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>g1 is not g2</code>, <code>g1.weapons is not g2.weapons</code>, 그리고 <code>g2.weapons == ["Spear"]</code>이면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import copy
+class Golem:
+    def __init__(self, name, weapons): self.name, self.weapons = name, weapons
+    def clone(self): return copy.deepcopy(self)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제10화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<strong>프로토타입 패턴(Prototype Pattern)</strong>이 새 객체를 만들어 내는 핵심 방식은?",
+    "choices": [
+      "이미 생성된 원본 시제품 인스턴스를 복제(clone)하여 새 객체를 만든다",
+      "서브클래스의 추상 팩토리 메서드를 오버라이드해 매번 new로 새로 생성한다",
+      "클래스 전체에서 인스턴스가 오직 1개만 존재하도록 전역 접근점을 잠근다",
+      "옵션 메서드를 점(.)으로 길게 체이닝한 뒤 마지막 build()에서 조립한다"
+    ],
+    "answer": 0,
+    "okMsg": "프로토타입 패턴은 비용이 비싼 초기화를 반복하는 대신 완성된 시제품을 clone() 복제해 새 객체를 찍어 냅니다!",
+    "explanationHtml": "2번은 팩토리 메서드, 3번은 싱글턴, 4번은 빌더 패턴의 핵심 방식입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "프로토타입 패턴에서 <strong>얕은 복사(Shallow Copy)</strong>를 썼을 때 발생하는 대표적인 버그 원인은?",
+    "choices": [
+      "내부의 가변 참조 객체(리스트 등)를 원본과 사본이 공유해 한쪽 수정이 모두를 오염시킨다",
+      "숫자나 문자열 같은 기본 타입 필드가 복제 과정에서 항상 0이나 빈 값으로 초기화된다",
+      "복제된 사본 객체의 메서드 코드가 사라져 어떠한 멤버 함수도 호출할 수 없게 된다",
+      "얕은 복사는 실행 속도가 깊은 복사보다 항상 100배 이상 느려져 타임아웃이 터진다"
+    ],
+    "answer": 0,
+    "okMsg": "얕은 복사는 내부 가변 객체의 메모리 주소만 복사하므로, 사본의 리스트를 수정하면 원본과 다른 사본까지 함께 바뀝니다!",
+    "explanationHtml": "독립적인 사본이 필요하다면 가변 하위 필드를 재귀적으로 새로 할당하는 깊은 복사(Deep Copy)를 써야 합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "다음 중 <strong>프로토타입 패턴</strong>을 도입했을 때 가장 큰 성능·설계 이점을 얻는 상황은?",
+    "choices": [
+      "DB 조회나 무거운 연산이 필요한 동일 설정 객체를 수천 개 빠르게 찍어 내야 할 때",
+      "전역 설정 관리자를 프로그램 전체에서 단 1개의 인스턴스로만 제한하고 싶을 때",
+      "서로 다른 두 레거시 인터페이스를 중간에서 변환해 호환되게 연결하고 싶을 때",
+      "한 객체의 상태가 변할 때마다 등록된 여러 화면 컴포넌트에 자동으로 알리고 싶을 때"
+    ],
+    "answer": 0,
+    "okMsg": "무거운 초기화(DB 조회, 3D 메쉬 로딩 등)를 1번만 수행하고 메모리 복제로 대량 생성할 때 프로토타입이 빛납니다!",
+    "explanationHtml": "2번은 싱글턴, 3번은 어댑터, 4번은 옵저버 패턴이 적합한 상황입니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "프로토타입 패턴과 함께 자주 쓰이는 <strong>프로토타입 레지스트리(Prototype Registry)</strong>의 역할은?",
+    "choices": [
+      "자주 쓰는 시제품 원본들을 키 이름으로 저장해 두고 요청 시 복제본을 반환한다",
+      "모든 구체 클래스의 소스코드를 런타임에 자동 컴파일해 새 클래스를 생성한다",
+      "프로그램에서 사용이 끝난 모든 객체를 강제로 삭제하는 가비지 컬렉터를 대체한다",
+      "멀티스레드 환경에서 모든 객체의 메서드를 자동으로 단일 스레드로 직렬화한다"
+    ],
+    "answer": 0,
+    "okMsg": "레지스트리에 이름별로 원본 시제품을 등록해 두면 클라이언트가 구체 클래스 없이 키 이름만으로 clone()을 받을 수 있습니다!",
+    "explanationHtml": "예: registry.get_clone('elite_golem')처럼 구체 클래스 결합 없이 객체를 복제해 얻습니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<strong>GoF 5대 생성 패턴</strong>과 그 핵심 키워드의 연결이 <strong>틀린</strong> 것은?",
+    "choices": [
+      "팩토리 메서드 — 서브클래스 오버라이드로 단일 제품 생성 위임",
+      "추상 팩토리 — 호환되는 관련 제품군(Family) 일괄 생성",
+      "빌더 — 복잡한 단일 객체의 단계별 조립 및 불변 검증",
+      "프로토타입 — 상속 계층을 늘려 런타임에 부모 클래스를 교체"
+    ],
+    "answer": 3,
+    "okMsg": "프로토타입의 핵심은 상속 계층 확대가 아니라 원본 인스턴스를 clone() 복제해 새 객체를 생성하는 것입니다!",
+    "explanationHtml": "나머지 1, 2, 3번은 각 생성 패턴의 정확한 핵심 키워드입니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "200MB짜리 <strong>읽기 전용(불변) 3D 지형 메쉬</strong>와 가변적인 <strong>무기 리스트(<code>weapons</code>)</strong>를 함께 가진 골렘을 1만 기 복제하려 한다. 메모리와 안전성을 모두 잡는 가장 현명한 <code>clone()</code> 구현 전략은?",
+    "choices": [
+      "200MB 불변 지형 메쉬는 참조를 공유(얕은 복사)하고, 가변 무기 리스트만 깊은 복사한다",
+      "200MB 불변 지형 메쉬까지 1만 번 모두 깊은 복사해 총 2테라바이트 메모리를 할당한다",
+      "무기 리스트와 지형 메쉬를 모두 얕은 복사해 1만 기가 무기 목록을 함께 공유하게 둔다",
+      "프로토타입 패턴을 포기하고 1만 기마다 매번 디스크에서 200MB 파일을 새로 읽는다"
+    ],
+    "answer": 0,
+    "okMsg": "수정될 일이 없는 대용량 불변 자산은 참조를 공유하고, 변경되는 가변 상태만 깊은 복사하는 하이브리드가 실전 정석입니다!",
+    "explanationHtml": "이처럼 불변(공유) 상태와 가변(개별) 상태를 분리하는 발상은 3막의 플라이웨이트 패턴으로도 자연스럽게 이어집니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "깊은 복사(Deep Copy)를 직접 구현할 때 객체 그래프 안에 <strong>순환 참조(<code>A.ref = B</code>, <code>B.ref = A</code>)</strong>가 존재한다면 발생할 수 있는 문제와 해결책은?",
+    "choices": [
+      "무한 재귀를 막기 위해 이미 복사한 객체 맵(memo)을 기록해 재사용한다",
+      "순환 참조가 있으면 얕은 복사가 자동으로 깊은 복사로 전환되므로 아무 문제가 생기지 않는다",
+      "순환 참조 객체는 메모리 크기가 0바이트로 줄어들어 복사 속도가 O(1)이 된다",
+      "파이썬 copy.deepcopy는 순환 참조를 만나면 원본 객체를 강제로 삭제하고 None을 반환한다"
+    ],
+    "answer": 0,
+    "okMsg": "이미 복제한 객체 주소를 memo 딕셔너리에 기록해 두어야 순환 참조에서 무한 재귀를 막을 수 있습니다!",
+    "explanationHtml": "파이썬의 copy.deepcopy(obj, memo) 역시 내부적으로 이 memo 딕셔너리를 사용해 순환 참조를 안전하게 처리합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "다음 다섯 가지 실무 시나리오에 가장 알맞은 <strong>생성 패턴</strong>을 순서대로 짝지은 것은?<br><blockquote>가. OS별 버튼·체크박스 테마 세트 일괄 생성<br>나. 선택 옵션 12개짜리 불변 HTTP 요청 조립<br>다. 무거운 초기 상태의 게임 몬스터 시제품을 대량 복제</blockquote>",
+    "choices": [
+      "가: 추상 팩토리 / 나: 빌더 / 다: 프로토타입",
+      "가: 빌더 / 나: 프로토타입 / 다: 추상 팩토리",
+      "가: 프로토타입 / 나: 추상 팩토리 / 다: 빌더",
+      "가: 싱글턴 / 나: 팩토리 메서드 / 다: 빌더"
+    ],
+    "answer": 0,
+    "okMsg": "제품군 세트는 추상 팩토리, 다중 옵션 불변 조립은 빌더, 무거운 시제품 복제는 프로토타입이 정석입니다!",
+    "explanationHtml": "5대 생성 패턴의 적재적소 구분은 객체지향 설계의 핵심 역량입니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "자바(Java)의 기본 <code>Object.clone()</code>과 <code>Cloneable</code> 인터페이스가 실무에서 종종 비판받으며, 대안으로 <strong>복사 생성자(Copy Constructor)</strong>나 <strong>복사 팩토리 메서드</strong>가 권장되는 이유로 옳은 것만을 모두 고른 것은?<br><blockquote>ㄱ. Object.clone()은 기본적으로 얕은 복사만 수행해 가변 필드를 일일이 수동 복제해야 한다.<br>ㄴ. 생성자를 호출하지 않고 객체를 복제하므로 final 필드 초기화나 불변식 보장이 까다롭다.<br>ㄷ. 복사 생성자 <code>new Golem(other)</code>는 인터페이스 타입으로 유연하게 복제 로직을 제어하기 쉽다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "자바 Object.clone()은 얕은 복사 기본 동작, 생성자 우회, final 필드 제약 때문에 Effective Java에서도 복사 생성자/팩토리를 권장합니다!",
+    "explanationHtml": "프로토타입 패턴의 핵심은 '기존 객체를 복제해 새 객체를 얻는 구조'이지 특정 언어의 결함 있는 clone() API에 묶이는 것이 아닙니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "클라이언트 코드가 <code>Shape</code> 인터페이스 타입 변수만 들고 있을 때, 실제 런타임 타입이 <code>Circle</code>인지 <code>Polygon</code>인지 <code>if isinstance</code>로 검사하지 않고도 똑같은 구체 타입의 복제본을 얻는 원리는?",
+    "choices": [
+      "Shape 인터페이스에 clone()을 선언해 두어 각 구체 클래스가 자기 자신을 복제하는 다형성에 위임한다",
+      "모든 구체 클래스 이름을 전역 문자열 배열에 저장한 뒤 리플렉션으로 무작위 생성자를 호출한다",
+      "클라이언트가 Shape의 모든 private 필드를 강제로 읽어 새 Shape 추상 클래스를 직접 인스턴스화한다",
+      "추상 클래스 Shape를 싱글턴으로 선언해 복제 요청이 들어올 때마다 항상 원본 1개만 돌려준다"
+    ],
+    "answer": 0,
+    "okMsg": "Shape.clone() 다형성 호출 한 번으로 클라이언트가 구체 타입을 전혀 몰라도 정확한 서브클래스 사본을 얻을 수 있습니다!",
+    "explanationHtml": "이 덕분에 프로토타입 패턴은 구체 클래스 결합과 조건 분기 없이 객체를 동적으로 복제하는 강력한 도구가 됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

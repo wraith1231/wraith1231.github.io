@@ -655,6 +655,143 @@
         '<text x="246" y="138" fill="#0d9488" font-size="11" font-weight="800">1</text>' +
         '<text x="190" y="178" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="800">최단 경로: 0 → 1 → 2 → 3 (총 비용 4)</text>'
       )
+    },
+    "dp:2": {
+      title: "전략 패턴 (Strategy) — Context ↔ Strategy 인터페이스 위임",
+      tex: "\\text{Context} \\xrightarrow{\\text{HAS-A}} \\text{Strategy} \\leftarrow \\{\\text{JetFly},\\; \\text{GlideFly},\\; \\text{NoFly}\\}",
+      svg: svgBox(
+        '<rect x="26" y="64" width="110" height="58" rx="10" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="81" y="88" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Context</text>' +
+        '<text x="81" y="106" text-anchor="middle" fill="var(--muted)" font-size="10">Sentinel</text>' +
+        '<path d="M 136 93 L 182 93" stroke="#2563eb" stroke-width="2.4"/>' +
+        '<text x="159" y="84" text-anchor="middle" fill="#2563eb" font-size="9.5" font-weight="800">HAS-A</text>' +
+        '<rect x="184" y="24" width="150" height="42" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="259" y="50" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">&laquo;interface&raquo; FlyStrategy</text>' +
+        '<rect x="172" y="114" width="84" height="38" rx="7" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="214" y="138" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">JetFly</text>' +
+        '<rect x="268" y="114" width="84" height="38" rx="7" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>' +
+        '<text x="310" y="138" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">GlideFly</text>' +
+        '<line x1="214" y1="114" x2="245" y2="66" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<line x1="310" y1="114" x2="275" y2="66" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>'
+      )
+    },
+    "dp:3": {
+      title: "옵저버 패턴 (Observer) — 1:N 느슨한 결합 통지",
+      tex: "\\text{Subject} \\xrightarrow{\\text{notifyObservers()}} \\{\\text{Observer}_1,\\; \\text{Observer}_2,\\; \\dots,\\; \\text{Observer}_n\\}",
+      svg: svgBox(
+        '<rect x="26" y="64" width="118" height="58" rx="10" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="85" y="88" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Subject</text>' +
+        '<text x="85" y="106" text-anchor="middle" fill="var(--muted)" font-size="10">WeatherTower</text>' +
+        '<rect x="228" y="22" width="124" height="36" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="290" y="45" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">Observer #1 (Pull)</text>' +
+        '<rect x="228" y="74" width="124" height="36" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="290" y="97" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">Observer #2 (Pull)</text>' +
+        '<rect x="228" y="126" width="124" height="36" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="290" y="149" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">Observer #3 (Pull)</text>' +
+        '<line x1="144" y1="84" x2="226" y2="40" stroke="#2563eb" stroke-width="2"/>' +
+        '<line x1="144" y1="93" x2="226" y2="92" stroke="#2563eb" stroke-width="2"/>' +
+        '<line x1="144" y1="102" x2="226" y2="144" stroke="#2563eb" stroke-width="2"/>'
+      )
+    },
+    "dp:4": {
+      title: "데코레이터 패턴 (Decorator) — 동심원 양파 껍질 래핑",
+      tex: "\\text{cost} = \\text{Whip}(\\text{Mocha}(\\text{DarkRoast})) = 200 + 50 + 30 = 280",
+      svg: svgBox(
+        '<rect x="34" y="18" width="312" height="152" rx="18" fill="#e05a6d" opacity="0.12" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="190" y="38" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">WhipDecorator (+30)</text>' +
+        '<rect x="74" y="48" width="232" height="106" rx="14" fill="#2563eb" opacity="0.14" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="190" y="68" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">MochaDecorator (+50)</text>' +
+        '<rect x="118" y="80" width="144" height="58" rx="10" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="190" y="106" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">DarkRoast (200)</text>' +
+        '<text x="190" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">모두 동일 Beverage 타입</text>'
+      )
+    },
+    "dp:7": {
+      title: "추상 팩토리 (Abstract Factory) — 제품군 일관성 보장",
+      tex: "\\text{NorthPartFactory} \\implies \\{\\text{FrostArmor},\\; \\text{ColdEngine},\\; \\text{BlizzardSensor}\\}",
+      svg: svgBox(
+        '<rect x="26" y="66" width="110" height="54" rx="10" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="81" y="90" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">PartFactory</text>' +
+        '<text x="81" y="106" text-anchor="middle" fill="var(--muted)" font-size="10">Abstract Factory</text>' +
+        '<rect x="182" y="24" width="170" height="60" rx="10" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="267" y="46" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">NorthPartFactory</text>' +
+        '<text x="267" y="66" text-anchor="middle" fill="var(--muted)" font-size="10">FrostArmor + ColdEngine</text>' +
+        '<rect x="182" y="104" width="170" height="60" rx="10" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="267" y="126" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">SouthPartFactory</text>' +
+        '<text x="267" y="146" text-anchor="middle" fill="var(--muted)" font-size="10">MagmaArmor + HeatEngine</text>' +
+        '<line x1="136" y1="84" x2="180" y2="54" stroke="#2563eb" stroke-width="2"/>' +
+        '<line x1="136" y1="102" x2="180" y2="134" stroke="#e05a6d" stroke-width="2"/>'
+      )
+    },
+    "dp:11": {
+      title: "어댑터 패턴 (Adapter) — 호환 불가 인터페이스 번역",
+      tex: "\\text{Client} \\xrightarrow{\\text{supply\\_power()}} \\text{Adapter} \\xrightarrow{\\text{send\\_old\\_current(220)}} \\text{Adaptee}",
+      svg: svgBox(
+        '<rect x="20" y="66" width="84" height="52" rx="9" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="62" y="96" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="800">Client</text>' +
+        '<rect x="140" y="60" width="100" height="64" rx="10" fill="#0d9488" opacity="0.2" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="190" y="88" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">Adapter</text>' +
+        '<text x="190" y="106" text-anchor="middle" fill="var(--muted)" font-size="9.5">인터페이스 번역</text>' +
+        '<rect x="276" y="66" width="84" height="52" rx="9" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="318" y="96" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">Adaptee</text>' +
+        '<path d="M 104 92 L 138 92" stroke="#2563eb" stroke-width="2.4"/>' +
+        '<path d="M 240 92 L 274 92" stroke="#e05a6d" stroke-width="2.4"/>'
+      )
+    },
+    "dp:13": {
+      title: "컴포지트 패턴 (Composite) — 부분-전체 트리 동일 취급",
+      tex: "\\text{Composite.getValue()} = \\sum_{c \\in \\text{children}} c.\\text{getValue()}",
+      svg: svgBox(
+        '<rect x="130" y="20" width="120" height="36" rx="8" fill="var(--accent)" opacity="0.2" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="190" y="43" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">GalleryRoom (Root)</text>' +
+        '<rect x="40" y="92" width="106" height="34" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="93" y="114" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">Artifact (Leaf)</text>' +
+        '<rect x="226" y="92" width="124" height="34" rx="8" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="288" y="114" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">SubRoom (Composite)</text>' +
+        '<rect x="236" y="146" width="104" height="30" rx="7" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="1.8"/>' +
+        '<text x="288" y="166" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="700">Artifact (Leaf)</text>' +
+        '<line x1="162" y1="56" x2="102" y2="92" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="218" y1="56" x2="278" y2="92" stroke="var(--text)" stroke-width="1.8"/>' +
+        '<line x1="288" y1="126" x2="288" y2="146" stroke="var(--text)" stroke-width="1.8"/>'
+      )
+    },
+    "dp:20": {
+      title: "상태 패턴 (State) — 유한 상태 기계(FSM) 자동 전이",
+      tex: "\\text{Empty} \\xrightarrow{\\text{load()}} \\text{Loaded} \\xrightarrow{\\text{fire()}} \\text{Overheated} \\xrightarrow{\\text{cool()}} \\text{Empty}",
+      svg: svgBox(
+        '<circle cx="76" cy="96" r="34" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="2.2"/>' +
+        '<text x="76" y="100" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="800">Empty</text>' +
+        '<circle cx="190" cy="48" r="34" fill="#0d9488" opacity="0.2" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="190" y="52" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">Loaded</text>' +
+        '<circle cx="304" cy="96" r="36" fill="#e05a6d" opacity="0.18" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<text x="304" y="100" text-anchor="middle" fill="#e05a6d" font-size="10.5" font-weight="800">Overheated</text>' +
+        '<path d="M 106 78 L 156 58" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="122" y="58" fill="#0d9488" font-size="10" font-weight="800">load()</text>' +
+        '<path d="M 224 58 L 270 78" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<text x="256" y="58" fill="#e05a6d" font-size="10" font-weight="800">fire()</text>' +
+        '<path d="M 272 116 Q 190 162 108 116" fill="none" stroke="#2563eb" stroke-width="2.2"/>' +
+        '<text x="190" y="156" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="800">← cool()</text>'
+      )
+    },
+    "dp:24": {
+      title: "MVC 아키텍처 — 옵저버 + 전략 + 컴포지트 삼각 편대",
+      tex: "\\text{MVC} = \\text{Observer}(\\text{Model}\\to\\text{View}) + \\text{Strategy}(\\text{View}\\to\\text{Controller}) + \\text{Composite}(\\text{View})",
+      svg: svgBox(
+        '<rect x="134" y="18" width="112" height="44" rx="10" fill="var(--accent)" opacity="0.2" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<text x="190" y="45" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Model (Subject)</text>' +
+        '<rect x="26" y="122" width="126" height="46" rx="10" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="89" y="143" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">View (Observer)</text>' +
+        '<text x="89" y="159" text-anchor="middle" fill="var(--muted)" font-size="9.5">Composite UI</text>' +
+        '<rect x="228" y="122" width="126" height="46" rx="10" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="2.2"/>' +
+        '<text x="291" y="143" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="800">Controller</text>' +
+        '<text x="291" y="159" text-anchor="middle" fill="var(--muted)" font-size="9.5">Strategy 객체</text>' +
+        '<line x1="158" y1="62" x2="104" y2="122" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<text x="104" y="88" fill="#0d9488" font-size="10" font-weight="800">notify</text>' +
+        '<line x1="152" y1="145" x2="226" y2="145" stroke="#2563eb" stroke-width="2.2"/>' +
+        '<text x="189" y="138" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="800">입력 위임 →</text>' +
+        '<line x1="276" y1="122" x2="222" y2="62" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<text x="276" y="88" fill="#e05a6d" font-size="10" font-weight="800">상태 변경</text>'
+      )
     }
   };
 

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제9화. 18개 인자의 저주를 풀다, 빌더 패턴 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="9">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 생성의 공방: 팩토리·추상 팩토리·싱글턴·빌더·프로토타입 · EP.09</div>
+      <h1>제9화. 18개 인자의 저주를 풀다, 빌더 패턴</h1>
+      <p class="ep-sub">Ch.09 · 빌더 패턴(Builder Pattern) · 점층적 생성자 해소 · 플루언트 메서드 체이닝 · 불변 객체 &amp; 디렉터(Director) 조립</p>
+    </div>
+
+    <article class="story-card">
+      <p>주조 공방 2구역, 천장이 캄캄할 정도로 거대한 대형 기체 조립실. 기름 냄새가 자욱한 석조 바닥 위로 철제 조립 크레인 여러 대가 거미 다리처럼 늘어져 있었고, 어두운 쇠사슬 너머로 8미터짜리 공성 골렘 한 기가 시뻘건 경고등을 번쩍이며 미친 듯이 제자리에서 빙글빙글 돌고 있었다. 육중한 강철 무릎 관절이 철제 난간을 긁을 때마다 눈부신 불꽃이 사방으로 튀어 올랐다. 그 발밑에서는 상층 길드 소속의 반투명 초록 슬라임 징수원 <strong>슬러지</strong>가 납작하게 찌그러진 채 점액을 사방에 튀기며 비명을 지르고 있었다.</p>
+      <p>“살려 줘! 그냥 하수구 배관 점검하러 왔을 뿐인데, 공성 골렘 생성자 인자 18개 중에 일곱 번째 <code>True</code>랑 여덟 번째 <code>False</code>를 반대로 넣었더니 방패 대신 자폭 타이머가 켜져 버렸단 말이야!”</p>
+      <p>구체관절 도자기 인형 <strong>포르셀라</strong>가 망설임 없이 몸을 날려 도자기 팔로 슬러지를 공성 골렘의 철발 아래서 끌어냈다. 도자기 어깨에 시커먼 기름때가 묻었지만 그녀는 눈썹 하나 까딱하지 않았다. 마르쿠스가 즉시 벽면의 비상 정지 레버를 두 손으로 끌어당겨 굉음을 멈추었다. 천장을 울리던 톱니 마찰음이 잦아들자, 슬러지가 배타적이고 잔인하던 평소 태도를 거두고 잠시 멍하니 포르셀라와 마르쿠스를 올려다보았다. 반투명한 초록 몸체가 부르르 떨리더니 그가 조용히 중얼거렸다. “하층 놈들이 날 구해 주다니… 흥, 빚진 건 딱 질색이야. 아까 레오나르가 잠가 둔 배관 우회 밸브는 내가 열어 놓을게. 대신 상층 본성 경계령은 내 권한 밖이니까 알아서 뚫어.”</p>
+      <p>슬라임 징수원과의 뜻밖의 화해로 우회 통로는 열렸지만, 거대한 성채의 봉쇄 긴장은 여전히 팽팽했다. 천장 환기구 너머에서는 상층 경비대의 철제 군화 소리가 규칙적으로 울려 퍼졌고, 멈춰 선 공성 골렘의 가슴판에서는 아직도 붉은 자폭 카운트다운 숫자가 <code>00:02</code>에서 얼어붙은 채 섬뜩하게 빛나고 있었다. 베르너 카인이 검은 외투 자락을 털며 멈춰 선 공성 골렘의 생성 코드를 터미널에 띄우고는, 허공 너머—당신의 시선—을 향해 어이없다는 듯 한쪽 눈썹을 치켜올렸다.</p>
+      <p>“보십시오. <code>new SiegeGolem("Titan", 100, 50, True, False, None, 0, True, "IRON", None, 4, 2, False, True, None, 80, 12, True)</code>. 매개변수가 열여덟 개나 줄줄이 매달린 이 괴물을 소프트웨어 공학에서는 <strong>점층적 생성자 안티패턴</strong>—<em>Telescoping Constructor</em>—이라고 부릅니다. 개발자가 인자 순서를 딱 한 칸만 착각해도 방패 대신 자폭 스위치가 켜지는 완벽한 부조리극이죠. 더 끔찍한 건, 저 코드를 리뷰하는 동료마저 18개의 쉼표를 손가락으로 하나씩 세어 보기 전에는 틀렸는지조차 눈치챌 수 없다는 점입니다.”</p>
+      <p>마르쿠스가 기름 묻은 장갑으로 뒷머리를 긁적이며 물었다. “그럼 인자 18개를 생성자에 다 넣지 말고, 기본 생성자 <code>g = SiegeGolem()</code>으로 빈 껍데기만 먼저 만든 다음에 <code>g.set_armor(100)</code>, <code>g.set_shield(True)</code>처럼 세터 메서드로 하나씩 채우면 되지 않아? 적어도 각 줄에 이름표가 붙으니까 순서는 안 헷갈릴 거 아냐.”</p>
+      <p>“그 <strong>자바빈즈 세터 방식</strong>에도 치명적인 구멍이 두 개나 있어.” 외계인 장인 <strong>솔라리스</strong>가 팔짱을 낀 채 불친절하게 즉각 반박했다. “첫째, 생성 과정이 여러 줄로 쪼개져 있어서 필수 옵션을 빠뜨린 <strong>불완전하고 일관성 깨진 반쪽짜리 객체</strong>가 중간에 튀어나와 버려. 둘째, 객체에 <code>set_*</code> 메서드를 열어 두어야 하니 한 번 조립된 기체를 안전한 <strong>불변 객체</strong>로 잠글 수가 없어! 멀티스레드에서 누군가 몰래 방패 옵션을 <code>False</code>로 바꿔 버리면 또 사고가 터지지.”</p>
+      <p>베르너가 강철 손가락을 튕겨 공중에 깔끔한 단계별 조립 설계도를 띄웠다. 푸른 격자선 위로 골렘의 뼈대, 장갑, 동력원, 무장이 차례대로 정교하게 맞물리는 입체 도면이 서서히 회전했다. “점층적 생성자의 끔찍한 가독성과 세터 방식의 불변성 파괴—이 두 문제를 동시에 끝장내는 세 번째 생성 패턴이 바로 <strong>빌더 패턴</strong>, 영어로는 <em>Builder Pattern</em>이다.”</p>
+      <p>베르너의 목소리가 조립실에 명쾌하게 울렸다. “빌더 패턴의 정의는 정확하다. <strong>복잡한 객체의 생성 과정과 최종 표현을 분리하여, 동일한 생성 절차로 서로 다른 표현의 객체를 단계별로 조립할 수 있게 하는 패턴</strong>이야.”</p>
+      <p>베르너가 먼저 현대 실무에서 가장 사랑받는 <strong>플루언트 빌더</strong>—메서드 체이닝 빌더—코드를 화면에 띄웠다.</p>
+      <p><code>golem = SiegeGolemBuilder("Titan").armor(100).engine(50).shield(True).self_destruct(False).weapon("Cannon").build()</code></p>
+      <p>마르쿠스가 감탄하며 입을 벌렸다. 기름때 묻은 손가락으로 공중의 체이닝 코드를 한 줄씩 따라가며 그가 고개를 연신 끄덕였다. “와! 아까 그 <code>True, False, None, 0, True</code> 암호문과 비교하니까 천지 차이네! 각 옵션마다 메서드 이름이 떡하니 붙어 있으니 <strong>순서를 헷갈릴 일 자체가 없고</strong>, 선택 옵션은 안 부르면 안전한 기본값이 들어가고, 마지막 <strong><code>build()</code> 메서드 딱 한 곳에서 필수 값 누락과 모순 조합—예컨대 ‘방패 없음 + 자폭 켜짐’—을 한꺼번에 검증</strong>한 뒤 완성된 <strong>불변 객체</strong>를 딱 돌려주는구나!”</p>
+      <p>“정확해!” 포르셀라가 도자기 손가락으로 두 번째 홀로그램을 가리켰다. 푸른 빛줄기가 조립실 천장 크레인의 동선 위로 포개지며 정교한 단계별 화살표를 그려 냈다. “그리고 GoF 원전의 고전적 빌더 패턴에는 한 가지 역할이 더 있지—바로 <strong>디렉터</strong>, <em>Director</em>야. ‘뼈대 세우기 → 장갑 입히기 → 엔진 장착 → 무기 탑재’라는 표준 조립 순서만 알고 있는 지휘관 객체지.”</p>
+      <p>솔라리스가 은빛 손끝을 튕겨 공중에 세 개의 홀로그램을 나란히 펼치며 디렉터의 위력을 시연했다. “디렉터의 <code>construct_heavy_unit(builder)</code>에 <code>IronGolemBuilder</code>를 넘기면 강철 공성 골렘이 나오고, 똑같은 디렉터에 <code>CeramicGolemBuilder</code>를 넘기면 도자기 정찰 골렘이 나오고, 심지어 <code>BlueprintManualBuilder</code>를 넘기면 기체 대신 <strong>조립 설명서 문서</strong>가 튀어나와! 같은 조립 절차를 재사용하면서도 전혀 다른 결과물 표현을 뽑아낼 수 있는 거야.”</p>
+      <p>그때 천장 들보 어둠 속에서 검은 깃털을 툭 털어 내며 지성 까마귀 <strong>코르부스</strong>가 노란 눈을 가늘게 뜨고 내려다보았다. 그가 쌀쌀맞게 물었다. “까악, 아까 배운 <strong>추상 팩토리</strong>랑 지금 배운 <strong>빌더</strong>도 둘 다 복잡한 객체를 만든다며? 뭐가 다른 거야?”</p>
+      <p>“결정적 차이가 하나 있어.” 베르너가 냉정하게 두 패턴을 갈라놓았다. “<strong>추상 팩토리</strong>는 서로 짝이 맞는 여러 부품의 <strong>제품군 전체</strong>를 호출 즉시 한 번에 돌려주는 데 초점이 있어. 반면 <strong>빌더</strong>는 <strong>단 하나의 매우 복잡한 객체</strong>를 여러 단계에 걸쳐 차근차근 조립한 뒤, 맨 마지막 <code>build()</code> 순간에 최종 완성품을 반환하는 데 초점이 있지.”</p>
+      <p>베르너가 공성 골렘 조립실의 18인자 생성자를 통째로 지우고 <code>SiegeGolemBuilder</code>로 교체했다. 검증 로직이 <code>build()</code> 안에 단단히 박히자, 붉게 깜빡이던 자폭 경보등이 푸른 안전등으로 바뀌며 자폭 오작동 위험이 0퍼센트로 사라졌다. 8미터 거대 공성 골렘이 육중한 철팔을 내리고 안정적인 대기 모드로 가라앉았고, 슬러지는 우회 배관 밸브를 돌려 열어 준 뒤 젖은 바닥을 미끄러져 어둠 속으로 사라졌다.</p>
+      <p>하지만 한숨 돌릴 틈도 없이, 조립실 너머 성채 제3 복제소에서 새로운 비명과 함께 다급한 통신음이 울려 퍼졌다. 상층 길드의 낡은 방어선을 대체할 신형 기체 1만 기를 긴급 배치해야 하는데, 매번 데이터베이스에서 무거운 설계도를 읽고 빌더로 처음부터 조립하다 보니 1만 기 생성에 무려 <strong>4시간</strong>이나 걸린다는 절망적인 보고였다! 마르쿠스가 통신 화면의 느릿한 진행 막대를 보며 혀를 찼다. “1만 기를 4시간 동안 기다리다간 본성 진입 전에 날이 새겠는데!”</p>
+      <p>베르너의 은빛 의안이 차갑게 번뜩였다. 그는 강철 코트 자락을 휘두르며 복제소로 향하는 철문을 열어젖혔다. “매번 비용이 비싼 초기화와 조립을 처음부터 반복할 필요는 없어. 이미 완벽하게 완성된 원본 시제품 하나를 메모리에서 통째로 복제해 찍어 내는 생성의 마지막 칼날—<strong>프로토타입 패턴</strong>과 <strong>깊은 복사</strong>의 비밀을 꺼낼 차례다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제9화 핵심 정리 노트 — 빌더 패턴 (Builder Pattern)</summary>
+        <div class="study-content">
+          <h4>1. 빌더 패턴의 필요성과 두 가지 형태</h4>
+          <ul>
+            <li><strong>해결하는 문제:</strong> ① 인자가 많아 순서가 헷갈리는 <strong>점층적 생성자(Telescoping Constructor)</strong> ② 생성 중간에 상태가 깨지고 불변성을 잃는 <strong>자바빈즈 세터 방식</strong>.</li>
+            <li><strong>플루언트 빌더 (Effective Java 스타일):</strong> 메서드 체이닝(<code>.armor(100).shield(True).build()</code>)으로 가독성을 높이고, <code>build()</code>에서 불변 조건을 일괄 검증한 뒤 <strong>불변 객체</strong>를 반환합니다.</li>
+            <li><strong>고전 GoF 빌더 + 디렉터(Director):</strong> 동일한 조립 단계(<code>Director</code>)에 서로 다른 <code>ConcreteBuilder</code>를 주입해 전혀 다른 최종 표현(예: 실물 골렘 vs 설계 문서)을 생성합니다.</li>
+          </ul>
+          <h4>2. 추상 팩토리 vs 빌더 핵심 비교</h4>
+          <ul>
+            <li><strong>추상 팩토리:</strong> 서로 관련된 <strong>제품군(여러 객체)</strong>을 즉시 반환.</li>
+            <li><strong>빌더:</strong> <strong>단일 복잡 객체</strong>를 단계별로 조립한 뒤 마지막 <code>build()</code>에서 반환.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 불변 검증을 품은 플루언트 <code>SiegeGolemBuilder</code></div>
+            <p class="practice-box-goal"><strong>목표:</strong> 필수 인자 <code>name</code>과 선택 옵션 <code>armor</code>, <code>shield</code>, <code>weapon</code>을 메서드 체이닝으로 조립하고, <code>build()</code>에서 <code>armor &lt; 0</code>이면 <code>ValueError</code>를 던지는 불변(<code>@dataclass(frozen=True)</code>) 빌더를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 각 옵션 메서드가 <code>return self</code>로 플루언트 체이닝 지원</li>
+              <li>② <code>build()</code> 호출 시 유효성 검사 후 불변 <code>SiegeGolem</code> 객체 반환</li>
+              <li>③ <code>SiegeGolemBuilder("Titan").armor(120).shield(True).build()</code>와 음수 방어 테스트</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 정상 체이닝은 불변 객체를 생성(필드 수정 시 예외)하고, <code>armor(-10).build()</code>는 <code>ValueError</code>를 던지면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>from dataclasses import dataclass
+@dataclass(frozen=True)
+class SiegeGolem:
+    name: str; armor: int = 50; shield: bool = False
+class SiegeGolemBuilder:
+    def __init__(self, name): self._name, self._armor, self._shield = name, 50, False
+    def armor(self, v): self._armor = v; return self
+    def shield(self, v): self._shield = v; return self
+    def build(self):
+        if self._armor &lt; 0: raise ValueError("음수 장갑 불가")
+        return SiegeGolem(self._name, self._armor, self._shield)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제9화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.09 하",
+    "stemHtml": "<strong>빌더 패턴(Builder Pattern)</strong>을 도입하는 가장 대표적인 목적은?",
+    "choices": [
+      "복잡한 객체의 생성 과정과 표현을 분리해 단계별로 안전하게 조립한다",
+      "클래스의 인스턴스가 전역에서 오직 하나만 생성되도록 생성자를 봉쇄한다",
+      "기존 객체의 겉을 여러 겹 감싸 실행 도중에 부가 기능을 동적으로 추가한다",
+      "호환되지 않는 두 인터페이스를 중간에서 변환해 클라이언트에 연결해 준다"
+    ],
+    "answer": 0,
+    "okMsg": "빌더 패턴은 수많은 선택 옵션과 단계를 가진 복잡한 객체를 읽기 쉽고 안전하게 조립하는 생성 패턴입니다!",
+    "explanationHtml": "2번은 싱글턴, 3번은 데코레이터, 4번은 어댑터 패턴의 목적입니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "매개변수가 10개 이상인 생성자를 오버로딩으로 줄줄이 늘려 쓰는 <strong>점층적 생성자(Telescoping Constructor)</strong> 방식의 가장 큰 문제는?",
+    "choices": [
+      "호출부에서 인자 순서를 착각하기 쉽고 코드 가독성이 극도로 떨어진다",
+      "컴파일러가 생성자 오버로딩을 최대 3개까지만 허용해 빌드가 실패한다",
+      "생성된 객체의 메모리 크기가 일반 객체보다 항상 10배 이상 커진다",
+      "생성자로 만든 객체는 인터페이스 타입 변수에 대입할 수 없게 된다"
+    ],
+    "answer": 0,
+    "okMsg": "new Golem(100, 50, true, false, null, 0...)처럼 위치 기반 인자가 길어지면 순서 실수와 가독성 붕괴가 발생합니다!",
+    "explanationHtml": "빌더의 메서드 체이닝을 쓰면 각 인자의 의미가 메서드 이름으로 명확히 드러납니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "빈 객체를 만든 뒤 <code>setArmor()</code>, <code>setShield()</code> 같은 세터를 여러 줄 호출하는 <strong>자바빈즈 방식</strong>과 비교했을 때, 빌더 패턴이 가지는 핵심 우위는?",
+    "choices": [
+      "build()에서 불변 조건을 일괄 검증한 뒤 안전한 불변 객체로 완성할 수 있다",
+      "세터 메서드를 쓰지 않으므로 객체 내부에 필드를 전혀 선언하지 않아도 된다",
+      "빌더를 쓰면 별도의 빌더 클래스를 만들지 않아 전체 코드 줄 수가 0이 된다",
+      "런타임에 완성된 객체의 내부 상태를 외부에서 마음대로 덮어쓸 수 있게 열린다"
+    ],
+    "answer": 0,
+    "okMsg": "세터 방식은 반쪽짜리 객체 노출과 불변성 파괴 문제가 있지만, 빌더는 build() 시점에 검증 후 불변 객체를 만듭니다!",
+    "explanationHtml": "불변 객체는 멀티스레드 환경에서도 스레드 안전성(Thread Safety)을 자연스럽게 확보합니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "플루언트 빌더에서 <code>builder.armor(100).shield(True).weapon('Cannon').build()</code>처럼 <strong>메서드 체이닝</strong>이 가능하도록 각 옵션 메서드가 반드시 반환해야 하는 값은?",
+    "choices": [
+      "None (또는 void)",
+      "빌더 자기 자신(self)",
+      "완성된 최종 Product 객체",
+      "설정한 옵션의 정수 해시값"
+    ],
+    "answer": 1,
+    "okMsg": "각 설정 메서드가 빌더 자기 자신(self / this)을 반환해야 점(.)으로 계속 이어 호출할 수 있습니다!",
+    "explanationHtml": "그리고 맨 마지막 build() 메서드에서만 최종 완성된 Product 객체를 반환합니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "고전 GoF 빌더 패턴에서 <strong>디렉터(Director)</strong> 클래스가 맡는 역할로 알맞은 것은?",
+    "choices": [
+      "구체 빌더에 의존하지 않고 표준 조립 단계의 실행 순서를 지휘한다",
+      "모든 구체 제품의 소스코드와 내부 메모리 할당을 직접 구현해 처리한다",
+      "완성된 객체를 전역 싱글턴 변수 1개에 저장해 모든 모듈에 공유한다",
+      "제품의 상태가 바뀔 때마다 등록된 모든 구독자에게 알림을 보낸다"
+    ],
+    "answer": 0,
+    "okMsg": "디렉터는 Builder 인터페이스를 통해 정해진 조립 레시피(순서)를 실행하며, 어떤 구체 빌더를 넣느냐에 따라 다른 표현이 나옵니다!",
+    "explanationHtml": "단, 현대의 플루언트 빌더 스타일에서는 클라이언트가 직접 체이닝하므로 Director를 생략하는 경우도 많습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<strong>추상 팩토리(Abstract Factory)</strong>와 <strong>빌더(Builder)</strong> 패턴의 차이를 가장 정확하게 비교한 것은?",
+    "choices": [
+      "추상 팩토리는 관련 제품군을 즉시 반환하고, 빌더는 단일 복잡 객체를 단계별 조립 후 반환한다",
+      "추상 팩토리는 단일 객체를 단계별 조립하고, 빌더는 서로 다른 OS UI 제품군을 즉시 반환한다",
+      "추상 팩토리는 행동 패턴이고, 빌더는 구조 패턴으로 둘 다 객체 생성과는 무관하다",
+      "두 패턴은 이름만 다를 뿐 내부 구조와 사용 목적이 100% 동일한 패턴이다"
+    ],
+    "answer": 0,
+    "okMsg": "추상 팩토리는 '무엇을(호환 제품군)' 즉시 만드는가에, 빌더는 '어떻게(복잡한 단일 객체)' 단계별 조립하는가에 초점이 있습니다!",
+    "explanationHtml": "이 둘은 생성 패턴 면접에서 가장 자주 비교 출제되는 단골 쌍입니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "빌더 패턴에서 <strong>필수 매개변수</strong>(예: <code>name</code>)와 <strong>선택 매개변수</strong>(예: <code>shield</code>, <code>weapon</code>)를 실무에서 가장 안전하게 구분해 설계하는 정석 방식은?",
+    "choices": [
+      "필수 매개변수는 빌더의 생성자 인자로 강제하고, 선택 매개변수만 체이닝 메서드로 제공한다",
+      "필수 매개변수와 선택 매개변수 모두 체이닝 메서드로 두고 누락 시 에러 없이 무시한다",
+      "선택 매개변수만 빌더 생성자 인자로 받고 필수 매개변수는 나중에 전역 변수로 주입한다",
+      "필수 매개변수는 모두 문자열 빈 값으로 채운 뒤 실행 중에 사용자가 콘솔로 입력하게 한다"
+    ],
+    "answer": 0,
+    "okMsg": "필수 인자를 빌더 생성자에서 강제하면 컴파일/호출 시점에 필수 값 누락을 원천 차단할 수 있습니다!",
+    "explanationHtml": "선택 옵션은 합리적 기본값을 두고 필요한 것만 체이닝 메서드로 덮어쓰면 깔끔합니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "다음 중 <strong>빌더 패턴</strong>을 도입하기에 가장 적합한 상황과, 오히려 <strong>과설계</strong>가 되는 상황을 바르게 짝지은 것은?",
+    "choices": [
+      "적합: 선택 옵션 많은 HTTP 요청 / 과설계: 필드 2개뿐인 Point",
+      "적합: 필드 2개뿐인 Point / 과설계: 선택 옵션 많은 SQL 쿼리",
+      "적합: 상수 1개만 가진 열거형 / 과설계: 복잡한 단계별 문서(PDF/HTML) 변환기",
+      "빌더 패턴은 필드가 몇 개든 상관없이 모든 클래스에 예외 없이 100% 적용해야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "선택 옵션이 많고 불변 검증이 필요한 복잡 객체에는 빌더가 빛나지만, 단순한 2필드 객체에 쓰면 코드만 장황해집니다!",
+    "explanationHtml": "Effective Java에서도 매개변수가 4개 이상이고 선택적 인자가 많을 때 빌더 도입을 권장합니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "동일한 <code>Director.build_report(builder)</code> 절차에 <code>HtmlReportBuilder</code>를 넣으면 HTML 문서가, <code>MarkdownReportBuilder</code>를 넣으면 마크다운 문서가, <code>PdfReportBuilder</code>를 넣으면 PDF 문서가 생성된다. 이 설계에서 <code>Director</code>가 실현하는 설계 이점으로 옳은 것만을 모두 고른 것은?<br><blockquote>ㄱ. 보고서 조립 순서(제목 → 요약 → 본문 → 각주)의 중복을 제거한다.<br>ㄴ. 새로운 출력 포맷(예: JSON) 추가 시 Director 코드를 수정하지 않아도 된다(OCP).<br>ㄷ. Director는 각 ConcreteBuilder의 최종 결과물 타입을 강제로 똑같게 통일해야만 한다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ은 참이며, ㄷ은 빌더마다 전혀 다른 최종 표현(예: 실물 골렘 vs 텍스트 설명서)을 반환할 수 있으므로 거짓입니다!",
+    "explanationHtml": "GoF 빌더 패턴의 핵심 문구인 '동일한 생성 과정으로 서로 다른 표현(Representation)을 만든다'가 바로 ㄷ의 반례입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "자바의 <code>StringBuilder</code>나 파이썬의 SQL 쿼리 빌더가 빌더 패턴의 아이디어를 빌려 쓸 때, <strong>최종 <code>build()</code> 호출 직전에 불변 조건 검증(Cross-field Validation)</strong>을 수행하는 이유는?",
+    "choices": [
+      "여러 옵션 조합의 모순은 모든 설정이 끝난 뒤에야 검사 가능하기 때문",
+      "개별 체이닝 메서드 안에서는 if 조건문을 작성하는 것이 문법적으로 금지되어 있기 때문",
+      "build() 메서드에서만 예외(Exception)를 던질 수 있고 일반 메서드에서는 예외를 던질 수 없기 때문",
+      "검증을 build()로 미루면 객체의 메모리 크기가 자동으로 절반 이하로 줄어들기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "단일 필드 범위는 각 메서드에서도 검사할 수 있지만, '시작일 <= 종료일' 같은 다중 필드 간 모순은 build()에서 일괄 검증해야 합니다!",
+    "explanationHtml": "옵션 호출 순서에 무관하게 안전하게 조합 불변식을 보장하는 핵심 설계 포인트입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

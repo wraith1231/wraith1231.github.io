@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제24화. 패턴의 왕, MVC 아키텍처 해부 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="24">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 복합 패턴과 최종 복수극: MVC · 안티패턴 · 총결산 · EP.24</div>
+      <h1>제24화. 패턴의 왕, MVC 아키텍처 해부</h1>
+      <p class="ep-sub">Ch.24 · MVC 아키텍처(Model-View-Controller) · 옵저버·전략·컴포지트 3대 패턴 융합 · 어댑터 연동 · 웹 Model 2</p>
+    </div>
+
+    <article class="story-card">
+      <p>최상층 대성소 중앙 통치 터미널 앞. 성채의 심장 박동과 에너지 배급을 총괄하는 이 거대한 구형 제어판은 300년 동안 단 한 번도 분리된 적 없는 거대 진흙 덩어리였다. 구리 배선이 거미줄처럼 엉킨 콘솔 화면 위로 회색 먼지와 붉은 오류 메시지가 끝없이 흘러내렸다. 마르쿠스가 소스코드를 열어 보고 깊게 탄식했다.</p>
+      <p>“베르너, 이건 진짜 재앙이야! 화면에 글자 그리는 UI 코드 안에 데이터베이스 잔액 계산 로직이 섞여 있고, 버튼 클릭 처리 코드가 직접 화면 색깔을 칠하면서 DB까지 덮어쓰고 있어! 시민용 전광판 디자인 색깔 하나만 바꾸려 해도 성채 에너지 계산 로직까지 통째로 테스트해야 한다고! 백엔드랑 프론트엔드 팀이 서로 발목을 잡고 매일 싸우는 꼴이야!”</p>
+      <p>베르너 카인이 검은 외투 깃을 세우며 붉게 엉킨 통치 터미널 앞에 섰다. 은빛 의안이 화면 너머—당신의 시선—를 향해 강렬하게 빛났다. “데이터와 화면과 사용자 입력이 한 덩어리로 뭉쳐 썩어 가는 이 고질병을 끝장낸, 소프트웨어 역사상 가장 위대한 복합 패턴—<strong>패턴의 왕 MVC</strong>를 해부할 시간입니다.”</p>
+      <p>베르너가 공중에 붉은·푸른·황금빛의 세 기둥—<strong>모델</strong>, <strong>뷰</strong>, <strong>컨트롤러</strong>—을 선명한 삼각형으로 세웠다. “MVC는 하늘에서 떨어진 새로운 마법이 아니야. 우리가 지금까지 배운 GoF 패턴 중 <strong>옵저버, 전략, 컴포지트</strong> 단 세 개가 완벽한 삼각 편대로 결합한 아키텍처지!”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 첫 번째 꼭짓점인 <strong>모델</strong>—<em>Model</em>—을 은빛 손끝으로 짚었다. “<strong>모델</strong>은 성채의 순수한 데이터, 상태, 그리고 핵심 비즈니스 규칙만 품고 있어. 가장 중요한 철칙은 <strong>모델은 뷰나 컨트롤러의 존재를 단 1퍼센트도 모른다는 것</strong>이야! 모델은 오직 자기 상태가 바뀔 때 등록된 구독자들에게 종을 울릴 뿐—바로 <strong>옵저버 패턴</strong>의 Subject 역할을 맡지! 덕분에 화면 없이도 모델만 단독으로 빠르게 단위 테스트할 수 있고, 하나의 모델에 그래프·로그·알람 뷰를 몇 개든 모델 수정 없이 붙일 수 있어.”</p>
+      <p>구체관절 도자기 인형 <strong>포르셀라</strong>가 두 번째 꼭짓점인 <strong>뷰</strong>—<em>View</em>—를 가리키며 단호하게 이어받았다. “<strong>뷰</strong>는 모델의 데이터를 화면에 예쁘게 그려 보여 주는 역할만 해. 모델의 <strong>옵저버</strong>로 등록되어 있어서 모델이 바뀌면 자동으로 최신 상태를 Pull로 당겨와 화면을 갱신하지! 그리고 뷰 내부의 창·패널·버튼·텍스트 라벨은 서로 중첩된 트리 계층—바로 <strong>컴포지트 패턴</strong>으로 구성되어 한 번의 <code>render()</code> 호출로 화면 전체가 그려져!”</p>
+      <p>마르쿠스가 세 번째 꼭짓점인 <strong>컨트롤러</strong>—<em>Controller</em>—를 보며 무릎을 탁 쳤다. “아! 그럼 사용자가 뷰의 버튼을 누르면, 뷰가 직접 비즈니스 로직을 처리하지 않고 연결된 <strong>컨트롤러</strong>에게 입력을 넘겨주는구나! 즉 컨트롤러가 뷰에 꽂혀 있는 <strong>전략 패턴</strong> 객체인 거네! 단, 핵심 도메인 계산이나 DB 트랜잭션을 모델 대신 컨트롤러에 잔뜩 몰아넣는 비대한 컨트롤러는 피해야겠지?”</p>
+      <p>“정확해!” 베르너가 삼각형의 순환 흐름을 빛줄기로 연결했다. “① 사용자가 <strong>뷰</strong>의 ‘에너지 +10’ 버튼을 누른다 → ② 뷰가 자기 <strong>전략</strong>인 <strong>컨트롤러</strong>에 요청을 전달한다 → ③ 컨트롤러가 입력을 해석해 <strong>모델</strong>의 상태를 변경한다 → ④ 상태가 바뀐 <strong>모델</strong>이 <strong>옵저버</strong>인 모든 <strong>뷰</strong>들에게 알림을 쏜다 → ⑤ 뷰들이 최신 모델 상태를 읽어 화면을 갱신한다! 심지어 뷰 코드는 단 한 줄도 안 고치고 <code>AdminController</code> 대신 읽기 전용 <code>GuestController</code> 전략만 갈아 끼우면, 똑같은 화면이 즉시 조회 전용 대시보드로 변신해!”</p>
+      <p>은빛 고룡 <strong>오르페우스</strong>가 황금 눈을 크게 뜨며 날카로운 응용 시험을 던졌다. “훌륭하네, 베르너. 그런데 만약 내 기록고에 있는 전혀 다른 규격의 ‘고룡 심장 박동 센서 <code>HeartModel</code>’을 방금 네가 만든 성채 에너지 MVC 뷰에 그대로 띄우고 싶다면 어떡하나? 뷰와 컨트롤러를 또 새로 짜야 하나?”</p>
+      <p>“아니! 앞서 썼던 <strong>어댑터 패턴</strong> 딱 하나면 1분 만에 끝난다!” 베르너가 <code>HeartToBeatAdapter</code>를 공중에 띄워 <code>HeartModel</code>을 기존 <code>BeatModel</code> 인터페이스로 감싸 MVC에 꽂아 넣었다. 기존의 뷰와 컨트롤러 코드를 단 한 글자도 수정하지 않았는데, 고룡의 장엄한 심장 박동수가 성채 전광판에 실시간으로 선명하게 뛰기 시작했다!</p>
+      <p>솔라리스가 현대 웹 개발과의 연결점까지 깔끔하게 짚어 주었다. “웹 환경의 <strong>Model 2 MVC</strong>에서도 똑같은 철학이 살아 있어. 비연결성 HTTP 특성상 모델이 브라우저 뷰에 직접 밀어 넣기 어렵기 때문에, 브라우저의 HTTP 요청이 서버의 <strong>컨트롤러 라우터</strong>로 들어오면 컨트롤러가 <strong>모델 DB 서비스</strong>를 갱신하고, 그 결과를 <strong>HTML 템플릿이나 JSON 뷰</strong>로 렌더링해 응답으로 돌려주지. 여기서 한 걸음 더 나아간 MVVM은 데이터 바인딩으로 뷰 갱신 보일러플레이트까지 자동화했고 말이야.”</p>
+      <p>성채 통치 터미널이 완벽한 MVC 아키텍처로 교체되는 순간, 수백 년 동안 가려져 있던 성채의 에너지 배급 데이터 모델이 하층 시민들의 전광판 뷰에 투명하게 실시간으로 표시되기 시작했다.</p>
+      <p>마르쿠스가 환호성을 지르며 성소 벽면의 세 대의 전광판을 차례로 가리켰다. “베르너, 저거 봐! 똑같은 <code>EnergyModel</code> 하나에 실시간 그래프 뷰, 텍스트 로그 뷰, 경고음 알람 뷰 세 개를 동시에 붙였는데도 모델 코드는 단 한 줄도 안 건드렸어! 게다가 화면 UI를 아예 띄우지 않고도 모델의 배급 계산 로직만 단독으로 0.02초 만에 단위 테스트 50개를 다 통과시켰다고! 프론트엔드 팀이랑 백엔드 팀이 이제 서로 코드 충돌 걱정 없이 각자 병렬로 일할 수 있겠네!”</p>
+      <p>포르셀라가 빛나는 삼각 다이어그램을 올려다보며 조용히 고개를 끄덕였다. “관심사의 분리라는 한 문장이 왜 수십 년 동안 소프트웨어 공학의 제왕으로 군림했는지 이제 눈으로 증명됐어. 데이터와 표현과 제어가 각자의 자리를 지킬 때 시스템은 비로소 투명해져.”</p>
+      <p>그 찬란한 투명성을 지켜보던 은빛 고룡 <strong>오르페우스</strong>가 천천히 단상 앞으로 날아 내려와 중대한 선언을 했다. “베르너 카인. 나는 300년 동안 중립 기록관으로만 머물러 왔네. 하지만 데이터와 화면과 권력을 투명하게 분리하는 이 MVC 아키텍처야말로 이 성채가 살아남을 유일한 길일세. 나는 오늘부로 방관자 중립을 버리고, 시민과 상층이 함께 참여하는 <strong>개방형 중립 아키텍처 평의회</strong>를 세우는 편으로 서겠네!”</p>
+      <p>주연 중립 오르페우스가 마침내 편을 바꾸며 성채의 권력 균형이 완전히 뒤집혔다! 대집사 아르콘마저 안도한 듯 “어머, 오르페우스 경까지 나서 주시니 이제 제가 혼자 우유부단하게 고민할 필요가 없겠네요…” 하고 미소 지었다.</p>
+      <p>바로 그 순간이었다! 대성소 천장 시계탑이 굉음을 내며 폭발했다. 부서진 석재 파편 사이로 상층 적군 조연—자아를 가진 낡은 거대 시계 <strong>크로노스</strong>가 시뻘건 톱니를 드러내며 아르콘을 향해 칼날을 겨누었다!</p>
+      <p>“우유부단한 돌덩어리 아르콘! 네가 하층 놈들에게 성채를 넘겨주겠다면, 내가 직접 너를 끌어내리고 이 성채의 새 주인이 되겠다!” 크로노스가 아르콘을 향한 <strong>하→상 배신</strong>을 감행하며, 자신이 비밀리에 200년 동안 모아 둔 최악의 설계 괴물—모든 패턴을 억지로 뒤섞어 놓은 <strong>안티패턴 신 객체 God Object</strong>를 대성소 중앙에 소환해 버렸다!</p>
+      <p>시뻘건 증기를 내뿜으며 바닥을 뚫고 솟아오른 기괴한 강철 덩어리는 수십 겹의 의미 없는 래퍼와 200년 묵은 죽은 코드 덩어리를 주렁주렁 매달고 있었다. 대성소의 고딕 기둥들이 그 무게에 눌려 삐걱거리며 갈라졌고, 마르쿠스가 터미널을 붙잡고 경악했다. “베르너! 저 괴물 클래스 하나에 싱글턴, 팩토리, 프록시, 비지터가 이유도 없이 40겹이나 뒤엉켜 있어! 아예 해독이 안 돼!”</p>
+      <p>솔라리스가 은빛 눈을 싸늘하게 좁히며 중얼거렸다. 붉은 증기 너머로 크로노스의 거대한 시계바늘이 요란한 굉음을 내며 천장을 향해 치솟았다. “패턴을 이해하지 못한 채 껍데기만 쌓아 올린 오만의 말로군. 베르너, 저 괴물은 패턴을 더해서 이기는 게 아니라 덜어 내서 무너뜨려야 한다.”</p>
+      <p>베르너 카인의 은빛 의안이 사납게 빛났다. 40겹의 쓸모없는 추상화 껍질에 싸여 삐걱거리는 크로노스의 괴물 앞에서, 그는 검은 장갑을 낀 손을 천천히 터미널 키보드 위로 올렸다. “드디어 진짜 최종 보스가 기어 나왔군. 패턴을 제대로 쓰는 법만큼이나 중요한 마지막 교훈—<strong>안티패턴과 과설계 Over-Engineering의 함정</strong>을 깨부수고 이 부조리극에 종지부를 찍는다!”</p>
+
+      <details class="study-box">
+        <summary>📘 제24화 핵심 정리 노트 — MVC 아키텍처 (Model-View-Controller)</summary>
+        <div class="study-content">
+          <h4>1. MVC를 구성하는 3대 GoF 패턴</h4>
+          <ul>
+            <li><strong>Model ↔ View = 옵저버 패턴 (Observer):</strong> 모델은 순수 상태·비즈니스 로직만 담당(뷰·컨트롤러를 전혀 모름)하며, 상태 변경 시 구독 중인 뷰들에게 자동 통지.</li>
+            <li><strong>View ↔ Controller = 전략 패턴 (Strategy):</strong> 컨트롤러는 뷰에 주입되는 사용자 입력 처리 전략 객체 → 뷰를 고치지 않고 컨트롤러만 교체해 동작 정책 변경 가능!</li>
+            <li><strong>View 내부 구조 = 컴포지트 패턴 (Composite):</strong> 중첩된 UI 패널·버튼·라벨을 트리 계층으로 묶어 일괄 렌더링.</li>
+          </ul>
+          <h4>2. MVC + 어댑터 확장 &amp; 웹 Model 2</h4>
+          <ul>
+            <li><strong>어댑터 결합:</strong> 인터페이스가 다른 신규 모델(<code>HeartModel</code>)도 어댑터로 감싸면 기존 View와 Controller를 단 한 줄도 수정하지 않고 재사용할 수 있습니다.</li>
+            <li><strong>웹 MVC (Model 2):</strong> HTTP 요청 → Controller(라우터/핸들러) → Model(비즈니스/DB) → View(HTML/JSON 응답).</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 옵저버 + 전략으로 동작하는 30줄 미니 MVC</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>EnergyModel</code>(Subject), <code>DisplayView</code>(Observer), <code>EnergyController</code>(Strategy) 3개 클래스를 분리 구현해, 컨트롤러 호출만으로 모델 변경 → 뷰 자동 갱신 순환을 완성해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>EnergyModel</code>은 뷰·컨트롤러 참조 없이 <code>register(obs)</code>와 <code>set_level(v)</code>만 보유</li>
+              <li>② <code>EnergyController(model)</code>의 <code>increase()</code>가 <code>model.set_level(model.level + 10)</code> 호출</li>
+              <li>③ <code>DisplayView</code> 2개를 모델에 등록한 뒤 <code>controller.increase()</code> 1회 호출 시 두 뷰가 동시에 갱신됨 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>EnergyModel</code> 코드 안에 <code>View</code>나 <code>Controller</code> 단어가 0번 등장하고, <code>controller.increase()</code>로 2개 뷰가 자동 출력되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class EnergyModel:
+    def __init__(self): self.level, self._obs = 0, []
+    def register(self, o): self._obs.append(o)
+    def set_level(self, v):
+        self.level = v
+        for o in self._obs: o.update(self)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제24화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.24 하",
+    "stemHtml": "<strong>MVC(Model-View-Controller)</strong> 복합 아키텍처를 구성하는 핵심 3대 GoF 디자인 패턴 조합으로 옳은 것은?",
+    "choices": [
+      "옵저버(Model-View) + 전략(View-Controller) + 컴포지트(View UI)",
+      "싱글턴(Model) + 프로토타입(View) + 플라이웨이트(Controller)",
+      "빌더(Model) + 어댑터(View) + 인터프리터(Controller)",
+      "메멘토(Model) + 비지터(View) + 프록시(Controller)"
+    ],
+    "answer": 0,
+    "okMsg": "MVC는 옵저버(모델→뷰 통지), 전략(뷰→컨트롤러 위임), 컴포지트(중첩 UI 뷰) 세 패턴의 환상적 결합입니다!",
+    "explanationHtml": "Head First Design Patterns 12장에서 MVC를 '복합 패턴의 왕'으로 집중 해부합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "MVC 아키텍처에서 <strong>모델(Model)</strong>이 지켜야 하는 가장 중요한 의존성 철칙은?",
+    "choices": [
+      "모델은 순수 데이터와 비즈니스 로직만 담으며 뷰나 컨트롤러의 존재를 전혀 모른다",
+      "모델은 화면에 버튼을 그리는 렌더링 코드와 HTML 태그를 직접 생성해 보관한다",
+      "모델은 모든 구체 뷰 클래스의 이름을 하드코딩해 상태가 바뀔 때마다 직접 호출한다",
+      "모델은 사용자의 마우스 클릭 좌표와 키보드 이벤트를 직접 가로채서 처리한다"
+    ],
+    "answer": 0,
+    "okMsg": "모델이 뷰와 컨트롤러에 독립적이어야 동일한 모델을 웹·모바일·CLI 등 수많은 뷰에서 재사용할 수 있습니다!",
+    "explanationHtml": "모델은 오직 Observer 인터페이스 목록에만 알림을 보낼 뿐 구체 뷰를 알지 못합니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "MVC 아키텍처에서 <strong>뷰(View)와 컨트롤러(Controller)의 관계</strong>가 <strong>전략 패턴(Strategy)</strong>에 해당하는 이유는?",
+    "choices": [
+      "뷰 코드를 고치지 않고도 다른 컨트롤러 전략을 갈아 끼워 입력 처리를 바꿀 수 있기 때문",
+      "컨트롤러가 뷰의 모든 내부 위젯을 트리 구조로 재귀 순회하며 픽셀을 직접 그려 주기 때문",
+      "뷰가 컨트롤러 상태가 바뀔 때마다 구독 알림을 받아 데이터를 수정하기 때문",
+      "컨트롤러는 프로그램 전체에서 오직 1개만 생성되는 전역 싱글턴이기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "컨트롤러는 뷰의 행동 전략이므로, AdminController 대신 GuestController만 끼워 넣어도 뷰 수정 없이 정책이 바뀝니다!",
+    "explanationHtml": "반면 뷰와 모델의 관계가 옵저버 패턴이고, 뷰 내부의 중첩 UI 컴포넌트 구조가 컴포지트 패턴입니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "MVC에서 사용자가 화면(View)의 버튼을 클릭했을 때 일어나는 <strong>표준 제어 및 데이터 흐름 순서</strong>로 올바른 것은?",
+    "choices": [
+      "View 입력 → Controller 전달 → Model 갱신 → View 통지·갱신",
+      "Model 입력 발생 → View에 전달 → View가 Controller를 삭제 → Controller가 DB에 직접 저장",
+      "View 입력 발생 → View가 Model을 직접 수정 → Model이 Controller를 호출 → Controller가 화면 픽셀 렌더링",
+      "Controller가 0.1초마다 View를 폴링 → View가 DB를 직접 수정 → Model이 자동으로 초기화"
+    ],
+    "answer": 0,
+    "okMsg": "입력(View) → 해석·제어(Controller) → 상태 변경(Model) → 알림(Observer) → 화면 갱신(View)이 MVC의 표준 순환입니다!",
+    "explanationHtml": "이 단방향 순환 덕분에 비즈니스 로직과 UI 표현이 깔끔하게 분리됩니다."
+  },
+  {
+    "source": "EP.24 하",
+    "stemHtml": "기존 MVC의 뷰와 컨트롤러는 그대로 재사용하면서, 인터페이스가 전혀 다른 신규 모델(<code>HeartModel</code>)을 끼워 넣기 위해 결합하는 패턴은?",
+    "choices": [
+      "어댑터 패턴 (Adapter)",
+      "플라이웨이트 패턴 (Flyweight)",
+      "메멘토 패턴 (Memento)",
+      "싱글턴 패턴 (Singleton)"
+    ],
+    "answer": 0,
+    "okMsg": "HeartModel을 기존 BeatModel 인터페이스로 변환해 주는 HeartAdapter만 끼우면 기존 View/Controller를 100% 재사용합니다!",
+    "explanationHtml": "Head First Design Patterns 12장의 HeartAdapter 예제가 바로 이 확장을 보여 줍니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "하나의 <code>EnergyModel</code>에 <strong>① 실시간 그래프 뷰</strong>, <strong>② 텍스트 로그 뷰</strong>, <strong>③ 경고음 알람 뷰</strong> 세 개를 동시에 붙이려 한다. MVC에서 이를 구현하기 위해 <code>EnergyModel</code> 클래스에서 수정해야 하는 코드 줄 수는?",
+    "choices": [
+      "0줄 — 세 뷰 모두 Observer 인터페이스를 구현해 모델에 등록하기만 하면 된다",
+      "모델 내부의 notify() 메서드에 새 뷰 3개의 구체 클래스 호출 코드를 직접 추가해야 한다",
+      "모델 클래스를 3개로 복제해 각 뷰마다 전담 모델 클래스를 따로 만들어야 한다",
+      "MVC에서는 하나의 모델에 뷰를 최대 1개만 연결할 수 있으므로 불가능하다"
+    ],
+    "answer": 0,
+    "okMsg": "모델과 뷰가 옵저버 패턴으로 느슨하게 결합되어 있으므로, 1개의 모델에 뷰를 몇 개든 모델 수정 없이 붙일 수 있습니다!",
+    "explanationHtml": "이것이 데이터(모델)와 표현(뷰)을 분리했을 때 얻는 가장 큰 확장성 이점입니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "데스크톱 GUI MVC와 <strong>웹 기반 MVC(Model 2 — HTTP 요청/응답)</strong>를 비교했을 때 가장 뚜렷한 구조적 차이는?",
+    "choices": [
+      "비연결성 HTTP 특성상 컨트롤러가 요청마다 뷰를 렌더링해 응답한다",
+      "웹 MVC에서는 보안상의 이유로 모델(Model) 계층을 완전히 제거하고 뷰와 컨트롤러만 사용한다",
+      "웹 MVC에서는 모든 HTML 페이지가 컴포지트 패턴 대신 싱글턴 패턴으로만 생성된다",
+      "데스크톱 MVC와 웹 MVC는 네트워크 유무와 상관없이 모든 알림 방식이 100% 동일하다"
+    ],
+    "answer": 0,
+    "okMsg": "HTTP는 요청-응답 기반이므로, 웹 MVC(Model 2)에서는 보통 컨트롤러가 모델을 갱신한 뒤 결과를 뷰로 렌더링해 돌려줍니다!",
+    "explanationHtml": "단, WebSocket이나 SSE를 쓰면 웹에서도 실시간 Push 옵저버 갱신을 구현할 수 있습니다."
+  },
+  {
+    "source": "EP.24 중",
+    "stemHtml": "MVC 설계에서 <strong>컨트롤러(Controller)</strong>가 하지 말아야 할 잘못된 책임 침범 사례는?",
+    "choices": [
+      "핵심 도메인 계산 규칙과 DB 트랜잭션을 모델 대신 컨트롤러에 작성하는 것",
+      "사용자의 버튼 클릭 요청을 받아 적절한 모델 메서드를 호출하도록 중개하는 것",
+      "현재 모델 상태에 따라 뷰의 버튼 활성화 여부를 제어하는 것",
+      "요청 파라미터의 기본 형식을 검증한 뒤 모델로 전달하는 것"
+    ],
+    "answer": 0,
+    "okMsg": "비즈니스 로직이 컨트롤러에 몰리는 'Fat Controller / Anemic Model'은 MVC의 대표적 오용 사례입니다!",
+    "explanationHtml": "핵심 도메인 규칙은 반드시 Model 계층에 응집시켜야 다른 컨트롤러나 API에서도 재사용할 수 있습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "MVC에서 발전한 현대 프론트엔드 아키텍처인 <strong>MVVM(Model-View-ViewModel)</strong>이 고전 MVC와 비교해 가지는 핵심 특징은?",
+    "choices": [
+      "데이터 바인딩으로 뷰 갱신 보일러플레이트 코드를 크게 줄인다",
+      "Model 계층을 완전히 삭제하고 데이터베이스 SQL 쿼리를 View HTML 태그 안에 직접 작성한다",
+      "모든 사용자 입력을 컨트롤러 대신 데이터베이스 트리거가 직접 가로채서 화면을 그린다",
+      "단일 화면에 View를 1개만 둘 수 있도록 제한해 컴포지트 구조를 원천 차단한다"
+    ],
+    "answer": 0,
+    "okMsg": "MVVM은 ViewModel의 상태 변화를 데이터 바인딩으로 View에 자동 동기화하여 수동 UI 업데이트 코드를 제거합니다!",
+    "explanationHtml": "Vue, Angular, SwiftUI, WPF 같은 현대 UI 프레임워크들이 모두 MVC/MVVM의 옵저버 기반 관심사 분리를 계승했습니다."
+  },
+  {
+    "source": "EP.24 상",
+    "stemHtml": "MVC 패턴의 핵심 설계 철학인 <strong>관심사의 분리(Separation of Concerns)</strong>가 대규모 팀 협업에서 발휘하는 실질적 이점으로 옳은 것만을 모두 고른 것은?<br><blockquote>ㄱ. UI 디자이너/프론트엔드 개발자와 비즈니스 로직/백엔드 개발자가 서로 충돌 없이 병렬 작업할 수 있다.<br>ㄴ. 화면(View) 없이도 모델(Model)의 핵심 비즈니스 로직만 독립적으로 빠르게 단위 테스트할 수 있다.<br>ㄷ. 동일한 모델 위에 웹 UI, 모바일 앱, 관리자 CLI 등 여러 뷰를 중복 로직 없이 얹을 수 있다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "병렬 협업(ㄱ), UI 없는 독립 단위 테스트(ㄴ), 멀티 뷰 재사용(ㄷ) 세 가지 모두 MVC 관심사 분리의 결정적 실무 이점입니다!",
+    "explanationHtml": "이 세 가지 이점 때문에 MVC 계열 아키텍처가 수십 년째 소프트웨어 공학의 표준으로 군림하고 있습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

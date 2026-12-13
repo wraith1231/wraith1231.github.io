@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제17화. 요청을 객체로 묶어라, 커맨드 패턴과 Undo — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="17">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 행동의 지휘자: 커맨드·템플릿·이터레이터·상태·책임연쇄·메멘토 · EP.17</div>
+      <h1>제17화. 요청을 객체로 묶어라, 커맨드 패턴과 Undo</h1>
+      <p class="ep-sub">Ch.17 · 커맨드 패턴(Command Pattern) · 요청의 객체화 · Invoker-Receiver 분리 · Undo 스택 · Null Object · 매크로·작업 큐</p>
+    </div>
+
+    <article class="story-card">
+      <p>상층 본성 중앙 제어탑. 사방이 붉은 스테인드글라스로 둘러싸인 원형 홀은 고대 성당의 제단처럼 엄숙하면서도 숨 막히는 긴장감이 감돌았다. 붉은 유리창 너머로 스며든 어스름한 석양빛이 바닥의 검은 대리석 위로 길게 늘어졌고, 홀 한가운데에는 버튼 32개가 빼곡히 박힌 거대한 황동 지휘 콘솔이 육중하게 서 있었다. 마르쿠스가 공구 주머니에서 드라이버를 꺼내 콘솔 하단 패널을 열어젖혔다가 기가 막혀 헛웃음을 터뜨렸다.</p>
+      <p>“베르너, 이 콘솔 코드 좀 봐! 1번 버튼은 <code>if slot == 1: gate.open()</code>, 2번 버튼은 <code>elif slot == 2: shield.raise_bar()</code>, 3번 버튼은 <code>elif slot == 3: cannon.fire()</code>… 버튼 32개에 성채의 모든 방어 장치 클래스가 하드코딩으로 직접 용접되어 있어! 새 장치를 하나 달려면 콘솔 메인 파일 전체를 뜯어고쳐야 한다고! 게다가 방금 시험 삼아 7번 ‘수문 개방’ 버튼을 눌렀는데 <strong>실행 취소 <code>Undo</code> 기능 자체가 없어서</strong> 지하 복도에 물이 차고 있어! 펌프실 경보가 미친 듯이 울린다고!”</p>
+      <p>발밑 환기구 너머로 쏴아아— 하고 차가운 지하수가 복도로 쏟아지는 소리가 희미하게 올라왔다. 베르너 카인이 검은 외투를 펄럭이며 황동 콘솔 앞에 섰다. 은빛 의안이 32개의 엉킨 구리 배선과 조건문 분기를 차갑게 훑었다. 그리고 그는 붉은 스테인드글라스 너머—당신의 시선—를 향해 서늘하게 눈을 맞췄다. “식당에서 손님이 주방장에게 직접 달려가 소리치며 요리하라고 명령하면 주방은 순식간에 아수라장이 됩니다. 대신 손님은 <strong>주문서</strong>라는 종이에 요청을 적어 웨이터에게 넘기고, 웨이터는 요리법을 전혀 몰라도 주문서만 주방장에게 전달하죠. 바로 그 ‘주문서’로 요청 자체를 포장하는 기술이 <strong>커맨드 패턴</strong>입니다.”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 은빛 손끝을 허공에 긋자 네 개의 빛나는 역할 카드—<strong>호출자</strong>, <strong>커맨드 인터페이스</strong>, <strong>구체 커맨드</strong>, <strong>수신자</strong>—가 원형으로 떠올랐다. “<strong>커맨드 패턴</strong>—<em>Command Pattern</em>—은 <strong>요청 자체를 독립된 객체로 캡슐화하여, 요청을 보내는 쪽과 실제 작업을 수행하는 쪽을 완전히 분리하는 행동 패턴</strong>이다. 전략 패턴이 ‘같은 목표를 이루는 알고리즘’을 갈아 끼운다면, 커맨드 패턴은 ‘서로 다른 작업 요청 그 자체’를 객체로 포장한다는 점이 다르지.”</p>
+      <p>베르너가 공중의 설계도를 두드리며 핵심 구조를 명쾌하게 짚었다. “모든 명령 객체는 단 두 개의 메서드를 가진 <code>Command</code> 인터페이스를 구현한다—<code>execute()</code>와 <code>undo()</code>. 예컨대 <code>GateOpenCommand</code>는 생성자에서 실제 작업을 수행하는 수신자 객체 <code>gate</code>를 품고 있다가, <code>execute()</code>가 불리면 <code>self.gate.open()</code>을 호출하고, <code>undo()</code>가 불리면 정확히 반대 동작인 <code>self.gate.close()</code>를 호출하는 거야! 만약 풍속 조절 장치처럼 실행 전 상태가 <code>LOW</code>인지 <code>MEDIUM</code>인지 매번 달라지는 장치라면, <code>execute()</code> 직전에 직전 상태 <code>prev_speed</code>를 커맨드 내부 필드에 저장해 두었다가 <code>undo()</code> 때 정확히 복원하면 돼.”</p>
+      <p>마르쿠스가 새로 짜인 콘솔 버튼 코드를 보며 환호성을 질렀다. “아! 그럼 32개 버튼이 달린 <strong>호출자</strong> 콘솔은 이제 <code>Gate</code>나 <code>Shield</code>나 <code>Cannon</code>의 존재를 아예 몰라도 되네! 그냥 각 버튼 슬롯에 <code>Command</code> 객체 하나씩만 끼워 두고, 버튼이 눌리면 무조건 <code>slot.execute()</code> 한 줄만 부르면 끝이잖아! 어떤 장치가 새로 생겨도 콘솔 코드는 단 한 글자도 고칠 필요가 없어!”</p>
+      <p>구체관절 도자기 인형 <strong>포르셀라</strong>가 아직 비어 있는 29번 황동 버튼 슬롯을 도자기 손가락으로 톡톡 두드리며 날카롭게 질문했다. “잠깐. 아무 명령도 안 꽂힌 빈 버튼을 누군가 눌렀을 때마다 <code>if self.slots[i] is not None:</code> 하고 매번 <code>None</code> 검사를 덕지덕지 넣어야 해?”</p>
+      <p>“아니. 거기서 아주 우아한 보조 패턴인 <strong>널 객체 패턴</strong>—<em>Null Object Pattern</em>—을 쓰는 거야.” 베르너가 빈 슬롯 전부에 아무 일도 하지 않는 <code>NoCommand</code> 객체를 미리 채워 넣었다. “<code>NoCommand.execute()</code>는 그냥 빈 <code>pass</code>야. 그러면 호출자 콘솔은 <code>if slot is not None</code> 검사를 단 한 줄도 쓸 필요 없이 언제나 안심하고 <code>slot.execute()</code>를 부를 수 있지. 물론 명령마다 작은 클래스가 너무 많아질 때는, <code>Undo</code>가 필요 없는 단순 명령에 한해 람다나 함수 객체로 가볍게 대체할 수도 있어.”</p>
+      <p>베르너가 콘솔 옆에 후입선출 구조의 <strong><code>history</code> 스택</strong>을 하나 세웠다. “그리고 요청이 객체가 되는 순간, 마법 같은 세 가지 기능이 공짜로 따라온다! 첫째, <strong>다단계 실행 취소 <code>Undo</code></strong>—실행된 <code>Command</code> 객체를 스택에 <code>push</code>해 두었다가, 되돌리기 버튼을 누르면 <code>pop().undo()</code>만 부르면 몇 단계 전 작업이든 완벽히 원상복구돼!”</p>
+      <p>“둘째, <strong>매크로 커맨드</strong>—<em>MacroCommand</em>! 여러 개의 <code>Command</code> 객체 리스트를 한 덩어리로 묶어 <code>execute()</code> 한 번에 ‘조명 끄기 → 성문 닫기 → 실드 가동’을 연쇄 실행하고, <code>undo()</code> 한 번에 실행 순서의 정확히 역순으로 전부 되돌릴 수 있어. 셋째, <strong>작업 큐와 장애 복구 로그</strong>—요청이 객체이므로 큐에 쌓아 스레드 풀 워커들이 구체 타입을 모른 채 <code>execute()</code>만 불러 비동기로 처리하거나, 디스크에 기록해 두었다가 서버가 뻗은 뒤 재실행할 수도 있지!”</p>
+      <p>베르너가 새 커맨드 콘솔을 가동하고 붉은 <code>undo()</code> 레버를 당기자, 육중한 기계음이 울리며 아까 실수로 열렸던 7번 수문이 즉시 역방향으로 닫혔다. 발밑을 울리던 지하 복도의 침수 소리가 거짓말처럼 뚝 멈추었다.</p>
+      <p>마르쿠스가 콘솔 옆 기록 화면에 쌓인 커맨드 이력을 훑어보며 감탄했다. “진짜 깔끔하다! 방금 누른 <code>MacroCommand</code>도 실행은 ‘조명 끄기 → 성문 닫기 → 실드 가동’ 순서였는데, 취소할 때는 정확히 거꾸로 ‘실드 해제 → 성문 열기 → 조명 켜기’ 순으로 되돌아가네! 선행 명령에 의존하는 후속 명령이 꼬일 걱정이 전혀 없겠어. 게다가 작업 큐에 쌓아 두니 워커 스레드들이 새 명령 종류를 전혀 몰라도 <code>execute()</code> 한 줄로 척척 처리하네!”</p>
+      <p>솔라리스가 은빛 눈을 가늘게 뜨며 덧붙였다. “요청을 객체로 포장하는 순간, 실행 시점과 실행 장소를 자유롭게 미루고 기록하고 되돌릴 수 있게 된다. 행동 패턴의 첫 단추 치고는 꽤 우아한 출발이지.”</p>
+      <p>그런데 안도의 숨을 내쉬려던 바로 그 순간, 베르너의 허리춤에 차고 있던 자아를 가진 고대 검 <strong>글라디우스</strong>가 날카로운 금속음을 내며 스스로 칼집에서 뽑혀 공중으로 떠올랐다! 검신에 서린 푸른 룬빛이 차갑게 번뜩였고, 오만하고 독립적인 금속 음성이 제어탑 원형 홀에 울려 퍼졌다.</p>
+      <p>“베르너 카인. 네 천재적인 설계는 인정하지. 하지만 넌 복수에 눈이 멀어 성채를 통째로 뒤집으려 하고 있고, 상층 귀족 놈들은 썩어 빠졌어. 내 완벽한 칼날이 더 이상 어느 한쪽의 복수 도구로 쓰이는 건 못 참겠어! 나는 오늘부로 중립 고룡 오르페우스 님의 황금 기록고 수호자로 편을 옮긴다!”</p>
+      <p>아군 조연 글라디우스가 전격적으로 중립 진영으로 <strong>편을 바꾼</strong> 것이다! 마르쿠스가 황급히 손을 뻗었지만, 글라디우스는 은빛 잔상을 남기며 스테인드글라스 높은 아치창 너머로 날아가 버렸다. 유리창 너머로 멀어지는 검신의 푸른 빛이 구름 사이로 완전히 사라질 때까지 원형 홀에는 서늘한 정적만 감돌았다. 베르너는 잠시 냉정하게 빈 칼집과 창밖의 하늘을 바라보다가, 억지로 붙잡지 않고 차갑게 중얼거렸다. “그래, 오르페우스 밑에 있으면 적어도 상층 귀족 손에 들어가진 않겠지. 중립 기록고의 안전에는 오히려 도움이 되겠군. 어차피 내 싸움은 검이 아니라 설계로 끝낸다.”</p>
+      <p>글라디우스가 떠난 차가운 침묵을 깨고, 마르쿠스가 제어탑 안쪽의 의식 자동화 서버를 가리켰다. “베르너, 방금 오르페우스 기록고에서 넘어온 성채 방어탑 기동 프로토콜 네 개를 열어 봤는데—‘전원 점검 → 예열 → [탑별 고유 발사 절차] → 냉각’이라는 <strong>전체 뼈대 순서는 4개 탑이 100퍼센트 똑같은데</strong>, 중간 한 단계만 다르다고 4개 클래스에 똑같은 코드가 4번이나 복붙되어 있어!”</p>
+      <p>베르너가 강철 코트를 휘날리며 안쪽 서버로 발걸음을 옮겼다. “뼈대 알고리즘은 부모 클래스에 고정해 두고, 달라지는 세부 단계만 서브클래스에 맡기는 ‘할리우드 원칙’의 지휘자—다음은 <strong>템플릿 메서드 패턴</strong>이다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제17화 핵심 정리 노트 — 커맨드 패턴 (Command Pattern)</summary>
+        <div class="study-content">
+          <h4>1. 커맨드 패턴의 구조와 디커플링</h4>
+          <ul>
+            <li><strong>정의:</strong> 요청(명령) 자체를 <strong>객체로 캡슐화</strong>하여, 요청을 보내는 <strong>호출자(Invoker)</strong>와 실제 작업을 수행하는 <strong>수신자(Receiver)</strong>를 완전히 분리하는 행동 패턴.</li>
+            <li><strong>4대 참여자:</strong> ① <strong>Command</strong>(<code>execute()</code>, <code>undo()</code>) ② <strong>ConcreteCommand</strong>(Receiver 참조 + 구체 실행/취소) ③ <strong>Invoker</strong>(명령 슬롯·실행 요청) ④ <strong>Receiver</strong>(실제 비즈니스 작업 수행).</li>
+            <li><strong>널 객체 패턴 (<code>NoCommand</code>):</strong> 빈 슬롯에 아무 동작 안 하는 더미 커맨드를 넣어 호출자의 <code>null</code> 검사를 제거합니다.</li>
+          </ul>
+          <h4>2. 요청을 객체화할 때 얻는 3대 확장 기능</h4>
+          <ul>
+            <li>① <strong>다단계 실행 취소(Undo/Redo):</strong> 실행된 커맨드를 스택에 쌓아 <code>pop().undo()</code>로 복구.</li>
+            <li>② <strong>매크로 커맨드:</strong> 여러 커맨드 배열을 하나의 <code>Command</code>로 묶어 일괄 실행/취소.</li>
+            <li>③ <strong>작업 큐 &amp; 트랜잭션 로그:</strong> 커맨드 객체를 큐에 넣어 비동기 스레드 풀 처리, 디스크 로깅 후 장애 복구 재실행 가능!</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — <code>Undo</code> 스택과 <code>MacroCommand</code>가 있는 제어 콘솔</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>LightOnCommand</code>, <code>GateOpenCommand</code>, <code>MacroCommand</code>와 <code>Undo</code> 스택을 갖춘 <code>ControlConsole</code>(Invoker)을 구현해 일괄 실행과 취소를 검증해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 각 커맨드에 <code>execute()</code>와 정확히 반대 동작인 <code>undo()</code> 구현</li>
+              <li>② <code>Console.press(cmd)</code> 호출 시 <code>cmd.execute()</code> 후 <code>history</code> 스택에 <code>append</code></li>
+              <li>③ <code>Console.press_undo()</code> 호출 시 스택에서 <code>pop().undo()</code> 실행 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>LightOn</code> → <code>GateOpen</code> 실행 후 <code>press_undo()</code>를 2번 누르면 문이 닫히고 불이 꺼져 초기 상태로 돌아오면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class MacroCommand:
+    def __init__(self, cmds): self.cmds = cmds
+    def execute(self):
+        for c in self.cmds: c.execute()
+    def undo(self):
+        for c in reversed(self.cmds): c.undo()</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제17화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.17 하",
+    "stemHtml": "<strong>커맨드 패턴(Command Pattern)</strong>의 핵심 정의로 가장 알맞은 것은?",
+    "choices": [
+      "요청 자체를 객체로 캡슐화해 호출자와 수신자를 분리하고 Undo·큐를 지원한다",
+      "대량의 미세 객체들 사이에 불변 상태를 공유해 메모리를 절감한다",
+      "다른 객체에 대한 접근을 제어하기 위해 동일한 인터페이스의 대리인을 세운다",
+      "복잡한 서브시스템 집합 앞에 단순화된 통합 창구 인터페이스를 둔다"
+    ],
+    "answer": 0,
+    "okMsg": "커맨드 패턴은 요청을 Command 객체로 감싸 Invoker와 Receiver를 분리하고 Undo, 매크로, 작업 큐를 가능하게 합니다!",
+    "explanationHtml": "2번은 플라이웨이트, 3번은 프록시, 4번은 퍼사드 패턴의 정의입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "커맨드 패턴의 4대 참여자 중, 버튼 클릭 시 구체 장치에 대해 전혀 모른 채 오직 <code>command.execute()</code>만 호출하는 역할은?",
+    "choices": [
+      "Invoker (호출자)",
+      "Receiver (수신자)",
+      "ConcreteCommand (구체 커맨드)",
+      "Adaptee (어댑티)"
+    ],
+    "answer": 0,
+    "okMsg": "명령 슬롯을 들고 execute()만 호출하는 리모컨/버튼 쪽이 Invoker(호출자), 실제 작업을 수행하는 장치가 Receiver입니다!",
+    "explanationHtml": "Invoker는 Receiver를 직접 참조하지 않으므로 새 장치가 추가되어도 수정이 필요 없습니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "커맨드 패턴에서 비어 있는 버튼 슬롯에 아무 동작도 하지 않는 <code>NoCommand</code> 객체를 채워 넣어 <code>if slot != null</code> 검사를 없애는 보조 패턴은?",
+    "choices": [
+      "널 객체 패턴 (Null Object Pattern)",
+      "싱글턴 패턴 (Singleton Pattern)",
+      "추상 팩토리 패턴 (Abstract Factory Pattern)",
+      "브리지 패턴 (Bridge Pattern)"
+    ],
+    "answer": 0,
+    "okMsg": "null 대신 의미 있는 '아무 일도 안 하는 객체(NoCommand)'를 넣어 null 체크 분기를 없애는 기법이 널 객체 패턴입니다!",
+    "explanationHtml": "NullPointerException 위험을 줄이고 호출부 코드를 극도로 깔끔하게 유지해 줍니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "커맨드 패턴으로 <strong>다단계 실행 취소(Multi-level Undo)</strong>를 구현할 때, 방금 실행한 커맨드 객체들을 순서대로 저장해 두기에 가장 적합한 자료구조는?",
+    "choices": [
+      "스택 (Stack — LIFO)",
+      "원형 큐 (Circular Queue — FIFO)",
+      "최소 힙 (Min Heap)",
+      "해시 집합 (Hash Set)"
+    ],
+    "answer": 0,
+    "okMsg": "가장 최근에 실행한 명령부터 거꾸로 취소해야 하므로 후입선출(LIFO) 스택에 쌓아 pop().undo()를 호출합니다!",
+    "explanationHtml": "Redo(다시 실행)까지 지원하려면 undo된 커맨드를 별도의 redo 스택으로 옮겨 두면 됩니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "요청을 <code>Command</code> 객체로 캡슐화했을 때 자연스럽게 확장할 수 있는 활용 분야에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "여러 명령을 묶어 한 번에 실행·취소하는 매크로 커맨드(MacroCommand) 구현",
+      "명령 객체들을 큐에 넣어 워커 스레드 풀에서 비동기 순차 실행하는 작업 큐",
+      "실행된 명령을 디스크에 기록해 장애 후 복구(Replay)하는 트랜잭션 로깅",
+      "컴파일 타임에 모든 클래스의 상속 계층을 10단계로 자동 확장한다"
+    ],
+    "answer": 3,
+    "okMsg": "매크로, 작업 큐(스레드 풀), 트랜잭션 로깅/복구, Undo/Redo가 커맨드 패턴의 4대 대표 활용 분야입니다!",
+    "explanationHtml": "4번은 커맨드 패턴과 전혀 무관한 설명입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "<code>MacroCommand</code>가 내부에 <code>[cmd1, cmd2, cmd3]</code> 세 명령을 순서대로 실행했다. 이 매크로 전체를 안전하게 되돌리는 <code>MacroCommand.undo()</code>의 올바른 실행 순서는?",
+    "choices": [
+      "실행의 역순인 cmd3 → cmd2 → cmd1 순으로 undo()를 부른다",
+      "실행 순서와 똑같은 cmd1.undo() → cmd2.undo() → cmd3.undo() 순으로 취소한다",
+      "가장 마지막 명령인 cmd3.undo() 딱 하나만 호출하고 앞선 명령은 무시한다",
+      "세 명령의 undo()를 무작위 순서로 동시에 실행해도 항상 동일하게 복구된다"
+    ],
+    "answer": 0,
+    "okMsg": "후속 명령이 선행 명령의 결과에 의존할 수 있으므로(예: 문 열기 → 진입), 반드시 역순(reversed)으로 undo해야 안전합니다!",
+    "explanationHtml": "스택의 LIFO 원리와 완전히 동일한 논리입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "선풍기 속도 조절 커맨드 <code>FanHighCommand</code>처럼 <code>execute()</code> 이전의 상태가 <code>OFF</code>, <code>LOW</code>, <code>MEDIUM</code> 중 무엇이었는지 매번 다른 경우, <code>undo()</code>를 정확히 구현하기 위해 커맨드 객체가 반드시 수행해야 할 작업은?",
+    "choices": [
+      "execute() 직전에 수신자의 직전 상태(prev_speed)를 내부 필드에 저장해 둔다",
+      "undo()가 호출되면 이전 상태와 무관하게 선풍기 전원을 무조건 OFF로 꺼 버린다",
+      "수신자 클래스 내부에 전역 히스토리 배열을 만들어 공유한다",
+      "이전 상태가 3가지 이상이면 undo() 구현 자체가 불가능하다"
+    ],
+    "answer": 0,
+    "okMsg": "execute() 직전에 prev_speed = self.fan.speed로 직전 상태를 기록해 두어야 undo() 때 정확히 원래 속도로 복원됩니다!",
+    "explanationHtml": "Head First Design Patterns 6장의 CeilingFanHighCommand 예제가 바로 이 상태 저장 Undo 기법입니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "<strong>커맨드 패턴</strong>과 <strong>전략 패턴</strong>의 의도 차이를 가장 정확하게 비교한 것은?",
+    "choices": [
+      "전략은 알고리즘을 교체하고, 커맨드는 작업 요청 자체를 객체화한다",
+      "전략은 반드시 Undo 기능을 포함해야 하고, 커맨드는 Undo를 구현할 수 없다",
+      "전략은 구조 패턴에 속하고, 커맨드는 생성 패턴에 속해 분류 자체가 다르다",
+      "두 패턴은 모두 단일 수신자 객체만 다룰 수 있어 큐나 로깅에 활용할 수 없다"
+    ],
+    "answer": 0,
+    "okMsg": "전략은 '어떻게(How)' 알고리즘을 교체하고, 커맨드는 '무엇을(What)' 실행할지 요청 자체를 객체로 포장합니다!",
+    "explanationHtml": "둘 다 인터페이스로 동작을 캡슐화해 위임하지만, 의도와 활용(큐·로깅·Undo)이 뚜렷이 다릅니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "대규모 서버에서 수만 개의 작업 요청을 <strong>커맨드 패턴 + 작업 큐(Job Queue)</strong>로 처리할 때, 워커 스레드(Invoker)가 새로운 작업 유형(예: <code>SendInvoiceCommand</code>)이 추가되어도 코드를 수정하지 않아도 되는 이유는?",
+    "choices": [
+      "워커 스레드가 구체 타입을 모른 채 공통 Command.execute()만 호출하기 때문",
+      "작업 큐가 컴파일 시점에 미래에 추가될 모든 작업 클래스를 미리 하드코딩해 두기 때문",
+      "워커 스레드는 모든 작업 객체를 문자열로 변환해 쉘 명령어로 실행하기 때문",
+      "작업 큐에는 항상 단 하나의 고정된 Command 인스턴스만 넣을 수 있기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "워커 스레드는 오직 Command 인터페이스의 execute()만 알므로 어떤 새 작업이 큐에 들어와도 OCP가 완벽히 유지됩니다!",
+    "explanationHtml": "메시지 큐 워커, 스케줄러, RPC 태스크 실행기가 모두 이 커맨드+큐 아키텍처를 사용합니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "커맨드 패턴을 사용할 때 발생할 수 있는 <strong>단점</strong>과, 단순한 <code>execute()</code> 전용 커맨드(Undo 불필요)에서 이를 경량화하는 현대 언어 기법은?",
+    "choices": [
+      "작은 클래스가 늘어날 수 있으며, 단순 명령은 람다로 경량화한다",
+      "실행 속도가 O(n^2)으로 느려지며, 이를 해결하려면 모든 커맨드를 싱글턴으로 묶어야 한다",
+      "수신자 객체의 메서드를 직접 호출할 수 없게 되며, 다중 상속으로만 문제를 해결할 수 있다",
+      "커맨드 패턴은 단점이 전혀 없으므로 모든 단순 버튼 클릭에도 무조건 클래스를 3개씩 만든다"
+    ],
+    "answer": 0,
+    "okMsg": "커맨드 클래스가 너무 많아지는 단점이 있으며, Undo가 필요 없는 단순 명령은 람다/클로저(예: lambda: gate.open())로 간결하게 대체합니다!",
+    "explanationHtml": "Head First Design Patterns 개정판에서도 함수형 인터페이스를 활용한 람다 커맨드 경량화를 직접 소개합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

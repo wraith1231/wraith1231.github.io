@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제4화. 양파 껍질처럼 감싸는 확장, 데코레이터 패턴과 OCP — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="4">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 상속 계급의 붕괴: SOLID·전략·옵저버·데코레이터 · EP.04</div>
+      <h1>제4화. 양파 껍질처럼 감싸는 확장, 데코레이터 패턴과 OCP</h1>
+      <p class="ep-sub">Ch.04 · 데코레이터 패턴(Decorator Pattern) · 타입 일치 상속 + 구성 위임 · OCP(개방-폐쇄 원칙) · I/O 스트림 래핑과 주의점</p>
+    </div>
+
+    <article class="story-card">
+      <p>고딕 성채 상층 회랑의 귀족 전용 ‘스타버즈 암흑 찻집’ 겸 암호 통신 중계소. 높은 뾰족 아치 아래로 촛불 수백 개가 흔들리고 있었고, 매캐한 검은 약초차 향기와 눅눅한 양피지 냄새가 회랑 가득 뒤엉켜 있었다. 카운터 뒤편의 중립 드워프 장인 <strong>바르도</strong>가 숯검정이 묻은 가죽 앞치마를 매만지며, 차분하지만 냉소적인 눈빛으로 바닥까지 쌓인 양피지 클래스 목록을 바라보고 깊은 한숨을 내쉬었다. 선반 위에서는 모카 시럽이 담긴 유리병과 은가루 주전자가 중계 서버의 진동에 맞춰 잔잔하게 부딪히고 있었다.</p>
+      <p>“기가 막혀서 말이 안 나오는군.” 바르도가 완벽주의적인 손길로 양피지 더미를 톡 쳤다. “상층 귀족들이 기본 약초차 4종류에 우유·모카·은가루·휘핑·계피를 마음대로 섞어 주문하게 해 달라고 하더군. 게다가 모카를 두 번 넣는 더블 모카까지! 기존 <code>Beverage</code> 클래스를 상속해서 모든 조합을 찍어 냈더니—클래스 파일이 벌써 <strong>삼백 개</strong>를 넘겼어! 오늘 은가루 가격이 10동전 올랐는데 150개 클래스를 일일이 열어서 고쳐야 할 판이야.”</p>
+      <p>검은 외투를 걸친 베르너 카인이 찻잔을 가볍게 들어 올리며, 카운터 너머—이 문장을 읽는 당신의 눈—를 향해 가식적인 미소를 지었다. “보십시오. 상속으로 기능을 조합하려 들면 경우의 수가 $2^n$으로 폭발합니다. 더 웃긴 건 뭔지 아십니까? 이 성채의 암호 통신 파이프라인도 똑같이 <code>FileStreamWithBufferAndGzipAndEncrypt</code> 같은 끔찍한 상속 클래스 200개로 굴러가고 있다는 사실입니다.”</p>
+      <p>마르쿠스가 능청스럽게 팔짱을 끼며 제안했다. “에이, 그럼 <code>Beverage</code> 최상위 부모 클래스에 <code>hasMilk</code>, <code>hasMocha</code>, <code>hasWhip</code> 불리언 변수를 다 박아 넣고 <code>cost()</code> 안에서 <code>if (hasMilk) total += 50</code> 식으로 계산하면 클래스 300개는 안 생길 거 아냐?”</p>
+      <p>“그 꼼수도 금방 무너져.” 외계인 장인 <strong>솔라리스</strong>가 불친절하게 마르쿠스의 말을 잘랐다. “첫째, 내일 새 토핑 ‘유황 시럽’이 추가되면 최상위 부모 클래스 <code>Beverage</code>의 기존 코드를 또 뜯어고쳐야 해—<strong>OCP 위반</strong>이지. 둘째, 모카를 두 번 넣는 더블 모카는 불리언 <code>True/False</code> 하나로 표현조차 못 해. 셋째, 맹물이나 차가운 독약처럼 휘핑이 절대 어울리지 않는 음료까지 <code>hasWhip</code> 필드를 억지로 물려받게 돼.”</p>
+      <p>베르너가 강철 손가락으로 공중에 동심원 모양의 빛나는 양파 껍질 세 겹을 띄웠다. “상속 폭발도 피하고, 부모 클래스 수정도 막으면서, 실행 중에 원하는 기능을 몇 겹이든 자유롭게 덧씌우는 구조 패턴—<strong>데코레이터 패턴</strong>, 영어로는 <em>Decorator Pattern</em>이다.”</p>
+      <p>베르너가 핵심 구조를 단 두 문장으로 못 박았다. “데코레이터 패턴은 <strong>객체에 추가적인 책임을 동적으로 덧붙여 기능을 확장하는 패턴</strong>이야. 여기서 초보자들이 가장 많이 헷갈리는 천재적인 트릭이 하나 숨어 있지.”</p>
+      <p>포르셀라가 도자기 손가락으로 홀로그램의 두 상속 화살표를 짚었다. “봐! 기본 음료 <code>DarkRoast</code>와 장식자 <code>Mocha</code>, <code>Whip</code>이 <strong>똑같이 최상위 추상 타입 <code>Beverage</code>를 상속</strong>하고 있어! 그런데 여기서 데코레이터가 <code>Beverage</code>를 상속하는 이유는 행동을 물려받기 위해서가 아니야—<strong>원래 객체와 겉보기 타입을 100퍼센트 똑같이 맞추기 위해서</strong>지!”</p>
+      <p>“정확해!” 베르너가 <code>DarkRoast</code> 객체를 <code>Mocha</code> 껍질로 감싸고, 그 바깥을 다시 <code>Mocha</code> 껍질로 한 번 더 감싼 뒤, 맨 바깥을 <code>Whip</code>으로 덮어씌웠다. “타입은 상속으로 맞추고, 실제 기능 확장은 <strong>구성—<code>HAS-A</code></strong>—으로 처리한다! 모든 데코레이터는 자기 안쪽에 감싸고 있는 <code>Beverage</code> 참조를 필드로 품고 있어. <code>cost()</code>가 호출되면, 바깥쪽 <code>Whip</code>이 안쪽 <code>Mocha</code>의 <code>cost()</code>를 호출하고, 그 <code>Mocha</code>가 또 안쪽 <code>Mocha</code>를 호출하고, 맨 안쪽 <code>DarkRoast</code>가 기본 가격 200을 반환하면서 바깥으로 나올 때마다 <code>+50</code>, <code>+50</code>, <code>+30</code>이 차례로 더해져 총 <strong>330</strong>이 반환되는 거야!”</p>
+      <p>드워프 장인 바르도의 냉소적인 눈빛이 처음으로 크게 흔들렸다. “잠깐… 그럼 겉에서 <code>beverage.cost()</code>를 부르는 계산대 코드는 지금 손에 쥔 게 순수한 <code>DarkRoast</code>인지, 아니면 모카가 세 겹 감긴 <code>Whip(Mocha(Mocha(DarkRoast())))</code>인지 전혀 구분할 필요 없이 똑같이 <code>Beverage</code>로 취급하면 된다는 소리군!”</p>
+      <p>“그렇지.” 마르쿠스가 무릎을 탁 쳤다. “게다가 내일 ‘유황 시럽’ 토핑이 새로 추가돼도 기존 <code>Beverage</code>나 <code>DarkRoast</code> 코드는 단 한 글자도 건드릴 필요가 없어! 그냥 <code>Beverage</code>를 감싸는 <code>SulfurDecorator</code> 클래스 딱 하나만 새로 만들면 끝—완벽한 <strong>OCP, 개방-폐쇄 원칙</strong> 준수네!”</p>
+      <p>베르너가 찻집 카운터 옆의 암호 통신 중계 서버로 시선을 돌렸다. “찻집 주문만 이런 게 아니야. 실제 소프트웨어 세계에서 데코레이터 패턴이 가장 화려하게 쓰이는 곳이 바로 <strong>입출력 I/O 스트림과 HTTP 미들웨어</strong>지.”</p>
+      <p>베르너가 중계 서버의 200개 상속 클래스를 단칼에 지우고, 단 네 줄의 래핑 코드를 띄웠다. <code>stream = EncryptStream(GzipStream(BufferedStream(FileStream("secret.log"))))</code>.</p>
+      <p>“보라. 가장 안쪽의 <code>FileStream</code>이 원시 바이트를 읽고, 그 바깥을 <code>BufferedStream</code>이 감싸 버퍼링 속도를 높이고, 그 바깥을 <code>GzipStream</code>이 감싸 압축을 풀고, 맨 바깥을 <code>EncryptStream</code>이 감싸 복호화를 수행한다! 클래스 200개 대신 기본 스트림 3개와 데코레이터 4개—총 <strong>7개 클래스</strong>만으로 수백 가지 파이프라인 조합을 런타임에 마음대로 조립할 수 있어.”</p>
+      <p>바르도가 완벽주의적인 시선으로 코드를 꼼꼼히 검수하더니, 날카로운 반대 질문을 하나 던졌다. “훌륭하군. 하지만 완벽한 패턴은 세상에 없지. 데코레이터 패턴의 약점은 뭔가? 만약 어떤 구형 상층 귀족 코드가 <code>if isinstance(drink, DarkRoast):</code>처럼 <strong>구체 타입을 직접 검사</strong>하고 있다면 어떻게 되지?”</p>
+      <p>“바로 그거야!” 베르너가 즉각 인정하며 세 가지 실무 주의점을 짚었다. “첫째, <code>DarkRoast</code>를 <code>Mocha</code>로 감싸는 순간 겉보기 구체 클래스는 <code>Mocha</code>가 되므로, <strong>구체 타입에 직접 의존하는 <code>isinstance</code> 검사나 다운캐스팅 코드는 전부 깨진다</strong>. 오직 최상위 추상 타입 <code>Beverage</code>로만 다뤄야 해.”</p>
+      <p>“둘째, 기능을 잘게 쪼개다 보니 <strong>자잘한 래퍼 클래스가 수두룩하게 늘어나고</strong>, <code>new A(new B(new C(new D())))</code>처럼 객체 조립 코드가 장황해지기 쉬워. 이 조립 복잡도는 곧 다음 공방에서 다룰 <strong>팩토리 패턴</strong>이나 <strong>빌더 패턴</strong>과 결합해 깔끔하게 해결할 수 있지. 셋째, <code>Encrypt(Gzip(data))</code>와 <code>Gzip(Encrypt(data))</code>의 결과가 완전히 다르듯, <strong>데코레이터를 감싸는 순서가 동작에 직접 영향</strong>을 미칠 수 있다는 점을 반드시 의식해야 해.”</p>
+      <p>베르너가 새 데코레이터 파이프라인을 암흑 찻집과 중계 서버 양쪽에 배포하자, 300개에 달하던 양피지 클래스 파일이 단 11개의 단출한 파일로 줄어들며 은가루 가격 인상 수정도 <code>SilverDustDecorator</code> 파일 딱 한 줄 고치는 것으로 1초 만에 끝났다. 중계 서버의 놋쇠 밸브들이 경쾌한 딸깍 소리와 함께 차례로 맞물렸고, 솔라리스의 은빛 손끝에서 흩어진 푸른 빛줄기가 찻집 카운터의 주문판과 통신 로그를 매끄럽게 동기화했다. 그제야 산더미처럼 쌓여 있던 낡은 양피지 더미들이 촛불 아래로 맥없이 무너져 내렸다.</p>
+      <p>드워프 바르도가 차분히 고개를 숙이며 굳은살 박인 손으로 묵직한 봉랍 편지 하나를 카운터 위로 밀어 놓았다. “인정하지, 하층 아키텍트. 300개 양피지를 11개로 줄이고도 더블 모카까지 막힘없이 돌리다니. 보수로 상층 귀족 길드 중앙 성문의 첫 번째 대점검 일정을 넘겨 주지.”</p>
+      <p>하지만 바르도가 건넨 일정표를 본 마르쿠스의 얼굴이 굳어졌다. “베르너, 큰일이야. 대집사 아르콘이 내일 정오에 성채 중앙 광장에서 ‘상속 계급 유지 공개 시연’을 연대. 우리가 고친 전략·옵저버·데코레이터 세 구역에 동시에 부하를 걸어서, 하나라도 깨지면 우리 전원을 다시 외곽 폐기장으로 추방하겠다고 포고령을 붙였어.”</p>
+      <p>베르너의 은빛 의안이 사납고도 차갑게 빛났다. “오히려 잘됐군. 상층 귀족들 눈앞에서 조합이 상속을 어떻게 압살하는지 첫 번째 역전극을 똑똑히 보여 줄 무대가 마련된 셈이니까.”</p>
+
+      <details class="study-box">
+        <summary>📘 제4화 핵심 정리 노트 — 데코레이터 패턴 (Decorator Pattern) &amp; OCP</summary>
+        <div class="study-content">
+          <h4>1. 데코레이터 패턴의 핵심 원리</h4>
+          <ul>
+            <li><strong>정의:</strong> 기존 객체에 추가적인 책임(기능)을 <strong>동적으로(런타임에)</strong> 양파 껍질처럼 감싸 덧붙여 확장하는 구조 패턴.</li>
+            <li><strong>상속과 구성의 역할 분담:</strong>
+              <ul>
+                <li><strong>상속(구현):</strong> 행동을 물려받기 위함이 아니라, 데코레이터가 원래 컴포넌트와 <strong>동일한 상위 타입(인터페이스)</strong>으로 취급되도록 <strong>타입을 일치</strong>시키기 위해 사용!</li>
+                <li><strong>구성(HAS-A):</strong> 내부에 감싼 컴포넌트 참조를 들고, 위임 호출 전·후에 새 기능을 덧붙여 <strong>행동을 동적 확장</strong>!</li>
+              </ul>
+            </li>
+            <li><strong>OCP(개방-폐쇄 원칙) 실현:</strong> 기존 컴포넌트 코드를 전혀 수정하지 않고 새 데코레이터 클래스만 추가해 기능을 무한 조합할 수 있습니다.</li>
+          </ul>
+          <h4>2. 실무 대표 사례와 주의점</h4>
+          <ul>
+            <li><strong>대표 사례:</strong> Java I/O (<code>BufferedInputStream(GZIPInputStream(FileInputStream))</code>), Python <code>@decorator</code>, 웹 프레임워크 미들웨어(인증→로깅→압축).</li>
+            <li><strong>주의점 3가지:</strong> ① 구체 타입 검사(<code>isinstance</code>)에 의존하는 코드와 충돌 ② 자잘한 래퍼 클래스 및 중첩 생성 코드 증가(팩토리/빌더로 보완) ③ 감싸는 순서에 따라 결과(예: 암호화 vs 압축)가 달라질 수 있음.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 음료 가격 계산기 &amp; 더블 모카 데코레이터</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 기본 음료 <code>DarkRoast(cost=200)</code>에 <code>Mocha(+50)</code>를 두 번, <code>Whip(+30)</code>을 한 번 감싸 <code>description()</code>과 <code>cost()</code>가 동적으로 누적되도록 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 추상 기반 클래스 <code>Beverage</code>와 <code>CondimentDecorator(Beverage)</code> 작성</li>
+              <li>② <code>drink = Whip(Mocha(Mocha(DarkRoast())))</code> 형태로 3겹 중첩 생성</li>
+              <li>③ <code>drink.cost() == 330</code>, <code>drink.description() == "DarkRoast, Mocha, Mocha, Whip"</code> 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 기존 <code>DarkRoast</code> 코드를 수정하지 않고 새 <code>Soy(+40)</code> 데코레이터를 추가해 <code>370</code>이 나오면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class Mocha(Beverage):
+    def __init__(self, b): self.b = b
+    def description(self): return self.b.description() + ", Mocha"
+    def cost(self): return self.b.cost() + 50</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제4화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.04 하",
+    "stemHtml": "<strong>데코레이터 패턴(Decorator Pattern)</strong>이 기능을 확장하는 핵심 메커니즘으로 가장 알맞은 것은?",
+    "choices": [
+      "원본 객체와 같은 상위 타입을 가진 래퍼 객체로 감싸 위임 전후에 기능을 덧붙인다",
+      "원본 클래스의 소스코드를 직접 열어 새로운 if-else 분기문을 계속 추가한다",
+      "모든 조합마다 별도의 다중 상속 서브클래스를 컴파일 타임에 미리 생성해 둔다",
+      "원본 객체를 메모리에서 삭제하고 전역 정적 함수 1개로 모든 기능을 통합한다"
+    ],
+    "answer": 0,
+    "okMsg": "데코레이터는 동일한 인터페이스를 가진 래퍼로 객체를 동적 감싸기(Wrapping)하여 기능을 확장합니다!",
+    "explanationHtml": "이를 통해 2^n 조합 클래스 폭발을 막고 런타임에 원하는 기능을 여러 겹 쌓을 수 있습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "데코레이터 패턴에서 <code>CondimentDecorator</code>가 <code>Beverage</code> 상위 클래스를 <strong>상속(또는 구현)</strong>하는 주된 이유는?",
+    "choices": [
+      "부모 클래스의 복잡한 내부 알고리즘 코드를 그대로 복사해 재사용하기 위해",
+      "데코레이터가 원본 객체와 동일한 상위 타입으로 취급되도록 타입을 일치시키기 위해",
+      "데코레이터 내부에 원본 컴포넌트 참조 변수를 보관하지 않기 위해",
+      "컴파일러가 데코레이터 객체를 자동으로 싱글턴으로 변환하도록 유도하기 위해"
+    ],
+    "answer": 1,
+    "okMsg": "행동 재사용이 아니라 '타입 일치'를 위해 상속을 쓰고, 실제 기능 확장은 내부 컴포넌트 참조(구성)로 처리합니다!",
+    "explanationHtml": "타입이 일치해야 Whip(Mocha(DarkRoast()))처럼 몇 겹이든 겹쳐 감싸고 클라이언트가 똑같이 Beverage로 다룰 수 있습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "다음 중 <strong>데코레이터 패턴</strong>이 가장 직접적으로 구현해 내는 SOLID 원칙은?",
+    "choices": [
+      "기존 컴포넌트 수정 없이 새 래퍼로 확장하는 OCP 원칙",
+      "모든 객체의 생성자를 private으로 숨기는 전역 유일성 원칙",
+      "상속 계층의 깊이를 항상 1단계로 제한하는 평면 클래스 원칙",
+      "하나의 인터페이스가 최소 10개 이상의 메서드를 품도록 하는 통합 원칙"
+    ],
+    "answer": 0,
+    "okMsg": "기존 컴포넌트 코드를 전혀 고치지 않고 새 래퍼 클래스를 추가해 확장하므로 OCP의 대표 교과서 사례입니다!",
+    "explanationHtml": "Head First Design Patterns에서도 데코레이터 챕터의 핵심 설계 원칙으로 OCP를 강조합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "실무 표준 라이브러리에서 <strong>데코레이터 패턴</strong>이 가장 대표적으로 적용된 사례는?",
+    "choices": [
+      "Java I/O의 Buffered·GZIP·File 중첩 입출력 스트림",
+      "데이터베이스 연결 풀을 전역에서 단 1개만 공유하는 ConnectionPool.getInstance()",
+      "리스트 정렬 시 비교 기준을 외부에서 넘겨주는 Comparator 인터페이스",
+      "버튼 클릭 이벤트를 여러 리스너 객체에 일괄 통지하는 EventListener 목록"
+    ],
+    "answer": 0,
+    "okMsg": "Java I/O 스트림은 InputStream을 상속·감싸기하며 버퍼링·압축·복호화를 동적으로 조합하는 데코레이터의 고전 사례입니다!",
+    "explanationHtml": "2번은 싱글턴, 3번은 전략, 4번은 옵저버 패턴의 사례입니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "음료 클래스 <code>DarkRoast(cost=200)</code>를 <code>Mocha(+50)</code> 두 겹과 <code>Whip(+30)</code> 한 겹으로 감싼 <code>Whip(Mocha(Mocha(DarkRoast())))</code>의 <code>cost()</code> 반환값은?",
+    "choices": [
+      "250",
+      "280",
+      "330",
+      "380"
+    ],
+    "answer": 2,
+    "okMsg": "가장 안쪽 DarkRoast(200) + Mocha(50) + Mocha(50) + Whip(30) = 330이 재귀 위임으로 누적됩니다!",
+    "explanationHtml": "불리언 플래그 방식으로는 불가능했던 동일 토핑 중복 적용(더블 모카)이 데코레이터에서는 자연스럽게 동작합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "데코레이터 패턴을 사용할 때 발생할 수 있는 <strong>단점 및 주의사항</strong>으로 <strong>틀린</strong> 것은?",
+    "choices": [
+      "자잘한 데코레이터 클래스가 많아져 코드 베이스가 복잡해 보일 수 있다",
+      "구체 타입에 의존하는 코드(isinstance, 다운캐스팅)는 래핑 시 정상 동작하지 않는다",
+      "데코레이터를 감싸는 순서(예: 암호화 후 압축 vs 압축 후 암호화)가 결과에 영향을 줄 수 있다",
+      "동일한 데코레이터를 한 객체에 두 번 이상 겹쳐 감싸는 것은 문법적으로 불가능하다"
+    ],
+    "answer": 3,
+    "okMsg": "데코레이터는 더블 모카처럼 같은 데코레이터를 몇 번이든 겹쳐 감쌀 수 있는 것이 오히려 핵심 장점입니다!",
+    "explanationHtml": "1, 2, 3번은 모두 데코레이터 패턴 도입 시 실제로 주의해야 하는 트레이드오프입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "기본 음료 4종과 토핑 5종을 조합하려 할 때, <code>Beverage</code> 부모 클래스에 <code>hasMilk</code>, <code>hasMocha</code> 같은 불리언 필드를 넣는 설계가 데코레이터 패턴보다 떨어지는 이유로 옳은 것만을 모두 고른 것은?<br><blockquote>ㄱ. 새 토핑이 추가될 때마다 최상위 부모 클래스의 기존 코드를 수정해야 한다(OCP 위반).<br>ㄴ. 특정 토핑을 2번 이상 추가하는 더블 주문을 표현하기 어렵다.<br>ㄷ. 토핑과 무관한 신메뉴(예: 생수)에도 불필요한 토핑 메서드가 상속된다.</blockquote>",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(OCP 위반), ㄴ(중복 적용 불가), ㄷ(불필요한 상속) 세 가지 모두 불리언 플래그 설계의 대표 한계입니다!",
+    "explanationHtml": "데코레이터 패턴은 이 세 가지 문제를 모두 깔끔하게 해결합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "네트워크 전송 스트림에 <strong>압축 데코레이터(<code>Gzip</code>)</strong>와 <strong>암호화 데코레이터(<code>Encrypt</code>)</strong>를 2겹으로 감싸려 한다. 전송 크기 절감과 보안을 모두 챙기기 위한 올바른 적용 순서(내부 데이터 기준)는?",
+    "choices": [
+      "먼저 압축한 뒤 암호화하도록 Encrypt(Gzip(stream)) 순으로 감싼다",
+      "먼저 암호화한 뒤 압축하도록 Gzip(Encrypt(stream)) 순으로 감싼다",
+      "데코레이터는 교환법칙이 성립하므로 어떤 순서로 감싸도 압축률이 완전히 같다",
+      "압축과 암호화는 같은 인터페이스를 공유할 수 없어 함께 감쌀 수 없다"
+    ],
+    "answer": 0,
+    "okMsg": "암호화된 데이터는 무작위 난수에 가까워 압축이 거의 안 되므로, 반드시 압축 후 암호화해야 합니다!",
+    "explanationHtml": "데코레이터 패턴에서 래핑 순서가 의미와 성능에 직접 영향을 미치는 대표 실무 사례입니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "<strong>데코레이터 패턴(Decorator)</strong>과 <strong>전략 패턴(Strategy)</strong>의 구조적 차이를 가장 정확하게 비교한 것은?",
+    "choices": [
+      "전략은 내부 알고리즘을 교체하고, 데코레이터는 겉껍질을 감싸 확장한다",
+      "전략은 상속을 전혀 쓰지 않고, 데코레이터는 구성(HAS-A)을 전혀 쓰지 않고 상속만 사용한다",
+      "전략은 컴파일 타임에 코드가 고정되고, 데코레이터는 런타임에만 결정된다",
+      "전략은 구조 패턴으로 분류되고, 데코레이터는 생성 패턴으로 분류된다"
+    ],
+    "answer": 0,
+    "okMsg": "전략은 객체의 속(알고리즘)을 갈아 끼우는 행동 패턴이고, 데코레이터는 객체의 겉(책임)을 겹겹이 감싸는 구조 패턴입니다!",
+    "explanationHtml": "둘 다 구성(HAS-A)과 인터페이스를 활용해 OCP를 지키지만, 교체 대상(내부 알고리즘 vs 외부 기능 층)이 다릅니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "데코레이터가 5겹이나 중첩된 객체 생성 코드 <code>new A(new B(new C(new D(new E()))))</code>가 너무 장황해서 호출부 가독성이 떨어지고 있다. 데코레이터 패턴의 유연성을 유지하면서 이 조립 복잡도를 숨기기 위해 가장 잘 어울리는 보완 패턴은?",
+    "choices": [
+      "팩토리나 빌더 패턴으로 중첩 래핑 조립 과정을 캡슐화한다",
+      "데코레이터 5개를 모두 삭제하고 다시 2^5 = 32개의 상속 서브클래스로 되돌린다",
+      "옵저버 패턴으로 5개의 데코레이터를 이벤트 브로커에 무작위 순서로 등록한다",
+      "싱글턴 패턴으로 5개의 데코레이터를 하나의 전역 변수에 덮어써서 합친다"
+    ],
+    "answer": 0,
+    "okMsg": "복잡한 데코레이터 중첩 조립은 팩토리나 빌더 패턴 뒤에 감추어 클라이언트가 깔끔하게 받도록 만드는 것이 실무 정석입니다!",
+    "explanationHtml": "Head First Design Patterns에서도 데코레이터의 생성 복잡도를 팩토리/빌더로 해결하는 조합을 강조합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

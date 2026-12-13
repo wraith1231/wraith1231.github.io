@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제18화. 먼저 연락하지 마세요, 템플릿 메서드 패턴과 할리우드 원칙 — 상속 계급의 고딕 성채</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="dp" data-page="ep" data-ep="18">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 행동의 지휘자: 커맨드·템플릿·이터레이터·상태·책임연쇄·메멘토 · EP.18</div>
+      <h1>제18화. 먼저 연락하지 마세요, 템플릿 메서드 패턴과 할리우드 원칙</h1>
+      <p class="ep-sub">Ch.18 · 템플릿 메서드 패턴(Template Method) · 알고리즘 뼈대 고정 · 후크(Hook) 메서드 · 할리우드 원칙 · 전략 패턴과의 차이</p>
+    </div>
+
+    <article class="story-card">
+      <p>중앙 제어탑 안쪽, 성채 4대 방어탑의 기동 의식을 자동화하는 거대 서기관 서버실. 천장까지 쌓아 올린 철제 랙 사이로 차가운 냉각수가 유리관을 타고 흐르며 규칙적인 펌프 소리를 냈다. 마르쿠스가 네 개의 방어탑 스크립트—<code>FlameTower</code>, <code>IceTower</code>, <code>LightningTower</code>, <code>SonicTower</code>—를 중앙 홀로그램 화면에 나란히 띄우고 깊은 한숨을 내쉬었다.</p>
+      <p>“베르너, 이거 완전히 똑같은 코드 4연속 복사-붙여넣기야! 네 탑 전부 ‘1단계 전원 점검 → 2단계 코어 예열 → 3단계 [탑별 고유 에너지 충전] → 4단계 [탑별 고유 발사] → 5단계 안전 냉각’ 순서로 돌아가는데, 중간 3·4단계만 다르다고 네 파일마다 1·2·5단계 공통 코드 80줄을 죄다 복붙해 놨어! 어제 냉각 대기 시간을 5초에서 8초로 바꾸려다가 <code>SonicTower</code> 한 곳을 깜박해서 탑 외벽이 벌겋게 과열될 뻔했다니까!”</p>
+      <p>베르너 카인이 검은 외투 자락을 젖히며 네 파일의 중복된 1·2·5단계를 붉은 빛으로 칠했다. 은빛 의안에 차가운 코드 줄이 비쳐 번뜩였다. 그는 화면 너머—이 문장을 읽는 당신의 눈—를 향해 서늘하게 웃었다. “커피를 내리든 홍차를 우리든 ‘물 끓이기 → [우려내기] → 컵에 따르기 → [첨가물 넣기]’라는 전체 뼈대는 똑같습니다. 공통 뼈대는 부모가 꽉 쥐고, 달라지는 세부 단계만 자식에게 맡기는 고전적 행동 패턴—<strong>템플릿 메서드 패턴</strong>을 꺼낼 차례입니다.”</p>
+      <p>외계인 장인 <strong>솔라리스</strong>가 은빛 손끝으로 추상 부모 클래스 <code>DefenseTowerProtocol</code>을 공중에 띄웠다. “<strong>템플릿 메서드 패턴</strong>—<em>Template Method Pattern</em>—은 <strong>부모 클래스의 메서드 안에 알고리즘의 전체 뼈대와 실행 순서를 정의하되, 일부 가변적인 세부 단계의 구현만 서브클래스에 위임하는 행동 패턴</strong>이다.”</p>
+      <p>베르너가 <code>DefenseTowerProtocol</code>의 핵심 메서드 <code>activate()</code> 옆에 붉은 자물쇠 아이콘을 채웠다. “잘 봐라. <code>activate()</code>가 바로 <strong>템플릿 메서드</strong>야. 자바 같은 언어에서는 서브클래스가 전체 실행 순서를 멋대로 뒤집지 못하도록 반드시 <strong><code>final</code></strong>로 잠가 둔다! 그 안에서 <code>check_power()</code>와 <code>warm_up()</code>, <code>cool_down()</code>은 부모가 직접 공통 구현해 두고, 탑마다 달라지는 <code>charge_energy()</code>와 <code>fire_weapon()</code>만 <strong>추상 메서드</strong>로 비워 두어 각 서브클래스가 채우게 하는 거지. 단, 추상 메서드를 열다섯 개씩 지나치게 잘게 쪼개면 새 탑을 하나 만들 때마다 구현 부담이 폭증하니 꼭 달라지는 핵심 단계만 추상으로 남겨야 해.”</p>
+      <p>마르쿠스가 네 파일의 중복 코드 240줄이 순식간에 증발하는 것을 보며 환호했다. “와! 이제 냉각 대기 시간을 5초에서 8초로 바꿀 때 부모 클래스 <code>DefenseTowerProtocol.cool_down()</code> 딱 한 줄만 고치면 4개 탑 전부에 즉시 반영되네! 그런데 베르너, 하나만 더! <code>LightningTower</code>만 유독 발사 직전에 ‘피뢰침 접지 확인’이라는 선택적 점검 단계를 끼워 넣고 싶고, 나머지 세 탑은 그 단계를 건너뛰고 싶다면 어떡해?”</p>
+      <p>“바로 그럴 때 쓰는 우아한 장치가 <strong>후크</strong>—<em>Hook</em>—메서드야.” 구체관절 도자기 인형 <strong>포르셀라</strong>가 찰칵거리는 손가락으로 <code>if self.needs_grounding(): self.check_grounding()</code> 두 줄을 템플릿 메서드 안에 끼워 넣었다. “후크는 부모 클래스에 <strong>비어 있거나 기본값인 <code>return False</code>를 반환하는 메서드</strong>로 미리 구현해 둔 선택적 갈고리야. 추상 메서드와 달리 자식이 반드시 오버라이드할 필요는 없고, <code>LightningTower</code>처럼 특별한 개입이 필요한 자식만 선택적으로 덮어써서 알고리즘 흐름에 살짝 끼어들 수 있지!”</p>
+      <p>베르너가 공중에 큼지막한 고딕 글씨 한 줄을 띄웠다—<strong>“먼저 연락하지 마세요. 저희가 연락드리겠습니다.”</strong></p>
+      <p>마르쿠스가 터미널 의자에 기대며 풋 웃었다. “뭐야, 그 오디션 불합격 통보 같은 대사는?”</p>
+      <p>“객체지향의 유명한 설계 원칙—<strong>할리우드 원칙</strong>, <em>Hollywood Principle</em>—이야!” 베르너가 단호하게 설명했다. “고수준 구성 요소와 저수준 구성 요소가 서로를 마구잡이로 호출하면 누구를 고쳐야 할지 모르는 <strong>의존성 부패</strong>가 터진다. 그래서 <strong>고수준 부모 <code>DefenseTowerProtocol</code>이 전체 제어 흐름을 쥐고, 필요한 타이밍에만 저수준 서브클래스의 <code>charge_energy()</code>를 불러 주는 단방향 통제</strong>를 세우는 거지. 서브클래스는 절대 고수준 부모의 제어 흐름을 먼저 건드리지 않는다—이게 바로 현대 프레임워크의 본질인 <strong>제어의 역전 IoC</strong>야! 앞서 배운 의존성 역전 원칙 DIP가 구체 클래스 의존 회피에 초점을 둔다면, 할리우드 원칙은 제어 흐름의 단방향 통제에 초점을 두어 서로를 보완하지.”</p>
+      <p>솔라리스가 현실 개발에서 매일 만나는 사례들을 은빛 손끝으로 짚어 주었다. “자바의 <code>Arrays.sort()</code>가 정렬 뼈대는 자기가 쥐고 원소 비교 단계만 <code>Comparable.compareTo()</code> 인터페이스에 맡기는 변형 구조, 단위 테스트 프레임워크의 <code>setUp() → test() → tearDown()</code>, 웹 서블릿의 <code>service() → doGet()/doPost()</code>가 전부 템플릿 메서드 패턴이지. 게다가 앞서 배운 팩토리 메서드 패턴 역시 템플릿 메서드 안에서 ‘객체 생성 단계’만 서브클래스에 위임하는 특수 형태야.”</p>
+      <p>지성 까마귀 <strong>코르부스</strong>가 푸드덕 날아들어 서버 랙 꼭대기에 내려앉으며 쌀쌀맞게 정리 질문을 던졌다. “까악, 잠깐. 아까 초반에 배운 <strong>전략 패턴</strong>도 알고리즘을 캡슐화하고, 오늘 배운 <strong>템플릿 메서드</strong>도 알고리즘을 다루잖아? 둘의 결정적 차이를 한 줄로 말해 봐.”</p>
+      <p>“아주 명쾌해.” 베르너가 검은 장갑을 낀 손가락을 튕겼다. “<strong>템플릿 메서드</strong>는 <strong>상속</strong>을 써서 고정된 알고리즘 뼈대의 <strong>일부 단계</strong>만 서브클래스에서 바꾼다—코드 중복 제거에 강하지만 컴파일 타임에 고정되지. 반면 <strong>전략 패턴</strong>은 <strong>구성 <code>HAS-A</code></strong>를 써서 알고리즘 <strong>전체</strong>를 런타임에 동적으로 갈아 끼운다. 뼈대가 불변이면 템플릿 메서드, 실행 중 전체 교체가 필요하면 전략 패턴을 고르면 돼.”</p>
+      <p>베르너가 리팩터링한 <code>DefenseTowerProtocol</code>을 서버실에 배포하자, 4대 방어탑의 기동 코드가 320줄에서 95줄로 깔끔하게 압축되며 모든 탑이 한 치의 오차도 없이 안정 가동에 들어갔다. 냉각수 유리관의 붉은 경고등도 일제히 차분한 청록빛으로 바뀌었다.</p>
+      <p>마르쿠스가 서버 랙 모니터의 실행 로그를 가리키며 휘파람을 불었다. “이야, 진짜 마법 같네! <code>FlameTower</code>는 기본 후크를 건드리지 않아서 피뢰침 접지 단계를 깔끔하게 건너뛰고 3단계로 바로 발사했고, <code>LightningTower</code>만 후크를 <code>True</code>로 덮어써서 발사 직전에 안전 접지까지 완벽히 마쳤어! 나중에 5번째 ‘플라스마 방어탑’을 추가해도 공통 전원 점검이나 냉각 코드는 한 줄도 다시 짤 필요가 없잖아!”</p>
+      <p>포르셀라가 서버실 벽면에 걸린 낡은 설계 도면을 내려다보며 고개를 끄덕였다. “중요한 건 부모 클래스가 흐름의 지휘봉을 절대 놓지 않는다는 점이야. 자식 클래스가 제멋대로 순서를 건드리면 방어탑 전체가 폭발해 버릴 테니까. 그래서 뼈대 메서드는 단단히 잠가 두고, 꼭 달라져야 하는 핵심 단계만 추상 메서드로 열어 두는 균형이 생명이야.”</p>
+      <p>바로 그때, 방어탑 탄약고 구역에서 바닥을 울리는 요란한 폭발음과 함께 붉은 경보등이 켜졌다. 천장의 파이프에서 하얀 증기가 뿜어져 나왔고, 서버실 바닥이 미세하게 떨렸다. 마르쿠스가 허리춤의 통신기를 붙잡고 다급히 외쳤다. “베르너, 큰일이야! 탄약고의 구형 창고 시스템 두 개—하나는 <strong>고정 배열</strong>로, 하나는 <strong>연결 리스트</strong>로 탄약을 저장해 놨는데—통합 보급 로봇이 두 창고의 내부 자료구조가 다르다며 순회를 거부하고 멈춰 버렸어! 지금 탄약 재고 집계가 완전히 마비돼서 방어탑 보급 라인이 끊겼다고!”</p>
+      <p>포르셀라가 찰칵거리는 발걸음으로 문 앞을 향해 먼저 몸을 돌렸다. “저장 방식이 다르다고 보급 로봇 코드를 창고마다 따로 짤 순 없지. 지금 당장 내려가서 순회 인터페이스부터 통일해야 해.”</p>
+      <p>베르너가 검은 외투를 휘날리며 탄약고 계단으로 뛰어내려 갔다. “내부가 배열이든 리스트든 해시맵이든 트리든, 클라이언트는 내부 구조를 전혀 몰라도 <code>has_next()</code>와 <code>next()</code>만으로 똑같이 훑고 지나가게 만드는 단일 책임의 순회자—다음은 <strong>이터레이터 패턴</strong>이다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제18화 핵심 정리 노트 — 템플릿 메서드 패턴 (Template Method)</summary>
+        <div class="study-content">
+          <h4>1. 템플릿 메서드 패턴과 후크(Hook)</h4>
+          <ul>
+            <li><strong>정의:</strong> 부모 추상 클래스에서 <strong>알고리즘의 전체 골격(순서)</strong>을 정의(<code>final</code>로 보호)하고, 가변적인 일부 단계만 서브클래스에 위임하는 행동 패턴.</li>
+            <li><strong>후크(Hook) 메서드:</strong> 부모 클래스에 빈 구현 또는 기본값(<code>True/False</code>)으로 정의된 선택적 메서드. 서브클래스가 필요할 때만 오버라이드해 알고리즘 흐름에 개입할 수 있습니다.</li>
+            <li><strong>할리우드 원칙 (Hollywood Principle):</strong> <em>“먼저 연락하지 마세요. 저희가 연락드리겠습니다.”</em> — 고수준 부모가 전체 흐름을 통제하고 필요할 때만 저수준 서브클래스를 호출해 의존성 부패를 방지합니다.</li>
+          </ul>
+          <h4>2. 템플릿 메서드 vs 전략 패턴 vs 팩토리 메서드</h4>
+          <ul>
+            <li><strong>템플릿 메서드 vs 전략:</strong> 템플릿 메서드는 <strong>상속</strong>으로 알고리즘의 <strong>일부 단계</strong>만 변경 / 전략은 <strong>구성</strong>으로 알고리즘 <strong>전체</strong>를 런타임에 교체.</li>
+            <li><strong>팩토리 메서드와의 관계:</strong> 팩토리 메서드는 사실 템플릿 메서드 안에서 ‘객체 생성 단계’만 서브클래스에 위임하는 <strong>템플릿 메서드의 특수 형태</strong>입니다!</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 후크(Hook)가 있는 방어탑 기동 템플릿 메서드</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>TowerProtocol.activate()</code> 템플릿 메서드 안에 공통 단계 + 추상 <code>fire()</code> + 선택적 후크 <code>needs_grounding()</code>을 두고, <code>FlameTower</code>와 <code>LightningTower</code>를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>activate()</code>: <code>power_on() → if needs_grounding(): ground() → fire() → cool_down()</code></li>
+              <li>② <code>FlameTower</code>는 후크를 건드리지 않아 접지 단계를 생략</li>
+              <li>③ <code>LightningTower</code>만 <code>needs_grounding()</code>을 <code>True</code>로 오버라이드해 접지 단계 실행</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>FlameTower().activate()</code>는 3단계, <code>LightningTower().activate()</code>는 접지 포함 4단계가 순서대로 출력되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class TowerProtocol(ABC):
+    def activate(self):
+        steps = ["전원ON"]
+        if self.needs_grounding(): steps.append("피뢰침접지")
+        steps.append(self.fire())
+        steps.append("냉각완료")
+        return steps
+    def needs_grounding(self): return False  # Hook
+    @abstractmethod
+    def fire(self): pass</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제18화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.18 하",
+    "stemHtml": "<strong>템플릿 메서드 패턴(Template Method Pattern)</strong>의 핵심 정의로 가장 알맞은 것은?",
+    "choices": [
+      "부모에 알고리즘의 전체 뼈대를 고정하고 일부 단계만 서브클래스에 위임한다",
+      "요청 자체를 독립 객체로 캡슐화해 호출자와 수신자를 분리하고 Undo를 지원한다",
+      "객체의 겉을 래퍼로 감싸 실행 중에 새 기능을 여러 겹 덧붙인다",
+      "대량의 유사 객체들 사이에 불변 내부 상태를 공유해 메모리를 절감한다"
+    ],
+    "answer": 0,
+    "okMsg": "템플릿 메서드는 부모 클래스가 전체 알고리즘 순서를 쥐고 가변적인 일부 단계만 자식에게 맡기는 행동 패턴입니다!",
+    "explanationHtml": "2번은 커맨드, 3번은 데코레이터, 4번은 플라이웨이트 패턴의 정의입니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "템플릿 메서드 패턴에서 <strong>후크(Hook) 메서드</strong>의 역할과 특징으로 가장 정확한 것은?",
+    "choices": [
+      "부모에 기본 구현을 두어 자식이 필요할 때만 선택적으로 오버라이드한다",
+      "모든 서브클래스가 반드시 구현해야 하는 강제 추상 메서드로 미구현 시 컴파일이 실패한다",
+      "서브클래스가 알고리즘 전체 순서를 완전히 무시하고 삭제할 수 있도록 열어 둔 우회 통로다",
+      "자바나 파이썬에서 메모리 해제 직전에 가비지 컬렉터가 자동으로 호출하는 전용 소멸자다"
+    ],
+    "answer": 0,
+    "okMsg": "후크는 빈 구현이나 기본 반환값을 가진 선택적 확장 지점으로, 필요한 서브클래스만 선택적으로 오버라이드합니다!",
+    "explanationHtml": "반드시 구현해야 하는 단계는 추상 메서드로, 선택적 개입이 필요한 단계는 후크로 선언합니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "<strong>할리우드 원칙(Hollywood Principle: “먼저 연락하지 마세요. 저희가 연락드리겠습니다.”)</strong>이 지향하는 의존성 통제 방향은?",
+    "choices": [
+      "고수준 구성 요소가 흐름을 제어하며 필요할 때만 저수준 구성 요소를 호출한다",
+      "저수준 서브클래스가 고수준 부모의 제어 순서를 수시로 가로채서 바꾼다",
+      "고수준과 저수준 구성 요소가 서로를 양방향으로 직접 호출해 결합한다",
+      "모든 구성 요소가 중앙 전역 변수를 폴링하며 서로의 상태를 감시한다"
+    ],
+    "answer": 0,
+    "okMsg": "고수준 모듈이 제어권을 쥐고 필요할 때 저수준 모듈을 부르는 단방향 제어로 의존성 부패를 막는 것이 할리우드 원칙입니다!",
+    "explanationHtml": "이는 현대 프레임워크(Spring, React, JUnit 등)의 핵심 사상인 제어의 역전(IoC)과 직결됩니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "자바 등에서 부모 클래스의 <strong>템플릿 메서드 자체에 <code>final</code> 키워드</strong>를 붙이는 주된 이유는?",
+    "choices": [
+      "서브클래스가 정해진 전체 실행 순서(뼈대)를 임의로 덮어쓰지 못하게 막기 위해",
+      "서브클래스가 추상 단계 메서드와 후크 메서드까지 아예 오버라이드하지 못하도록 봉쇄하기 위해",
+      "템플릿 메서드가 멀티스레드 환경에서 자동으로 동기화 락을 걸도록 강제하기 위해",
+      "해당 메서드의 실행 결과값을 디스크 파일에 영구적으로 캐싱하기 위해"
+    ],
+    "answer": 0,
+    "okMsg": "서브클래스는 세부 단계만 채워야 하며, 전체 알고리즘 골격(순서)을 깨뜨리지 못하도록 템플릿 메서드를 final로 보호합니다!",
+    "explanationHtml": "세부 단계인 추상 메서드와 후크 메서드는 오버라이드할 수 있도록 열어 두고, 뼈대 메서드만 잠급니다."
+  },
+  {
+    "source": "EP.18 하",
+    "stemHtml": "<strong>템플릿 메서드 패턴</strong>과 <strong>전략 패턴</strong>의 가장 핵심적인 구조 차이는?",
+    "choices": [
+      "템플릿 메서드는 상속으로 일부 단계를 바꾸고, 전략은 구성으로 알고리즘 전체를 교체한다",
+      "템플릿 메서드는 구성으로 전체를 바꾸고, 전략은 상속으로 알고리즘의 일부 단계만 바꾼다",
+      "템플릿 메서드는 런타임에 동적 교체가 자유롭고, 전략은 컴파일 타임에 영구 고정된다",
+      "템플릿 메서드는 생성 패턴에 속하고, 전략은 구조 패턴에 속해 분류 자체가 다르다"
+    ],
+    "answer": 0,
+    "okMsg": "템플릿 메서드는 상속 기반(일부 단계 변형, 코드 중복 제거 강점), 전략은 구성 기반(전체 알고리즘 런타임 교체)입니다!",
+    "explanationHtml": "둘 다 알고리즘을 캡슐화한다는 공통점이 있지만 상속 vs 구성이라는 메커니즘 차이가 뚜렷합니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "자바 표준 라이브러리의 <code>Arrays.sort()</code>가 정렬 전체 알고리즘은 자신이 수행하면서, 두 원소의 대소 비교 단계만 객체의 <code>Comparable.compareTo()</code>에 맡긴다. 이 설계가 고전 템플릿 메서드와 약간 다르면서도 템플릿 메서드 계열로 분류되는 이유는?",
+    "choices": [
+      "정렬 뼈대는 쥐고 비교만 인터페이스에 위임한 변형 구조이기 때문",
+      "Arrays.sort()가 내부적으로 배열의 모든 원소를 깊은 복사(clone)한 뒤 싱글턴으로 반환하기 때문",
+      "Comparable 인터페이스가 모든 정렬 알고리즘의 시간 복잡도를 O(1)로 단축시켜 주기 때문",
+      "배열 클래스가 자바에서 다중 상속을 지원하므로 Arrays 클래스를 직접 상속해 구현했기 때문"
+    ],
+    "answer": 0,
+    "okMsg": "배열은 서브클래싱이 불가능하므로 상속 대신 Comparable 인터페이스 구현으로 비교 단계만 위임한 실전 변형 템플릿 메서드입니다!",
+    "explanationHtml": "Head First Design Patterns 8장에서 Arrays.sort()를 템플릿 메서드의 대표 실전 응용으로 상세히 다룹니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "앞서 배운 <strong>팩토리 메서드 패턴</strong>과 <strong>템플릿 메서드 패턴</strong> 사이의 구조적 관계로 가장 정확한 설명은?",
+    "choices": [
+      "팩토리 메서드는 템플릿 메서드 안에서 '객체 생성 단계'만 서브클래스에 위임하는 특수 형태다",
+      "팩토리 메서드와 템플릿 메서드는 정반대 원리이므로 한 클래스 계층에서 함께 쓸 수 없다",
+      "템플릿 메서드는 반드시 내부에 추상 팩토리 객체를 3개 이상 품어야만 동작한다",
+      "팩토리 메서드는 할리우드 원칙을 위반하고, 템플릿 메서드만 할리우드 원칙을 따른다"
+    ],
+    "answer": 0,
+    "okMsg": "FoundryStore.order_unit()이 전체 주문 뼈대를 쥐고 create_unit() 생성 단계만 자식에게 맡기므로 팩토리 메서드는 템플릿 메서드의 특화판입니다!",
+    "explanationHtml": "둘 다 할리우드 원칙을 충실히 따르는 상속 기반 위임 구조입니다."
+  },
+  {
+    "source": "EP.18 중",
+    "stemHtml": "다음 실무 프레임워크 기능 중 <strong>템플릿 메서드 패턴</strong>이 가장 직접적으로 활용된 사례는?",
+    "choices": [
+      "테스트 프레임워크의 setUp → runTest → tearDown 실행 주기",
+      "네트워크 소켓 스트림에 버퍼링과 압축 래퍼를 동적으로 3겹 감싸는 I/O 파이프라인",
+      "100만 개의 동일한 나무 3D 메쉬를 공유하고 좌표만 따로 전달하는 게임 렌더링 엔진",
+      "사용자의 클릭 명령을 스택에 쌓았다가 Ctrl+Z로 실행 취소하는 그래픽 편집기"
+    ],
+    "answer": 0,
+    "okMsg": "테스트 실행 뼈대(setUp → runTest → tearDown)를 프레임워크가 통제하고 각 단계만 개발자가 오버라이드하는 전형적 템플릿 메서드입니다!",
+    "explanationHtml": "2번은 데코레이터, 3번은 플라이웨이트, 4번은 커맨드 패턴의 대표 사례입니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "<strong>템플릿 메서드 패턴</strong>을 설계할 때 추상 단계 메서드(<code>abstract</code>)의 개수를 지나치게 잘게(예: 15개 이상) 쪼개어 선언했을 때 발생하는 단점은?",
+    "choices": [
+      "새 서브클래스마다 15개를 모두 구현해야 해 부담과 복잡도가 커진다",
+      "추상 메서드가 많아질수록 리스코프 치환 원칙(LSP)이 자동으로 더 완벽하게 보장된다",
+      "후크 메서드의 실행 속도가 O(n^2)으로 느려져 컴파일 타임 오류가 발생한다",
+      "부모 클래스의 템플릿 메서드가 자동으로 다중 상속 인터페이스로 변환되어 final이 풀린다"
+    ],
+    "answer": 0,
+    "okMsg": "반드시 달라져야 하는 핵심 단계만 최소한의 추상 메서드로 두고, 나머지는 공통 구현이나 선택적 후크로 두는 것이 정석입니다!",
+    "explanationHtml": "Head First Design Patterns에서도 추상 메서드 개수를 최소화하라는 실무 조언을 강조합니다."
+  },
+  {
+    "source": "EP.18 상",
+    "stemHtml": "<strong>할리우드 원칙(Hollywood Principle)</strong>과 <strong>의존성 역전 원칙(DIP)</strong>의 관계를 바르게 비교한 것은?",
+    "choices": [
+      "DIP는 추상화 의존에, 할리우드 원칙은 단방향 제어 흐름에 초점을 둔다",
+      "DIP는 저수준이 고수준을 직접 호출하도록 권장하고, 할리우드 원칙은 그 반대를 권장해 서로 충돌한다",
+      "할리우드 원칙은 생성 패턴에만 적용되고, DIP는 행동 패턴에만 적용되도록 영역이 엄격히 나뉜다",
+      "두 원칙은 모두 상속을 100% 금지하고 전역 정적 함수만 사용하도록 강제하는 규칙이다"
+    ],
+    "answer": 0,
+    "okMsg": "DIP는 '추상화에 의존하라', 할리우드 원칙은 '고수준이 저수준을 호출하는 프레임워크 제어 흐름을 유지하라'로 상호 보완적입니다!",
+    "explanationHtml": "둘 다 복잡한 상호 의존(의존성 부패)을 끊어 내어 유연한 아키텍처를 만드는 핵심 기둥입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
