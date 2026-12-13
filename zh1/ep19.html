@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제19화. 츠후가 흘린 README 문서 — 성조(声调)가 어긋난 전선의 무전</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="zh1" data-page="ep" data-ep="19">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 실전 전선 인프라와 코드의 바다 · EP.19</div>
+      <h1>제19화. 츠후가 흘린 README 문서</h1>
+      <p class="ep-sub">Ch.19 · GitHub 중국어 README.md 실전 독해(简介·特性·安装·依赖·配置·注意事项·开源协议)</p>
+    </div>
+
+    <article class="story-card">
+      <p>10월 21일 오후, 독립 분석실의 대형 화면에 적군 암호국장 츠후가 익명으로 흘려보낸 <em>Tone-Zero</em> 프로젝트의 중국어 <em>README.md</em> 문서가 통째로 열렸다. 깃허브의 인기 중국어 오픈소스 저장소와 똑같은 마크다운 형식이었다. 맨 위에는 굵은 제목과 함께 ‘Python 3.10+’, ‘MIT License’, ‘build passing’ 같은 녹색 배지 몇 개가 나란히 붙어 있었고, 그 아래로 익숙하면서도 낯선 중국어 섹션 목차가 쭉 늘어서 있었다. 환기구에서는 습한 지하 공기가 낮게 웅웅거렸고, 창가의 작은 화분 뤼야도 화면의 푸른 빛을 향해 잎사귀를 쫑긋 세웠다.</p>
+      <p>“이야, 츠후 저 여우 녀석, 두오한테 제대로 앙심을 품었네!” 모위가 촉수 하나로 스크롤을 휙휙 내리며 감탄했다. “비공개 프로젝트 설명서를 통째로 넘겨줬어! 그런데 목차 제목들이 <em>简介</em>, <em>特性</em>, <em>依赖</em>, <em>配置</em>, <em>注意事项</em>… 중국어 깃허브 저장소 들어가면 맨날 보이는 그 목차들이잖아! 옛날엔 저 한자만 보면 지레 겁먹고 브라우저 닫아 버렸는데.”</p>
+      <p>실반이 김이 모락모락 나는 블랙커피 잔을 내려놓고 화면 앞으로 바짝 다가앉았다. “개발자가 중국 오픈소스 생태계—예를 들어 DeepSeek, Qwen, vLLM 관련 확장 도구들—을 쓸 때 제일 먼저 마주치는 게 바로 중국어 <em>README.md</em>야. 그런데 걱정할 거 없어. 전 세계 깃허브 <em>README</em>의 뼈대는 다 똑같거든. 중국어 <em>README</em> 표준 목차 아홉 개만 눈에 익혀 두면, 10초 만에 프로젝트 구조가 통째로 읽혀. 번역기 돌릴 시간도 아낄 수 있고.”</p>
+      <p>프리즘-7이 다면체를 반짝이며 문서의 첫 번째 섹션부터 차례대로 빛을 비추었다. 루오 역시 공구 주머니에서 낡은 정비 수첩을 꺼내 들고 첫 페이지를 펼쳤다.</p>
+      <p>“① <strong><em>简介(jiǎnjiè)</em></strong>—간단한 소개, 즉 <strong>Overview / Introduction</strong>—.” 프리즘-7이 첫 문단을 소리 내어 읽었다. “<em>本项目(běn xiàngmù) 用于(yòngyú) 消除(xiāochú) 前线(qiánxiàn) 通信(tōngxìn) 中(zhōng) 的(de) 声调(shēngdiào) 延迟(yánchí)</em>—본 프로젝트는 전선 통신 중의 성조 지연을 제거하는 데 사용된다—. 여기서 <em>本项目</em>은 ‘이 프로젝트’, <em>用于</em>는 ‘~하는 데 쓰인다’라는 <em>README</em> 단골 구문이다. 첫 두 줄만 읽어도 이 저장소가 대체 뭘 하는 물건인지 바로 잡힌다.”</p>
+      <p>“② <strong><em>特性(tèxìng)</em></strong> 또는 <strong><em>功能(gōngnéng)</em></strong>—특징과 기능, 즉 <strong>Features</strong>—.” 실반이 두 번째 섹션을 짚었다. “<em>支持(zhīchí) 高并发(gāo bìngfā)</em>—고동시성을 지원한다—, <em>开箱即用(kāixiāng jíyòng)</em>—상자를 열자마자 바로 쓸 수 있다, 즉 <strong>Out of the box</strong>—! 와, 중국어 <em>README</em>에 <em>开箱即用</em>이라는 사자성어가 정말 자주 나오는데, ‘별도 복잡한 설정 없이 바로 실행 가능’이라는 뜻이야. 반대로 이 말이 없으면 설정 파일이랑 씨름할 각오를 해야 하지.”</p>
+      <p>“③ <strong><em>环境要求(huánjìng yāoqiú)</em></strong>와 ④ <strong><em>依赖(yīlài)</em></strong>—환경 요구사항과 의존성, 즉 <strong>Requirements &amp; Dependencies</strong>—.” 루오가 정비 노트에 또박또박 받아 적으며 고개를 끄덕였다. “<em>支持 Python 3.10 及以上版本</em>—Python 3.10 이상 버전 지원—이라고 적혀 있군요! <em>依赖</em>는 말 그대로 의존하는 패키지나 라이브러리입니다. 여기 <em>安装依赖(ānzhuāng yīlài)</em>—의존성 설치— 아래에 <em>pip install -r requirements.txt</em> 명령어가 코드 블록으로 그대로 붙어 있네요!”</p>
+      <p>“⑤ <strong><em>安装(ānzhuāng)</em></strong>—설치, <strong>Installation</strong>—와 ⑥ <strong><em>快速开始(kuàisù kāishǐ)</em></strong>—빠른 시작, <strong>Quick Start</strong>—.” 모위가 촉수로 다음 섹션을 훑으며 신이 난 듯 중얼거렸다. “<em>克隆(kèlóng) 仓库(cāngkù)</em>—저장소 클론, <em>git clone</em>—, <em>安装(ānzhuāng)</em>—설치—, <em>运行(yùnxíng)</em>—실행—! 야, <em>克隆</em>이 영어 <em>clone</em> 음차였고, <em>仓库</em>가 원래 창고인데 Git에서는 저장소—리포지토리—였구나! <em>克隆仓库后，请先安装依赖，再运行脚本</em>—저장소를 클론한 뒤 먼저 의존성을 설치하고 그다음 스크립트를 실행하라—! 이제 명령어 설명이 술술 읽히네!”</p>
+      <p>“⑦ <strong><em>配置(pèizhì)</em></strong>—설정, <strong>Configuration</strong>—.” 프리즘-7이 설정 파일 항목을 확대했다. “<em>请(qǐng) 先(xiān) 修改(xiūgǎi) 配置文件(pèizhì wénjiàn)</em>—먼저 설정 파일을 수정해 주세요—. <em>默认(mòrèn) 端口(duānkǒu) 为(wéi) 9000</em>—기본 포트는 9000이다—. 여기서 <strong><em>默认(mòrèn)</em></strong>—기본값, Default—은 중국어 기술 문서에서 하루에 열 번씩 마주치는 핵심 단어니 반드시 기억해 둬라.”</p>
+      <p>실반이 커피를 한 모금 마시며 덧붙였다. “특히 중국어 오픈소스 문서에는 <em>运行前必须把默认密码或密钥替换掉</em>—실행 전에 반드시 기본 비밀번호나 키를 교체하라—는 경고가 꼭 따라붙어. <em>默认</em> 값 그대로 운영 서버에 올렸다가 털리는 사고가 제일 흔하거든.”</p>
+      <p>“⑧ <strong><em>注意事项(zhùyì shìxiàng)</em></strong>—주의사항, <strong>Notes / Caveats</strong>—와 ⑨ <strong><em>开源协议(kāiyuán xiéyì)</em></strong>—오픈소스 라이선스, <strong>License</strong>—.” 실반이 문서 맨 아래까지 스크롤을 내리다가 갑자기 손을 멈추었다. 방금 전까지 여유롭던 눈빛이 순식간에 날카롭게 가라앉았다.</p>
+      <p>“어? 잠깐만… 다들 여기 <em>注意事项</em> 3번 항목 좀 봐!” 실반의 목소리가 순식간에 낮아졌다. 모위와 루오가 동시에 고개를 쭉 내밀어 화면 하단을 들여다보았다.</p>
+      <p>문서 하단 주의사항 목록의 세 번째 줄에 이런 문장이 적혀 있었다. <em>注意(zhùyì)：如果(rúguǒ) 在(zài) 配置文件(pèizhì wénjiàn) 中(zhōng) 把(bǎ) fallback_tone 设(shè) 为(wéi) true，系统(xìtǒng) 会(huì) 立刻(lìkè) 停止(tíngzhǐ) 抹除(mǒchú) 声调(shēngdiào)，并(bìng) 自动(zìdòng) 回滚(huígǔn) 到(dào) 旧(jiù) 协议(xiéyì)。仅(jǐn) 供(gōng) 调试(tiáoshì) 使用(shǐyòng)，生产(shēngchǎn) 环境(huánjìng) 严禁(yánjìn) 开启(kāiqǐ)！</em></p>
+      <p>모위가 눈을 번쩍 뜨며 문장을 소리 내어 해석했다. “주의: 만약 설정 파일에서 <em>fallback_tone</em>을 <em>true</em>로 설정하면, 시스템이 즉시 성조 삭제를 중단하고 자동으로 구 프로토콜로 롤백한다! 오직 디버깅—<em>调试(tiáoshì)</em>—용도로만 쓰며, 프로덕션 환경—<em>生产环境(shēngchǎn huánjìng)</em>—에서는 켜는 것을 엄격히 금지한다?!”</p>
+      <p>“두오 녀석이 자기 테스트 편하려고 만들어 둔 비상 킬스위치다!” 프리즘-7의 결정면이 눈부신 황금빛으로 번쩍였다. “<em>仅供调试使用</em>—오직 디버깅 전용—. 두오가 헤이징에게 <em>Tone-Zero</em>를 넘길 때, 자기 혼자서라도 언제든 무성조 엔진을 멈출 수 있게 숨겨 둔 안전장치야! 그리고 츠후가 그걸 알고 우리한테 <em>README.md</em>를 통째로 던져 준 거고!”</p>
+      <p>실반이 주먹을 꽉 쥐었다. “<em>生产环境(shēngchǎn huánjìng)</em>—운영 환경—에서 켜지 말라니, 우리 입장에선 오히려 당장 켜야 할 마법의 스위치잖아! 이 설정 값만 전방 노드의 <em>配置文件</em>에 밀어 넣으면, 두오의 마스터 토큰이 아무리 날뛰어도 성조 삭제 엔진을 통째로 멈춰 세울 수 있어!”</p>
+      <p>루오가 정비 단말기를 켜며 말했다. “하지만 <em>Tone-Zero</em> 설정 파일이 들어 있는 전방 중계 노드들은 지금 실시간으로 알 수 없는 에러를 뿜으며 재부팅을 반복하고 있습니다. 먼저 그 에러 로그부터 디버깅하고 <em>复现(fùxiàn)</em>—재현—해서, 어느 타이밍에 설정 파일을 덮어쓸지 찾아야 합니다.”</p>
+      <p>바로 그때였다. 지하 4층 독립 분석실의 천장 형광등이 두 번 불안하게 깜박이더니, 파직—! 날카로운 단락 소리를 내며 한꺼번에 꺼져 버렸다. 벽면의 대형 서버 랙 냉각팬들이 낮은 신음 소리를 내며 서서히 멈추어 섰고, 비상 발전기마저 끊긴 듯 벙커 전체가 순식간에 칠흑 같은 어둠과 무거운 정적에 잠겼다. 창가의 작은 화분 뤼야가 희미한 목소리로 떨었다. “추워요… 보조 난방등이랑 수분 공급기가 다 꺼졌어요…”</p>
+      <p>두오와 헤이징이 마침내 독립 분석실의 전력선까지 끊고 정면 압박에 들어온 것이다. 어둠 속에서 모위가 촉수로 더듬어 켠 예비 배터리 램프가 희미한 주황빛을 뿌렸고, 프리즘-7의 결정면이 방 안을 밝히는 등불처럼 은은하고 단단하게 타올랐다. 10월 21일 밤, 전선 최고의 디버깅 생존전이 시작되었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제19화 핵심 개념 정리 펼치기 (Ch.19 · GitHub 중국어 README.md 필수 목차·표현)</summary>
+        <ul>
+          <li><strong>GitHub 중국어 <code>README.md</code> 표준 섹션 9종</strong>:
+            <br>· <code>简介(jiǎnjiè)</code> = 소개 (Overview / Introduction)
+            <br>· <code>特性(tèxìng) / 功能(gōngnéng)</code> = 특징 / 기능 (Features)
+            <br>· <code>环境要求(huánjìng yāoqiú)</code> = 환경 요구사항 (Requirements)
+            <br>· <code>依赖(yīlài)</code> = 의존성 (Dependencies, 예: <code>安装依赖</code>)
+            <br>· <code>安装(ānzhuāng)</code> = 설치 (Installation)
+            <br>· <code>快速开始(kuàisù kāishǐ)</code> = 빠른 시작 (Quick Start)
+            <br>· <code>配置(pèizhì)</code> = 설정 (Configuration, 예: <code>配置文件</code> 설정 파일)
+            <br>· <code>注意事项(zhùyì shìxiàng)</code> = 주의사항 (Notes / Warnings)
+            <br>· <code>开源协议(kāiyuán xiéyì)</code> = 오픈소스 라이선스 (License)</li>
+          <li><strong>README 최고 빈출 실무 표현</strong>:
+            <br>· <code>仓库(cāngkù)</code> = 저장소 (Repo) / <code>克隆(kèlóng)</code> = 클론 (Clone) / <code>运行(yùnxíng)</code> = 실행 (Run)
+            <br>· <code>默认(mòrèn)</code> = 기본값 (Default, 예: <code>默认端口为9000</code>)
+            <br>· <code>开箱即用(kāixiāng jíyòng)</code> = 별도 설정 없이 바로 사용 가능 (Out of the box)
+            <br>· <code>调试(tiáoshì)</code> = 디버깅 (Debug) / <code>生产环境(shēngchǎn huánjìng)</code> = 프로덕션(운영) 환경</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 README.md 독해 챌린지 (EP.19)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개의 실제 GitHub 중국어 README 문장을 자연스러운 한국어로 해석해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>本项目开箱即用，支持Python 3.10及以上版本。</code> (<code>及以上</code> = 이상)</li>
+            <li>② <code>克隆仓库后，请先安装依赖，再修改配置文件。</code></li>
+            <li>③ <code>默认端口为8080，生产环境请勿开启调试模式。</code> (<code>请勿 qǐngwù</code> = ~하지 마세요)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>开箱即用 / 克隆仓库 / 安装依赖 / 配置文件 / 默认 / 生产环境 / 调试模式</code>가 모두 정확히 잡히면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 이 프로젝트는 별도 설정 없이 바로 사용할 수 있으며(Out of the box), Python 3.10 이상 버전을 지원합니다.
+② 저장소를 클론한 뒤, 먼저 의존성을 설치하고 그다음 설정 파일을 수정해 주세요.
+③ 기본 포트는 8080이며, 운영(프로덕션) 환경에서는 디버그 모드를 켜지 마세요.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제19화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.19 하",
+    "stemHtml": "GitHub 중국어 <code>README.md</code>에서 <strong>‘의존성(Dependencies)’</strong>과 <strong>‘설정(Configuration)’</strong>을 뜻하는 단어 쌍은?",
+    "choices": [
+      "依赖(yīlài) — 配置(pèizhì)",
+      "简介(jiǎnjiè) — 特性(tèxìng)",
+      "安装(ānzhuāng) — 运行(yùnxíng)",
+      "仓库(cāngkù) — 克隆(kèlóng)"
+    ],
+    "answer": 0,
+    "okMsg": "依赖(yīlài)는 의존성, 配置(pèizhì)는 설정을 뜻합니다!",
+    "explanationHtml": "<code>安装依赖(의존성 설치)</code>, <code>配置文件(설정 파일)</code>은 중국어 README에서 매번 등장하는 필수 표현입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "기술 문서에서 영어 <strong>‘Default(기본값)’</strong>를 뜻하는 중국어 핵심 단어는?",
+    "choices": [
+      "调试(tiáoshì)",
+      "默认(mòrèn)",
+      "特性(tèxìng)",
+      "协议(xiéyì)"
+    ],
+    "answer": 1,
+    "okMsg": "默认(mòrèn)은 ‘기본값(Default)’을 뜻하는 최고 빈출 단어입니다!",
+    "explanationHtml": "<code>默认端口为9000(mòrèn duānkǒu wéi 9000)</code> = 기본 포트는 9000이다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "GitHub 문서에서 <strong>‘저장소(Repository)를 클론(Clone)하다’</strong>를 중국어로 바르게 표현한 것은?",
+    "choices": [
+      "安装协议(ānzhuāng xiéyì)",
+      "运行简介(yùnxíng jiǎnjiè)",
+      "克隆仓库(kèlóng cāngkù)",
+      "配置特性(pèizhì tèxìng)"
+    ],
+    "answer": 2,
+    "okMsg": "克隆(kèlóng, 클론) + 仓库(cāngkù, 저장소) = 克隆仓库입니다!",
+    "explanationHtml": "<code>仓库</code>는 원래 창고라는 뜻이지만 Git에서는 Repository(저장소)를 의미합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "중국어 오픈소스 <code>README.md</code>의 特性(tèxìng)란에 자주 등장하는 <strong>开箱即用(kāixiāng jíyòng)</strong>의 뜻은?",
+    "choices": [
+      "상자를 닫고 모든 실행 과정을 즉시 중단한다",
+      "복잡한 설정 없이 바로 쓸 수 있다(Out of the box)",
+      "반드시 상업용 유료 라이선스를 먼저 구매해야 한다",
+      "오직 구버전 운영체제 환경에서만 단독으로 실행된다"
+    ],
+    "answer": 1,
+    "okMsg": "开箱即用(상자를 열자마자 바로 사용)은 영어 Out of the box에 해당하는 대표 표현입니다!",
+    "explanationHtml": "중국어 개발자 문서에서 설치·사용이 간편함을 강조할 때 가장 많이 쓰는 4자 표현입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "README 하단의 <strong>开源协议(kāiyuán xiéyì)</strong> 섹션이 다루는 내용은?",
+    "choices": [
+      "프로젝트 설치 명령어와 실행 스크립트 목록",
+      "서버 포트 번호와 환경 변수 기본 설정 방법",
+      "실행 중 발생하는 주요 에러와 대응 방법 목록",
+      "오픈소스 라이선스(MIT, Apache 등)"
+    ],
+    "answer": 3,
+    "okMsg": "开源协议(kāiyuán xiéyì)는 오픈소스 라이선스(License) 섹션입니다!",
+    "explanationHtml": "<code>协议(xiéyì)</code>는 네트워크 프로토콜뿐 아니라 라이선스·협정이라는 뜻으로도 쓰입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "중국어 <code>README.md</code> 맨 첫머리에 나오는 <strong>‘간단한 소개(Overview)’</strong> 섹션 제목은?",
+    "choices": [
+      "简介(jiǎnjiè)",
+      "配置(pèizhì)",
+      "依赖(yīlài)",
+      "调试(tiáoshì)"
+    ],
+    "answer": 0,
+    "okMsg": "简介(jiǎnjiè)는 프로젝트의 개요·소개를 담는 Overview 섹션입니다!",
+    "explanationHtml": "<code>项目简介(xiàngmù jiǎnjiè)</code> = 프로젝트 소개."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "README에서 프로젝트의 <strong>‘특징(Features)’</strong>과 <strong>‘기능(Functions)’</strong>을 소개하는 섹션 제목 쌍은?",
+    "choices": [
+      "安装(ānzhuāng) — 运行(yùnxíng)",
+      "特性(tèxìng) — 功能(gōngnéng)",
+      "仓库(cāngkù) — 克隆(kèlóng)",
+      "默认(mòrèn) — 端口(duānkǒu)"
+    ],
+    "answer": 1,
+    "okMsg": "特性(tèxìng)은 특징, 功能(gōngnéng)은 기능으로 Features 섹션 제목에 쓰입니다!",
+    "explanationHtml": "<code>主要特性(주요 특징)</code>, <code>核心功能(핵심 기능)</code>처럼 자주 쓰입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "실행에 필요한 OS나 언어 버전을 명시하는 <strong>‘환경 요구사항(Requirements)’</strong>의 중국어 표현은?",
+    "choices": [
+      "开源协议(kāiyuán xiéyì)",
+      "快速开始(kuàisù kāishǐ)",
+      "环境要求(huánjìng yāoqiú)",
+      "注意事项(zhùyì shìxiàng)"
+    ],
+    "answer": 2,
+    "okMsg": "环境(환경) + 要求(요구사항) = 环境要求(huánjìng yāoqiú)입니다!",
+    "explanationHtml": "보통 Python 버전, Node.js 버전, 지원 OS 등을 이 섹션에 적습니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "GitHub 문서에서 <strong>‘설치(Installation)’</strong>와 <strong>‘실행(Run)’</strong>을 순서대로 짝지은 것은?",
+    "choices": [
+      "调试(tiáoshì) — 配置(pèizhì)",
+      "克隆(kèlóng) — 依赖(yīlài)",
+      "修改(xiūgǎi) — 开启(kāiqǐ)",
+      "安装(ānzhuāng) — 运行(yùnxíng)"
+    ],
+    "answer": 3,
+    "okMsg": "安装(ānzhuāng)은 설치, 运行(yùnxíng)은 실행입니다!",
+    "explanationHtml": "<code>安装依赖(의존성 설치)</code>, <code>运行项目(프로젝트 실행)</code>."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "README 목차 중 영어 <strong>‘Quick Start(빠른 시작)’</strong>에 해당하는 중국어 표현은?",
+    "choices": [
+      "快速开始(kuàisù kāishǐ)",
+      "生产环境(shēngchǎn huánjìng)",
+      "配置文件(pèizhì wénjiàn)",
+      "开箱即用(kāixiāng jíyòng)"
+    ],
+    "answer": 0,
+    "okMsg": "快速(빠른) + 开始(시작) = 快速开始(kuàisù kāishǐ, Quick Start)입니다!",
+    "explanationHtml": "설치부터 첫 실행까지의 최소 명령어를 정리해 둔 섹션입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "README에서 개발자가 꼭 읽어야 할 <strong>‘주의사항(Notes / Caveats)’</strong> 섹션 제목은?",
+    "choices": [
+      "环境要求(huánjìng yāoqiú)",
+      "注意事项(zhùyì shìxiàng)",
+      "开源协议(kāiyuán xiéyì)",
+      "项目简介(xiàngmù jiǎnjiè)"
+    ],
+    "answer": 1,
+    "okMsg": "注意事项(zhùyì shìxiàng)은 주의사항(Notes/Warnings) 섹션입니다!",
+    "explanationHtml": "보안 경고나 운영 환경 제약 사항이 주로 이 섹션에 적힙니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "<code>config.yml</code> 같은 <strong>‘설정 파일(Config File)’</strong>을 뜻하는 중국어 표현은?",
+    "choices": [
+      "开源协议(kāiyuán xiéyì)",
+      "默认端口(mòrèn duānkǒu)",
+      "配置文件(pèizhì wénjiàn)",
+      "安装依赖(ānzhuāng yīlài)"
+    ],
+    "answer": 2,
+    "okMsg": "配置(설정) + 文件(파일) = 配置文件(pèizhì wénjiàn)입니다!",
+    "explanationHtml": "<code>修改配置文件(xiūgǎi pèizhì wénjiàn)</code> = 설정 파일을 수정하다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "코드 오류를 추적해 고치는 <strong>‘디버깅(Debug)’</strong>을 뜻하는 중국어 단어는?",
+    "choices": [
+      "克隆(kèlóng)",
+      "运行(yùnxíng)",
+      "默认(mòrèn)",
+      "调试(tiáoshì)"
+    ],
+    "answer": 3,
+    "okMsg": "调试(tiáoshì)는 디버깅(Debug)을 뜻합니다!",
+    "explanationHtml": "<code>调试模式(tiáoshì móshì)</code> = 디버그 모드."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "실제 사용자에게 서비스가 제공되는 <strong>‘프로덕션(운영) 환경’</strong>의 중국어 표현은?",
+    "choices": [
+      "生产环境(shēngchǎn huánjìng)",
+      "环境要求(huánjìng yāoqiú)",
+      "快速开始(kuàisù kāishǐ)",
+      "注意事项(zhùyì shìxiàng)"
+    ],
+    "answer": 0,
+    "okMsg": "生产环境(shēngchǎn huánjìng)은 Production Environment(운영 환경)입니다!",
+    "explanationHtml": "<code>开发环境(개발)</code>, <code>测试环境(테스트)</code>, <code>生产环境(운영)</code> 3종을 함께 외우세요."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "README 첫 문장에 자주 쓰이는 <strong>本项目(běn xiàngmù) 用于(yòngyú)…</strong>의 뜻은?",
+    "choices": [
+      "이 프로젝트는 이미 중단되어…",
+      "이 프로젝트는 ~하는 데 사용된다",
+      "이 프로젝트는 오직 유료로만 판매된다",
+      "이 프로젝트는 저장소를 삭제하기 위해 쓰인다"
+    ],
+    "answer": 1,
+    "okMsg": "本项目(이 프로젝트) + 用于(~하는 데 사용되다)는 README 소개문의 대표 구문입니다!",
+    "explanationHtml": "<code>用于(yòngyú)</code>는 문어체로 ‘~에 쓰이다, ~용도이다’라는 뜻입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "다음 중국어 <code>README.md</code> 용어와 영어 대응어가 <strong>잘못 짝지어진 것</strong>은?",
+    "choices": [
+      "快速开始 — Quick Start",
+      "注意事项 — Notes / Warnings",
+      "生产环境 — Debug Mode",
+      "调试 — Debug"
+    ],
+    "answer": 2,
+    "okMsg": "生产环境(shēngchǎn huánjìng)은 Production Environment(운영 환경)이며, Debug Mode는 调试模式입니다!",
+    "explanationHtml": "<code>开发环境(개발 환경)</code>, <code>测试环境(테스트 환경)</code>, <code>生产环境(운영 환경)</code> 세 가지를 묶어 외우세요."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "문장 <code>克隆仓库后，请先安装依赖，再修改配置文件。</code>의 올바른 작업 순서는?",
+    "choices": [
+      "설정 파일 수정 → 의존성 설치 → 저장소 클론",
+      "저장소 클론 → 의존성 설치 → 설정 파일 수정",
+      "의존성 설치 → 저장소 클론 → 설정 파일 수정",
+      "저장소 클론 → 설정 파일 수정 → 의존성 설치"
+    ],
+    "answer": 1,
+    "okMsg": "克隆仓库后(저장소 클론 후) → 先安装依赖(먼저 의존성 설치) → 再修改配置文件(그다음 설정 파일 수정)입니다!",
+    "explanationHtml": "<code>先…再…(xiān…zài…)</code>는 ‘먼저 ~하고 그다음에 ~하다’라는 순서를 나타냅니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "문장 <code>默认端口为9000，仅支持Linux系统。</code>의 올바른 해석은?",
+    "choices": [
+      "기본 포트는 9000이며 리눅스만 지원한다",
+      "최대 포트는 9000이며 리눅스 운영체제에서는 실행할 수 없다",
+      "기본 포트는 9000이 아니며 모든 주요 운영체제를 지원한다",
+      "디버그 포트는 9000이며 리눅스 패키지 의존성이 전혀 필요 없다"
+    ],
+    "answer": 0,
+    "okMsg": "默认端口为9000(기본 포트는 9000) + 仅支持Linux系统(오직 리눅스만 지원)입니다!",
+    "explanationHtml": "문어체 <code>为(wéi)</code>는 <code>是(~이다)</code>, <code>仅(jǐn)</code>은 <code>只(오직 ~만)</code>와 같습니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "README 환경 요구사항에 <code>支持Python 3.10及以上版本</code>이라고 적혀 있을 때의 뜻은?",
+    "choices": [
+      "Python 3.10 미만 버전만 지원한다",
+      "Python 3.10 단독 버전만 실행 가능하다",
+      "Python 3.10 이상 버전을 지원한다",
+      "Python 설치 없이 단독 실행을 지원한다"
+    ],
+    "answer": 2,
+    "okMsg": "及以上(jí yǐshàng)은 ‘~및 그 이상’이므로 Python 3.10 이상 버전을 지원한다는 뜻입니다!",
+    "explanationHtml": "<code>版本(bǎnběn)</code>=버전, <code>及以上(jí yǐshàng)</code>=이상."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "문장 <code>默认端口为8080，生产环境请勿开启调试模式。</code>에서 <code>请勿</code>의 쓰임에 맞는 해석은?",
+    "choices": [
+      "운영 환경에서는 디버그 모드를 반드시 기본값으로 켜 두세요",
+      "운영 환경에서는 디버그 모드를 먼저 설치한 뒤 재시작하세요",
+      "운영 환경에서는 포트 8080을 닫고 디버그 모드로 전환하세요",
+      "운영 환경에서는 디버그 모드를 켜지 마세요"
+    ],
+    "answer": 3,
+    "okMsg": "请勿(qǐngwù)는 문어체 금지 표현으로 ‘~하지 마세요’라는 뜻입니다!",
+    "explanationHtml": "<code>请勿开启调试模式(qǐngwù kāiqǐ tiáoshì móshì)</code> = 디버그 모드를 켜지 마세요."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "다음 중 <code>README.md</code>의 <strong>快速开始</strong> 섹션에 가장 어울리는 내용 묶음은?",
+    "choices": [
+      "克隆仓库 → 安装依赖 → 运行项目",
+      "开源协议 → 贡献指南 → 联系方式",
+      "事故复盘 → 历史版本 → 致谢名单",
+      "环境要求 → 硬件采购 → 费用清单"
+    ],
+    "answer": 0,
+    "okMsg": "快速开始(Quick Start)에는 보통 저장소 클론 → 의존성 설치 → 실행 순서가 들어갑니다!",
+    "explanationHtml": "<code>克隆仓库(kèlóng cāngkù)</code> → <code>安装依赖(ānzhuāng yīlài)</code> → <code>运行项目(yùnxíng xiàngmù)</code>."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "다음 중국어 구절 중 <strong>‘별도 설정 없이 바로 쓸 수 있다’</strong>는 장점을 설명하는 표현은?",
+    "choices": [
+      "严禁开启",
+      "开箱即用",
+      "仅供调试",
+      "修改配置"
+    ],
+    "answer": 1,
+    "okMsg": "开箱即用(kāixiāng jíyòng)은 Out of the box, 즉 바로 쓸 수 있다는 뜻입니다!",
+    "explanationHtml": "중국어 오픈소스 README의 <code>特性(특징)</code>란에서 가장 자주 보이는 홍보 표현입니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "문장 <code>如果在配置文件中把debug设为true，日志会输出详细信息。</code>의 올바른 해석은?",
+    "choices": [
+      "설정 파일에서 debug를 지우면 모든 로그 출력이 완전히 중단된다",
+      "설정 파일에서 debug를 false로 바꾸면 상세 로그가 저장소에 커밋된다",
+      "설정 파일에서 debug를 true로 설정하면 로그에 상세 정보가 출력된다",
+      "설정 파일에서 debug를 true로 두면 기본 포트가 자동으로 변경된다"
+    ],
+    "answer": 2,
+    "okMsg": "把debug设为true(debug를 true로 설정하다) + 输出详细信息(상세 정보를 출력하다)입니다!",
+    "explanationHtml": "<code>设为(shè wéi)</code>=~로 설정하다, <code>输出(shūchū)</code>=출력하다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "다음 중 중국어 README에서 <strong><code>开发环境 / 测试环境 / 生产环境</code></strong>이 순서대로 뜻하는 것은?",
+    "choices": [
+      "운영 환경 / 개발 환경 / 테스트 환경",
+      "테스트 환경 / 운영 환경 / 개발 환경",
+      "로컬 환경 / 클라우드 환경 / 디버그 환경",
+      "개발 환경 / 테스트 환경 / 운영 환경"
+    ],
+    "answer": 3,
+    "okMsg": "开发(개발) / 测试(테스트) / 生产(운영·프로덕션) 환경 3단계입니다!",
+    "explanationHtml": "<code>开发环境(kāifā huánjìng)</code>, <code>测试环境(cèshì huánjìng)</code>, <code>生产环境(shēngchǎn huánjìng)</code>."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "주의사항 <code>该选项仅供调试使用，生产环境严禁开启。</code>에서 개발자가 반드시 지켜야 할 사항은?",
+    "choices": [
+      "디버깅 시 이 옵션을 끄고 실제 운영 환경에서만 단독으로 켜야 한다",
+      "이 옵션은 디버깅 전용이므로 운영 환경에서는 켜지 말아야 한다",
+      "이 옵션은 기본값이 켜짐이므로 의존성 설치 전에 반드시 삭제해야 한다",
+      "이 옵션은 오픈소스 라이선스 동의 후 운영 환경에 일괄 배포해야 한다"
+    ],
+    "answer": 1,
+    "okMsg": "仅供调试使用(오직 디버깅용) + 生产环境严禁开启(운영 환경에서는 켜는 것을 엄격히 금지)입니다!",
+    "explanationHtml": "<code>严禁(yánjìn)</code>=엄격히 금지하다, <code>开启(kāiqǐ)</code>=켜다/활성화하다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "다음 중국어 README 안내문 중 <strong>세부 내용이 올바르게 해석된 것</strong>은?<br><blockquote><code>本项目采用MIT开源协议，开箱即用，但运行前必须把config.yml里的默认密钥替换掉。</code></blockquote>",
+    "choices": [
+      "MIT 라이선스이며 바로 쓸 수 있지만, 실행 전 config.yml의 기본 키를 교체해야 한다",
+      "유료 상용 라이선스를 채택했으며, 실행 후 config.yml의 기본 키를 자동으로 삭제한다",
+      "MIT 라이선스를 폐기했고, config.yml 없이도 기본 키만으로 운영 환경에 배포할 수 있다",
+      "실행 전에 config.yml 파일 자체를 삭제하고 모든 파이썬 의존성을 새로 재설치해야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "采用MIT开源协议(MIT 라이선스 채택) + 开箱即用(바로 사용 가능) + 把默认密钥替换掉(기본 키 교체)입니다!",
+    "explanationHtml": "<code>采用(cǎiyòng)</code>=채택하다, <code>替换掉(tìhuàn diào)</code>=교체해 버리다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "다음 네 문장 중 <code>README.md</code> 실무 문맥으로 <strong>자연스럽고 정확한 것만</strong> 고른 것은?<br><blockquote>ㄱ. 本项目用于实时监控前线节点的端口状态。<br>ㄴ. 克隆仓库后，请先安装依赖，再修改默认配置。<br>ㄷ. 生产环境请勿开启调试模式，以免泄露敏感信息。<br>ㄹ. 因为开源协议超时了，所以需要把特性克隆到简介里。</blockquote>",
+    "choices": [
+      "ㄱ, ㄴ, ㄹ",
+      "ㄴ, ㄷ, ㄹ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ, ㄹ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(프로젝트 용도), ㄴ(클론→의존성→설정), ㄷ(운영 환경 디버그 금지)이 정확하며 ㄹ은 비논리적입니다!",
+    "explanationHtml": "<code>以免(yǐmiǎn)</code>=~하지 않도록, <code>泄露(xièlòu)</code>=유출하다, <code>敏感信息(mǐngǎn xìnxī)</code>=민감 정보."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "README의 <code>配置说明</code>에 <code>如未指定端口，系统将默认监听9000端口；若与现有服务冲突，请在配置文件中修改后重启。</code>라고 적혀 있다. 정확한 해석은?",
+    "choices": [
+      "포트를 지정하지 않으면 실행이 거부되므로 반드시 9000 이외의 포트를 입력해야 한다",
+      "기존 서비스와 충돌할 경우 시스템이 자동으로 9000 포트를 종료하고 서비스를 덮어쓴다",
+      "포트를 지정해도 항상 9000 포트만 사용하며 설정 파일 수정 후에는 재시작이 불필요하다",
+      "포트를 미지정하면 기본으로 9000 포트를 쓰고, 충돌 시 설정 파일 수정 후 재시작한다"
+    ],
+    "answer": 3,
+    "okMsg": "如未指定(미지정 시) + 默认监听9000端口(기본 9000 포트 리스닝) + 冲突时修改后重启(충돌 시 수정 후 재시작)입니다!",
+    "explanationHtml": "<code>如未(rú wèi)</code>=만약 ~하지 않으면, <code>监听(jiāntīng)</code>=리스닝(Listen), <code>若(ruò)</code>=만약."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "오픈소스 README의 <code>注意事项</code>에 <code>当前版本仅支持Linux和macOS，Windows用户建议通过Docker镜像运行，切勿直接修改核心依赖版本。</code>라고 적혀 있다. 사실과 일치하는 것은?",
+    "choices": [
+      "Windows 사용자는 Docker 이미지 실행이 권장되며, 핵심 의존성 버전을 직접 바꾸면 안 된다",
+      "현재 버전은 Windows만 공식 지원하므로 Linux 사용자는 반드시 Docker 이미지를 써야 한다",
+      "macOS 사용자는 실행 전에 핵심 의존성 버전을 최신으로 직접 수정해야 정상 구동된다",
+      "Docker 이미지로 실행할 경우에는 오픈소스 라이선스 없이도 핵심 의존성을 삭제할 수 있다"
+    ],
+    "answer": 0,
+    "okMsg": "仅支持Linux和macOS + Windows用户建议通过Docker镜像运行 + 切勿直接修改核心依赖版本이 정확히 일치합니다!",
+    "explanationHtml": "<code>当前版本(dāngqián bǎnběn)</code>=현재 버전, <code>切勿(qièwù)</code>=절대 ~하지 마라."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "README의 <code>简介</code>에 <code>本项目基于开源框架开发，支持高并发异步调用，开箱即用，适用于轻量级生产环境部署。</code>라고 소개되어 있다. 이 프로젝트의 특징으로 <strong>틀린 것</strong>은?",
+    "choices": [
+      "오픈소스 프레임워크를 기반으로 개발되었다",
+      "고동시성 비동기 호출을 지원하며 별도 복잡한 설정 없이 바로 쓸 수 있다",
+      "오직 로컬 디버깅 전용이므로 경량 운영 환경 배포에는 쓸 수 없다",
+      "경량 운영 환경에 배포해 사용하기에 적합하다"
+    ],
+    "answer": 2,
+    "okMsg": "适用于轻量级生产环境部署(경량 운영 환경 배포에 적합하다)이므로 ‘운영 환경에 쓸 수 없다’가 틀린 설명입니다!",
+    "explanationHtml": "<code>基于(jīyú)</code>=~에 기반하여, <code>适用于(shìyòngyú)</code>=~에 적합하다, <code>轻量级(qīngliàngjí)</code>=경량급."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

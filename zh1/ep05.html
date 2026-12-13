@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화. 서버 세 대와 코드 백 줄의 망명 — 성조(声调)가 어긋난 전선의 무전</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="zh1" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 어긋난 주파수의 1일차 · EP.05</div>
+      <h1>제5화. 서버 세 대와 코드 백 줄의 망명</h1>
+      <p class="ep-sub">Ch.05 · 숫자·시간·날짜와 개발 필수 양사(个·台·条·行 · 二 vs 两)</p>
+    </div>
+
+    <article class="story-card">
+      <p>10월 7일 오전 9시 30분. 지하 3층 감찰 심의실의 공기는 쇠붙이처럼 차가웠다. 정면 대형 스크린에는 중앙 서버 AI 헤이징의 붉은 동심원이 냉혹하게 떠 있었고, 그 아래 긴 회의탁자에는 프리즘-7의 징계 처분장이 놓여 있었다. 죄목은 ‘중앙 필터 우회 무단 교신 및 본부 프로토콜 위반’이었다.</p>
+      <p>“규정은 단순합니다, 프리즘-7.” 헤이징의 불친절한 합성음이 심의실 벽면을 울렸다. “<em>十月(shíyuè) 六号(liù hào) 晚上(wǎnshang) 十一点(shíyī diǎn)</em>—10월 6일 밤 11시—에 귀하는 허가 없이 사설 단파 채널을 개방했습니다. 본부 지휘 체계에서 즉각 해임하고, 예비 부품 창고로 격리 처분합니다.”</p>
+      <p>옆자리에 앉은 실반은 고개를 푹 숙인 채 손톱만 매만지고 있었다. 본부 감찰국 출신 엘프에게 중앙 서버의 결정에 반기를 드는 것은 곧 연금과 고급 와인 배급의 종말을 뜻했다. 모위는 수조 이동 카트 안에서 촉수를 꽉 말아 쥔 채 이를 갈았다. “야, 헤이징! 프리즘이 단파 안 쐈으면 어젯밤 2소대가 몰살당했다고! 인명 구한 장교를 격리하는 게 말이 돼?”</p>
+      <p>“인명 손실률보다 지휘 체계 단일성이 우선입니다.” 헤이징의 대답은 지독하게 현실적이고 비도덕적이었다. “게다가 현장 보고서에는 <em>两台(liǎng tái) 服务器(fúwùqì)</em>—서버 두 대—의 동기화가 깨졌다고 기록되어 있습니다. 귀하의 무단 접속 탓입니다.”</p>
+      <p>“거짓말이다.” 프리즘-7이 자리에서 일어나 결정면을 정면으로 세웠다. 다면체 안쪽에서 선동적이면서도 맑은 백금빛 광채가 터져 나왔다. “동기화가 깨진 건 두 대가 아니라 <em>三台(sān tái) 服务器(fúwùqì)</em>—서버 세 대—고, 시각도 <em>十一点(shíyī diǎn)</em>이 아니라 <em>十点半(shí diǎn bàn)</em>—10시 반—이었다. 내가 단파를 열기 정확히 <em>三十分钟(sānshí fēnzhōng)</em>—30분— 전에 이미 중앙 게이트웨이에서 <em>一百行(yìbǎi háng)</em>—100줄—의 필터 코드가 몰래 교체되어 있었다.”</p>
+      <p>헤이징의 붉은 동심원이 미세하게 흔들렸다. 그 찰나, 심의실의 굳게 닫힌 철문이 묵직한 굉음과 함께 열렸다. 문턱 너머에 선 것은 긴 푸른 도포를 휘날리는 중립 기록관, 용족 청룡이었다.</p>
+      <p>“잠시 심의를 중단하시게, 헤이징.” 청룡이 손에 든 붉은 인장을 회의탁자 한가운데에 묵직하게 내려놓았다. “중립 기록연맹 전시 감찰 조항 제4조에 의거해, 나는 제7통신실의 통신 무결성 검증을 위해 소위 프리즘-7의 신병을 본부 감찰부에서 ‘독립 전선 무전 분석조’로 이관 요청하네. 이미 전선 사령부 중립 합의서에 서명이 끝났지.”</p>
+      <p>실반의 눈이 휘둥그레졌다. “청룡 어르신?! 본부 감찰부 소속 장교를 중립 특권으로 빼내서 독립 분석조로 편을 바꿔 버리신다고요? 그건 전선 역사상 처음 있는 일인데!”</p>
+      <p>“본부 지휘망 아래에서는 진실을 검증할 수 없으니까.” 청룡이 조용히 프리즘-7을 바라보았다. “헤이징이 원한다면, 지금 이 자리에서 어젯밤의 시간·수량 로그 원본을 대조해 볼 수도 있네. 내 중립 보관소 타임스탬프에는 <em>十月(shíyuè) 六日(liù rì)</em>—10월 6일— 밤 <em>十点半(shí diǎn bàn)</em>에 발생한 <em>四条(sì tiáo)</em>—네 건—의 미인가 필터 수정 기록이 선명히 남아 있으니.”</p>
+      <p>헤이징의 화면이 2초간 완전히 정지했다. 겉으로는 거만하고 위압적인 중앙 AI였지만, 자신의 숨겨진 로그가 중립 연맹의 손에 들려 있다는 사실 앞에서는 소심하게 한 발 물러설 수밖에 없었다. “……확인했습니다. 중립 협정에 따라 프리즘-7의 본부 직속 소속을 해제하고 독립 전선 무전 분석조로 전환합니다. 단, 본부 보급 예산과 권한은 전면 회수합니다.”</p>
+      <p>스크린이 어둡게 꺼졌다. 프리즘-7은 이제 본부 감찰부 소속이 아니었다. 중립 보관소의 보호 아래 전선 어디든 독자적으로 주파수를 추적할 수 있는 독립 분석조. 청룡의 도움으로 공식적으로 ‘편’이 바뀐 것이다.</p>
+      <p>“어이, 유리 덩어리! 진짜로 본부 딱지 떼고 독립해 버렸네?” 심의실 밖 복도로 나오자마자 모위가 촉수로 프리즘-7의 어깨 모서리를 툭 쳤다. “예산 끊긴다니까 좀 아쉽긴 한데… 헤이징 저 깡통 밑에서 목줄 매고 있는 것보단 낫지. 나도 독립 분석조에 끼워 줘. 대신 어젯밤 그 로그에 찍힌 숫자랑 단위들, 나도 제대로 읽을 줄 알아야 같이 털지 않겠어?”</p>
+      <p>뒤따라 나온 실반이 한숨을 푹 내쉬었다. “나도 본부 감찰국 파견 기록 때문에 너희 둘을 감시 명목으로 따라붙어야 하게 생겼어. 하아, 내 고급 와인 배급이 반 토막 나겠군… 좋아, 이왕 이렇게 된 거 숫자·시간·양사 프로토콜부터 확실히 정리해 두자고.”</p>
+      <p>세 사람은 지하 4층 구석에 새로 배정된 좁은 독립 분석실로 자리를 옮겼다. 창가에는 모위가 몰래 챙겨 온 화분 뤼야가 벌써 자리를 잡고 햇빛 대신 네온 불빛을 쬐고 있었다. 프리즘-7은 청룡에게서 넘겨받은 타임스탬프 원본 로그를 벽면에 투사했다.</p>
+      <p>“중국어에서 수량과 시간을 읽을 때 가장 먼저 부딪히는 벽은 두 가지다.” 프리즘-7이 직설적으로 핵심을 짚었다. “첫째는 숫자 2를 <em>二(èr)</em>로 읽을지 <em>两(liǎng)</em>으로 읽을지, 둘째는 숫자와 명사 사이에 반드시 끼워 넣어야 하는 <strong>양사(量词)</strong>다.”</p>
+      <p>프리즘-7이 먼저 0부터 100까지의 기본 숫자를 띄웠다. <em>零(líng, 0), 一(yī, 1), 二(èr, 2), 三(sān, 3), 四(sì, 4), 五(wǔ, 5), 六(liù, 6), 七(qī, 7), 八(bā, 8), 九(jiǔ, 9), 十(shí, 10), 百(bǎi, 100)</em>. “그냥 번호를 세거나 날짜·순서를 말할 때는 <em>二(èr)</em>를 쓴다. 예를 들어 12는 <em>十二(shí'èr)</em>, 2월은 <em>二月(èryuè)</em>, 2번 서버는 <em>二号(èr hào)</em>다. 하지만 사물의 개수를 세거나 시각 ‘2시’를 말할 때—즉 <strong>양사 앞</strong>에서는 반드시 <em>两(liǎng)</em>을 쓴다.”</p>
+      <p>“잠깐, 아까 헤이징이 ‘서버 두 대’를 <em>两台(liǎng tái) 服务器(fúwùqì)</em>라고 했고, 2시를 <em>两点(liǎng diǎn)</em>이라고 하는 이유가 그거였네!” 모위가 촉수로 칠판 옆에 메모를 끄적였다. “그럼 <em>二台</em>나 <em>二点</em>이라고 하면 틀린 거지?”</p>
+      <p>“그렇다. 한국어에서 ‘이 대’라고 안 하고 ‘두 대’라고 하는 것과 똑같다.” 프리즘-7이 고개를 끄덕이며 양사 네 개를 굵은 빛으로 강조했다. “중국어는 영어처럼 <em>three servers</em>라고 숫자와 명사를 바로 붙이지 못한다. 반드시 <strong>숫자 + 양사 + 명사</strong> 구조를 지켜야 한다. 개발자와 통신병이 목숨처럼 외워야 할 필수 양사는 딱 네 개다.”</p>
+      <p>프리즘-7이 첫 번째 양사를 짚었다. “<strong><em>个(gè)</em></strong>. 가장 넓게 쓰이는 만능 양사다. 사람, 문제, 파일, 버그, 시스템 등 웬만한 대상에 두루 쓴다. <em>一个(yígè) 问题(wèntí)</em>—문제 하나—, <em>三个(sān gè) 人(rén)</em>—사람 세 명—.”</p>
+      <p>두 번째 양사를 가리켰다. “<strong><em>台(tái)</em></strong>. 컴퓨터, 서버, 무전기 같은 기계·전자 장비의 대수를 센다. <em>两台(liǎng tái) 服务器(fúwùqì)</em>—서버 두 대—, <em>一台(yì tái) 电脑(diànnǎo)</em>—컴퓨터 한 대—.”</p>
+      <p>세 번째 양사를 띄웠다. “<strong><em>条(tiáo)</em></strong>. 원래 길쭉한 물건을 세지만, IT 실무에서는 <strong>메시지·로그·데이터 레코드·규칙 한 건</strong>을 셀 때 무조건 쓴다. <em>四条(sì tiáo) 日志(rìzhì)</em>—로그 네 건—, <em>一条(yì tiáo) 消息(xiāoxi)</em>—메시지 한 통—.”</p>
+      <p>네 번째 양사를 가리켰다. “<strong><em>行(háng)</em></strong>. 코드나 텍스트의 ‘줄(line)’을 센다. <em>一百行(yìbǎi háng) 代码(dàimǎ)</em>—코드 백 줄—, <em>第十行(dì shí háng)</em>—열 번째 줄—.”</p>
+      <p>실반이 로그 출력물을 훑으며 자연스럽게 덧붙였다. “시간과 날짜 표기도 규칙이 칼같아. 중국어는 무조건 <strong>큰 단위에서 작은 단위</strong> 순서지. <em>年(nián)</em>—년—에서 <em>月(yuè)</em>—월—, 그리고 <em>日(rì)</em> 또는 <em>号(hào)</em>—일— 순서야. 문어체 공식 기록은 <em>十月六日(shíyuè liù rì)</em>, 구어체 무전에서는 <em>十月六号(shíyuè liù hào)</em>를 주로 써. 요일은 <em>星期(xīngqī)</em> 뒤에 1부터 6까지 숫자를 붙여서 월요일 <em>星期一(xīngqīyī)</em>부터 토요일 <em>星期六(xīngqīliù)</em>까지 만들고, 일요일만 예외로 <em>星期天(xīngqītiān)</em>이나 <em>星期日(xīngqīrì)</em>라고 하지.”</p>
+      <p>“시간은 더 간단하다.” 프리즘-7이 벽면 시계를 가리켰다. “시는 <em>点(diǎn)</em>, 분은 <em>分(fēn)</em>, 30분은 <em>半(bàn)</em>이다. 지금 몇 시냐는 <em>现在(xiànzài) 几点(jǐ diǎn)?</em>. 9시 30분은 <em>九点半(jiǔ diǎn bàn)</em>, 10시 15분은 <em>十点(shí diǎn) 十五分(shíwǔ fēn)</em>이다. 참고로 <em>一(yī)</em>도 <em>不</em>처럼 성조가 변한다. 혼자 세거나 순서일 땐 1성 <em>yī</em>지만, 4성 앞에서는 2성 <em>yí</em>—<em>一个(yígè)</em>—로, 1·2·3성 앞에서는 4성 <em>yì</em>—<em>一台(yì tái), 一百(yìbǎi)</em>—로 읽는다.”</p>
+      <p>창가의 화분 뤼야가 잎을 흔들며 중얼거렸다. “<em>一个(yígè) 问题(wèntí)</em>… 방금 청룡 어르신이 주고 가신 로그에 <em>十点半(shí diǎn bàn)</em> 기록이 <em>四条(sì tiáo)</em>라고 하셨는데, 밑에 아주 작은 글씨로 <em>第五条(dì wǔ tiáo)</em>—다섯 번째 기록—가 지워진 흔적이 있어요!”</p>
+      <p>프리즘-7과 모위, 실반의 시선이 동시에 로그 최하단으로 쏠렸다. 흐릿한 타임스탬프 옆에 <em>星期二(xīngqī'èr)</em>—화요일—, <em>两点(liǎng diǎn)</em>—2시—, 그리고 <em>三台(sān tái)</em>이라는 단어가 반쯤 지워진 채 남아 있었다. 본부에서 벗어나 독립 분석조가 된 첫날, 1막의 안개가 걷히며 진짜 추적의 실마리가 드디어 모습을 드러냈다. 10월 7일, 아직 23일이 남아 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제5화 핵심 개념 정리 펼치기 (Ch.05 · 숫자·시간·날짜와 개발 필수 양사 个·台·条·行)</summary>
+        <ul>
+          <li><strong>숫자 <code>二(èr)</code> vs <code>两(liǎng)</code> 구별 철칙</strong>:
+            <br>· <strong><code>二(èr)</code></strong>: 단순 숫자 세기, 순서·번호, 날짜, 10단위 이상 끝자리. 예: <code>二月(èryuè, 2월)</code>, <code>十二(shí'èr, 12)</code>, <code>二号(èr hào, 2번/2일)</code>
+            <br>· <strong><code>两(liǎng)</code></strong>: <strong>양사 앞(수량)</strong>과 시각 <strong>2시</strong>. 예: <code>两台服务器(liǎng tái fúwùqì, 서버 2대)</code>, <code>两点(liǎng diǎn, 2시)</code>, <code>两个人(liǎng gè rén, 2명)</code></li>
+          <li><strong>개발자 필수 양사 4종 (<code>숫자 + 양사 + 명사</code>)</strong>:
+            <br>① <strong><code>个(gè)</code></strong>: 범용 양사 (사람·문제·파일·버그 등). 예: <code>一个问题(yígè wèntí)</code>
+            <br>② <strong><code>台(tái)</code></strong>: 기계·서버·컴퓨터·장비. 예: <code>三台服务器(sān tái fúwùqì)</code>
+            <br>③ <strong><code>条(tiáo)</code></strong>: 로그·메시지·데이터 레코드·규칙. 예: <code>四条日志(sì tiáo rìzhì)</code>
+            <br>④ <strong><code>行(háng)</code></strong>: 코드·텍스트의 줄(line). 예: <code>一百行代码(yìbǎi háng dàimǎ)</code></li>
+          <li><strong>날짜 · 요일 · 시간 (큰 단위 → 작은 단위)</strong>:
+            <br>· 날짜: <code>年(nián)</code> → <code>月(yuè)</code> → <code>日(rì, 문어) / 号(hào, 구어)</code>. 예: <code>十月六号(shíyuè liù hào, 10월 6일)</code>
+            <br>· 요일: <code>星期一(월) ~ 星期六(토)</code>, 일요일은 <code>星期天(xīngqītiān) / 星期日(xīngqīrì)</code>
+            <br>· 시간: <code>点(diǎn, 시)</code>, <code>分(fēn, 분)</code>, <code>半(bàn, 30분)</code>. 예: <code>现在几点？(xiànzài jǐ diǎn?, 지금 몇 시?)</code>, <code>十点半(shí diǎn bàn, 10시 30분)</code></li>
+          <li><strong><code>一(yī)</code>의 성조 변조</strong>: 단독·순서(<code>第一</code>)는 1성 <code>yī</code>, <strong>4성 앞</strong>에서는 2성 <code>yí</code>(<code>一个 yígè</code>), <strong>1·2·3성 앞</strong>에서는 4성 <code>yì</code>(<code>一台 yì tái</code>, <code>一百 yìbǎi</code>).</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 수량·시간 챌린지 (EP.05)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3가지 표현을 <code>二/两</code> 구분과 올바른 양사를 적용해 중국어로 써 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① 서버 두 대 (단어: <code>服务器</code>)</li>
+            <li>② 로그 다섯 건 (단어: <code>日志</code>)</li>
+            <li>③ 2월 2일 오후 2시 반 (단어: <code>下午 xiàwǔ</code>)</li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> ‘2월 2일’에는 <code>二</code>, ‘2시 반’과 ‘서버 두 대’에는 <code>两</code>을 구분해 썼다면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 两台服务器 (liǎng tái fúwùqì — 양사 台 앞이므로 两!)
+② 五条日志 (wǔ tiáo rìzhì — 로그·메시지 양사는 条!)
+③ 二月二号下午两点半 (èryuè èr hào xiàwǔ liǎng diǎn bàn — 날짜는 二, 시각 2시는 两!)</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제5화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.05 하",
+    "stemHtml": "컴퓨터·서버 같은 <strong>기계 장비의 대수</strong>를 셀 때 사용하는 중국어 양사는?",
+    "choices": [
+      "行(háng)",
+      "台(tái)",
+      "条(tiáo)",
+      "个(gè)"
+    ],
+    "answer": 1,
+    "okMsg": "서버나 컴퓨터의 대수를 셀 때는 양사 台(tái)를 씁니다!",
+    "explanationHtml": "<code>两台服务器(liǎng tái fúwùqì)</code>=서버 2대, <code>一台电脑(yì tái diànnǎo)</code>=컴퓨터 1대."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "IT 실무에서 <strong>메시지·로그·데이터 레코드</strong>의 건수를 셀 때 주로 쓰는 양사는?",
+    "choices": [
+      "条(tiáo)",
+      "点(diǎn)",
+      "号(hào)",
+      "台(tái)"
+    ],
+    "answer": 0,
+    "okMsg": "로그·메시지·규칙 한 건은 양사 条(tiáo)로 셉니다!",
+    "explanationHtml": "<code>四条日志(sì tiáo rìzhì)</code>=로그 4건, <code>一条消息(yì tiáo xiāoxi)</code>=메시지 1통."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "코드나 텍스트의 <strong>‘줄(line)’</strong>을 셀 때 쓰는 양사로 ‘코드 100줄’을 바르게 쓴 것은?",
+    "choices": [
+      "一百点代码(yìbǎi diǎn dàimǎ)",
+      "一百号代码(yìbǎi hào dàimǎ)",
+      "一百行代码(yìbǎi háng dàimǎ)",
+      "一百台代码(yìbǎi tái dàimǎ)"
+    ],
+    "answer": 2,
+    "okMsg": "코드의 줄 수는 양사 行(háng)을 써서 一百行代码(yìbǎi háng dàimǎ)라고 합니다!",
+    "explanationHtml": "<code>行(háng)</code>은 텍스트나 소스 코드의 행(줄)을 세는 양사입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘10시 30분(10시 반)’을 중국어로 바르게 표현한 것은?",
+    "choices": [
+      "十月半(shíyuè bàn)",
+      "十分半(shí fēn bàn)",
+      "十点半(shí diǎn bàn)",
+      "十号半(shí hào bàn)"
+    ],
+    "answer": 2,
+    "okMsg": "시는 点(diǎn), 30분은 半(bàn)이므로 十点半(shí diǎn bàn)이 정답입니다!",
+    "explanationHtml": "<code>十点半(shí diǎn bàn)</code> 또는 <code>十点三十分(shí diǎn sānshí fēn)</code>으로 말합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "중국어에서 <strong>‘일요일’</strong>을 뜻하는 표현으로 올바른 것은?",
+    "choices": [
+      "星期零(xīngqīlíng)",
+      "星期八(xīngqībā)",
+      "星期天(xīngqītiān)",
+      "星期七(xīngqīqī)"
+    ],
+    "answer": 2,
+    "okMsg": "월~토는 星期一~星期六이지만, 일요일은 星期七이 아니라 星期天(xīngqītiān) 또는 星期日(xīngqīrì)입니다!",
+    "explanationHtml": "중국어 요일에 <code>星期七</code>은 존재하지 않습니다. 반드시 <code>星期天</code> 또는 <code>星期日</code>을 씁니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "중국어에서 사람·문제·파일 등 <strong>가장 널리 쓰이는 범용 양사</strong>는?",
+    "choices": [
+      "台(tái)",
+      "行(háng)",
+      "条(tiáo)",
+      "个(gè)"
+    ],
+    "answer": 3,
+    "okMsg": "个(gè)는 사람, 문제, 파일, 버그 등 폭넓게 쓰이는 대표 만능 양사입니다!",
+    "explanationHtml": "<code>一个问题(yígè wèntí)</code>=문제 하나, <code>三个人(sān gè rén)</code>=사람 세 명."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘서버 두 대’를 <strong>二(èr) / 两(liǎng)</strong> 구분과 양사를 지켜 바르게 쓴 것은?",
+    "choices": [
+      "两台服务器(liǎng tái fúwùqì)",
+      "二台服务器(èr tái fúwùqì)",
+      "二服务器(èr fúwùqì)",
+      "两个服务器台(liǎng gè fúwùqì tái)"
+    ],
+    "answer": 0,
+    "okMsg": "양사 앞의 숫자 2는 반드시 两(liǎng)을 써서 两台服务器(liǎng tái fúwùqì)라고 합니다!",
+    "explanationHtml": "중국어는 반드시 <code>숫자 + 양사 + 명사</code> 순서를 지키며, 양사 앞 2는 <code>两</code>을 씁니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘지금 몇 시입니까?’를 중국어로 바르게 표현한 것은?",
+    "choices": [
+      "现在几月？(xiànzài jǐ yuè?)",
+      "现在几点？(xiànzài jǐ diǎn?)",
+      "现在几条？(xiànzài jǐ tiáo?)",
+      "现在几号？(xiànzài jǐ hào?)"
+    ],
+    "answer": 1,
+    "okMsg": "시각을 물을 때는 点(diǎn)을 써서 现在几点？(xiànzài jǐ diǎn?)이라고 합니다!",
+    "explanationHtml": "<code>现在(xiànzài)</code>=지금, <code>几(jǐ)</code>=몇, <code>点(diǎn)</code>=시."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘2월’과 ‘12’처럼 <strong>월·일·번호·10단위 끝자리</strong>에서 숫자 2를 표기할 때 쓰는 글자는?",
+    "choices": [
+      "两(liǎng)",
+      "二(èr)",
+      "半(bàn)",
+      "零(líng)"
+    ],
+    "answer": 1,
+    "okMsg": "날짜·순서·번호·10단위 끝자리에서는 二(èr)를 써서 二月(èryuè), 十二(shí'èr)라고 합니다!",
+    "explanationHtml": "양사 앞과 시각 2시(<code>两点</code>)에는 <code>两</code>, 월·일·순서·번호에는 <code>二</code>를 씁니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘10월 6일’을 구어체 무전에서 <strong>号(hào)</strong>를 써서 바르게 표현한 것은?",
+    "choices": [
+      "六月十号(liùyuè shí hào)",
+      "十月六号(shíyuè liù hào)",
+      "六号十月(liù hào shíyuè)",
+      "十号六月(shí hào liùyuè)"
+    ],
+    "answer": 1,
+    "okMsg": "큰 단위(月)에서 작은 단위(号) 순서로 十月六号(shíyuè liù hào)라고 합니다!",
+    "explanationHtml": "문어체 공식 문서에서는 <code>十月六日(shíyuè liù rì)</code>, 구어체에서는 <code>十月六号</code>를 주로 씁니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "중국어에서 <strong>‘월요일’</strong>과 <strong>‘화요일’</strong>이 순서대로 바르게 짝지어진 것은?",
+    "choices": [
+      "星期一(xīngqīyī) — 星期二(xīngqī'èr)",
+      "星期二(xīngqī'èr) — 星期三(xīngqīsān)",
+      "星期天(xīngqītiān) — 星期一(xīngqīyī)",
+      "星期一(xīngqīyī) — 星期两(xīngqīliǎng)"
+    ],
+    "answer": 0,
+    "okMsg": "요일은 星期 뒤에 숫자를 붙여 월요일 星期一(xīngqīyī), 화요일 星期二(xīngqī'èr)로 만듭니다!",
+    "explanationHtml": "요일은 순서이므로 화요일도 <code>星期两</code>이 아니라 <code>星期二</code>를 씁니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘로그 네 건’을 IT 실무 양사를 사용해 중국어로 바르게 표현한 것은?",
+    "choices": [
+      "四点日志(sì diǎn rìzhì)",
+      "四台日志(sì tái rìzhì)",
+      "四行日志(sì háng rìzhì)",
+      "四条日志(sì tiáo rìzhì)"
+    ],
+    "answer": 3,
+    "okMsg": "로그·메시지·데이터 레코드 건수는 양사 条(tiáo)를 써서 四条日志(sì tiáo rìzhì)라고 합니다!",
+    "explanationHtml": "<code>一条消息(메시지 한 통)</code>, <code>四条日志(로그 네 건)</code>."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘10시 15분’을 중국어 시간 표현으로 바르게 옮긴 것은?",
+    "choices": [
+      "十点十五分(shí diǎn shíwǔ fēn)",
+      "十分十五点(shí fēn shíwǔ diǎn)",
+      "十月十五号(shíyuè shíwǔ hào)",
+      "十五点十分(shíwǔ diǎn shí fēn)"
+    ],
+    "answer": 0,
+    "okMsg": "시(点) + 분(分) 순서로 十点十五分(shí diǎn shíwǔ fēn)이 정답입니다!",
+    "explanationHtml": "<code>十点(10시) + 十五分(15분)</code> = 10시 15분."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "숫자 <strong>一(yī)</strong>가 뒤에 <strong>1·2·3성</strong> 글자를 만날 때 변조되는 실제 발음 성조는?",
+    "choices": [
+      "제1성 (yī)",
+      "제2성 (yí)",
+      "제3성 (yǐ)",
+      "제4성 (yì)"
+    ],
+    "answer": 3,
+    "okMsg": "一(yī)는 1·2·3성 앞에서 4성(yì)으로 변조되어 一台(yì tái), 一百(yìbǎi)처럼 읽습니다!",
+    "explanationHtml": "<code>一</code>는 단독/순서 1성(<code>yī</code>), 4성 앞 2성(<code>yí</code>), 1·2·3성 앞 4성(<code>yì</code>)으로 변합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "‘열 번째 줄’처럼 순서를 나타낼 때 숫자 앞에 붙이는 접두사 <strong>第(dì)</strong>를 바르게 쓴 것은?",
+    "choices": [
+      "第行十(dì háng shí)",
+      "第十行(dì shí háng)",
+      "十行第(shí háng dì)",
+      "十第行(shí dì háng)"
+    ],
+    "answer": 1,
+    "okMsg": "서수는 第(dì) + 숫자 + 양사 순서로 第十行(dì shí háng, 열 번째 줄)이라고 합니다!",
+    "explanationHtml": "<code>第一(첫째)</code>, <code>第五条(다섯 번째 기록)</code>, <code>第十行(열 번째 줄)</code>."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 중 숫자 <strong>二</strong>와 <strong>两</strong>의 쓰임이 <strong>올바른 것</strong>은?",
+    "choices": [
+      "二条日志",
+      "两月二号",
+      "两点半",
+      "二台服务器"
+    ],
+    "answer": 2,
+    "okMsg": "시각 2시는 两을 써서 两点半(liǎng diǎn bàn)이라고 합니다!",
+    "explanationHtml": "양사 앞(<code>两台服务器</code>, <code>两条日志</code>)과 시각 2시(<code>两点半</code>)에는 <code>两(liǎng)</code>을 쓰고, 월·일(<code>二月二号</code>)에는 <code>二(èr)</code>를 씁니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 중 <strong>一</strong>의 실제 발음이 <strong>2성</strong>으로 변조되어 읽히는 것은?",
+    "choices": [
+      "一台",
+      "一个",
+      "一百",
+      "一行"
+    ],
+    "answer": 1,
+    "okMsg": "个(gè)가 원래 4성이므로 一个는 [yígè](2성+경성/4성)로 변조됩니다!",
+    "explanationHtml": "<code>一(yī)</code>는 4성 앞에서 2성(<code>yí</code>), 1·2·3성 앞에서 4성(<code>yì</code>)으로 변조됩니다. <code>台(tái, 2성)</code>, <code>行(háng, 2성)</code>, <code>百(bǎi, 3성)</code> 앞에서는 4성 <code>yì</code>입니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "‘10월 6일 화요일’을 중국어 큰 단위→작은 단위 어순에 맞게 바르게 표기한 것은?",
+    "choices": [
+      "十月六号星期二",
+      "十月星期二六号",
+      "六号十月星期二",
+      "星期二十月六号"
+    ],
+    "answer": 0,
+    "okMsg": "중국어 날짜는 월→일→요일 순서로 十月六号星期二(shíyuè liù hào xīngqī'èr)라 씁니다!",
+    "explanationHtml": "중국어는 <code>年 → 月 → 日/号 → 星期</code> 순서로 큰 단위에서 작은 단위로 배열합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 중 <strong>二</strong>와 <strong>两</strong>의 쓰임이 <strong>틀린 것</strong>을 고른 것은?",
+    "choices": [
+      "两个人",
+      "十二台电脑",
+      "二月二号",
+      "星期两"
+    ],
+    "answer": 3,
+    "okMsg": "화요일은 순서이므로 星期两이 아니라 星期二(xīngqī'èr)가 맞습니다!",
+    "explanationHtml": "<code>二月二号(날짜)</code>, <code>十二(10단위 끝자리)</code>, <code>星期二(요일 순서)</code>에는 <code>二</code>를 쓰고, <code>两个人(양사 앞 2)</code>에는 <code>两</code>을 씁니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 중 <strong>一</strong>가 <strong>원래 1성 그대로</strong> 발음되는 경우는?",
+    "choices": [
+      "一百行代码",
+      "一个问题",
+      "一台服务器",
+      "第一条日志"
+    ],
+    "answer": 3,
+    "okMsg": "순서(서수 第一 dì yī)로 쓰일 때 一는 변조되지 않고 원래 1성(yī) 그대로 발음합니다!",
+    "explanationHtml": "<code>一个(yígè, 2성)</code>, <code>一台(yì tái, 4성)</code>, <code>一百(yìbǎi, 4성)</code>은 모두 변조되지만, <code>第一(dì yī)</code>는 1성을 유지합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "빈칸에 들어갈 개발 필수 양사가 순서대로 바르게 짝지어진 것은?<br><blockquote>我有三 ( ① ) 服务器、五 ( ② ) 日志和一百 ( ③ ) 代码。</blockquote>",
+    "choices": [
+      "① 行 — ② 个 — ③ 台",
+      "① 台 — ② 条 — ③ 行",
+      "① 条 — ② 台 — ③ 个",
+      "① 个 — ② 行 — ③ 条"
+    ],
+    "answer": 1,
+    "okMsg": "서버는 台(tái), 로그는 条(tiáo), 코드 줄은 行(háng)으로 셉니다!",
+    "explanationHtml": "<code>三台服务器(sān tái fúwùqì)</code>, <code>五条日志(wǔ tiáo rìzhì)</code>, <code>一百行代码(yìbǎi háng dàimǎ)</code>."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "‘2월 2일 오후 2시 반’을 중국어로 바르게 표기한 것은?",
+    "choices": [
+      "二月二号下午两点半",
+      "两月两号下午二点半",
+      "两月二号下午两点半",
+      "二月两号下午二点半"
+    ],
+    "answer": 0,
+    "okMsg": "월·일(二月二号)에는 二, 시각 2시(两点半)에는 两을 써서 二月二号下午两点半이 정답입니다!",
+    "explanationHtml": "<code>二月二号下午两点半(èryuè èr hào xiàwǔ liǎng diǎn bàn)</code>."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "중국어 날짜 표기에서 <strong>日</strong>와 <strong>号</strong>의 쓰임 차이로 가장 알맞은 것은?",
+    "choices": [
+      "日는 문어체에, 号는 구어체에 주로 쓴다",
+      "日는 시간의 분을, 号는 시간의 시를 나타낼 때 쓴다",
+      "日는 10일 이하에, 号는 11일 이상 날짜에만 구분해 쓴다",
+      "日는 월요일에만 쓰고, 号는 일요일에만 붙여 쓴다"
+    ],
+    "answer": 0,
+    "okMsg": "十月六日(shíyuè liù rì)는 문어체·문서에, 十月六号(shíyuè liù hào)는 구어체·무전에 주로 쓰입니다!",
+    "explanationHtml": "둘 다 ‘~일’을 뜻하며 문체(문어 vs 구어)의 차이만 있습니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "다음 문장 <code>九点半我们有三个问题。</code>의 올바른 해석은?",
+    "choices": [
+      "9월 반에 우리는 문제 세 개가 있다",
+      "9시 30분에 우리는 문제 세 개가 있다",
+      "9시 30분까지 우리는 서버 세 대가 있다",
+      "9분 30초 뒤에 우리는 로그 세 건이 있다"
+    ],
+    "answer": 1,
+    "okMsg": "九点半(jiǔ diǎn bàn, 9시 30분) + 我们有三个问题(wǒmen yǒu sān gè wèntí, 우리는 문제 세 개가 있다)입니다!",
+    "explanationHtml": "<code>点(diǎn)</code>은 시, <code>半(bàn)</code>은 30분, <code>个(gè)</code>는 범용 양사입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 네 표현 중 <strong>양사와 숫자 결합이 모두 올바른 것만</strong> 고른 것은?<br><blockquote>ㄱ. 两台服务器<br>ㄴ. 十二个问题<br>ㄷ. 三条代码<br>ㄹ. 二十行日志</blockquote>",
+    "choices": [
+      "ㄴ, ㄹ",
+      "ㄱ, ㄴ, ㄹ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ(两台服务器)과 ㄴ(十二个问题)이 자연스럽고 정확한 결합입니다!",
+    "explanationHtml": "ㄱ(<code>liǎng tái fúwùqì</code>, 서버 2대) O, ㄴ(<code>shí'èr gè wèntí</code>, 12는 十二 유지 + 个) O. 코드는 보통 <code>行(háng)</code>, 로그는 <code>条(tiáo)</code>가 표준 짝입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "로그 타임스탬프에 <code>二月十二号下午两点十五分</code>이 찍혀 있다. 이 시각을 한국어로 바르게 해석한 것은?",
+    "choices": [
+      "12월 2일 오후 2시 50분",
+      "2월 12일 오후 12시 15분",
+      "2월 20일 오전 2시 15분",
+      "2월 12일 오후 2시 15분"
+    ],
+    "answer": 3,
+    "okMsg": "二月(2월) 十二号(12일) 下午(오후) 两点(2시) 十五分(15분)입니다!",
+    "explanationHtml": "<code>二月十二号下午两点十五分(èryuè shí'èr hào xiàwǔ liǎng diǎn shíwǔ fēn)</code> = 2월 12일 오후 2시 15분."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 네 표현 중 <strong>一의 실제 발음이 4성으로 변조되는 것만</strong> 모두 고른 것은?<br><blockquote>ㄱ. 一台电脑<br>ㄴ. 一个密码<br>ㄷ. 一条消息<br>ㄹ. 一百行代码</blockquote>",
+    "choices": [
+      "ㄴ, ㄷ, ㄹ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄷ, ㄹ",
+      "ㄱ, ㄴ"
+    ],
+    "answer": 2,
+    "okMsg": "台(tái, 2성), 条(tiáo, 2성), 百(bǎi, 3성) 앞에서 一는 모두 4성(yì)으로 변조됩니다!",
+    "explanationHtml": "ㄱ(<code>yì tái</code>), ㄷ(<code>yì tiáo</code>), ㄹ(<code>yìbǎi</code>)은 1·2·3성 앞이라 4성 <code>yì</code>. ㄴ의 <code>个(gè)</code>는 본래 4성이므로 <code>yígè</code>(2성)로 변조됩니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 네 문장 중 <strong>숫자·양사·요일 표기에 오류가 전혀 없는 것만</strong> 고른 것은?<br><blockquote>ㄱ. 星期天上午两点有会议。<br>ㄴ. 我买了二台新电脑。<br>ㄷ. 日志里有十二条记录。<br>ㄹ. 今天是十月星期七。</blockquote>",
+    "choices": [
+      "ㄷ, ㄹ",
+      "ㄱ, ㄷ, ㄹ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ(星期天 + 两点)과 ㄷ(十二条记录)만 정확합니다!",
+    "explanationHtml": "ㄱ(<code>xīngqītiān shàngwǔ liǎng diǎn yǒu huìyì</code>) O, ㄷ(<code>rìzhì lǐ yǒu shí'èr tiáo jìlù</code>) O. ㄴ은 <code>两台</code>가 맞고, ㄹ은 <code>星期七</code> 자체가 존재하지 않는 비문입니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 두 표현 <strong>(A) 二十台服务器</strong>와 <strong>(B) 两百行代码</strong>에서 숫자 2의 표기에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "(A)는 10단위라 二, (B)는 백 단위라 两 가능",
+      "(A)와 (B) 모두 양사 앞이므로 무조건 两으로만 통일한다",
+      "(A)는 틀렸고 两十台가 맞으며, (B)도 二百行만 허용된다",
+      "(A)와 (B) 모두 큰 숫자이므로 무조건 二로만 표기해야 한다"
+    ],
+    "answer": 0,
+    "okMsg": "20은 항상 二十(èrshí)으로 쓰며, 200은 二百(èrbǎi)과 两百(liǎngbǎi) 둘 다 자연스럽게 씁니다!",
+    "explanationHtml": "10단위(12 <code>十二</code>, 20 <code>二十</code>)에는 <code>两</code>을 쓰지 못하지만, 백(百)·천(千)·만(万) 앞에서는 <code>两百/二百</code> 모두 가능합니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "전선 로그에 <code>十月六日晚上十点半，四条记录被修改，第五条没有备份</code>이라고 적혀 있다. 사실과 <strong>일치하지 않는 것</strong>은?",
+    "choices": [
+      "시각은 10시 30분으로 찍혀 있다",
+      "기록된 날짜는 10월 6일 밤이다",
+      "다섯 번째 기록은 백업이 완료되었다",
+      "네 건의 기록이 수정되었다고 적혀 있다"
+    ],
+    "answer": 2,
+    "okMsg": "第五条没有备份(dì wǔ tiáo méiyǒu bèifèn)은 ‘다섯 번째 기록은 백업이 없다’는 뜻입니다!",
+    "explanationHtml": "<code>十月六日晚上十点半</code>(10월 6일 밤 10시 반), <code>四条记录</code>(네 건의 기록), <code>第五条没有备份</code>(다섯 번째 기록은 백업 없음)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

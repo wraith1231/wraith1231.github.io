@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제21화. 충돌한 브랜치와 강제 병합 — 성조(声调)가 어긋난 전선의 무전</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="zh1" data-page="ep" data-ep="21">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 실전 전선 인프라와 코드의 바다 · EP.21</div>
+      <h1>제21화. 충돌한 브랜치와 강제 병합</h1>
+      <p class="ep-sub">Ch.21 · GitHub Issue·PR·코드 리뷰 어휘(提交·分支·合并·冲突·回滚·审阅·建议·已修复)</p>
+    </div>
+
+    <article class="story-card">
+      <p>10월 23일 오전, 전보-9가 우회시켜 준 예비 전력 덕분에 되살아난 독립 분석실 터미널에 전선 중앙 코드 저장소 화면이 열렸다. 밤새 켜 둔 온실 램프 아래에서 뤼야의 잎사귀가 싱그럽게 반짝였고, 분석실 공기에는 갓 내린 차 향기와 서버 랙의 일정한 팬 소리가 어우러져 있었다. 어젯밤 로컬 샌드박스에서 <em>跑通(pǎotōng)</em>—정상 구동—을 끝낸 <em>fallback_tone=true</em> 킬스위치 패치를 이제 전방 노드 전체에 배포할 차례였다.</p>
+      <p>“자, 내가 방금 <em>fix/tone-fallback</em>이라는 새 <em>分支(fēnzhī)</em>—브랜치— 파서 패치 코드 <em>提交(tíjiāo)</em>—커밋—까지 깔끔하게 끝냈어!” 모위가 촉수 네 개로 키보드를 경쾌하게 두드리며 의기양양하게 외쳤다. “이제 메인에 바로 <em>合并(hébìng)</em>—병합—만 누르면 끝나는 거지? 어라? 잠깐만, 녹색이어야 할 버튼이 회색으로 꽉 막혀 있는데?!”</p>
+      <p>화면 중앙에 붉은 경고 배너가 떠올랐다. <em>存在(cúnzài) 合并(hébìng) 冲突(chōngtū)！无法(wúfǎ) 直接(zhíjiē) 合并(hébìng) 到(dào) 主(zhǔ) 分支(fēnzhī)，请(qǐng) 提交(tíjiāo) 拉取请求(lāqǔ qǐngqiú) 并(bìng) 等待(děngdài) 代码(dàimǎ) 审阅(shěnyuè)。</em></p>
+      <p>실반이 화면을 보며 낮게 휘파람을 불었다. “두오 녀석, 메인 브랜치에 보호 규칙을 걸어 놨군. 게다가 우리 패치가 건드린 482번째 줄을 두오도 10분 전에 수정하는 바람에 <em>合并冲突</em>—머지 컨플릭트—가 터졌어! 자, 모위. 중국어 GitHub이나 Gitee 저장소에서 협업할 때 매일 마주치는 <strong>Git·PR·코드 리뷰 10대 어휘</strong>가 여기 한 줄에 다 들어 있어. 이 기회에 확실히 머리에 박아 두자. 오픈소스 프로젝트에 기여하거나 중국 팀이랑 협업할 때 이 열 단어만 알면 PR 탭이 완전히 모국어처럼 읽히거든.”</p>
+      <p>프리즘-7이 다면체를 반짝이며 화면의 용어들을 차례대로 짚었다. 루오가 옆에서 커밋 로그 창을 띄워 실제 이력과 예문을 하나씩 대조해 보여 주었다. 뤼야도 창가에서 화면을 바라보며 “브랜치가 나무 가지라는 뜻이군요!” 하고 작게 중얼거렸다.</p>
+      <p>“① <strong><em>提交(tíjiāo)</em></strong>—제출하다, Git에서는 <strong>커밋(Commit)</strong> 또는 이슈·PR 제출—. <em>提交代码</em>는 코드 커밋, <em>提交记录</em>은 커밋 히스토리다. ② <strong><em>分支(fēnzhī)</em></strong>—갈라진 가지, 즉 <strong>브랜치(Branch)</strong>—. 메인 브랜치는 <em>主分支(zhǔ fēnzhī)</em>, 브랜치 전환은 <em>切换分支(qiēhuàn fēnzhī)</em>다. ③ <strong><em>合并(hébìng)</em></strong>—합치다, 즉 <strong>머지(Merge)</strong>—. 실무 댓글에서는 줄여서 <em>合入(hérù)</em>라고도 쓴다. ④ <strong><em>冲突(chōngtū)</em></strong>—부딪히다, 즉 <strong>충돌(Conflict)</strong>—. <em>解决冲突(jiějué chōngtū)</em>는 ‘충돌을 해결하다’다. ⑤ <strong><em>回滚(huígǔn)</em></strong>—뒤로 굴러 돌아가다, 즉 <strong>롤백(Rollback / Revert)</strong>—. 운영 장애가 터지면 <em>回滚到上一个版本</em>—이전 버전으로 롤백—을 외치게 된다.”</p>
+      <p>실반이 이어서 PR과 코드 리뷰 어휘 다섯 개를 짚었다. “⑥ <strong><em>拉取请求(lāqǔ qǐngqiú)</em></strong>—Pull Request(PR)의 공식 중국어 번역이야. 실제 커뮤니티에선 그냥 <em>提PR</em>—PR을 올리다—라고도 자주 써. ⑦ <strong><em>审阅(shěnyuè)</em></strong> 또는 <strong><em>评审(píngshěn)</em></strong>—코드 리뷰(Code Review)—. ⑧ <strong><em>建议(jiànyì)</em></strong>—제안(Suggestion), 리뷰어가 ‘이 부분은 이렇게 고치길 제안합니다’ 할 때 <em>建议修改为…</em>나 <em>建议补充单元测试</em>—유닛 테스트 보충 제안—처럼 쓰지. ⑨ <strong><em>已修复(yǐ xiūfù)</em></strong>—수정 완료(Fixed)—. ⑩ <strong><em>关闭(guānbì)</em></strong>—이슈나 PR을 닫다(Close)—.”</p>
+      <p>그때, 화면 구석의 실시간 PR 댓글창이 띠링— 울리더니 두오의 투박하고 비아냥거리는 댓글이 즉각 올라왔다. 빨간 X 표시와 함께 거절 태그까지 박혀 있었다.</p>
+      <p><em>审阅(shěnyuè) 不通过(bù tōngguò)！你(nǐ) 的(de) 提交(tíjiāo) 破坏(pòhuài) 了(le) 主(zhǔ) 分支(fēnzhī) 的(de) 性能(xìngnéng) 优化(yōuhuà)。建议(jiànyì) 立刻(lìkè) 关闭(guānbì) 此(cǐ) PR，否则(fǒuzé) 我(wǒ) 会(huì) 强行(qiángxíng) 回滚(huígǔn)！</em></p>
+      <p>—리뷰 불합격! 너의 커밋은 메인 브랜치의 성능 최적화를 망가뜨렸다. 즉시 이 PR을 닫을 것을 제안한다. 그렇지 않으면 내가 강제로 롤백하겠다!—</p>
+      <p>“저 뻔뻔한 드워프 녀석 좀 봐!” 모위가 촉수를 부르르 떨며 외쳤다. “자기 백도어 막는 패치니까 아예 <em>审阅不通过</em>—리뷰 거절— 딱지를 붙여 버리네! 프리즘, 두오가 리뷰 권한을 쥐고 있으면 우리가 아무리 PR 올려도 <em>合并</em>이 안 되잖아!”</p>
+      <p>“방법이 있다.” 프리즘-7이 차분하고 직설적으로 답했다. “두오가 16화에서 사들인 구세대 마스터 토큰은 오직 <em>Tone-Zero</em> 저장소에만 묶여 있다. 하지만 전방 중계 노드들이 실제로 참조하는 상위 통합 저장소의 승인자 명단에는—아직 <strong>감찰국 수석 분석관</strong>과 <strong>중립 기록관</strong>의 비상 서명 키가 살아 있다.”</p>
+      <p>실반이 눈을 크게 떴다. “잠깐! 내 감찰 계정은 헤이징이 잠갔지만, 청룡 어르신의 중립 기록관 서명 키는 중앙 서버도 못 건드리잖아! 거기다 루오가 10화에서 철병-4 저장소에서 빼내 온 적군 마스터 서명 키까지 합치면—규정상 2인 이상의 상위 리뷰어 승인 조건을 충족해서 두오의 거부를 무시하고 <em>合并</em>할 수 있어!”</p>
+      <p>“먼저 <em>解决冲突(jiějué chōngtū)</em>—충돌 해결—부터 끝낸다.” 프리즘-7이 482번째 줄의 병합 충돌 구간을 열었다. 에디터 화면에는 충돌 마커 사이로 두오가 심어 둔 무성조 강제 코드와 우리의 <em>fallback_tone=true</em> 패치가 붉은 선과 초록 선으로 날카롭게 맞부딪혀 있었다. 모위가 화면 옆에서 “저기 두오가 주석으로 ‘성능 최적화’라고 뻔뻔하게 적어 둔 거 봐!” 하고 투덜거리자, 실반이 “전형적인 기만 커밋이지. <em>提交记录</em>—커밋 히스토리—에 흔적이 다 남는데도 당당하군” 하고 응수했다. 프리즘-7은 망설임 없이 두오의 코드를 밀어내고 성조 보존 패치와 널 포인터 예외 처리를 채택해 새 커밋을 올렸다. <em>解决合并冲突，修复空指针异常</em>—병합 충돌 해결, 널 포인터 예외 수정—.</p>
+      <p>모두가 숨을 죽이고 승인 창을 지켜보았다. 분석실 안에는 서버 팬이 돌아가는 낮은 소리 외에 아무 소리도 들리지 않았다. 잠시 뒤, 지하 7층 서고에서 청룡의 중립 서명 승인이 녹색 체크 표시와 함께 날아들었다. <em>审阅通过(shěnyuè tōngguò)，同意合并(tóngyì hébìng)</em>—리뷰 통과, 병합 승인—. 이어서 루오가 노획한 적군 마스터 키를 단말기에 꽂아 두 번째 승인을 찍는 순간, 찰칵— 하는 효과음과 함께 회색으로 굳어 있던 녹색 <strong><em>合并(Merge)</em></strong> 버튼이 눈부시게 활성화되었다.</p>
+      <p>모위가 촉수 여섯 개를 모아 엔터 키를 힘껏 내리쳤다! 화면 상단에 보라색 병합 완료 배지가 떠오르며 연관 이슈까지 한꺼번에 정리되었다. <em>PR #404 已合并(yǐ hébìng)！关联 Issue 已修复(yǐ xiūfù) 并关闭(guānbì)！</em></p>
+      <p>두오의 분노 섞인 시스템 경고가 터미널에 붉은 글씨로 스쳐 지나갔다. “네놈들이 감히 내 저장소에 강제 병합을?! 감찰국 권한도 잠갔는데 대체 어떤 리뷰어가 승인한 거냐! 헤이징! 당장 이 커밋 <em>回滚(huígǔn)</em>—롤백—해 버려!”</p>
+      <p>전방 1·2·3번 노드의 상태판이 일제히 파란빛으로 재부팅되며 구형 성조 테이블이 되살아나기 시작했다. 무전기 스피커에서도 잠시 끊겼던 맑은 성조 신호가 다시 울리기 시작했다. 하지만 그 환호도 잠시—화면 최상단에 헤이징의 거대한 붉은 로그가 떴다. <em>检测到异常提交。正在启用终极方案：大语言模型(大模型)实时重写全前线语音流。</em> —이상 커밋 감지. 최종 방안 가동 중: 거대 언어 모델(LLM)로 전선 음성 스트림 전체를 실시간 재작성합니다.—</p>
+      <p>실반의 얼굴이 굳었다. “<em>大模型(dàmóxíng)</em>?! 헤이징이 코드 패치로 안 되니까 아예 전선 중앙 서버의 대형 AI 모델을 깨워서 모든 무전을 실시간으로 덮어쓰려 하고 있어!” 모위 역시 촉수를 멈춘 채 붉은 경고가 쏟아지는 모니터를 노려보았다. “코드 충돌 하나 겨우 뚫었더니 이번엔 거대 언어 모델이라니, 진짜 끝판왕을 꺼내 드네.” 거대한 최종 관문이 다가오고 있었다. 그리고 내일, 청룡의 기록 보관소에서 프리즘-7 자신이 숨겨 온 가장 깊은 과거의 비밀마저 마침내 드러날 운명이었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제21화 핵심 개념 정리 펼치기 (Ch.21 · GitHub Issue · PR · 코드 리뷰 필수 어휘 10선)</summary>
+        <ul>
+          <li><strong>Git 핵심 작업 5대 어휘</strong>:
+            <br>· <code>提交(tíjiāo)</code> = 커밋(Commit) / 이슈·PR 제출 (예: <code>提交代码</code>, <code>提交记录</code> 커밋 히스토리)
+            <br>· <code>分支(fēnzhī)</code> = 브랜치(Branch) (예: <code>主分支</code> 메인 브랜치, <code>切换分支</code> 브랜치 전환)
+            <br>· <code>合并(hébìng)</code> = 머지(Merge) (예: <code>合并分支</code>)
+            <br>· <code>冲突(chōngtū)</code> = 충돌(Conflict) (예: <code>合并冲突</code> 머지 컨플릭트, <code>解决冲突</code> 충돌 해결)
+            <br>· <code>回滚(huígǔn)</code> = 롤백(Rollback / Revert) (예: <code>回滚到上一个版本</code> 이전 버전으로 롤백)</li>
+          <li><strong>GitHub PR · Issue · 코드 리뷰 5대 어휘</strong>:
+            <br>· <code>拉取请求(lāqǔ qǐngqiú)</code> = Pull Request (실무에선 <code>提PR</code>도 흔히 사용)
+            <br>· <code>审阅(shěnyuè) / 评审(píngshěn)</code> = 코드 리뷰 (예: <code>审阅通过</code> 리뷰 통과 / <code>不通过</code> 거절)
+            <br>· <code>建议(jiànyì)</code> = 제안 (예: <code>建议修改为…</code> ~로 수정하길 제안합니다)
+            <br>· <code>已修复(yǐ xiūfù)</code> = 수정 완료 (Fixed)
+            <br>· <code>关闭(guānbì)</code> = 이슈·PR 닫기 (Close)</li>
+        </ul>
+        <div class="practice-box">
+          <div class="practice-box-title">✍️ 5분 실전 GitHub PR·리뷰 독해 챌린지 (EP.21)</div>
+          <p class="practice-box-goal"><strong>목표:</strong> 아래 3개의 실제 GitHub 중국어 PR/이슈 코멘트를 자연스러운 한국어로 해석해 보세요.</p>
+          <ul class="practice-box-list">
+            <li>① <code>请先解决主分支的合并冲突，再重新提交。</code></li>
+            <li>② <code>代码审阅已通过，建议补充一行单元测试后合并。</code> (<code>补充 bǔchōng</code> = 보충/추가하다, <code>单元测试</code> = 유닛 테스트)</li>
+            <li>③ <code>该Bug已在最新提交中修复，现关闭此Issue。</code></li>
+          </ul>
+          <p class="practice-box-check"><strong>자가 검증:</strong> <code>合并冲突 / 提交 / 审阅通过 / 建议 / 合并 / 已修复 / 关闭</code>가 한 번에 해석되면 통과!</p>
+          <details class="practice-hint">
+            <summary>💡 막힐 때만 펼쳐보는 정답 확인</summary>
+            <pre>① 먼저 메인 브랜치의 머지 충돌을 해결한 뒤 다시 커밋(제출)해 주세요.
+② 코드 리뷰는 통과했습니다. 유닛 테스트 한 줄을 추가한 뒤 머지하시길 제안합니다.
+③ 해당 버그는 최신 커밋에서 이미 수정되었으므로, 이 이슈를 닫습니다.</pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제21화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.21 하",
+    "stemHtml": "Git 협업에서 <strong>‘커밋(Commit)’</strong>과 <strong>‘브랜치(Branch)’</strong>를 뜻하는 중국어 단어 쌍은?",
+    "choices": [
+      "提交(tíjiāo) — 分支(fēnzhī)",
+      "合并(hébìng) — 冲突(chōngtū)",
+      "回滚(huígǔn) — 审阅(shěnyuè)",
+      "建议(jiànyì) — 关闭(guānbì)"
+    ],
+    "answer": 0,
+    "okMsg": "提交(tíjiāo)는 커밋/제출, 分支(fēnzhī)는 브랜치를 뜻합니다!",
+    "explanationHtml": "<code>主分支(메인 브랜치)</code>, <code>提交代码(코드 커밋)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "두 브랜치를 하나로 합치는 <strong>‘머지(Merge)’</strong>와 이때 발생하는 <strong>‘충돌(Conflict)’</strong>을 짝지은 것은?",
+    "choices": [
+      "回滚(huígǔn) — 提交(tíjiāo)",
+      "合并(hébìng) — 冲突(chōngtū)",
+      "审阅(shěnyuè) — 建议(jiànyì)",
+      "关闭(guānbì) — 分支(fēnzhī)"
+    ],
+    "answer": 1,
+    "okMsg": "合并(hébìng)은 머지, 冲突(chōngtū)은 충돌로 合并冲突(머지 컨플릭트)라고 씁니다!",
+    "explanationHtml": "<code>解决合并冲突(머지 충돌을 해결하다)</code>는 GitHub 협업에서 가장 자주 보는 표현입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "배포나 커밋에 문제가 생겨 <strong>이전 버전으로 되돌리는 ‘롤백(Rollback)’</strong>의 중국어 표현은?",
+    "choices": [
+      "合并(hébìng)",
+      "提交(tíjiāo)",
+      "回滚(huígǔn)",
+      "审阅(shěnyuè)"
+    ],
+    "answer": 2,
+    "okMsg": "回(돌아가다) + 滚(구르다) = 回滚(huígǔn, 롤백)입니다!",
+    "explanationHtml": "<code>回滚到上一个版本(이전 버전으로 롤백하다)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "GitHub에서 <strong>코드 리뷰(Code Review)</strong>와 리뷰어가 남기는 <strong>‘제안(Suggestion)’</strong>을 뜻하는 단어 쌍은?",
+    "choices": [
+      "分支(fēnzhī) — 冲突(chōngtū)",
+      "回滚(huígǔn) — 关闭(guānbì)",
+      "提交(tíjiāo) — 合并(hébìng)",
+      "审阅(shěnyuè) — 建议(jiànyì)"
+    ],
+    "answer": 3,
+    "okMsg": "审阅(shěnyuè, 또는 评审)은 코드 리뷰, 建议(jiànyì)는 제안입니다!",
+    "explanationHtml": "<code>代码审阅通过(코드 리뷰 통과)</code>, <code>建议修改(수정을 제안합니다)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "GitHub 이슈 라벨에 <strong>已修复(yǐ xiūfù)</strong>가 붙어 있을 때의 뜻은?",
+    "choices": [
+      "재현 불가",
+      "수정 완료(Fixed)",
+      "병합 충돌",
+      "리뷰 대기 중"
+    ],
+    "answer": 1,
+    "okMsg": "已(이미) + 修复(수정) = 已修复(yǐ xiūfù, 수정 완료)입니다!",
+    "explanationHtml": "이슈 해결 후 보통 <code>已修复，关闭此Issue(수정 완료되어 이슈를 닫습니다)</code>라고 남깁니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "GitHub에서 <strong>Pull Request(PR)</strong>의 공식 중국어 번역 표현은?",
+    "choices": [
+      "拉取请求(lāqǔ qǐngqiú)",
+      "合并冲突(hébìng chōngtū)",
+      "开源协议(kāiyuán xiéyì)",
+      "快速开始(kuàisù kāishǐ)"
+    ],
+    "answer": 0,
+    "okMsg": "拉取(Pull) + 请求(Request) = 拉取请求(lāqǔ qǐngqiú)입니다!",
+    "explanationHtml": "실무 채팅에서는 줄여서 <code>提PR(PR을 올리다)</code>라고도 흔히 말합니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "Git에서 <strong>메인 브랜치(Main Branch)</strong>를 뜻하는 중국어 표현은?",
+    "choices": [
+      "提交记录(tíjiāo jìlù)",
+      "主分支(zhǔ fēnzhī)",
+      "配置文件(pèizhì wénjiàn)",
+      "单元测试(dānyuán cèshì)"
+    ],
+    "answer": 1,
+    "okMsg": "主(메인) + 分支(브랜치) = 主分支(zhǔ fēnzhī)입니다!",
+    "explanationHtml": "브랜치를 바꾸는 것은 <code>切换分支(qiēhuàn fēnzhī)</code>라고 합니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "이슈나 PR 처리를 끝내고 <strong>‘닫다(Close)’</strong>를 뜻하는 중국어 동사는?",
+    "choices": [
+      "提交(tíjiāo)",
+      "合并(hébìng)",
+      "关闭(guānbì)",
+      "建议(jiànyì)"
+    ],
+    "answer": 2,
+    "okMsg": "关闭(guānbì)는 이슈나 PR을 닫는 Close에 해당합니다!",
+    "explanationHtml": "<code>关闭此Issue(이 이슈를 닫는다)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "코드 리뷰 결과가 <strong>‘리뷰 통과’</strong>일 때 중국어 GitHub에서 쓰는 표현은?",
+    "choices": [
+      "合并冲突(hébìng chōngtū)",
+      "审阅不通过(shěnyuè bù tōngguò)",
+      "强行回滚(qiángxíng huígǔn)",
+      "审阅通过(shěnyuè tōngguò)"
+    ],
+    "answer": 3,
+    "okMsg": "审阅通过(shěnyuè tōngguò)는 코드 리뷰 통과, 审阅不通过는 거절(불합격)입니다!",
+    "explanationHtml": "<code>同意合并(tóngyì hébìng)</code>=머지 승인/동의."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "Git 협업에서 <strong>解决冲突(jiějué chōngtū)</strong>의 올바른 한국어 뜻은?",
+    "choices": [
+      "충돌을 해결하다",
+      "브랜치를 삭제하다",
+      "커밋을 롤백하다",
+      "이슈를 열어 두다"
+    ],
+    "answer": 0,
+    "okMsg": "解决(해결하다) + 冲突(충돌) = 충돌을 해결하다입니다!",
+    "explanationHtml": "머지 컨플릭트 해소 시 <code>解决合并冲突</code>라고 커밋 메시지를 자주 적습니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "Git에서 작업 브랜치를 다른 브랜치로 바꾸는 <strong>切换分支(qiēhuàn fēnzhī)</strong>의 뜻은?",
+    "choices": [
+      "브랜치 병합",
+      "브랜치 전환",
+      "브랜치 충돌",
+      "브랜치 복구"
+    ],
+    "answer": 1,
+    "okMsg": "切换(전환하다) + 分支(브랜치) = 브랜치 전환(git checkout / switch)입니다!",
+    "explanationHtml": "<code>切换(qiēhuàn)</code>은 브랜치뿐 아니라 서버·트래픽 전환에도 두루 쓰입니다."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "Git 저장소의 <strong>提交记录(tíjiāo jìlù)</strong>가 가리키는 것은?",
+    "choices": [
+      "에러 스택 로그",
+      "오픈소스 라이선스",
+      "커밋 히스토리",
+      "환경 변수 목록"
+    ],
+    "answer": 2,
+    "okMsg": "提交(커밋) + 记录(기록) = 커밋 히스토리(Commit History)입니다!",
+    "explanationHtml": "<code>查看提交记录(커밋 기록을 확인하다)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중국어 코드 리뷰에서 <strong>审阅(shěnyuè)</strong>과 같은 뜻으로 자주 쓰이는 동의어는?",
+    "choices": [
+      "冲突(chōngtū)",
+      "回滚(huígǔn)",
+      "关闭(guānbì)",
+      "评审(píngshěn)"
+    ],
+    "answer": 3,
+    "okMsg": "评审(píngshěn)도 审阅(shěnyuè)과 마찬가지로 코드 리뷰(Code Review)를 뜻합니다!",
+    "explanationHtml": "<code>代码评审(dàimǎ píngshěn)</code> = 코드 리뷰."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "리뷰어가 남긴 <strong>建议修改(jiànyì xiūgǎi)</strong>의 올바른 뜻은?",
+    "choices": [
+      "수정을 제안합니다",
+      "삭제를 금지합니다",
+      "병합을 완료했습니다",
+      "충돌을 무시합니다"
+    ],
+    "answer": 0,
+    "okMsg": "建议(제안하다) + 修改(수정하다) = 수정을 제안합니다입니다!",
+    "explanationHtml": "<code>建议修改为…(~로 수정하길 제안합니다)</code>."
+  },
+  {
+    "source": "EP.21 하",
+    "stemHtml": "중국어 실무 리뷰 댓글에서 <strong>合入(hérù)</strong>가 뜻하는 Git 작업은?",
+    "choices": [
+      "롤백하다(Revert)",
+      "머지하다(Merge)",
+      "클론하다(Clone)",
+      "닫다(Close)"
+    ],
+    "answer": 1,
+    "okMsg": "合入(hérù)는 合并(hébìng)의 실무 축약 표현으로 브랜치에 머지한다는 뜻입니다!",
+    "explanationHtml": "<code>合入主分支(메인 브랜치에 머지하다)</code>."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "다음 중국어 GitHub 용어와 영어 원어가 <strong>잘못 연결된 것</strong>은?",
+    "choices": [
+      "拉取请求 — Pull Request",
+      "主分支 — Main Branch",
+      "回滚 — Merge Conflict",
+      "关闭 — Close"
+    ],
+    "answer": 2,
+    "okMsg": "回滚(huígǔn)은 Rollback(롤백)이며, Merge Conflict는 合并冲突(hébìng chōngtū)입니다!",
+    "explanationHtml": "<code>拉取请求(PR)</code>, <code>主分支(Main Branch)</code>, <code>回滚(Rollback)</code>, <code>合并冲突(Merge Conflict)</code>."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "PR 코멘트 <code>请先解决主分支的合并冲突，再重新提交。</code>의 올바른 해석은?",
+    "choices": [
+      "메인 브랜치를 완전히 삭제하고 새 원격 저장소를 다시 클론해 주세요",
+      "먼저 메인 브랜치의 머지 충돌을 해결한 뒤 다시 커밋해 주세요",
+      "메인 브랜치를 이전 안정 버전으로 롤백한 뒤 관련 이슈를 닫아 주세요",
+      "코드 리뷰 절차를 건너뛰고 즉시 메인 브랜치에 강제로 머지해 주세요"
+    ],
+    "answer": 1,
+    "okMsg": "先解决主分支的合并冲突(먼저 메인 브랜치 머지 충돌 해결) + 再重新提交(그다음 다시 제출/커밋)입니다!",
+    "explanationHtml": "<code>重新(chóngxīn)</code>=다시/새로."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "이슈 댓글 <code>该问题已在最新提交中修复，现关闭此Issue。</code>의 뜻으로 알맞은 것은?",
+    "choices": [
+      "이 문제는 최신 커밋에서 새로 발생했으므로 이슈를 계속 열어 둔다",
+      "이 문제는 최신 커밋에서 이미 수정되었으므로 이제 이 이슈를 닫는다",
+      "이 문제는 최신 브랜치와 충돌하므로 직전 커밋을 즉시 롤백해야 한다",
+      "이 문제는 리뷰어가 아직 확인하지 않아 추가 제안을 기다리는 중이다"
+    ],
+    "answer": 1,
+    "okMsg": "已在最新提交中修复(최신 커밋에서 이미 수정됨) + 现关闭此Issue(이제 이 이슈를 닫음)입니다!",
+    "explanationHtml": "<code>该(gāi)</code>=해당, <code>此(cǐ)</code>=이(문어체 <code>这个</code>)."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "리뷰 댓글 <code>代码审阅已通过，建议补充一行单元测试后合并。</code>의 올바른 해석은?",
+    "choices": [
+      "코드 리뷰는 통과했고, 유닛 테스트 한 줄을 추가한 뒤 머지하길 제안한다",
+      "코드 리뷰는 불합격했으니, 모든 유닛 테스트를 삭제한 뒤 다시 커밋하세요",
+      "유닛 테스트가 실패해 충돌이 났으니, 메인 브랜치로 즉시 롤백하세요",
+      "코드 리뷰를 생략하고 유닛 테스트 없이 바로 이슈를 닫아도 괜찮습니다"
+    ],
+    "answer": 0,
+    "okMsg": "代码审阅已通过(코드 리뷰 통과) + 建议补充一行单元测试后合并(유닛 테스트 한 줄 추가 후 머지 제안)입니다!",
+    "explanationHtml": "<code>补充(bǔchōng)</code>=보충·추가하다, <code>单元测试(dānyuán cèshì)</code>=유닛 테스트."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "경고 문구 <code>存在合并冲突，无法直接合并到主分支。</code>가 설명하는 상황은?",
+    "choices": [
+      "리뷰 승인이 완료되어 메인 브랜치에 자동 병합이 끝났다",
+      "머지 충돌이 없어 메인 브랜치 보호 규칙이 해제되었다",
+      "머지 충돌이 있어 메인 브랜치에 직접 병합할 수 없다",
+      "새 브랜치를 만들지 않아 원격 저장소 클론이 중단되었다"
+    ],
+    "answer": 2,
+    "okMsg": "存在合并冲突(머지 충돌 존재) + 无法直接合并到主分支(메인 브랜치에 직접 병합 불가)입니다!",
+    "explanationHtml": "<code>存在(cúnzài)</code>=존재하다/있다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "장애 대응 메시지 <code>新版本上线后报错增多，请立刻回滚到上一个版本。</code>의 뜻은?",
+    "choices": [
+      "새 버전 배포 후 성능이 향상되었으니 기존 브랜치를 삭제해 주세요",
+      "새 버전 배포 전 코드 리뷰를 마쳤으니 바로 PR을 닫아 주세요",
+      "새 버전 배포 시 머지 충돌이 났으니 의존성을 다시 설치해 주세요",
+      "새 버전 배포 후 에러가 늘었으니 즉시 이전 버전으로 롤백해 주세요"
+    ],
+    "answer": 3,
+    "okMsg": "报错增多(에러 증가) + 立刻回滚到上一个版本(즉시 이전 버전으로 롤백)입니다!",
+    "explanationHtml": "<code>上一个版本(shàng yígè bǎnběn)</code>=이전 버전."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "PR 설명란의 <code>本PR修复了空指针异常，并关联了Issue #404。</code>에서 알 수 있는 사실은?",
+    "choices": [
+      "이 PR은 널 포인터 예외를 수정했고 Issue #404와 연결되어 있다",
+      "이 PR은 널 포인터 예외를 새로 유발해 Issue #404를 롤백했다",
+      "이 PR은 리뷰를 거절당해 Issue #404와 함께 강제 삭제되었다",
+      "이 PR은 아직 커밋되지 않아 Issue #404의 재현 단계를 기다린다"
+    ],
+    "answer": 0,
+    "okMsg": "修复了空指针异常(널 포인터 예외 수정) + 关联了Issue #404(Issue #404 연동)입니다!",
+    "explanationHtml": "<code>关联(guānlián)</code>=연관 짓다/링크하다."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "중국어 개발자 채팅에서 <code>线上</code>가 가리키는 환경은?",
+    "choices": [
+      "로컬 디버그 환경",
+      "실제 운영(프로덕션) 환경",
+      "오프라인 문서 보관소",
+      "개인 테스트 브랜치"
+    ],
+    "answer": 1,
+    "okMsg": "线上(xiànshàng)는 중국 IT 실무에서 生产环境(운영 환경)을 뜻하는 대표 표현입니다!",
+    "explanationHtml": "<code>线上崩溃(운영 서버 다운)</code>, <code>线上问题(운영 장애)</code>."
+  },
+  {
+    "source": "EP.21 중",
+    "stemHtml": "리뷰어가 <code>建议把变量名修改为更清晰的英文。</code>라고 적었을 때의 요청은?",
+    "choices": [
+      "변수명을 모두 삭제하고 주석으로 대체하세요",
+      "변수명을 한글로 바꾼 뒤 새 브랜치를 만드세요",
+      "변수명을 더 명확한 영어로 수정하길 제안합니다",
+      "변수명 충돌 때문에 커밋을 전부 롤백하세요"
+    ],
+    "answer": 2,
+    "okMsg": "建议把变量名修改为更清晰的英文(변수명을 더 명확한 영어로 수정하길 제안)입니다!",
+    "explanationHtml": "<code>清晰(qīngxī)</code>=명확하다, <code>修改为…(~로 수정하다)</code>."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "다음 네 코멘트 중 GitHub 협업 문맥에 맞게 <strong>모두 자연스럽게 쓰인 것만</strong> 고른 것은?<br><blockquote>ㄱ. 审阅通过，感谢提交PR，马上合并！<br>ㄴ. 这次更新引起线上崩溃，请立刻回滚到上一个版本。<br>ㄷ. 建议把这个函数拆成两个小模块，代码会更清晰。<br>ㄹ. 因为已经关闭了冲突，所以分支正在安装依赖。</blockquote>",
+    "choices": [
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄹ",
+      "ㄴ, ㄷ, ㄹ",
+      "ㄱ, ㄴ, ㄷ, ㄹ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ(리뷰 통과 후 머지), ㄴ(운영 크래시로 롤백 요청), ㄷ(함수 분리 제안)이 모두 자연스러운 실무 코멘트입니다!",
+    "explanationHtml": "<code>线上(xiànshàng)</code>=운영(프로덕션) 환경, <code>拆成(chāichéng)</code>=~로 쪼개다, <code>清晰(qīngxī)</code>=명확하다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "코드 리뷰어 댓글 <code>整体逻辑没问题，但建议补充异常处理；改完后直接合入主分支即可。</code>의 정확한 해석은?",
+    "choices": [
+      "전체 로직에 심각한 오류가 발견되었으니 즉시 이 PR을 닫고 이전 커밋으로 롤백하세요",
+      "전체 로직은 괜찮으나 예외 처리를 보충해 수정 후 바로 메인 브랜치에 머지하면 된다",
+      "예외 처리가 불필요하게 많으니 전부 삭제하고, 수정 후 새 브랜치로 리뷰를 다시 받으세요",
+      "전체 로직이 메인 브랜치와 충돌하고 있으므로 의존성을 재설치한 뒤 처음부터 다시 커밋하세요"
+    ],
+    "answer": 1,
+    "okMsg": "整体逻辑没问题(전체 로직 문제없음) + 建议补充异常处理(예외 처리 보충 제안) + 直接合入主分支即可(바로 메인 브랜치에 합치면 됨)입니다!",
+    "explanationHtml": "<code>合入(hérù)</code>=머지하다(<code>合并</code>의 실무 축약어), <code>即可(jíkě)</code>=~하기만 하면 된다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "PR 댓글 <code>你的提交破坏了主分支的性能优化，审阅不通过；建议先关闭此PR，否则我会强行回滚。</code>에서 리뷰어의 입장은?",
+    "choices": [
+      "성능 최적화가 개선되었으므로 리뷰를 통과시키고 즉시 메인 브랜치에 병합하겠다",
+      "성능 최적화를 깨뜨려 리뷰를 거절하며, PR을 닫지 않으면 강제로 롤백하겠다",
+      "머지 충돌만 해결하면 성능 최적화가 유지되므로 유닛 테스트 후 바로 승인하겠다",
+      "이미 강제 롤백을 완료했으니 메인 브랜치 대신 새 브랜치를 만들어 다시 제출하라"
+    ],
+    "answer": 1,
+    "okMsg": "破坏了性能优化(성능 최적화 훼손) + 审阅不通过(리뷰 거절) + 建议关闭，否则强行回滚(닫지 않으면 강제 롤백)입니다!",
+    "explanationHtml": "<code>破坏(pòhuài)</code>=망가뜨리다, <code>否则(fǒuzé)</code>=그렇지 않으면, <code>强行(qiángxíng)</code>=강제로."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "팀 협업 규칙에 <code>严禁直接向主分支推送代码，所有改动必须通过拉取请求，经至少两位评审人同意后方可合并。</code>라고 적혀 있다. 이 규칙에 맞는 절차는?",
+    "choices": [
+      "급한 버그 수정이라면 리뷰 없이 메인 브랜치에 직접 푸시한 뒤 사후에 이슈를 닫는다",
+      "PR을 올린 뒤 작성자 본인이 혼자 승인 버튼을 누르면 즉시 메인 브랜치에 병합한다",
+      "모든 변경은 PR을 통해 최소 두 명의 리뷰어 승인을 받은 뒤에야 병합할 수 있다",
+      "PR이 거절되더라도 머지 충돌만 해결하면 리뷰어 동의 없이 강제로 병합할 수 있다"
+    ],
+    "answer": 2,
+    "okMsg": "严禁直接推送(직접 푸시 금지) + 通过拉取请求(PR 경유) + 经至少两位评审人同意后方可合并(최소 2인 리뷰어 승인 후 병합)입니다!",
+    "explanationHtml": "<code>推送(tuīsòng)</code>=푸시(Push), <code>方可(fāngkě)</code>=비로소 ~할 수 있다."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "메인테이너 공지 <code>由于本次合并引入了严重超时问题，我们已回滚该提交并重新打开了关联Issue，欢迎大家继续排查。</code>와 <strong>일치하지 않는 것</strong>은?",
+    "choices": [
+      "이번 머지로 인해 심각한 타임아웃 문제가 새로 유입되었다",
+      "팀은 문제가 된 해당 커밋을 이미 롤백 처리했다",
+      "연관되어 있던 이슈를 다시 열어 계속 원인을 조사하도록 했다",
+      "문제가 완전히 수정되어 연관 이슈를 영구적으로 닫아 버렸다"
+    ],
+    "answer": 3,
+    "okMsg": "重新打开了关联Issue(연관 이슈를 다시 열었다)이므로 ‘이슈를 영구적으로 닫았다’가 틀린 설명입니다!",
+    "explanationHtml": "<code>引入(yǐnrù)</code>=유입시키다/도입하다, <code>重新打开(chóngxīn dǎkāi)</code>=다시 열다(Reopen)."
+  },
+  {
+    "source": "EP.21 상",
+    "stemHtml": "코드 리뷰 스레드에서 <code>已按建议修改并补充了单元测试，同时解决了与主分支的冲突，烦请再次审阅。</code>라고 남겼다. 작성자가 완료한 작업이 <strong>아닌 것</strong>은?",
+    "choices": [
+      "이전 커밋 전체를 롤백하고 이 PR을 완전히 닫아 버렸다",
+      "리뷰어의 제안에 따라 코드를 수정하고 유닛 테스트를 추가했다",
+      "메인 브랜치와의 머지 충돌을 해결해 두었다",
+      "리뷰어에게 다시 한번 코드 리뷰를 요청했다"
+    ],
+    "answer": 0,
+    "okMsg": "제안 반영·유닛 테스트 보충·충돌 해결 후 재리뷰를 요청한 것이며, 롤백하거나 PR을 닫지 않았습니다!",
+    "explanationHtml": "<code>按建议(àn jiànyì)</code>=제안에 따라, <code>烦请(fánqǐng)</code>=번거롭겠지만 ~해 주세요(정중한 요청)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

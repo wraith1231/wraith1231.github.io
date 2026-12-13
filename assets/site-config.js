@@ -143,6 +143,14 @@ window.SITE_CONFIG = {
       ready: true,
       relatedId: "eng1",
       relatedLabel: "1부 공학 영어 보기"
+    },
+    {
+      id: "zh1",
+      course: "개발자 중국어 (1부)",
+      shortCourse: "개발자 중국어(1부 26화)",
+      title: "성조(声调)가 어긋난 전선의 무전",
+      episodes: 26,
+      ready: true
     }
   ]
 };
