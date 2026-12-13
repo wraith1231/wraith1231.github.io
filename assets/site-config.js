@@ -150,7 +150,19 @@ window.SITE_CONFIG = {
       shortCourse: "개발자 중국어(1부 26화)",
       title: "성조(声调)가 어긋난 전선의 무전",
       episodes: 26,
-      ready: true
+      ready: true,
+      relatedId: "zh2",
+      relatedLabel: "2부 실전 커뮤니티 중국어 보기"
+    },
+    {
+      id: "zh2",
+      course: "개발자 중국어 (2부 완결)",
+      shortCourse: "개발자 중국어(2부 26화)",
+      title: "심연의 객잔과 천외(天外)의 비급",
+      episodes: 26,
+      ready: true,
+      relatedId: "zh1",
+      relatedLabel: "1부 입문·기초 중국어 보기"
     }
   ]
 };
