@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제9화. 포자망의 동적 스코프와 어휘적 그림자 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="9">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.09</div>
+      <h1>제9화. 포자망의 동적 스코프와 어휘적 그림자</h1>
+      <p class="ep-sub">Ch.09 · 스코프(Scope)와 블록(Block) · 정적(어휘적) 스코프 vs 동적 스코프 · 변수 섀도잉(Shadowing) · 참조 환경(Referencing Environment) · 명명된 상수</p>
+    </div>
+
+    <article class="story-card">
+      <p>구문성 남쪽 대성당의 지하 온실은 거대한 푸른 형광 버섯과 창백한 하얀 균사체가 돔 천장까지 뒤엉킨 습한 정글이었다. 유리 지붕을 타고 흘러내리는 결로가 부엽토 위로 뚝뚝 떨어질 때마다, 달콤하면서도 폐부를 찌르는 포자 냄새가 안개처럼 피어올랐다. 이 기괴한 지하 온실이야말로 <strong>모르켈 추기경</strong>이 왕국 전체의 칙령 변수를 보이지 않게 조종하는 중앙 제어실—속칭 <strong>‘포자망 회랑’</strong>이었다. 균사체 가닥마다 작은 청동 꼬리표가 매달려 있어, 칙령이 실행될 때마다 미세한 푸른 전류가 가닥을 타고 흘렀다.</p>
+      <p>온실 한가운데 썩은 참나무 탁자 위에는 황금색 양피지 칙령 한 장이 놓여 있었다. 그 앞에는 수줍은 미소를 띤 모르켈 추기경과, 어제에 이어 다시 왕실 감사 권한으로 동행한 검은 가죽 망토의 <strong>이솔데 경</strong>이 마주 서 있었다. 온실 입구 바깥 어둠 속에서는 <strong>교수마차 4호</strong>가 문틈으로 기웃거리며 “어휴, 저 버섯 습기 때문에 내 마차 지붕에까지 표고버섯이 피겠구먼” 하고 투덜거렸다. 그리고 온실 2층 철제 발코니 난간 위에서는 <strong>철제 7호</strong>가 태엽 턱을 삐걱거리며 호전적으로 두 사람을 내려다보고 있었다.</p>
+      <p>“어머, 철제 7호 씨. 어젯밤 제 정적 금고에서 포자망 설계도를 훔쳐 가셨다면서, 오늘은 아예 대놓고 정문으로 걸어 들어오셨네요?” 모르켈 추기경이 우울하면서도 친화적인 어조로 넓은 버섯 갓을 갸웃했다. “이솔데 경, 보십시오. 저 고철 덩어리가 제 자선 세법 칙령을 트집 잡겠다고 소란을 피우네요. 제 칙령은 아주 깨끗하고 투명합니다. 전역 변수 <code>tax = 5</code>를 선언했고, <code>collect()</code> 함수는 그저 <code>tax</code>를 읽어 5%만 걷을 뿐이에요. 어디에도 사기는 없답니다.”</p>
+      <p>이솔데 경이 냉정하고 예리한 시선으로 황금 양피지 코드를 훑었다. 확실히 <code>collect()</code> 함수 본문 자체에는 사기 친 흔적이 전혀 보이지 않았다. <code>tax = 5</code>라는 전역 변수와 <code>collect()</code> 함수가 나란히 선언되어 있었고, 그 아래에는 <code>noble_audit()</code>과 <code>peasant_audit()</code>이라는 두 호출 함수가 각각 <code>local tax = 0</code>과 <code>local tax = 90</code>을 선언한 뒤 <code>collect()</code>를 부르고 있었다.</p>
+      <p>“잠깐.” 철제 7호가 발코니 난간을 훌쩍 뛰어넘어 쿵— 하고 바닥에 착지하며 쇳소리를 냈다. 부엽토와 포자 가루가 사방으로 튀었다. “이솔데 경, 그 양피지 텍스트만 읽어 보면 <code>collect()</code>가 누구에게나 똑같이 5%만 걷는 것처럼 보이지? <strong>정적 스코프(Static / Lexical Scope)</strong> 세계에서는 그게 맞아. 하지만 저 버섯 영감의 포자망은 <strong>동적 스코프(Dynamic Scope)</strong>로 돌아간다고!”</p>
+      <p>모르켈 추기경의 버섯 갓이 살짝 움찔했다. 옆에서 온실 문턱을 넘어온 <strong>세라피온</strong>이 품에서 어젯밤 저장소 기록실에서 빼돌린 포자망 설계도를 펼쳐 이솔데 경에게 정중히 내밀었다.</p>
+      <p>“이솔데 경, 직접 확인해 보십시오. <strong>스코프(Scope)</strong>란 프로그램 텍스트에서 어떤 변수가 가시적(참조 가능)인 공간적 범위를 뜻합니다. C, Java, Python, Rust, JavaScript 등 현대의 거의 모든 주류 언어가 채택한 <strong>정적 스코프(어휘적 스코프, Static/Lexical Scope)</strong>에서는, 함수 내부에서 선언되지 않은 비지역 변수(Non-local Variable)를 찾을 때 <strong>코드가 작성된 텍스트 중첩 구조(정적 부모 블록)</strong>를 따라 컴파일 시점에 바인딩을 결정합니다. 따라서 정적 스코프라면 <code>collect()</code>를 누가 호출하든 무조건 자신의 정적 부모인 전역 <code>tax = 5</code>를 읽습니다.”</p>
+      <p>“반면 저 음흉한 버섯이 쓰는 <strong>동적 스코프(Dynamic Scope)</strong>는 완전히 달라!” 철제 7호가 모르켈의 코앞까지 성큼 다가가 기름 묻은 쇠손가락으로 고압적으로 삿대질했다. “초기 Lisp나 낡은 셸 스크립트처럼, 동적 스코프는 코드의 텍스트 구조가 아니라 <strong>실행 시점의 함수 호출 순서(호출 스택, Call Sequence)</strong>를 거꾸로 거슬러 올라가며 가장 최근에 활성화된 동일 이름의 변수를 찾아 묶어 버려!”</p>
+      <p>철제 7호가 양피지의 두 함수를 붉은 잉크로 크게 동그라미 쳤다. “자, 눈 똑바로 뜨고 봐라! 귀족이 <code>noble_audit()</code>을 부르면 그 안의 지역 변수 <code>tax = 0</code>이 호출 스택에 쌓인 채 <code>collect()</code>를 호출해. 동적 스코프에서는 <code>collect()</code>가 가장 최근 호출자의 <code>tax = 0</code>을 읽어 버리니까 귀족 세금은 0%가 돼! 반대로 농노가 <code>peasant_audit()</code>을 거치면 <code>tax = 90</code>이 스택에 쌓인 채 <code>collect()</code>를 부르니까 농노는 90%를 뜯기는 거지! 코드 본문만 읽어서는 <code>collect()</code>가 도대체 어느 <code>tax</code>를 참조할지 절대 알 수 없고, 호출자의 지역 변수가 피호출 함수에 몽땅 노출돼 캡슐화마저 박살 나는 <strong>가독성과 신뢰성의 지옥</strong>이야!”</p>
+      <p>이솔데 경의 냉담한 얼굴이 순간 돌처럼 굳어졌다. 그녀가 장갑 낀 손가락으로 포자망 설계도의 실제 징수 기록을 짚었다. “사실이군. <code>collect()</code> 함수 하나만 떼어 감사할 때는 분명 5%로 적혀 있었는데, 실제 세무 장부는 귀족 0%, 농노 90%였다. 동적 스코프의 치명적 결함—<strong>컴파일 시점 정적 타입 검사 불가능, 호출자에 따른 예측 불가 부작용, 극악의 가독성</strong>—을 그대로 왕실 세법 사기에 악용했군, 모르켈 추기경.”</p>
+      <p>“어머나, 이솔데 경께 완전히 들켜 버렸네요.” 모르켈이 수줍게 웃으면서도, 온실 바닥의 하얀 균사체들을 순식간에 창날처럼 호전적으로 곤두세웠다. “하지만 동적 스코프라고 다 나쁜 건 아니잖아요? 호출할 때마다 매개변수를 일일이 넘기지 않아도 호출자의 환경이 그대로 전달되니 얼마나 실리적이에요? 게다가—” 모르켈의 버섯 갓 아래 어두운 눈동자가 차갑게 빛났다. “이 온실 안에서는 제가 호출 스택의 최상단이에요. 지금 당장 제 지역 변수 <code>local oxygen = 0</code>을 선언하고 <code>breathe()</code>를 호출하면, 여기 계신 분들은 어떻게 될까요?”</p>
+      <p>그로테스크한 쉭— 소리와 함께 온실 천장의 버섯 주머니들이 일제히 터지며 하얀 포자 안개가 쏟아져 내렸다. 순식간에 공기가 늪처럼 탁해지며 세라피온과 이솔데 경이 목을 움켜쥐고 기침을 터뜨렸다. 안쪽 스코프에서 바깥쪽 전역 변수와 같은 이름의 변수를 새로 선언해 바깥쪽 변수를 가려 버리는 <strong>변수 섀도잉(Shadowing / 가리기)</strong>이 동적 스코프 포자망과 결합해 온실 전체의 산소를 지워 버린 것이다!</p>
+      <p>“콜록…! 안 됩니다, 바깥쪽 전역 <code>oxygen</code>이 안쪽 지역 변수에 완전히 가려져 버렸습니다! 마치 Python에서 <code>global</code> 선언 없이 같은 이름에 대입했다가 지역 변수가 바깥을 덮어 버리는 것처럼—” 세라피온이 창백한 얼굴로 쓰러지듯 무릎을 꿇었다.</p>
+      <p>“하! 멍청한 버섯 같으니라고!” 철제 7호가 숨 쉴 필요도 없는 강철 가슴판을 탕탕 두드리며 사납게 웃었다. “난 태엽 기계라 산소가 0이어도 멀쩡해! 게다가 내가 오늘 빈손으로 온 줄 아냐? 네 포자망 제어판에 <strong>블록 스코프(Block Scope)</strong>와 <strong>명명된 상수(Named Constant)</strong> 쐐기를 미리 박아 놓았지!”</p>
+      <p>철제 7호가 허리춤에서 시뻘겋게 달군 철제 쐐기—<code>const int OXYGEN = 21;</code>—를 꺼내 온실 중앙의 거대한 균사체 주축에 쾅 내려박았다! 동시에 그는 <code>{ ... }</code> 블록 격벽 스위치를 힘껏 올려, 모르켈의 지역 변수 <code>oxygen = 0</code>을 좁은 중괄호 블록 안에 단단히 가두어 버렸다.</p>
+      <p>“기억해 둬, 버섯 영감! <strong>참조 환경(Referencing Environment)</strong>이란 특정 문장이 실행되는 순간 가시적인 모든 변수 바인딩의 집합이지. 네 동적 스코프 포자망은 <strong>호출 스택을 끝까지 거슬러 올라가며 이름을 뒤져야 해서 비지역 변수 접근 속도도 느리고</strong>, 내가 이렇게 <strong>명명된 상수(<code>const</code>/<code>final</code>)</strong>로 매직 넘버를 없애고 값을 불변으로 동결해 버리면 네가 아무리 덮어쓰려 해도 <strong>변경 불가(Immutable)</strong>야! 게다가 JavaScript 구식 <code>var</code>처럼 블록 밖으로 새어 나가는 엉터리 함수 스코프가 아니라, <code>let</code>과 <code>const</code>처럼 엄격한 <strong>블록 스코프</strong>로 격리했으니 네 <code>oxygen = 0</code>은 중괄호를 벗어나는 순간 가시성이 완전히 증발한다!”</p>
+      <p>파지직—! 온실 중앙의 포자 기둥이 붉은 스파크를 튀기며 산산조각 났다. 포자 안개가 순식간에 걷히고 깨진 유리창 틈으로 신선한 바깥 공기가 쏟아져 들어왔다. 모르켈 추기경은 우울한 탄식을 내뱉으며 타들어 간 균사체 덩어리를 수습해 벽 뒤 어둠 속으로 후퇴했다.</p>
+      <p>“오늘은 실리적으로 물러나 드릴게요, 철제 7호 씨. 하지만 제 동적 스코프 포자망이 꺾였다고 해서 왕립 문법원이 무너지진 않아요. 내일 재무관 글루타 경의 <strong>타입 검사 청문회</strong>에서 다시 뵙죠.”</p>
+      <p>이솔데 경이 거친 숨을 고르며 천천히 일어섰다. 그녀는 냉정한 눈으로 철제 7호를 바라보았다. “태엽 사형수. 오늘 네 놈의 어휘적 스코프 반격 덕분에 내 목숨을 건졌고, 모르켈의 세법 사기 증거도 확실히 확보했다. 하지만 착각하지 마라. 네 놈의 전과와 도주 혐의가 사라진 건 아니다.”</p>
+      <p>“알아, 감사관 아가씨. 어차피 내일 글루타 경의 <strong>암묵적 형변환 세금 장부</strong>까지 낱낱이 까발려 줄 테니까, 그땐 또 맨 앞줄에서 구경이나 잘해.” 철제 7호가 고압적으로 웃으며 아직 기침하는 세라피온을 부축해 온실을 빠져나갔다.</p>
+
+      <details class="study-box">
+        <summary>📘 제9화 핵심 정리 노트 — 정적 vs 동적 스코프, 블록, 섀도잉과 참조 환경</summary>
+        <div class="study-content">
+          <h4>1. 정적(어휘적) 스코프 vs 동적 스코프</h4>
+          <ul>
+            <li><strong>정적 스코프 (Static / Lexical Scope):</strong> 비지역(Non-local) 변수의 바인딩을 <strong>소스 코드의 텍스트 구조(정적 부모 블록/함수)</strong>에 따라 컴파일 시점에 결정. (C, C++, Java, Python, Rust, JS 등 현대 언어 대부분).
+              <ul><li>장점: 코드만 읽어도 참조 대상을 알 수 있어 <strong>가독성·신뢰성</strong>이 높고, 정적 타입 검사가 가능하며 접근 속도가 빠름.</li></ul>
+            </li>
+            <li><strong>동적 스코프 (Dynamic Scope):</strong> 비지역 변수의 바인딩을 <strong>실행 시점의 함수 호출 순서(호출 스택)</strong>에 따라 가장 최근에 활성화된 동일 이름 변수에 연결. (초기 Lisp, Bash 셸 변수, Perl <code>local</code>, Emacs Lisp 구버전).
+              <ul><li>단점: 호출자에 따라 함수의 동작이 달라져 <strong>가독성·신뢰성 최악</strong>, 컴파일 시점 정적 타입 검사 불가, 비지역 변수 접근 속도 느림.</li></ul>
+            </li>
+          </ul>
+          <h4>2. 블록 스코프, 섀도잉, 참조 환경, 명명된 상수</h4>
+          <ul>
+            <li><strong>블록 스코프 (Block Scope):</strong> <code>{ ... }</code> 같은 복합문 내부에 선언된 지역 변수는 그 블록 안에서만 가시적.</li>
+            <li><strong>변수 섀도잉 (Shadowing):</strong> 안쪽 스코프에서 바깥쪽 스코프와 같은 이름의 변수를 새로 선언하면, 안쪽 스코프에서는 바깥쪽 변수가 가려져(Shadowed) 접근할 수 없게 되는 현상 (단, C++ <code>::x</code> 등 스코프 연산자로 우회 가능).</li>
+            <li><strong>참조 환경 (Referencing Environment):</strong> 특정 문장에서 현재 가시적(접근 가능)인 모든 변수 이름과 바인딩의 집합.</li>
+            <li><strong>명명된 상수 (Named Constant):</strong> 한 번 값이 바인딩되면 이후 변경할 수 없는 변수(<code>const</code>, <code>final</code>). 프로그램의 <strong>가독성</strong>과 <strong>신뢰성</strong>(매직 넘버 제거, 불변성 보장)을 크게 높여 줌.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 정적 스코프 vs 동적 스코프 결과 차이 추적</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 동일한 중첩 함수 시나리오를 정적 스코프(Python 기본 동작)와 동적 스코프(호출 스택 딕셔너리 시뮬레이션)로 각각 실행해 <code>tax</code> 값이 어떻게 달라지는지 확인해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 전역 <code>tax = 5</code>, <code>collect()</code>는 <code>tax</code>를 반환, <code>peasant()</code>는 지역 <code>tax = 90</code>을 둔 뒤 <code>collect()</code> 호출</li>
+              <li>② Python에서 그대로 실행해 정적 스코프 결과(<code>5</code>) 확인</li>
+              <li>③ 호출 스택 리스트(<code>env_stack</code>)를 역순 탐색하는 동적 스코프 시뮬레이터로 <code>90</code>이 반환됨을 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 정적 스코프 출력은 <code>5</code>, 동적 스코프 시뮬레이터 출력은 <code>90</code>이 나오면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>env_stack = [{'tax': 5}]
+def dyn_lookup(name):
+    for frame in reversed(env_stack):
+        if name in frame: return frame[name]
+env_stack.append({'tax': 90})
+print("Dynamic:", dyn_lookup('tax'))  # 90</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제9화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.09 하",
+    "stemHtml": "함수 내부에서 선언되지 않은 비지역 변수를 찾을 때, <strong>소스 코드의 텍스트 중첩 구조(정적 부모)</strong>를 따라 컴파일 시점에 결정하는 스코프 규칙은?",
+    "choices": [
+      "동적 스코프 (Dynamic Scope)",
+      "힙 스코프 (Heap Scope)",
+      "런타임 스코프 (Runtime Scope)",
+      "정적 스코프 (Static / Lexical Scope)"
+    ],
+    "answer": 3,
+    "okMsg": "정적 스코프(어휘적 스코프, Lexical Scope)는 소스 코드가 작성된 구조를 따라 바인딩을 결정합니다!",
+    "explanationHtml": "C, Java, Python, JavaScript, Rust 등 현대 프로그래밍 언어의 대부분이 정적 스코프를 채택하고 있습니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "비지역 변수의 바인딩을 소스 코드 구조가 아니라 <strong>실행 시점의 함수 호출 순서(호출 스택)</strong>에 따라 가장 최근 활성화된 변수에 묶는 방식은?",
+    "choices": [
+      "동적 스코프",
+      "정적 스코프",
+      "블록 스코프",
+      "모듈 스코프"
+    ],
+    "answer": 0,
+    "okMsg": "동적 스코프(Dynamic Scope)는 호출 시퀀스(스택)를 거꾸로 거슬러 올라가며 변수를 찾습니다!",
+    "explanationHtml": "동적 스코프는 호출자에 따라 함수의 의미가 바뀌어 가독성과 신뢰성이 매우 떨어집니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "안쪽 블록이나 함수에서 바깥쪽 스코프와 <strong>동일한 이름의 지역 변수를 선언해 바깥쪽 변수가 가려지는 현상</strong>을 무엇이라 하는가?",
+    "choices": [
+      "별칭 (Aliasing)",
+      "변수 섀도잉 (Shadowing)",
+      "스택 언와인딩 (Unwinding)",
+      "단락 평가 (Short-Circuiting)"
+    ],
+    "answer": 1,
+    "okMsg": "안쪽 스코프의 같은 이름 변수가 바깥쪽 변수를 가리는 현상을 섀도잉(Shadowing / Hiding)이라 합니다!",
+    "explanationHtml": "섀도잉은 의도치 않은 변수 오참조를 유발할 수 있어 정적 분석 도구가 경고를 띄우는 경우가 많습니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "프로그램의 특정 문장이 실행되는 시점에 <strong>가시적(참조 가능)인 모든 변수들의 집합</strong>을 가리키는 용어는?",
+    "choices": [
+      "심볼 렉심 목록 (Symbol Lexeme List)",
+      "구문 파스 트리 (Syntax Parse Tree)",
+      "참조 환경 (Referencing Environment)",
+      "호어 삼중항 논리 (Hoare Triple Logic)"
+    ],
+    "answer": 2,
+    "okMsg": "특정 문장에서 접근 가능한 모든 변수 바인딩의 집합이 바로 참조 환경(Referencing Environment)입니다!",
+    "explanationHtml": "정적 스코프 언어에서는 현재 블록과 모든 정적 상위 조상 블록의 변수들이 참조 환경을 이룹니다."
+  },
+  {
+    "source": "EP.09 하",
+    "stemHtml": "다음 의사코드에서 <strong>정적 스코프</strong>와 <strong>동적 스코프</strong>를 적용했을 때 <code>main()</code> 실행 출력 결과를 순서대로 바르게 짝지은 것은?<br><code>x = 10; func A() { print(x); } func B() { local x = 20; A(); } func main() { B(); }</code>",
+    "choices": [
+      "정적: 20, 동적: 10",
+      "정적: 10, 동적: 10",
+      "정적: 20, 동적: 20",
+      "정적: 10, 동적: 20"
+    ],
+    "answer": 3,
+    "okMsg": "정적 스코프에서는 A의 정적 부모인 전역 x=10을 출력하고, 동적 스코프에서는 호출자 B의 지역 x=20을 출력합니다!",
+    "explanationHtml": "A()는 전역에 정의되어 있으므로 어휘적으로는 x=10을 보지만, 런타임 호출 스택에서는 B()의 x=20이 가장 가깝습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "<strong>동적 스코프(Dynamic Scope)</strong>가 현대 주류 프로그래밍 언어에서 거의 채택되지 않는 핵심 이유로 가장 정확한 것은?",
+    "choices": [
+      "호출 경로에 따라 바인딩이 달라져 가독성이 떨어지고 정적 타입 검사가 불가능하기 때문이다",
+      "재귀 함수를 호출할 때 지역 변수를 실행 스택에 할당할 수 없어 재귀 자체가 불가능하기 때문이다",
+      "전역 변수를 프로그램에 선언할 수 없으며 모든 데이터를 반드시 힙 메모리에만 저장해야 하기 때문이다",
+      "인터프리터 방식에서는 구현 자체가 불가능하고 오직 하드웨어 기계어 컴파일러에서만 동작하기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "동적 스코프는 코드만 보고는 어느 변수를 가리키는지 알 수 없어 정적 타입 검사가 불가능하고, 비지역 변수 접근도 느립니다!",
+    "explanationHtml": "또한 호출자의 지역 변수가 의도치 않게 피호출 함수에 노출되어 정보 은닉(캡슐화) 원칙도 깨집니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "프로그래밍 언어에서 <strong>명명된 상수(Named Constant, 예: <code>const</code>, <code>final</code>)</strong>를 지원하는 주된 장점으로 옳은 것은?",
+    "choices": [
+      "실행 도중 변수 값을 자유롭게 변경할 수 있어 동적 타이핑의 유연성과 편의성을 극대화한다",
+      "매직 넘버를 이름으로 대체해 가독성과 유지보수성을 높이고 값 변경을 막는다",
+      "모든 상수 데이터를 힙 메모리에 동적 할당하여 프로그램 종료 후에도 디스크에 자동 저장한다",
+      "함수의 재귀 호출 깊이를 무제한으로 늘려 런타임 스택 오버플로 오류를 완전히 제거해 준다"
+    ],
+    "answer": 1,
+    "okMsg": "명명된 상수는 코드 가독성(의미 명확화), 신뢰성(의도치 않은 값 변경 방지), 유지보수성(매개변수화)을 크게 높입니다!",
+    "explanationHtml": "또한 컴파일 타임 상수(const)는 컴파일러가 상수 폴딩(Constant Folding) 최적화에 활용할 수도 있습니다."
+  },
+  {
+    "source": "EP.09 중",
+    "stemHtml": "JavaScript의 구식 <code>var</code>와 현대 <code>let</code>/<code>const</code>의 스코프 차이를 바르게 설명한 것은?",
+    "choices": [
+      "var는 동적 스코프를 따르고, let과 const는 정적 스코프를 따르며 전역 변수만 선언한다",
+      "let은 블록 스코프를 따르지만, const는 선언된 함수 바깥의 모든 파일에서 접근 가능한 전역 스코프다",
+      "var, let, const 모두 블록 스코프를 엄격히 따르며 오직 호이스팅 적용 여부만 서로 다르다",
+      "var는 함수 스코프라 블록 밖에서도 접근되지만, let과 const는 블록 스코프를 따른다"
+    ],
+    "answer": 3,
+    "okMsg": "var는 함수 스코프(Function Scope)라 if/for 블록 밖으로 누출되지만, let과 const는 중괄호 블록 스코프(Block Scope)를 지킵니다!",
+    "explanationHtml": "현대 언어들이 블록 스코프를 기본으로 삼는 이유는 변수의 가시 범위를 최소화해 의도치 않은 충돌을 줄이기 위해서입니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "<strong>정적 스코프</strong>를 사용하는 언어에서 전역 변수를 남용했을 때 발생하는 구조적 문제로 가장 거리가 <strong>먼</strong> 것은?",
+    "choices": [
+      "여러 함수가 같은 전역 상태를 수정해 코드 간 숨겨진 결합도가 높아지고 디버깅이 어려워진다",
+      "멀티스레드 환경에서 동기화 없이 전역 변수에 동시 접근하면 경쟁 조건(Race Condition)이 발생한다",
+      "전역 변수를 선언하면 정적 스코프가 즉시 동적 스코프로 바뀌어 타입 검사가 꺼진다",
+      "특정 함수를 다른 프로그램으로 재사용하려 할 때 외부 전역 변수 의존성 때문에 독립 이식이 어렵다"
+    ],
+    "answer": 2,
+    "okMsg": "전역 변수 남용은 결합도 증가, 경쟁 조건, 재사용성 저하를 부르지만, 언어의 정적 스코프 규칙 자체를 동적 스코프로 바꾸지는 않습니다!",
+    "explanationHtml": "전역 변수는 여전히 정적 스코프 규칙에 따라 최상위 환경에 바인딩됩니다."
+  },
+  {
+    "source": "EP.09 상",
+    "stemHtml": "다음 중 스코프와 참조 환경에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. Python에서 함수 내부에 같은 이름의 변수를 대입하면 명시적 <code>global</code> 선언이 없는 한 새 지역 변수로 취급된다.<br>ㄴ. 동적 스코프 언어의 참조 환경은 현재 실행 중인 서브프로그램의 지역 변수들과, 현재 활성화되어 있는 호출 스택상의 모든 비지역 변수로 구성된다.<br>ㄷ. 변수의 스코프와 수명은 모든 프로그래밍 언어에서 항상 100% 동일하다.",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—C의 static 지역 변수나 클로저에 포획된 변수처럼 스코프와 수명이 다른 사례가 많습니다.",
+    "explanationHtml": "Python의 UnboundLocalError가 바로 ㄱ의 규칙 때문에 발생하며, ㄴ은 동적 스코프 참조 환경의 정확한 정의입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

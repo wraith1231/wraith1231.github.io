@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제17화. 정적 체인의 미궁과 언데드 백작의 도서관 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="17">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 식, 제어, 호출 스택의 역전 · EP.17</div>
+      <h1>제17화. 정적 체인의 미궁과 언데드 백작의 도서관</h1>
+      <p class="ep-sub">Ch.17 · 중첩 서브프로그램의 비지역 변수 접근 · 정적 체인(Static Chain)과 (chain_offset, local_offset) · 디스플레이(Display) 기법 · 동적 스코프 구현(Deep vs Shallow Access)</p>
+    </div>
+
+    <article class="story-card">
+      <p>구문성 구시가지 끝자락, 문법원 기사단조차 함부로 발을 들이지 못하는 치외법권 구역에 <strong>‘고대 법전 도서관’</strong>이 육중한 검은 대리석 돔을 이고 자리 잡고 있었다. 빗물에 부식된 석상 가고일들이 돔 처마마다 웅크려 시커먼 물을 토해 내고 있었고, 철제 정문에는 녹슨 청동으로 주조한 해골 문장이 달빛을 받아 음산하게 번뜩였다. 수백 년 된 양피지 먼지와 눅눅한 아교 냄새, 그리고 값비싼 백단향 향수 냄새가 기묘하게 뒤섞인 도서관 중앙 홀. 천장까지 치솟은 마호가니 서가 사이 붉은 벨벳 안락의자에는 은빛 연미복을 말끔히 걸친 해골 귀족—도서관장 <strong>노크투스 백작</strong>—이 느긋하게 도자기 홍차 잔을 기울이고 있었다. 물론 턱뼈 사이로 따뜻한 홍차가 줄줄 새어 나와 가슴팍의 레이스 턱받이를 흥건히 적시는 그로테스크한 광경이었지만, 백작은 손수건으로 턱을 톡톡 두드릴 뿐 전혀 신경 쓰지 않았다. 젖은 레이스 끝에서 찻방울이 검은 대리석 바닥으로 뚝뚝 떨어질 때마다, 홀 구석의 거대한 괘종시계가 쇳소리를 내며 초침을 꺾었다.</p>
+      <p>“어머나, 귀한 도망자 손님이 오셨군요. 태엽 사형수 철제 7호 공, 그리고 별에서 오신 세라피온 서기님.” 노크투스 백작이 온순하면서도 묘하게 지배적인 어조로 해골 고개를 까딱였다. 안와 깊숙한 곳에서 푸른 인광이 찻잔 수면에 비쳐 일렁였다. “발타자르 기사단장이 성채 전역에 수배령을 내리고 현상금을 두 배로 올렸는데, 제 도서관 지하 <strong>중첩 서브프로그램 서고</strong>까지 제 발로 찾아오시다니 참으로 대담하시군요. 합리적으로 거래합시다. 입장료로 금화 백 냥, 그리고 서고 안의 <strong>정적 체인(Static Chain)</strong> 자물쇠는 직접 푸셔야 합니다. 참고로 자물쇠를 세 번 이상 틀리면 천장의 청동 톱니가 내려와 두 분을 양피지 압착기처럼 납작하게 펴 드립니다.”</p>
+      <p>“입장료 백 냥에 목숨값까지 얹어 받겠다 이거군.” 철제 7호가 어제 비스코스 비자금에서 빼돌린 묵직한 금화 주머니를 툭 던져 주었다. 금화 부딪히는 소리가 서고에 청아하게 울렸고, 노크투스 백작은 마른 손가락뼈로 주머니를 받아 들며 만족스럽게 턱뼈를 달그락거렸다. “값비싼 취미를 가진 해골 영감이군. 좋아, 세라피온. C 언어처럼 함수 안에 함수를 못 넣는 언어라면 비지역 변수가 죄다 주소가 고정된 전역 변수뿐이라 정적 링크 따위가 아예 필요 없겠지만, 이 지하 서고에는 Pascal이나 Ada, Python처럼 함수 안에 함수가 겹겹이 들어 있는 <strong>중첩 서브프로그램(Nested Subprogram)</strong> 법전들이 쌓여 있어. 우리가 찾는 문법원 예외 처리 원전은 3단계 중첩 함수 <code>outer -&gt; middle -&gt; inner</code>의 맨 안쪽 <code>inner</code>가 바깥쪽 <code>outer</code>의 비지역 변수 <code>key</code>를 어떻게 찾아가는지 풀어야만 열리지.”</p>
+      <p>두 사람이 도서관 지하의 가파른 나선형 철계단을 내려가자, 어두컴컴한 천장에서 수십 가닥의 은색 쇠사슬(<strong>정적 링크, Static Link</strong>)과 검붉은 쇠사슬(<strong>동적 링크, Dynamic Link</strong>)이 호출 스택 층계 사이를 거미줄처럼 교차하며 얽혀 있었다.</p>
+      <p>“헷갈리지 마라, 세라피온.” 철제 7호가 쇠손가락으로 붉은 사슬과 은색 사슬을 각각 톡톡 두드리며 쇳소리를 냈다. “붉은 사슬인 <strong>동적 링크</strong>는 런타임에 ‘나를 <em>호출한</em> 함수(Caller)’의 활성화 레코드를 가리켜. 이걸 쭉 따라가면 <strong>동적 체인(Dynamic Chain)</strong>—즉 함수 호출 이력(Call Stack)이 되지. 반면 은색 사슬인 <strong>정적 링크</strong>는 ‘코드 텍스트상 나를 감싸고 있는 <em>어휘적 부모</em> 함수(Static Parent)’의 가장 최근 활성화 레코드를 가리켜! 이 은색 사슬을 쭉 연결한 게 바로 <strong>정적 체인(Static Chain)</strong>이야! 만약 함수 <code>A</code> 안에 중첩된 <code>B</code>가 <code>C</code>를 부르고, 그 <code>C</code>가 다시 <code>B</code>를 호출했다면, 두 번째 <code>B</code>의 정적 링크는 어휘적 부모인 <code>A</code>를 가리키지만 동적 링크는 자신을 부른 <code>C</code>를 가리키게 돼. 코드의 중첩 구조와 실제 호출 순서는 완전히 다를 수 있거든!”</p>
+      <p>“명쾌하군요!” 세라피온이 분석적으로 쇠사슬의 매듭과 눈금을 세어 보았다. “정적 스코프 언어에서 중첩 함수 <code>inner</code>가 바깥쪽 함수 <code>outer</code>의 비지역 변수 <code>x</code>에 접근할 때는, 컴파일 시점에 이미 두 함수의 중첩 깊이 차이—<strong>정적 깊이(Static Depth)의 차</strong>—를 정확히 알 수 있습니다! 따라서 모든 비지역 변수의 위치는 런타임에 이름 문자열을 비교할 필요도 없이 컴파일 시점에 확정되는 정수 쌍 <strong><code>(chain_offset, local_offset)</code></strong>로 완전히 치환되죠!”</p>
+      <p>철제 7호가 씩 웃으며 묵직한 은색 쇠사슬을 잡아당겼다. “맞아! <code>chain_offset</code>은 정적 링크를 <strong>몇 번 타고 올라가야 하는지</strong>(현재 함수 깊이 \(-\) 변수 선언 함수 깊이)를 뜻하고, <code>local_offset</code>은 도착한 그 활성화 레코드 바닥에서 해당 변수가 <strong>몇 바이트 떨어져 있는지</strong>를 뜻해. 예컨대 깊이 3인 <code>inner</code>가 깊이 1인 <code>outer</code>의 지역 변수를 찾으려면 <code>chain_offset = 3 - 1 = 2</code>니까 은색 사슬을 딱 두 번 타고 올라간 뒤 <code>local_offset</code>만큼 이동하면 끝이지! 그리고 함수를 다른 함수의 매개변수로 넘길 때도 정적 링크 정보를 꼭 함께 묶어 넘겨야 올바른 비지역 환경이 유지되는데, 그게 바로 나중에 다룰 클로저의 씨앗이야.”</p>
+      <p>철컥—! 철제 7호가 <code>(2, 16)</code> 청동 다이얼을 맞추자 첫 번째 철문이 묵직하게 열렸다. 하지만 그 너머에는 무려 열두 단계나 중첩된 거대한 회전 서고가 기다리고 있었다. 게다가 바로 그 순간, 위쪽 계단에서 발타자르 기사단장의 판금 갑옷 쇠소리가 쿵쿵 울리며 추격해 오고 있었다!</p>
+      <p>“젠장, 보통 실무 코드는 중첩 깊이가 2~3단계로 얕아서 호출 오버헤드가 적은 정적 체인이 훨씬 유리한데, 여긴 미친 듯이 12단계나 중첩해 놨잖아!” 철제 7호가 혀를 찼다. “정적 체인의 가장 큰 단점이 바로 이거야—중첩 깊이가 깊어질수록 비지역 변수에 접근할 때마다 포인터를 <code>chain_offset</code>번 따라가야 하니 <strong>접근 시간이 \(O(\text{depth})\)로 느려진다</strong>는 거지!”</p>
+      <p>“그래서 고안된 대안이 저 벽면에 걸린 <strong>디스플레이(Display)</strong> 게시판입니다!” 세라피온이 서고 입구의 번쩍이는 청동 색인판을 가리켰다. “정적 링크를 각 스택 프레임 안에 숨겨 두는 대신, 정적 깊이 <code>0, 1, 2, ...</code>마다 현재 활성화된 가장 최근 활성화 레코드의 시작 주소를 별도의 <strong>고속 배열 <code>Display[depth]</code></strong>에 모아 두는 기법이죠! 그러면 중첩 깊이가 12단계든 100단계든 <code>Display[1] + local_offset</code>처럼 단 <strong>한 번의 배열 참조 \(O(1)\)</strong>로 비지역 변수에 즉시 도달할 수 있습니다!”</p>
+      <p>“대신 함수를 호출하고 반환할 때마다 <code>Display</code> 배열을 저장·복원해야 하는 호출 오버헤드가 늘지만, 지금처럼 발타자르 놈이 뒤에서 도끼창 들고 쫓아올 땐 \(O(1)\) 속도가 목숨줄이지!” 철제 7호가 <code>Display[1]</code> 레버를 홱 당기자, 12단계 중첩 서고가 굉음을 내며 순식간에 직선 통로로 정렬되었고 맨 안쪽의 원전 보관함이 스르르 열렸다.</p>
+      <p>그때 서고 천장 발코니에서 노크투스 백작이 홍차 잔을 쟁반에 내려놓으며 신경질적으로 한마디 던졌다. “참으로 합리적이고 창의적인 돌파군요. 덤으로 하나만 더 알려 드리죠. 모르켈 추기경이 쓰는 <strong>동적 스코프</strong> 언어에서는 비지역 변수를 어떻게 찾는지 아십니까? 두 가지죠—실행 시점의 동적 체인을 매번 거슬러 올라가며 변수 이름을 비교하는 느린 <strong>깊은 접근(Deep Access)</strong>은 호출 비용은 적지만 런타임에 변수 이름 문자열을 각 프레임에 꼭 남겨 두어야 하고 탐색이 느리죠. 반대로 변수 이름마다 전용 스택을 두어 맨 위(Top)만 \(O(1)\)로 읽는 <strong>얕은 접근(Shallow Access)</strong>은 변수 읽기는 번개처럼 빠르지만, 함수 호출·반환이 잦고 비지역 접근이 드문 코드에서는 매번 지역 변수 스택을 푸시·팝하느라 오히려 불리합니다! 아, 발타자르 기사단장이 지금 도서관 정문을 부수고 들어오는군요. 내 아끼는 마호가니 문이… 신경질 나게 정말!”</p>
+      <p>노크투스 백작의 말이 끝나기 무섭게, 도서관 정문이 귀를 찢는 굉음과 함께 박살 나며 발타자르 기사단장과 문법원 경비대가 쏟아져 들어왔다. 부서진 마호가니 문짝 파편이 중앙 홀 대리석 바닥을 긁으며 미끄러졌고, 횃불 불빛이 수천 권의 낡은 법전 등가죽 위로 핏빛처럼 번졌다. “숨어 있을 줄 알았다, 고철 놈! 백작 영감, 범인을 숨겨 준 대가는 오늘 밤 이 도서관 채로 치르게 해 주지!” 발타자르가 도끼창을 치켜들며 호령했다.</p>
+      <p>그리고 그 혼란의 틈을 노린 비스코스 대판관의 시뻘건 <strong>예외 폭탄</strong>이 어둠 속에서 호선을 그리며 날아들어, 도서관 지하 서고의 최하층 지지 기둥을 향해 정확히 떨어졌다. 다음 순간, 고대 법전 도서관 전체가 거대한 <strong>스택 언와인딩(Stack Unwinding)</strong>의 붕괴 소용돌이에 휘말리기 시작했다.</p>
+
+      <details class="study-box">
+        <summary>📘 제17화 핵심 정리 노트 — 정적 체인, 디스플레이와 동적 스코프 구현</summary>
+        <div class="study-content">
+          <h4>1. 정적 스코프 중첩 서브프로그램의 비지역 변수 접근</h4>
+          <ul>
+            <li><strong>정적 링크 (Static Link) vs 동적 링크 (Dynamic Link):</strong>
+              <ul>
+                <li><strong>동적 링크:</strong> 나를 <em>호출한</em> 함수(Caller)의 활성화 레코드를 가리킴 (반환 시 스택 복원 및 호출 이력 추적).</li>
+                <li><strong>정적 링크:</strong> 소스 코드상 나를 감싸는 <em>어휘적 부모</em> 함수(Static Parent)의 가장 최근 활성화 레코드를 가리킴 (비지역 변수 접근).</li>
+              </ul>
+            </li>
+            <li><strong>정적 체인 (Static Chain):</strong> 정적 링크들을 연결한 사슬. 비지역 변수 주소는 컴파일 시점에 확정되는 <code>(chain_offset, local_offset)</code> 쌍으로 표현.
+              <ul>
+                <li>\(\text{chain\_offset} = \text{현재 함수의 정적 깊이} - \text{변수가 선언된 함수의 정적 깊이}\)</li>
+                <li>장점: 구현이 단순하고 중첩 깊이가 얕은 실무 코드에서 매우 효율적. 단점: 중첩이 깊어지면 \(O(\text{depth})\) 탐색 비용 증가.</li>
+              </ul>
+            </li>
+            <li><strong>디스플레이 (Display):</strong> 정적 링크들을 각 정적 깊이별로 인덱스화한 별도의 배열 <code>Display[d]</code>에 모아 두어, 어떤 중첩 깊이의 비지역 변수도 <strong>\(O(1)\) 상수 시간</strong>에 접근. 단, 함수 호출·반환 시 Display 갱신 오버헤드 발생.</li>
+          </ul>
+          <h4>2. 동적 스코프 언어의 비지역 변수 접근 구현</h4>
+          <ul>
+            <li><strong>깊은 접근 (Deep Access):</strong> 런타임에 <strong>동적 체인(호출 스택)</strong>을 거슬러 올라가며 변수 이름을 순차 탐색. 호출 비용은 적지만 변수 접근 속도가 느리고(스택 깊이에 비례), 각 프레임에 변수 이름 문자열을 유지해야 함.</li>
+            <li><strong>얕은 접근 (Shallow Access):</strong> 프로그램의 각 변수 이름마다 별도의 전용 스택(또는 중앙 테이블)을 두어, 함수 진입 시 해당 변수 스택에 Push하고 종료 시 Pop. 변수 접근은 항상 스택 Top이므로 <strong>\(O(1)\)로 매우 빠르지만</strong>, 함수 호출·반환 시마다 지역 변수 스택들을 푸시/팝하는 오버헤드가 큼.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 정적 체인 <code>(chain_offset, local_offset)</code> 주소 해석기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 활성화 레코드 객체(<code>static_link</code>, <code>locals</code>)를 연결해 <code>lookup(frame, chain_offset, local_offset)</code> 함수로 정적 체인을 따라 비지역 변수를 읽는 시뮬레이터를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Frame(static_link, locals_list)</code> 클래스 정의 (<code>outer</code> → <code>middle</code> → <code>inner</code> 3단계 중첩 구성)</li>
+              <li>② <code>lookup(cur_frame, chain_offset, local_offset)</code> 함수가 <code>static_link</code>를 <code>chain_offset</code>번 따라 올라간 뒤 <code>locals_list[local_offset]</code> 반환</li>
+              <li>③ <code>inner</code>에서 <code>outer</code>의 1번 지역 변수 <code>(chain_offset=2, local_offset=1)</code> 조회 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>lookup(inner, 2, 1)</code>이 <code>outer</code>의 1번 슬롯 값을 정확히 반환하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class Frame:
+    def __init__(self, static_link, locals_list):
+        self.static_link = static_link; self.locals = locals_list
+def lookup(frame, chain_offset, local_offset):
+    cur = frame
+    for _ in range(chain_offset): cur = cur.static_link
+    return cur.locals[local_offset]</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제17화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.17 하",
+    "stemHtml": "정적 스코프 언어의 중첩 서브프로그램에서, 현재 함수의 활성화 레코드가 <strong>어휘적(정적) 부모 함수의 가장 최근 활성화 레코드</strong>를 가리키기 위해 저장하는 포인터는?",
+    "choices": [
+      "동적 링크 (Dynamic Link)",
+      "반환 주소 (Return Address)",
+      "정적 링크 (Static Link)",
+      "스택 포인터 (Stack Pointer)"
+    ],
+    "answer": 2,
+    "okMsg": "정적 링크(Static Link)는 어휘적 부모의 활성화 레코드를 가리키며, 이를 이은 사슬이 정적 체인(Static Chain)입니다!",
+    "explanationHtml": "반면 동적 링크는 런타임에 자신을 호출한 함수(Caller)의 활성화 레코드를 가리킵니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "정적 깊이(Static Depth)가 4인 중첩 함수 <code>D</code> 내부에서 정적 깊이가 1인 바깥 함수 <code>A</code>의 지역 변수에 접근할 때, 정적 체인의 <strong><code>chain_offset</code></strong> 값은?",
+    "choices": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "okMsg": "chain_offset = 현재 함수 깊이(4) - 변수가 선언된 함수 깊이(1) = 3이므로 정적 링크를 3번 타고 올라갑니다!",
+    "explanationHtml": "같은 함수 내부의 지역 변수는 chain_offset = 0이며, 바로 바깥 정적 부모의 변수는 chain_offset = 1입니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "정적 체인을 매번 따라 올라가는 탐색 비용을 줄이기 위해, <strong>각 정적 깊이별 활성화 레코드 시작 주소를 별도의 배열에 모아 O(1) 접근</strong>을 가능하게 하는 기법은?",
+    "choices": [
+      "묘비 기법 (Tombstone)",
+      "디스플레이 (Display)",
+      "점프 테이블 (Jump Table)",
+      "성크 (Thunk)"
+    ],
+    "answer": 1,
+    "okMsg": "디스플레이(Display) 배열을 사용하면 중첩 깊이가 아무리 깊어도 Display[depth] + local_offset으로 O(1)에 접근할 수 있습니다!",
+    "explanationHtml": "대신 함수 호출과 반환 시마다 Display 배열 항목을 저장·복원하는 오버헤드가 발생합니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "동적 스코프 언어에서 비지역 변수를 찾기 위해 <strong>실행 시점의 동적 체인(호출 스택)을 거슬러 올라가며 변수 이름을 순차 탐색</strong>하는 구현 기법은?",
+    "choices": [
+      "얕은 접근 (Shallow Access)",
+      "정적 체인 접근 (Static Chain)",
+      "깊은 접근 (Deep Access)",
+      "디스플레이 접근 (Display)"
+    ],
+    "answer": 2,
+    "okMsg": "동적 체인을 따라 스택을 깊이 뒤져 올라가는 방식이 깊은 접근(Deep Access)입니다!",
+    "explanationHtml": "깊은 접근은 함수 호출 시 오버헤드가 적지만, 비지역 변수에 접근할 때마다 스택을 탐색해야 해 느립니다."
+  },
+  {
+    "source": "EP.17 하",
+    "stemHtml": "동적 스코프 언어에서 <strong>각 변수 이름마다 별도의 전용 스택을 두어</strong> 비지역 변수 접근을 O(1)로 빠르게 만드는 구현 기법은?",
+    "choices": [
+      "얕은 접근 (Shallow Access)",
+      "깊은 접근 (Deep Access)",
+      "단락 접근 (Short-Circuit Access)",
+      "직교 접근 (Orthogonal Access)"
+    ],
+    "answer": 0,
+    "okMsg": "변수 이름별 스택의 최상단(Top)만 즉시 읽는 방식이 얕은 접근(Shallow Access)입니다!",
+    "explanationHtml": "얕은 접근은 변수 읽기가 매우 빠르지만, 함수 호출·반환 시 해당 함수의 지역 변수들을 각 스택에 푸시/팝하는 비용이 큽니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "<strong>정적 체인(Static Chain)</strong>과 <strong>디스플레이(Display)</strong> 기법의 성능 트레이드오프를 바르게 비교한 것은?",
+    "choices": [
+      "정적 체인은 항상 O(1) 상수 시간에 비지역 변수에 접근하지만, 디스플레이는 중첩 깊이에 비례하는 선형 시간이 걸린다",
+      "정적 체인은 중첩이 얕을 때 호출 비용이 적어 유리하고, 디스플레이는 깊은 중첩에서 O(1) 접근으로 유리하다",
+      "디스플레이는 동적 스코프 언어 전용 기법이고, 정적 체인은 객체지향 언어의 가상 함수 테이블 구현 전용 기법이다",
+      "정적 체인은 재귀 함수 호출을 전혀 지원하지 못하지만, 디스플레이를 쓰면 정적 변수만으로도 재귀 호출이 가능해진다"
+    ],
+    "answer": 1,
+    "okMsg": "실제 프로그램은 대부분 중첩 깊이가 2~3 이하로 얕기 때문에 호출 오버헤드가 적은 정적 체인이 실무에서 더 널리 쓰입니다!",
+    "explanationHtml": "디스플레이는 중첩 깊이가 매우 깊고 비지역 변수 참조가 빈번한 경우에만 정적 체인보다 유리합니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "동적 스코프 구현의 <strong>깊은 접근(Deep Access)</strong>에서 각 활성화 레코드에 반드시 추가로 저장해야 하는 정보로 옳은 것은?",
+    "choices": [
+      "해당 함수를 감싸고 있는 정적 부모 함수의 디스플레이 배열 전체와 중첩 깊이 테이블 복사본",
+      "힙 영역에 동적 할당된 모든 포인터 변수의 자물쇠-열쇠(Lock-and-Key) 검증 번호표 목록",
+      "함수가 반환할 부동소수점 결과값의 IEEE 754 정밀도 반올림 모드와 예외 플래그 설정",
+      "런타임 이름 비교에 필요한 각 지역 변수의 실제 이름(식별자 문자열 또는 심볼 ID)"
+    ],
+    "answer": 3,
+    "okMsg": "깊은 접근은 런타임에 동적 체인을 타고 올라가며 변수 이름을 비교해 찾아야 하므로, 실행 중에도 각 프레임에 변수 이름 정보가 남아 있어야 합니다!",
+    "explanationHtml": "정적 스코프에서는 변수 이름이 컴파일 시점에 (chain_offset, local_offset) 숫자로 완전히 치환되어 런타임에 이름 문자열이 필요 없습니다."
+  },
+  {
+    "source": "EP.17 중",
+    "stemHtml": "C 언어의 일반 함수처럼 <strong>중첩 함수 정의를 허용하지 않는 언어</strong>에서 활성화 레코드에 정적 링크(Static Link)가 필요 없는 이유는?",
+    "choices": [
+      "C 언어는 정적 스코프가 아니라 동적 스코프를 채택해 오직 동적 링크 체인만으로 모든 변수를 찾기 때문이다",
+      "C 언어에서는 모든 지역 변수와 매개변수를 런타임 스택이 아니라 힙 영역에 동적으로 할당해 관리하기 때문이다",
+      "모든 함수의 부모가 전역 스코프 하나뿐이라, 지역 변수가 아니면 고정 주소인 전역 변수이기 때문이다",
+      "C 언어에서는 함수 내부에서 전역 변수나 파일 정적 변수를 참조하는 것 자체가 컴파일 오류로 금지되기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "함수 안에 함수를 중첩할 수 없다면 비지역 변수는 곧 전역(또는 파일 static) 변수뿐이므로 정적 링크 사슬을 탈 필요가 전혀 없습니다!",
+    "explanationHtml": "반면 Pascal, Ada, Python, JavaScript처럼 함수 안에 중첩 함수를 정의할 수 있는 언어에서는 정적 링크(또는 클로저 환경)가 필수입니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "정적 스코프 언어에서 중첩 함수 <code>A</code> 안에 <code>B</code>가 있고, <code>B</code>가 <code>C</code>를 호출하며 <code>C</code>가 다시 <code>B</code>를 호출할 때, 두 번째 <code>B</code>의 활성화 레코드가 가지는 <strong>정적 링크</strong>와 <strong>동적 링크</strong>가 가리키는 대상으로 옳은 것은?",
+    "choices": [
+      "정적 링크는 A의 활성화 레코드, 동적 링크는 C의 활성화 레코드를 가리킨다",
+      "정적 링크는 C의 활성화 레코드, 동적 링크는 A의 활성화 레코드를 각각 가리킨다",
+      "정적 링크와 동적 링크 모두 첫 번째로 호출된 B의 활성화 레코드를 함께 가리킨다",
+      "정적 링크와 동적 링크 모두 직전 호출자인 C의 활성화 레코드를 함께 가리킨다"
+    ],
+    "answer": 0,
+    "okMsg": "B를 어휘적으로 감싸는 정적 부모는 A이므로 정적 링크는 A를, 두 번째 B를 런타임에 호출한 호출자는 C이므로 동적 링크는 C를 가리킵니다!",
+    "explanationHtml": "이처럼 정적 링크(코드의 중첩 구조)와 동적 링크(런타임의 호출 순서)는 서로 다른 활성화 레코드를 가리킬 수 있습니다."
+  },
+  {
+    "source": "EP.17 상",
+    "stemHtml": "다음 중 비지역 변수 접근 구현에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 정적 체인에서 <code>(chain_offset, local_offset)</code> 쌍의 두 값은 모두 컴파일 시점에 정적으로 결정된다.<br>ㄴ. 얕은 접근(Shallow Access)은 함수 호출·반환이 매우 빈번하고 비지역 변수 참조가 드문 프로그램에서 깊은 접근보다 불리할 수 있다.<br>ㄷ. 정적 체인 기법에서는 함수가 다른 함수를 매개변수로 전달받을 때도 정적 링크 정보를 함께 넘겨주어야 올바른 환경을 유지할 수 있다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ, ㄴ, ㄷ 모두 정확한 설명입니다! 특히 ㄷ이 바로 4막에서 다룰 클로저(Closure = 코드 포인터 + 환경 포인터)의 출발점입니다.",
+    "explanationHtml": "얕은 접근은 호출 시마다 지역 변수 스택 갱신 비용이 들므로(ㄴ), 호출이 잦고 비지역 접근이 적으면 오히려 깊은 접근보다 느릴 수 있습니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제28화. 프롤로그의 역추적 미로와 위생적 매크로 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="28">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 동시성의 성채와 JIT의 해방 · EP.28</div>
+      <h1>제28화. 프롤로그의 역추적 미로와 위생적 매크로</h1>
+      <p class="ep-sub">Ch.28 · 논리형 프로그래밍(Prolog: 사실·규칙·질의 · 단일화 Unification · 역추적 Backtracking · 폐쇄 세계 가정) · 메타프로그래밍(텍스트 매크로 vs 위생적 AST 매크로 · 리플렉션)</p>
+    </div>
+
+    <article class="story-card">
+      <p>시커멓고 끈적한 윤활유가 갈라진 가슴 철판 틈새로 뚝, 뚝— 돌바닥에 떨어지며 검은 점선을 그렸다. 타임 루프 코어가 92%나 영구 파괴된 <strong>철제 7호</strong>는 쇠로 된 육신으로 깨어난 이래 태어나서 처음으로 차갑고 선명한 ‘죽음의 공포’를 뼈저리게 느낀 채, <strong>세라피온</strong>의 어깨에 매달리듯 부축받으며 동시성의 성채 외곽 미로—<strong>‘논리 추론과 메타프로그래밍의 회랑’</strong>—으로 필사적으로 도주했다. 눅눅한 석회암 벽면마다 분필로 휘갈겨 쓴 듯한 하얀 논리 술어들이 기괴한 인광을 내뿜고 있었고, 천장에는 코드 조각을 찍어 내는 녹슨 황동 활자 틀이 덜커덩거리며 매달려 있었다.</p>
+      <p>“거기 멈춰라, 철제 7호! 도망칠 곳은 없다!” 뒤편 아치형 복도의 어둠을 찢고 칠흑 같은 가죽 망토가 매섭게 휘날렸다. 왕실 감사관 <strong>이솔데 경</strong>이 문법원 부패 척결을 위해 새로 합류한 젊은 개혁파 수사관들을 이끌고 맹추격해 온 것이다. 그녀의 흰 장갑을 낀 오른손 위에는 차가운 은빛으로 타오르는 <strong>Prolog 논리형 추적 칙령</strong>이 펼쳐져 있었다.</p>
+      <p>“네 놈의 타임 루프 코어가 4층에서 산산조각 났다는 보고를 방금 받았다! 더 이상 새벽 여섯 시로 도망칠 수 없으니 당장 쇠무기를 버리고 투항하라! 내 <strong>논리형 프로그래밍(Logic Programming)</strong> 추론 엔진이 이 회랑의 모든 갈림길과 네 놈의 도주 경로를 단 한 치의 오차도 없이 수학적으로 증명해 낼 것이다!”</p>
+      <p>이솔데 경이 허공에 칙령을 흔들자, <strong>혼 절(Horn Clause)</strong> 기반의 Prolog 지식 베이스가 푸른 룬 문자로 회랑 공중에 길게 늘어섰다.<br>
+      <code>connected(hall4, archive).</code> (사실, Fact)<br>
+      <code>path(X, Y) :- connected(X, Z), path(Z, Y).</code> (규칙, Rule)<br>
+      <code>?- path(hall4, Target).</code> (질의, Query)</p>
+      <p>“젠장… 명령형 언어처럼 ‘어떻게(How)’ 쫓을지 절차를 일일이 짜는 게 아니라, 사실과 규칙으로 ‘무엇(What)’이 참인지만 선언해 놓으면 엔진이 알아서 해답을 파고드는 <strong>선언형 논리 언어(Prolog)</strong>잖아!” 철제 7호가 찢어질 듯한 쇳소리를 내며 헉헉거렸다. 가슴 속 부러진 태엽이 숨 쉴 때마다 <em>끼릭, 끼릭—</em> 비명을 질렀다. “이솔데 경의 추론 엔진이 지금 <strong>단일화(Unification)</strong>—패턴 매칭으로 좌변과 우변의 변수 <code>X, Y, Z</code>에 값을 양방향으로 바인딩—와 <strong>역추적(Backtracking)</strong>—한 갈림길이 막히면 직전 선택지로 되돌아가 다른 규칙을 깊이 우선 탐색(DFS)—으로 우리 은신처와 퇴로를 샅샅이 훑어 내고 있어!”</p>
+      <p>“게다가 Prolog는 <strong>폐쇄 세계 가정(Closed-World Assumption)</strong>을 따릅니다!” 세라피온이 은빛 눈동자를 번뜩이며 침착하지만 다급하게 회랑 갈림길의 낡은 청동 레버를 잡아당겼다. “지식 베이스에 명시되지 않았거나 참으로 증명할 수 없는 사실은 ‘모름’이 아니라 모조리 ‘거짓(False)’으로 간주하죠(부정으로서의 실패)! 철제 7호, 저쪽 아치 문은 이미 수사관들에게 막혔습니다. 제가 이솔데 경의 추론 엔진에 <strong>좌측 재귀 무한 역추적</strong> 함정을 걸고, <strong>메타프로그래밍</strong> 연막으로 경보기를 교란할 테니 틈이 생기는 즉시 5층 계단으로 뛰십시오!”</p>
+      <p>이솔데 경의 수사관단이 양쪽 복도를 완벽하게 에워싸며 포위망을 좁혀 왔다. 그녀가 특유의 냉철한 눈빛으로 3초 시간 정지 이능력을 발동하려 손가락을 튕긴 바로 그 찰나—세라피온이 바닥의 석회암 타일 위로 <strong>위생적 AST 매크로(Hygienic Macro)</strong> 인장과 순환 사실을 담은 <code>connected(A, B)</code> 규칙 한 줄을 쾅—! 내려쳤다! 순식간에 이솔데 경의 Prolog 추론기가 순환 그래프 속에서 불필요한 탐색을 잘라 내는 탈출 조건—<strong>Cut(<code>!</code>) 연산자</strong>—없이 깊이 우선 무한 역추적에 휘말려 빙글빙글 헛돌기 시작했고, 동시에 세라피온이 터뜨린 메타프로그래밍 연막이 회랑 천장에 매달린 구식 <strong>C 스타일 텍스트 매크로</strong> 경보기를 엉뚱한 연산으로 마비시켜 버렸다!</p>
+      <p>자욱한 하얀 연기 속에서 이솔데 경이 시간 정지의 여파를 뚫고 매처럼 몸을 날렸다. 그녀의 차가운 가죽 장갑 끝이 철제 7호의 찢어진 망토 자락을 <em>스윽—</em> 스쳤지만, 불과 한 뼘 차이로 끝내 놓치고 말았다! 5층 계단으로 통하는 육중한 철문이 쾅—! 닫히며 두꺼운 쇠빗장이 걸렸다. 한 치의 빈틈도 없이 완벽하게 짜 놓았던 체포 작전이 아군이었던 세라피온의 기민한 개입으로 아쉽게 무산된, 이솔데 경으로서는 뼈아픈 <strong>작은 실패</strong>였다. 짙은 연기 너머로 닫힌 철문을 노려보며, 이솔데 경이 장갑 낀 손으로 빗장 자국을 매섭게 쓸어내린 뒤 냉담하게 혀를 찼다. “세라피온 서기… 왕립 문법원의 수석 서기라는 자가 끝까지 저 위험하고 망가진 고철을 감싸고도는군. 좋다. 어차피 타임 루프 코어가 산산조각 난 저 놈은 5층 용광로의 열기 속에서 오래 버티지 못한다. 전 대원, 회랑 우회 계단으로 돌아 5층 출구를 완전히 봉쇄하라.”</p>
+      <p>간신히 5층 계단 아래 어두운 철문 뒤에 몸을 숨긴 두 사람. 빗장 너머에서 수사관들이 발맞춰 이동하는 무거운 군화 소리가 서서히 멀어져 갔다. 철제 7호가 차가운 돌벽에 등을 기댄 채 거칠게 숨—아니, 톱니가 갈리는 듯한 쇳소리를 토해 냈다. 붉은 렌즈의 불빛이 기름이 다 탄 등불처럼 위태롭게 깜빡였고, 깨진 가슴 철판 위로 검은 기름 방울이 쉴 새 없이 맺혀 떨어졌다. “하… 살았군. 방금 정말로 목덜미에 쇠고랑이 채워질 뻔했어. 고맙다, 세라피온. 그나저나 방금 문법원의 C 텍스트 매크로 경보기를 대체 어떻게 한 방에 먹통으로 만든 거야?”</p>
+      <p>세라피온이 어둠 속에서 차갑고 고요한 눈으로 철제 7호를 내려다보며 설명했다. “<strong>메타프로그래밍(Metaprogramming)</strong>이란 ‘코드를 생성하거나 조작하는 코드’를 작성하는 기법입니다. 회랑 경보기는 구식 C 언어의 <code>#define SQUARE(x) x * x</code> 같은 <strong>전처리기 단순 텍스트 치환 매크로</strong>를 쓰고 있었죠. 거기에 제가 <code>SQUARE(1 + 2)</code> 형태의 교란 신호를 밀어 넣었더니 <code>1 + 2 * 1 + 2 = 5</code>로 연산자 우선순위가 박살 났고, 이어서 <code>SQUARE(i++)</code>를 넣자 <code>i++</code>가 두 번이나 치환되어 실행되는 <strong>이중 평가(Double Evaluation) 부작용</strong>이 터지며 경보 카운터가 폭주한 겁니다. 게다가 텍스트 매크로는 내부 임시 변수 이름이 호출자 스코프의 변수와 멋대로 겹쳐 버리는 <strong>비위생적(Unhygienic) 변수 포획</strong> 위험까지 안고 있죠.”</p>
+      <p>“반면 네가 방금 바닥에 찍어 낸 건 Lisp·Scheme·Rust가 자랑하는 <strong>위생적 AST 매크로(Hygienic Macro)</strong>였군!” 철제 7호가 붉은 렌즈를 찡그리며 씁쓸하게 웃었다. “단순 문자열 복사가 아니라 컴파일러의 <strong>추상 구문 트리(AST)</strong> 수준에서 코드를 안전하게 생성하고, 매크로 내부 변수가 바깥 스코프 변수와 절대 충돌하지 않도록 컴파일러가 <strong>위생(Hygiene)</strong>을 보장하는 방식! 반대로 런타임에 프로그램이 자신의 클래스·메서드·필드 메타데이터를 들여다보고 동적으로 호출하는 <strong>리플렉션(Reflection, Java/Python)</strong>은 프레임워크에 유연하지만 컴파일 시점 안전성과 실행 속도를 깎아먹지.”</p>
+      <p>설명이 끝난 순간, 계단 아래 어둠에 무거운 침묵이 내려앉았다. 세라피온의 목소리가 얼음처럼 싸늘하게 가라앉았다. “철제 7호. 내가 방금 이솔데 경의 체포를 막아 선 건, 당신의 야망을 돕기 위해서가 아닙니다. 당신이 마지막으로 제정신을 차리고 스스로 멈출 기회를 주기 위해서였습니다. 깨진 가슴을 보십시오. 타임 루프 코어는 이미 망가졌고, 당신은 4막에서 노크투스 백작과 가브리엘을 짓밟으며 자신이 증오하던 문법원 귀족들과 똑같은 괴물이 되어 가고 있습니다. 여기서 멈추고 이솔데 경에게 투항하십시오. 그러면 내가 당신이 문법원의 비리를 파헤친 공로를 증언하겠습니다.”</p>
+      <p>그러나 철제 7호는 검은 기름이 배어 나오는 가슴 철판을 쇠손으로 움켜쥔 채 사납게 고개를 저었다. 그의 붉은 렌즈 속에 처절하고도 뒤틀린 집념이 타올랐다. “투항? 웃기지 마, 세라피온! 여기까지 와서… 이그니스까지 잃고, 열네 번이나 교수대에 매달리며 여기까지 기어 올라왔는데, 어떻게 빈손으로 쇠고랑을 차고 돌아가?! 저 위 5층에 있는 <strong>문법원 JIT 컴파일러 왕좌</strong>만 손에 넣으면… 내 깨진 태엽 심장도, 이 썩어 빠진 왕국의 법전도 내가 직접 완벽하게 다시 컴파일해서 고쳐 버릴 수 있어!”</p>
+      <p>세라피온이 길게 눈을 감았다가 천천히 떴다. 그 맑은 은빛 눈동자에는 이제 분노조차 아닌, 돌이킬 수 없는 파국을 앞둔 깊은 슬픔만이 고여 있었다. “그렇다면… 5층 왕좌실 문 앞까지만 동행하겠습니다. 당신이 끝내 오만의 선을 넘어 스스로 신이 되려 한다면, 그 뒤는 나도 함께할 수 없습니다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제28화 핵심 정리 노트 — 논리형 언어(Prolog)와 메타프로그래밍</summary>
+        <div class="study-content">
+          <h4>1. 논리형 프로그래밍 (Logic Programming — Prolog)</h4>
+          <ul>
+            <li><strong>선언형 패러다임:</strong> ‘어떻게(How) 풀지’ 절차를 지시하는 명령형과 달리, ‘무엇(What)이 참인지’ 논리적 관계를 선언하면 추론 엔진이 해답을 탐색.</li>
+            <li><strong>혼 절 (Horn Clause) 3요소:</strong> <strong>사실 (Fact)</strong>(<code>parent(tom, bob).</code>), <strong>규칙 (Rule)</strong>(<code>grandparent(X, Z) :- parent(X, Y), parent(Y, Z).</code>), <strong>질의 (Query)</strong>(<code>?- grandparent(tom, Who).</code>).</li>
+            <li><strong>핵심 실행 엔진 2가지:</strong>
+              <ul>
+                <li><strong>단일화 (Unification):</strong> 두 논리 항이 같아지도록 변수를 양방향으로 패턴 매칭·바인딩하는 과정.</li>
+                <li><strong>역추적 (Backtracking):</strong> 깊이 우선 탐색(DFS)으로 목표를 증명하다 실패하면 직전 선택 지점으로 되돌아가 다른 규칙·사실을 시도 (Cut <code>!</code> 연산자로 불필요한 역추적 가지치기 가능).</li>
+              </ul>
+            </li>
+            <li><strong>폐쇄 세계 가정 (Closed-World Assumption):</strong> 지식 베이스에서 참으로 증명할 수 없는 명제는 모두 거짓(False)으로 간주(부정으로서의 실패, Negation as Failure).</li>
+          </ul>
+          <h4>2. 메타프로그래밍 (Metaprogramming): 매크로 vs 리플렉션</h4>
+          <ul>
+            <li><strong>C 텍스트 매크로 (<code>#define</code>):</strong> 전처리기가 단순 문자열 치환을 수행 → 연산자 우선순위 깨짐(<code>SQUARE(1+2)</code>), 인자 중복 평가(<code>SQUARE(i++)</code>), 변수 이름 충돌(비위생적) 위험.</li>
+            <li><strong>위생적 AST 매크로 (Hygienic Macro — Scheme, Rust <code>macro_rules!</code>):</strong> 컴파일 시점에 구문 트리(AST) 수준에서 코드를 생성하며, 매크로 내부 변수가 호출자 스코프를 오염시키지 않도록 자동 격리.</li>
+            <li><strong>리플렉션 (Reflection — Java, Python, C#):</strong> 프로그램이 <strong>실행 시점(Runtime)</strong>에 자기 자신의 타입·필드·메서드 메타데이터를 검사하고 동적 호출. 프레임워크(DI, 직렬화)에 강력하지만 컴파일 타임 안전성과 실행 성능이 저하됨.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 미니 Prolog 단일화/역추적 추론기 &amp; Python 리플렉션</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 사실(Fact) 집합에서 재귀 규칙 <code>ancestor(X, Y)</code>를 역추적(Backtracking)으로 증명하는 미니 논리 추론기를 Python 제너레이터로 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>parents = [('tom', 'bob'), ('bob', 'ann'), ('ann', 'pat')]</code> 사실 DB 정의</li>
+              <li>② <code>ancestors(x)</code> 제너레이터가 직접 부모와 재귀적 조상을 모두 <code>yield</code>(역추적 탐색)하도록 구현</li>
+              <li>③ <code>getattr()</code> 리플렉션으로 객체의 메서드를 문자열 이름으로 동적 호출하는 예시 1줄 추가</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>list(ancestors('tom'))</code>이 <code>['bob', 'ann', 'pat']</code>를 모두 도출하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>parents = [('tom', 'bob'), ('bob', 'ann'), ('ann', 'pat')]
+def descendants(x):
+    for p, c in parents:
+        if p == x:
+            yield c
+            yield from descendants(c)
+print(list(descendants('tom')))</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제28화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.28 하",
+    "stemHtml": "Prolog 같은 논리형 언어의 추론 엔진이 질의(Query)를 증명하기 위해 사용하는 두 가지 핵심 실행 메커니즘은?",
+    "choices": [
+      "시프트(Shift)와 리듀스(Reduce) 상향식 파싱",
+      "마크(Mark)와 스윕(Sweep) 가비지 컬렉션",
+      "포크(Fork)와 조인(Join) 병렬 스레드 분할",
+      "단일화(Unification)와 역추적(Backtracking)"
+    ],
+    "answer": 3,
+    "okMsg": "Prolog는 두 논리 항을 맞추는 단일화(Unification)와 실패 시 다른 가지를 탐색하는 역추적(Backtracking)으로 해답을 도출합니다!",
+    "explanationHtml": "개발자는 절차 대신 사실(Fact)과 규칙(Rule)만 선언하고, 탐색 알고리즘은 Prolog 런타임이 자동 수행합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "Prolog에서 지식 베이스에 명시되지 않았거나 <strong>참으로 증명할 수 없는 모든 명제를 거짓(False)으로 간주하는 원칙</strong>을 무엇이라 하는가?",
+    "choices": [
+      "폐쇄 세계 가정 (Closed-World Assumption)",
+      "약한 세대 가설 (Weak Generational Hypothesis)",
+      "처치-로서 정리 (Church-Rosser Theorem)",
+      "리스코프 치환 원칙 (Liskov Substitution Principle)"
+    ],
+    "answer": 0,
+    "okMsg": "증명 실패를 곧 거짓으로 해석하는 원칙이 폐쇄 세계 가정(Closed-World Assumption / Negation as Failure)입니다!",
+    "explanationHtml": "현실의 '모름(Unknown)'과 '거짓(False)'을 구분하지 않는다는 점이 논리형 언어의 중요한 특성입니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "C 언어의 텍스트 매크로 <code>#define MUL(x, y) x * y</code>에 <code>MUL(1 + 2, 3 + 4)</code>를 호출했을 때 실제 계산되는 결과는?",
+    "choices": [
+      "14",
+      "21",
+      "11",
+      "24"
+    ],
+    "answer": 2,
+    "okMsg": "단순 텍스트 치환 결과 1 + 2 * 3 + 4가 되어 곱셈이 먼저 계산되므로 1 + 6 + 4 = 11이 나오는 전형적 텍스트 매크로 버그입니다!",
+    "explanationHtml": "이를 막으려면 #define MUL(x, y) ((x) * (y))처럼 모든 매개변수와 전체 식을 괄호로 감싸야 합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "컴파일 시점에 문자열이 아니라 <strong>추상 구문 트리(AST) 수준에서 코드를 생성하고, 매크로 내부 변수가 호출자 스코프 변수와 충돌하지 않도록 격리</strong>하는 현대 매크로는?",
+    "choices": [
+      "전처리기 텍스트 매크로 (Text Macro)",
+      "위생적 매크로 (Hygienic Macro)",
+      "동적 스코프 매크로 (Dynamic Macro)",
+      "자유 공용체 매크로 (Union Macro)"
+    ],
+    "answer": 1,
+    "okMsg": "Scheme, Rust 등이 지원하는 위생적 매크로(Hygienic Macro)는 C 매크로의 우선순위 붕괴와 변수 이름 충돌을 근본적으로 막아 줍니다!",
+    "explanationHtml": "매크로 확장이 컴파일러의 AST 단계에서 이루어지므로 타입 검사도 온전히 통과해야 합니다."
+  },
+  {
+    "source": "EP.28 하",
+    "stemHtml": "프로그램이 <strong>실행 시점(Runtime)에 자기 자신의 클래스, 메서드, 필드 등 타입 구조 정보를 조회하고 동적으로 호출</strong>할 수 있는 메타프로그래밍 기능은?",
+    "choices": [
+      "커링 (Currying)",
+      "단락 평가 (Short-Circuiting)",
+      "스택 언와인딩 (Stack Unwinding)",
+      "리플렉션 (Reflection)"
+    ],
+    "answer": 3,
+    "okMsg": "런타임 자기 성찰 및 동적 호출 기능이 리플렉션(Reflection)이며, Spring DI 컨테이너나 JSON 직렬화 라이브러리의 핵심 기반입니다!",
+    "explanationHtml": "대신 컴파일 시점 타입 검사를 우회하기 쉽고 실행 성능 오버헤드가 크다는 트레이드오프가 있습니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "C 언어의 <code>#define MAX(a, b) ((a) &gt; (b) ? (a) : (b))</code>처럼 괄호를 완벽히 쳐 두었더라도, <code>MAX(i++, j++)</code> 호출 시 여전히 발생하는 치명적 버그는?",
+    "choices": [
+      "삼항 조건 연산자 내부에서는 증감 연산자(++)를 아예 사용할 수 없어 전처리 단계에서 문법 오류가 발생한다",
+      "전처리기가 텍스트 치환 과정에서 개발자가 적어 둔 괄호를 모두 삭제해 버려 연산자 우선순위가 다시 깨진다",
+      "인자 식이 두 번 치환되어 더 큰 쪽의 변수가 2번 증가하는 이중 평가 부작용이 터진다",
+      "MAX 매크로가 비교 연산마다 힙 메모리를 동적 할당한 뒤 해제하지 않아 심각한 메모리 누수가 발생한다"
+    ],
+    "answer": 2,
+    "okMsg": "텍스트 매크로는 인자를 값으로 한 번 평가하는 게 아니라 식 텍스트 자체를 두 번 복사해 넣으므로 부작용(i++)이 두 번 실행됩니다!",
+    "explanationHtml": "그래서 현대 C/C++에서는 함수형 매크로 대신 타입 안전하고 인자를 한 번만 평가하는 inline 함수나 템플릿 사용을 강력히 권장합니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "Prolog의 <strong>단일화(Unification)</strong>가 일반 명령형 언어의 대입문(<code>=</code>)과 근본적으로 다른 점은?",
+    "choices": [
+      "양방향 패턴 매칭으로 양쪽 변수를 일치시켜 바인딩하고 실패 시 역추적을 유발한다",
+      "오직 좌변의 단일 변수에 우변의 상수값만 덮어쓸 수 있으며 이미 바인딩된 변수를 언제든 재대입해 갱신한다",
+      "기본 정수형과 실수형 스칼라 변수에만 적용할 수 있고 복합 구조체나 리스트 패턴 분해에는 적용할 수 없다",
+      "컴파일 시점의 정적 타입 검사 단계에서만 수행되며 실행 시점의 질의 응답 과정에는 전혀 관여하지 않는다"
+    ],
+    "answer": 0,
+    "okMsg": "Prolog의 단일화는 양방향 패턴 매칭이라 하나의 관계 규칙을 정방향 계산(입력→출력)과 역방향 추론(출력→입력) 양쪽으로 모두 쓸 수 있습니다!",
+    "explanationHtml": "예컨대 append(X, Y, [1, 2, 3]) 질의 하나로 리스트를 쪼개는 모든 (X, Y) 쌍을 역방향으로 생성해 낼 수 있습니다."
+  },
+  {
+    "source": "EP.28 중",
+    "stemHtml": "<strong>컴파일 타임 메타프로그래밍(매크로·코드 생성)</strong>과 <strong>런타임 메타프로그래밍(리플렉션)</strong>의 트레이드오프를 바르게 비교한 것은?",
+    "choices": [
+      "런타임 리플렉션은 실행 속도가 가장 빠르고 바이너리 크기가 작으며, 컴파일 타임 매크로는 실행 중에만 동작해 가장 느리다",
+      "컴파일 타임 매크로는 런타임 비용이 없고 정적 검사를 지키며, 리플렉션은 유연한 대신 느리다",
+      "컴파일 타임 매크로는 모든 동적 타입 스크립트 언어에서만 지원되고, 리플렉션은 오직 저수준 어셈블리어에서만 지원된다",
+      "두 기법 모두 컴파일러의 구문 분석과 타입 검사 단계를 완전히 건너뛰므로 구문 오류가 있어도 무조건 정상 실행된다"
+    ],
+    "answer": 1,
+    "okMsg": "현대 프레임워크들(예: Rust serde, Java Quarkus/Micronaut)은 런타임 리플렉션의 느린 시동·실행 비용을 없애기 위해 컴파일 타임 코드 생성/매크로로 이동하는 추세입니다!",
+    "explanationHtml": "실행 시점 유연성(리플렉션) vs 제로 런타임 오버헤드 및 조기 오류 검출(컴파일 타임 매크로)의 전형적 트레이드오프입니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "Prolog의 깊이 우선(DFS) 역추적 엔진에서 <code>ancestor(X, Y) :- ancestor(X, Z), parent(Z, Y).</code>처럼 <strong>재귀 호출을 규칙 본문의 맨 앞(좌측 재귀)</strong>에 두었을 때 발생하는 문제는?",
+    "choices": [
+      "Prolog 추론 엔진이 실행 전 자동으로 규칙 순서를 재배열해 항상 O(1) 상수 시간에 모든 정답을 도출한다",
+      "단일화 알고리즘이 좌측 재귀 규칙을 만나는 즉시 탐색을 조기 종료하고 지식 베이스의 모든 사실을 참으로 반환한다",
+      "폐쇄 세계 가정이 런타임에 자동으로 해제되어 증명되지 않은 미지의 사실까지 모두 참(True)으로 출력된다",
+      "논리적으로는 참이지만 위→아래·좌→우 DFS 전략 때문에 종료하지 못하고 무한 재귀에 빠질 수 있다"
+    ],
+    "answer": 3,
+    "okMsg": "Prolog는 순수 논리처럼 보이지만 실제로는 고정된 DFS 탐색 순서를 쓰므로, 규칙과 절의 순서에 따라 무한 루프에 빠질 수 있는 절차적 한계가 있습니다!",
+    "explanationHtml": "따라서 기저 사례(Base Fact)를 먼저 두고, 재귀 호출은 본문의 뒤쪽(우측)에 배치해야 안전하게 종료합니다."
+  },
+  {
+    "source": "EP.28 상",
+    "stemHtml": "다음 중 논리형 언어와 메타프로그래밍에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. Prolog의 <strong>Cut(<code>!</code>) 연산자</strong>는 이미 찾은 선택 지점 이전으로의 불필요한 역추적을 차단해 탐색 효율을 높인다.<br>ㄴ. Lisp 계열 언어의 <strong>동형성(Homoiconicity)</strong>—코드와 데이터가 동일한 리스트(S-표현식) 구조—은 강력한 AST 매크로 작성을 매우 쉽게 만든다.<br>ㄷ. Rust의 절차적 매크로(<code>#[derive(Debug)]</code> 등)는 프로그램 실행 시점에 리플렉션으로 코드를 생성한다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—Rust의 #[derive(...)] 절차적 매크로는 런타임 리플렉션이 아니라 컴파일 시점에 토큰 스트림/AST를 변환해 코드를 생성합니다.",
+    "explanationHtml": "Prolog Cut은 효율을 높이는 대신 순수 선언적 의미를 일부 깨뜨리며(ㄱ), Lisp의 Code-as-Data(동형성)는 메타프로그래밍의 정점입니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

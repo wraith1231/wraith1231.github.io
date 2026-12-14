@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제13화. 부작용의 독약과 단락 평가의 외줄타기 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="13">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 식, 제어, 호출 스택의 역전 · EP.13</div>
+      <h1>제13화. 부작용의 독약과 단락 평가의 외줄타기</h1>
+      <p class="ep-sub">Ch.13 · 산술 수식과 피연산자 평가 순서 · 함수적 부작용(Functional Side Effects) · 참조 투명성(Referential Transparency) · 단락 평가(Short-Circuit Evaluation)와 복합 대입</p>
+    </div>
+
+    <article class="story-card">
+      <p>두 슬라임—비스코스 대판관과 글루타 경—이 연합 전선을 꾸린 지 이틀째. 구문성 뒷골목의 축축한 폐마구간에 숨겨 둔 <strong>교수마차 4호</strong> 안은 밤새 끓여 낸 쇠기름과 타다 남은 촛농, 젖은 가죽 냄새로 눅눅했다. 천장의 녹슨 등불이 흔들릴 때마다 마차의 낡은 참나무 벽면이 스스로 삐걱거리며 파렴치하고 경박한 목소리로 투덜거렸다.</p>
+      <p>“어이, 고철 나으리. 슬라임 두 마리가 손잡고 제네릭 결계까지 쳐 놓았는데, 이번엔 또 무슨 사기극을 꾸미실 셈이오? 내 쇠바퀴에 또 점액이나 녹물 튀기면 이번엔 진짜로 문짝 걸어 잠그고 나 혼자 도망갈 거요. 나도 은퇴해서 시골 장터 마차나 끌고 싶다고!”</p>
+      <p>“닥치고 바퀴 축에 기름이나 발라, 이 썩은 마차야.” 철제 7호가 쇠손가락 끝에 붉은 잉크를 찍어 누런 양피지 위에 기괴한 수식 한 줄을 긁적이며 사납게 웃었다. 철제 턱관절이 찰칵이며 울렸다. “슬라임 둘이 뭉쳤다고? 그럼 저 놈들의 뒤를 봐주는 <strong>모르켈 추기경</strong>과 <strong>비스코스 대판관</strong> 사이를 찢어 놓으면 그만이지. 세라피온, 이 수식 한 줄이 왕국 문법원 최상층부를 어떻게 박살 내는지 구경해 봐.”</p>
+      <p><code>a = 10; b = a + fun(&amp;a);</code></p>
+      <p>세라피온이 등불 아래로 양피지를 끌어당겨 들여다보며 미간을 좁혔다. “이건… 전형적인 <strong>함수적 부작용(Functional Side Effects)</strong> 함정이군요. 함수가 반환값을 계산하는 것 외에 참조 매개변수나 전역 변수의 상태를 슬쩍 바꿔 버리는 현상 말입니다. 만약 <code>fun(&amp;a)</code>가 호출되면서 내부에서 인자 <code>a</code>의 값을 <code>20</code>으로 덮어쓰고 <code>5</code>를 반환한다면, <code>a + fun(&amp;a)</code>의 결과는 <strong>피연산자 평가 순서(Operand Evaluation Order)</strong>에 따라 완전히 두 갈래로 찢어집니다.”</p>
+      <p>“정확해!” 철제 7호가 붉은 렌즈를 번뜩이며 손뼉을 짝 쳤다. “컴파일러가 왼쪽 <code>a</code>를 먼저 읽으면 <code>10 + 5 = 15</code>가 나오고, 오른쪽 <code>fun(&amp;a)</code>를 먼저 실행해 <code>a</code>를 <code>20</code>으로 바꾼 뒤 왼쪽 <code>a</code>를 읽으면 <code>20 + 5 = 25</code>가 나오지! C나 C++은 컴파일러가 레지스터를 마음대로 재배치해 속도를 뽑으라고 피연산자 평가 순서를 <strong>미지정(Unspecified)</strong>으로 풀어 두는 경우가 많아. 반대로 Java나 Python은 어느 기계에서 돌려도 똑같은 결과가 나오도록 <strong>왼쪽에서 오른쪽으로 엄격히 고정</strong>해서 이식성과 신뢰성을 지키는 대신, 컴파일러의 연산 순서 재배치 최적화 여지를 포기했지! 그러니까 똑같은 칙령 수식이 비스코스의 C풍 컴파일러에서는 15로, 모르켈의 포자 인터프리터에서는 25로 터져 버리는 거야!”</p>
+      <p>세라피온이 침착하지만 냉소적으로 철제 7호를 바라보았다. “그래서 이걸 모르켈 추기경과 비스코스 대판관의 공동 예산 결재서에 몰래 끼워 넣어, 서로가 상대를 군자금 횡령범으로 의심하게 만들겠다는 겁니까? 게다가 부동소수점 세율 합산에도 함정을 파 두셨더군요. 수학에서는 <code>(a + b) + c == a + (b + c)</code> 결합법칙이 늘 성립하지만, 유한 비트 정밀도와 반올림 오차가 있는 IEEE 754 부동소수점에서는 <code>(1e20 + -1e20) + 1</code>은 <code>1</code>인데 <code>1e20 + (-1e20 + 1)</code>은 <code>0</code>이 되어 결합법칙이 깨집니다. 참으로 치밀하고도 치졸한 이간질이군요.”</p>
+      <p>“치졸? 하! 이 교수대 바닥에서 <strong>참조 투명성(Referential Transparency)</strong> 따위나 지키다간 사흘 만에 녹슬어 굶어 죽어.” 철제 7호가 쇠턱을 괴며 낄낄거렸다. “참조 투명성이란, 프로그램 안의 어떤 식이든 <strong>같은 값을 가진 다른 식으로 바꿔 끼워도 전체 프로그램의 의미와 동작이 1도 변하지 않는 성질</strong>을 뜻해. 순수 함수형 언어처럼 부작용이 전혀 없는 식에서만 성립하지. 예컨대 <code>res1 = (fun(a) + b) / (fun(a) - c)</code>를 <code>t = fun(a); res2 = (t + b) / (t - c)</code>로 고쳤을 때, <code>fun(a)</code>에 부작용이 있다면 <code>res1</code>과 <code>res2</code>는 완전히 딴판인 숫자가 튀어나와 참조 투명성이 산산조각 나거든!”</p>
+      <p>그때 마차 지붕 위에서 젖은 기와를 긁는 발톱 소리가 들리더니, 까마귀 수인 정보상 <strong>브람</strong>이 반질거리는 검은 깃털을 뽐내며 창문 틈으로 부리를 들이밀었다. 잉크 묻은 발톱에 낡은 종이 쪽지가 들려 있었다. “야, 고철 7호. 네가 부탁한 문법원 공동 결재실의 경비 교대 시간표 가져왔어. 정보료는 나중에 이자 붙여서 받을 거야. 근데 거기 문지기 경보 장치가 좀 골때리더라. 철문 자물쇠에 <code>if (p != NULL &amp;&amp; p-&gt;seal == VALID)</code>라고 적힌 <strong>단락 평가(Short-Circuit Evaluation)</strong> 잠금장치가 걸려 있었어.”</p>
+      <p>“오, <strong>단락 평가(Short-Circuit Evaluation)</strong>!” 철제 7호가 호전적으로 눈을 빛내며 쪽지를 낚아챘다. “논리 연산자 <code>&amp;&amp;</code>(AND)나 <code>||</code>(OR)를 계산할 때, <strong>앞쪽 피연산자만 보고 전체 식의 참·거짓이 이미 확정되면(<code>false &amp;&amp; ...</code> 또는 <code>true || ...</code>) 뒤쪽 피연산자는 아예 쳐다보지도 않고 건너뛰는 기법</strong>이지! <code>p != NULL</code>이 거짓이면 뒤쪽 <code>p-&gt;seal</code>을 아예 실행하지 않으니 <code>NULL</code> 역참조 크래시를 피할 수 있고, 배열 루프에서도 <code>while (i &lt; n &amp;&amp; arr[i] != key)</code>처럼 범위 초과 오류를 한 줄로 깔끔하게 막아 주지.”</p>
+      <p>“하지만 단락 평가에도 교활한 함정이 숨어 있습니다.” 세라피온이 즉시 손가락을 들어 경고했다. “만약 오른쪽 피연산자에 <code>(a &gt; b) &amp;&amp; (count++ &gt; 0)</code>처럼 <strong>상태 변경 부작용(<code>count++</code>)</strong>이 숨어 있으면, 왼쪽 <code>a &gt; b</code>가 거짓일 때 오른쪽 증가 연산이 아예 생략되어 버려 미묘한 논리 버그를 만듭니다! C, Java, Python은 <code>&amp;&amp;</code>와 <code>||</code>(또는 <code>and</code>/<code>or</code>)에서 단락 평가를 기본 제공하지만, Ada처럼 일반 <code>and</code>는 양쪽을 다 평가하고 <code>and then</code>이나 <code>or else</code>를 명시해야만 단락 평가가 작동하는 언어도 있죠.”</p>
+      <p>“그래서 내가 문법원 결재실 경보 장치의 <code>||</code> 뒤에 숨겨진 <strong>부작용 침입자 기록기</strong>를 역이용할 거야.” 철제 7호가 고압적으로 웃으며 마차 문을 발로 차 열었다. 빗방울이 철제 어깨에 부딪히며 튀었다. “자, 모르켈과 비스코스 사이에 부작용 독약을 꽂으러 갈 시간이다. 이간질 작전 개시 찬성하는 놈 손 들어!”</p>
+      <p>교수마차 4호도, 브람도, 세라피온도 아무도 손을 들지 않았지만, 철제 7호는 이미 빗속 어둠으로 성큼 뛰어내렸다. 그날 밤 자정, 왕립 문법원 공동 결재실 앞. 철제 7호는 붉은 인장이 깜빡이는 경보 장치의 <code>(is_noble || log_intruder())</code> 조건문에서 앞쪽 <code>is_noble</code> 슬롯에 위조한 귀족 인장(참)을 먼저 밀어 넣었다. 앞쪽이 <code>true</code>로 확정되자, 단락 평가 덕분에 뒤쪽 <code>log_intruder()</code>(침입자 경보 및 장부 기록 부작용 함수)는 아예 호출조차 되지 않고 건너뛰어지며 육중한 철문이 소리 없이 스르륵 열렸다!</p>
+      <p>결재실 안으로 들어선 철제 7호는 은촛대 아래 놓인 <strong>문법원 비상 군자금 배정 칙령</strong>을 펼쳐 들었다. 양피지에는 모르켈 추기경과 비스코스 대판관의 서명란이 나란히 비어 있었다. 철제 7호는 깃펜을 집어 들고, C 스타일 연쇄 대입 <code>a = b = 0;</code>(대입 연산자 <code>=</code>가 값을 반환하는 수식이자 우결합성을 갖는 특성) 아래에 <strong>전위 증가(<code>++x</code>: 먼저 증가 후 값 사용)</strong>와 <strong>후위 증가(<code>x++</code>: 값 사용 후 증가)</strong>, 그리고 참조 부작용 함수가 흉측하게 얽힌 수식 한 줄—<code>budget = x++ + ++x + audit(&amp;x);</code>—을 정교하게 새겨 넣었다.</p>
+      <p>“C 표준에서도 한 시퀀스 포인트 안에서 같은 변수를 두 번 이상 수정하며 읽는 <code>x++ + ++x</code>는 어떤 결과가 튀어나와도 할 말 없는 <strong>미정의 동작(Undefined Behavior)</strong>이지.” 철제 7호가 잉크를 호호 불어 말리며 음흉하게 중얼거렸다. “내일 아침 비스코스의 강타입 집행기와 모르켈의 균사체 해석기가 이 칙령을 동시에 실행하는 순간, 두 놈은 서로 전혀 다른 군자금 숫자를 보고 미친 듯이 상대방 멱살을 잡게 될 거야.”</p>
+      <p>결재실을 빠져나와 빗물 고인 회랑을 걷는 철제 7호의 뒤에서, 세라피온이 날개를 접은 채 조용히 속삭였다. “당신은 방금 문법원 두 수장을 싸움 붙이기 위해 왕국 군자금 장부에 미정의 동작 폭탄을 심었습니다. 만약 그 혼란의 불똥이 애꿎은 평민들의 세금 장부로 튀면 어떡할 겁니까?”</p>
+      <p>“걱정 마, 외계인. 저 놈들이 서로 멱살 잡고 뒹구는 사이에 내가 구문성 전체의 제어권을 쥐면 그만이니까.” 철제 7호의 붉은 렌즈에는 이제 단순한 사형수 탈출을 넘어, 문법원 꼭대기 옥좌를 향한 위험하고도 탐욕스러운 광채가 어른거리기 시작하고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제13화 핵심 정리 노트 — 수식, 부작용, 참조 투명성과 단락 평가</summary>
+        <div class="study-content">
+          <h4>1. 피연산자 평가 순서, 부작용과 참조 투명성</h4>
+          <ul>
+            <li><strong>함수적 부작용 (Functional Side Effect):</strong> 함수가 반환값을 계산하는 것 외에 <strong>매개변수(참조/포인터)나 전역 변수의 값을 변경</strong>하는 현상.</li>
+            <li><strong>피연산자 평가 순서 문제:</strong> <code>a + fun(&amp;a)</code>처럼 부작용이 있는 식은 왼쪽·오른쪽 중 어느 피연산자를 먼저 평가하느냐에 따라 결과가 달라짐.
+              <ul><li>해법: ① 언어 차원에서 함수 부작용을 금지(순수 함수형 언어), ② 언어 명세에서 <strong>평가 순서를 왼쪽→오른쪽으로 엄격히 고정</strong>(Java, Python — 단, 컴파일러 최적화 여지 축소).</li></ul>
+            </li>
+            <li><strong>참조 투명성 (Referential Transparency):</strong> 식 안의 임의의 부분식을 <strong>그와 같은 값을 가진 다른 식으로 치환해도 프로그램의 전체 의미가 변하지 않는 성질</strong>. 부작용이 없는 순수 식에서만 성립하며, 코드 이해와 수학적 증명·병렬화를 극적으로 쉽게 만듦.</li>
+          </ul>
+          <h4>2. 단락 평가 (Short-Circuit Evaluation)와 대입문</h4>
+          <ul>
+            <li><strong>단락 평가:</strong> 논리식(<code>A &amp;&amp; B</code>, <code>A || B</code>)에서 왼쪽 <code>A</code>만으로 전체 결과가 확정되면(<code>false &amp;&amp; ...</code>, <code>true || ...</code>) 오른쪽 <code>B</code>를 <strong>평가하지 않고 건너뛰는 기법</strong>.</li>
+            <li><strong>장점:</strong> <code>(p != NULL &amp;&amp; p-&gt;val &gt; 0)</code>이나 <code>(i &lt; n &amp;&amp; arr[i] == key)</code>처럼 런타임 오류(널 역참조, 배열 범위 초과)를 안전하게 방지.</li>
+            <li><strong>주의점:</strong> 오른쪽 피연산자에 부작용(<code>count++</code> 등)이 있을 때 조건에 따라 실행되거나 생략되어 미묘한 버그를 유발할 수 있음.</li>
+            <li><strong>단항 증감/복합 대입:</strong> <code>a += b</code>(복합 대입), <code>++a</code>(전위: 증가 후 값 사용) vs <code>a++</code>(후위: 값 사용 후 증가). 한 식 안에서 같은 변수를 여러 번 수정하는 <code>x++ + ++x</code>는 C/C++에서 <strong>미정의 동작(Undefined Behavior)</strong>.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 단락 평가와 부작용 트랩 실험</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python에서 <code>and</code>/<code>or</code> 단락 평가가 오른쪽 함수의 부작용(카운터 증가)을 건너뛰는 현상과, <code>list</code> 범위 검사를 안전하게 지키는 패턴을 직접 확인해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 호출될 때마다 전역 <code>calls += 1</code>을 수행하고 <code>True</code>를 반환하는 <code>side_effect()</code> 함수 작성</li>
+              <li>② <code>False and side_effect()</code>와 <code>True or side_effect()</code> 실행 후 <code>calls</code>가 여전히 <code>0</code>임을 확인</li>
+              <li>③ <code>idx &lt; len(arr) and arr[idx] == 99</code>로 <code>idx = 10</code>일 때 <code>IndexError</code> 없이 <code>False</code>가 나오는지 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 단락 평가 두 줄 실행 후 <code>calls == 0</code>이고, 범위 초과 인덱스에 대해 예외 없이 <code>False</code>가 반환되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>calls = 0
+def side_effect():
+    global calls; calls += 1; return True
+_ = False and side_effect()
+_ = True or side_effect()
+arr = [1, 2, 3]; idx = 10
+print("calls:", calls, "safe:", idx < len(arr) and arr[idx] == 99)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제13화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.13 하",
+    "stemHtml": "함수가 반환값을 계산하는 것 외에 <strong>매개변수(참조·포인터)나 비지역(전역) 변수의 값을 변경</strong>하는 현상을 무엇이라 하는가?",
+    "choices": [
+      "단락 평가 (Short-Circuit Evaluation)",
+      "참조 투명성 (Referential Transparency)",
+      "함수적 부작용 (Functional Side Effect)",
+      "타입 추론 (Type Inference)"
+    ],
+    "answer": 2,
+    "okMsg": "함수가 외부 상태(전역 변수나 참조 매개변수)를 변경하는 현상이 바로 함수적 부작용(Functional Side Effect)입니다!",
+    "explanationHtml": "부작용이 있으면 수식 내 피연산자 평가 순서에 따라 계산 결과가 달라지는 치명적 문제가 생깁니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "논리식 <code>(p != NULL &amp;&amp; p-&gt;val == 10)</code>에서 왼쪽 <code>p != NULL</code>이 거짓일 때 오른쪽 <code>p-&gt;val == 10</code>을 <strong>평가하지 않고 건너뛰는 기법</strong>은?",
+    "choices": [
+      "지연 바인딩 (Lazy Binding)",
+      "동적 스코프 (Dynamic Scoping)",
+      "좌측 인수분해 (Left Factoring)",
+      "단락 평가 (Short-Circuit Evaluation)"
+    ],
+    "answer": 3,
+    "okMsg": "앞쪽 피연산자만으로 논리 결과가 확정되면 뒤쪽 평가를 생략하는 것이 단락 평가(Short-Circuit Evaluation)입니다!",
+    "explanationHtml": "단락 평가 덕분에 널 포인터 역참조나 배열 인덱스 범위 초과 오류를 한 줄의 조건식으로 안전하게 예방할 수 있습니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "프로그램 내 어떤 식을 <strong>그와 같은 값을 가지는 다른 식으로 치환해도 프로그램 전체의 의미와 동작이 변하지 않는 성질</strong>은?",
+    "choices": [
+      "참조 투명성 (Referential Transparency)",
+      "별칭성 (Aliasing)",
+      "모호성 (Ambiguity)",
+      "이력 민감성 (History Sensitivity)"
+    ],
+    "answer": 0,
+    "okMsg": "부작용이 없는 순수한 식에서 성립하는 이 성질을 참조 투명성(Referential Transparency)이라 합니다!",
+    "explanationHtml": "참조 투명성이 보장되면 같은 함수 호출 결과를 변수에 캐싱해 재사용해도 항상 동일한 결과를 얻어 최적화와 검증이 쉬워집니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "정수 변수 <code>x = 5</code>일 때, C/Java에서 전위 증가 <code>y = ++x</code>와 후위 증가 <code>z = x++</code>를 순서대로 실행한 직후의 <code>(x, y, z)</code> 값은?",
+    "choices": [
+      "(7, 5, 6)",
+      "(7, 6, 6)",
+      "(6, 6, 6)",
+      "(7, 6, 7)"
+    ],
+    "answer": 1,
+    "okMsg": "++x는 먼저 6으로 증가시킨 뒤 y=6 대입, 이어서 x++는 현재 값 6을 z=6에 대입한 뒤 x를 7로 증가시킵니다!",
+    "explanationHtml": "전위(++x)는 증가 후 평가, 후위(x++)는 평가 후 증가라는 차이를 정확히 구분해야 합니다."
+  },
+  {
+    "source": "EP.13 하",
+    "stemHtml": "다음 중 <strong>단락 평가(Short-Circuit Evaluation)</strong>가 오른쪽 피연산자를 <strong>건너뛰지 않고 반드시 평가</strong>하게 되는 경우는?",
+    "choices": [
+      "false && func()",
+      "true || func()",
+      "true && func()",
+      "(1 == 2) && func()"
+    ],
+    "answer": 2,
+    "okMsg": "true && func()는 왼쪽이 참이므로 전체 결과가 오른쪽 func()의 반환값에 달려 있어 반드시 func()를 평가합니다!",
+    "explanationHtml": "AND(&&)는 왼쪽이 거짓일 때, OR(||)는 왼쪽이 참일 때 단락 평가가 발생합니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<code>a = 10; b = a + fun(&amp;a);</code>에서 <code>fun(&amp;a)</code>가 <code>a</code>를 <code>20</code>으로 바꾸고 <code>3</code>을 반환할 때, 왼쪽 피연산자 먼저 평가 vs 오른쪽 먼저 평가의 결과 차이는?",
+    "choices": [
+      "왼쪽 먼저: 13, 오른쪽 먼저: 23",
+      "왼쪽 먼저: 23, 오른쪽 먼저: 13",
+      "왼쪽 먼저: 13, 오른쪽 먼저: 13",
+      "왼쪽 먼저: 20, 오른쪽 먼저: 10"
+    ],
+    "answer": 0,
+    "okMsg": "왼쪽 a(10)를 먼저 읽으면 10 + 3 = 13, 오른쪽 fun(&a)를 먼저 실행해 a=20으로 바꾸면 20 + 3 = 23이 됩니다!",
+    "explanationHtml": "이처럼 부작용과 평가 순서 미지정이 결합되면 컴파일러나 최적화 옵션에 따라 프로그램 결과가 달라지는 심각한 이식성 문제가 생깁니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "Java가 C/C++과 달리 <strong>피연산자 평가 순서를 왼쪽에서 오른쪽으로 엄격히 고정</strong>한 설계 선택의 트레이드오프로 옳은 것은?",
+    "choices": [
+      "컴파일러가 피연산자를 자유롭게 재배치해 실행 속도가 극대화되지만, 프로그램 결과가 플랫폼마다 달라질 수 있다",
+      "단락 평가 기능을 언어 명세에서 완전히 제거해야 하므로 널 포인터 검사나 배열 경계 검사 조건문을 작성할 수 없게 된다",
+      "모든 함수에서 부작용이 컴파일러 수준에서 원천 차단되어 전역 변수나 객체 필드 값을 수정하는 코드가 거부된다",
+      "실행 결과가 환경마다 일관되어 이식성과 신뢰성이 높지만, 컴파일러의 연산 순서 재배치 최적화가 제한된다"
+    ],
+    "answer": 3,
+    "okMsg": "평가 순서를 고정하면 신뢰성과 이식성이 크게 높아지지만, 컴파일러가 레지스터 활용을 위해 순서를 바꿀 자유(최적화 여지)는 줄어듭니다!",
+    "explanationHtml": "C/C++은 성능을 위해 평가 순서를 미지정으로 두었고, Java는 플랫폼 독립적 일관성을 위해 좌→우 평가를 명세에 고정했습니다."
+  },
+  {
+    "source": "EP.13 중",
+    "stemHtml": "<strong>단락 평가(Short-Circuit Evaluation)</strong>가 오히려 예상치 못한 버그를 일으킬 수 있는 대표적인 상황은?",
+    "choices": [
+      "오른쪽 피연산자에 변수 증가나 상태 변경 같은 부작용 연산을 숨겨 두었을 때",
+      "오른쪽 피연산자에 배열 인덱스 범위 검사나 널 포인터 방어식을 함께 배치해 두었을 때",
+      "왼쪽 피연산자에 단순한 불리언 상수나 부작용 없는 지역 변수 비교식을 적어 두었을 때",
+      "논리 연산자 대신 산술 덧셈과 곱셈 연산자만으로 조건 분기식을 직접 구성했을 때"
+    ],
+    "answer": 0,
+    "okMsg": "오른쪽 피연산자에 (a > b) && (cnt++ > 0)처럼 부작용이 있으면 왼쪽 조건이 거짓일 때 cnt++가 실행되지 않아 논리 버그가 생깁니다!",
+    "explanationHtml": "따라서 조건식 안의 부작용 연산(증감, 대입, 상태 변경 함수 호출)은 가급적 분리해 작성하는 것이 안전합니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "부동소수점 산술에서 수학적 결합법칙 <code>(a + b) + c == a + (b + c)</code>이 <strong>성립하지 않을 수 있어</strong> 컴파일러 최적화 시 주의해야 하는 근본적 이유는?",
+    "choices": [
+      "부동소수점 덧셈 연산자는 언어 설계상 우결합성만 지원하고 좌결합성을 전혀 지원하지 않도록 고정되어 있기 때문이다",
+      "컴퓨터 하드웨어 ALU에서는 실수 덧셈을 수행할 때마다 묵시적으로 정수 축소 변환과 비트 절삭을 거치기 때문이다",
+      "유한 비트 정밀도와 반올림 오차, 오버플로 때문에 덧셈 순서에 따라 최종 비트 값이 달라질 수 있기 때문이다",
+      "IEEE 754 표준은 덧셈 연산의 피연산자 개수를 2개로 제한하여 3항 이상의 연쇄 덧셈을 미정의 동작으로 규정하기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "예컨대 (1e20 + -1e20) + 1 = 1 이지만 1e20 + (-1e20 + 1) = 0 처럼 유한 정밀도 반올림 때문에 결합법칙이 깨집니다!",
+    "explanationHtml": "그래서 엄격한 컴파일러는 명시적 옵션(-ffast-math 등) 없이는 부동소수점 연산 순서를 함부로 재배치하지 않습니다."
+  },
+  {
+    "source": "EP.13 상",
+    "stemHtml": "다음 중 수식과 대입문에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 순수 함수형 언어는 부작용이 없으므로 모든 수식이 참조 투명성(Referential Transparency)을 만족한다.<br>ㄴ. C 언어에서 대입문 <code>a = b = 0;</code>이 가능한 이유는 대입 연산자 <code>=</code>가 값을 반환하는 수식이자 우결합성을 가지기 때문이다.<br>ㄷ. C/C++에서 <code>x = x++ + ++x;</code>는 모든 컴파일러에서 항상 동일한 결과를 보장하는 표준 연산이다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 한 시퀀스 포인트 내에서 동일 변수를 중복 수정하는 미정의 동작(Undefined Behavior)입니다.",
+    "explanationHtml": "순수 함수형 언어는 참조 투명성이 성립하며(ㄱ), C의 대입 연산자는 우결합성으로 연쇄 대입을 지원합니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

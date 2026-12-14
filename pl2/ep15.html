@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제15화. 호출 스택의 탑과 활성화 레코드의 층계 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="15">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 식, 제어, 호출 스택의 역전 · EP.15</div>
+      <h1>제15화. 호출 스택의 탑과 활성화 레코드의 층계</h1>
+      <p class="ep-sub">Ch.15 · 서브프로그램(프로시저 vs 함수) · 형식/실제 매개변수 · 호출과 반환 시퀀스 · 활성화 레코드(Activation Record / 스택 프레임) 구조 · 재귀와 스택 오버플로</p>
+    </div>
+
+    <article class="story-card">
+      <p>구문성 남쪽 대성당에서 모르켈 추기경과 비스코스 대판관이 원로 회의실에서 서로의 멱살을 잡은 그날 밤, <strong>철제 7호</strong>와 <strong>세라피온</strong>은 문법원 북쪽 첨탑—속칭 <strong>‘호출 스택 요새(Call Stack Keep)’</strong>—의 축축한 지하 진입로에 잠입했다. 이 탑은 왕국의 모든 칙령 서브프로그램이 호출될 때마다 거대한 화강암 발판이 쇠사슬 도르래에 이끌려 천장 위로 한 층씩 쌓아 올려지는 기괴하고 숨 막히는 구조물이었다. 탑 안쪽에서는 녹슨 기름 냄새와 땀에 절은 철갑 냄새, 그리고 돌판이 벽면을 긁으며 내려앉는 묵직한 진동이 끊임없이 울려 퍼졌다. 벽면 틈새마다 매달린 청동 등불은 핏빛 심지를 태우며 검은 그을음을 토해 냈고, 철제 도르래 축에 엉겨 붙은 묵은 짐승 기름이 뚝뚝 떨어져 축축한 석조 바닥에 미끄러운 웅덩이를 만들었다.</p>
+      <p>“숨소리도 크게 내지 마라, 세라피온.” 철제 7호가 턱관절 태엽을 낮게 조이며 붉은 렌즈를 어둠 속으로 좁혔다. “이 요새의 돌판은 누군가 발을 잘못 디디면 곧장 반환 주소가 꼬여서 쇠사슬에 목이 매달리도록 설계돼 있거든. 문법원 놈들은 죄인을 교수대에만 매다는 게 아니라, 호출 스택 한가운데다 산 채로 끼워 압착해 버리는 취미가 있어.”</p>
+      <p>세라피온은 벽면에 박힌 녹슨 쇠고리들과 그 아래 흩어진 부서진 깃펜 조각들을 조용히 살폈다. “실로 끔찍한 건축 양식이군요. 하지만 동시에 런타임 메모리의 물리적 구조를 이보다 더 직관적으로 보여 주는 탑도 없을 겁니다.”</p>
+      <p>탑 내부로 들어서자마자, 거대한 쇠사슬 도르래가 귀를 찢는 굉음을 내며 돌판 하나를 머리 위로 쾅 밀어 올렸다. 그 돌판 위에서 검붉은 판금 갑옷을 입은 <strong>발타자르 기사단장</strong>이 날 선 도끼창을 빙글빙글 돌리며 호전적이고 경박하게 웃고 있었다. 투구 틈새로 번뜩이는 그의 눈빛에는 살기와 조롱이 뒤섞여 있었다.</p>
+      <p>“어이쿠, 또 보네 고철 사형수! 이그니스 그 불꽃 꼬맹이가 재가 된 지 얼마나 됐다고 제 발로 내 <strong>호출 스택 요새</strong>에 기어 들어왔어? 오늘이야말로 의리 있게 네 태엽을 <strong>활성화 레코드(Activation Record)</strong> 사이에 끼워 쇠기름 한 방울 안 남게 납작하게 눌러 주마!”</p>
+      <p>철제 7호의 붉은 렌즈가 ‘이그니스’라는 이름에 사납게 일그러지며 가슴팍 태엽이 격렬하게 요동쳤다. “네 놈 더러운 입에서 이그니스 이름 꺼내지 마, 깡통 기사. 오늘 네 스택 프레임 바닥부터 뜯어내서 탑 꼭대기까지 통째로 뒤집어엎어 줄 테니까.”</p>
+      <p>발타자르가 도끼창 자루로 바닥 레버를 내리치자, 탑의 석조 층계가 <code>main()</code> → <code>guard_check()</code> → <code>trap_recurse(n)</code> 순으로 굉음을 내며 하늘을 향해 끝없이 솟구치기 시작했다. 돌판과 돌판 사이로 매캐한 먼지가 뿜어져 나왔고, 두 사람은 흔들리는 석조 발판 위에서 균형을 잡으며 위로 뛰어올랐다.</p>
+      <p>“세라피온, 이 석조 발판 한 층 한 층이 바로 서브프로그램이 호출될 때마다 런타임 스택에 푸시(Push)되는 <strong>활성화 레코드(Activation Record)</strong>, 즉 <strong>스택 프레임(Stack Frame)</strong>이야!” 철제 7호가 쇠손가락으로 발판 표면에 음각된 다섯 개의 구획을 짚으며 외쳤다.</p>
+      <p>발판 위에는 아래에서 위로 다섯 가지 영역이 뚜렷하게 새겨져 있었다. ① 호출 시 실제 매개변수(인자)를 넘겨받아 형식 매개변수 자리에 채워 넣는 <strong>매개변수(Parameters)</strong> 구획, ② 이 함수가 끝난 뒤 되돌아갈 호출자의 다음 명령어 위치를 적어 둔 <strong>반환 주소(Return Address)</strong>, ③ 호출자(Caller)의 스택 프레임 시작 위치를 가리켜 스택 트레이스(호출 이력)를 이어 주는 <strong>동적 링크(Dynamic Link)</strong>, ④ 중첩 서브프로그램에서 어휘적(정적) 부모 함수의 프레임을 가리켜 비지역 변수를 찾게 해 주는 <strong>정적 링크(Static Link)</strong>, 그리고 ⑤ 이 함수 안에서만 살아 숨 쉬는 스택-동적 <strong>지역 변수(Local Variables)</strong>였다.</p>
+      <p>“발타자르가 지금 <strong>재귀 호출(Recursion)</strong> 함정을 걸고 있습니다!” 세라피온이 침착하면서도 다급하게 외쳤다. “종료 조건(Base Case)에 닿지 않는 <code>trap_recurse(n)</code>가 자기 자신을 끝없이 호출하고 있어요! 옛 Fortran 77처럼 스택 없이 함수당 고정 메모리 1개만 쓰는 <strong>정적 활성화 레코드</strong> 언어는 호출 비용이 0인 대신 재귀 호출을 하면 이전 지역 변수와 반환 주소가 덮어씌워져 아예 재귀가 불가능했죠. 하지만 현대 스택-동적 활성화 레코드를 쓰는 이 탑에서는 호출될 때마다 매번 새 인스턴스가 차곡차곡 쌓이니까—이대로 천장 한계에 닿으면 <strong>스택 오버플로(Stack Overflow)</strong>로 탑 전체가 압사해 버립니다!”</p>
+      <p>실제로 뾰족한 철제 가시가 돋친 탑 천장이 무서운 속도로 다가오고 있었다. 발판이 한 층 쌓일 때마다 <strong>프레임 포인터(<code>FP / EP</code>)</strong>가 현재 층의 기준 바닥을 꽉 붙들어 컴파일 시점에 정해진 고정 오프셋으로 지역 변수에 빠르게 접근하게 해 주었고, <strong>스택 포인터(<code>SP</code>)</strong>가 임시값과 새 프레임을 따라 꼭대기로 치솟으며 탑 안의 공기를 숨 막히게 짓눌렀다.</p>
+      <p>“하하하! 잘 버텨 봐라, 고철 놈아! <strong>호출 시퀀스(Call Sequence)</strong>—호출자의 레지스터 상태 저장, 실제 매개변수 계산과 전달, 반환 주소 기록, 새 활성화 레코드 할당, 피호출자 시작 주소로 제어 이동—가 초당 열 번씩 돌고 있다! 당연히 호출자 프레임은 돌아와야 하니 스택에서 지우지 않고 그대로 깔아 두지! 30초 뒤면 넌 천장 가시에 찌부러져 기름 짜는 꼴이 될 거다!”</p>
+      <p>“어림없는 소리!” 철제 7호가 쇠갈고리를 벽면 톱니바퀴에 걸고 사납게 뛰어올랐다. 불꽃이 쇠사슬을 따라 튀었다. “발타자르, 네 놈이 <strong>키워드 매개변수(Keyword Parameter)</strong>와 <strong>기본값 매개변수(Default Parameter)</strong>의 맹점을 까먹었군! 네 <code>trap_recurse(depth=0, limit=9999)</code> 헤더 선언부에 순서대로 넣는 <strong>위치 매개변수(Positional Parameter)</strong>가 아니라, 이름을 직접 찍어 <code>limit=1</code>을 덮어씌우면 바로 종료 조건에 걸려 <strong>반환 시퀀스(Return Sequence)</strong>가 터진다!”</p>
+      <p>철제 7호가 붉은 잉크가 묻은 쇠못을 <code>trap_recurse</code>의 매개변수 슬롯에 쾅 박아 넣었다. <code>limit=1</code>! 동시에 그는 현재 층의 <strong>동적 링크(Dynamic Link)</strong>와 <strong>반환 주소(Return Address)</strong> 쇠사슬을 쇠구두로 걷어차 발타자르가 서 있는 아래층으로 돌려놓았다.</p>
+      <p>그 순간, 탑의 굉음이 뚝 멈추더니 <strong>반환 시퀀스(Return Sequence)</strong>가 역방향으로 쾅 폭발했다! 반환값이 복사되고, 현재 프레임의 지역 변수들이 연기처럼 싹 날아가며, <strong>동적 링크를 따라 이전 호출자의 프레임 포인터(FP)가 복원</strong>되고, 피호출자 프레임이 스택에서 해제(Pop)되면서 <strong>반환 주소로 제어가 점프</strong>한 것이다! 발타자르가 발을 딛고 있던 상층 화강암 발판 다섯 개가 순식간에 허공으로 <code>Pop</code> 되어 증발해 버렸다.</p>
+      <p>“으아악! 내 활성화 레코드가—!” 발타자르 기사단장이 육중한 철갑옷을 철그럭거리며 아래층 마른 건초 더미 위로 처박혔다. 부러진 도끼창 자루가 돌판 모서리에 부딪혀 쨍그랑 튕겨 나갔고, 건초 먼지와 말린 짚 부스러기가 안개처럼 피어올라 기사단장의 검붉은 투구를 온통 뒤덮었다. “이 비겁한 고철 덩어리! 감히 기사단장의 호출 시퀀스를 이름표로 끼어들어 끊어 놓다니…!”</p>
+      <p>철제 7호는 무사히 중간 발판에 착지하며 씩 웃었다. 발끝에서 쇠사슬이 찰랑거렸고, 과열된 가슴팍 태엽 사이로 흰 냉각 증기가 치익 새어 나왔다. “하! 반환값 없이 부작용으로 상태만 바꾸는 <strong>프로시저(Procedure)</strong>랑 계산 결과를 돌려주는 <strong>함수(Function)</strong>의 기본도 모르는 깡통 기사 같으니. 게다가 <code>return n * fact(n - 1)</code>처럼 재귀 호출이 돌아온 뒤 곱셈 연산이 남아 있는 일반 재귀가 아니라, 함수의 맨 마지막 연산이 오직 재귀 호출 자체인 <strong>꼬리 재귀(Tail Recursion)</strong>로 짰다면 Scheme이나 Haskell 컴파일러가 새 프레임을 쌓지 않고 현재 프레임을 덮어써 \(O(1)\) 공간으로 돌리는 <strong>꼬리 호출 최적화(TCO)</strong>로 버텼을 텐데 말이야! 물론 Python이나 JVM처럼 스택 트레이스 디버깅 보존 때문에 일반 TCO를 안 쓰는 경우도 있지만, 발타자르 네 놈 코드는 애초에 지저분한 일반 재귀라 스스로 무너졌지!”</p>
+      <p>하지만 세라피온이 탑의 좁은 총안 창밖을 내려다보며 갑자기 안색이 새하얗게 창백해졌다. 밤바람을 타고 탄내와 비명 소리가 먼 성채 아래에서부터 희미하게 밀려오고 있었다. “철제 7호… 저기 구문성 뒷골목 공증소 쪽에서 시뻘건 불길과 연기가 치솟고 있습니다! 왕실 감사대 깃발이 가브리엘 공증인의 집을 겹겹이 포위했습니다!”</p>
+      <p>철제 7호의 경박한 웃음이 뚝 멈췄다. 어제 청문회에서 자신이 증거 더미에 조작해 슬쩍 끼워 넣었던 가브리엘의 비밀 장부가 마침내 잔혹한 부메랑이 되어 돌아온 것이다. 붉은 불빛이 총안 창을 넘어 그의 쇠얼굴 위로 길게 그림자를 드리웠다. 그는 잠시 쇠주먹을 꽉 쥐어 관절에서 쇠 소리를 냈다가, 이내 냉정하게 고개를 돌렸다. “신경 쓰지 마, 세라피온. 가브리엘은 어차피 자기 잇속만 챙기던 중립 상인이야. 지금 탑 위층으로 올라가서 <strong>매개변수 전달 방식</strong>의 비밀 금고부터 털어야 해.”</p>
+      <p>세라피온은 불타는 공증소 쪽을 한 번, 그리고 등을 돌린 철제 7호의 차가운 강철 어깨를 한 번 번갈아 바라보았다. 그의 눈동자에 처음으로 배타적이고 서늘한 빛이 스쳤다. 같은 편이었던 두 사람 사이의 윤리적 균열이 조용히, 그러나 돌이키기 어렵게 벌어지고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제15화 핵심 정리 노트 — 서브프로그램, 활성화 레코드(스택 프레임)와 호출 시퀀스</summary>
+        <div class="study-content">
+          <h4>1. 서브프로그램(Subprogram)과 매개변수 기초</h4>
+          <ul>
+            <li><strong>프로시저 (Procedure) vs 함수 (Function):</strong> 프로시저는 반환값 없이 매개변수·전역 상태 변경(부작용)으로 작업을 수행하고, 함수는 값을 계산해 반환(수학적 함수 모델).</li>
+            <li><strong>형식 매개변수 (Formal Parameter) vs 실제 매개변수 (Actual Parameter / Argument):</strong> 함수 헤더에 선언된 더미 변수가 형식 매개변수, 호출 시 실제로 넘기는 값/변수가 실제 매개변수(인자).</li>
+            <li><strong>매개변수 대응 방식:</strong> 순서대로 맞추는 <strong>위치 매개변수(Positional)</strong>, 이름=값으로 지정해 순서 무관하게 넘기는 <strong>키워드 매개변수(Keyword, Python/Kotlin/Swift)</strong>, 생략 시 자동 적용되는 <strong>기본값 매개변수(Default)</strong>.</li>
+          </ul>
+          <h4>2. 활성화 레코드 (Activation Record / Stack Frame)</h4>
+          <ul>
+            <li><strong>활성화 레코드 인스턴스:</strong> 서브프로그램이 호출될 때마다 런타임 스택에 푸시(Push)되고 반환 시 팝(Pop)되는 실행 상태 묶음. 재귀 호출 시 같은 함수라도 호출마다 별도의 인스턴스가 스택에 쌓임.</li>
+            <li><strong>핵심 구성 요소:</strong>
+              <ul>
+                <li><strong>지역 변수 (Local Variables):</strong> 해당 함수의 스택-동적 지역 변수.</li>
+                <li><strong>매개변수 (Parameters):</strong> 호출자로부터 전달받은 인자 공간.</li>
+                <li><strong>반환 주소 (Return Address):</strong> 함수 종료 후 복귀할 호출자의 다음 명령어 주소(PC).</li>
+                <li><strong>동적 링크 (Dynamic Link):</strong> 호출자(Caller)의 활성화 레코드 시작 주소(이전 프레임 포인터 FP 복원용).</li>
+                <li><strong>정적 링크 (Static Link):</strong> 중첩 서브프로그램에서 정적 부모(어휘적 상위 함수)의 활성화 레코드 주소(비지역 변수 접근용).</li>
+              </ul>
+            </li>
+            <li><strong>꼬리 호출 최적화 (TCO, Tail Call Optimization):</strong> 함수의 마지막 연산이 재귀 호출 자체일 때(꼬리 재귀), 새 스택 프레임을 쌓지 않고 현재 프레임을 덮어써 재사용함으로써 스택 오버플로를 방지하고 \(O(1)\) 공간으로 실행.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 일반 재귀 vs 꼬리 재귀(반복문 변환) 스택 깊이 비교</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 팩토리얼 함수를 일반 재귀와 누적자(Accumulator) 기반 꼬리 재귀로 작성하고, Python의 <code>inspect.stack()</code>으로 실제 호출 스택 프레임이 쌓이는 모습을 눈으로 확인해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 일반 재귀 <code>fact(n)</code>에서 매 호출마다 현재 스택 깊이(<code>len(inspect.stack())</code>)와 지역 변수 <code>n</code> 출력</li>
+              <li>② 누적자 <code>acc</code>를 쓰는 꼬리 재귀 <code>fact_tail(n, acc=1)</code> 작성 (참고: Python은 TCO를 기본 미지원하므로 루프 변환 버전도 함께 작성)</li>
+              <li>③ <code>fact(5)</code>와 루프 변환 버전의 최대 스택 깊이 비교 출력</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>fact(5)</code> 실행 시 스택 깊이가 5단계 증가했다가 반환되며 감소하고, 결과 <code>120</code>이 일치하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import inspect
+def fact(n):
+    print(f"n={n}, stack_depth={len(inspect.stack())}")
+    return 1 if n <= 1 else n * fact(n - 1)
+print("Result:", fact(5))</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제15화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.15 하",
+    "stemHtml": "서브프로그램이 호출될 때마다 런타임 스택에 생성되어 지역 변수, 매개변수, 반환 주소, 링크 정보 등을 저장하는 자료구조를 무엇이라 하는가?",
+    "choices": [
+      "활성화 레코드 (Activation Record)",
+      "심볼 테이블 (Symbol Table)",
+      "도프 벡터 (Dope Vector)",
+      "점프 테이블 (Jump Table)"
+    ],
+    "answer": 0,
+    "okMsg": "함수 호출 1회당 런타임 스택에 쌓이는 실행 환경 묶음이 활성화 레코드(Activation Record / 스택 프레임)입니다!",
+    "explanationHtml": "함수가 재귀 호출되면 같은 함수 코드라도 호출 횟수만큼 서로 다른 활성화 레코드 인스턴스가 스택에 쌓입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "활성화 레코드 안에서, 현재 함수가 종료된 뒤 <strong>호출자(Caller)의 활성화 레코드 시작 위치(프레임 포인터)를 복원</strong>하기 위해 저장하는 포인터는?",
+    "choices": [
+      "정적 링크 (Static Link)",
+      "허상 포인터 (Dangling Pointer)",
+      "동적 링크 (Dynamic Link)",
+      "묘비 셀 (Tombstone Cell)"
+    ],
+    "answer": 2,
+    "okMsg": "동적 링크(Dynamic Link)는 자신을 호출한 함수(Caller)의 스택 프레임 바닥을 가리켜 반환 시 스택을 복원합니다!",
+    "explanationHtml": "반면 정적 링크(Static Link)는 어휘적(정적) 부모 함수의 스택 프레임을 가리켜 비지역 변수에 접근할 때 쓰입니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "함수 호출 시 <code>draw(width=100, height=50)</code>처럼 인자의 위치 대신 <strong>매개변수 이름을 직접 지정해 전달</strong>하는 방식은?",
+    "choices": [
+      "위치 매개변수 (Positional Parameter)",
+      "키워드 매개변수 (Keyword Parameter)",
+      "가변 길이 매개변수 (Variadic Parameter)",
+      "동적 스코프 매개변수 (Dynamic Parameter)"
+    ],
+    "answer": 1,
+    "okMsg": "키워드 매개변수(Keyword Parameter)는 인자 순서를 외울 필요가 없어 매개변수가 많은 함수의 가독성과 신뢰성을 높입니다!",
+    "explanationHtml": "단, 호출자가 함수 헤더에 선언된 형식 매개변수의 정확한 이름을 알아야 한다는 약간의 결합도가 생깁니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "함수 정의 헤더 <code>int add(int x, int y)</code>의 <code>x, y</code>와 호출문 <code>add(3, 5)</code>의 <code>3, 5</code>를 각각 바르게 부르는 용어는?",
+    "choices": [
+      "형식 매개변수, 실제 매개변수",
+      "실제 매개변수, 형식 매개변수",
+      "정적 매개변수, 동적 매개변수",
+      "합성 매개변수, 상속 매개변수"
+    ],
+    "answer": 0,
+    "okMsg": "선언부의 자리 표시자(x, y)가 형식 매개변수(Formal Parameter), 호출 시 넘기는 값(3, 5)이 실제 매개변수(Actual Parameter / Argument)입니다!",
+    "explanationHtml": "형식 매개변수는 호출 시점에 실제 매개변수와 바인딩됩니다."
+  },
+  {
+    "source": "EP.15 하",
+    "stemHtml": "재귀 함수가 종료 조건(Base Case)에 도달하지 못해 활성화 레코드가 런타임 스택의 한계를 초과하며 터지는 오류는?",
+    "choices": [
+      "힙 단편화 (Heap Fragmentation)",
+      "별칭 충돌 (Aliasing Conflict)",
+      "스택 오버플로 (Stack Overflow)",
+      "시프트-리듀스 충돌 (Shift-Reduce Conflict)"
+    ],
+    "answer": 2,
+    "okMsg": "무한 재귀나 지나치게 깊은 재귀로 스택 메모리가 고갈되는 현상이 스택 오버플로(Stack Overflow)입니다!",
+    "explanationHtml": "재귀 호출이 스택 프레임을 계속 푸시(Push)만 하고 팝(Pop)하지 못하면 지정된 스택 크기를 넘어 크래시가 발생합니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "스택-동적 지역 변수를 사용하는 언어에서 활성화 레코드 내 지역 변수에 접근할 때 사용하는 <strong>프레임 포인터(FP / EP)</strong>의 역할로 옳은 것은?",
+    "choices": [
+      "힙 영역에 동적 할당된 모든 객체들의 시작 주소를 연결 리스트 형태로 묶어 가비지 컬렉션 순회를 돕는다",
+      "현재 함수의 스택 프레임 기준 주소를 가리켜 고정 오프셋으로 지역 변수에 접근하게 한다",
+      "소스 코드의 어휘 분석 과정에서 현재 읽고 있는 문자 스트림의 줄 번호와 열 번호를 실시간으로 가리킨다",
+      "프로그램 내 모든 전역 변수와 문자열 상수 풀의 절대 주소를 저장하는 읽기 전용 테이블로 항상 쓰인다"
+    ],
+    "answer": 1,
+    "okMsg": "프레임 포인터(FP/EP)가 현재 스택 프레임의 기준점을 잡아 주면, 모든 지역 변수는 (FP + 컴파일 타임 고정 오프셋)으로 빠르게 접근할 수 있습니다!",
+    "explanationHtml": "스택 포인터(SP)는 연산 중 임시값 푸시·팝으로 계속 변할 수 있지만, FP는 함수 실행 중 고정되어 안정적 기준점이 됩니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "함수형 언어(Scheme, Haskell 등)와 일부 컴파일러가 지원하는 <strong>꼬리 호출 최적화(TCO, Tail Call Optimization)</strong>의 동작 원리로 가장 정확한 것은?",
+    "choices": [
+      "모든 재귀 함수의 지역 변수와 매개변수를 런타임 스택 대신 힙 메모리에 동적 할당하여 스택 오버플로를 피한다",
+      "재귀 호출 깊이가 일정 한계를 넘으면 컴파일러가 자동으로 함수 실행을 강제 중단하고 기본값 0을 즉시 반환한다",
+      "재귀 함수의 모든 조건 분기문을 정적 점프 테이블로 변환해 컴파일 시점에 최종 반환값을 미리 계산해 둔다",
+      "재귀 호출이 맨 마지막 연산일 때 새 프레임을 쌓지 않고 현재 프레임을 덮어써 O(1) 공간으로 돌린다"
+    ],
+    "answer": 3,
+    "okMsg": "꼬리 위치(호출 직후 추가 연산 없이 바로 반환)의 재귀 호출은 현재 프레임이 더 이상 필요 없으므로 덮어써서 반복문과 같은 O(1) 공간으로 바꿉니다!",
+    "explanationHtml": "단, Python과 JVM(Java)은 스택 트레이스 디버깅 보존 등의 이유로 일반 TCO를 기본 지원하지 않습니다."
+  },
+  {
+    "source": "EP.15 중",
+    "stemHtml": "서브프로그램의 <strong>일반 호출(Call) 시퀀스</strong>에서 일어나는 작업에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "호출자(Caller)의 현재 레지스터와 실행 상태 저장",
+      "실제 매개변수의 계산 및 형식 매개변수로의 바인딩 전달",
+      "호출자의 활성화 레코드를 스택에서 즉시 제거하고 지역 변수 삭제",
+      "복귀할 반환 주소 기록 및 피호출자 시작 주소로 제어 이동"
+    ],
+    "answer": 2,
+    "okMsg": "호출자의 활성화 레코드는 피호출자가 끝난 뒤 돌아와야 하므로 스택에 유지되며, 제거(Pop)는 피호출자의 반환 시퀀스에서 일어납니다!",
+    "explanationHtml": "반환 시퀀스에서는 out 매개변수/반환값 전달, 호출자 상태 복원, 피호출자 프레임 해제, 반환 주소로 제어가 이동합니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "초기 Fortran 77처럼 <strong>스택 없이 정적 활성화 레코드만 사용</strong>하던 언어와 현대 스택-동적 언어의 차이를 바르게 설명한 것은?",
+    "choices": [
+      "정적 활성화 레코드는 함수당 고정 슬롯 1개만 있어 빠르지만, 재귀 시 이전 상태가 덮어씌워져 재귀가 불가능하다",
+      "정적 활성화 레코드는 무제한 재귀 호출을 지원하지만 매 호출마다 힙 단편화가 심해져 가비지 컬렉터가 반드시 필요하다",
+      "스택-동적 활성화 레코드는 정적 링크와 동적 링크를 저장할 공간이 전혀 없어 중첩 서브프로그램을 지원할 수 없다",
+      "스택-동적 활성화 레코드는 함수 종료 후에도 지역 변수 값이 영구 보존되므로 이력 민감성(History Sensitivity)을 가진다"
+    ],
+    "answer": 0,
+    "okMsg": "정적 활성화 레코드는 호출/반환 시 프레임 할당·해제 비용이 0이지만, 인스턴스가 단 하나뿐이라 재귀 호출을 지원할 수 없습니다!",
+    "explanationHtml": "현대 언어들이 스택-동적 활성화 레코드를 표준으로 쓰는 결정적 이유가 바로 재귀 지원과 동적 메모리 재사용입니다."
+  },
+  {
+    "source": "EP.15 상",
+    "stemHtml": "다음 중 서브프로그램과 활성화 레코드에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. <code>return n * fact(n - 1);</code>은 재귀 호출 반환 후 곱셈 <code>n *</code> 연산이 남아 있으므로 꼬리 재귀가 아니다.<br>ㄴ. 호출 스택에 쌓인 모든 동적 링크(Dynamic Link)를 따라가면 현재 실행 중인 함수 호출의 전체 이력(Call Trace)을 알 수 있다.<br>ㄷ. 기본값 매개변수(Default Parameter)를 지원하는 언어에서는 호출 시 생략된 인자에 대해 선언된 기본값이 자동으로 바인딩된다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ, ㄴ, ㄷ 모두 정확한 설명입니다!",
+    "explanationHtml": "n * fact(n-1)은 재귀 복귀 후 곱셈을 해야 하므로 현재 프레임의 n을 보존해야 해 꼬리 재귀가 아니며(ㄱ), 동적 링크 체인이 바로 스택 트레이스(ㄴ)입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

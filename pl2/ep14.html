@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제14화. Fall-Through의 피바다와 균열 난 두 수장 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="14">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 식, 제어, 호출 스택의 역전 · EP.14</div>
+      <h1>제14화. Fall-Through의 피바다와 균열 난 두 수장</h1>
+      <p class="ep-sub">Ch.14 · 문장 수준 제어 구조 · 선택문(if-else · switch와 Fall-Through · 점프 테이블) · 반복문(계수형·논리형·이터레이터) · goto 유해론과 가드 명령(Guarded Commands)</p>
+    </div>
+
+    <article class="story-card">
+      <p>이튿날 아침, 왕립 문법원 원로 회의실은 녹아내린 밀랍 촛농과 엎질러진 붉은 잉크, 그리고 목구멍을 칼칼하게 찌르는 하얀 포자 가루가 뒤섞인 끔찍한 난장판이 되었다. 대리석 원탁 위에는 찢겨 나간 양피지 조각들이 눈발처럼 흩날리고 있었고, 천장의 황동 집행기 톱니바퀴들이 굉음을 내며 헛돌고 있었다. 어젯밤 <strong>철제 7호</strong>가 공동 군자금 결재서에 교묘히 심어 놓은 <strong>미정의 동작(<code>x++ + ++x</code>) 부작용 폭탄</strong>과 <strong><code>switch</code> 문 <code>break</code> 누락 함정</strong>이 마침내 아침 결재 시각에 맞춰 동시에 폭발한 것이다.</p>
+      <p>회의실 중앙 탁자에서 <strong>비스코스 대판관</strong>이 반투명한 젤리 몸뚱이를 시뻘겋게 부풀리며 히스테리적으로 포효했다. 그의 몸 표면에서 시큼한 식초 냄새가 진동하며 점액 방울이 탁자 위로 뚝뚝 떨어졌다. “모르켈 추기경! 네 놈이 어젯밤 몰래 군자금 배정 칙령을 손대 놓았지! 내 C풍 강타입 컴파일러에서는 군자금이 15만 냥으로 계산됐는데, 네 포자망 해석기에서는 25만 냥이 빠져나갔다고 찍혀 있잖아! 게다가 이 <strong>다중 선택문(<code>switch</code>)</strong> 좀 보라고!”</p>
+      <p>비스코스가 잉크 범벅이 된 양피지를 바닥에 패대기쳤다. 거기에는 <code>case NOBLE_TAX:</code> 아래에 있어야 할 <code>break;</code> 한 줄이 감쪽같이 지워져 있었고, 그 바람에 귀족 세금 처리가 끝난 뒤에도 제어 흐름이 멈추지 않고 바로 아래쪽 <code>case TREASON_EXECUTION:</code>(반역죄 처형 및 사유 재산 몰수)으로 그대로 미끄러져 내려가는 C 언어 특유의 치명적 함정—<strong>폴-스루(Fall-Through)</strong>—이 터져 버린 것이다! 덕분에 회의실 천장의 자동 칙령 집행기가 비스코스 대판관의 300년 묵은 개인 포도주 창고를 반역죄 역산으로 판정해 통째로 몰수 봉인해 버리는 대참사 겸 블랙 코미디가 벌어졌다.</p>
+      <p>“어머… 대판관님, 그건 저도 정말 모르는 일이에요.” <strong>모르켈 추기경</strong>이 평소처럼 수줍고 우울한 목소리를 내며 젖은 법의를 여몄지만, 그의 소매 끝에서 삐져나온 하얀 균사체 가닥들은 이미 독버섯처럼 호전적으로 바짝 곤두서 있었다. “오히려 제 포자망 쪽에서는 대판관님이 어제 글루타 경이랑 슬쩍 화해하시더니, 저를 견제하려고 <code>goto</code> 문으로 결재 흐름을 마구 뛰어넘는 <strong>스파게티 코드</strong>를 심어 놓으신 걸로 보이는데요? 제 포자망 감시 기록에 대판관님 측 귀족 인장이 또렷하게 찍혀 있었다고요!”</p>
+      <p>“뭐?! 내가 <code>goto</code> 같은 천박한 <strong>무조건 분기문(Unconditional Branch)</strong>을 썼다고?! 1968년 다익스트라가 ‘<code>goto</code>문은 해롭다(Go To Statement Considered Harmful)’고 선언하고, 보엠-야코피니 정리가 모든 계산 가능한 알고리즘은 <strong>순차(Sequence), 선택(Selection), 반복(Iteration)</strong> 단 세 가지 <strong>단일 진입·단일 출구(Single-Entry, Single-Exit)</strong> 제어 구조만으로 완벽히 표현된다고 증명한 뒤로, 내 평생 <strong>구조적 프로그래밍(Structured Programming)</strong>만 고집해 왔는데 감히 나를 모함해?!”</p>
+      <p>“어머나, 참 철학적이시네요. 리눅스 커널식 자원 정리(<code>goto out_free;</code>)처럼 예외적으로 정당화되는 경우도 아닌데 제 포자망에 찍힌 건 분명 대판관님 인장이었어요. 우린 이제 서로 등을 맡길 수 없겠네요, 비스코스 대판관님.”</p>
+      <p>두 수장의 검붉은 젤리 촉수와 서슬 퍼런 하얀 균사체가 회의실 공중에서 쾅 부딪히며 매캐한 불꽃과 포자 연기를 튀겼다. 철제 7호가 심어 놓은 부작용과 제어 흐름 이간질이 완벽하게 먹혀들며, 문법원 최상층부인 <strong>모르켈 추기경과 비스코스 대판관 사이에 돌이킬 수 없는 오해와 불신</strong>이 터져 버린 것이다!</p>
+      <p>회의실 지붕 채광창 너머에서 낡은 황동 망원경으로 그 아수라장을 구경하던 <strong>철제 7호</strong>가 쇠배를 잡고 낄낄거렸다. 웃을 때마다 가슴팍 태엽이 끽끽 돌아갔다. “하하하! 세라피온, 저 꼴 좀 봐! 비스코스 영감 포도주 창고가 <code>switch</code> 문 <code>break</code> 하나 빠진 <strong>Fall-Through</strong> 때문에 통째로 압수돼서 눈이 뒤집혔어! C#이나 Rust의 <code>match</code>, Swift처럼 암묵적 Fall-Through를 아예 문법적으로 금지하고, Rust처럼 <code>if</code>와 <code>match</code>가 문장이 아니라 값을 반환하는 식(Expression)으로 동작하는 현대 언어를 썼으면 저 사달이 안 났을 텐데, 구시대 C식 <code>switch</code>를 고집하다 꼴좋다!”</p>
+      <p>옆에 웅크리고 있던 <strong>세라피온</strong>은 웃지 않고 채광창 아래의 난장판을 냉소적으로 내려다보았다. “<code>switch</code> 문이 사랑받는 이유는 분명합니다. 분기할 경우의 수가 많고 정수나 열거형 상수 값이 촘촘히 밀집해 있을 때, 수많은 <code>if-else if</code>를 순서대로 비교하는 대신 컴파일러가 각 분기 주소를 배열에 담아 \(O(1)\) 상수 시간에 바로 뛰는 <strong>점프 테이블(Jump Table)</strong>로 최적화해 주기 때문이죠. 값이 드문드문 퍼져 있으면 \(O(\log k)\) 이진 탐색으로 전환하고요. 하지만 C/C++/Java가 하위 호환성 때문에 남겨 둔 묵시적 Fall-Through는 <code>break</code> 하나만 누락해도 제어 흐름이 다음 <code>case</code>로 폭주하는 끔찍한 신뢰성 결함입니다.”</p>
+      <p>“맞아, 그리고 방금 비스코스가 <strong>구조적 프로그래밍</strong> 운운하며 <code>goto</code>를 욕한 것도 웃기지.” 철제 7호가 쇠손가락을 까딱였다. “다익스트라의 말대로 무분별한 <code>goto</code>는 코드의 실행 경로를 거미줄처럼 꼬아 놓아 가독성과 정당성 증명을 불가능하게 만들지. 그래서 현대 언어들은 임의 점프 <code>goto</code>를 없애는 대신 <strong>제약된 탈출문</strong>—현재 루프를 완전히 끝내는 <code>break</code>, 루프를 끝내지 않고 이번 반복의 나머지만 건너뛰어 다음 회차로 넘어가는 <code>continue</code>, 그리고 깊게 중첩된 루프에서 지저분한 불리언 플래그 변수 없이 바깥 루프를 한 번에 빠져나가는 <strong>레이블드 탈출(Labeled Break, Java/Rust)</strong>과 예외 처리(<code>try-catch</code>)를 제공해. 단일 출구 원칙과 실용성 사이의 절묘한 타협이지.”</p>
+      <p>그때 회의실 아래쪽에서 모르켈 추기경이 매캐한 포자 안개를 일으키며 서늘하게 퇴장했고, 화가 머리끝까지 난 비스코스 대판관은 “이건 분명 어젯밤 외부 침입자가 반복문 제어 변수를 몰래 건드린 짓이다!”라며 철갑 기사단장 <strong>발타자르</strong>에게 성채 전체 봉쇄 및 수색령을 내렸다.</p>
+      <p>세라피온이 채광창을 조용히 닫으며 물었다. “잠깐, 철제 7호. <strong>반복문(Iteration)</strong> 설계에도 주의할 점이 많지 않습니까? 아까 결재서에 끼워 넣었던 루프 말입니다.”</p>
+      <p>“오, 매의 눈이네.” 철제 7호가 이슬 젖은 지붕 기와를 타고 깡총깡총 내려오며 설명했다. “반복문은 크게 세 종류야. 첫째, 시작값·종료값·증감값으로 횟수를 세는 <strong>계수 제어 루프(Counter-Controlled Loop)</strong>—C의 <code>for (init; cond; step)</code>는 세 자리에 아무 식이나 넣을 수 있어 유연하고 표현력이 높지만, 루프 본문 안에서 제어 변수 <code>i</code>를 마음대로 바꿔 버릴 수 있어 Ada의 읽기 전용 루프 변수보다 가독성과 신뢰성이 떨어지지. 둘째, 조건을 진입 전에 먼저 검사해 0회 실행도 가능한 <code>while</code>(사전 검사, Pretest)과 본문을 최소 1회 실행한 뒤 마지막에 조건을 확인하는 <code>do-while</code>(사후 검사, Posttest) 같은 <strong>논리 제어 루프(Logically-Controlled Loop)</strong>. 셋째, 현대 언어의 꽃인 <strong>데이터 구조 기반 루프(이터레이터, <code>for item in list</code>)</strong>—인덱스 변수와 배열 끝 경계 검사를 숨겨 범위 초과 실수를 원천 차단해 주지.”</p>
+      <p>“그리고 다익스트라가 제안한 <strong>가드 명령(Guarded Commands)</strong>도 기억해 둘 만합니다.” 세라피온이 차분히 덧붙였다. “<code>if B1 -&gt; S1 [] B2 -&gt; S2 fi</code>처럼 여러 조건(가드)이 동시에 참이면 작성 순서에 얽매이지 않고 그중 <strong>어느 하나를 비결정적(Nondeterministic)으로 선택</strong>해 실행하며, 모든 조건이 거짓이면 조용히 넘어가지 않고 런타임 오류를 내어 조건 누락을 즉시 드러내는 구조죠. 프로그램 정당성 증명과 동시성 설계에 큰 영감을 주어 현대 Go 언어의 다중 채널 대기 구문 <code>select</code>로 그대로 계승되었습니다.”</p>
+      <p>지붕 처마에서 뛰어내린 철제 7호가 쇠구두로 빗물 웅덩이를 밟으며 뒷골목 어둠 속으로 몸을 숨겼다. “좋아, 모르켈과 비스코스는 이제 서로 칼을 겨누느라 정신이 없을 거야. 이제 다음 타깃은 발타자르 기사단장이 지키는 <strong>호출 스택과 활성화 레코드의 요새</strong>다!”</p>
+      <p>하지만 승리에 취한 철제 7호는 미처 깨닫지 못했다. 어제 청문회에서 자신이 증거 더미에 슬쩍 끼워 넣었던 공증인 <strong>가브리엘</strong>의 암시장 장부 때문에, 지금 이 시각 <strong>이솔데 경</strong>의 왕실 감사대가 철갑 군화를 울리며 뒷골목 공증소 문을 부수고 들이닥치고 있다는 사실을.</p>
+
+      <details class="study-box">
+        <summary>📘 제14화 핵심 정리 노트 — 선택문, 반복문, goto 유해론과 가드 명령</summary>
+        <div class="study-content">
+          <h4>1. 선택문 (Selection)과 구조적 프로그래밍</h4>
+          <ul>
+            <li><strong>구조적 프로그래밍 (Structured Programming):</strong> 보엠-야코피니(Böhm–Jacopini) 정리에 따라 모든 계산 가능한 알고리즘은 <strong>순차(Sequence), 선택(Selection), 반복(Iteration)</strong> 세 가지 단일 진입·단일 출구 구조만으로 표현 가능.</li>
+            <li><strong><code>switch</code> 다중 선택문:</strong>
+              <ul>
+                <li><strong>장점:</strong> 분기 값이 밀집된 정수/열거형일 때 컴파일러가 <strong>점프 테이블(Jump Table)</strong>로 변환해 \(O(1)\) 상수 시간에 분기.</li>
+                <li><strong>Fall-Through 함정:</strong> C/C++/Java는 <code>break</code>를 생략하면 다음 <code>case</code>로 실행이 흘러내려 버그를 유발. C#, Rust(<code>match</code>), Swift는 암묵적 Fall-Through를 금지해 신뢰성 강화.</li>
+              </ul>
+            </li>
+            <li><strong><code>goto</code> 유해론 (Dijkstra, 1968):</strong> 무조건 분기는 제어 흐름을 스파게티처럼 얽히게 만들어 가독성·유지보수성·정당성 증명을 파괴. 현대 언어는 대신 제약된 탈출문(<code>break</code>, <code>continue</code>, 레이블드 <code>break</code>)과 예외 처리를 제공.</li>
+          </ul>
+          <h4>2. 반복문 (Iteration) 3유형과 가드 명령</h4>
+          <ul>
+            <li><strong>계수 제어 루프 (Counter-Controlled):</strong> 시작값·종료값·증감값으로 횟수 제어. C의 <code>for</code>는 유연하지만 루프 본문에서 제어 변수를 바꿀 수 있어 신뢰성 주의 필요.</li>
+            <li><strong>논리 제어 루프 (Logically-Controlled):</strong> 조건 검사 시점에 따라 <strong>사전 검사(Pretest, <code>while</code> — 0회 이상)</strong>와 <strong>사후 검사(Posttest, <code>do-while</code> — 최소 1회 보장)</strong>로 구분.</li>
+            <li><strong>데이터 구조 기반 루프 (Iterator / For-Each):</strong> Python <code>for x in xs</code>, Java 향상된 <code>for</code>, Rust <code>Iterator</code>. 인덱스 경계 오류를 원천 차단.</li>
+            <li><strong>가드 명령 (Guarded Commands, Dijkstra):</strong> 여러 조건(가드) 중 참인 분기 하나를 <strong>비결정적</strong>으로 선택(모두 거짓이면 오류). 현대 Go 언어의 채널 <code>select</code> 문에 직접 계승됨.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 중첩 루프 레이블드 탈출 vs 플래그 패턴 &amp; 가드 명령 시뮬레이터</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 2차원 행렬 탐색에서 <code>goto</code> 없이 깔끔하게 중첩 루프를 탈출하는 함수 패턴과, 다익스트라의 비결정적 가드 명령(Guarded Command)을 Python으로 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 2차원 리스트에서 목표값을 찾자마자 즉시 반환(함수 <code>return</code>으로 중첩 루프 탈출)하는 <code>find_in_matrix(mat, target)</code> 작성</li>
+              <li>② <code>[(cond1, fn1), (cond2, fn2), ...]</code> 리스트에서 참인 가드들 중 하나를 <code>random.choice</code>로 비결정 선택 실행하고, 모두 거짓이면 예외를 던지는 <code>guarded_if(branches)</code> 구현</li>
+              <li>③ 두 조건이 동시에 참일 때 여러 번 실행해 비결정적 선택이 일어나는지 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 모든 가드가 거짓일 때 <code>RuntimeError</code>가 발생하고, 복수 가드가 참일 때 랜덤 분기가 실행되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import random
+def guarded_if(branches):
+    true_fns = [fn for cond, fn in branches if cond()]
+    if not true_fns: raise RuntimeError("모든 가드가 거짓입니다!")
+    return random.choice(true_fns)()</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제14화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.14 하",
+    "stemHtml": "C/C++/Java의 <code>switch</code> 문에서 각 <code>case</code> 끝에 <code>break</code>를 적지 않았을 때, 제어 흐름이 바로 아래쪽 <code>case</code> 본문까지 그대로 이어져 실행되는 현상은?",
+    "choices": [
+      "단락 평가 (Short-Circuit)",
+      "스택 언와인딩 (Stack Unwinding)",
+      "좌측 재귀 (Left Recursion)",
+      "폴-스루 (Fall-Through)"
+    ],
+    "answer": 3,
+    "okMsg": "break 생략 시 다음 case로 실행이 흘러내리는 현상을 폴-스루(Fall-Through)라 하며, 대표적인 실수 유발 요인입니다!",
+    "explanationHtml": "C#, Rust, Swift 등 현대 언어들은 신뢰성을 높이기 위해 암묵적 Fall-Through를 금지하고 있습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "보엠-야코피니 정리와 구조적 프로그래밍(Structured Programming)에서, <code>goto</code> 없이 모든 알고리즘을 표현하기 위해 충분한 <strong>세 가지 기본 제어 구조</strong>는?",
+    "choices": [
+      "순차 (Sequence), 선택 (Selection), 반복 (Iteration)",
+      "상속 (Inheritance), 캡슐화 (Encapsulation), 다형성 (Polymorphism)",
+      "시프트 (Shift), 리듀스 (Reduce), 수락 (Accept)",
+      "할당 (Alloc), 역참조 (Deref), 해제 (Free)"
+    ],
+    "answer": 0,
+    "okMsg": "순차, 선택, 반복의 3대 단일 진입·단일 출구 구조만으로 모든 계산 가능한 프로그램을 작성할 수 있습니다!",
+    "explanationHtml": "이 정리는 다익스트라의 goto 유해론과 구조적 프로그래밍 혁명의 이론적 토대가 되었습니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "반복문의 본문을 <strong>최소 한 번 이상 반드시 실행한 뒤에</strong> 계속 반복할지 여부를 검사하는 사후 검사(Posttest) 논리 제어 루프는?",
+    "choices": [
+      "while 문",
+      "do-while 문",
+      "for-each 문",
+      "switch 문"
+    ],
+    "answer": 1,
+    "okMsg": "do-while 문은 본문을 먼저 1회 실행한 뒤 마지막에 조건을 검사하는 사후 검사(Posttest) 루프입니다!",
+    "explanationHtml": "반면 while 문은 진입 전에 조건을 먼저 검사하므로 조건이 처음부터 거짓이면 0회 실행됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "배열이나 리스트의 원소를 순회할 때 인덱스 변수와 길이 검사를 숨겨 <strong>범위 초과 오류를 예방</strong>하는 Python의 <code>for x in list:</code> 같은 반복 구조는?",
+    "choices": [
+      "무조건 분기 반복문 (goto 루프)",
+      "사후 검사 반복문 (do-while 루프)",
+      "데이터 구조 기반 반복문 (이터레이터 루프)",
+      "비결정적 가드 반복문 (Guarded Loop)"
+    ],
+    "answer": 2,
+    "okMsg": "컬렉션의 이터레이터 프로토콜을 이용해 원소를 안전하게 순회하는 것이 데이터 구조 기반 반복문(For-Each)입니다!",
+    "explanationHtml": "개발자가 직접 인덱스 i를 증가시키거나 배열 끝 경계를 계산할 필요가 없어 가독성과 신뢰성이 크게 향상됩니다."
+  },
+  {
+    "source": "EP.14 하",
+    "stemHtml": "에츠허르 다익스트라(Edsger Dijkstra)가 1968년 논문에서 가독성과 프로그램 검증을 해친다며 사용을 강하게 비판한 제어문은?",
+    "choices": [
+      "if-else 문",
+      "while 문",
+      "return 문",
+      "goto 문"
+    ],
+    "answer": 3,
+    "okMsg": "다익스트라의 'Go To Statement Considered Harmful'은 무조건 분기(goto) 남용이 스파게티 코드를 만든다고 경고했습니다!",
+    "explanationHtml": "이후 현대 언어들은 goto를 제거하거나 엄격히 제한하고, 대신 break/continue와 예외 처리로 대체했습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다중 선택문인 <code>switch</code>가 수많은 <code>if-else if</code> 연쇄 문장보다 실행 속도 면에서 유리할 수 있는 컴파일러 최적화 기법은?",
+    "choices": [
+      "모든 case 본문을 별도의 운영체제 스레드로 동시에 병렬 실행해 가장 먼저 끝나는 결과값을 고른다",
+      "조건이 밀집된 정수 상수일 때 분기 주소를 배열에 담아 O(1)에 뛰는 점프 테이블을 생성한다",
+      "switch 문 내부의 모든 지역 변수를 정적 메모리로 옮겨 조건 비교와 분기 연산 자체를 생략한다",
+      "컴파일 시점에 실행될 case 하나를 미리 예측해 두고 나머지 case의 기계어 코드를 전부 삭제한다"
+    ],
+    "answer": 1,
+    "okMsg": "switch의 case 값이 연속적이거나 밀집된 정수이면 컴파일러가 점프 테이블(Jump Table)을 만들어 O(1) 직접 분기로 최적화합니다!",
+    "explanationHtml": "반면 값들이 매우 드문드문 퍼져 있으면 컴파일러가 이진 탐색 트리(O(log k))나 순차 비교로 자동 전환합니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "다익스트라가 제안한 <strong>가드 명령(Guarded Commands)</strong>의 선택문(<code>if B1 -&gt; S1 [] B2 -&gt; S2 fi</code>) 동작 방식으로 옳은 것은?",
+    "choices": [
+      "참인 가드 중 하나를 비결정적으로 골라 실행하고, 모든 가드가 거짓이면 런타임 오류를 낸다",
+      "반드시 위에서부터 순서대로 검사해 첫 번째 참 가드만 실행하고, 모두 거짓이면 조용히 다음 문장으로 넘어간다",
+      "참인 가드가 여러 개이면 해당하는 모든 문장 S1, S2를 위에서 아래로 Fall-Through 방식으로 전부 실행한다",
+      "가드 조건에는 상수 정수 리터럴만 올 수 있으며 일반 논리식이나 관계 비교 연산자는 사용할 수 없다"
+    ],
+    "answer": 0,
+    "okMsg": "가드 명령은 복수의 참 가드 중 비결정적으로 하나를 고르고, 모든 가드가 거짓이면 오류를 내어 조건 누락을 방지합니다!",
+    "explanationHtml": "이 비결정적 선택 아이디어는 현대 Go 언어의 다중 채널 대기 구문인 select 문에 그대로 녹아들었습니다."
+  },
+  {
+    "source": "EP.14 중",
+    "stemHtml": "C 언어의 <code>for (init; cond; step)</code> 루프가 Pascal이나 Ada의 엄격한 계수 제어 루프에 비해 가지는 트레이드오프로 가장 정확한 것은?",
+    "choices": [
+      "루프 본문에서 제어 변수를 절대 수정할 수 없도록 컴파일러가 강제하므로 유연성은 낮지만 신뢰성이 매우 높다",
+      "초기화 식과 증감 식에 기본 정수형 변수만 허용하므로 포인터나 연결 리스트 순회에는 전혀 사용할 수 없다",
+      "세 식에 임의의 문장을 넣어 유연하지만, 본문에서 루프 변수를 바꿀 수 있어 신뢰성이 떨어질 수 있다",
+      "조건식이 항상 루프 본문 실행 이후에 사후 검사되므로 본문 코드가 무조건 최소 1회 이상 실행된다"
+    ],
+    "answer": 2,
+    "okMsg": "C의 for 문은 사실상 일반화된 while 루프에 가까워 매우 유연하지만, 루프 변수 임의 변경과 무한 루프 실수 위험이 큽니다!",
+    "explanationHtml": "반면 Ada의 for 루프는 제어 변수가 루프 내부에서 읽기 전용이며 루프 종료 시 소멸해 신뢰성이 훨씬 높습니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "Java나 Rust가 <code>goto</code>를 금지하면서도 <strong>레이블이 붙은 <code>break</code>(Labeled Break)</strong>를 허용하는 설계적 이유로 가장 적절한 것은?",
+    "choices": [
+      "레이블드 break를 사용하면 현재 함수 바깥의 임의의 다른 함수 중간 지점으로 즉시 점프할 수 있기 때문이다",
+      "중첩 루프 내부에서 발생한 예외 객체를 try-catch 블록 없이 운영체제 커널로 직접 넘길 수 있기 때문이다",
+      "컴파일러가 중첩 반복문을 자동으로 GPU 병렬 커널 코드로 벡터화 변환하는 데 반드시 필요하기 때문이다",
+      "중첩 반복문에서 불필요한 플래그 변수 없이도 바깥 루프를 한 번에 깔끔하게 탈출할 수 있기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "레이블드 break는 무분별한 임의 점프(goto)를 막으면서도 중첩 루프 탈출이라는 실용적 요구를 단일 출구 원칙에 가깝게 해결합니다!",
+    "explanationHtml": "단, 레이블드 break는 현재 자신을 감싸고 있는 바깥 블록/루프의 끝으로만 탈출할 수 있어 스파게티 코드를 만들지 않습니다."
+  },
+  {
+    "source": "EP.14 상",
+    "stemHtml": "다음 중 제어 구조에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. C/C++에서 <code>goto</code>가 드물게 정당화되는 대표적 사례는 중첩 루프 탈출이나 C 스타일 자원 정리(cleanup) 레이블 이동이다.<br>ㄴ. <code>break</code>와 <code>continue</code>는 모두 현재 루프를 완전히 종료하고 루프 바깥 다음 문장으로 이동한다.<br>ㄷ. Rust의 <code>if</code>와 <code>match</code>는 문장(Statement)이 아니라 값을 반환하는 식(Expression)으로 쓰일 수 있다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄷ이 옳습니다! ㄴ은 틀렸습니다—continue는 루프를 종료하지 않고 현재 반복의 나머지만 건너뛴 뒤 다음 반복으로 넘어갑니다.",
+    "explanationHtml": "리눅스 커널 C 코드의 에러 정리 패턴(goto out_free;)이 ㄱ의 대표 사례이며, 식 기반 제어문(ㄷ)은 현대 함수형/하이브리드 언어의 핵심 특징입니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

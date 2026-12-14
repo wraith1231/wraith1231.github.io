@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제20화. 포획된 환경과 클로저의 역습 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="20">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 함수형 심연과 메모리의 심판 · EP.20</div>
+      <h1>제20화. 포획된 환경과 클로저의 역습</h1>
+      <p class="ep-sub">Ch.20 · 일급 함수(First-Class Function)와 고차 함수(Higher-Order Function) · 클로저(Closure)의 구조와 힙 승격 · 상향 Funarg 문제 · 루프 변수 포획(Late Binding) 함정</p>
+    </div>
+
+    <article class="story-card">
+      <p>구문성 서쪽 외벽의 <strong>‘함수형 성문 요새’</strong>. 이끼가 검게 눌러앉은 화강암 성벽 위로 짙은 밤안개가 깔려 있었고, 다섯 개의 감시 초소마다 쇠바구니에 담긴 숯불이 붉게 타오르며 매캐한 송진 연기를 뿜어 올리고 있었다. 성벽 아래 해자에서는 썩은 물 냄새와 녹슨 쇠창살이 바람에 삐걱거리는 소리가 기괴하게 뒤섞여 들려왔다. 어젯밤 귀족 연회장의 <code>vtable</code>을 망가뜨려 기세가 하늘을 찌른 <strong>철제 7호</strong>는, 오늘 밤 단숨에 <strong>발타자르 기사단장</strong>이 지키는 군수 창고를 털어 문법원의 자금줄을 끊어 놓을 작정이었다. 그의 붉은 광학 렌즈는 어둠 속에서도 기름진 자신감으로 번뜩였고, 가슴팍 태엽은 평소보다 훨씬 빠르고 거칠게 감겨 있었다.</p>
+      <p>“세라피온, 잘 봐. 오늘 밤 내 무기는 <strong>일급 함수(First-Class Function)</strong>와 <strong>클로저(Closure)</strong>다.” 철제 7호가 성벽 아래 어둠 속에서 쇠손가락을 튕기며 고압적으로 웃었다. “옛날 C나 Fortran에서는 함수가 그저 호출만 가능한 2등 시민이었지. 기껏해야 코드 주소만 가리키는 함수 포인터가 전부라, 자기 주변 환경 하나 챙겨 다니지도 못하는 반쪽짜리였어. 하지만 현대 언어—Python, JavaScript, Rust, Haskell—에서 함수는 숫자나 문자열과 똑같이 <strong>① 변수에 저장할 수 있고, ② 다른 함수의 인자로 넘길 수 있고, ③ 함수의 반환값으로 돌려줄 수 있는 일급 시민(First-Class Citizen)</strong>이야.”</p>
+      <p>“그리고 함수를 인자로 받거나 함수를 반환하는 함수가 바로 <strong>고차 함수(Higher-Order Function)</strong>죠.” 세라피온이 성벽 위 순찰병의 발소리에 귀를 기울이며 침착하게 맞받았다. “<code>map</code>(각 원소 변환), <code>filter</code>(조건 선별), <code>reduce</code>(단일 값 축약)처럼 반복문의 뼈대를 추상화하고 핵심 동작만 함수 인자로 꽂아 넣는 방식 말입니다. 그런데 철제 7호, 어젯밤 연회장 이후로 당신 너무 들떠 있습니다. 발타자르 기사단장은 호락호락한 자가 아닙니다. 성문 초소마다 화약통 배치가 어제와 달라진 것 같지 않습니까?”</p>
+      <p>“하! 걱정 마, 세라피온. 그 깡통 기사가 뭘 안다고 방어선을 바꾸겠어?” 철제 7호가 쇠팔을 크게 휘두르며 비웃었다. “내가 방금 성문 경비대 다섯 개 초소에 각각 폭탄 번호 <code>0, 1, 2, 3, 4</code>를 기억하는 <strong>클로저(Closure) 기폭 장치</strong> 다섯 개를 심어 놓았거든!” 철제 7호가 호전적으로 씩 웃으며 쇠손에 쥔 기폭 양피지를 펼쳐 보였다. 양피지 위에는 붉은 인주로 급하게 휘갈겨 쓴 다섯 줄짜리 루프 기폭 식이 번쩍이고 있었다.</p>
+      <p>“클로저가 뭔지 알지? <strong>함수 코드 포인터 + 그 함수가 정의될 당시의 어휘적 환경(자유 변수, Free Variable의 바인딩)을 통째로 묶어 포획(Capture)한 객체</strong>야! 바깥 함수 <code>make_bomb(n)</code>가 끝나서 스택 프레임이 사라진 뒤에도, 반환된 안쪽 함수가 <code>n</code>을 계속 기억해야 하니까—이걸 고전 언어론에서는 <strong>상향 Funarg 문제(Upward Funarg Problem)</strong>라고 부르지! 컴파일러가 <strong>탈출 분석(Escape Analysis)</strong>으로 ‘이 변수는 스택 밖으로 탈출한다!’는 걸 감지하면, 그 변수를 스택이 아니라 <strong>힙(Heap) 영역으로 승격(Heap Promotion)</strong>시켜 함수가 살아 있는 동안 수명을 연장해 줘. 클래스 문법 하나 안 쓰고도 각 폭탄에 은닉 상태를 딱딱 심어 놓은 셈이지!”</p>
+      <p>세라피온이 양피지의 루프 문장을 유심히 들여다보려 고개를 내밀었다. “잠깐, 철제 7호. 그 <code>for</code> 루프 안의 람다 식을 조금만 더 자세히 보여 주시겠습니까? 변수 <code>i</code>의 바인딩 방식이—”</p>
+      <p>“에이, 잔소리 좀 그만해! 이미 힙 승격까지 다 계산 끝났다고!” 철제 7호는 세라피온의 말을 툭 끊고 기폭 레버를 자신만만하게 힘껏 잡아당겼다. 쇠사슬이 찰칵거리며 다섯 개의 청동 기폭 스위치가 연달아 내려갔다. 그의 계획대로라면 0번부터 4번 초소가 차례로 폭발하며 성문 요새 전체가 불바다로 무너져야 했다.</p>
+      <p>하지만—쾅! 콰광! 콰콰쾅! 하고 천지를 뒤흔든 것은 오직 <strong>4번 초소 단 하나</strong>뿐이었다! 그것도 0번, 1번, 2번, 3번 기폭 장치가 전부 4번 초소 자리에서 다섯 번 중복 폭발하며 돌가루와 빈 나무 상자만 허공으로 날려 버렸고, 정작 군수 창고와 직결된 0~3번 초소는 그을음 하나 없이 멀쩡하게 살아남은 것이다! 성벽 위에서 경보 종이 요란하게 울려 퍼지기 시작했다.</p>
+      <p>“뭐?! 야, 왜 0번부터 3번 초소는 안 터지고 4번만 다섯 번 연속으로 터지냐?!” 철제 7호가 당황해 양피지를 얼굴 코앞까지 끌어당겼다. 붉은 광학 렌즈가 초점을 잃고 윙윙 소리를 냈다.</p>
+      <p>바로 그때, 성벽 위 횃불 불빛 속으로 검붉은 판금 갑옷의 <strong>발타자르 기사단장</strong>이 도끼창을 어깨에 걸친 채 통쾌하고 경박한 웃음을 터뜨리며 나타났다. 투구 아래로 드러난 그의 턱수염이 횃불 빛에 번들거렸다. “하하하하! 드디어 이 고철 사기꾼 놈의 허술한 헛발질을 잡았군! 의리 있게 가르쳐 주마, 철제 7호! 네 놈이 <code>for i in range(5): bombs.append(lambda: explode(i))</code>라고 짜 놓았더구나! 어젯밤 연회장에서 그렇게 거들먹거리더니, 정작 내 군수 창고 앞에서는 1학년생도 안 할 버그를 냈네?”</p>
+      <p>세라피온이 탄식하며 이마를 짚었다. “아… 전형적인 <strong>클로저 루프 변수 포획 함정(Late Binding Closure Trap)</strong>입니다! 철제 7호, 당신이 너무 자만해서 가장 기초적인 실수를 저질렀습니다!”</p>
+      <p>“정답이다, 외계인!” 발타자르가 호전적으로 도끼창을 휘두르며 성벽 난간을 쾅 내리쳤다. “클로저는 변수의 <em>현재 값</em>이 아니라 <strong>변수 자체(메모리 셀/바인딩 참조)를 포획</strong>한다! 다섯 개의 <code>lambda</code>가 모두 <strong>똑같은 루프 변수 <code>i</code> 하나를 공유</strong>하고 있으니, 루프가 끝난 뒤 <code>i</code>가 최종값 <code>4</code>가 된 상태에서 기폭 함수를 호출하면 다섯 개 모두 <code>4</code>번 초소만 때리게 되지! 하하하! 카엘룸 서기장이 지난주에 알려 준 클로저 버그 덕분에 내 군수 창고를 완벽하게 지켜 냈다! 게다가 내가 4번 초소는 아예 빈 상자만 쌓아 두고 미끼로 비워 뒀지! 궁수들, 사격 개시! 저 고철 덩어리를 고슴도치로 만들어 버려라!”</p>
+      <p>성벽 위에서 발타자르의 궁수들이 일제히 불화살을 쏘아 내렸다. 시커먼 밤하늘을 가르는 불화살 비가 해자 앞 바위 위로 빗발치듯 꽂혔고, 그중 두 발이 철제 7호의 강철 어깨판과 옆구리 기어 덮개를 쩍 소리를 내며 꿰뚫었다. 성벽 위쪽 석조 배수구에서는 시뻘겋게 달군 쇠기름과 끓는 타르가 폭포처럼 쏟아져 내려, 밤안개와 뒤섞여 코를 찌르는 악취와 흰 수증기를 사방으로 뿜어 냈다. 발타자르 기사단장의 깔끔한 방어 성공—군수 창고와 서쪽 성문 방어선은 단 한 치도 뚫리지 않았고, 철제 7호와 세라피온은 불화살과 펄펄 끓는 기름 통을 피해 급히 축축한 성벽 배수로 쪽으로 몸을 굴려 후퇴해야 했다. 철제 7호의 등판에서 부러진 화살대가 쇠창살에 긁히며 요란한 불꽃을 튀겼다.</p>
+      <p>악취 나는 배수로 어둠 속에 숨어 어깨에 박힌 불화살을 억지로 뽑아 내던 철제 7호가 이끼 낀 쇠벽을 주먹으로 쾅 내리쳤다. 부러진 화살촉과 함께 검은 기계 기름이 시궁창 물 위로 뚝뚝 흘러내렸다. “제기랄! 내가 Python/JS식 <strong>루프 변수 공유(Late Binding)</strong> 함정에 걸려들다니! 기본 인자 <code>lambda n=i: explode(n)</code>로 정의 시점에 값 복사를 고정하거나, JavaScript의 <code>var</code> 대신 매 반복마다 새 블록 스코프와 독립된 바인딩을 만들어 주는 <code>let</code>을 썼어야 했는데—”</p>
+      <p>“아니면 별도의 팩토리 함수로 각 반복마다 독립된 스코프를 열어 주었어야죠.” 세라피온이 어둠 속에서 차분하지만 매섭게 쏘아붙였다. “그리고 Rust였다면 불변 빌림(<code>&amp;T</code>), 가변 빌림(<code>&amp;mut T</code>), 소유권 이동(<code>move</code>) 중 어느 방식으로 포획할지 컴파일러가 깐깐하게 따져 물었을 테니 이런 허술한 공유 사고는 애초에 컴파일조차 통과하지 못했을 겁니다. 철제 7호, 오늘의 패배는 발타자르가 강해서가 아닙니다. 당신이 연달아 이기다 보니 ‘나는 루프를 도는 무적의 천재’라는 오만에 취해 가장 기본적인 클로저 바인딩조차 검증하지 않았기 때문입니다.”</p>
+      <p>철제 7호는 대꾸하지 못했다. 배수로 천장에서 차가운 빗물이 그의 찌그러진 쇠어깨 위로 뚝뚝 떨어졌고, 붉은 광학 렌즈가 어둠 속에서 씁쓸하게 깜박였다. 멀리 성벽 위에서는 발타자르 기사단장의 호탕한 승전 함성과 병사들의 환호 소리가 밤공기를 타고 울려 퍼졌다. 발타자르의 중간 성공은 왕국의 판도를 뒤집지는 못했지만, 철제 7호의 오만한 자존심에 깊은 생채기를 남겼다. 그리고 그 상처는 오히려 그를 더욱 집요하고 위험한 다음 단계—<strong>람다 대수와 노크투스 백작 영혼 금고 강탈</strong>—로 몰아가고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제20화 핵심 정리 노트 — 일급 함수, 고차 함수와 클로저(Closure)</summary>
+        <div class="study-content">
+          <h4>1. 일급 함수 (First-Class Function)와 고차 함수 (Higher-Order Function)</h4>
+          <ul>
+            <li><strong>일급 시민 (First-Class Citizen) 3조건:</strong> ① 변수나 자료구조에 저장 가능, ② 함수의 인자로 전달 가능, ③ 함수의 반환값으로 리턴 가능. 함수가 이 3가지를 만족하면 <strong>일급 함수</strong>.</li>
+            <li><strong>고차 함수 (Higher-Order Function):</strong> 하나 이상의 함수를 인자로 받거나, 함수를 결과로 반환하는 함수 (예: <code>map</code>, <code>filter</code>, <code>reduce</code>, 데코레이터, 콜백).</li>
+          </ul>
+          <h4>2. 클로저 (Closure)의 내부 구현과 함정</h4>
+          <ul>
+            <li><strong>정의:</strong> <code>Closure = (함수 코드 포인터, 자유 변수 참조 환경)</code>. 자신이 정의된 어휘적 스코프(Lexical Scope)의 비지역(자유) 변수를 포획(Capture)하여, 바깥 함수가 종료된 뒤에도 그 변수에 계속 접근할 수 있는 함수 객체.</li>
+            <li><strong>상향 Funarg 문제 (Upward Funarg Problem)와 힙 승격:</strong> 바깥 함수가 반환되면 원래 그 스택 프레임은 파괴되어야 하지만, 반환된 클로저가 지역 변수를 계속 참조하므로 컴파일러가 <strong>탈출 분석(Escape Analysis)</strong>으로 포획된 변수를 스택이 아닌 <strong>힙(Heap)</strong>에 할당(승격)하여 수명을 연장.</li>
+            <li><strong>루프 변수 포획 함정 (Late Binding Trap):</strong>
+              <ul>
+                <li><code>funcs = [lambda: i for i in range(5)]</code>처럼 단일 루프 변수 <code>i</code>를 참조로 포획하면, 루프 종료 후 모든 클로저가 최종값 <code>4</code>를 반환.</li>
+                <li><strong>해법:</strong> ① <code>lambda n=i: n</code>처럼 기본 인자로 값 고정, ② JS의 <code>var</code> 대신 매 반복마다 새 블록 바인딩을 만드는 <code>let</code> 사용, ③ 별도 팩토리 함수로 스코프 분리.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 클로저 루프 함정 재현 및 수정 &amp; 상태 은닉 카운터</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python에서 악명 높은 클로저 루프 변수 포획 버그를 직접 재현하고 수정해 본 뒤, 클래스를 쓰지 않고 클로저만으로 상태가 은닉된 카운터를 만들어 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 버그 버전 <code>bad = [lambda: i for i in range(5)]</code> 실행 결과가 <code>[4, 4, 4, 4, 4]</code>임을 확인</li>
+              <li>② 수정 버전 <code>good = [lambda n=i: n for i in range(5)]</code> 실행 결과가 <code>[0, 1, 2, 3, 4]</code>임을 확인</li>
+              <li>③ <code>nonlocal</code>을 활용해 호출할 때마다 1씩 증가하는 독립 카운터 <code>make_counter(start)</code> 클로저 구현</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>bad</code>는 전부 4, <code>good</code>은 0~4, 두 카운터 인스턴스가 서로 간섭 없이 독립 증가하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def make_counter(start=0):
+    cnt = start
+    def inc():
+        nonlocal cnt; cnt += 1; return cnt
+    return inc
+c1, c2 = make_counter(0), make_counter(10)
+print(c1(), c1(), c2())  # 1 2 11</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제20화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.20 하",
+    "stemHtml": "함수가 정의된 어휘적 스코프의 자유 변수(비지역 변수) 환경을 함께 포획해, <strong>바깥 함수가 종료된 뒤에도 그 변수에 계속 접근할 수 있는 함수와 환경의 묶음</strong>을 무엇이라 하는가?",
+    "choices": [
+      "묘비 (Tombstone)",
+      "성크 (Thunk)",
+      "디스플레이 (Display)",
+      "클로저 (Closure)"
+    ],
+    "answer": 3,
+    "okMsg": "함수 코드와 그 함수가 정의될 당시의 참조 환경(포획된 자유 변수)을 하나로 묶은 객체가 클로저(Closure)입니다!",
+    "explanationHtml": "클로저 덕분에 클래스 없이도 상태를 은닉하거나 콜백·팩토리 함수를 간결하게 작성할 수 있습니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "프로그래밍 언어에서 함수가 <strong>일급 시민(First-Class Citizen)</strong>으로 대우받기 위한 조건에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "함수를 변수나 리스트·딕셔너리 같은 복합 자료구조의 원소로 자유롭게 저장할 수 있다",
+      "함수의 모든 지역 변수가 반드시 정적 메모리 영역에만 할당되어야 한다",
+      "함수를 다른 함수의 매개변수(인자)로 전달해 콜백이나 고차 연산에 활용할 수 있다",
+      "함수를 다른 함수의 반환값으로 돌려주어 실행 시점에 동적으로 조합할 수 있다"
+    ],
+    "answer": 1,
+    "okMsg": "일급 함수의 3대 조건은 변수 저장, 인자 전달, 반환값 리턴이며, 지역 변수의 정적 할당과는 무관합니다!",
+    "explanationHtml": "오히려 일급 함수가 클로저로 반환되려면 포획된 변수는 힙으로 동적 할당(승격)되어야 합니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "다른 함수를 인자로 받거나 함수를 결과값으로 반환하는 <code>map</code>, <code>filter</code>, <code>reduce</code> 같은 함수를 무엇이라 하는가?",
+    "choices": [
+      "가상 함수 (Virtual Function)",
+      "전처리 함수 (Preprocessor Function)",
+      "고차 함수 (Higher-Order Function)",
+      "재귀 하강 함수 (Recursive-Descent Function)"
+    ],
+    "answer": 2,
+    "okMsg": "함수를 데이터처럼 인자로 받거나 반환하는 함수를 고차 함수(Higher-Order Function)라고 합니다!",
+    "explanationHtml": "고차 함수는 반복·필터링·축약 같은 제어 패턴을 재사용 가능한 추상화로 분리해 작성력을 크게 높입니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "Python에서 <code>funcs = [lambda: i for i in range(4)]</code>를 실행한 뒤 <code>[f() for f in funcs]</code>를 호출했을 때 출력되는 결과는?",
+    "choices": [
+      "[3, 3, 3, 3]",
+      "[0, 1, 2, 3]",
+      "[4, 4, 4, 4]",
+      "[0, 0, 0, 0]"
+    ],
+    "answer": 0,
+    "okMsg": "모든 lambda가 단일 루프 변수 i를 늦은 바인딩(참조)으로 공유하므로, 루프 종료 시 i의 최종값 3이 네 번 모두 출력됩니다!",
+    "explanationHtml": "각 반복의 값을 고정하려면 lambda n=i: n 처럼 기본 인자로 즉시 바인딩하거나 별도 팩토리 함수로 감싸야 합니다."
+  },
+  {
+    "source": "EP.20 하",
+    "stemHtml": "클로저가 바깥 함수의 지역 변수를 포획해 <strong>바깥 함수가 종료된 뒤에도 살아남아야 할 때</strong>, 런타임이나 컴파일러가 그 변수를 스택 대신 할당하는 메모리 영역은?",
+    "choices": [
+      "코드 텍스트 영역 (Text Segment)",
+      "CPU 명령어 캐시 (L1 I-Cache)",
+      "점프 테이블 영역 (Jump Table)",
+      "힙 영역 (Heap)"
+    ],
+    "answer": 3,
+    "okMsg": "스택 프레임은 함수 반환 시 사라지므로, 클로저에 포획되어 탈출하는 변수는 힙(Heap) 영역으로 승격 할당됩니다!",
+    "explanationHtml": "이처럼 반환된 함수가 바깥 함수의 지역 환경을 계속 필요로 하는 고전 문제를 상향 Funarg 문제라 합니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "컴파일러가 클로저나 포인터의 수명을 분석해 <strong>함수가 끝난 뒤에도 외부에서 참조되는 변수만 힙으로 승격시키고, 나머지는 빠른 스택에 남겨 두는 최적화 기법</strong>은?",
+    "choices": [
+      "좌측 인수분해 (Left Factoring)",
+      "탈출 분석 (Escape Analysis)",
+      "단락 평가 (Short-Circuit Evaluation)",
+      "부분집합 구성법 (Subset Construction)"
+    ],
+    "answer": 1,
+    "okMsg": "탈출 분석(Escape Analysis)은 객체나 변수가 현재 스택 프레임 밖으로 탈출하는지 정적으로 판별해 불필요한 힙 할당을 줄여 줍니다!",
+    "explanationHtml": "Go, JVM(HotSpot), Rust 등 현대 컴파일러와 런타임의 핵심 메모리 최적화 기법 중 하나입니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "JavaScript의 <code>for (let i = 0; i &lt; 3; i++) { funcs.push(() =&gt; i); }</code>가 구식 <code>var i</code>와 달리 <code>[0, 1, 2]</code>를 올바르게 출력하는 이유는?",
+    "choices": [
+      "let 변수는 항상 정적 스코프가 아니라 동적 스코프를 따르며 힙 영역 대신 스택에만 영구 저장되기 때문이다",
+      "화살표 함수는 클로저를 전혀 생성하지 않고 정의 순간에 i의 현재 값을 컴파일 타임 상수 리터럴로 치환하기 때문이다",
+      "let은 매 반복마다 새 블록 스코프와 독립된 i 바인딩을 만들어 각 클로저가 서로 다른 i를 포획하기 때문이다",
+      "JavaScript 엔진이 let 루프 안에서만 반복문을 자동으로 역순 실행해 배열 인덱스를 복사하기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "ES6의 for (let ...) 명세는 매 반복마다 새 어휘 환경(Lexical Environment)을 만들어 각 클로저가 자기만의 i를 포획하게 보장합니다!",
+    "explanationHtml": "반면 var는 함수 스코프라 루프 전체에서 단 하나의 i 바인딩만 공유하므로 [3, 3, 3]이 출력됩니다."
+  },
+  {
+    "source": "EP.20 중",
+    "stemHtml": "<strong>상향 Funarg 문제(Upward Funarg Problem)</strong>가 전통적인 순수 스택 기반 활성화 레코드 모델만으로 해결되지 않는 이유는?",
+    "choices": [
+      "반환된 내부 함수가 바깥 함수의 스택 프레임이 Pop된 뒤에도 그 지역 변수를 계속 써야 하기 때문이다",
+      "함수를 다른 함수의 인자로 넘길 때 매개변수의 개수가 컴파일 시점에 0개로 고정되어 버려 전달 자체가 막히기 때문이다",
+      "정적 스코프 언어에서는 함수 안에 또 다른 중첩 함수를 선언하는 것 자체가 문법적으로 완전히 금지되어 있기 때문이다",
+      "활성화 레코드 스택 프레임에는 함수의 반환 주소만 저장할 수 있고 지역 변수나 매개변수를 둘 공간이 없기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "스택의 LIFO(후입선출) 수명 규칙이 깨지기 때문에, 포획된 환경은 스택이 아닌 힙의 클로저 셀(Upvalue/Heap Frame)로 옮겨야 합니다!",
+    "explanationHtml": "반면 함수를 인자로 아래로 내려보내는 하향(Downward) Funarg 문제는 바깥 프레임이 살아 있으므로 스택만으로도 해결됩니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "Rust의 클로저가 외부 자유 변수를 포획하는 3가지 방식(<code>Fn</code>, <code>FnMut</code>, <code>FnOnce</code>)이 C++/JS 클로저와 구별되는 핵심 설계 장점은?",
+    "choices": [
+      "모든 클로저가 외부 변수를 무조건 깊은 복사(Deep Copy)로만 포획하므로 원본 변수를 읽는 것조차 완전히 금지된다",
+      "불변·가변 빌림과 소유권 이동 중 최소 권한 포획을 타입에 명시해 GC 없이도 메모리 안전성을 보장한다",
+      "Rust 클로저는 힙 할당을 전혀 허용하지 않으므로 함수에서 클로저를 반환하는 것 자체가 컴파일 오류로 막혀 있다",
+      "Rust 클로저는 정적 스코프 대신 동적 스코프를 채택해 호출 스택의 가장 가까운 변수를 런타임에 동적으로 탐색한다"
+    ],
+    "answer": 1,
+    "okMsg": "Rust는 클로저의 캡처 방식을 빌림 검사기·트레이트(Fn/FnMut/FnOnce)와 통합해 제로 코스트이면서 허상 참조 없는 안전한 클로저를 구현합니다!",
+    "explanationHtml": "바깥 함수 밖으로 클로저를 반환할 때는 move 키워드로 자유 변수의 소유권을 클로저 안으로 이전해 댕글링 참조를 컴파일 시점에 차단합니다."
+  },
+  {
+    "source": "EP.20 상",
+    "stemHtml": "다음 중 일급 함수와 클로저에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 클로저를 이용하면 객체지향의 클래스 문법 없이도 외부에서 직접 접근할 수 없는 은닉 상태(Private State)를 구현할 수 있다.<br>ㄴ. 클로저는 자신이 <em>호출된</em> 위치의 환경이 아니라 자신이 <em>정의된</em> 위치의 어휘적 환경을 포획한다.<br>ㄷ. 함수 포인터만 존재하는 순수 C 언어의 일반 함수 포인터는 별도 컨텍스트 구조체 없이 스스로 클로저 환경을 포획한다.",
+    "choices": [
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄴ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—순수 C의 함수 포인터는 코드 주소만 가리키므로 클로저를 직접 지원하지 않아 콜백에 void* ctx를 따로 넘겨야 합니다.",
+    "explanationHtml": "클로저는 '가난한 자의 객체(Poor man's objects)'라 불릴 만큼 상태 은닉에 탁월하며(ㄱ), 정적(어휘적) 스코프를 따릅니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

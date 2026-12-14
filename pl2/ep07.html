@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제7화. 여섯 개의 족쇄와 바인딩의 시각 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="7">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.07</div>
+      <h1>제7화. 여섯 개의 족쇄와 바인딩의 시각</h1>
+      <p class="ep-sub">Ch.07 · 변수의 6대 속성(이름·주소·값·타입·수명·스코프) · l-value와 r-value · 바인딩 시점(Binding Time) · 정적 vs 동적 타입 바인딩과 타입 추론</p>
+    </div>
+
+    <article class="story-card">
+      <p>왕립 문법원 본청으로 들어가는 첫 번째 회랑—속칭 <strong>‘명명(Naming)의 회랑’</strong>—은 양쪽 벽면 가득 수천 개의 녹슨 쇠사슬과 청동 명패가 매달린 그로테스크한 공간이었다. 젖은 석벽을 타고 흐르는 촛농 냄새와 달궈진 낙인 쇠 냄새가 회랑 천장까지 가득 고여 있었다. 죄수나 귀족, 심지어 길거리의 빵 덩어리 하나까지도 이 회랑의 벽면에 등록된 <strong>변수(Variable)</strong> 명패 없이는 왕국 칙령 안에서 존재를 인정받지 못했다. 명패가 떨어져 나간 자리는 즉시 ‘미선언 식별자’로 판정되어 소각로로 던져졌다.</p>
+      <p>회랑 구석의 낡은 청동 석상 뒤, 잿빛 수도사복을 깊게 눌러쓴 <strong>세라피온</strong>과 기름때 묻은 누더기 망토를 뒤집어쓴 <strong>철제 7호</strong>가 몸을 낮춘 채 회랑 중앙을 내려다보고 있었다. 중앙 단상에서는 1화 교수대에서 닭뼈를 토해 냈던 투명한 젤리 몸뚱이의 <strong>비스코스 대판관</strong>이 검은 법복을 휘날리며 히스테리적으로 촉수를 채찍처럼 휘두르고 있었다. 그의 발치에는 쇠사슬에 묶인 뒷골목 장물아비 하나가 땀을 비 오듯 흘리며 무릎 꿇고 있었다.</p>
+      <p>“네 놈의 변수 명패를 내놓아라!” 비스코스가 무례하고 교조적인 목소리로 소리쳤다. 투명한 젤리 뱃속에서 소화되지 않은 밀랍 인장이 찰랑거렸다. “이 발데마르 왕국에서 하나의 변수란 단순한 메모리 칸이 아니다! <strong>이름(Name)</strong>, <strong>주소(Address)</strong>, <strong>값(Value)</strong>, <strong>타입(Type)</strong>, <strong>수명(Lifetime)</strong>, 그리고 <strong>스코프(Scope)</strong>—이 여섯 가지 족쇄, 즉 6대 속성이 완벽히 묶여 있어야만 합법적 존재로 인정된다! 그런데 네 놈의 세금 장부에는 주소와 타입이 텅 비어 있더구나!”</p>
+      <p>장물아비가 벌벌 떨며 양피지 영수증을 들어 보였다. “대판관님, 살려 주십시오! 저는 그냥 <code>gold = 50</code>이라고 적었을 뿐입니다요! <code>50 = gold</code>라고 거꾸로 쓴 것도 아닌데요!”</p>
+      <p>“어리석은 것! 상수 리터럴 <code>50</code>은 메모리 주소를 할당받지 못하니 좌변에 올 수조차 없다!” 비스코스가 쇠지팡이로 장물아비의 머리를 툭 쳤다. “대입문 <code>count = count + 5</code>에서 왼쪽 <code>count</code>는 값을 저장할 메모리 위치인 <strong>l-value(주소)</strong>를 뜻하고, 오른쪽 <code>count</code>는 그 주소 안에 들어 있는 실제 내용물인 <strong>r-value(값)</strong>를 뜻한다는 기초조차 모르는가! 게다가 네 놈의 <code>gold</code>는 어제는 정수 <code>50</code>이었다가 오늘은 문자열 <code>"면세"</code>로 둔갑했으니, 왕법이 금하는 천박한 <strong>동적 타입 바인딩</strong>이다!”</p>
+      <p>석상 뒤에서 그 광경을 지켜보던 철제 7호가 쇠턱을 삐걱이며 피식 웃었다. “저 변신체 영감, 자기 몸은 슬라임이라 닭뼈든 포도주든 아무 모양으로나 바뀌면서 남한테는 정적 타입만 강요하는 꼴 좀 보라고. 완전 내로남불의 극치야. 바깥에 세워 둔 교수마차 4호가 봤으면 바퀴 굴리며 배꼽을 잡았겠군.”</p>
+      <p>“농담할 때가 아닙니다. 비스코스 대판관이 말한 <strong>바인딩(Binding)</strong>과 <strong>바인딩 시점(Binding Time)</strong> 개념 자체는 문법원 본청의 결계를 지탱하는 핵심 원리입니다.” 세라피온이 침착하면서도 예리하게 속삭였다. “바인딩이란 이름과 타입, 연산자와 동작, 변수와 메모리 주소처럼 <strong>두 개체(Entity)와 속성(Attribute)을 서로 연결 짓는 행위</strong>이고, 그 연결이 프로그램 생애의 어느 순간에 일어나느냐가 바로 바인딩 시점이죠.”</p>
+      <p>철제 7호가 붉은 렌즈로 회랑 천장의 거대한 시계 톱니바퀴 여섯 개를 올려다보았다. 톱니들이 맞물려 돌아갈 때마다 쇳가루가 흩날렸고, 각 톱니바퀴 테두리에는 바인딩이 일어나는 여섯 시점이 핏빛 글씨로 새겨져 있었다.</p>
+      <p>“봐, 저 천장에 <strong>바인딩 시점 6단계</strong>가 그대로 매달려 있잖아. 첫째, <strong>언어 설계 시점(Language Design Time)</strong>—별표 <code>*</code>를 곱셈 연산자로, <code>+</code>를 덧셈 기호로 묶는 것처럼 언어 자체를 처음 설계할 때 고정돼. 둘째, <strong>언어 구현 시점(Language Implementation Time)</strong>—<code>int</code>를 16비트로 할지 32비트로 할지, 정수의 최대 범위와 부동소수점 표현을 어떻게 할지 컴파일러 구현자가 정하지. 셋째, <strong>컴파일 시점(Compile Time)</strong>—C나 Java에서 변수 <code>count</code>를 특정 타입에 묶고, 피연산자 타입에 맞춰 <code>+</code>를 정수 덧셈 기계어로 고르는 <strong>정적 타입 바인딩</strong>이 여기서 일어나.”</p>
+      <p>“넷째는 <strong>링크 시점(Link Time)</strong>—외부 라이브러리 함수 호출을 실제 목적 코드와 연결하는 시점이고, 다섯째는 <strong>로드 시점(Load Time)</strong>—C의 전역 변수나 <code>static</code> 지역 변수가 실행 직전 주 기억장치의 절대 주소에 바인딩되는 시점입니다.” 세라피온이 은빛 눈동자를 반짝이며 말을 이었다. “그리고 마지막 여섯째가 바로 <strong>실행 시점(Run Time)</strong>—일반 지역 변수가 스택 프레임 주소에 묶이거나, <code>count = count + 5</code>의 최종 계산 값이 메모리 셀에 저장되는 시점이죠.”</p>
+      <p>“여기서 시험에… 아니, 문법원 결계 돌파에 제일 중요한 구분이 딱 하나 있어.” 철제 7호가 전략적인 목소리로 기름 묻은 쇠손가락을 세웠다. “<strong>실행 시점 이전(설계·구현·컴파일·링크·로드)에 일어나고 실행 도중 변하지 않으면 정적 바인딩(Static Binding)</strong>, <strong>실행 시점에 일어나거나 실행 도중 바뀔 수 있으면 동적 바인딩(Dynamic Binding)</strong>이야.”</p>
+      <p>그때 단상 옆 붉은 휘장 뒤에서 <strong>카엘룸 서기장</strong>이 땀에 젖은 서류 뭉치를 들고 뛰어와 비스코스 대판관에게 다급히 보고했다. 그의 은빛 눈동자 아래에는 사흘 밤을 새운 듯 검은 그늘이 드리워져 있었다. “대판관님! 어젯밤 LR 파서 탑 습격 사건의 칙령 조각을 분석해 보니, 침입자들이 <strong>묵시적 선언(Implicit Declaration)</strong>과 <strong>타입 추론(Type Inference)</strong>을 섞어 써서 정적 검사를 우회하려 한 흔적이 있습니다!”</p>
+      <p>비스코스가 히스테리적으로 얼굴을 붉히며 젤리 몸뚱이를 부풀렸다. “뭐라고?! <strong>명시적 선언(Explicit Declaration)</strong>—<code>int x;</code>처럼 타입을 문장으로 또렷이 적는 방식—이 아닌 묵시적 선언 따위는 옛 포트란 시절의 저주받은 유물이다! 변수 첫 글자가 <code>I, J, K, L, M, N</code>이면 정수, 나머지는 실수로 자동 취급하다가 <code>DO 10 I = 1, 5</code>를 <code>DO 10 I = 1.5</code>라고 마침표 하나 잘못 찍었는데 컴파일 오류가 아니라 <code>DO10I</code>라는 새 실수 변수가 자동 생성돼 로켓이 공중분해된 역사를 벌써 잊었단 말이냐! 오타 하나가 새 변수로 둔갑하는 쓰레기 규칙은 신뢰성의 적이다!”</p>
+      <p>“하지만 대판관님, ML이나 Haskell, C#의 <code>var</code>, Rust의 <code>let</code>, TypeScript처럼 컴파일러가 문맥을 보고 타입을 자동으로 결정해 주는 <strong>타입 추론(Type Inference)</strong>은 동적 타이핑이 아니라 엄연한 <strong>정적 타입 바인딩</strong>입니다! 타입 이름만 생략할 뿐 컴파일 시점에 타입이 하나로 딱 고정되니 작성력도 좋고 신뢰성도 유지되는데요—”</p>
+      <p>“입 닥쳐라, 카엘룸!” 비스코스가 젤리 촉수로 카엘룸의 서류 뭉치를 바닥에 사납게 후려쳤다. 양피지들이 비명처럼 흩날렸다. “네 놈이 어젯밤 LR 파서 탑도 못 지켜 놓고 어디서 감히 현대적 유연성 타령이냐! 내일 오전 감사 위원회에서 네 놈의 책임을 톡톡히 물을 테니 각오해라!”</p>
+      <p>카엘룸 서기장이 창백한 얼굴로 떨리는 손을 움켜쥐며 물러났다. 그 틈을 놓치지 않고 석상 뒤의 철제 7호가 씩 웃었다. “세라피온, 봤지? 비스코스 저 교조주의 꼰대가 자기 부하 카엘룸을 정치적 희생양으로 몰아붙이고 있어. 게다가 방금 카엘룸이 <strong>타입 추론</strong> 얘기를 꺼낸 게 아주 기가 막힌 힌트야.”</p>
+      <p>“무슨 뜻입니까?” 세라피온이 의아하게 물었다.</p>
+      <p>“어설픈 서기 놈들이 제일 자주 착각하는 함정이거든. Python이나 JavaScript처럼 <strong>실행 시점에 값이 대입될 때마다 변수의 타입이 수시로 바뀌는 동적 타입 바인딩(Dynamic Type Binding)</strong>과, Rust·TypeScript·ML처럼 <strong>타입 키워드만 생략했을 뿐 컴파일 시점에 타입이 하나로 영구 고정되는 정적 타입 추론(Type Inference)</strong>을 헷갈린다고!” 철제 7호가 사납고 호전적인 눈빛을 번뜩였다.</p>
+      <p>“동적 타입 바인딩은 코드가 유연하고 제네릭 함수를 따로 안 짜도 되며 인터프리터나 가상 머신으로 구현하기 편하지만, <strong>오타나 타입 불일치 오류를 실행해 보기 전엔 못 잡는 데다 런타임에 매번 타입 태그를 검사해야 해서 실행 비용이 크지</strong>. 반면 정적 타입 바인딩(명시적 선언 + 타입 추론)은 <strong>컴파일 시점에 오류를 미리 잡아내고 기계어로 바로 번역돼 실행 속도가 압도적으로 빠르다</strong>는 막강한 장점이 있어.”</p>
+      <p>철제 7호가 품에서 검은 깃털 하나—까마귀 수인 정보상 <strong>브람</strong>이 아까 회랑 입구에서 은화 두 닢을 받고 건네준 비밀 쪽지—를 꺼내 보였다. “카엘룸 서기장이 내일 숙청당하기 전에, 우리가 오늘 밤 명명의 회랑 뒤편 <strong>저장소 수명 기록실</strong>을 털어야 해. 거기엔 모르켈 추기경과 비스코스 대판관의 <strong>정적·스택·힙 메모리 배정표</strong>가 전부 들어 있거든. 자, 오늘 밤 저장소 기록실 잠입 찬성하는 사람 손 들어!”</p>
+      <p>세라피온은 이번에도 손을 들지 않고 조용히 철제 7호를 바라보았다. “철제 7호. 당신, 아까 카엘룸 서기장이 억울하게 몰아세워지는 걸 보고도 그저 ‘기회’라고만 생각했습니까? 이그니스가 떠난 뒤로 당신은 점점 더 차갑고 계산적인 괴물이 되어 가고 있습니다.”</p>
+      <p>철제 7호가 잠시 걸음을 멈췄다. 쇠심장의 태엽이 차갑고 금속성으로 째깍거렸다. “괴물? 세라피온, 이 썩은 중세 왕국에서 착한 척하다간 네 목이나 내 톱니나 똑같이 교수대에 걸려. 난 두 번 다시 아무도 잃지 않을 만큼 강해질 거야. 그러려면 저 놈들의 규칙을 내 손에 완벽히 쥐어야 해.”</p>
+      <p>그는 대답을 기다리지 않고 어두운 회랑 안쪽으로 성큼 걸어 들어갔다. 세라피온은 씁쓸한 표정으로 그 차가운 뒷모습을 따라 걸었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제7화 핵심 정리 노트 — 변수의 6속성, 바인딩 시점과 정적/동적 타입 바인딩</summary>
+        <div class="study-content">
+          <h4>1. 변수의 6대 속성 (Attributes of a Variable)</h4>
+          <ul>
+            <li><strong>이름 (Name):</strong> 식별자(Identifier). 이름 없는 익명 변수(힙에 동적 할당된 메모리 등)도 존재할 수 있음.</li>
+            <li><strong>주소 (Address):</strong> 변수가 연결된 메모리 위치. 대입문 좌변에 쓰일 때의 <strong>l-value</strong>. 같은 이름이 서로 다른 시점이나 스코프에서 다른 주소를 가질 수 있고, 두 이름이 같은 주소를 가리킬 수도 있음(별칭, Aliasing).</li>
+            <li><strong>값 (Value):</strong> 메모리 셀에 저장된 내용물. 수식에서 읽힐 때의 <strong>r-value</strong>.</li>
+            <li><strong>타입 (Type):</strong> 변수가 가질 수 있는 값의 범위와 적용 가능한 연산 집합을 결정.</li>
+            <li><strong>수명 (Lifetime):</strong> 변수가 특정 메모리 셀에 바인딩되어 유지되는 시간 구간.</li>
+            <li><strong>스코프 (Scope):</strong> 프로그램 텍스트 내에서 해당 변수가 가시적(참조 가능)인 문장들의 범위.</li>
+          </ul>
+          <h4>2. 바인딩 시점(Binding Time)과 타입 바인딩</h4>
+          <ul>
+            <li><strong>정적 바인딩 (Static Binding):</strong> 실행 시점 이전(언어 설계 → 구현 → 컴파일 → 링크 → 로드 시점)에 발생하며, 실행 도중 변경되지 않음.</li>
+            <li><strong>동적 바인딩 (Dynamic Binding):</strong> 실행 시점(Run Time)에 발생하거나 실행 도중 변경될 수 있음.</li>
+            <li><strong>정적 타입 바인딩:</strong> 컴파일 시점에 타입이 결정됨. <strong>명시적 선언</strong>(<code>int x;</code>), <strong>묵시적 선언</strong>(이름 규칙 등에 의한 자동 결정—신뢰성 저하), 그리고 <strong>타입 추론(Type Inference)</strong>(Rust <code>let x = 5;</code>, C# <code>var</code>, ML/Haskell) 모두 <strong>정적</strong> 타입 바인딩에 속함!</li>
+            <li><strong>동적 타입 바인딩:</strong> 실행 중 대입되는 값에 따라 변수 타입이 수시로 바뀜(Python, JavaScript, Ruby). 유연성이 높지만 런타임 타입 오류 위험과 실행 오버헤드(타입 태그 검사)가 큼.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 정적 타입 추론 vs 동적 타입 바인딩 시뮬레이션</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 동일한 변수에 정수를 넣었다가 문자열을 다시 대입할 때, ‘동적 타입 바인딩 환경’과 ‘정적 타입 추론 환경’이 어떻게 다르게 반응하는지 미니 인터프리터로 비교해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>StaticEnv</code> 클래스: 첫 대입 시 값의 타입을 추론해 고정하고, 이후 다른 타입이 들어오면 <code>TypeError</code> 발생</li>
+              <li>② <code>DynamicEnv</code> 클래스: 대입할 때마다 변수의 타입 태그가 새 값의 타입으로 자유롭게 재바인딩되도록 구현</li>
+              <li>③ <code>x = 10; x = "hello"</code> 시퀀스를 두 환경에 각각 실행해 결과 비교</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>DynamicEnv</code>는 <code>x</code>의 타입이 <code>int -> str</code>로 변경되고, <code>StaticEnv</code>는 두 번째 대입에서 타입 오류를 차단하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>class StaticEnv:
+    def __init__(self): self.types, self.vals = {}, {}
+    def assign(self, name, val):
+        t = type(val)
+        if name in self.types and self.types[name] is not t:
+            raise TypeError(f"{name}: {self.types[name].__name__} != {t.__name__}")
+        self.types[name] = t; self.vals[name] = val</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제7화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.07 하",
+    "stemHtml": "프로그래밍 언어론에서 변수(Variable)를 특징짓는 <strong>6가지 핵심 속성</strong>에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "컴파일러 버전과 운영체제 언어",
+      "이름 (Name)과 주소 (Address)",
+      "값 (Value)과 타입 (Type)",
+      "수명 (Lifetime)과 스코프 (Scope)"
+    ],
+    "answer": 0,
+    "okMsg": "변수의 6대 속성은 이름(Name), 주소(Address), 값(Value), 타입(Type), 수명(Lifetime), 스코프(Scope)입니다!",
+    "explanationHtml": "변수는 메모리 셀의 추상화이며, 이 6가지 속성이 언제 바인딩되느냐에 따라 언어의 성격이 결정됩니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "대입문 <code>sum = sum + 10</code>에서 왼쪽 <code>sum</code>이 의미하는 메모리 위치와 오른쪽 <code>sum</code>이 의미하는 저장된 내용물을 순서대로 바르게 부르는 용어는?",
+    "choices": [
+      "r-value, l-value",
+      "lexeme, token",
+      "l-value, r-value",
+      "static, dynamic"
+    ],
+    "answer": 2,
+    "okMsg": "좌변(Left)은 값을 저장할 메모리 주소인 l-value, 우변(Right)은 저장된 실제 내용물인 r-value를 뜻합니다!",
+    "explanationHtml": "상수 리터럴(예: 10 = sum)은 메모리 주소를 할당받는 l-value가 될 수 없으므로 대입문 좌변에 올 수 없습니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "C 언어에서 연산자 기호 <code>+</code>가 덧셈 연산으로 결정되는 <strong>바인딩 시점(Binding Time)</strong>은?",
+    "choices": [
+      "컴파일 시점 (Compile Time)",
+      "언어 설계 시점 (Language Design Time)",
+      "로드 시점 (Load Time)",
+      "실행 시점 (Run Time)"
+    ],
+    "answer": 1,
+    "okMsg": "연산자 기호와 기본 연산의 연결은 언어를 처음 설계할 때(Language Design Time) 고정됩니다!",
+    "explanationHtml": "반면 int의 비트 크기는 언어 구현 시점, 변수 타입은 컴파일 시점, 변수의 값은 실행 시점에 바인딩됩니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "<strong>정적 바인딩(Static Binding)</strong>의 정확한 정의로 옳은 것은?",
+    "choices": [
+      "프로그램 실행 도중 대입문이 실행될 때마다 속성이 수시로 바뀌는 유연한 바인딩",
+      "오직 순수 함수형 언어에서만 허용되며 명령형 언어에서는 사용할 수 없는 바인딩",
+      "힙 메모리에 동적으로 할당된 익명 변수에만 적용되는 특수한 런타임 주소 바인딩",
+      "실행 시점 이전에 발생하고 실행 도중 변하지 않는 바인딩"
+    ],
+    "answer": 3,
+    "okMsg": "정적 바인딩은 실행 이전(컴파일·링크·로드 등)에 일어나고 실행 중에는 유지되는 바인딩입니다!",
+    "explanationHtml": "반대로 실행 시점에 일어나거나 실행 도중 변경될 수 있으면 동적 바인딩(Dynamic Binding)이라고 합니다."
+  },
+  {
+    "source": "EP.07 하",
+    "stemHtml": "Python이나 JavaScript처럼 변수 선언 시 타입을 적지 않고, <strong>실행 중 대입되는 값에 따라 변수의 타입이 수시로 바뀌는</strong> 방식은?",
+    "choices": [
+      "동적 타입 바인딩 (Dynamic Type Binding)",
+      "정적 명시적 타입 바인딩",
+      "정적 묵시적 타입 바인딩",
+      "컴파일 타임 타입 추론"
+    ],
+    "answer": 0,
+    "okMsg": "실행 시점의 대입문에 의해 타입이 결정되고 바뀔 수 있는 방식이 동적 타입 바인딩입니다!",
+    "explanationHtml": "동적 타입 바인딩은 유연하지만 컴파일 시점 타입 오류 검출이 어렵고 런타임 타입 검사 비용이 발생합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "Rust의 <code>let x = 42;</code>나 C#의 <code>var s = \"hi\";</code>처럼 타입 키워드를 생략하고 컴파일러가 문맥으로 타입을 결정하는 <strong>타입 추론(Type Inference)</strong>에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "실행 중에 x에 문자열을 다시 대입해도 자동으로 타입이 바뀌는 동적 타입 바인딩이다",
+      "포트란의 변수 첫 글자 규칙과 동일하게 변수 이름 철자만으로 타입을 결정하는 방식이다",
+      "타입 이름만 생략할 뿐 컴파일 시점에 타입이 고정되는 정적 타입 바인딩이다",
+      "타입 검사를 완전히 포기하는 대신 인터프리터 실행 속도를 높이기 위해 도입된 기능이다"
+    ],
+    "answer": 2,
+    "okMsg": "타입 추론은 작성력을 높이면서도 컴파일 시점에 타입을 확정 짓는 엄연한 정적 타입 바인딩입니다!",
+    "explanationHtml": "초보자들이 var/let/auto를 동적 타입과 자주 혼동하지만, 컴파일 시점에 타입이 고정되어 다른 타입 재대입을 막아 줍니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "<strong>동적 타입 바인딩</strong>을 채택한 언어가 정적 타입 언어에 비해 가지는 대표적인 단점 두 가지로 옳은 것은?",
+    "choices": [
+      "제네릭 코드를 작성하기 매우 어렵고, 모든 변수의 메모리 주소를 직접 지정해야 한다",
+      "함수를 일급 객체로 다룰 수 없고, 인터프리터 방식으로 언어를 구현할 수 없게 된다",
+      "변수 이름 길이가 8자로 제한되며, 지역 변수를 실행 스택에 할당하는 것이 금지된다",
+      "컴파일 시점에 오류를 잡기 어렵고, 런타임 타입 검사로 실행 비용이 높다"
+    ],
+    "answer": 3,
+    "okMsg": "동적 타입 바인딩은 오타나 타입 불일치를 실행 전엔 발견하기 어렵고, 런타임에 매번 타입 태그를 확인해야 해 속도 비용이 큽니다!",
+    "explanationHtml": "반면 유연성이 뛰어나 제네릭 리스트나 프로토타이핑 코드 작성에는 매우 편리합니다."
+  },
+  {
+    "source": "EP.07 중",
+    "stemHtml": "C 언어의 대입문 <code>count = count + 5;</code>에서 각 요소의 바인딩 시점을 <strong>잘못</strong> 짝지은 것은?",
+    "choices": [
+      "count의 타입 결정 — 컴파일 시점",
+      "count의 최종 계산 값 저장 — 링크 시점",
+      "count에 저장될 수 있는 정수 범위 결정 — 컴파일러 구현 시점",
+      "연산자 +의 의미(정수 덧셈 vs 실수 덧셈) 선택 — 컴파일 시점"
+    ],
+    "answer": 1,
+    "okMsg": "변수의 실제 계산 값이 메모리에 저장되는 시점은 링크 시점이 아니라 실행 시점(Run Time)입니다!",
+    "explanationHtml": "연산자 기호 +의 존재는 언어 설계 시점이지만, 피연산자 타입에 따라 정수 덧셈 명령어를 고르는 것은 컴파일 시점입니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "Fortran의 고전적 <strong>묵시적 선언(Implicit Declaration)</strong> 방식(변수 첫 글자가 I~N이면 정수, 그 외는 실수)이 현대 언어 설계에서 기피되는 가장 결정적인 이유는?",
+    "choices": [
+      "변수 이름 오타가 컴파일 오류가 아니라 새 변수로 자동 생성되어 신뢰성을 해치기 때문이다",
+      "컴파일러가 정수형과 실수형 변수의 메모리 크기를 전혀 구분할 수 없어 기계어 번역이 불가능하기 때문이다",
+      "묵시적 선언을 사용하면 실행 시점에 매번 변수 타입이 바뀌는 동적 타이핑으로 강제 전환되기 때문이다",
+      "알파벳 26자 중 6자만 정수형으로 배정되어 반복문 제어 변수를 6개 이상 만들 수 없기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "선언하지 않은 오타 변수가 오류 없이 새 변수로 자동 탄생해 버리므로 디버깅이 극도로 어려워져 신뢰성이 크게 떨어집니다!",
+    "explanationHtml": "그래서 Fortran 90 이후에도 실무에서는 반드시 IMPLICIT NONE을 선언해 묵시적 선언을 끄고 명시적 선언을 강제합니다."
+  },
+  {
+    "source": "EP.07 상",
+    "stemHtml": "다음 중 변수의 속성과 바인딩에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. C의 전역 변수나 static 지역 변수의 메모리 주소는 보통 로드 시점(Load Time)에 정적으로 바인딩된다.<br>ㄴ. <code>int</code> 타입의 비트 크기가 16비트인지 32비트인지는 보통 언어 구현 시점(Implementation Time)에 결정된다.<br>ㄷ. 동적 타입 바인딩 언어는 컴파일 방식이 아닌 인터프리터나 가상 머신으로 구현되는 경우가 많다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ, ㄴ, ㄷ 모두 정확한 설명입니다!",
+    "explanationHtml": "동적 타입 언어는 컴파일 시점에 피연산자 타입을 확정할 수 없어 순수 기계어 생성이 어렵고, 대부분 인터프리터·VM·JIT 형태로 구현됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

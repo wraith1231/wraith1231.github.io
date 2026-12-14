@@ -7,12 +7,24 @@ window.SITE_CONFIG = {
   siteTitle: "전공 웹소설 도서관",
   subjects: [
     {
+      id: "pl2",
+      course: "프로그래밍 언어론 · 신작",
+      shortCourse: "언어론(신작 30화)",
+      title: "교수대의 태엽 사형수와 일곱 번의 구문 붕괴",
+      episodes: 30,
+      ready: true,
+      relatedId: "pl",
+      relatedLabel: "구작 언어론 (18화) 보기"
+    },
+    {
       id: "pl",
-      course: "프로그래밍 언어론",
-      shortCourse: "언어론",
+      course: "프로그래밍 언어론 · 구작",
+      shortCourse: "언어론(구작 18화)",
       title: "바벨의 컴파일러",
       episodes: 18,
-      ready: true
+      ready: true,
+      relatedId: "pl2",
+      relatedLabel: "신작 언어론 (30화) 보기"
     },
     {
       id: "c-prog",

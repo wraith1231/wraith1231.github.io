@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제8화. 정적 금고의 압수와 네 가지 수명의 방 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="8">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.08</div>
+      <h1>제8화. 정적 금고의 압수와 네 가지 수명의 방</h1>
+      <p class="ep-sub">Ch.08 · 변수의 수명(Lifetime) · 저장소 바인딩 4대 분류 · 정적(Static) · 스택-동적(Stack-Dynamic) · 명시적 힙-동적(Explicit Heap-Dynamic) · 묵시적 힙-동적(Implicit Heap-Dynamic)</p>
+    </div>
+
+    <article class="story-card">
+      <p>자정이 지난 문법원 본청 지하 2층, <strong>‘저장소 수명 기록실’</strong>은 거대한 중세 납골당을 닮아 있었다. 습기가 배어 나온 화강암 벽면마다 16진수 주소 번호가 매겨진 수만 개의 철제 서랍—메모리 셀—이 천장까지 빼곡히 들어차 있었고, 서랍이 스스로 열리고 닫힐 때마다 녹슨 쇳소리와 함께 눅눅한 곰팡이와 방부제 냄새가 흘러나왔다. 천장 들보 위에 납작 엎드린 <strong>철제 7호</strong>와 <strong>세라피온</strong>은 아래층 횃불 아래서 벌어지는 기괴한 숙청 재판을 숨죽여 내려다보았다.</p>
+      <p>기록실 중앙, <strong>카엘룸 서기장</strong>이 차가운 돌바닥에 무릎을 꿇린 채 경비병들에게 두 팔을 붙잡혀 있었다. 그의 앞에는 젤리 촉수를 사납게 휘두르는 <strong>비스코스 대판관</strong>과, 누런 두개골에 검은 서기 모자를 얹고 뼈만 앙상한 손가락으로 장부를 넘기는 왕실 납골당(힙 메모리) 서기장 언데드 <strong>몰티스</strong>가 달그락거리며 서 있었다.</p>
+      <p>“카엘룸, 네 놈이 어젯밤 LR 파서 탑을 말아먹은 대가는 가볍지 않다.” 비스코스가 세속적이고 비정한 어조로 비웃었다. “네 놈이 그토록 아끼며 품고 다니던 고향 별의 유물—그 <strong>은빛 성간 기록판</strong>—을 지금 즉시 왕립 문법원의 <strong>정적 변수(Static Variable) 금고</strong>에 영구 귀속시킨다. 몰티스, 압수해라!”</p>
+      <p>카엘룸 서기장이 히스테리적으로 몸부림치며 은빛 눈동자에 눈물을 글썽였다. “안 됩니다, 대판관님! 그건 제 별이 멸망할 때 유일하게 건진 가족의 기록입니다! LR 탑 충돌은 제 설계 실수가 아니라 백 년 묵은 세법 원전의 모호성 때문이었는데 왜 제 유품까지 빼앗으십니까! 차라리 제 직위를 박탈하십시오!”</p>
+      <p>“네 놈의 변명은 필요 없다! 몰티스, 영구 정적 영역에 봉인해 버려! 프로그램이 끝날 때까지 절대 해제되지 못하게 쇠자물쇠를 두 개 채워라!”</p>
+      <p>언데드 서기장 몰티스가 부지런하면서도 비타협적인 손길로 뼈마디를 달그락거리며 카엘룸의 품에서 빛나는 은빛 육각판을 강제로 빼앗았다. 그리고 가장 안쪽의 두꺼운 강철 금고—<code>STATIC SEGMENT</code>라고 새겨진 영구 구역—에 집어넣고 쇠자물쇠를 쾅 잠가 버렸다. 카엘룸은 소중한 것을 잃은 충격에 돌바닥에 고개를 처박은 채 흐느꼈다. 같은 적군 내부의 냉혹한 숙청으로 가장 소중한 유물을 빼앗긴 것이다.</p>
+      <p>들보 위에서 그 광경을 내려다보던 세라피온의 은빛 눈동자가 미세하게 떨렸다. “철제 7호… 저 은빛 기록판은 나와 같은 고향 별의 항성 기록입니다. 카엘룸은 비록 적이지만, 저렇게 자기 상사의 정치적 희생양이 되어 모든 걸 빼앗기다니… 너무 잔혹합니다.”</p>
+      <p>“정신 차려, 세라피온.” 철제 7호가 붉은 렌즈를 차갑게 빛내며 낮게 속삭였다. “저 놈이 사흘 전에 이그니스를 토큰 분쇄기로 몰아넣은 공범이라는 걸 벌써 잊었어? 동정은 나중에 하고, 지금 아래층의 <strong>네 가지 저장소 구역</strong>부터 눈에 똑똑히 박아 둬. 저게 바로 프로그래밍 언어의 <strong>수명(Lifetime)과 저장소 바인딩 4대 유형</strong>이거든.”</p>
+      <p>철제 7호가 쇠손가락으로 지하 기록실의 네 구역을 차례로 가리켰다. <strong>변수의 수명(Lifetime)</strong>이란 변수가 특정 메모리 셀에 할당(Allocation)되어 바인딩되었다가 다시 회수(Deallocation)되기까지의 시간 구간을 뜻했다. 코드상에서 이름이 보이는 공간적 범위인 <strong>스코프(Scope)</strong>와는 엄연히 다른 시간적 개념이었다.</p>
+      <p>“첫째, 방금 카엘룸의 기록판이 처박힌 저 <strong>정적 변수(Static Variable) 구역</strong>이야. 프로그램 실행이 시작되기 전(로드 시점)에 메모리에 바인딩되어 <strong>프로그램이 완전히 끝날 때까지 평생 같은 절대 주소를 유지</strong>해. C의 전역 변수나 <code>static</code> 지역 변수가 여기 속하지. 참고로 C의 <code>static</code> 지역 변수는 스코프는 함수 내부로 좁지만 수명은 프로그램 전체로 길어서, 스코프와 수명이 다르다는 걸 보여 주는 대표 사례야. 직접 주소 지정(Direct Addressing)이 가능해서 <strong>실행 속도가 가장 빠르고</strong>, 함수 호출이 끝나도 직전 값을 기억하는 <strong>이력 민감성(History-Sensitive)</strong>을 가져. 대신 실행 중 메모리를 공유·재사용할 수 없어 공간 효율이 떨어지고, 메모리 셀이 하나뿐이라 함수가 자기 자신을 부르는 <strong>재귀 호출(Recursion)을 지원할 수 없다</strong>는 치명적 약점이 있어. 초기 Fortran 77이 딱 그랬지.”</p>
+      <p>“둘째는 저 중앙의 자동 도르래 서랍 탑—<strong>스택-동적 변수(Stack-Dynamic Variable) 구역</strong>이군요.” 세라피온이 감정을 억누르며 침착하게 분석했다. “C나 Java 함수의 일반 지역 변수처럼, 선언문이 있는 함수나 블록이 <strong>실행(호출)될 때 런타임 스택에 동적으로 메모리가 할당되고, 함수가 종료되면 즉시 자동 회수</strong>됩니다. 단, 변수의 <strong>타입 자체는 여전히 컴파일 시점에 정적으로 고정</strong>되어 있죠. 호출마다 새 스택 프레임이 쌓이니 <strong>재귀 호출을 완벽히 지원</strong>하고 여러 함수가 스택 메모리를 번갈아 재사용할 수 있지만, 할당·해제 오버헤드가 생기고 컴파일 시점에 절대 주소를 알 수 없어 프레임 포인터(FP) 기준의 <strong>간접 오프셋 주소 지정</strong>을 써야 하며, 함수가 끝나면 값이 날아가 <strong>이력 민감성이 없습니다</strong>.”</p>
+      <p>“셋째는 저 언데드 서기장 몰티스가 지키는 우측 납골당—<strong>명시적 힙-동적 변수(Explicit Heap-Dynamic Variable) 구역</strong>이야.” 철제 7호가 쇠이빨을 드러내며 웃었다. “C의 <code>malloc()</code>/<code>free()</code>나 C++의 <code>new</code>/<code>delete</code>처럼, 프로그래머가 코드에 <strong>명시적 명령어를 직접 써서 힙(Heap) 영역에서 이름 없는(익명) 메모리 셀을 빌려오고 반납</strong>하는 방식이지. 포인터나 참조 변수로만 접근할 수 있어. Java의 객체 인스턴스도 <code>new</code>로 명시적 할당하되 해제만 가비지 컬렉터(GC)에 맡기는 변형이고. 연결 리스트나 트리처럼 실행 중에 크기가 자유롭게 커지고 줄어드는 동적 자료구조를 만드는 데 필수적이지만—”</p>
+      <p>“관리가 끔찍하게 어렵고 신뢰성이 떨어지죠.” 세라피온이 냉소적으로 받았다. “<code>free()</code>를 깜박해 포인터를 잃어버리면 회수할 수 없는 고아 메모리인 <strong>메모리 누수(Memory Leak)</strong>가 쌓이고, 반납한 힙 주소를 포인터로 또 역참조하면 <strong>허상 포인터(Dangling Pointer)</strong>가 되어 프로그램이 그로테스크하게 터져 버리니까요. 게다가 힙 단편화 관리 자체가 스택보다 훨씬 느립니다.”</p>
+      <p>“마지막 넷째는 저 왼쪽 구석의 거대한 슬라임 수조—<strong>묵시적 힙-동적 변수(Implicit Heap-Dynamic Variable) 구역</strong>이지.” 철제 7호가 비웃었다. “JavaScript나 Python의 모든 변수처럼, 프로그래머가 <code>new</code>나 <code>malloc</code>을 부르지 않아도 <strong>대입문이 실행될 때마다 힙에 자동으로 메모리가 할당되고 타입과 값까지 통째로 재바인딩</strong>되는 방식이야. 가변 배열이나 동적 문자열을 다루는 데 최고의 유연성을 주는 대신, 런타임에 매번 힙 할당과 타입 태그 검사, 가비지 컬렉션 비용이 쏟아져서 <strong>실행 속도가 가장 느리고 컴파일 시점 오류 검출도 포기</strong>해야 해.”</p>
+      <p>비스코스 대판관과 경비병들이 울부짖는 카엘룸 서기장을 끌고 철문 밖으로 나간 뒤, 기록실에는 부지런하지만 야심 가득한 언데드 몰티스 혼자 남아 뼈손가락을 달그락거리며 힙 영역 장부를 정리하고 있었다. “에헴, 0x7FF4번지… 또 누가 free를 안 하고 도망갔군. 이래서 산 놈들은 게으르다니까…”</p>
+      <p>“지금이야, 세라피온. 몰티스가 힙 영역 단편화 정리에 정신이 팔린 틈에, 정적 금고에 박힌 모르켈 추기경의 포자망 배정표만 빼 온다. 카엘룸의 기록판은 건드리지 마—경보가 울려.” 철제 7호가 전략적으로 지시했다.</p>
+      <p>하지만 철제 7호가 쇠줄을 타고 내려가 정적 금고의 낡은 경첩을 뜯어내는 순간, 세라피온은 철제 7호의 경고를 어기고 금고 안쪽의 은빛 성간 기록판까지 조심스럽게 꺼내 수도사복 품에 숨겼다. 철제 7호가 붉은 렌즈로 그걸 똑똑히 보았지만, 의외로 아무 말도 하지 않고 그냥 못 본 척 고개를 돌렸다.</p>
+      <p>“…야, 외계인. 네가 그렇게 규칙과 윤리 타령하더니, 정작 남의 금고에서 동족 유품 훔치는 건 눈 하나 깜짝 안 하네?” 철제 7호가 배수구로 빠져나가며 비꼬듯 물었다.</p>
+      <p>세라피온이 품 안의 차가운 기록판을 꼭 쥐며 조용히 답했다. “규칙이 사람을 짓밟기 위한 도구로 전락했을 때, 그 규칙을 어기는 건 사기가 아니라 구조입니다. 그리고 당신도… 못 본 척해 주셨잖습니까.”</p>
+      <p>“시끄러워! 내 눈 렌즈가 낡아서 안 보였을 뿐이야!” 철제 7호가 고압적으로 퉁명스럽게 받아쳤지만, 가슴팍 태엽 소리는 어쩐지 아까보다 조금 부드럽게 울리고 있었다. 두 사람의 손에는 이제 모르켈 추기경의 가장 은밀한 무기—<strong>동적 스코프 포자망의 설계도</strong>—가 들려 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제8화 핵심 정리 노트 — 변수의 수명(Lifetime)과 저장소 바인딩 4유형</summary>
+        <div class="study-content">
+          <h4>1. 변수의 수명 (Lifetime)</h4>
+          <ul>
+            <li><strong>정의:</strong> 변수가 메모리 셀에 바인딩(할당, Allocation)된 시점부터 그 바인딩이 해제(회수, Deallocation)되는 시점까지의 시간 구간.</li>
+            <li><strong>주의:</strong> <strong>수명(시간적 개념)</strong>과 <strong>스코프(공간적·가시성 개념)</strong>는 서로 다른 개념입니다. 예를 들어 C의 <code>static</code> 지역 변수는 스코프는 함수 내부로 좁지만, 수명은 프로그램 전체로 깁니다!</li>
+          </ul>
+          <h4>2. 저장소 바인딩 4대 분류 비교</h4>
+          <ul>
+            <li><strong>① 정적 변수 (Static):</strong> 실행 전 할당되어 종료 시까지 유지 (예: C 전역 변수, <code>static</code> 지역 변수).
+              <ul><li>장점: 직접 주소 지정으로 가장 빠름, <strong>이력 민감성(History-Sensitive)</strong>.</li><li>단점: <strong>재귀 호출 불가</strong>, 메모리 공유/재사용 불가로 유연성 부족.</li></ul>
+            </li>
+            <li><strong>② 스택-동적 변수 (Stack-Dynamic):</strong> 선언문이 실행(함수 진입)될 때 런타임 스택에 할당, 종료 시 자동 회수 (예: C/Java 일반 지역 변수). 타입은 정적 바인딩.
+              <ul><li>장점: <strong>재귀 호출 지원</strong>, 스택 메모리 재사용.</li><li>단점: 할당/해제 오버헤드, 간접 주소 지정, 이력 민감성 없음.</li></ul>
+            </li>
+            <li><strong>③ 명시적 힙-동적 변수 (Explicit Heap-Dynamic):</strong> 프로그래머가 명시적 명령(<code>malloc/free</code>, <code>new/delete</code>)으로 힙에 할당·해제하는 이름 없는 메모리.
+              <ul><li>장점: 동적 자료구조(연결 리스트, 트리) 구현에 필수.</li><li>단점: 느린 힙 관리, <strong>허상 포인터(Dangling Pointer)</strong> 및 <strong>메모리 누수(Memory Leak)</strong> 위험.</li></ul>
+            </li>
+            <li><strong>④ 묵시적 힙-동적 변수 (Implicit Heap-Dynamic):</strong> 대입문이 실행될 때마다 모든 속성(저장소·타입·값)이 힙에 자동 바인딩 (예: Python, JavaScript 변수).
+              <ul><li>장점: 최고 수준의 유연성과 제네릭 코드 작성 편의.</li><li>단점: 실행 시점 오버헤드 최대, 컴파일 시점 오류 검출 불가.</li></ul>
+            </li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 이력 민감성(Static) vs 비이력(Stack-Dynamic) 비교</div>
+            <p class="practice-box-goal"><strong>목표:</strong> C 또는 Python(함수 속성/클로저로 <code>static</code> 모사)으로 호출 횟수를 누적하는 <code>static</code> 변수와 매 호출마다 초기화되는 일반 지역 변수의 수명 차이를 직접 확인해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 매 호출마다 0으로 초기화되는 일반 지역 변수 <code>stack_cnt</code> 구현</li>
+              <li>② 함수가 종료되어도 값이 유지되는 정적(이력 민감) 변수 <code>static_cnt</code> 구현</li>
+              <li>③ 함수를 3번 연속 호출해 <code>(stack_cnt, static_cnt)</code> 쌍이 <code>(1,1), (1,2), (1,3)</code>으로 출력됨을 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 3회 호출 출력이 <code>(1, 1)</code>, <code>(1, 2)</code>, <code>(1, 3)</code>으로 정확히 갈리면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def counter():
+    stack_cnt = 0
+    stack_cnt += 1
+    counter.static_cnt = getattr(counter, 'static_cnt', 0) + 1
+    return stack_cnt, counter.static_cnt
+for _ in range(3): print(counter())</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제8화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.08 하",
+    "stemHtml": "프로그램 실행 시작 전에 메모리에 할당되어 종료될 때까지 같은 주소를 유지하므로, <strong>재귀 호출을 지원할 수 없는</strong> 저장소 바인딩 유형은?",
+    "choices": [
+      "스택-동적 변수 (Stack-Dynamic Variable)",
+      "정적 변수 (Static Variable)",
+      "명시적 힙-동적 변수",
+      "묵시적 힙-동적 변수"
+    ],
+    "answer": 1,
+    "okMsg": "정적 변수는 메모리 셀이 하나만 고정 할당되므로 재귀 호출마다 별도 복사본을 만들 수 없어 재귀를 지원하지 못합니다!",
+    "explanationHtml": "대신 직접 주소 지정이 가능해 접근 속도가 가장 빠르고, 함수 호출 간 값을 기억하는 이력 민감성을 가집니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "C나 Java 함수의 일반 지역 변수처럼 <strong>함수가 호출될 때 런타임 스택에 할당되고 종료 시 자동 회수</strong>되어 재귀 호출을 지원하는 변수는?",
+    "choices": [
+      "정적 변수",
+      "명시적 힙-동적 변수",
+      "전역 상수 변수",
+      "스택-동적 변수"
+    ],
+    "answer": 3,
+    "okMsg": "스택-동적 변수는 호출마다 새 스택 프레임에 할당되므로 재귀 호출이 자연스럽게 가능하고 메모리 재사용성도 좋습니다!",
+    "explanationHtml": "스택-동적 변수는 메모리 할당은 실행 시점(동적)이지만, 변수의 타입은 컴파일 시점(정적)에 바인딩됩니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "C++의 <code>new</code>/<code>delete</code>나 C의 <code>malloc</code>/<code>free</code>처럼 프로그래머가 명시적 명령으로 힙 영역을 할당·해제하는 변수는?",
+    "choices": [
+      "명시적 힙-동적 변수",
+      "정적 변수",
+      "스택-동적 변수",
+      "묵시적 힙-동적 변수"
+    ],
+    "answer": 0,
+    "okMsg": "명시적 힙-동적 변수는 익명(이름 없는) 메모리 셀을 힙에 만들고 포인터나 참조를 통해서만 접근합니다!",
+    "explanationHtml": "연결 리스트나 트리 같은 동적 자료구조에 필수적이지만, 허상 포인터와 메모리 누수 관리가 어렵습니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "JavaScript나 Python처럼 별도의 할당 연산자 없이 <strong>대입문이 실행될 때마다 힙에 저장소와 타입이 자동 바인딩</strong>되는 유형은?",
+    "choices": [
+      "정적 변수",
+      "스택-동적 변수",
+      "묵시적 힙-동적 변수",
+      "명시적 힙-동적 변수"
+    ],
+    "answer": 2,
+    "okMsg": "묵시적 힙-동적 변수는 최고의 유연성을 제공하지만 런타임 오버헤드가 가장 크고 컴파일 시점 오류 검출이 어렵습니다!",
+    "explanationHtml": "대입될 때마다 새 객체가 힙에 생성되거나 재바인딩되며, 해제는 주로 가비지 컬렉터(GC)가 담당합니다."
+  },
+  {
+    "source": "EP.08 하",
+    "stemHtml": "변수가 특정 메모리 셀에 할당되어 바인딩되었다가 다시 회수되기까지의 <strong>시간 구간</strong>을 가리키는 용어는?",
+    "choices": [
+      "스코프 (Scope)",
+      "수명 (Lifetime)",
+      "렉심 (Lexeme)",
+      "직교성 (Orthogonality)"
+    ],
+    "answer": 1,
+    "okMsg": "수명(Lifetime)은 메모리 바인딩이 유지되는 시간적 개념이고, 스코프(Scope)는 코드 상에서 이름이 보이는 공간적 개념입니다!",
+    "explanationHtml": "C의 static 지역 변수는 스코프는 함수 내부로 국한되지만 수명은 프로그램 전체 실행 기간으로 서로 다릅니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "C 언어의 <strong><code>static</code> 지역 변수</strong>가 가지는 스코프(Scope)와 수명(Lifetime)의 조합으로 정확한 것은?",
+    "choices": [
+      "스코프는 프로그램 전체이고, 수명은 해당 함수가 실행되는 동안만 짧게 유지된다",
+      "스코프와 수명 모두 함수 호출 시 생성되었다가 함수 반환 즉시 함께 소멸한다",
+      "스코프는 힙 영역 전체이고, 수명은 free() 함수를 명시적으로 호출할 때까지다",
+      "스코프는 선언된 함수 내부로 제한되지만, 수명은 프로그램 전체 기간이다"
+    ],
+    "answer": 3,
+    "okMsg": "static 지역 변수는 함수 밖에서는 볼 수 없지만(좁은 스코프), 정적 영역에 상주해 프로그램 끝까지 값을 유지합니다(긴 수명)!",
+    "explanationHtml": "이처럼 스코프와 수명이 일치하지 않는 대표적 사례가 바로 C/C++의 static 지역 변수입니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "<strong>정적 변수(Static)</strong>와 <strong>스택-동적 변수(Stack-Dynamic)</strong>를 비교한 설명으로 옳은 것은?",
+    "choices": [
+      "정적 변수는 간접 주소 지정을 쓰므로 스택-동적 변수보다 접근 속도가 항상 크게 느리다",
+      "스택-동적 변수는 함수 호출이 끝나도 직전 호출의 값을 그대로 보존하는 이력 민감성을 가진다",
+      "정적 변수는 빠르고 이력 민감하며, 스택-동적 변수는 재귀 호출을 지원한다",
+      "스택-동적 변수는 실행 중에 변수의 타입이 수시로 바뀌므로 컴파일 시점 타입 검사가 불가능하다"
+    ],
+    "answer": 2,
+    "okMsg": "정적 변수는 빠르고 이력 민감하지만 재귀 불가, 스택-동적 변수는 재귀와 메모리 공유가 가능하지만 이력 민감성이 없습니다!",
+    "explanationHtml": "스택-동적 변수의 타입은 여전히 컴파일 시점에 정적으로 바인딩됩니다."
+  },
+  {
+    "source": "EP.08 중",
+    "stemHtml": "<strong>명시적 힙-동적 변수</strong>를 사용할 때 발생하는 대표적인 신뢰성 문제인 <strong>허상 포인터(Dangling Pointer)</strong>와 <strong>메모리 누수(Memory Leak)</strong>를 바르게 짝지은 것은?",
+    "choices": [
+      "허상 포인터는 해제된 힙 주소를 가리키고, 메모리 누수는 회수 못 하는 고아 힙 메모리다",
+      "허상 포인터는 NULL로 안전하게 초기화된 포인터이고, 메모리 누수는 스택 프레임이 재귀 호출로 넘치는 현상이다",
+      "허상 포인터는 정적 변수를 가리키는 포인터이고, 메모리 누수는 컴파일러가 심볼 테이블을 임의로 삭제하는 현상이다",
+      "허상 포인터는 접근 수단이 끊긴 고아 메모리이고, 메모리 누수는 이미 해제된 주소를 다시 역참조하는 치명적 오류다"
+    ],
+    "answer": 0,
+    "okMsg": "해제된 주소를 가리키는 포인터가 허상 포인터(Dangling Pointer), 포인터를 잃어버려 해제 못 하는 고아 메모리가 메모리 누수(Garbage/Leak)입니다!",
+    "explanationHtml": "두 문제는 C/C++ 등 수동 메모리 관리 언어에서 가장 빈번하고 치명적인 보안·안정성 결함의 원인입니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "<strong>스택-동적 변수</strong>에서 함수의 지역 변수에 접근할 때 정적 변수보다 약간의 실행 오버헤드가 발생하는 주된 원인은?",
+    "choices": [
+      "지역 변수를 읽을 때마다 운영체제 커널에 시스템 콜을 보내 힙 영역에서 새 페이지를 할당받아야 하기 때문이다",
+      "절대 주소를 미리 알 수 없어 프레임 포인터 기준의 간접 오프셋 주소 지정을 쓰기 때문이다",
+      "스택-동적 변수는 매 접근마다 가비지 컬렉터가 참조 횟수를 갱신하고 메모리 단편화를 압축해야 하기 때문이다",
+      "스택-동적 변수의 타입이 런타임에 계속 변하므로 매 연산마다 동적 타입 태그 검사를 수행해야 하기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "스택 프레임은 호출 깊이에 따라 위치가 달라지므로 절대 주소 대신 프레임 포인터(FP) + 오프셋의 간접 주소 지정을 사용합니다!",
+    "explanationHtml": "또한 함수 진입/복귀 시 스택 프레임을 생성하고 정리하는 프롤로그·에필로그 비용이 추가로 발생합니다."
+  },
+  {
+    "source": "EP.08 상",
+    "stemHtml": "다음 중 저장소 바인딩과 수명에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. Java의 모든 객체 인스턴스는 <code>new</code> 연산자로 생성되는 명시적 힙-동적 변수이며, 해제는 GC가 담당한다.<br>ㄴ. 묵시적 힙-동적 변수는 변수 선언 시 크기를 미리 알 수 없는 가변 배열이나 동적 문자열 처리에 매우 유연하다.<br>ㄷ. 정적 변수만 사용하는 언어(예: 초기 Fortran 77)에서는 중첩 재귀 함수를 구현할 수 없다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ, ㄴ, ㄷ 모두 정확한 설명입니다!",
+    "explanationHtml": "Java 객체는 new로 명시적 할당하되 free 없이 GC로 회수되며(ㄱ), 초기 Fortran처럼 정적 할당만 쓰면 재귀가 불가능했습니다(ㄷ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

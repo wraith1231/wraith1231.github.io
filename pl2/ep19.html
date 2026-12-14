@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제19화. 귀족 가문의 다이아몬드 상속과 가상 함수표 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="19">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 함수형 심연과 메모리의 심판 · EP.19</div>
+      <h1>제19화. 귀족 가문의 다이아몬드 상속과 가상 함수표</h1>
+      <p class="ep-sub">Ch.19 · 객체지향 언어 설계 · 추상 자료형(ADT)과 캡슐화 · 단일 vs 다중 상속과 다이아몬드 문제 · Trait/인터페이스 · 다형성과 동적 디스패치(vtable / vptr)</p>
+    </div>
+
+    <article class="story-card">
+      <p>고대 법전 도서관이 스택 언와인딩으로 무너진 지 사흘째. 구문성 상층 귀족가의 대연회장은 수백 개의 밀랍 촛불을 매단 수정 샹들리에 불빛과 값비싼 사향 냄새, 그리고 붉은 밀랍 인장이 주렁주렁 달린 기괴한 족보 두루마리들로 가득 차 있었다. 천장 벽화에는 왕국 건국 이래 모든 대공 가문의 문장이 거미줄 같은 황금 선으로 얽혀 있었고, 연회장 양옆에 늘어선 시종들은 은쟁반 위에 붉은 포도주와 반투명한 젤리 과자를 산처럼 쌓아 올린 채 숨조차 크게 쉬지 못했다. 모르켈 추기경과 비스코스 대판관이 서로 등을 돌린 틈을 타, <strong>철제 7호</strong>는 왕국 귀족들의 <strong>객체지향 계급 법전(OOP Charter)</strong>을 통째로 뒤집어엎을 계획을 세웠다.</p>
+      <p>연회장 중앙의 검은 가죽 의자에 앉아 있던 <strong>비스코스 대판관</strong>과 <strong>글루타 경</strong>이 젤리 잔에 포도주를 채우며 거만한 웃음을 터뜨렸다. 두 사람의 반투명한 젤리 볼이 포도주 빛깔을 머금고 출렁거릴 때마다, 옆에 앉은 하급 귀족들이 비굴하게 박수를 쳐 댔다. 그들 앞에는 귀족 가문의 혈통을 증명하는 거대한 대리석 석판—<strong>클래스 상속 트리</strong>—이 세워져 있었는데, 석판 모서리마다 순금으로 주조된 화살표들이 아래에서 위로 촘촘히 박혀 있었다. 철제 7호는 낡은 집사복을 억지로 껴입어 삐걱이는 강철 어깨를 간신히 감춘 채, 은쟁반을 들고 옆의 <strong>세라피온</strong>과 함께 석판 바로 코앞까지 걸어 들어갔다. 연미복 소매 끝으로 검은 기계 기름이 한 방울 배어 나오자 세라피온이 낮게 속삭였다.</p>
+      <p>“철제 7호, 집사 변장이라기엔 발걸음마다 쇠 부딪히는 소리가 너무 큽니다. 게다가 비스코스 대판관 뒤편 기둥마다 무장한 호위대가 숨어 있습니다.”</p>
+      <p>“신경 꺼, 서기 양반. 어차피 조용히 빠져나올 생각은 처음부터 없었어. 귀족 놈들이 제일 아끼는 혈통 석판 한가운데다 균열을 내 줘야 속이 시원하지.” 철제 7호가 붉은 렌즈를 번뜩이며 태엽 턱을 삐걱거렸다.</p>
+      <p>“어이, 젤리 형제들. 샴페인 한 잔씩 들지.” 철제 7호가 은쟁반을 대리석 탁자 위에 탕 내려놓으며 사납게 씩 웃었다. 잔 속의 거품이 왈칵 넘쳐 비스코스 대판관의 비단 소매를 적셨다. “그런데 이 대리석 족보 석판, 아주 그로테스크한 <strong>다중 상속의 다이아몬드 문제(Diamond Problem)</strong>가 터지기 직전이네?”</p>
+      <p>비스코스 대판관이 젤리 눈썹을 찌푸리며 히스테리적으로 일어섰다. 그의 몸체에서 맑은 점액 방울이 탁자 위로 뚝 떨어졌다. “네 놈이 여기 어떻게 들어왔느냐, 철제 7호! 감히 왕국 최고 사법관의 연회장에 기름때 묻은 고철 발을 들이밀다니! 그리고 우리 발데마르 대공가의 고귀한 다중 상속 족보에 무슨 트집이냐!”</p>
+      <p>옆에서 포도주 잔을 핥고 있던 글루타 경도 덩달아 배를 출렁이며 거들었다. “그렇소! 두 명문 가문의 권능을 한 몸에 물려받는 것이야말로 귀족 혈통의 정점 아니겠소? 천한 태엽 기계 주제에 상속의 영광을 알 리가 없지!”</p>
+      <p>“봐라!” 철제 7호가 쇠손가락으로 대리석 족보의 마름모꼴 혈통도를 쾅 두드렸다. 최상위 클래스 <code>Noble</code>을 부모로 둔 두 가문 <code>TaxCollector</code>와 <code>Knight</code>가 있었고, 맨 아래의 <code>Duke</code> 클래스가 <code>TaxCollector</code>와 <code>Knight</code>를 <strong>동시에 다중 상속(Multiple Inheritance)</strong>받고 있었다.</p>
+      <p>“<code>Noble</code>에 <code>collect_gold()</code> 메서드가 있고 <code>TaxCollector</code>와 <code>Knight</code>가 그걸 각자 다르게 오버라이딩했지? 그럼 둘 다 상속받은 <code>Duke</code>에서 <code>collect_gold()</code>를 부르면 <strong>어느 부모의 메서드를 실행해야 할지 모호해지는 다이아몬드 문제</strong>가 터져! 게다가 <code>Noble</code>의 필드 <code>land_size</code>가 <code>Duke</code> 객체 메모리 안에 <strong>두 벌이나 중복 복사</strong>되어 기형적인 쌍둥이 괴물이 태어난다고!”</p>
+      <p>세라피온이 침착하면서도 과시하듯 말을 보탰다. “C++은 이 다이아몬드 문제를 피하려고 <code>virtual</code> 키워드를 붙인 <strong>가상 상속(Virtual Inheritance)</strong>을 도입했지만 객체 레이아웃과 생성자 호출 규칙이 끔찍하게 복잡해졌죠. 그래서 Java, C#, Kotlin 같은 현대 언어들은 클래스의 <strong>단일 상속(Single Inheritance)</strong>만 허용하고, 대신 구현이 없는 규약인 <strong>인터페이스(Interface)</strong>의 다중 구현으로 우회했습니다. Rust는 아예 클래스 상속 자체를 없애고 <strong>트레이트(Trait)</strong> 조합으로, Python은 <strong>C3 선형화(MRO, Method Resolution Order)</strong>로 탐색 순서를 결정적으로 고정했죠.”</p>
+      <p>“흥, 얕은 지식으로 잘난 척하기는!” 비스코스 대판관이 젤리 지팡이를 바닥에 쾅 내리쳤다. “객체지향의 진짜 힘은 단순히 상속이 아니다! 내부 구현을 <code>private</code>으로 숨기고 <code>public</code> 인터페이스만 노출하는 <strong>캡슐화(Encapsulation)와 정보 은닉</strong>, 그리고 부모 타입 포인터로 자식 객체를 가리키며 실행 시점에 실제 타입의 메서드를 호출하는 <strong>다형성(Polymorphism)과 동적 바인딩(Dynamic Dispatch)</strong>이다! 경비병들, <code>Noble* guard = new RoyalAssassin(); guard-&gt;strike();</code>를 실행하라!”</p>
+      <p>순간 연회장 사방에서 귀족 예복을 입은 암살자들이 단검을 뽑아 들고 덮쳐 왔다! 겉보기(정적 타입)는 평범한 <code>Noble*</code>였지만, 실행 시점의 실제 타입(동적 타입)은 <code>RoyalAssassin</code>이었던 것이다!</p>
+      <p>“세라피온, 피해!” 철제 7호가 쇠쟁반으로 단검을 튕겨 내며 소리쳤다. “저게 바로 C++의 <code>virtual</code> 함수나 Java의 기본 메서드가 동작하는 핵심 엔진—<strong>가상 메서드 테이블(vtable, Virtual Method Table)</strong>과 <strong>가상 테이블 포인터(vptr)</strong>야!”</p>
+      <p>철제 7호가 암살자 하나의 소매를 잡아 찢어내자, 암살자의 팔뚝에 새겨진 보이지 않는 첫 번째 메모리 슬롯—<code>vptr</code>—이 드러났다. “객체지향 언어에서 <strong>동적 디스패치(Dynamic Dispatch)</strong>를 구현할 때, 컴파일러는 가상 메서드를 가진 <strong>클래스마다 하나의 <code>vtable</code>(함수 포인터 배열)</strong>을 정적 영역에 만들어 둬. 그리고 그 클래스의 <strong>각 객체 인스턴스 맨 앞에는 자신의 클래스 <code>vtable</code>을 가리키는 숨겨진 포인터 <code>vptr</code></strong>을 심어 놓지!”</p>
+      <p>“따라서 <code>guard-&gt;strike()</code>가 실행되면 컴파일러는 <code>guard-&gt;vptr[strike_index]()</code>처럼 <strong>간접 참조(Indirection)</strong>로 실제 <code>RoyalAssassin::strike</code>를 찾아 호출합니다!” 세라피온이 암살자의 공격을 피하며 예리하게 외쳤다. “정적 바인딩(비-가상 메서드)보다 포인터를 한 번 더 타고 들어가야 하니 미세한 <strong>런타임 오버헤드와 인라이닝 제한</strong>이 생기지만, 실행 중에 어떤 자식 객체가 들어와도 알맞은 메서드가 불리는 다형성을 얻을 수 있죠!”</p>
+      <p>“맞아! 그리고 C++은 성능을 위해 기본이 정적 바인딩이고 <code>virtual</code>을 붙여야만 동적 바인딩이 되지만, Java는 반대로 <code>final</code>이나 <code>static</code>, <code>private</code>이 아니면 <strong>모든 메서드가 기본적으로 동적 바인딩</strong>이야!” 철제 7호가 호전적으로 웃으며 연회장 중앙의 <code>vtable</code> 제어 석판에 쇠못을 박아 넣었다. “그런데 만약 내가 지금 <code>RoyalAssassin</code>의 <code>vtable[0]</code> 함수 포인터를 <code>RoyalJester::dance()</code>로 슬쩍 바꿔치기하면 어떻게 될까?”</p>
+      <p>철컥—! 철제 7호가 <code>vtable</code>의 함수 포인터 엔트리를 한 칸 밀어 버리자, 사납게 달려들던 암살자 열 명이 일제히 단검을 집어 던지고 연회장 한복판에서 엉덩이를 흔들며 <strong>광대 춤</strong>을 추기 시작했다! 귀족들이 비명을 지르며 포도주 잔을 떨어뜨렸고, 비스코스 대판관은 히스테리적으로 촉수를 쥐어뜯었다.</p>
+      <p>“으아악! 내 정예 암살자들의 <code>vtable</code>을 변조하다니, 이 천박한 고철 놈아! 당장 그 광대 춤을 멈추지 못하겠느냐!” 비스코스 대판관이 분노에 몸을 부르르 떨며 젤리 지팡이를 허공에 휘둘렀지만, 단검 대신 냅킨을 흔들며 스텝을 밟는 암살자들은 대판관의 고함 따위는 아랑곳하지 않고 우스꽝스러운 멜로디에 맞춰 연회장 테이블 위를 껑충껑충 뛰어다녔다. 글루타 경은 암살자의 구두에 얼굴을 차여 젤리 코가 찌그러진 채 비명을 지르며 의자 밑으로 기어들어 갔다.</p>
+      <p>“하하하! 객체마다 <code>vptr</code>이 하나의 클래스 <code>vtable</code>을 공유한다는 걸 깜박했나 보지? <code>vtable</code> 한 줄만 고치면 그 클래스의 모든 인스턴스가 한꺼번에 광대가 된다고!” 철제 7호가 낄낄거리며 집사복 상의를 찢어 던지고, 샹들리에 밧줄을 쇠손으로 움켜쥔 채 2층 발코니로 훌쩍 뛰어올랐다. 세라피온 역시 혼란에 빠진 귀족들 사이를 침착하게 빠져나와 발코니 계단 위로 몸을 옮겼다.</p>
+      <p>발코니 난간에 걸터앉은 철제 7호는 아수라장이 된 연회장을 내려다보며 기름 묻은 쇠턱을 삐걱거렸다. 찢어진 족보 두루마리와 깨진 수정 잔들이 붉은 포도주 웅덩이 위로 둥둥 떠다니고 있었다. “어때, 세라피온? 문법원 귀족 놈들의 상속 계층도 별거 없지? <code>vtable</code> 포인터 하나만 비틀어 주니 저렇게 추하게 무너지잖아.”</p>
+      <p>세라피온은 웃지 않았다. 그는 어두운 연회장 천장을 올려다보며 조용히 말했다. “확실히 통쾌한 교란이었습니다. 하지만 철제 7호, 오늘 밤 당신의 승리에는 지나친 과시가 섞여 있습니다. 적들은 지금 흩어졌을 뿐 무력화된 게 아닙니다.”</p>
+      <p>“흥, 겁쟁이 같은 소리 하기는.” 그렇게 연회장을 아수라장으로 만들고 빠져나오는 길, 철제 7호의 표정은 그 어느 때보다 오만하게 빛나고 있었다. 하지만 다음 날, 발타자르 기사단장이 지키는 클로저 방어선에서 그는 처음으로 예상치 못한 반격을 맞게 된다.</p>
+
+      <details class="study-box">
+        <summary>📘 제19화 핵심 정리 노트 — 객체지향 언어 설계, 다이아몬드 상속과 vtable 동적 디스패치</summary>
+        <div class="study-content">
+          <h4>1. 추상 자료형(ADT), 캡슐화와 상속 설계</h4>
+          <ul>
+            <li><strong>추상 자료형 (ADT)과 캡슐화:</strong> 데이터 표현(내부 구현)을 <code>private</code>으로 숨기고 연산 인터페이스만 공개함으로써, 구현이 바뀌어도 외부 클라이언트가 깨지지 않게 보호.</li>
+            <li><strong>단일 상속 vs 다중 상속 &amp; 다이아몬드 문제:</strong>
+              <ul>
+                <li><strong>다이아몬드 문제 (Diamond Problem):</strong> 공통 조상 \(A\)를 상속한 \(B, C\)를 다시 \(D\)가 다중 상속할 때, \(A\)의 멤버 중복 복사 및 오버라이딩 메서드 모호성 발생.</li>
+                <li><strong>언어별 해법:</strong> C++은 <code>virtual</code> 가상 상속, Java/C#은 <strong>단일 상속 + 다중 인터페이스</strong>, Python은 <strong>C3 선형화(MRO)</strong>, Rust/Go는 상속 자체를 제거하고 <strong>Trait / 인터페이스 조합(Composition)</strong> 채택.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 다형성과 동적 디스패치 (vtable &amp; vptr)</h4>
+          <ul>
+            <li><strong>정적 바인딩 vs 동적 바인딩:</strong> 호출할 메서드를 컴파일 시점에 변수 선언 타입으로 고정하면 정적 바인딩(빠르고 인라이닝 가능), 실행 시점에 실제 객체 타입으로 결정하면 동적 바인딩(다형성 지원).</li>
+            <li><strong>가상 메서드 테이블 (vtable) 구현 원리:</strong>
+              <ul>
+                <li>가상 메서드를 가진 <strong>클래스당 1개의 <code>vtable</code></strong>(실제 메서드 주소를 담은 배열)을 생성.</li>
+                <li>각 <strong>객체 인스턴스 내부에 <code>vptr</code></strong>(자신의 클래스 <code>vtable</code>을 가리키는 숨겨진 포인터)을 저장.</li>
+                <li>호출 <code>obj-&gt;foo()</code>는 런타임에 <code>obj-&gt;vptr[foo_idx]()</code>로 간접 호출됨.</li>
+              </ul>
+            </li>
+            <li><strong>언어별 기본값:</strong> C++과 C#은 성능 우선으로 <strong>기본 정적 바인딩</strong>(<code>virtual</code> 명시 시 동적), Java와 Python은 유연성 우선으로 <strong>기본 동적 바인딩</strong>(Java는 <code>final/static/private</code>만 정적).</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — vtable/vptr 동적 디스패치와 Python MRO 확인</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 클래스 문법을 쓰지 않고 순수 딕셔너리(<code>vtable</code>)와 객체(<code>vptr</code>)만으로 동적 디스패치를 직접 모사하고, Python의 다이아몬드 상속 MRO를 확인해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>Noble_vtable</code>과 <code>Assassin_vtable</code> 딕셔너리에 <code>'strike'</code> 함수 포인터 등록</li>
+              <li>② 각 인스턴스를 <code>{'vptr': ..., 'name': ...}</code> 딕셔너리로 만들고 <code>call_virtual(obj, 'strike')</code> 함수로 간접 호출</li>
+              <li>③ 다이아몬드 클래스 계층 <code>class D(B, C)</code>에서 <code>D.__mro__</code>를 출력해 C3 선형화 순서 확인</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>call_virtual(obj, 'strike')</code>가 <code>vptr</code>에 따라 서로 다른 동작을 실행하고, <code>D.__mro__</code>가 <code>D → B → C → A → object</code>로 출력되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>v_noble = {'strike': lambda s: f"{s['name']}: 점잖은 경고"}
+v_assn  = {'strike': lambda s: f"{s['name']}: 기습 단검!"}
+def call_virtual(obj, m): return obj['vptr'][m](obj)
+print(call_virtual({'vptr': v_assn, 'name': 'G1'}, 'strike'))</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제19화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.19 하",
+    "stemHtml": "다중 상속을 허용하는 언어에서 공통 조상 클래스 <code>A</code>를 상속한 <code>B</code>와 <code>C</code>를 다시 <code>D</code>가 동시에 상속할 때 발생하는 멤버 중복과 메서드 모호성 문제는?",
+    "choices": [
+      "매달린 Else 문제 (Dangling Else Problem)",
+      "폰 노이만 병목 (Von Neumann Bottleneck)",
+      "다이아몬드 문제 (Diamond Problem)",
+      "허상 포인터 문제 (Dangling Pointer Problem)"
+    ],
+    "answer": 2,
+    "okMsg": "상속 그래프가 마름모(다이아몬드) 모양이 되어 조상 멤버 중복과 모호성이 터지는 현상을 다이아몬드 문제라 합니다!",
+    "explanationHtml": "Java/C#은 클래스 단일 상속 + 인터페이스 다중 구현으로, C++은 가상 상속으로, Python은 C3 MRO로 이를 해결합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "객체지향 언어에서 실행 시점의 실제 객체 타입에 따라 알맞은 오버라이딩 메서드를 호출하는 <strong>동적 디스패치(Dynamic Dispatch)</strong>를 구현하기 위해 클래스마다 생성하는 함수 포인터 배열은?",
+    "choices": [
+      "가상 메서드 테이블 (vtable)",
+      "심볼 테이블 (Symbol Table)",
+      "점프 테이블 (Jump Table)",
+      "디스플레이 배열 (Display)"
+    ],
+    "answer": 0,
+    "okMsg": "가상 메서드 테이블(vtable)과 각 객체가 품은 vptr 포인터가 객체지향 동적 바인딩의 핵심 구현 메커니즘입니다!",
+    "explanationHtml": "컴파일러는 가상 메서드 호출을 obj->vptr[index]() 형태의 간접 함수 호출 기계어로 번역합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "객체지향 언어별 <strong>메서드 바인딩의 기본값(Default)</strong>을 바르게 짝지은 것은?",
+    "choices": [
+      "C++: 기본 동적 바인딩, Java: 기본 정적 바인딩(virtual 명시 시 동적)",
+      "C++과 Java 모두 언어 명세상 모든 메서드가 항상 정적 바인딩으로만 동작한다",
+      "C++과 Java 모두 언어 명세상 모든 메서드가 항상 동적 바인딩으로만 동작한다",
+      "C++: 기본 정적 바인딩(virtual로 동적), Java: 기본 동적 바인딩"
+    ],
+    "answer": 3,
+    "okMsg": "C++은 제로 오버헤드 원칙에 따라 기본이 정적 바인딩(virtual 명시 시 동적)이고, Java는 다형성 우선으로 기본이 동적 바인딩입니다!",
+    "explanationHtml": "Java에서도 static, private, final 메서드는 오버라이딩될 수 없으므로 컴파일러가 정적 바인딩으로 최적화합니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "Rust나 Go 같은 현대 언어가 전통적인 <strong>클래스 기반 구현 상속</strong>을 언어에서 의도적으로 제외하고 대신 채택한 다형성·코드 재사용 방식은?",
+    "choices": [
+      "전역 변수 공유와 동적 스코프(Dynamic Scope) 체인",
+      "Trait / 인터페이스와 구성(Composition)",
+      "다중 가상 상속과 비태그 자유 공용체(Free Union)",
+      "이름에 의한 전달과 무조건 goto 분기문 조합"
+    ],
+    "answer": 1,
+    "okMsg": "Rust의 Trait과 Go의 Interface는 상속 계층의 취약한 기반 클래스 문제와 다이아몬드 문제를 피하고 조합 기반 다형성을 실현합니다!",
+    "explanationHtml": "이는 1막부터 강조한 '상속(IS-A)보다 구성(HAS-A)을 우선하라'는 현대 소프트웨어 공학 원칙의 언어적 반영입니다."
+  },
+  {
+    "source": "EP.19 하",
+    "stemHtml": "객체의 내부 데이터 표현을 <code>private</code>으로 숨기고 공개 인터페이스 메서드만으로 접근하게 하여, 내부 구현 변경이 외부 코드에 미치는 영향을 차단하는 원리는?",
+    "choices": [
+      "묵시적 강제변환 (Implicit Type Coercion)",
+      "꼬리 호출 최적화 (Tail Call Optimization)",
+      "캡슐화 및 정보 은닉 (Encapsulation)",
+      "스택 언와인딩 (Stack Frame Unwinding)"
+    ],
+    "answer": 2,
+    "okMsg": "내부 구현을 감추고 추상 인터페이스만 노출하는 것이 캡슐화와 정보 은닉의 핵심입니다!",
+    "explanationHtml": "정보 은닉 덕분에 클래스 내부 자료구조를 배열에서 연결 리스트로 바꿔도 인터페이스가 같으면 외부 코드를 수정할 필요가 없습니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "<strong>동적 바인딩(vtable 기반 가상 메서드 호출)</strong>이 정적 바인딩(비-가상 메서드 호출)보다 실행 속도 면에서 미세하게 불리한 두 가지 주된 이유는?",
+    "choices": [
+      "vptr 간접 참조 비용이 늘고, 호출 대상이 미확정이라 인라이닝 최적화가 어렵기 때문이다",
+      "메서드를 호출할 때마다 힙 영역에 새 vtable 배열을 동적으로 복사 생성하고 가비지 컬렉션을 수행해야 하기 때문이다",
+      "가상 메서드는 활성화 레코드를 스택에 만들 수 없어 항상 디스크의 가상 메모리 파일에 매개변수를 기록해야 하기 때문이다",
+      "vtable을 사용하면 CPU가 정수 산술 명령어를 실행할 수 없고 오직 부동소수점 연산만 수행할 수 있기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "간접 포인터 점프 비용 자체보다도, 컴파일 시점에 실제 호출 함수를 확정 못 해 인라이닝(Inlining) 최적화가 막히는 것이 더 큰 성능 차이입니다!",
+    "explanationHtml": "현대 JIT 컴파일러(JVM, V8)는 런타임에 실제 타입이 하나뿐임을 감지하면 인라인 캐싱(Inline Caching)과 탈가상화(Devirtualization)로 이를 극복합니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "Java나 C#이 클래스 다중 상속은 금지하면서도 <strong>인터페이스(Interface)의 다중 구현</strong>은 허용하는 핵심 이유는?",
+    "choices": [
+      "인터페이스는 컴파일 시점에 모든 메서드가 정적 바인딩으로 고정되어 vtable과 vptr이 전혀 필요 없기 때문이다",
+      "인터페이스를 구현하는 클래스는 언어 명세상 최대 2개까지만 메서드를 선언할 수 있도록 엄격히 제한되기 때문이다",
+      "인터페이스는 실행 시점에 가비지 컬렉터에 의해 자동으로 즉시 삭제되어 런타임 메모리를 전혀 쓰지 않기 때문이다",
+      "인터페이스는 인스턴스 필드를 가지지 않아 다이아몬드 상속 시 상태 중복을 일으키지 않기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "다이아몬드 문제의 가장 골치 아픈 원인인 '공통 조상의 필드 상태 중복'이 인터페이스에는 없기 때문에 안전하게 다중 구현이 가능합니다!",
+    "explanationHtml": "Java 8부터 인터페이스에 default 메서드가 도입되어 메서드 충돌이 날 때는 구현 클래스가 명시적으로 오버라이드하도록 강제합니다."
+  },
+  {
+    "source": "EP.19 중",
+    "stemHtml": "C++ 객체지향에서 <strong>객체 잘림(Object Slicing)</strong> 현상이 발생하는 상황으로 가장 정확한 것은?",
+    "choices": [
+      "부모 클래스 포인터에 자식 클래스 객체를 new로 할당했을 때 자식 클래스의 모든 메서드가 자동으로 private으로 바뀐다",
+      "자식 객체를 부모의 값 타입 변수에 대입할 때 자식 고유 필드와 vptr 정보가 잘려 나간다",
+      "배열의 일부분을 슬라이스(Slice)로 추출할 때 원래 배열의 첫 번째와 마지막 원소가 무조건 삭제되어 버린다",
+      "가상 소멸자를 선언한 클래스의 객체를 delete할 때 부모 클래스의 소멸자가 호출되지 않고 건너뛰어 버린다"
+    ],
+    "answer": 1,
+    "okMsg": "값(Value) 의미론으로 자식 객체를 부모 변수에 복사하면 부모 크기만큼만 복사되어 자식의 확장 멤버가 잘려 나가며 다형성도 깨집니다!",
+    "explanationHtml": "그래서 C++에서 다형성을 쓰려면 반드시 부모 타입의 포인터(Base*)나 참조(Base&)를 통해 자식 객체를 다루어야 합니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "C++에서 다형성 기반 클래스의 <strong>소멸자(Destructor)를 반드시 <code>virtual</code>로 선언해야 하는</strong> 결정적인 이유는?",
+    "choices": [
+      "소멸자에 virtual을 붙이지 않으면 컴파일러가 vtable 자체를 생성하지 않아 모든 일반 가상 메서드까지 컴파일 오류가 나기 때문이다",
+      "가상 소멸자를 선언해야만 객체가 런타임 스택이 아니라 힙 영역에 동적으로 할당되어 프로그램 종료 시까지 유지될 수 있기 때문이다",
+      "부모 포인터로 자식 객체를 delete할 때 비-가상 소멸자면 자식 소멸자가 누락되어 자원 누수가 생기기 때문이다",
+      "소멸자가 virtual이 아니면 예외 발생 시 스택 언와인딩이 부모 클래스에서 멈춰 프로그램이 무한 루프에 빠져 버리기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "Base* p = new Derived(); delete p; 실행 시 ~Base()가 비-가상이면 정적 바인딩되어 ~Derived()가 실행되지 않고 자식 자원이 누수됩니다!",
+    "explanationHtml": "virtual ~Base()로 선언하면 동적 디스패치로 ~Derived()가 먼저 실행된 뒤 ~Base()가 연쇄 호출되어 안전하게 정리됩니다."
+  },
+  {
+    "source": "EP.19 상",
+    "stemHtml": "다음 중 객체지향 언어 설계에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 하나의 클래스에서 인스턴스를 1,000개 생성해도 해당 클래스의 <code>vtable</code>은 메모리에 1개만 존재하고, 각 객체에는 <code>vptr</code>이 하나씩 들어간다.<br>ㄴ. Python은 다중 상속 시 메서드 탐색 순서를 일관되게 결정하기 위해 C3 선형화 알고리즘(MRO)을 사용한다.<br>ㄷ. 동적 디스패치를 쓰면 모든 객체 인스턴스 안에 클래스의 모든 메서드 기계어 코드를 매번 통째로 복사해 넣어야 한다.",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—객체마다 메서드 코드를 복사하는 게 아니라, 클래스당 1개인 vtable을 가리키는 포인터(vptr) 하나만 가집니다.",
+    "explanationHtml": "vtable은 클래스 메타데이터로 단 1개만 공유되며(ㄱ), Python은 C3 MRO로 다이아몬드 상속 탐색 순서를 결정적으로 계산합니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

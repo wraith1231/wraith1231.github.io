@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제26화. 세마포어 수문과 모니터의 조건 변수 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="26">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 동시성의 성채와 JIT의 해방 · EP.26</div>
+      <h1>제26화. 세마포어 수문과 모니터의 조건 변수</h1>
+      <p class="ep-sub">Ch.26 · 세마포어(Semaphore: Binary/Counting, wait/signal) · 모니터(Monitor)와 조건 변수(Condition Variable) · 생산자-소비자(Bounded Buffer) 문제 · 허위 기상과 while 재검사</p>
+    </div>
+
+    <article class="story-card">
+      <p>동시성의 성채 3층은 시커먼 곰팡이 포자와 녹슨 쇳물이 뒤섞여 흐르는 거대한 지하 수력 장치실—<strong>‘유한 버퍼 수로(Bounded Buffer Channel)’</strong>였다. 천장부터 바닥까지 수십 개의 무쇠 파이프와 청동 수문이 내장처럼 뒤엉켜 쉭쉭 증기를 내뿜고 있었다. 파이프 위쪽 투입구에서는 <strong>모르켈 추기경</strong>이 길러 낸 하얀 균사체 인부들(생산자 스레드)이 보랏빛 독성 포자 통을 쉴 새 없이 수로에 쏟아붓고 있었고, 아래쪽 배출구에서는 <strong>글루타 경</strong>의 끈적한 슬라임 병사들(소비자 스레드)이 그 통을 건져 올려 성채 방어 포탑에 장전하고 있었다. 썩은 버섯 냄새와 산성 점액 냄새가 좁은 수로실에 눅진하게 고여 숨을 막았다.</p>
+      <p>파이프 너머 높은 철제 난간 위에서 <strong>모르켈 추기경</strong>이 우울하고 수줍으면서도 은근히 호전적인 목소리로 아래를 내려다보았다. 그의 회색 수도복 자락 아래로 젖은 균사 가닥들이 스멀스멀 기어 나왔다. “어머나, 2층에서 비스코스 대판관의 뮤텍스 교착 상태를 뚫고 여기까지 기어 올라오셨군요, 철제 7호 씨. 하지만 이 3층 수로는 네덜란드의 현자 다익스트라가 고안한 <strong>세마포어(Semaphore)</strong> 수문 세 개로 한 치의 오차도 없이 동기화되어 있답니다! 2층처럼 함부로 락을 꼬아 놓을 순 없을 거예요.”</p>
+      <p>철제 7호가 쇠팔을 휘둘러 날아오는 독성 포자 통 하나를 깡—! 쳐 내며 사납게 웃었다. “하! <strong>세마포어</strong>라고 거창하게 떠들지 마, 버섯 영감! 결국 정수 카운터 \(S\) 하나와 대기 큐 하나로 <strong><code>wait(P)</code></strong>(카운터를 1 줄이고 0 미만이면 즉시 잠들어 대기)와 <strong><code>signal(V)</code></strong>(카운터를 1 늘리고 잠든 대기자를 깨움)라는 두 원자적 연산만 제공하는 구닥다리 저수준 도구잖아! 자원 개수가 1개면 <strong>이진 세마포어(Binary Semaphore)</strong>, \(N\)개면 <strong>카운팅 세마포어(Counting Semaphore)</strong>지. 뮤텍스는 잠근 놈만 풀 수 있는 ‘소유권’이 있지만 세마포어는 아무 스레드나 <code>signal(V)</code>을 보내 실행 순서를 맞추는 협력 동기화에도 쓸 수 있다는 점만 다르지. 네 수로는 빈 칸 수를 세는 <code>empty = N</code>, 찬 칸 수를 세는 <code>full = 0</code>, 그리고 버퍼 자체의 상호 배제를 지키는 <code>mutex = 1</code> 세 개로 고전적인 <strong>생산자-소비자 문제(Bounded Buffer)</strong>를 풀고 있군!”</p>
+      <p>“정확하게 꿰뚫어 보셨어요!” 모르켈이 음울하게 미소 지으며 난간을 짚었다. “수로 버퍼가 꽉 차면 생산자 균사체가 <code>wait(empty)</code>에서 알아서 잠들어 넘치지 않고, 수로가 텅 비면 소비자 슬라임이 <code>wait(full)</code>에서 알아서 기다리니 빈틈이 하나도 없죠.”</p>
+      <p>“빈틈이 없다고? 세마포어가 현업에서 왜 지뢰밭 취급을 받는지 까먹었군!” 철제 7호가 허리춤의 쇠갈고리를 휙 던져 천장의 수문 제어 사슬에 걸고 힘껏 잡아당겼다. “세마포어는 너무 저수준이고 구조화가 안 되어 있어서, <code>wait</code>와 <code>signal</code>이 코드 사방에 흩어져 있어! 그래서 개발자가 <strong><code>wait(mutex)</code>와 <code>wait(empty)</code>의 호출 순서만 단 한 줄 뒤바꿔도 그 즉시 치명적 교착 상태(Deadlock)</strong>가 터져 버리지! 게다가 어디선가 <code>signal</code> 하나만 깜빡 빼먹어도 모든 스레드가 영원히 깨어나지 못하고 썩어 문드러진다고!”</p>
+      <p>철제 7호가 쇠막대를 휘둘러 생산자 파이프 제어판의 두 레버 순서—원래 <code>wait(empty); wait(mutex);</code>로 되어 있던 기계식 톱니—를 <code>wait(mutex); wait(empty);</code>로 살짝 바꿔치기해 버렸다! 결과는 3초 만에 참혹하게 터져 나왔다. 수로 버퍼가 포자 통으로 가득 찬 순간, 새 통을 밀어 넣으러 진입한 생산자 균사체가 먼저 <code>wait(mutex)</code>로 수로 전체의 자물쇠를 잠가 쥔 채 <code>wait(empty)</code> 앞에서 영원히 잠들어 버린 것이다! 이제 빈 칸을 만들어 <code>signal(empty)</code>를 보내 줘야 할 소비자 슬라임들이 수로로 들어가려 했지만, 생산자가 <code>mutex</code>를 쥔 채 자고 있으니 <code>wait(mutex)</code> 문 앞에서 줄줄이 막혀 꼼짝달싹 못 하는 <strong>완벽한 데드락</strong>이 수로 전체를 마비시켜 버렸다!</p>
+      <p>쾅—! 쩌저적—! 빠지지 못한 압력을 못 이긴 무쇠 파이프 이음새가 터져 나가며 수로 바닥에 시큼한 보랏빛 거품이 폭포처럼 쏟아졌다. 슬라임 병사들이 거품에 휩쓸려 비명을 질렀고, 모르켈 추기경이 황급히 균사체 자락을 걷어 올리며 뒷걸음질 쳤다. “이런… 역시 세마포어는 호출 순서 실수 하나에 너무도 취약하네요. 그렇다면 저수준 수문을 버리고 한 단계 위의 안전한 추상화—<strong>모니터(Monitor)</strong> 방어실로 넘어가야겠군요!”</p>
+      <p>모르켈이 도망쳐 들어간 3층 안쪽의 둥근 석실은 두꺼운 청동 외벽에 단 하나의 자동 철문만 달린 완벽한 캡슐화 공간—<strong>모니터(Monitor)</strong>였다. 뒤따라 문 앞까지 온 <strong>세라피온</strong>이 석실 문틀에 정교하게 새겨진 설계 도면을 빠르게 훑으며 차분히 설명했다.</p>
+      <p>“<strong>모니터(Monitor)</strong>는 세마포어의 락 누락과 순서 오류 위험을 근본적으로 없애기 위해, <strong>공유 데이터와 그 데이터에 접근하는 모든 동기화 프로시저(메서드)를 하나의 추상 자료형(클래스) 안에 캡슐화</strong>한 고수준 동시성 추상화입니다! 언어 컴파일러와 런타임이 문지기 역할을 맡아 <strong>자동으로 한 번에 오직 하나의 스레드만 모니터 내부에 진입</strong>하도록 상호 배제를 보장하므로, 프로그래머가 코드 곳곳에 일일이 <code>lock/unlock</code>을 짝맞출 필요가 없죠! Java의 <code>synchronized</code> 객체나 C#의 <code>lock</code>, Python의 <code>Condition</code>이 모두 이 모니터 철학에 뿌리를 두고 있습니다.”</p>
+      <p>“그리고 모니터 안에서 특정 조건—예컨대 버퍼가 비어 있지 않거나 꽉 차지 않음—이 만족될 때까지 <strong>모니터 락을 원자적으로 잠시 반납하고 대기 큐에서 잠들었다가(<code>wait</code>)</strong>, 다른 스레드가 상태를 바꾸고 <strong><code>signal()</code> 또는 <code>notify()</code></strong>를 보내면 깨어나 락을 다시 쥐는 장치가 바로 <strong>조건 변수(Condition Variable)</strong>지! 만약 락을 쥔 채로 잠들면 아무도 안에 못 들어와 그 즉시 데드락이니까, 반납과 대기가 원자적으로 묶여 있어야 해!” 철제 7호가 석실 안으로 성큼 들어서며 붉은 렌즈를 차갑게 빛냈다.</p>
+      <p>석실 안쪽 제어반 뒤에 숨어 있던 모르켈이 방어 포탑용 조건 변수 신호 레버를 당기려던 찰나, 제어반 유리창 너머로 흐르는 코드를 훑어본 철제 7호가 녹슨 턱이 빠질 듯 요란한 폭소를 터뜨렸다. “하하하하! 세라피온, 이 구닥다리 버섯 영감이 짜 놓은 모니터 코드 좀 봐! 조건 변수 대기를 <code>if (buffer.isEmpty()) cond.wait();</code>라고 <strong>고작 <code>if</code> 문 한 줄</strong>로 짜 놓았어! 교과서 부록도 안 읽고 방어실을 지었나 봐!”</p>
+      <p>세라피온의 은빛 눈동자가 예리하게 반짝였다. “그건 실무에서 가장 치명적인 동시성 버그입니다! 이론적인 <strong>호어 시맨틱(Hoare Semantics)</strong>에서는 <code>signal()</code>을 보내는 즉시 대기 스레드에게 실행권과 락을 곧바로 넘겨주지만, 구현이 복잡하고 문맥 교환 비용이 커서 Java, C++, Python, POSIX pthreads 같은 실무 표준은 거의 전부 <strong>메사 시맨틱(Mesa Semantics)</strong>을 씁니다! 메사 시맨틱에서는 <code>signal()</code>을 받아 깨어난 스레드가 즉시 실행되는 게 아니라 다시 락 경쟁 대기열에 줄을 서야 하므로, 락을 되찾기 직전에 다른 스레드가 끼어들어 버퍼를 이미 비워 버릴 수 있죠! 게다가 운영체제 스케줄러 수준에서 아무 신호도 없는데 스레드가 우연히 깨어나는 <strong>허위 기상(Spurious Wakeup)</strong>까지 발생할 수 있습니다! 따라서 조건 변수 <code>wait()</code>는 <strong>반드시 <code>if</code>가 아니라 <code>while (조건_미충족) cond.wait();</code> 루프로 감싸</strong> 깨어난 직후 조건이 여전히 참인지 재검사해야 합니다!”</p>
+      <p>“게다가 버섯 영감은 생산자랑 소비자를 한 조건 변수 큐에 섞어 놓고 <code>notifyAll()</code> 대신 <code>notify()</code> 하나만 날릴 뻔했군! 자, 내가 친절하게 허위 기상 선물 하나 던져 주지!” 철제 7호가 무거운 쇠막대로 모니터 청동 벽면을 쾅—! 내려쳐 가짜 <code>notifyAll()</code> 신호(허위 기상)를 석실 전체에 울려 퍼뜨렸다! <code>if</code> 문으로 대충 짜 둔 모르켈의 포탑 소비자 스레드 열 개가 텅 빈 버퍼를 재검사하지도 않고 깨어나자마자 그대로 <code>pop()</code>을 실행하다가, 일제히 <code>BufferUnderflow</code> 굉음을 내며 쇳조각과 보랏빛 포자 연기를 뿜고 자폭해 버렸다!</p>
+      <p>“크윽…! 이 고철 덩어리, 모니터의 메사 시맨틱과 허위 기상 함정까지 꿰뚫고 있다니!” 모르켈 추기경이 찢어진 수도복 자락을 휘날리며 독성 포자 안개를 사방에 뿌린 채, 4층—<strong>현대 동시성의 첨탑</strong>—으로 이어진 나선 계단으로 황급히 도주했다.</p>
+      <p>하지만 철제 7호가 4층 계단 첫 칸에 녹슨 부츠를 디디려는 바로 그 순간, 가슴팍 태엽 심장 깊은 곳에서 갑자기 <strong>끼이익—! 뚝!</strong> 하는 섬뜩하고 찢어지는 쇳소리가 터져 나오며 붉은 렌즈의 불빛이 1초간 완전히 꺼졌다가 위태롭게 다시 켜졌다. 철제 7호가 무의식중에 가슴을 움켜쥐며 비틀거렸지만 곧 험악하게 이를 악물고 계단을 올랐다. 노크투스 백작의 치밀한 배신이 마침내 성채 꼭대기에서 발동될 시간이 시시각각 다가오고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제26화 핵심 정리 노트 — 세마포어, 모니터, 조건 변수와 메사 시맨틱</summary>
+        <div class="study-content">
+          <h4>1. 세마포어 (Semaphore)와 한계</h4>
+          <ul>
+            <li><strong>정의:</strong> 정수 카운터와 대기 큐로 구성된 저수준 동기화 도구. <strong><code>wait(P)</code></strong>(카운터 감소, 0 이하이면 블로킹 대기)와 <strong><code>signal(V)</code></strong>(카운터 증가, 대기 스레드 깨움)의 두 원자적 연산 제공.</li>
+            <li><strong>유형:</strong> 카운터가 0/1만 가지는 <strong>이진 세마포어(Binary)</strong>와 자원 개수 \(N\)을 관리하는 <strong>카운팅 세마포어(Counting)</strong>.</li>
+            <li><strong>한계:</strong> <code>wait/signal</code>이 코드 곳곳에 흩어져 있어 호출 순서 뒤바뀜(예: <code>wait(mutex)</code> 후 <code>wait(empty)</code>)이나 <code>signal</code> 누락 시 <strong>교착 상태·경쟁 조건</strong>이 쉽게 발생.</li>
+          </ul>
+          <h4>2. 모니터 (Monitor)와 조건 변수 (Condition Variable)</h4>
+          <ul>
+            <li><strong>모니터:</strong> 공유 데이터와 그 조작 연산들을 하나의 캡슐화된 추상 자료형(ADT)으로 묶어, <strong>언어 차원에서 한 번에 하나의 스레드만 모니터 내부에서 실행</strong>되도록 자동 상호 배제를 보장.</li>
+            <li><strong>조건 변수 (Condition Variable):</strong> 모니터 내부에서 특정 조건이 충족될 때까지 <strong>모니터 락을 일시 반납하고 대기(<code>wait</code>)</strong>하며, 다른 스레드가 상태를 바꾼 뒤 <strong><code>signal</code>/<code>notify</code></strong>로 깨워 주는 장치.</li>
+            <li><strong>호어(Hoare) vs 메사(Mesa) 시맨틱 &amp; <code>while</code> 루프 철칙:</strong>
+              <ul>
+                <li><strong>Hoare 시맨틱:</strong> <code>signal</code> 즉시 대기 스레드에게 제어권과 락을 넘김 (이론적, 구현 복잡).</li>
+                <li><strong>Mesa 시맨틱 (Java, C++, Python, POSIX 표준):</strong> <code>signal</code>을 보내도 깨어난 스레드는 준비 큐에 들어가 나중에 락을 다시 획득해야 하므로, 그 사이에 다른 스레드가 조건을 다시 깨뜨릴 수 있음 + <strong>허위 기상(Spurious Wakeup)</strong> 가능.</li>
+                <li>따라서 조건 변수 대기는 반드시 <code>while (!condition) cond.wait();</code> 형태로 작성해 깨어난 직후 조건을 재확인해야 함!</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 모니터 + 조건 변수(<code>while</code> 재검사) 유한 버퍼</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python <code>threading.Condition</code>을 이용해 생산자-소비자 유한 버퍼(Bounded Buffer) 모니터 클래스를 작성하고, <code>while</code> 루프로 안전하게 동기화해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>BoundedBuffer(cap)</code> 클래스에 <code>self.cond = threading.Condition()</code> 캡슐화</li>
+              <li>② <code>put(item)</code>에서 <code>while len(self.q) == self.cap: self.cond.wait()</code> 후 삽입 및 <code>notify_all()</code></li>
+              <li>③ <code>get()</code>에서 <code>while not self.q: self.cond.wait()</code> 후 추출 및 <code>notify_all()</code> 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 생산자 2개·소비자 2개 스레드가 100개 아이템을 유실·오버플로·데드락 없이 모두 처리하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>import threading
+class BoundedBuffer:
+    def __init__(self, cap): self.q, self.cap, self.c = [], cap, threading.Condition()
+    def put(self, x):
+        with self.c:
+            while len(self.q) == self.cap: self.c.wait()
+            self.q.append(x); self.c.notify_all()</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제26화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.26 하",
+    "stemHtml": "정수 카운터와 대기 큐를 사용해 <code>wait(P)</code>와 <code>signal(V)</code> 두 원자적 연산으로 자원 개수 관리와 동기화를 수행하는 저수준 동기화 도구는?",
+    "choices": [
+      "디스플레이 (Display)",
+      "클로저 (Closure)",
+      "세마포어 (Semaphore)",
+      "가상 테이블 (vtable)"
+    ],
+    "answer": 2,
+    "okMsg": "다익스트라가 고안한 세마포어(Semaphore)는 카운터와 대기 큐로 경쟁 동기화와 협력 동기화를 모두 표현합니다!",
+    "explanationHtml": "자원 개수가 1개면 이진 세마포어, N개면 카운팅 세마포어로 사용됩니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "공유 데이터와 그 조작 연산들을 하나의 캡슐화된 모듈로 묶어, <strong>언어 차원에서 한 번에 단 하나의 스레드만 내부에 진입하도록 자동 상호 배제를 보장</strong>하는 고수준 동기화 추상화는?",
+    "choices": [
+      "자유 공용체 (Free Union)",
+      "모니터 (Monitor)",
+      "묘비 셀 (Tombstone)",
+      "성크 (Thunk)"
+    ],
+    "answer": 1,
+    "okMsg": "모니터(Monitor)는 공유 데이터와 동기화 메서드를 하나로 캡슐화해 세마포어의 락 누락·순서 오류 위험을 크게 줄여 줍니다!",
+    "explanationHtml": "Java의 synchronized 메서드와 wait/notify 메커니즘이 바로 모니터 개념을 언어에 내장한 대표 사례입니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "모니터 내부의 조건 변수(Condition Variable)에서 <code>cond.wait()</code>를 호출할 때 반드시 <code>if</code> 문이 아니라 <strong><code>while (조건_미충족) cond.wait();</code></strong> 루프를 써야 하는 이유로 옳은 것은?",
+    "choices": [
+      "if 문 안에서는 운영체제가 조건 변수 함수를 호출하는 것을 문법 단계에서 컴파일 오류로 원천 금지하기 때문이다",
+      "while 루프를 쓰면 뮤텍스 락을 반납하지 않고 CPU를 100% 점유하는 바쁜 대기(Busy Wait)로 전환되기 때문이다",
+      "조건 변수는 항상 정확히 2번 이상 깨어나야만 공유 버퍼에 접근할 수 있도록 하드웨어 수준에서 고정되어 있기 때문이다",
+      "메사 시맨틱에서 락을 되찾기 전 조건이 바뀌거나 허위 기상(Spurious Wakeup)이 일어날 수 있기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "메사 시맨틱과 OS의 허위 기상(Spurious Wakeup) 때문에 깨어난 직후에도 조건이 참인지 while 루프로 반드시 재검사해야 합니다!",
+    "explanationHtml": "if 문으로 작성하면 빈 버퍼에서 pop을 시도하는 등 심각한 동시성 버그가 간헐적으로 터집니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "모니터 안에서 대기 중인 스레드가 <code>cond.wait()</code>를 호출하는 순간 <strong>모니터의 상호 배제 락(Mutex)</strong>에 일어나는 일로 옳은 것은?",
+    "choices": [
+      "락을 원자적으로 임시 반납하고 대기 큐에서 잠든 뒤, 깨어날 때 락을 재획득한다",
+      "락을 쥔 채로 잠들어 다른 모든 스레드의 모니터 진입과 조건 갱신을 영구히 차단해 버린다",
+      "모니터 락을 영구적으로 해제·삭제하고 이후부터는 락 없는 경쟁 조건 상태로 자유롭게 동작한다",
+      "현재 스레드의 호출 스택 전체를 힙 메모리로 복사해 둔 뒤 새로운 자식 프로세스를 즉시 생성한다"
+    ],
+    "answer": 0,
+    "okMsg": "wait()는 락을 원자적으로 내려놓고 잠들어야 다른 스레드가 모니터에 들어와 조건을 바꾸고 signal()을 보낼 수 있습니다!",
+    "explanationHtml": "만약 락을 쥔 채 잠들면 어떤 스레드도 signal()을 보낼 수 없어 즉각 교착 상태에 빠집니다."
+  },
+  {
+    "source": "EP.26 하",
+    "stemHtml": "생산자-소비자(Bounded Buffer) 문제에서 세마포어 <code>wait(empty)</code>와 <code>wait(mutex)</code>의 <strong>호출 순서를 뒤바꿔 <code>wait(mutex)</code>를 먼저 호출</strong>했을 때 발생할 수 있는 치명적 문제는?",
+    "choices": [
+      "버퍼 크기가 런타임에 자동으로 두 배로 확장되어 메모리 단편화만 약간 증가할 뿐 정상적으로 계속 동작한다",
+      "소비자 스레드가 버퍼에서 같은 아이템을 두 번씩 중복으로 꺼내 처리하는 폴-스루(Fall-through) 현상이 일어난다",
+      "버퍼가 가득 찼을 때 생산자가 mutex를 쥔 채 wait(empty)에서 잠들어 소비자도 막히는 교착 상태가 생긴다",
+      "컴파일러가 정적 분석 단계에서 자동으로 두 wait 문장의 순서를 원래대로 교정해 주므로 실행 시 아무 문제도 없다"
+    ],
+    "answer": 2,
+    "okMsg": "생산자가 mutex를 쥐고 empty를 기다리면, empty를 늘려 줄 소비자가 mutex에 막혀 버리는 전형적 교착 상태가 터집니다!",
+    "explanationHtml": "이처럼 세마포어는 호출 순서 하나만 어긋나도 치명적 데드락을 부르기 때문에 모니터 같은 고수준 추상화가 탄생했습니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "세마포어의 <strong>이진 세마포어(Binary Semaphore)</strong>와 <strong>뮤텍스(Mutex)</strong>의 개념적 차이로 가장 정확한 것은?",
+    "choices": [
+      "뮤텍스는 정수 카운터가 100 이상까지 커질 수 있는 반면, 세마포어는 항상 0과 1 두 값만 가질 수 있도록 고정된다",
+      "뮤텍스는 잠근 스레드만 풀 수 있는 소유권이 있지만, 세마포어는 다른 스레드가 signal(V)을 보내 깨울 수 있다",
+      "세마포어는 멀티스레드 환경에서만 쓸 수 있고, 뮤텍스는 오직 단일 스레드 코루틴의 순서 제어에만 쓸 수 있다",
+      "뮤텍스는 스레드 간 실행 순서를 맞추는 협력 동기화 전용이고, 세마포어는 오직 상호 배제 전용으로만 설계되었다"
+    ],
+    "answer": 1,
+    "okMsg": "뮤텍스는 '잠근 놈이 푼다'는 소유권(Ownership)이 있어 상호 배제 전용이고, 세마포어는 스레드 간 신호(Signaling) 전달에 더 범용적입니다!",
+    "explanationHtml": "뮤텍스에 소유권이 있기 때문에 우선순위 역전(Priority Inversion) 방지를 위한 우선순위 상속 기법도 뮤텍스에만 적용할 수 있습니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "모니터 설계에서 <strong>호어(Hoare) 시맨틱</strong>과 <strong>메사(Mesa) 시맨틱</strong>의 차이를 바르게 비교한 것은?",
+    "choices": [
+      "Mesa 시맨틱은 signal 즉시 실행권과 락을 넘겨 조건 재검사가 불필요하고, Hoare 시맨틱은 반드시 while 루프로 재검사해야 한다",
+      "Hoare 시맨틱은 Java와 POSIX pthreads의 실무 표준 구현 방식이고, Mesa 시맨틱은 오직 이론 논문에서만 다루어지는 모델이다",
+      "Mesa 시맨틱은 조건 변수와 대기 큐를 지원하지 않으며 오직 CPU를 점유하는 바쁜 대기(Spinlock)만으로 동기화를 수행한다",
+      "Hoare는 signal 즉시 깨어난 스레드에 락을 넘기고, Mesa는 송신자가 계속 실행하고 깨어난 스레드는 락을 재경쟁한다"
+    ],
+    "answer": 3,
+    "okMsg": "Mesa 시맨틱은 문맥 교환이 덜 일어나고 구현이 단순해 실무 표준(Java, C++, Python, pthreads)이 되었으며, 대신 while 재검사가 필수입니다!",
+    "explanationHtml": "Hoare 시맨틱은 signal 직후 조건이 참임이 보장되어 if 문도 이론상 가능하지만, 즉시 문맥 교환 비용과 구현 복잡도가 큽니다."
+  },
+  {
+    "source": "EP.26 중",
+    "stemHtml": "조건 변수에서 <strong><code>notify()</code>(단일 깨우기)</strong> 대신 <strong><code>notifyAll()</code>(전체 깨우기)</strong>을 써야 안전한 대표적인 상황은?",
+    "choices": [
+      "한 조건 변수 대기 큐에 생산자와 소비자처럼 서로 다른 조건을 기다리는 스레드가 섞여 있을 때",
+      "모니터 안에 단 하나의 스레드만 진입해 있고 조건 변수 대기 큐에 잠든 다른 스레드가 전혀 없을 때",
+      "공유 버퍼의 최대 용량이 무한대로 설정되어 있어 생산자 스레드가 절대로 wait()를 호출하지 않을 때",
+      "모든 스레드가 읽기 전용 불변 상수만 참조해 상호 배제나 조건 동기화가 전혀 필요하지 않을 때"
+    ],
+    "answer": 0,
+    "okMsg": "단일 큐에 생산자·소비자가 섞여 있을 때 notify() 하나만 쓰면 소비자를 깨워야 할 순간에 생산자를 깨워 버려 모두 잠드는 '신호 유실/데드락'이 날 수 있습니다!",
+    "explanationHtml": "더 깔끔한 해결책은 not_empty와 not_full처럼 조건별로 별도의 조건 변수를 분리하는 것입니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "동기화 설계에서 <strong>바쁜 대기(Busy Waiting / Spinlock)</strong>와 <strong>블로킹 대기(Blocking / Sleep)</strong>의 선택 기준으로 가장 타당한 것은?",
+    "choices": [
+      "단일 코어 CPU에서는 락을 쥔 스레드가 빨리 끝나도록 대기 스레드가 항상 바쁜 대기(Spinlock)를 써야 처리량이 가장 높다",
+      "블로킹 대기는 잠든 동안에도 CPU 코어를 100% 계속 점유하므로 아주 짧은 임계 구역에서만 제한적으로 사용해야 한다",
+      "스핀락은 어떤 자원 순서로 잠그더라도 교착 상태가 절대 발생하지 않으므로 모든 데이터베이스 트랜잭션 락에 기본 적용한다",
+      "대기 시간이 문맥 교환 비용보다 짧고 멀티코어면 스핀락이, 대기 시간이 길거나 단일 코어면 블로킹 대기가 유리하다"
+    ],
+    "answer": 3,
+    "okMsg": "스핀락은 문맥 교환 없이 즉시 진입할 수 있어 초단기 임계 구역(멀티코어 커널 등)에 유리하지만, 단일 코어나 장기 대기에서는 CPU만 낭비합니다!",
+    "explanationHtml": "현대 JVM이나 OS 락들은 짧은 시간만 스핀하다가 안 풀리면 블로킹으로 전환하는 적응형 스핀락(Adaptive Spinlock)을 많이 씁니다."
+  },
+  {
+    "source": "EP.26 상",
+    "stemHtml": "다음 중 동기화 추상화에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 세마포어는 <strong>경쟁 동기화(상호 배제)</strong>뿐만 아니라 작업 A가 끝난 뒤 작업 B가 실행되도록 강제하는 <strong>협력 동기화(실행 순서 제어)</strong>에도 쓰일 수 있다.<br>ㄴ. <strong>메시지 패싱(Message Passing)</strong>은 공유 메모리 대신 명시적 메시지 송수신으로 동기화와 데이터 전달을 함께 해결한다.<br>ㄷ. 모니터를 사용하면 공유 데이터에 대한 경쟁 조건은 물론, 중첩 모니터 호출로 인한 교착 상태까지 100% 불가능해진다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—모니터 A 안에서 모니터 B를 호출하고 반대 방향 호출이 겹치는 '중첩 모니터 호출 문제'에서는 여전히 데드락이 발생할 수 있습니다.",
+    "explanationHtml": "세마포어는 초기값 0으로 설정해 신호 전달(협력 동기화)에 자주 쓰이며(ㄱ), 메시지 패싱은 분산 시스템과 Actor/CSP 모델의 기반입니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

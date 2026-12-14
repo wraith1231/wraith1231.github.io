@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제5화. 재귀 하강의 늪과 시프트-리듀스의 탑 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="5">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 교수대의 문법과 토큰 · EP.05</div>
+      <h1>제5화. 재귀 하강의 늪과 시프트-리듀스의 탑</h1>
+      <p class="ep-sub">Ch.05 · 하향식 파싱(Top-Down, LL(1)·재귀 하강) · 좌측 재귀 제거와 좌측 인수분해 · 상향식 파싱(Bottom-Up, Shift-Reduce·LR 파서)</p>
+    </div>
+
+    <article class="story-card">
+      <p>곡물 시장에서 글루타 경의 세법 모호성을 폭로한 지 사흘째 되는 밤. 구문성 뒷골목의 눅눅한 공증소 지하실에는 녹아내린 밀랍 인장과 위조 관인, 그리고 기름 냄새가 짙게 밴 양피지 뭉치가 어지럽게 널려 있었다. 촛불이 흔들릴 때마다 벽면에 매달린 가짜 귀족 문장들이 기괴한 그림자를 드리웠다. 탁자 너머에서는 금테 안경을 코끝에 걸친 신경질적인 사내—구문성 암시장 칙령 중개인 <strong>가브리엘 공증인</strong>이 손톱을 물어뜯으며 격정적으로 팔을 흔들었다.</p>
+      <p>“미쳤어, 미쳤어! 철제 7호 자네, 시장에서 글루타 경 체면을 박살 낸 것까진 통쾌했는데, 그 바람에 문법원 <strong>카엘룸 서기장</strong>이 오늘 아침부터 구문성 세금 검문 탑 전체를 신형 <strong>상향식 LR 파서 탑</strong>으로 갈아엎었다고! 내가 밤새 공들여 찍어 낸 암시장 위조 통행권이 단 한 장도 통과를 못 하고 죄다 <strong>구문 오류(Syntax Error)</strong>로 불타고 있어! 잿더미가 벌써 세 자루야! 이거 어떡할 거야, 내 돈! 내 계약금!”</p>
+      <p>가브리엘은 신경질적이면서도 특유의 붙임성 좋은 버릇대로 철제 7호의 녹슨 쇠어깨를 찰싹찰싹 때렸다. 철제 7호는 쇠이빨로 낡은 붉은 밀랍 인장을 질겅질겅 씹어 뱉으며 피식 웃었다. 가슴팍 태엽이 느긋하게 칙칙거렸다.</p>
+      <p>“진정해, 가브리엘 영감. 안경 떨어지겠네. 예전 문법원 탑이 쓰던 <strong>하향식 LL(1) 파서</strong>는 내가 좌측 재귀 함정 하나만 던져 줘도 스스로 무한 루프에 빠져 뻗어 버리는 허약한 물건이었지. 카엘룸 놈이 그걸 깨닫고 상향식 LR 파서로 갈아탔다는 건, 드디어 판이 제대로 재밌어졌다는 뜻이야.”</p>
+      <p>구석에서 촛불 아래 훔쳐 온 검문 탑 설계 도면을 들여다보던 <strong>세라피온</strong>이 차분하게 고개를 들었다. 은빛 눈동자가 촛불을 반사하며 차갑게 빛났다. “하향식과 상향식 파싱의 작동 원리와 한계를 정확히 짚고 넘어가야 합니다. 안 그러면 어휘 분석실에서 이그니스를 잃었을 때처럼 또 무모하게 부딪히다 돌이킬 수 없는 피를 보게 될 테니까요.”</p>
+      <p>철제 7호의 붉은 렌즈가 순간 미세하게 떨렸다. 이그니스라는 이름에 가슴팍 태엽이 한 박자 거칠게 삐걱거렸지만, 그는 애써 고압적인 태도를 유지하며 탁자 위로 숯덩이를 굴려 두 개의 탑을 그려 내려갔다. 지하실 계단 위쪽 좁은 창문 너머에서는 골목에 대기 중인 <strong>교수마차 4호</strong>가 바퀴를 삐걱이며 “어휴, 이번엔 또 어떤 쇠탑에 머리를 들이박으시려고 숯칠을 해 대시는지” 하고 낮게 혀를 찼다.</p>
+      <p>“좋아, 영감도 잘 들어 둬. <strong>하향식 파싱(Top-Down Parsing)</strong>—대표적으로 각 비단말 기호마다 함수 하나씩을 직접 짜는 <strong>재귀 하강 파서(Recursive-Descent Parser)</strong>와 테이블 기반 <strong>LL(1) 파서</strong>—은 파스 트리의 <strong>루트(시작 기호 \(S\))에서 출발해 잎 노드(입력 토큰)</strong> 쪽으로 내려가며 <strong>최좌단 유도(Leftmost Derivation)</strong>를 추적해. <code>LL(1)</code>이라는 이름 자체가 왼쪽(Left)부터 입력을 스캔하고, 최좌단 유도(Leftmost)를 쓰며, 다음 토큰 딱 <strong>1개만 미리 보기(Lookahead)</strong> 해서 어떤 생성 규칙을 펼칠지 결정한다는 뜻이지.”</p>
+      <p>“하지만 하향식 파서에는 치명적인 약점이 두 가지 있습니다.” 세라피온이 창백한 손가락으로 도면의 붉은 경고 문구를 짚었다. “첫째, <strong>좌측 재귀(Left Recursion)</strong>—예를 들어 <code>E -&gt; E + T | T</code> 같은 규칙이 그대로 들어 있으면, <code>E()</code> 함수가 입력 토큰을 단 하나도 소비하지 않은 채 자기 자신 <code>E()</code>를 끝없이 재호출하다가 <strong>스택 오버플로 무한 루프</strong>에 빠져 붕괴합니다. 그래서 하향식 파서를 쓰려면 반드시 <code>E -&gt; T E'</code>, <code>E' -&gt; + T E' | ε</code> 같은 우측 재귀 형태로 <strong>좌측 재귀를 제거</strong>해야만 합니다.”</p>
+      <p>“둘째는 <strong>공통 접두사 문제</strong>지.” 철제 7호가 숯덩이로 탁자를 톡톡 두드리며 말을 이었다. “<code>stmt -&gt; if (expr) stmt | if (expr) stmt else stmt</code>처럼 두 대안이 똑같이 <code>if</code>로 시작하면, 다음 토큰 1개만 미리 보는 LL(1) 파서는 어느 규칙을 골라야 할지 몰라 먹통이 돼. 그래서 공통 앞부분을 묶어 뒤로 미루는 <strong>좌측 인수분해(Left Factoring)</strong>를 해 주고, 각 대안이 어떤 단말 기호로 시작할 수 있는지 모은 <strong>FIRST 집합</strong>과, 비단말이 빈 문자열(\(\varepsilon\))로 사라질 수 있을 때 그 바로 뒤에 어떤 토큰이 올 수 있는지 따지는 <strong>FOLLOW 집합</strong>을 계산해 파싱 테이블을 짜야만 하지. FIRST끼리 겹치거나, \(\varepsilon\)을 유도하는 규칙의 FIRST와 FOLLOW가 겹치면 LL(1) 테이블은 그 자리에서 깨져 버려.”</p>
+      <p>가브리엘이 격정적으로 고개를 끄덕이며 손수건으로 이마의 땀을 닦았다. “그래, 바로 그거야! 예전 하향식 검문 탑은 자네가 공통 접두사가 겹치는 위조 칙령만 밀어 넣어도 헷갈려서 문을 열어 줬는데, 카엘룸이 새로 세운 <strong>상향식 LR 파서 탑</strong>은 왜 내 통행권을 족족 태워 먹는 거야?!”</p>
+      <p>“<strong>상향식 파싱(Bottom-Up Parsing)</strong>은 방향부터 정반대이기 때문입니다.” 세라피온이 냉소적으로 답했다. “잎 노드(입력 토큰)에서 출발해 루트(시작 기호)로 거꾸로 올라가며, <strong>최우단 유도의 역순</strong>으로 트리를 쌓아 올립니다. 핵심 동작은 단 두 가지—입력 토큰을 파싱 스택에 밀어 넣는 <strong>시프트(Shift)</strong>, 그리고 스택 꼭대기에 생성 규칙의 우변과 일치하는 올바른 부분 문자열—즉 <strong>핸들(Handle)</strong>—이 나타나면 그걸 좌변의 비단말 기호로 합쳐 줄이는 <strong>리듀스(Reduce)</strong>입니다. 스택에 시작 기호만 남고 입력이 끝나면 <strong>수락(Accept)</strong>으로 통과시키죠.”</p>
+      <p>“맞아, 바로 <strong>LR 파서</strong>지!” 철제 7호가 전략적인 미소를 지었다. “<code>LR(k)</code>는 왼쪽(Left)에서 입력을 읽고 최우단 유도 역순(Rightmost in reverse)으로 축약하는 괴물이야. 하향식 LL(1)과 달리 <strong>좌측 재귀를 변환 없이 그대로 처리할 수 있고</strong>, 공통 접두사가 겹쳐도 일단 스택에 끝까지 쌓아 본 뒤에 축약 결정을 내리니까 훨씬 넓은 범위의 문법을 백트래킹 없이 <strong>선형 시간 \(O(n)\)</strong>에 정확하게 인식해. 실무 파서 생성기인 Yacc나 Bison이 쓰는 <strong>SLR(1)</strong>, <strong>LALR(1)</strong>, <strong>Canonical LR(1)</strong>이 전부 이 계열이야. 표현력도 \(\text{LL}(1) \subset \text{SLR}(1) \subset \text{LALR}(1) \subset \text{LR}(1)\) 순으로 넓어지지.”</p>
+      <p>“그럼 끝장난 거잖아!” 가브리엘이 머리를 쥐어뜯으며 탁자에 엎어졌다. “LR 파서가 그렇게 완벽하면 카엘룸의 새 탑을 어떻게 뚫어?! 내 밀수 마차 세 대가 지금 서쪽 창고에서 썩고 있다고!”</p>
+      <p>“완벽? 하!” 철제 7호가 비도덕적인 웃음을 터뜨리며 품에서 낡은 왕실 세법 원본 두루마리를 꺼내 탁자에 쾅 내려놓았다. “LR 파서도 신이 아니야. 모호한 문법은 어떤 LL이나 LR 파서에서도 절대 충돌 없이 통과 못 해. 게다가 카엘룸 놈이 오늘 급하게 탑을 올리느라, LR(1)의 거대한 테이블 크기를 줄이려고 핵심 항목이 같은 상태들을 뭉개 합치는 <strong>LALR(1) 상태 병합</strong>을 날림으로 처리했거든. 그러면 LR 파싱 테이블에 두 가지 치명적인 충돌이 터져—더 읽을지 축약할지 모르는 <strong>시프트-리듀스 충돌(Shift-Reduce Conflict)</strong>과, 어느 규칙으로 축약할지 모르는 <strong>리듀스-리듀스 충돌(Reduce-Reduce Conflict)</strong>! 특히 LALR(1) 상태 병합에선 드물게 리듀스-리듀스 충돌이 새로 튀어나오지!”</p>
+      <p>그날 자정, 구문성 중앙 세금 검문 탑. 거대한 석조 탑 내부에서는 청동 저울추들이 삐걱거리는 소리와 함께 축축한 잉크 냄새가 진동했다. 카엘룸 서기장의 부관인 젊은 인간형 외계인 <strong>오리온 부관</strong>이 책임감 넘치는 눈빛으로 야간 당직을 서고 있었다. 그는 감성적이고 진취적인 성격답게, 낡은 하향식 탑이 무너진 뒤 새로 세운 LR 탑이 귀족의 꼼수와 암시장 위조를 막아 왕국의 공정한 세정을 지켜 줄 것이라 굳게 믿고 있었다.</p>
+      <p>그러나 자정 종이 울리자마자, 탑 입구의 양피지 투입구로 철제 7호가 몰래 밀어 넣은 백 장의 특제 세금 칙령이 쏟아져 들어왔다. 그 칙령들은 교묘하게도 LALR(1) 상태 병합 과정에서 서로 다른 두 규칙의 선행 기호(Lookahead)가 정면으로 겹치도록 설계된 <strong>리듀스-리듀스 충돌 폭탄</strong>이었다.</p>
+      <p>콰르릉—! 탑 중앙의 거대한 구리 저울(파싱 스택)이 시프트도 리듀스도 결정하지 못한 채 미친 듯이 요동쳤다. 톱니바퀴 이음새마다 시커먼 잉크 거품이 토사물처럼 뿜어져 나오며 칙령 집행실 천장을 뒤덮었다. 오리온 부관이 당황해 은빛 눈동자를 크게 뜨며 비상 레버를 당겼지만, 파싱 테이블의 충돌 상태에 빠진 탑은 모든 일반 통행권 검사를 포기하고 <strong>오류 복구 모드(Panic Mode)</strong>로 강제 진입해, 세미콜론 <code>;</code> 같은 동기화 토큰이 나올 때까지 대기열의 인장들을 모조리 건너뛰어 버렸다!</p>
+      <p>그 아수라장의 틈바구니에서, 철제 7호는 가브리엘 공증인의 밀수 마차 세 대를 유유히 통과시킨 데 그치지 않고, 검은 잉크가 비처럼 쏟아지는 탑 상층부 기록실에 잠입해 문법원 핵심 권력자 <strong>모르켈 추기경</strong>의 비밀 서명부가 담긴 철제 상자 하나까지 통째로 챙겨 빠져나왔다.</p>
+      <p>다만 철제 7호가 미처 신경 쓰지 못한 작은 변수 두 가지가 있었다. 탑 바닥에서 시커먼 잉크를 뒤집어쓴 오리온 부관이 찢어진 철제 7호의 칙령 조각을 주워 들며, 단순한 범죄자의 사기가 아니라 <strong>문법원 LALR 파서 설계 자체의 결함</strong>을 진지하게 기록하기 시작했다는 것—그리고 뒷골목의 가브리엘 공증인이 오늘 밤 확보한 암시장 통행권으로 어마어마한 야심을 품기 시작했다는 것이었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제5화 핵심 정리 노트 — 하향식(LL) vs 상향식(LR) 구문 분석 알고리즘</summary>
+        <div class="study-content">
+          <h4>1. 하향식 파싱 (Top-Down Parsing: 재귀 하강 &amp; LL(1))</h4>
+          <ul>
+            <li><strong>원리:</strong> 루트(시작 기호 \(S\))에서 출발해 잎 노드(입력 토큰) 방향으로 <strong>최좌단 유도(Leftmost Derivation)</strong>를 수행하며 파스 트리를 구축.</li>
+            <li><strong>재귀 하강 파서 (Recursive-Descent):</strong> 각 비단말 기호마다 하나의 프로시저(함수)를 작성하는 직관적 방식.</li>
+            <li><strong>LL(1) 조건:</strong> 왼쪽(L)부터 입력을 읽고 최좌단(L) 유도를 하며 다음 토큰 <strong>1개(1)</strong>만 보고 규칙을 결정. 이를 위해 반드시 다음 두 가지를 전처리해야 함:
+              <ul>
+                <li><strong>좌측 재귀 제거:</strong> \(A \to A\alpha \mid \beta\) 는 무한 루프를 유발하므로 \(A \to \beta A',\; A' \to \alpha A' \mid \varepsilon\) 로 변환.</li>
+                <li><strong>좌측 인수분해 (Left Factoring):</strong> \(A \to \alpha\beta_1 \mid \alpha\beta_2\) 처럼 공통 접두사가 겹치면 \(A \to \alpha A',\; A' \to \beta_1 \mid \beta_2\) 로 분리.</li>
+              </ul>
+            </li>
+            <li><strong>FIRST &amp; FOLLOW 집합:</strong> 각 대안의 시작 단말 기호 집합(FIRST)이 서로소여야 하고, \(\varepsilon\)을 유도할 수 있을 때는 뒤따르는 단말 집합(FOLLOW)과도 겹치지 않아야 LL(1) 테이블이 충돌 없이 완성됨.</li>
+          </ul>
+          <h4>2. 상향식 파싱 (Bottom-Up Parsing: Shift-Reduce &amp; LR)</h4>
+          <ul>
+            <li><strong>원리:</strong> 입력 토큰(잎)에서 시작해 루트(\(S\))로 거꾸로 올라가며 <strong>최우단 유도의 역순</strong>으로 트리를 축약.</li>
+            <li><strong>Shift-Reduce 동작:</strong> 입력 토큰을 스택에 푸시(<strong>Shift</strong>)하다가, 스택 최상단에 현재 단계에서 축약해야 할 올바른 우변 부분 문자열인 <strong>핸들(Handle)</strong>이 나타나면 좌변 비단말로 치환(<strong>Reduce</strong>).</li>
+            <li><strong>LR 파서 계층:</strong> \(\text{LL}(1) \subset \text{SLR}(1) \subset \text{LALR}(1) \subset \text{LR}(1)\). LR 파서는 <strong>좌측 재귀를 허용</strong>하며, 훨씬 넓은 문법 클래스를 백트래킹 없이 선형 시간 \(O(n)\)에 분석함.</li>
+            <li><strong>LR 충돌:</strong> 문법이 모호하거나 선행 기호 정보가 부족할 때 <strong>Shift-Reduce 충돌</strong>(더 읽을지 축약할지 모호) 또는 <strong>Reduce-Reduce 충돌</strong>(어느 규칙으로 축약할지 모호)이 발생.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 좌측 재귀 제거와 FIRST 집합 계산기</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 직접 좌측 재귀가 포함된 문법을 LL(1)용 우측 재귀로 변환하고, 간단한 Shift-Reduce 스택 시뮬레이터를 작성해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 문법 <code>E -> E + id | id</code>를 <code>E -> id E'</code>, <code>E' -> + id E' | ε</code>로 변환하는 함수 작성</li>
+              <li>② 입력 <code>['id', '+', 'id']</code>를 스택에 Shift하다가 <code>id</code>→<code>E</code>, <code>E + E</code>→<code>E</code>로 Reduce하는 미니 Shift-Reduce 루프 구현</li>
+              <li>③ 매 스텝마다 <code>(스택 상태, 남은 입력, 동작: Shift/Reduce/Accept)</code>를 로그로 출력</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 최종 스택이 <code>['E']</code>이고 남은 입력이 빈 상태에서 <code>Accept</code>가 출력되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>stack, inp = [], ['id', '+', 'id']
+while True:
+    if stack[-3:] == ['E', '+', 'E']: stack[-3:] = ['E']; print("Reduce E+E->E", stack)
+    elif stack[-1:] == ['id']: stack[-1:] = ['E']; print("Reduce id->E", stack)
+    elif inp: stack.append(inp.pop(0)); print("Shift", stack)
+    else: print("Accept" if stack == ['E'] else "Error"); break</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제5화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.05 하",
+    "stemHtml": "파스 트리의 루트(시작 기호)에서 출발해 잎 노드(입력 토큰) 방향으로 내려가며 최좌단 유도를 추적하는 구문 분석 방식은?",
+    "choices": [
+      "상향식 파싱 (Bottom-Up Parsing)",
+      "동적 링킹 (Dynamic Linking)",
+      "역방향 코드 생성 (Reverse Codegen)",
+      "하향식 파싱 (Top-Down Parsing)"
+    ],
+    "answer": 3,
+    "okMsg": "하향식 파싱(Top-Down Parsing)은 루트에서 잎으로 내려가며 최좌단 유도를 구축합니다!",
+    "explanationHtml": "대표적으로 재귀 하강 파서와 LL(1) 테이블 기반 파서가 하향식 파싱에 해당합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "<code>LL(1)</code> 파서에서 이름의 각 글자가 뜻하는 바를 순서대로 바르게 짝지은 것은?",
+    "choices": [
+      "왼쪽부터 스캔, 최좌단 유도, 선행 토큰 1개 확인",
+      "왼쪽부터 입력 스캔, 최우단 유도 역순, 선행 토큰 1개 확인",
+      "오른쪽부터 입력 스캔, 최좌단 유도, 파싱 스택 크기 1 제한",
+      "왼쪽부터 입력 스캔, 좌측 재귀 1회 허용, 상향식 핸들 축약"
+    ],
+    "answer": 0,
+    "okMsg": "첫 번째 L은 Left-to-right 스캔, 두 번째 L은 Leftmost 유도, (1)은 1개의 Lookahead 토큰을 뜻합니다!",
+    "explanationHtml": "반면 LR(1)의 R은 Rightmost derivation in reverse(최우단 유도의 역순)를 의미합니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "상향식 Shift-Reduce 파서에서, 스택 꼭대기에 생성 규칙의 우변과 일치하는 문자열이 나타나 좌변 비단말로 치환하는 동작을 무엇이라 하는가?",
+    "choices": [
+      "시프트 (Shift)",
+      "언와인드 (Unwind)",
+      "리듀스 (Reduce)",
+      "인라인 (Inline)"
+    ],
+    "answer": 2,
+    "okMsg": "입력 토큰을 스택에 넣는 것이 Shift, 스택 상단의 핸들을 좌변 비단말로 줄이는 것이 Reduce입니다!",
+    "explanationHtml": "Shift와 Reduce를 반복해 스택에 시작 기호만 남고 입력이 끝나면 Accept(성공)로 종료됩니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "상향식 파싱에서 현재 단계에서 생성 규칙의 좌변으로 축약(Reduce)해야 할 올바른 부분 문자열을 부르는 용어는?",
+    "choices": [
+      "렉심 (Lexeme)",
+      "핸들 (Handle)",
+      "클로저 (Closure)",
+      "별칭 (Alias)"
+    ],
+    "answer": 1,
+    "okMsg": "핸들(Handle)은 최우단 유도의 역순을 따라 올바르게 축약할 수 있는 우변 부분 문자열을 뜻합니다!",
+    "explanationHtml": "상향식 파서의 핵심 난제는 스택 안에서 정확히 어떤 부분 문자열이 핸들인지 식별하는 것입니다."
+  },
+  {
+    "source": "EP.05 하",
+    "stemHtml": "하향식 재귀 하강 파서에서 <code>E -&gt; E + T | T</code> 같은 <strong>좌측 재귀(Left Recursion)</strong> 규칙을 그대로 구현하면 발생하는 문제는?",
+    "choices": [
+      "토큰을 소비하지 못한 채 자기 자신을 계속 호출해 무한 루프에 빠진다",
+      "모든 덧셈 연산이 자동으로 곱셈 연산으로 치환되어 잘못된 결과를 출력한다",
+      "어휘 분석기 단계에서 모든 변수 이름이 공백 문자로 지워지는 오류가 발생한다",
+      "스택 메모리를 전혀 사용하지 않고 프로그램이 즉시 정상 종료되어 결과를 잃는다"
+    ],
+    "answer": 0,
+    "okMsg": "좌측 재귀는 입력을 한 글자도 읽지 않은 채 E()가 E()를 반복 호출하므로 무한 재귀(스택 오버플로)가 일어납니다!",
+    "explanationHtml": "따라서 하향식 LL 파서를 쓰려면 반드시 우측 재귀 형태(E -> T E', E' -> + T E' | ε)로 변환해야 합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "하향식 LL(1) 파서를 만들기 위해 <code>A -&gt; αβ1 | αβ2</code>처럼 공통 접두사 <code>α</code>가 겹치는 규칙을 <code>A -&gt; αA', A' -&gt; β1 | β2</code>로 고치는 기법은?",
+    "choices": [
+      "동적 스코프 바인딩 (Dynamic Binding)",
+      "꼬리 재귀 최적화 (Tail Call Optimization)",
+      "부분집합 구성법 (Subset Construction)",
+      "좌측 인수분해 (Left Factoring)"
+    ],
+    "answer": 3,
+    "okMsg": "공통 접두사를 묶어 결정 시점을 뒤로 미루는 기법이 좌측 인수분해(Left Factoring)입니다!",
+    "explanationHtml": "좌측 인수분해를 하면 공통 접두사 α를 먼저 소비한 뒤 다음 토큰 1개로 β1과 β2를 구분할 수 있게 됩니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "<strong>LL(1) 파서</strong>와 <strong>LR(1) 파서</strong>의 특징을 바르게 비교한 것은?",
+    "choices": [
+      "LL(1)은 좌측 재귀 문법을 직접 처리할 수 있지만, LR(1)은 좌측 재귀가 있으면 무한 루프에 빠진다",
+      "LR(1)은 LL(1)보다 넓은 문법을 처리하며, 좌측 재귀도 변환 없이 그대로 다룬다",
+      "LL(1)은 상향식 시프트-리듀스 스택 방식을 쓰고, LR(1)은 하향식 재귀 하강 함수를 호출해 쓴다",
+      "LR(1)은 항상 지수 시간 복잡도가 걸리므로 실무 컴파일러에서는 오직 LL(1)만 단독으로 사용한다"
+    ],
+    "answer": 1,
+    "okMsg": "LR(1)은 상향식 파서로 좌측 재귀를 자연스럽게 처리하며, LL(1)이 다루는 모든 문법을 포함하는 훨씬 강력한 O(n) 파서입니다!",
+    "explanationHtml": "실무에서는 손으로 직접 짤 때 재귀 하강(LL 계열)을, 파서 생성기(Yacc/Bison)를 쓸 때 LALR/LR 계열을 많이 사용합니다."
+  },
+  {
+    "source": "EP.05 중",
+    "stemHtml": "LL(1) 파싱 테이블을 작성할 때 <strong>FOLLOW(A)</strong> 집합이 반드시 필요한 상황은?",
+    "choices": [
+      "비단말 A의 모든 생성 규칙이 단말 기호로만 시작하고 빈 문자열을 만들지 않을 때",
+      "상향식 LR 파서에서 좌측 재귀 규칙을 강제로 우측 재귀 규칙으로 자동 변환할 때",
+      "비단말 A가 빈 문자열(ε)을 유도할 수 있어 생략 여부를 뒤따르는 토큰으로 판단할 때",
+      "어휘 분석기에서 주석과 공백 문자를 모두 제거하고 줄 번호 카운터를 초기화할 때"
+    ],
+    "answer": 2,
+    "okMsg": "A -> ε 규칙을 적용하려면 현재 입력 토큰이 A 바로 뒤에 올 수 있는 기호 집합인 FOLLOW(A)에 속해야 합니다!",
+    "explanationHtml": "FIRST(α)에 ε이 포함될 때 FOLLOW(A)의 원소들에 대해 A -> α 규칙을 파싱 테이블에 채워 넣습니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "상향식 LR 파서 계층인 <strong>SLR(1)</strong>, <strong>LALR(1)</strong>, <strong>Canonical LR(1)</strong>의 관계에 대한 설명으로 가장 정확한 것은?",
+    "choices": [
+      "SLR(1)은 LR(1)보다 상태 개수가 훨씬 많고 표현력이 강력해 모든 모호한 문법까지 충돌 없이 처리한다",
+      "LALR(1) 상태 병합 과정에서는 Reduce-Reduce 충돌은 절대 생기지 않고 Shift-Reduce 충돌만 새로 발생한다",
+      "Canonical LR(1)은 선행 기호 정보를 전혀 쓰지 않기 때문에 LL(1)보다 인식할 수 있는 문법 범위가 좁다",
+      "LALR(1)은 핵심이 같은 LR(1) 상태를 병합해 테이블을 줄이지만, 드물게 Reduce-Reduce 충돌이 생길 수 있다"
+    ],
+    "answer": 3,
+    "okMsg": "LALR(1)은 동일 코어 상태를 합쳐 LR(1)의 거대한 테이블을 SLR 크기로 줄이는 실용적 절충안이며, 병합 시 드물게 Reduce-Reduce 충돌이 생길 수 있습니다!",
+    "explanationHtml": "표현력 순서는 SLR(1) ⊂ LALR(1) ⊂ Canonical LR(1)이며, 상태 병합으로 Shift-Reduce 충돌은 새로 생기지 않지만 Reduce-Reduce 충돌은 생길 수 있습니다."
+  },
+  {
+    "source": "EP.05 상",
+    "stemHtml": "다음 중 구문 분석기와 오류 복구에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 패닉 모드(Panic Mode) 오류 복구는 구문 오류 시 세미콜론(;) 같은 동기화 토큰이 나올 때까지 입력을 건너뛴다.<br>ㄴ. <code>E -&gt; E + T | T</code>에서 좌측 재귀를 제거한 결과는 <code>E -&gt; T E'</code>, <code>E' -&gt; + T E' | ε</code>이다.<br>ㄷ. 모든 모호한 문법은 LR(1) 파서를 사용하면 충돌 없이 결정적으로 파싱할 수 있다.",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 0,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—모호한 문법은 어떤 LL(k)나 LR(k) 파서에서도 반드시 충돌이 발생합니다.",
+    "explanationHtml": "모호한 문법은 본질적으로 LR(k) 문법이 될 수 없으며, 파서 생성기에서는 우선순위/결합성 선언으로 충돌을 해소합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

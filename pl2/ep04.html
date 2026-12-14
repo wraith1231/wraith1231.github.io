@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제4화. 두 갈래 파스 트리와 매달린 Else의 교수대 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="4">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">1막 · 교수대의 문법과 토큰 · EP.04</div>
+      <h1>제4화. 두 갈래 파스 트리와 매달린 Else의 교수대</h1>
+      <p class="ep-sub">Ch.04 · 문맥 자유 문법(CFG) · BNF와 EBNF · 최좌단/최우단 유도 · 파스 트리(Parse Tree) · 문법의 모호성(Ambiguity) · Dangling Else 해결</p>
+    </div>
+
+    <article class="story-card">
+      <p>이그니스가 푸른 재로 흩어진 다음 날 아침, 구문성 동쪽 곡물 시장의 공개 심판대는 기묘할 만큼 조용했다. 밤새 내린 비에 젖은 밀가루 포대와 썩은 양배추 냄새가 시장 바닥에 깔렸고, 천막 틈새로 스며든 잿빛 아침 햇살이 낡은 처형대 나무판을 차갑게 비추었다. 철제 7호는 간밤에 찌그러진 팔꿈치 황동 경첩을 쇠망치로 대충 두드려 편 채, 검은 누더기 망토를 걸치고 군중 맨 앞줄에 서 있었다. 늘 입에 달고 살던 허술한 농담도, 거수투표 소리도 오늘은 없었다. 대신 그의 붉은 렌즈에는 차갑고 전략적인 살기가 서려 있었고, 가슴팍 태엽 심장은 유난히 규칙적이고 무거운 박자로 틱, 틱, 소리를 내며 돌고 있었다.</p>
+      <p>심판대 위에는 반투명한 꿀색 젤리 몸뚱이에 호화로운 비단 망토만 걸친 변신체 슬라임—왕실 재무관 <strong>글루타 경</strong>이 순박하고 침착한 얼굴로 앉아 있었다. 그의 투명한 뱃속에서는 아침에 삼킨 금화 두 닢과 무화과 씨앗이 느릿하게 떠다녔다. 그의 젤리 손 안에는 방금 빵집 주인 한 명을 파산시키려는 징세 판결문이 들려 있었다.</p>
+      <p>“어머나, 빵집 주인님. 너무 슬퍼하지 마세요. 우리 문법원 세법은 아주 순수하고 민주적인 <strong>BNF(Backus-Naur Form)</strong>로 쓰여 있답니다. 모든 백성이 똑같은 생성 규칙 아래 평등하게 심판받는 아름다운 법전이죠.” 글루타 경이 부드럽게 웃으며 붉은 밀랍이 찍힌 양피지를 읽어 내려갔다.</p>
+      <p><code>if (세금을_냈는가) if (귀족인가) 면제한다 else 전_재산을_몰수한다</code></p>
+      <p>빵집 주인이 무릎을 꿇고 밀가루 묻은 손을 비비며 울부짖었다. “나으리! 전 어제 밀가루 세금을 꼬박꼬박 냈습니다! 영수증도 여기 있습니다! 그런데 왜 전 재산을 몰수하십니까?!”</p>
+      <p>“아이고, 직관적으로 봐도 그렇지 않나요?” 글루타 경이 순수한 눈망울을 깜박이며 지배적인 어조로 답했다. 꿀색 젤리 뺨이 말랑하게 출렁였다. “당신은 세금은 냈지만 귀족이 아니잖아요? 그러니까 <code>else</code>가 안쪽의 <code>if (귀족인가)</code>에 붙어서 당신 재산은 몰수되는 거예요. 반대로 아까 세금을 한 푼도 안 낸 남작 나으리는 바깥쪽 <code>if (세금을_냈는가)</code>가 거짓이 되었지만, 어머—우리 서기가 <code>else</code>를 안쪽에 붙여 놓은 덕분에 남작님은 아예 <code>else</code>를 타지 않고 무사히 통과하셨답니다! 규칙대로 했을 뿐인데 억울해하시면 곤란해요.”</p>
+      <p>시장이 술렁였다. 세금을 낸 평민은 재산을 뺏기고, 세금을 안 낸 귀족은 면죄부를 받는 기괴하고 역겨운 코미디였다. 그때 군중 속에서 철제 7호가 무거운 쇳발을 쿵 울리며 단상 위로 성큼성큼 걸어 올라갔다. 옆에서는 잿빛 수도사복의 <strong>세라피온</strong>이 조용히 낡은 칙령 사본을 품에 안고 따라붙었다. 골목 어귀에 숨어 대기하던 <strong>교수마차 4호</strong>가 멀리서 바퀴를 삐걱이며 중얼거렸다. “저 고철 놈, 어제 밤새 쇠망치질하더니 오늘은 말싸움으로 판을 엎을 셈이구먼.”</p>
+      <p>“잠깐만, 말랑말랑한 재무관 나으리.” 철제 7호가 사납고 고압적인 목소리로 글루타 경의 양피지를 낚아챘다. “그 썩어 빠진 칙령이 지금 귀족한테는 면죄부, 평민한테는 몰수로 돌아가는 이유가 뭔지 알아? 자네 문법원이 <strong>모호한 문법(Ambiguous Grammar)</strong>을 일부러 방치해 뒀기 때문이야! 규칙대로 했다고? 웃기지 마, 똑같은 문장으로 트리를 두 개 그려 놓고 입맛대로 골라 쓰는 게 사기지 무슨 법이냐!”</p>
+      <p>경비병들이 창을 겨누며 달려들려는 순간, 심판대 구석에서 검은 가죽 망토를 두른 채 팔짱을 끼고 지켜보던 왕실 감사관 <strong>이솔데 경</strong>의 예리한 눈동자가 번뜩였다. 그녀는 냉담하고 완고한 목소리로 경비병들을 손짓해 제지했다. “멈춰라. 저 태엽 죄수가 무슨 헛소리를 하는지 끝까지 들어 보겠다. 왕실 감사관의 직권이다. 단, 거짓이라면 그 자리에서 목을 베겠다.”</p>
+      <p>철제 7호는 이솔데 경을 향해 짧게 고개를 까딱하고는, 서기 탁자에서 굵은 분필을 집어 심판대 뒤편 검은 칠판에 두 개의 거대한 나무 그림을 순식간에 그려 내려갔다. 분필이 칠판을 긁는 날카로운 소리가 시장 광장에 울려 퍼졌다.</p>
+      <p>“잘 봐라, 이 사기꾼 젤리야. 프로그래밍 언어의 구문은 <strong>문맥 자유 문법(CFG, Context-Free Grammar)</strong>—실무에서는 <strong>BNF</strong> 표기법으로 정의해. 화살표 왼쪽의 비단말 기호(Non-terminal, <code>&lt;stmt&gt;</code>)를 오른쪽의 단말 기호(Terminal, 실제 토큰)와 비단말 기호 조합으로 계속 치환하는 과정을 <strong>유도(Derivation)</strong>라 하고, 매 단계 가장 왼쪽 비단말부터 치환하면 <strong>최좌단 유도</strong>, 가장 오른쪽부터 치환하면 <strong>최우단 유도</strong>지. 그 유도 과정을 계층적 트리로 그린 게 바로 <strong>파스 트리(Parse Tree)</strong>야. 참고로 실제 컴파일러는 괄호나 세미콜론 같은 군더더기까지 다 넣은 파스 트리 대신, 핵심 연산자와 구조만 압축한 <strong>추상 구문 트리(AST)</strong>를 주로 쓰지만, 모호성을 따질 땐 이 파스 트리가 핵심이야.”</p>
+      <p>세라피온이 침착하게 철제 7호의 옆으로 나서며 칠판의 두 트리를 손가락으로 가리켰다. “이솔데 경, 보십시오. 하나의 유효한 입력 문장에 대해 <strong>서로 다른 두 개 이상의 파스 트리</strong>가 그려진다면, 그 문법은 <strong>모호하다(Ambiguous)</strong>고 합니다. 방금 글루타 경이 읽은 세법 조항은 고전적인 <strong>매달린 Else 문제(Dangling Else Problem)</strong>의 완벽한 표본입니다.”</p>
+      <p>칠판 왼쪽 트리에서는 <code>else 전_재산을_몰수한다</code>가 안쪽 <code>if (귀족인가)</code>에 매달려 있었고, 오른쪽 트리에서는 바깥쪽 <code>if (세금을_냈는가)</code>에 매달려 있었다. 문장은 단 한 글자도 다르지 않은데, 어느 트리를 고르느냐에 따라 빵집 주인이 사느냐 남작이 세금을 내느냐가 정반대로 뒤집혔다.</p>
+      <p>“게다가 세금 계산식도 똑같아!” 철제 7호가 글루타 경의 장부 뒷장을 홱 넘겨 찢어 들었다. 거기에는 <code>세액 = 10 + 5 * 2</code>라고 적혀 있었다. “글루타, 네 문법은 <code>&lt;expr&gt; -&gt; &lt;expr&gt; + &lt;expr&gt; | &lt;expr&gt; * &lt;expr&gt; | id</code> 같은 엉터리 모호 문법이잖아! 이따위로 써 놓으면 평민한테 세금 걷을 때는 <code>(10 + 5) * 2 = 30</code>으로 묶는 파스 트리를 쓰고, 귀족한테 걷을 때는 <code>10 + (5 * 2) = 20</code>으로 묶는 파스 트리를 골라 쓰면 그만이지! 참으로 순수하고 민주적인 도둑질이군! 안 그래, 빵집 아저씨?”</p>
+      <p>시장 바닥에서 폭소와 야유가 동시에 터져 나왔다. 썩은 순무 한 개가 날아와 심판대 난간에 철퍽 부딪혔다. 글루타 경의 투명한 꿀색 뺨이 붉게 물들며 젤리 표면이 보글보글 끓어올랐다. 뱃속의 금화가 딸랑거렸다. “어, 어머! 저, 저는 문법원 원로들이 백 년 전부터 물려준 BNF를 순수하게 따랐을 뿐이에요! 그럼 대체 어떻게 고쳐야 모호성이 사라지는데요?”</p>
+      <p>철제 7호가 쇠분필을 뚝 부러뜨리며 칠판에 새 생성 규칙을 갈겨썼다. “두 가지야. 첫째, 산술식의 모호성을 없애려면 <strong>연산자 우선순위(Precedence)</strong>와 <strong>결합성(Associativity)</strong>을 문법 계층에 직접 박아 넣어라!”</p>
+      <p>칠판 위에 깔끔한 비모호 문법이 떠올랐다.<br>
+      <code>&lt;expr&gt; -&gt; &lt;expr&gt; + &lt;term&gt; | &lt;term&gt;</code><br>
+      <code>&lt;term&gt; -&gt; &lt;term&gt; * &lt;factor&gt; | &lt;factor&gt;</code></p>
+      <p>“보여? 곱셈 <code>*</code>을 덧셈 <code>+</code>보다 <strong>파스 트리의 더 깊은 계층(아래쪽 비단말)</strong>에 배치하면 곱셈이 잎 노드에 더 가까워져 무조건 먼저 계산되는 <strong>높은 우선순위</strong>를 갖게 돼! 그리고 <code>&lt;expr&gt; -&gt; &lt;expr&gt; + &lt;term&gt;</code>처럼 자기 자신을 왼쪽에 재귀 호출하는 <strong>좌측 재귀(Left Recursion)</strong>를 쓰면 <code>10 - 3 - 2</code>가 <code>(10 - 3) - 2 = 5</code>로 묶이는 <strong>좌결합성(Left Associativity)</strong>이 강제되지. 반대로 거듭제곱 <code>2 ** 3 ** 2</code>처럼 오른쪽부터 묶어야 하면 <strong>우측 재귀(Right Recursion)</strong>를 쓰면 되고!”</p>
+      <p>“그리고 둘째, 매달린 Else 문제는 어떻게 해결합니까?” 이솔데 경이 냉정하고 예리하게 물었다. 그녀의 눈빛은 이미 단순한 죄수 심문이 아니라, 문법원 자체의 결함을 파헤치는 감사관의 시선으로 바뀌어 있었다.</p>
+      <p>“방법은 세 가지입니다.” 세라피온이 즉시 대답했다. “첫째, 문법 자체를 <code>matched_stmt</code>와 <code>unmatched_stmt</code>로 쪼개 <strong>else는 항상 짝이 없는 가장 가까운 if에만 결합</strong>되도록 비모호 문법으로 다시 쓰는 것. 둘째, C나 Java처럼 문법은 단순하게 두되 파서에 ‘가장 가까운 안쪽 if에 묶어라’는 별도 우선 규칙을 주는 것. 셋째, 가장 깔끔한 현대 언어 방식—Python의 들여쓰기나 Rust·Ruby의 <code>{ ... }</code>, <code>end</code>처럼 <strong>명시적 블록 닫기 구분자</strong>를 강제하는 것입니다.”</p>
+      <p>“거기다 <strong>EBNF(Extended BNF)</strong>까지 쓰면 금상첨화지.” 철제 7호가 덧붙였다. “기존 BNF는 반복을 표현하려고 지저분하게 재귀를 써야 했지만, EBNF는 선택적 요소 <code>[...]</code>, 0회 이상 반복 <code>{...}</code>, 다중 선택 <code>(...)</code> 세 가지 메타 기호를 추가해서 <strong>표현 가능한 언어의 범위(표현력)는 BNF와 똑같이 유지하면서도 가독성을 확 끌어올려</strong> 주거든. 물론 이론상 임의의 CFG가 모호한지 자동으로 판별하는 일반 알고리즘은 존재하지 않지만, 적어도 네 놈 세법처럼 대놓고 트리가 두 개씩 튀어나오는 사기 문법은 당장 뜯어고칠 수 있다고.”</p>
+      <p>이솔데 경은 한참 동안 칠판의 파스 트리 두 개와 글루타 경의 세금 장부를 번갈아 쳐다보았다. 그녀의 완고하고 보수적인 얼굴에 미세한 균열이 스쳤다. “글루타 재무관. 왕실 감사관으로서 선언한다. 방금 빵집 주인의 몰수 판결은 구문 모호성에 의한 무효다. 당장 압수한 밀가루 포대를 돌려주고, 오늘 해 지기 전까지 세법의 BNF 명세서를 감사원에 제출하라.”</p>
+      <p>글루타 경이 굴종적으로 고개를 숙였지만, 꿀색 젤리 속 눈동자는 차갑게 번뜩였다. “알겠습니다, 이솔데 경… 하지만 저 고철 7호는 어제 어휘 분석실을 파괴하고 도주한 사형수 신분입니다. 구문 분석을 좀 안다고 해서 대역죄가 사라지진 않아요.”</p>
+      <p>철제 7호가 씩 웃으며 뒤로 물러섰다. 어젯밤 이그니스를 잃은 뒤로, 그의 움직임에는 예전 같은 허술함이 단 한 치도 남아 있지 않았다. “걱정 마, 젤리 나으리. 난 원래 법 지키러 온 게 아니라 네 장부가 얼마나 썩었는지 왕실 감사관 눈앞에서 구경시켜 주러 온 거니까. 그럼 이만—”</p>
+      <p>그가 연막탄을 바닥에 쾅 내려치자 매캐한 검은 연기가 시장을 뒤덮었다. 이솔데 경이 시간을 3초 멈추려 손가락을 튕겼지만, 철제 7호는 이미 열네 번의 루프 경험으로 그녀의 사거리 밖—골목 어귀에서 바퀴를 굴리고 있던 교수마차 4호 지붕 위로 정확히 뛰어올라 사라진 뒤였다. 마차가 덜컹이며 속도를 높이자, 연기가 걷힌 시장 바닥에는 모호한 세법이 들통나 쩔쩔매는 글루타 경과, 묘한 흥미를 감추지 못한 이솔데 경의 차가운 시선만이 남았다.</p>
+
+      <details class="study-box">
+        <summary>📘 제4화 핵심 정리 노트 — 문맥 자유 문법(CFG), BNF/EBNF, 파스 트리와 모호성</summary>
+        <div class="study-content">
+          <h4>1. BNF와 EBNF, 그리고 유도(Derivation)</h4>
+          <ul>
+            <li><strong>문맥 자유 문법 (CFG, Context-Free Grammar):</strong> 4-튜플 \(G = (V, T, P, S)\) — 비단말 기호(\(V\)), 단말 기호(\(T\)), 생성 규칙(\(P\)), 시작 기호(\(S\)). 프로그래밍 언어의 중첩 구조를 표현하는 표준 형식 체계.</li>
+            <li><strong>BNF (Backus-Naur Form):</strong> CFG를 표기하는 메타언어. <code>&lt;비단말&gt; -&gt; 우변 | 대안</code> 형태로 생성 규칙을 작성.</li>
+            <li><strong>EBNF (Extended BNF):</strong> BNF에 <code>[ ... ]</code>(선택, 0 또는 1회), <code>{ ... }</code>(반복, 0회 이상), <code>( a | b )</code>(그룹 선택)를 추가. <strong>인식 가능한 언어의 범위(표현력)는 BNF와 동일</strong>하며 가독성만 높여 줌.</li>
+            <li><strong>유도와 파스 트리:</strong> 매 단계 가장 왼쪽 비단말 기호를 치환하면 <strong>최좌단 유도(Leftmost Derivation)</strong>, 가장 오른쪽을 치환하면 <strong>최우단 유도(Rightmost Derivation)</strong>. 유도 과정을 계층적 트리로 나타낸 것이 <strong>파스 트리(Parse Tree)</strong>.</li>
+          </ul>
+          <h4>2. 문법의 모호성(Ambiguity)과 해결 방법</h4>
+          <ul>
+            <li><strong>모호한 문법:</strong> 하나의 문장에 대해 <strong>서로 다른 2개 이상의 파스 트리</strong>(또는 2개 이상의 최좌단 유도)가 존재하는 문법. 모호성은 컴파일러가 의미를 일관되게 해석할 수 없게 만듦.</li>
+            <li><strong>연산자 우선순위:</strong> 우선순위가 높은 연산자(예: <code>*</code>)를 파스 트리의 <strong>더 깊은 계층(비단말 분리)</strong>에 배치.</li>
+            <li><strong>연산자 결합성:</strong> <strong>좌측 재귀</strong>(\(E \to E - T\))는 좌결합, <strong>우측 재귀</strong>(\(F \to P \text{ ** } F\))는 우결합을 강제.</li>
+            <li><strong>Dangling Else 문제:</strong> 중첩 <code>if-if-else</code>에서 <code>else</code>가 어느 <code>if</code>에 속하는지 모호한 현상. <code>matched/unmatched</code> 비모호 문법 분리, 가장 가까운 <code>if</code> 결합 규칙, 또는 명시적 블록 닫기(<code>{ }</code>, <code>end</code>)로 해결.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 우선순위와 좌결합성을 지키는 수식 파서</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 비모호 문법(<code>expr -> term (('+'|'-') term)*</code>, <code>term -> factor (('*'|'/') factor)*</code>)을 Python 재귀 함수로 구현해 <code>10 + 5 * 2</code>와 <code>10 - 3 - 2</code>를 정확히 계산해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>parse_expr()</code>, <code>parse_term()</code>, <code>parse_factor()</code> 세 계층으로 우선순위 분리</li>
+              <li>② <code>while</code> 루프로 <code>10 - 3 - 2</code>가 <code>(10 - 3) - 2 = 5</code>(좌결합)로 계산되도록 구현</li>
+              <li>③ 괄호 <code>(10 + 5) * 2 = 30</code> 처리까지 지원</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>10 + 5 * 2 == 20</code>, <code>(10 + 5) * 2 == 30</code>, <code>10 - 3 - 2 == 5</code> 세 테스트가 모두 통과하면 성공!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def parse_expr(toks, i):
+    v, i = parse_term(toks, i)
+    while i < len(toks) and toks[i] in ('+', '-'):
+        op = toks[i]; r, i = parse_term(toks, i + 1)
+        v = v + r if op == '+' else v - r
+    return v, i</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제4화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.04 하",
+    "stemHtml": "프로그래밍 언어의 구문(Syntax)을 형식적으로 정의하기 위해 가장 널리 쓰이는 문맥 자유 문법(CFG) 표기법은?",
+    "choices": [
+      "ASCII 코드표",
+      "BNF (Backus-Naur Form)",
+      "SQL 스키마",
+      "IEEE 754 부동소수점"
+    ],
+    "answer": 1,
+    "okMsg": "BNF(Backus-Naur Form)는 ALGOL 60에서 도입된 이래 문맥 자유 문법을 기술하는 표준 표기법입니다!",
+    "explanationHtml": "BNF는 비단말 기호와 단말 기호의 생성 규칙을 통해 언어의 계층적 구문을 간결하게 정의합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "하나의 유효한 입력 문장에 대해 <strong>서로 다른 두 개 이상의 파스 트리</strong>가 생성될 수 있는 문법을 무엇이라 하는가?",
+    "choices": [
+      "정규 문법 (Regular Grammar)",
+      "직교 문법 (Orthogonal Grammar)",
+      "모호한 문법 (Ambiguous Grammar)",
+      "단말 문법 (Terminal Grammar)"
+    ],
+    "answer": 2,
+    "okMsg": "파스 트리가 둘 이상 만들어지면 의미 해석이 하나로 고정되지 않는 모호한 문법(Ambiguous Grammar)입니다!",
+    "explanationHtml": "모호한 문법은 연산자 우선순위·결합성 계층화나 Dangling Else 규칙 도입으로 비모호하게 수정해야 합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "문법 규칙에서 <code>&lt;expr&gt; -&gt; &lt;expr&gt; - &lt;term&gt; | &lt;term&gt;</code>처럼 좌변의 비단말 기호가 우변의 맨 왼쪽에 다시 나타나는 형태가 강제하는 성질은?",
+    "choices": [
+      "좌결합성 (Left Associativity)",
+      "우결합성 (Right Associativity)",
+      "동적 바인딩 (Dynamic Binding)",
+      "단락 평가 (Short-Circuit Evaluation)"
+    ],
+    "answer": 0,
+    "okMsg": "좌측 재귀(Left Recursion)는 10 - 3 - 2를 (10 - 3) - 2처럼 왼쪽부터 묶는 좌결합성을 강제합니다!",
+    "explanationHtml": "반대로 거듭제곱이나 대입 연산자처럼 오른쪽부터 묶어야 할 때는 우측 재귀(Right Recursion)를 사용합니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "<strong>EBNF(Extended BNF)</strong>와 기존 <strong>BNF</strong>의 관계에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "EBNF는 BNF보다 표현력이 확장되어 문맥 의존 언어까지 폭넓게 정의할 수 있다",
+      "EBNF는 단말 기호를 모두 제거하여 어휘 분석 없이 코드를 바로 실행하게 해 준다",
+      "EBNF는 함수형 언어 전용 표기법이며 명령형 언어의 구문 정의에는 쓸 수 없다",
+      "EBNF는 BNF와 표현력은 같고 선택·반복 표기로 가독성을 높인다"
+    ],
+    "answer": 3,
+    "okMsg": "EBNF는 [ ], { }, ( ) 메타 기호로 가독성과 작성력을 높일 뿐, 표현 가능한 언어의 집합은 BNF(CFG)와 정확히 같습니다!",
+    "explanationHtml": "모든 EBNF 규칙은 기계적으로 동치인 순수 BNF 규칙으로 변환할 수 있습니다."
+  },
+  {
+    "source": "EP.04 하",
+    "stemHtml": "매 유도 단계에서 문장 형태(Sentential Form) 안에 남아 있는 <strong>가장 왼쪽의 비단말 기호</strong>부터 생성 규칙으로 치환하는 방식은?",
+    "choices": [
+      "최우단 유도 (Rightmost Derivation)",
+      "최좌단 유도 (Leftmost Derivation)",
+      "상향식 축약 (Bottom-up Reduction)",
+      "후위 순회 유도 (Postorder Derivation)"
+    ],
+    "answer": 1,
+    "okMsg": "가장 왼쪽 비단말부터 치환하는 것이 최좌단 유도(Leftmost Derivation)이며, 하향식(LL) 파싱과 밀접합니다!",
+    "explanationHtml": "반면 가장 오른쪽 비단말부터 치환하는 최우단 유도의 역순은 상향식(LR) 파싱의 축약 순서와 일치합니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "수식 문법에서 곱셈(<code>*</code>)의 우선순위를 덧셈(<code>+</code>)보다 높게 강제하기 위한 파스 트리 설계 원칙은?",
+    "choices": [
+      "곱셈을 덧셈보다 파스 트리의 더 깊은 계층의 비단말로 분리한다",
+      "덧셈과 곱셈을 모두 동일한 단일 비단말 생성 규칙의 대안으로 나란히 배치한다",
+      "덧셈 규칙에는 우측 재귀를 적용하고 곱셈 규칙에서는 재귀 자체를 완전히 금지한다",
+      "어휘 분석기 단계에서 곱셈 토큰을 덧셈 토큰보다 무조건 앞쪽으로 미리 재배열한다"
+    ],
+    "answer": 0,
+    "okMsg": "파스 트리에서 더 아래쪽(깊은 계층)에 있는 연산자가 먼저 평가되므로 곱셈을 더 깊은 term 비단말에 배치합니다!",
+    "explanationHtml": "계층이 깊을수록 잎 노드에 가까워져 먼저 부분 트리로 묶이고, 결과적으로 높은 우선순위를 갖게 됩니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "<code>if (a) if (b) s1 else s2</code>에서 발생하는 <strong>매달린 Else(Dangling Else)</strong> 문제를 근본적으로 없애는 언어 설계 방식이 <strong>아닌</strong> 것은?",
+    "choices": [
+      "문법을 matched와 unmatched 문장으로 분리해 가장 가까운 if에만 else를 허용한다",
+      "if 문마다 반드시 닫는 키워드(end)나 중괄호 블록을 쓰도록 구문을 명시적으로 강제한다",
+      "파서 수준에서 else는 아직 짝이 없는 가장 안쪽 if에 결합한다는 우선 규칙을 둔다",
+      "else 절이 있는 모든 조건문에서 중첩 if를 어휘 오류로 처리한다"
+    ],
+    "answer": 3,
+    "okMsg": "어휘 분석기는 중첩 구조를 판별할 수 없으며, 중첩 if를 전면 금지하는 것은 실용적 해결책이 아닙니다!",
+    "explanationHtml": "비모호 문법 재작성, 최근접 if 결합 규칙, 명시적 블록 종료 기호(Ruby의 end, Python의 들여쓰기 등)가 표준 해법입니다."
+  },
+  {
+    "source": "EP.04 중",
+    "stemHtml": "파스 트리(Parse Tree)와 <strong>추상 구문 트리(AST, Abstract Syntax Tree)</strong>의 차이를 바르게 설명한 것은?",
+    "choices": [
+      "AST는 어휘 분석 이전에 만들어지고, 파스 트리는 기계어 코드 생성 직후에 만들어진다",
+      "파스 트리는 모호한 문법에서만 생성되고, AST는 정규 문법에서만 생성되는 트리 구조다",
+      "파스 트리는 모든 비단말과 괄호·세미콜론을 담고, AST는 핵심 의미 구조만 남긴다",
+      "AST는 연산자 우선순위 정보를 모두 삭제하므로 수식의 계산 순서를 전혀 알 수 없게 된다"
+    ],
+    "answer": 2,
+    "okMsg": "파스 트리(구체 구문 트리)는 괄호·구분자 등 구문 세부를 모두 담고, AST는 불필요한 구문 기호를 걷어낸 압축 의미 트리입니다!",
+    "explanationHtml": "실제 컴파일러는 구문 분석 과정에서 파스 트리를 직접 유지하기보다 핵심 연산자와 피연산자 구조만 담은 AST를 구축합니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "주어진 문법 <code>S -&gt; a S b | a S | c</code>가 <strong>모호한 문법</strong>임을 증명하는 반례 문자열로 적절한 것은?",
+    "choices": [
+      "c",
+      "a a c b",
+      "a c",
+      "a c b"
+    ],
+    "answer": 1,
+    "okMsg": "aacb는 (1) S→aSb→aaSb→aacb 와 (2) S→aS→aaSb→aacb 의 두 가지 서로 다른 최좌단 유도(파스 트리)가 존재합니다!",
+    "explanationHtml": "c, ac, acb는 각각 유일한 유도만 존재하지만, aacb는 바깥쪽 a와 b를 먼저 묶는 트리와 안쪽 a와 b를 먼저 묶는 트리 두 개가 생깁니다."
+  },
+  {
+    "source": "EP.04 상",
+    "stemHtml": "다음 중 문맥 자유 문법(CFG)과 모호성에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 어떤 모호한 문법은 동치인 비모호 문법으로 재작성할 수 있다.<br>ㄴ. 모든 문맥 자유 언어에는 반드시 동치인 비모호 문법이 하나 이상 존재한다.<br>ㄷ. 임의의 CFG가 모호한지 여부를 자동으로 판별하는 일반 알고리즘은 존재하지 않는다(결정 불가능).",
+    "choices": [
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 2,
+    "okMsg": "ㄱ과 ㄷ이 옳습니다! ㄴ은 본질적 모호 언어(Inherently Ambiguous Language)가 존재하므로 거짓입니다.",
+    "explanationHtml": "계산이론에서 CFG의 모호성 판별 문제는 결정 불가능(Undecidable)하며, 어떤 CFG로 써도 모호할 수밖에 없는 본질적 모호 언어도 존재합니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제16화. 몰수당한 공증소와 다섯 가지 인자 전달 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="16">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">3막 · 식, 제어, 호출 스택의 역전 · EP.16</div>
+      <h1>제16화. 몰수당한 공증소와 다섯 가지 인자 전달</h1>
+      <p class="ep-sub">Ch.16 · 매개변수 의미론 모델(In·Out·In-Out) · 값 전달(Pass-by-Value) · 결과/값-결과 전달(Pass-by-Value-Result) · 참조 전달(Pass-by-Reference) · 이름 전달(Pass-by-Name &amp; Thunk)</p>
+    </div>
+
+    <article class="story-card">
+      <p>이튿날 새벽, 차가운 안개가 깔린 구문성 뒷골목 공증소 앞은 붉은 왕실 봉인 띠와 엎질러진 밀랍 조각, 그리고 부서진 참나무 문짝 파편으로 아수라장이 되어 있었다. <strong>이솔데 경</strong>이 이끄는 왕실 감사대가 밤새 철갑 군화를 울리며 들이닥쳐, <strong>가브리엘 공증인</strong>이 1막에서 막대한 돈을 들여 따낸 암시장 칙령 독점권과 지하 금고 속 전 재산을 동전 한 닢 남기지 않고 <strong>전부 몰수</strong>해 버린 것이다.</p>
+      <p>젖은 돌바닥에 주저앉은 가브리엘 공증인이 금테 안경알이 산산조각 난 채 격정적으로 울부짖었다. 그의 턱수염이 눈물과 콧물로 엉망이 되어 있었다. “내 돈! 내 황금 인장! 평생 모은 칙령 담보가 전부 날아갔어! 철제 7호, 이 피도 눈물도 없는 배은망덕한 고철 놈아! 어제 이솔데 경이 내민 압수 영장에 네 놈이 조작해 슬쩍 끼워 넣은 내 비밀 장부가 떡하니 붙어 있었어! 날 미끼로 던져 주고 혼자 살아남겠다 이거냐?!”</p>
+      <p>골목 어귀 처마 밑에 기대 서 있던 <strong>철제 7호</strong>는 쇠팔짱을 낀 채 차갑게 코웃음을 쳤다. 비에 젖은 강철 어깨에서 녹물이 한 방울 흘러내렸다. “진정해, 가브리엘. 네가 1막에서 너무 티 나게 암시장 금화를 긁어모았으니 어차피 이솔데 감사에 걸릴 팔자였어. 내 탓하지 마.”</p>
+      <p>“당신은 정말 구제 불능이군요, 철제 7호.” 옆에 서 있던 <strong>세라피온</strong>이 주먹을 떨며 분노를 억누른 채 냉소적으로 쏘아붙였다. “가브리엘 씨가 우리에게 은신처와 정보를 제공해 주었는데, 고작 글루타 경을 꺾으려고 중립 상인의 전 재산을 제물로 바쳤습니까? 당신이 지금 하는 짓은 모르켈이나 비스코스와 손톱만큼도 다를 게 없습니다.”</p>
+      <p>철제 7호의 붉은 렌즈가 싸늘하게 번뜩였다. “도덕 설교는 교수대 위에서나 해, 세라피온. 가브리엘의 압수된 금화가 오늘 정오에 문법원 재무 이관실로 넘어가거든. <strong>매개변수 전달(Parameter Passing)</strong> 기법 다섯 가지만 교묘하게 꼬아 놓으면, 이솔데 경이 압수한 금화 상자가 문법원 금고가 아니라 우리 교수마차로 복사돼 돌아오게 만들 수 있어. 자, 가브리엘 재산 되찾기 작전—물론 작전 수수료 절반은 내 몫—찬성하는 놈 손 들어!”</p>
+      <p>가브리엘이 깨진 안경을 벗어 던지고 눈물을 닦으며 신경질적으로 벌떡 일어났다. “절반은 강도짓이나 다름없지만… 빈털터리로 굶어 죽는 것보다는 낫지! 대체 무슨 수로 문법원 이관 칙령을 바꾼다는 거야?!”</p>
+      <p>철제 7호가 품에서 흰 분필을 꺼내 젖은 골목 담벼락에 거대한 함수 호출문 <code>transfer(vault, vault)</code>를 쓱쓱 적었다. “들어 봐. 프로그래밍 언어에서 호출자의 실제 매개변수(인자)를 피호출자의 형식 매개변수로 넘기는 의미론적 모델은 세 가지—입력 전용(<strong>In Mode</strong>), 출력 전용(<strong>Out Mode</strong>), 입출력 겸용(<strong>In-Out Mode</strong>)—이고, 이걸 실제로 구현하는 대표 기법이 다섯 가지야.”</p>
+      <p>세라피온이 깊은 한숨을 쉬면서도 침착하게 다섯 기법의 첫 번째를 정리해 주었다. “첫째, <strong>값에 의한 전달(Pass-by-Value)</strong>—In 모드 구현입니다. 호출 시 인자의 <strong>값을 복사</strong>해 넘기므로 함수 안에서 매개변수를 아무리 뜯어고쳐도 호출자의 원본은 안전하고 매개변수 간 별칭 충돌도 없죠. 대신 거대한 배열이나 구조체를 통째로 복사하면 시간과 메모리 비용이 큽니다. C, Java, Python의 기본 전달 방식이죠. 단, Java와 Python에서 객체나 리스트를 넘길 때는 객체 자체가 아니라 <strong>객체를 가리키는 참조값(주소)을 값으로 복사</strong>해 넘기는 Call-by-Sharing 방식이라, 함수 안에서 객체 내부 필드를 고치면 원본에 반영되지만 매개변수 자체에 새 객체를 재대입해도 호출자 원본은 바뀌지 않습니다.”</p>
+      <p>“둘째, <strong>결과에 의한 전달(Pass-by-Result)</strong>—Out 모드 구현이야.” 철제 7호가 분필로 담벼락을 톡톡 두드리며 말을 이었다. “함수에 들어갈 땐 값을 안 넘기고, 함수가 끝날 때 형식 매개변수의 최종 값을 호출자 변수에 복사해 돌려주지. 여기엔 치명적 함정이 두 개나 있어—첫째, <code>sub(x, x)</code>처럼 같은 변수를 두 번 넘기면 종료 시 어느 매개변수를 먼저 복사하느냐에 따라 <code>x</code>의 최종값이 달라지는 <strong>복사 순서 충돌</strong>! 둘째, <code>sub(list[i], i)</code>를 호출했을 때 <code>list[i]</code>의 주소를 <strong>함수 진입 시점의 <code>i</code></strong>로 고정할지, <strong>종료 시점의 바뀐 <code>i</code></strong>로 계산할지가 구현마다 달라져 끔찍한 버그가 터지지!”</p>
+      <p>“셋째는 <strong>값-결과에 의한 전달(Pass-by-Value-Result / Copy-In Copy-Out)</strong>입니다.” 세라피온이 담벼락 수식을 짚었다. “In-Out 모드의 복사 기반 구현으로, 진입 시 값을 복사해 들어가고(Copy-In) 종료 시 변경된 값을 다시 원본에 복사해 돌려줍니다(Copy-Out). 별칭이나 전역 변수 충돌이 없는 평범한 상황에서는 참조 전달과 완전히 같은 결과를 내지만, 실행 도중에는 복사본만 만지므로 별칭이 생기면 참조 전달과 결과가 갈라집니다.”</p>
+      <p>“넷째가 바로 문법원 이관실이 애용하는 <strong>참조에 의한 전달(Pass-by-Reference)</strong>이야!” 철제 7호가 호전적으로 웃었다. “값을 복사하는 대신 <strong>원본 변수의 메모리 주소(접근 경로)를 그대로 넘기는 In-Out 구현</strong>이지! 거대한 금고 데이터를 복사할 필요가 없어 빠르고 공간도 아끼지만—함수 안에서 값을 바꾸면 원본이 즉시 훼손되고, C++의 <code>int&amp;</code>나 C#의 <code>ref</code>처럼 <strong>두 매개변수가 같은 주소를 가리키는 별칭(Aliasing)</strong>이 생기면 예측 불가의 참사가 터져! 물론 C++의 <strong><code>const T&amp;</code>(상수 참조)</strong>나 Rust의 불변 빌림 <code>&amp;T</code>처럼 주소만 넘겨 복사 비용을 없애면서 수정까지 막는 절충안도 있지만, 문법원 구식 칙령엔 그런 안전장치가 없거든!”</p>
+      <p>철제 7호가 담벼락에 구체적인 반례를 큼직하게 적었다.<br>
+      <code>void f(int a, int b) { a = a + 10; b = b + 20; }</code><br>
+      <code>x = 1; f(x, x);</code></p>
+      <p>“봐! <code>x = 1</code>을 두 인자에 동시에 넘길 때, <strong>값 전달</strong>이면 원본은 그대로 <code>1</code>이야. 하지만 <strong>참조 전달</strong>이면 <code>a</code>와 <code>b</code>가 둘 다 같은 <code>x</code>를 가리키는 별칭이 되니까 <code>a = 1 + 10 = 11</code>이 즉시 <code>x</code>에 반영되고, 이어서 <code>b = 11 + 20 = 31</code>이 돼서 최종 <code>x = 31</code>이 나와! 반면 <strong>값-결과 전달</strong>이면 진입할 때 <code>a = 1, b = 1</code>로 각자 복사본을 들고 들어가니까 <code>a = 11</code>, <code>b = 21</code>을 따로 계산한 뒤 종료 시 복사 순서에 따라 최종 <code>x</code>가 <code>11</code>이나 <code>21</code>이 되어 버려! 똑같은 코드인데 전달 방식에 따라 결과가 천지 차이인 거야!”</p>
+      <p>가브리엘이 눈을 휘둥그레 떴다. “그럼 마지막 다섯째 기법은 대체 뭐야?!”</p>
+      <p>“가장 악명 높고 기괴한 녀석—<strong>이름에 의한 전달(Pass-by-Name)</strong>이지!” 철제 7호가 쇠턱을 달그락거리며 낄낄거렸다. “ALGOL 60에서 쓰인 방식인데, 인자의 값이나 주소를 넘기는 게 아니라 <strong>실제 매개변수 표현식 텍스트 자체를 함수 본문에 그대로 치환</strong>해 버려! 형식 매개변수가 본문에서 한 번도 안 쓰이면 아예 평가조차 안 되고, 쓰일 때마다 매번 인자 식을 다시 계산하는 작은 무명 함수—<strong>성크(Thunk)</strong>—로 구현하지. 훗날 Haskell의 지연 평가로 이어진 개념이야. 예컨대 <code>swap(x, y) { t = x; x = y; y = t; }</code>에 <code>i = 1; a = [0, 5, 9]; swap(i, a[i]);</code>를 이름 전달로 돌리면, 첫 줄 <code>t = i</code>(1) 후 둘째 줄 <code>i = a[i]</code>에서 <code>i</code>가 <code>5</code>로 바뀌어 버리고, 셋째 줄 <code>a[i] = t</code>가 원래의 <code>a[1]</code>이 아니라 엉뚱한 <code>a[5]</code>에 대입되는 그로테스크한 참사가 터져! 이걸 역으로 이용해 수열 합을 구하는 기교가 유명한 <strong>젠슨의 장치(Jensen’s Device)</strong>고.”</p>
+      <p>그날 정오, 왕실 재무 이관실. 철제 7호는 문법원 이관 칙령의 <code>transfer(src, dst)</code> 호출부에 가브리엘의 압수 금고와 비스코스 대판관의 비자금 금고를 <strong>별칭(Aliasing)</strong>으로 교묘히 엮어 넣고, 전달 모드를 <strong>참조 전달</strong>에서 <strong>이름 전달(Thunk)</strong>로 살짝 바꿔치기했다. 이관 집행관이 붉은 밀랍 인장을 쾅 찍자마자, <code>swap(idx, vault[idx])</code>가 폭주하며 비스코스의 비자금 상자 절반이 엉뚱하게도 골목 어귀의 교수마차 4호 짐칸으로 와르르 쏟아져 전송되어 버렸다!</p>
+      <p>물론 가브리엘 공증인의 압수된 독점권과 원래 전 재산은 이솔데 경의 왕실 봉인 때문에 끝내 되찾지 못했고, 가브리엘은 결국 구문성 암시장의 제왕 자리에서 완전히 몰락해 빈털터리가 되었다. 철제 7호는 마차 짐칸에 떨어진 비스코스의 금화 자루를 쇠손으로 흔들며 만족스럽게 웃었지만, 가브리엘의 원망 어린 눈빛과 세라피온의 얼음장 같은 침묵은 그 어느 때보다 무겁게 내려앉았다.</p>
+
+      <details class="study-box">
+        <summary>📘 제16화 핵심 정리 노트 — 매개변수 전달 5대 기법과 별칭 함정</summary>
+        <div class="study-content">
+          <h4>1. 매개변수 전달의 3가지 의미론 모델과 5대 구현 기법</h4>
+          <ul>
+            <li><strong>① 값에 의한 전달 (Pass-by-Value, In Mode):</strong> 실제 매개변수의 값을 형식 매개변수에 복사. 원본 보호에 안전하지만 대용량 데이터 복사 시 시간·공간 비용 증가. (C, Java, Python 기본 — 단, Java/Python의 객체는 ‘참조값 자체를 값으로 복사’하므로 객체 내부 필드 변경은 원본에 반영됨!).</li>
+            <li><strong>② 결과에 의한 전달 (Pass-by-Result, Out Mode):</strong> 진입 시 값 전달 없음, 종료 시 형식 매개변수 값을 실제 매개변수로 복사. <code>sub(x, x)</code> 같은 동일 인자 중복 시 복사 순서에 따라 결과가 달라지는 충돌 위험.</li>
+            <li><strong>③ 값-결과 전달 (Pass-by-Value-Result / Copy-In Copy-Out, In-Out Mode):</strong> 진입 시 값 복사(In), 종료 시 결과 복사(Out). 함수 실행 중에는 복사본을 조작하므로 별칭 문제가 참조 전달과 다르게 나타남.</li>
+            <li><strong>④ 참조에 의한 전달 (Pass-by-Reference, In-Out Mode):</strong> 메모리 주소(접근 경로)를 직접 전달 (C++ <code>&amp;</code>, C# <code>ref</code>). 복사 비용이 없어 빠르지만, 호출자 원본 변조 및 <strong>별칭(Aliasing)</strong>으로 인한 예측 불가 부작용 위험.</li>
+            <li><strong>⑤ 이름에 의한 전달 (Pass-by-Name, In-Out Mode, ALGOL 60):</strong> 실제 매개변수 표현식 자체를 함수 본문에 텍스트 치환하듯 전달. 형식 매개변수가 참조될 때마다 인자 식을 매번 재평가하는 <strong>성크(Thunk)</strong> 함수로 구현. 느리고 <code>swap(i, a[i])</code>에서 오작동하지만, 지연 평가(Lazy Evaluation)의 원형이 됨.</li>
+          </ul>
+          <h4>2. 핵심 비교 예제: <code>x = 1; f(x, x)</code> where <code>f(a, b) { a += 10; b += 20; }</code></h4>
+          <ul>
+            <li><strong>Pass-by-Value:</strong> <code>x = 1</code> (원본 불변).</li>
+            <li><strong>Pass-by-Reference:</strong> <code>a</code>와 <code>b</code>가 모두 <code>x</code>의 별칭 → <code>x = 1 + 10 = 11</code> → <code>x = 11 + 20 = 31</code>.</li>
+            <li><strong>Pass-by-Value-Result:</strong> 진입 시 <code>a = 1, b = 1</code> → 본문 후 <code>a = 11, b = 21</code> → 종료 시 복사 순서에 따라 <code>x = 21</code>(왼→오) 또는 <code>x = 11</code>(오→왼).</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — Pass-by-Name(Thunk) vs Pass-by-Value 동작 시뮬레이터</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python의 무명 함수 <code>lambda</code>를 성크(Thunk)로 활용해 이름에 의한 전달(Pass-by-Name)과 젠슨의 장치(Jensen's Device) 합산 함수를 직접 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>jensen_sum(n, set_i, expr_thunk)</code> 함수를 작성해 루프에서 <code>i</code>를 <code>1..n</code>으로 바꾸며 매번 <code>expr_thunk()</code>를 재평가해 합산</li>
+              <li>② 같은 <code>jensen_sum</code>에 <code>lambda: i * i</code>를 넘겨 제곱합 \(\sum_{i=1}^{5} i^2 = 55\) 계산</li>
+              <li>③ <code>swap_by_name(i, a[i])</code>에서 왜 <code>i</code>가 바뀐 뒤 <code>a[i]</code>의 인덱스가 어긋나는지 주석으로 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>jensen_sum</code>이 \(\sum_{i=1}^{5} i^2 = 55\)를 정확히 반환하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>i = 0
+def set_i(v): global i; i = v
+def jensen_sum(n, setter, thunk):
+    total = 0
+    for k in range(1, n + 1):
+        setter(k); total += thunk()
+    return total
+print(jensen_sum(5, set_i, lambda: i * i))  # 55</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제16화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.16 하",
+    "stemHtml": "함수 호출 시 실제 매개변수의 <strong>값을 복사해 전달</strong>하므로 함수 내부에서 매개변수를 수정해도 호출자의 원본 변수에는 영향을 주지 않는 전달 기법은?",
+    "choices": [
+      "참조에 의한 전달 (Pass-by-Reference)",
+      "값에 의한 전달 (Pass-by-Value)",
+      "이름에 의한 전달 (Pass-by-Name)",
+      "결과에 의한 전달 (Pass-by-Result)"
+    ],
+    "answer": 1,
+    "okMsg": "값에 의한 전달(Pass-by-Value)은 복사본을 넘기는 In 모드 구현으로, 원본 변수를 안전하게 보호합니다!",
+    "explanationHtml": "단, 큰 구조체나 배열을 값으로 복사할 때는 메모리 공간과 복사 시간 오버헤드가 커질 수 있습니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "값을 복사하는 대신 <strong>실제 매개변수의 메모리 주소(접근 경로)를 넘겨</strong> 복사 비용을 없애지만, 별칭(Aliasing)과 원본 훼손 위험이 따르는 기법은?",
+    "choices": [
+      "값에 의한 전달",
+      "결과에 의한 전달",
+      "값-결과 전달",
+      "참조에 의한 전달"
+    ],
+    "answer": 3,
+    "okMsg": "참조에 의한 전달(Pass-by-Reference)은 주소를 넘겨 효율적이지만, 별칭 충돌과 의도치 않은 원본 수정 위험이 있습니다!",
+    "explanationHtml": "C++의 참조자(&)나 C#의 ref 키워드가 대표적인 참조 전달 메커니즘입니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "ALGOL 60에서 사용된 <strong>이름에 의한 전달(Pass-by-Name)</strong>을 런타임에 구현하기 위해, 매개변수가 참조될 때마다 인자 표현식을 재평가하는 작은 무명 함수를 무엇이라 하는가?",
+    "choices": [
+      "묘비 (Tombstone)",
+      "핸들 (Handle)",
+      "성크 (Thunk)",
+      "렉심 (Lexeme)"
+    ],
+    "answer": 2,
+    "okMsg": "이름 전달에서 실제 매개변수 표현식을 지연 평가하기 위해 컴파일러가 생성하는 매개변수 없는 작은 함수를 성크(Thunk)라 합니다!",
+    "explanationHtml": "이 Thunk 개념은 훗날 Haskell 같은 순수 함수형 언어의 지연 평가(Lazy Evaluation) 구현으로 발전했습니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "다음 코드에서 <code>x = 1;</code>일 때 <code>f(x, x)</code>를 <strong>참조에 의한 전달(Pass-by-Reference)</strong>로 호출한 직후 <code>x</code>의 값은?<br><code>void f(int a, int b) { a = a + 10; b = b + 20; }</code>",
+    "choices": [
+      "31",
+      "1",
+      "11",
+      "21"
+    ],
+    "answer": 0,
+    "okMsg": "a와 b가 모두 x를 가리키는 별칭이므로 a = 1 + 10 = 11이 즉시 x에 반영되고, b = 11 + 20 = 31이 되어 x는 31입니다!",
+    "explanationHtml": "만약 값-결과 전달이었다면 진입 시 a=1, b=1로 복사되므로 종료 시 복사 순서에 따라 11 또는 21이 됩니다."
+  },
+  {
+    "source": "EP.16 하",
+    "stemHtml": "진입 시 실제 매개변수의 값을 형식 매개변수로 복사(Copy-In)하고, 함수가 종료될 때 최종 값을 다시 실제 매개변수로 복사해 돌려주는(Copy-Out) 기법은?",
+    "choices": [
+      "값에 의한 전달",
+      "값-결과 전달 (Pass-by-Value-Result)",
+      "결과에 의한 전달",
+      "이름에 의한 전달"
+    ],
+    "answer": 1,
+    "okMsg": "Copy-In Copy-Out이라고도 불리는 값-결과 전달(Pass-by-Value-Result)은 In-Out 모드의 복사 기반 구현입니다!",
+    "explanationHtml": "실행 도중에는 복사본에 접근하므로 참조 전달보다 별칭의 즉각적 간섭이 적지만, 복사 비용과 종료 시 복사 순서 의존성 문제가 있습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "Java나 Python에서 객체(또는 리스트)를 함수 인자로 넘겼을 때, <strong>함수 안에서 객체 내부 필드를 바꾸면 원본이 바뀌지만 매개변수 자체에 새 객체를 재대입해도 원본은 안 바뀌는</strong> 이유는?",
+    "choices": [
+      "Java와 Python은 컴파일 시점에 모든 객체 매개변수를 ALGOL 60 스타일의 이름 전달(Thunk)로 변환하기 때문이다",
+      "객체의 필드는 정적 전역 영역에 고정 저장되고, 매개변수 이름 자체는 항상 읽기 전용 상수로 취급되기 때문이다",
+      "함수 진입 시 객체 전체를 깊은 복사(Deep Copy)한 뒤 함수 종료 시 결과에 의한 전달로 다시 덮어쓰기 때문이다",
+      "객체의 참조값(주소) 자체를 값으로 복사해 넘기는 Call-by-Sharing 방식이기 때문이다"
+    ],
+    "answer": 3,
+    "okMsg": "객체를 가리키는 참조(포인터 값) 자체를 '값으로 복사'해 넘기므로, 내부 필드 변경은 공유되지만 지역 참조 변수 재대입은 호출자에 영향이 없습니다!",
+    "explanationHtml": "많은 개발자가 이를 참조 전달(Pass-by-Reference)과 혼동하지만, 엄밀히는 값에 의한 참조 전달(Call-by-Sharing)입니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<strong>이름에 의한 전달(Pass-by-Name)</strong>으로 <code>swap(x, y) { t = x; x = y; y = t; }</code>를 구현한 뒤, <code>i = 1; a = [0, 5, 9]; swap(i, a[i]);</code>를 호출했을 때 문제가 생기는 이유는?",
+    "choices": [
+      "둘째 줄 i = a[i]에서 i가 5로 바뀌어, 셋째 줄 a[i] = t가 원래 a[1]이 아닌 a[5]에 대입되기 때문이다",
+      "이름 전달에서는 배열 원소 식인 a[i]를 실제 매개변수로 넘기는 것 자체가 문법 규칙상 구문 오류로 금지되기 때문이다",
+      "임시 변수 t의 자료형이 실행 시점에 동적으로 추론되지 못해 첫 줄 대입문 t = x에서 즉시 타입 오류가 나기 때문이다",
+      "swap 함수가 진입 시점에 i와 a[1]의 값을 미리 복사해 두므로 호출이 끝나도 원본 배열의 값이 전혀 바뀌지 않기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "이름 전달은 본문의 y 자리에 a[i] 식을 그대로 치환하므로, 중간에 i가 변하면 a[i]가 가리키는 위치도 함께 변해 버립니다!",
+    "explanationHtml": "실제로 이름에 의한 전달만으로는 모든 경우에 올바르게 동작하는 범용 swap 함수를 작성할 수 없다는 것이 증명되어 있습니다."
+  },
+  {
+    "source": "EP.16 중",
+    "stemHtml": "<strong>결과에 의한 전달(Pass-by-Result)</strong>에서 <code>sub(list[i], i)</code>를 호출했을 때, 구현에 따라 결과가 달라질 수 있는 핵심 쟁점은?",
+    "choices": [
+      "결과에 의한 전달은 진입 시 값을 먼저 복사하므로 함수 본문에서 list[i]의 초기값을 읽을 수 없다는 점이다",
+      "정수형 변수 i는 Out 모드로 전달할 수 없으며 오직 부동소수점 배열 원소만 결과 전달이 가능하다는 점이다",
+      "list[i]의 주소를 진입 시점의 i로 계산할지, 종료 시점의 바뀐 i로 계산할지가 구현마다 다를 수 있다",
+      "함수 종료 시 스택 프레임이 먼저 삭제되어 반환 주소를 잃어버리는 스택 오버플로가 무조건 발생한다는 점이다"
+    ],
+    "answer": 2,
+    "okMsg": "진입 시점의 주소로 고정할지 종료 시점의 주소로 재계산할지, 그리고 여러 Out 매개변수의 복사 순서가 미지정이면 구현 의존적 버그가 생깁니다!",
+    "explanationHtml": "이 때문에 현대 언어들은 Pass-by-Result 대신 다중 반환값(튜플 반환)이나 명시적 참조/포인터를 선호합니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "C++에서 대용량 객체를 함수에 넘길 때 <strong>성능(복사 방지)</strong>과 <strong>안전성(원본 수정 방지)</strong>을 동시에 얻기 위해 가장 널리 쓰는 매개변수 전달 관용구는?",
+    "choices": [
+      "일반 값 전달 (T)",
+      "일반 가변 참조 전달 (T&)",
+      "이름에 의한 전달 (Thunk)",
+      "const 참조 전달 (const T&)"
+    ],
+    "answer": 3,
+    "okMsg": "const T&는 주소만 넘겨 복사 비용을 없애면서(참조 전달의 장점), 컴파일러가 내부 수정을 차단(값 전달의 안전성)하는 최고의 절충안입니다!",
+    "explanationHtml": "Rust의 불변 빌림(&T) 역시 같은 철학(복사 없이 안전하게 읽기 전용 참조)을 언어 핵심에 녹여 낸 것입니다."
+  },
+  {
+    "source": "EP.16 상",
+    "stemHtml": "다음 중 매개변수 전달 기법에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 참조 전달과 값-결과 전달은 별칭(Aliasing)이나 전역 변수 충돌이 전혀 없는 일반적인 상황에서는 동일한 결과를 낸다.<br>ㄴ. 이름에 의한 전달(Pass-by-Name)은 인자가 함수 본문에서 한 번도 사용되지 않으면 아예 평가되지 않는다.<br>ㄷ. 값에 의한 전달(Pass-by-Value)에서는 두 형식 매개변수가 서로 같은 호출자 변수의 별칭이 되어 충돌하는 문제가 빈번히 발생한다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—값 전달은 각자 독립된 복사본을 가지므로 매개변수 간 별칭 충돌이 발생하지 않습니다.",
+    "explanationHtml": "별칭이 없으면 참조 전달과 값-결과 전달은 같은 결과를 내며(ㄱ), 이름 전달은 필요할 때만 Thunk를 평가합니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제25화. 동시성의 성채와 교착된 두 쇠사슬 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="25">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 동시성의 성채와 JIT의 해방 · EP.25</div>
+      <h1>제25화. 동시성의 성채와 교착된 두 쇠사슬</h1>
+      <p class="ep-sub">Ch.25 · 동시성(Concurrency) vs 병렬성(Parallelism) · 프로세스 vs 스레드 · 임계 구역과 경쟁 조건(Race Condition) · 뮤텍스(Mutex)와 교착 상태(Deadlock) 4대 조건</p>
+    </div>
+
+    <article class="story-card">
+      <p>구문성 최상층, 잿빛 먹구름을 뚫고 칼날처럼 솟아오른 왕립 문법원 본청의 최종 관문은 거대한 청동 톱니바퀴 열여섯 개가 굉음을 내며 동시에 맞물려 돌아가는 <strong>‘동시성의 성채(Citadel of Concurrency)’</strong>였다. 석조 성벽 틈새마다 과열된 윤활유가 검은 땀처럼 흘러내렸고, 쇳가루와 번개 냄새가 매캐하게 코를 찔렀다. 어젯밤까지만 해도 서로의 목을 조르려 들던 모르켈 추기경과 비스코스·글루타 연합은, 마침내 성채 정문 앞까지 밀고 올라온 <strong>철제 7호</strong>를 막아 내기 위해 비굴한 임시 휴전을 맺고 본청의 <strong>멀티스레드 방어선</strong>을 전면 가동했다.</p>
+      <p>성채 중앙 광장. <strong>철제 7호</strong>는 붉은 렌즈를 과열시켜 시뻘건 김을 뿜어내며 거칠고 불규칙한 태엽 소리를 내고 있었다. 찌그러진 흉갑 안쪽에는 노크투스 백작에게서 강탈한 고대 타임 루프 계약서가 불덩이처럼 묵직하게 자리 잡고 있었고, 그의 붉은 눈동자에는 이제 1막의 익살맞은 사형수 사기꾼 기운 대신 <strong>“오늘 밤 이 성채의 왕좌와 문법 전체를 통째로 내 손에 쥐겠다”</strong>는 광기 어린 집착만이 서늘하게 타오르고 있었다.</p>
+      <p>“세라피온, 잘 봐 두라고.” 철제 7호가 광장 천장에 매달린 수십 개의 녹슨 쇠팔들이 쉴 새 없이 세금 장부와 경비 명령서를 동시에 뜯어고치는 기괴한 광경을 턱으로 가리켰다. “문법원 풋내기들은 늘 <strong>동시성(Concurrency)</strong>과 <strong>병렬성(Parallelism)</strong>을 같은 말인 줄 알고 헷갈리거든. <strong>동시성</strong>은 심지어 단일 코어 CPU에서도 여러 작업을 아주 짧은 시간 조각으로 번갈아 시분할(Time-Slicing)하며 <strong>논리적으로 한꺼번에 다루는 구조(Structure)</strong>야. 반면에 <strong>병렬성</strong>은 멀티코어 CPU의 여러 실행 유닛 위에서 여러 작업을 <strong>물리적으로 똑같은 찰나에 동시에 실행(Execution)</strong>하는 거지. 동시성은 설계의 문제고, 병렬성은 하드웨어 실행의 문제야.”</p>
+      <p>옆에 선 <strong>세라피온</strong>은 굳은 표정으로 천장의 쇠팔들이 서로 부딪치며 튕기는 불꽃을 주시했다. “저들은 지금 각자 완전히 독립된 가상 메모리 주소 공간을 쓰는 무거운 <strong>프로세스(Process)</strong> 대신, 하나의 프로세스 안에서 <strong>힙 영역과 전역 변수를 통째로 공유</strong>하면서 각자 독립된 호출 스택과 CPU 레지스터(PC)만 따로 챙기는 가벼운 <strong>스레드(Thread)</strong> 부대를 풀었습니다! 프로세스보다 생성과 문맥 교환(Context Switch)이 훨씬 빠르고 데이터 공유도 편하지만, 그 <strong>공유 메모리(Shared Memory)</strong>를 두 스레드가 동기화 없이 동시에 건드리는 순간 지옥의 아가리가 열리죠.”</p>
+      <p>세라피온의 말이 떨어지기가 무섭게, 성채 광장 한가운데 세워진 거대한 황동 국고 계수기 앞에서 눈물 날 만큼 우스꽝스러운 블랙 코미디가 벌어졌다! 글루타 경이 파견한 슬라임 징수 스레드와 비스코스 대판관이 보낸 쇠갑옷 집행 스레드가 똑같은 공유 국고 변수 <code>vault = 1000</code>에 동시에 <code>vault = vault + 100</code>을 실행하겠다고 덤벼든 것이다. 문법원 멍청이들은 <code>vault + 100</code>이 한 번에 끝나는 <strong>원자적(Atomic) 연산</strong>인 줄 알았겠지만, 기계어 수준에서 그 문장은 <code>① 메모리 읽기(Load 1000) → ② 레지스터 덧셈(1100) → ③ 메모리 쓰기(Store 1100)</code>의 세 단계로 잔인하게 쪼개져 있었다!</p>
+      <p>징수 스레드가 국고에서 <code>1000</code>을 읽어 자기 레지스터에 올린 바로 그 찰나에 시분할 인터럽트가 끼어들어 집행 스레드로 넘어갔고, 집행 스레드 역시 아직 갱신되지 않은 <code>1000</code>을 똑같이 읽어 <code>1100</code>으로 계산해 덮어씌웠다. 곧이어 다시 차례를 얻은 징수 스레드도 자기가 아까 계산해 둔 <code>1100</code>을 그대로 덮어써 버린 것이다! 분명 100냥씩 두 번, 합계 200냥이 입금되어야 하는데 국고 계수기에는 <code>1100</code>냥만 덩그러니 남고 100냥이 허공으로 흔적도 없이 증발해 버렸다! <strong>경쟁 조건(Race Condition)과 데이터 레이스(Data Race)</strong>—실행 타이밍의 1밀리초 차이로 결과가 무작위로 깨지고 돈이 증발하는 멀티스레드 세계 최악의 저주였다!</p>
+      <p>“내 세금 백 냥이 어디로 사라졌어! 네 놈 젤리 뱃속으로 들어갔지!” 집행 스레드가 칼을 빼 들었고, 징수 스레드는 끈적한 점액을 튀기며 “네 놈 쇠갑옷 주머니를 뒤져 봐!”라며 서로 멱살을 잡았다.</p>
+      <p>“하하하! 저 멍청한 젤리와 고철 놈들 좀 봐!” 철제 7호가 사납고 조소 섞인 웃음을 터뜨리며 성채 중앙 돌계단으로 돌진했다. “공유 자원에 접근하는 <strong>임계 구역(Critical Section)</strong>에 <strong>상호 배제(Mutual Exclusion)</strong>도 안 걸어 놓고, 하드웨어 <code>CAS(Compare-And-Swap)</code> 원자적 연산조차 안 써 놨으니 지들끼리 국고 백 냥을 허공에 태워 먹으며 싸우고 있잖아!”</p>
+      <p>“닥쳐라, 천박한 태엽 고철 놈아!” 성채 2층 난간 위에서 <strong>비스코스 대판관</strong>이 시뻘겋게 달아오른 얼굴로 히스테리적으로 외치며, 거대한 무쇠 자물쇠 두 개—<code>Lock A</code>와 <code>Lock B</code>—를 광장 바닥으로 쾅 던져 내렸다. “당장 모든 임계 구역에 <strong>뮤텍스(Mutex)</strong> 락을 채워라! 한 번에 오직 자물쇠를 쥔 단 하나의 스레드만 진입하도록 막고, 작업이 끝나면 반드시 해제하도록 통제하라!”</p>
+      <p>철컥—! 묵직한 무쇠 자물쇠가 국고와 무기 창고 문에 채워지자, 거짓말처럼 경비 스레드들의 경쟁 조건이 멎고 대열이 일사불란하게 정비되며 창끝을 겨누고 철제 7호를 포위하기 시작했다. 하지만 철제 7호는 한 걸음도 물러서지 않았다. 오히려 비도덕적이고 기괴한 웃음을 터뜨리며, 2층으로 날아가는 전령 비둘기에게서 가로챈 두 경비 부대의 작전 명령서 두 장을 순식간에 바꿔치기해 던져 버렸다!</p>
+      <p>“비스코스 영감, 뮤텍스 락을 걸면 경쟁 조건은 막을 수 있지. 교과서 첫 줄은 잘 외웠네! 근데 락 두 개를 엇갈린 순서로 잡게 만들면 어떤 지옥이 터지는지 까먹었나 보지? 바로 <strong>교착 상태(Deadlock)</strong>다! 영원히 끝나지 않는 석상 놀이 시작해 볼까!”</p>
+      <p>철제 7호가 바꿔치기한 명령서를 받아 든 1번 경비 스레드는 무기고의 <code>Lock A</code>를 먼저 움켜쥔 채 방패 창고의 <code>Lock B</code>를 기다렸고, 같은 순간 2번 경비 스레드는 반대로 <code>Lock B</code>를 먼저 움켜쥔 채 <code>Lock A</code>가 풀리기만을 기다렸다! 철커덩—! 두 거대 경비 스레드가 각자 쥔 자물쇠는 죽어도 놓지 않은 채 상대방의 자물쇠만 내놓으라고 쇠사슬을 팽팽히 잡아당기다가, 그 자리에서 석고상처럼 꼼짝없이 영원히 얼어붙어 버렸다! 뒤따르던 스레드들도 락 대기열에 줄줄이 막혀 성채 1층 전체가 순식간에 마비되었다.</p>
+      <p>세라피온이 돌처럼 굳어 버린 두 경비 스레드를 안타까운 눈빛으로 바라보며 침착하게 <strong>교착 상태의 4대 필요조건(코프만 조건, Coffman Conditions)</strong>을 읊었다. “① <strong>상호 배제(Mutual Exclusion)</strong>—자원을 한 번에 하나의 스레드만 독점, ② <strong>점유와 대기(Hold and Wait)</strong>—이미 자원을 하나 쥔 채 다른 자원을 기다림, ③ <strong>비선점(No Preemption)</strong>—남이 쥔 자원을 강제로 빼앗을 수 없음, ④ <strong>순환 대기(Circular Wait)</strong>—스레드들이 꼬리를 물고 서로가 쥔 자원을 대기. 이 네 가지 조건이 동시에 성립할 때만 데드락이 터집니다. 반대로 <strong>단 하나라도 깨뜨리면</strong>—실무에서 가장 흔하듯 모든 스레드가 언제나 <code>Lock A → Lock B</code>처럼 <strong>전역적으로 일관된 락 획득 순서(Lock Ordering)</strong>를 지켜 순환 대기를 끊어 버리면—교착 상태는 수학적으로 원천 예방할 수 있습니다.”</p>
+      <p>“하지만 저 교조주의 꼰대들은 락 순서화 따위 안 지켰지! 기아 상태(Starvation)에 굶어 죽든 라이브락(Livelock)으로 제자리걸음이나 하든 알 바 아니야!” 철제 7호가 교착 상태에 빠져 굳어 버린 1번 경비병의 강철 어깨를 밟고 도약해 단숨에 2층 돌계단을 뛰어올랐다.</p>
+      <p>하지만 2층 석조 아치 문턱을 넘으려는 바로 그 순간, 뒤따라온 세라피온이 단호한 손길로 철제 7호의 녹슨 팔뚝을 붙잡아 세웠다. “철제 7호, 여기서 멈추십시오. 아까 광장에서 싸울 때부터 당신 가슴속 태엽 심장에서 쇠가 억지로 갈리는 기괴한 진동이 들리고 있습니다. 게다가 지금 이 성채 꼭대기 첨탑에서 노크투스 백작의 차가운 영혼 파장이 뚜렷하게 느껴집니다! 모르켈과 비스코스가 휴전한 것 자체가 당신을 꼭대기로 유인하는 거대한 함정일지도 모릅니다!”</p>
+      <p>“함정? 웃기지 마! 내 품에 고대 타임 루프 계약서 원본이 있고, 열네 번의 죽음과 회귀로 쌓아 올린 언어 설계 지식이 내 머릿속에 전부 들어 있는데 누가 감히 날 막아?” 철제 7호가 거칠고 고압적인 힘으로 세라피온의 손을 홱 뿌리쳤다. 쇳조각이 스치며 세라피온의 손등에 붉은 찰과상이 남았다. “겁먹어서 방해할 거면 여기서 빠져, 별에서 온 이방인. 오늘 밤 구문성 문법원의 새 주인은 나다.”</p>
+      <p>세라피온은 피가 미세하게 배어 나온 손등을 잠시 내려다보았다. 2층 회랑의 어둠 속으로 성큼 사라져 가는 철제 7호의 등 뒤에는, 더 이상 1막의 유쾌하고 뻔뻔한 언더독도, 이그니스의 재를 보며 분노하던 동료도 남아 있지 않았다. 오직 돌이킬 수 없는 파멸을 향해 제 발로 폭주하는 오만만이 붉은 렌즈 속에서 위태롭게 타오르고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제25화 핵심 정리 노트 — 동시성 vs 병렬성, 경쟁 조건, 뮤텍스와 교착 상태</summary>
+        <div class="study-content">
+          <h4>1. 동시성, 병렬성, 프로세스와 스레드</h4>
+          <ul>
+            <li><strong>동시성 (Concurrency) vs 병렬성 (Parallelism):</strong> 동시성은 여러 작업을 번갈아 다루는 <strong>논리적 구조</strong>(단일 코어 시분할 가능), 병렬성은 멀티코어에서 여러 작업을 같은 시각에 실행하는 <strong>물리적 동시 실행</strong>.</li>
+            <li><strong>프로세스 (Process) vs 스레드 (Thread):</strong> 프로세스는 독립된 메모리 주소 공간을 가져 격리·안전성이 높지만 생성/문맥 교환 비용이 큼. 스레드는 프로세스 내 <strong>힙·전역 메모리를 공유</strong>하고 각자 스택·레지스터만 독립 유지해 가볍지만 동기화 버그 위험이 큼.</li>
+          </ul>
+          <h4>2. 경쟁 조건, 뮤텍스와 교착 상태 (Deadlock)</h4>
+          <ul>
+            <li><strong>임계 구역 (Critical Section)과 경쟁 조건 (Race Condition):</strong> 둘 이상의 스레드가 공유 자원을 동시에 읽고 쓸 때 실행 순서(타이밍)에 따라 결과가 비결정적으로 깨지는 현상. (<code>x++</code>은 Load→Add→Store의 비원자적 연산!).</li>
+            <li><strong>상호 배제 (Mutual Exclusion)와 뮤텍스 (Mutex):</strong> 임계 구역에 한 번에 단 하나의 스레드만 진입하도록 보장하는 락(Lock) 메커니즘.</li>
+            <li><strong>교착 상태 (Deadlock)의 4대 필요조건 (Coffman Conditions):</strong> ① 상호 배제, ② 점유와 대기(Hold &amp; Wait), ③ 비선점(No Preemption), ④ 순환 대기(Circular Wait). 실무에서는 주로 모든 스레드가 동일한 순서로 락을 획득하는 <strong>락 순서화(Lock Ordering)</strong>로 ④ 순환 대기를 깨뜨려 예방.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — Mutex 락으로 경쟁 조건 방지 및 락 순서화로 교착 상태 예방</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python <code>threading.Lock</code>을 사용해 다중 스레드 공유 카운터의 경쟁 조건을 안전하게 보호하고, 두 계좌 이체 함수에서 락 순서화(Lock Ordering)로 교착 상태를 방지해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>lock = threading.Lock()</code>으로 감싼 <code>with lock:</code> 임계 구역에서 4개 스레드가 각각 10,000번씩 카운터를 증가시켜 정확히 <code>40000</code> 달성</li>
+              <li>② <code>transfer(acc1, acc2, amt)</code>에서 <code>id(acc1) &lt; id(acc2)</code> 기준으로 항상 작은 ID의 락부터 먼저 획득하도록 구현</li>
+              <li>③ 서로 반대 방향 이체(<code>A→B</code>, <code>B→A</code>)를 동시에 실행해도 교착 상태 없이 정상 종료됨을 검증</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 최종 카운터가 정확히 <code>40000</code>이고, 양방향 동시 이체가 멈춤(Deadlock) 없이 즉시 완료되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def transfer(a, b, amt):
+    first, second = (a, b) if id(a) < id(b) else (b, a)
+    with first.lock:
+        with second.lock:
+            a.bal -= amt; b.bal += amt</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제25화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.25 하",
+    "stemHtml": "<strong>동시성(Concurrency)</strong>과 <strong>병렬성(Parallelism)</strong>의 차이를 가장 정확하게 설명한 것은?",
+    "choices": [
+      "동시성은 반드시 멀티코어 CPU가 있어야만 가능하고, 병렬성은 단일 코어 CPU의 시분할 스케줄링에서만 구현할 수 있다",
+      "동시성은 운영체제 프로세스 전용 개념이고, 병렬성은 오직 함수형 언어의 불변 리스트 연산에서만 쓰이는 개념이다",
+      "동시성은 여러 작업을 번갈아 다루는 논리적 구조이고, 병렬성은 멀티코어에서 물리적으로 동시에 실행하는 것이다",
+      "동시성과 병렬성은 컴퓨터 과학에서 완전히 같은 의미이며 하드웨어 제조사마다 부르는 관용어만 서로 다를 뿐이다"
+    ],
+    "answer": 2,
+    "okMsg": "롭 파이크의 명언처럼 동시성은 '많은 일을 한꺼번에 다루는 구조', 병렬성은 '많은 일을 동시에 물리적으로 실행하는 것'입니다!",
+    "explanationHtml": "단일 코어 CPU에서도 시분할 스케줄링으로 동시성은 구현할 수 있지만, 진정한 병렬성은 복수의 실행 유닛(멀티코어)이 필요합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "둘 이상의 스레드가 동기화 없이 공유 변수에 동시 접근해 <strong>실행 타이밍에 따라 최종 결과가 비결정적으로 달라지는 결함</strong>을 무엇이라 하는가?",
+    "choices": [
+      "스택 언와인딩 (Stack Unwinding)",
+      "경쟁 조건 (Race Condition)",
+      "단락 평가 (Short-Circuiting)",
+      "객체 잘림 (Object Slicing)"
+    ],
+    "answer": 1,
+    "okMsg": "스레드 간 실행 순서 경합으로 결과가 깨지는 현상을 경쟁 조건(Race Condition)이라 합니다!",
+    "explanationHtml": "x++ 같은 단순한 문장도 기계어 수준에서는 읽기-수정-쓰기의 3단계로 나뉘므로 동기화 없이는 경쟁 조건이 발생합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "교착 상태(Deadlock)가 발생하기 위한 <strong>코프만(Coffman)의 4대 필요조건</strong>에 해당하지 <strong>않는</strong> 것은?",
+    "choices": [
+      "상호 배제 (Mutual Exclusion)",
+      "점유와 대기 (Hold and Wait)",
+      "비선점 (No Preemption)",
+      "참조 투명성 (Referential Transparency)"
+    ],
+    "answer": 3,
+    "okMsg": "교착 상태의 4대 조건은 상호 배제, 점유와 대기, 비선점, 순환 대기(Circular Wait)이며 참조 투명성은 함수형 개념입니다!",
+    "explanationHtml": "이 4가지 조건 중 단 하나라도 성립하지 않도록 설계하면 교착 상태는 원천적으로 예방할 수 있습니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "같은 프로세스 안에 속한 여러 <strong>스레드(Thread)</strong>들이 서로 <strong>공유하지 않고 각자 독립적으로 소유하는</strong> 영역은?",
+    "choices": [
+      "스택 영역 (Stack)과 CPU 레지스터(PC 포함)",
+      "동적 할당에 쓰이는 힙 영역 (Heap)과 전역 변수",
+      "컴파일된 기계어가 저장되는 코드 텍스트 영역 (Code Segment)",
+      "프로세스가 운영체제로부터 열어 둔 파일 디스크립터 테이블"
+    ],
+    "answer": 0,
+    "okMsg": "스레드는 각자 독립된 함수 호출 흐름을 가져야 하므로 호출 스택(Stack)과 레지스터(PC)는 스레드마다 따로 가집니다!",
+    "explanationHtml": "반면 코드, 정적/전역 데이터, 힙 메모리는 같은 프로세스 내 모든 스레드가 공유합니다."
+  },
+  {
+    "source": "EP.25 하",
+    "stemHtml": "공유 자원에 접근하는 <strong>임계 구역(Critical Section)</strong>에 한 번에 단 하나의 스레드만 진입하도록 제한하는 동기화 장치는?",
+    "choices": [
+      "도프 벡터 (Dope Vector)",
+      "점프 테이블 (Jump Table)",
+      "뮤텍스 (Mutex / Mutual Exclusion Lock)",
+      "성크 (Thunk)"
+    ],
+    "answer": 2,
+    "okMsg": "상호 배제(Mutual Exclusion)를 보장해 임계 구역을 보호하는 기본 락이 뮤텍스(Mutex)입니다!",
+    "explanationHtml": "뮤텍스를 획득한 스레드가 작업을 마치고 반드시 해제(Unlock)해야 다음 대기 스레드가 진입할 수 있습니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "두 개 이상의 뮤텍스 락을 사용하는 멀티스레드 프로그램에서 <strong>순환 대기(Circular Wait) 조건을 깨뜨려 교착 상태를 예방</strong>하는 가장 실용적인 기법은?",
+    "choices": [
+      "모든 임계 구역에서 뮤텍스 락을 완전히 제거하고 스레드들이 자유롭게 공유 변수를 덮어쓰도록 허용한다",
+      "모든 스레드가 여러 락을 획득할 때 전역적으로 정해진 동일한 순서(Lock Ordering)로만 획득한다",
+      "각 스레드가 락을 획득한 뒤 영원히 해제하지 않도록 비선점(No Preemption) 조건을 더욱 엄격히 유지한다",
+      "단일 스레드 안에서 재귀 함수를 호출할 때마다 새로운 뮤텍스 객체를 동적으로 무한히 생성해 배정한다"
+    ],
+    "answer": 1,
+    "okMsg": "모든 스레드가 항상 Lock A -> Lock B 순서로만 락을 잡도록 전역 순서를 강제하면 순환 대기가 수학적으로 불가능해져 데드락이 예방됩니다!",
+    "explanationHtml": "락 순서화(Lock Ordering)는 상호 배제나 비선점을 해치지 않으면서 가장 깔끔하게 데드락을 막는 실무 표준 기법입니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "멀티스레드 환경에서 <strong>기아 상태(Starvation)</strong>와 <strong>라이브락(Livelock)</strong>을 바르게 구별한 것은?",
+    "choices": [
+      "기아 상태는 두 스레드가 서로의 락을 잡고 영원히 잠든 현상이고, 라이브락은 스레드가 CPU를 100% 써서 계산을 끝내는 정상 상태다",
+      "라이브락은 단일 스레드 이벤트 루프에서만 발생하고, 기아 상태는 오직 가비지 컬렉션이 없는 C/C++ 수동 메모리 환경에서만 발생한다",
+      "기아 상태와 라이브락은 모두 실행 시점이 아니라 컴파일 시점에 어휘 분석기와 파서가 자동으로 잡아내는 정적 구문 오류의 일종이다",
+      "기아는 우선순위 등에 밀려 자원을 영영 못 얻는 현상이고, 라이브락은 서로 양보만 반복하며 상태는 바뀌되 진행이 멈춘 현상이다"
+    ],
+    "answer": 3,
+    "okMsg": "데드락은 아예 멈춰 잠든 상태, 라이브락은 좁은 복도에서 서로 비켜주다 계속 막히는 것처럼 움직이지만 진전이 없는 상태, 기아는 계속 밀려 기회를 못 얻는 상태입니다!",
+    "explanationHtml": "라이브락은 충돌 회피 재시도에 무작위 백오프(Random Backoff) 지연을 주어 해소하는 경우가 많습니다."
+  },
+  {
+    "source": "EP.25 중",
+    "stemHtml": "단순한 정수 카운터 증가(<code>count++</code>) 같은 아주 작은 임계 구역에서 무거운 뮤텍스 락 대신 <strong>원자적 연산(Atomic / CAS: Compare-And-Swap)</strong>을 사용하는 주된 이유는?",
+    "choices": [
+      "CPU 하드웨어 명령어로 락 없이 한 번에 읽기-비교-쓰기를 처리해 문맥 교환과 락 대기 비용을 줄이기 때문이다",
+      "원자적 연산을 사용하면 멀티스레드 프로그램이 자동으로 단일 스레드 순차 실행 모드로 전환되어 안전해지기 때문이다",
+      "뮤텍스 락은 정수형 기본 변수에는 문법적으로 적용할 수 없고 문자열이나 복합 구조체에만 적용할 수 있기 때문이다",
+      "하드웨어 CAS 명령어는 컴파일러가 힙 메모리의 모든 순환 참조 가비지 객체를 자동으로 수집해 주기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "하드웨어 CAS 기반 원자적 연산(std::atomic, AtomicInteger)은 커널 개입·블로킹 없이 Lock-Free로 초고속 동기화를 달성합니다!",
+    "explanationHtml": "단, CAS는 경합이 매우 심한 상황에서는 재시도(스핀) 비용이 커질 수 있으며 ABA 문제 등 주의점이 있습니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "멀티코어 CPU와 컴파일러가 성능을 위해 수행하는 <strong>명령어 재배치(Instruction Reordering)와 CPU 코어별 캐시 비가시성</strong> 때문에 발생하는 동시성 버그를 막기 위해 언어 메모리 모델(C++11, Java JMM)이 제공하는 장치는?",
+    "choices": [
+      "어휘 분석기의 최장 일치 규칙(Longest Match)과 하향식 파서의 좌측 인수분해(Left Factoring) 규칙",
+      "객체지향 언어의 가상 메서드 테이블(vtable)과 다중 상속의 다이아몬드 가상 상속(Virtual Inheritance) 규칙",
+      "메모리 장벽(Memory Barrier)과 Happens-Before 순서 보장 규칙(volatile, atomic memory order 등)",
+      "순수 함수형 지연 평가의 스페이스 누수를 방지하기 위한 엄격한 누적 폴드(foldl') 연산자와 Thunk 캐시"
+    ],
+    "answer": 2,
+    "okMsg": "언어 메모리 모델은 Happens-Before 관계와 메모리 배리어를 정의해 한 스레드의 쓰기가 다른 스레드 코어 캐시에 올바른 순서로 보이도록 보장합니다!",
+    "explanationHtml": "단순히 32비트 쓰기가 원자적이더라도, 메모리 가시성(Visibility)과 재배치 방지가 없으면 다른 코어가 오래된 캐시 값을 읽을 수 있습니다."
+  },
+  {
+    "source": "EP.25 상",
+    "stemHtml": "다음 중 동시성과 동기화에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. Python(CPython)의 <strong>GIL(Global Interpreter Lock)</strong>은 한 번에 하나의 스레드만 Python 바이트코드를 실행하게 제한하므로, CPU 집약적 멀티스레드 작업에서는 병렬성 향상이 제한된다.<br>ㄴ. 락의 범위(임계 구역 크기)를 불필요하게 크게 잡으면 동시 실행 가능한 구간이 줄어들어 병렬 성능(확장성)이 떨어진다.<br>ㄷ. <code>synchronized</code>나 뮤텍스 락을 사용하면 어떤 경우에도 교착 상태(Deadlock)가 절대 발생하지 않는다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—뮤텍스나 synchronized 락을 두 개 이상 잘못된 순서로 중첩 사용하면 오히려 교착 상태의 직접 원인이 됩니다.",
+    "explanationHtml": "CPython의 GIL은 I/O 대기 중에는 해제되지만 CPU 바운드 작업은 멀티프로세싱이나 C 확장이 필요하며(ㄱ), 락 경합을 줄이려면 임계 구역을 최소화해야 합니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

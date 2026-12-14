@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제12화. 두 슬라임의 연합과 공변·반공변의 계약 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="12">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.12</div>
+      <h1>제12화. 두 슬라임의 연합과 공변·반공변의 계약</h1>
+      <p class="ep-sub">Ch.12 · 현대 타입 시스템 · 제네릭(매개변수적 다형성) · 변성(공변·반공변·불변) · 대수적 자료형(ADT: 곱 타입 &amp; 합 타입) · 패턴 매칭과 Null 안전성(Option/Result)</p>
+    </div>
+
+    <article class="story-card">
+      <p>금고 지하 계단을 올라와 왕립 문법원 중앙 정원으로 나온 순간, <strong>철제 7호</strong>와 <strong>세라피온</strong>의 발걸음이 뚝 멈췄다. 창백한 달빛이 쏟아지는 대리석 분수대 앞에서는 축축한 점액 냄새와 향긋한 은방울꽃 냄새가 기괴하게 뒤섞여 풍겨 왔고, 그 너머에는 도저히 믿기 힘든 광경이 펼쳐져 있었다. 그동안 서로를 “천박한 약타입 젤리”와 “꽉 막힌 교조주의 꼰대”라며 물어뜯던 두 변신체 슬라임—<strong>비스코스 대판관</strong>과 <strong>글루타 경</strong>—이 분수대 석조 난간 앞에 나란히 서서 서로의 반투명한 점액 촉수를 굳게 맞잡고 있었던 것이다. 그 옆에는 차가운 은빛 망토를 두른 중립 감사관 <strong>이솔데 경</strong>이 깃펜을 든 채 냉담한 표정으로 팔짱을 끼고 서 있었다.</p>
+      <p>“어머, 철제 7호 씨. 지하 납골당에서 뼈다귀들과 잘 놀다 오셨나요?” 글루타 경이 젤리 뺨을 출렁이며 순박하면서도 지배적인 미소를 지었다. “이솔데 경이 중재해 주신 덕분에, 제가 형님과 드디어 화해하고 신뢰를 회복했답니다. 그동안 제가 너무 느슨한 약타입만 고집했고, 형님은 너무 딱딱한 단일 타입만 고집해서 싸웠던 거잖아요? 이제는 서로 부족한 점액을 채워 주기로 했어요.”</p>
+      <p>비스코스 대판관이 걸쭉한 목청으로 헛기침을 하며 철학적이고도 세속적인 목소리로 말을 받았다. 그의 반투명한 뱃속에서 금빛 법전 조각들이 천천히 회전했다. “그렇다, 고철 놈아. 이솔데 경이 ‘유연성과 정적 안전성을 동시에 잡는 현대 타입 시스템’을 제안한 순간 우린 깨달았다. 더 이상 <code>int</code>용 법전, <code>float</code>용 법전을 일일이 베껴 쓸 필요도 없고, 약타입으로 장부를 녹여 먹을 필요도 없지! 이제 문법원은 <strong>제네릭(Generics)</strong>과 <strong>대수적 자료형(ADT)</strong>으로 재탄생한다!”</p>
+      <p>철제 7호의 붉은 렌즈가 사납게 번뜩이며 턱관절 태엽이 끽끽 소리를 냈다. 적군 핵심 주연 둘이 중립 감사관의 중재로 화해해 연합 전선을 짰다니, 이건 열네 번째 루프에서 가장 골치 아픈 변수였다. “젠장, 이솔데 경. 중립 감사관이라며 왜 적군 슬라임 둘을 찰떡처럼 붙여 놓은 거야? 감사관이 아니라 중매쟁이로 전직했나?”</p>
+      <p>“난 왕국의 법전 안정성과 일관성을 감사할 뿐이다.” 이솔데 경이 눈 하나 깜짝하지 않고 냉정하게 답했다. “그리고 네가 방금 금고 제단에서 훔쳐 온 그 법전 원본은 이미 <strong><code>Option&lt;Law&gt;</code></strong>의 <code>None</code>—속이 텅 빈 미끼였다. 진짜 싸움은 지금부터다.”</p>
+      <p>비스코스와 글루타의 젤리 몸뚱이가 반투명하게 빛나며 거대한 <strong>제네릭 결계 <code>Vault&lt;T&gt;</code></strong>를 정원 전체에 펼쳤다. <strong>제네릭(매개변수적 다형성, Parametric Polymorphism)</strong>이란 타입 자체를 매개변수 <code>T</code>로 받아, 자료구조나 알고리즘을 한 번만 작성하고도 임의의 타입에 대해 위험한 다운캐스팅 없이 <strong>정적 타입 안전성을 유지하며 재사용</strong>하는 핵심 기법이었다. 비스코스가 으스대며 소리쳤다. “우리 결계는 C++와 Rust의 <strong>단형화(Monomorphization)</strong>처럼 구체 타입마다 전용 기계어 방벽을 찍어 내어 런타임 오버헤드가 제로다! 물론 바이너리 덩치가 조금 커지긴 하지만, Java의 <strong>타입 소거(Type Erasure)</strong>처럼 런타임에 <code>Object</code>로 뭉개 버리고 박싱 비용을 내는 것보단 훨씬 날카롭지!”</p>
+      <p>“자, 철제 7호! 네가 <strong>변성(Variance)</strong>의 함정을 뚫고 이 정원을 빠져나갈 수 있을까?” 글루타 경이 끈적한 촉수를 들어 <code>List&lt;Criminal&gt;</code>과 <code>List&lt;Citizen&gt;</code>이라고 각인된 두 개의 거대한 철창을 소환했다. 철창 살마다 젖은 이끼와 붉은 녹이 엉겨 붙어 있었다. “<code>Criminal</code>은 <code>Citizen</code>의 하위 타입(서브타입, \(\text{Criminal} <: \text{Citizen}\))이죠? 그럼 죄수 목록 <code>List&lt;Criminal&gt;</code>도 시민 목록 <code>List&lt;Citizen&gt;</code>의 하위 타입으로 취급해서, 죄수 목록에 선량한 시민 <code>Citizen</code>을 집어넣어도 될까요?”</p>
+      <p>“어림없는 소리!” 철제 7호가 쇠손가락을 튕기며 단칼에 받아쳤다. “그게 바로 Java 배열(<code>Cat[]</code>이 <code>Animal[]</code>의 하위 타입인 설계)이 저지른 역사적 실수—<strong>가변 컨테이너의 공변성(Covariance) 버그</strong>야! <code>List&lt;T&gt;</code>처럼 값을 꺼내 읽을 뿐만 아니라 새로 집어넣을(쓰기) 수도 있는 가변 제네릭 타입은 반드시 <strong>불변(Invariant)</strong>이어야 해! 만약 <code>List&lt;Criminal&gt;</code>을 <code>List&lt;Citizen&gt;</code>으로 넘기는 걸 컴파일러가 허용하면, 그 리스트에 일반 시민을 끼워 넣는 코드가 통과해 버리고 나중에 죄수만 꺼내려 할 때 <strong>런타임 타입 붕괴(ArrayStoreException)</strong>가 터지거든!”</p>
+      <p>세라피온이 침착하지만 은근히 과시하듯 한 걸음 나서며 변성의 3대 법칙과 Java의 PECS 원칙을 읊었다. “타입 생성자 \(F\langle T \rangle\)에 대해 \(A <: B\)일 때 세 가지 변성이 갈립니다. 첫째, <strong>공변(Covariant)</strong>: \(F\langle A \rangle <: F\langle B \rangle\)—값을 <strong>꺼내 읽기만 하는 생산자(Producer / Java <code>? extends T</code>)</strong>나 함수의 <strong>반환 타입</strong>에서 안전합니다. 둘째, <strong>반공변(Contravariant)</strong>: \(F\langle B \rangle <: F\langle A \rangle\)로 방향이 뒤집힙니다—값을 <strong>집어넣는 소비자(Consumer / Java <code>? super T</code>)</strong>나 함수의 <strong>매개변수 타입</strong>에서 안전하죠! 함수 타입 <code>(P) -> R</code>은 입력을 더 넓게 받을수록, 출력을 더 구체적으로 돌려줄수록 대체 가능하므로 매개변수 \(P\)에 반공변, 반환 \(R\)에 공변입니다! 모든 시민을 심판할 수 있는 판사 <code>Judge&lt;Citizen&gt;</code>은 당연히 죄수만 심판하는 자리 <code>Judge&lt;Criminal&gt;</code>에도 대신 넣을 수 있으니까요! 셋째, 읽기와 쓰기를 모두 하는 가변 컨테이너는 무조건 <strong>불변(Invariant)</strong>입니다!”</p>
+      <p>세라피온의 정확한 반공변 논리가 정원 결계의 <code>Judge&lt;Citizen&gt;</code> 인장을 정통으로 꿰뚫자, 글루타 경의 젤리 철창이 쩍 갈라지며 점액 방울이 사방으로 튀었다! 하지만 곧바로 비스코스 대판관이 시커먼 허공을 쥐어짜 <strong>Null 포인터의 창</strong>을 벼려 내며 히스테리적으로 웃었다.</p>
+      <p>“훌륭하군! 하지만 네 놈이 방금 금고에서 훔친 칙령이 <code>null</code>이었다는 걸 잊었나? 수십억 달러의 실수(Billion-Dollar Mistake)라 불리는 <code>NullPointerException</code>의 저주를 맛보아라! 네 놈의 태엽 심장이 빈 참조를 역참조하는 순간 그 자리에서 멎어 버릴 것이다!”</p>
+      <p>“구시대 유물 <code>null</code> 따위로 누굴 겁줘?” 철제 7호가 사납게 웃으며 품에서 꺼낸 가짜 법전을 공중에 휙 던져 <strong>대수적 자료형(ADT)</strong>과 <strong>패턴 매칭(Pattern Matching)</strong>으로 해체해 버렸다.</p>
+      <p>“현대 언어—Rust, Haskell, Swift, Kotlin—는 <code>null</code>을 아무 타입에나 몰래 끼워 넣지 않아! 대신 <strong>대수적 자료형(Algebraic Data Type, ADT)</strong>으로 모든 가능성을 타입 시스템 안에 대놓고 명시하지. 구조체나 튜플처럼 필드들을 ‘그리고(AND)’로 묶어 상태 수가 각 타입 크기의 곱이 되는 것이 <strong>곱 타입(Product Type, \(|A \times B| = |A| \cdot |B|\))</strong>이고, 판별 공용체(<code>enum</code>)처럼 여러 대안 중 ‘또는(OR)’으로 정확히 하나만 고르는 것이 <strong>합 타입(Sum Type, \(|A + B| = |A| + |B|\))</strong>이야! 예를 들어 <code>bool</code>(2가지)과 <code>Option&lt;bool&gt;</code>(3가지)을 곱 타입으로 묶으면 정확히 6가지 상태만 존재하지!”</p>
+      <p>철제 7호가 쇠팔을 휘두르자 공중의 가짜 법전이 <code>enum Option&lt;T&gt; { Some(T), None }</code>과 <code>enum Result&lt;T, E&gt; { Ok(T), Err(E) }</code> 두 개의 빛나는 문장으로 갈라졌다. “<code>Option&lt;T&gt;</code>은 값의 부재를, <code>Result&lt;T, E&gt;</code>는 실패 가능성을 반환 타입 자체에 못 박아 버려. 그리고 <code>match</code> <strong>패턴 매칭</strong>을 걸 때 컴파일러가 <code>Some</code>과 <code>None</code> 중 하나라도 빼먹으면 <strong>망라성 검사(Exhaustiveness Checking)</strong>로 컴파일 자체를 막아 주지! 물론 정지 문제나 모든 논리 버그까지 막아 주는 건 아니지만, 네 <code>NullPointerException</code> 따위는 컴파일 문턱도 못 넘는다!”</p>
+      <p>콰앙—! <code>match</code> 결계가 비스코스의 Null 창을 산산조각 내며 정원 외벽에 커다란 구멍을 뚫었다. 부서진 대리석 파편과 젤리 찌꺼기가 비처럼 쏟아지는 틈을 타, 철제 7호가 재빨리 세라피온의 팔을 잡아끌어 구멍 너머 교수마차 4호 쪽으로 몸을 날렸다.</p>
+      <p>어둠을 가르며 달리는 마차 안에서, 철제 7호는 가쁜 태엽 소리를 내며 씁쓸하게 웃었다. 마차 바퀴가 자갈길에 덜컹거릴 때마다 강철 갈비뼈가 삐걱였다. “제길, 2막에서 글루타 세금 권한을 날려 버렸더니 오히려 비스코스랑 손잡고 현대 타입 시스템까지 들고 나왔군. 이솔데 그 냉혈한 감사관까지 끼어드니 만만치 않아졌어.”</p>
+      <p>세라피온이 창밖으로 멀어지는 문법원 본청의 첨탑을 바라보며 조용히 말했다. “이제 저들은 3막—<strong>식, 제어 흐름, 호출 스택과 예외 처리의 성채</strong>—에서 우리를 기다릴 겁니다. 그런데 철제 7호… 아까 두 슬라임이 화해하는 걸 보며 느꼈습니다. 저들이 뭉쳤다면, 우리도 이간질이나 사기극만으로 끝까지 버틸 수 있을까요?”</p>
+      <p>철제 7호의 붉은 렌즈가 어둠 속에서 섬뜩하게 번뜩였다. “아니, 세라피온. 슬라임 둘이 뭉쳤다면, 이번엔 <strong>균사체(모르켈)와 슬라임(비스코스) 사이</strong>에 치명적인 <strong>부작용(Side Effect)과 불신</strong>을 심어 놓으면 그만이야. 3막에선 저 놈들의 호출 스택을 통째로 뒤집어엎어 주지.”</p>
+
+      <details class="study-box">
+        <summary>📘 제12화 핵심 정리 노트 — 제네릭, 변성(공변·반공변·불변), ADT, 패턴 매칭과 Null 안전성</summary>
+        <div class="study-content">
+          <h4>1. 제네릭(Generics)과 변성(Variance)</h4>
+          <ul>
+            <li><strong>제네릭 (매개변수적 다형성, Parametric Polymorphism):</strong> 타입을 매개변수(<code>T</code>)로 추상화하여 코드 중복 없이 정적 타입 안전성을 유지하는 기법 (C++ 템플릿, Java/C#/Rust/TS 제네릭).</li>
+            <li><strong>변성 (Variance) 3대 규칙</strong> (\(A <: B\), 즉 \(A\)가 \(B\)의 하위 타입일 때):
+              <ul>
+                <li><strong>공변 (Covariant):</strong> \(F\langle A \rangle <: F\langle B \rangle\) — 읽기 전용(생산자, Producer) 컬렉션, 함수의 <strong>반환 타입</strong>에서 안전.</li>
+                <li><strong>반공변 (Contravariant):</strong> \(F\langle B \rangle <: F\langle A \rangle\) — 쓰기 전용(소비자, Consumer), 함수의 <strong>매개변수 타입</strong>에서 안전. (함수 타입 \(P \to R\)은 매개변수 \(P\)에 반공변, 반환 \(R\)에 공변!).</li>
+                <li><strong>불변 (Invariant):</strong> \(F\langle A \rangle\)와 \(F\langle B \rangle\) 사이에 하위 타입 관계가 없음 — 읽기와 쓰기를 모두 지원하는 <strong>가변 컨테이너</strong>(예: Java <code>List&lt;T&gt;</code>, Rust <code>&amp;mut T</code>).</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 대수적 자료형(ADT), 패턴 매칭과 Null 안전성</h4>
+          <ul>
+            <li><strong>곱 타입 (Product Type):</strong> 튜플·구조체·레코드처럼 여러 필드를 동시에 보유(\(|A \times B| = |A| \cdot |B|\)).</li>
+            <li><strong>합 타입 (Sum Type / Tagged Union):</strong> 여러 대안 중 정확히 하나를 보유(\(|A + B| = |A| + |B|\)). 예: Rust <code>enum</code>, Haskell <code>data</code>.</li>
+            <li><strong>Null 안전성 (<code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code>):</strong> 모든 참조에 <code>null</code>을 허용하는 대신, 값의 부재를 합 타입 <code>Option&lt;T&gt; = Some(T) | None</code>으로, 실패 가능성을 <code>Result&lt;T, E&gt; = Ok(T) | Err(E)</code>로 타입 수준에 명시.</li>
+            <li><strong>패턴 매칭과 망라성 검사 (Exhaustiveness Check):</strong> <code>match</code> 문으로 합 타입을 분기할 때, 컴파일러가 모든 가능한 변형(Variant)이 빠짐없이 처리되었는지 컴파일 시점에 검증해 런타임 누락 오류를 원천 차단.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 합 타입(Option/Result)과 패턴 매칭 안전 처리</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python 3.10+의 <code>dataclass</code>와 <code>match/case</code> 패턴 매칭을 활용해 <code>None</code> 예외 대신 안전한 <code>Ok/Err</code> 합 타입 파이프라인을 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>@dataclass class Ok: val: float</code>와 <code>@dataclass class Err: msg: str</code> 두 합 타입 변형 정의</li>
+              <li>② 0으로 나눌 때 예외 대신 <code>Err("div by zero")</code>를 반환하는 <code>safe_div(a, b)</code> 작성</li>
+              <li>③ <code>match safe_div(a, b):</code> 구문으로 <code>Ok(v)</code>와 <code>Err(m)</code>를 빠짐없이 분기 처리</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>safe_div(10, 2)</code>는 <code>Ok(5.0)</code> 분기, <code>safe_div(10, 0)</code>은 크래시 없이 <code>Err</code> 분기로 처리되면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>from dataclasses import dataclass
+@dataclass
+class Ok: val: float
+@dataclass
+class Err: msg: str
+def safe_div(a, b): return Err("0으로 나눔") if b == 0 else Ok(a / b)
+match safe_div(10, 0):
+    case Ok(v): print("결과:", v)
+    case Err(m): print("안전 오류:", m)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제12화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.12 하",
+    "stemHtml": "타입 자체를 매개변수 <code>T</code>로 받아, 자료구조나 함수를 한 번만 작성하고도 다양한 타입에 대해 정적 타입 안전성을 유지하는 다형성 기법은?",
+    "choices": [
+      "동적 스코프 바인딩",
+      "제네릭 (매개변수적 다형성)",
+      "자유 공용체 캐스팅",
+      "암묵적 강제변환"
+    ],
+    "answer": 1,
+    "okMsg": "제네릭(Generics)은 타입 매개변수를 활용해 재사용성과 정적 타입 안전성을 동시에 잡는 매개변수적 다형성입니다!",
+    "explanationHtml": "Object 타입으로 모든 값을 받는 방식과 달리, 제네릭은 꺼낼 때 위험한 다운캐스팅 없이 컴파일 시점에 타입을 검증합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "대수적 자료형(ADT)에서 <code>struct Point { x: int, y: int }</code>나 튜플처럼 여러 필드를 ‘그리고(AND)’로 묶어 상태 수가 <code>|A| × |B|</code>가 되는 타입은?",
+    "choices": [
+      "합 타입 (Sum Type)",
+      "공변 타입 (Covariant Type)",
+      "곱 타입 (Product Type)",
+      "허상 타입 (Dangling Type)"
+    ],
+    "answer": 2,
+    "okMsg": "구조체와 튜플처럼 모든 필드를 동시에 가지는 복합 타입을 곱 타입(Product Type)이라 합니다!",
+    "explanationHtml": "반면 여러 경우 중 하나만 선택하는 판별 공용체(enum, Option, Result)는 상태 수가 |A| + |B|인 합 타입(Sum Type)입니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "현대 언어(Rust, Swift, Haskell 등)가 <code>NullPointerException</code>을 막기 위해 값의 존재 여부를 타입 수준에 명시하는 합 타입 <code>Option&lt;T&gt;</code>의 두 변형으로 옳은 것은?",
+    "choices": [
+      "True(T) 와 False",
+      "Push(T) 와 Pop",
+      "Shift(T) 와 Reduce",
+      "Some(T) 와 None"
+    ],
+    "answer": 3,
+    "okMsg": "Option[T]는 값이 존재할 때 Some(T), 값이 없을 때 None으로 표현하여 컴파일러가 부재 처리를 강제하게 만듭니다!",
+    "explanationHtml": "에러 정보까지 함께 담아야 할 때는 Ok(T)와 Err(E)로 구성된 Result<T, E> 합 타입을 사용합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "<code>match</code> 패턴 매칭으로 합 타입(enum)을 분기할 때, <strong>가능한 모든 경우의 수를 빠짐없이 처리했는지 컴파일러가 자동 검증</strong>하는 기능은?",
+    "choices": [
+      "망라성 검사 (Exhaustiveness Check)",
+      "좌측 인수분해 (Left Factoring)",
+      "단락 평가 (Short-Circuiting)",
+      "참조 카운팅 (Reference Counting)"
+    ],
+    "answer": 0,
+    "okMsg": "망라성 검사(Exhaustiveness Check) 덕분에 합 타입에 새 변형이 추가되어도 처리 누락을 컴파일 시점에 즉시 잡아낼 수 있습니다!",
+    "explanationHtml": "이는 기존 switch 문에서 case 하나를 빼먹어 조용히 넘어가는 런타임 버그를 근본적으로 예방합니다."
+  },
+  {
+    "source": "EP.12 하",
+    "stemHtml": "하위 타입 관계 <code>Cat &lt;: Animal</code>이 성립할 때, 읽기·쓰기가 모두 가능한 가변 리스트 <code>List&lt;Cat&gt;</code>과 <code>List&lt;Animal&gt;</code> 사이에 안전한 변성(Variance) 관계는?",
+    "choices": [
+      "공변 (Covariant)",
+      "불변 (Invariant)",
+      "반공변 (Contravariant)",
+      "양변 (Bivariant)"
+    ],
+    "answer": 1,
+    "okMsg": "가변 컨테이너는 읽기와 쓰기가 모두 가능하므로 공변·반공변 모두 타입 안전성을 깨뜨려 반드시 불변(Invariant)이어야 합니다!",
+    "explanationHtml": "List<Cat>을 List<Animal>로 넘길 수 있다면 그 안에 Dog를 넣는 코드가 통과되어 런타임 타입 붕괴가 발생합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "함수 타입 <code>(P) -&gt; R</code>의 변성(Variance) 규칙으로 가장 정확한 것은?",
+    "choices": [
+      "매개변수 P에 대해서는 공변 규칙을 따르고, 반환 타입 R에 대해서는 반공변 규칙을 따른다",
+      "매개변수 P와 반환 타입 R 모두에 대해 반드시 공변 규칙을 만족하도록 강제해야 한다",
+      "매개변수 P와 반환 타입 R 모두에 대해 반드시 불변 규칙만 허용하도록 제한해야 한다",
+      "매개변수 P에 대해서는 반공변이고, 반환 타입 R에 대해서는 공변이다"
+    ],
+    "answer": 3,
+    "okMsg": "함수는 입력을 더 넓게 받을수록(매개변수 반공변), 출력은 더 좁고 구체적으로 돌려줄수록(반환 공변) 안전하게 대체할 수 있습니다!",
+    "explanationHtml": "Animal -> Cat 함수는 Cat -> Animal 자리에 안전하게 대입할 수 있습니다(리스코프 치환 원칙과 직결)."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "Java의 배열(<code>Cat[]</code>은 <code>Animal[]</code>의 하위 타입)처럼 <strong>가변 컨테이너를 공변(Covariant)으로 설계했을 때 발생하는 문제</strong>는?",
+    "choices": [
+      "배열에 원소를 하나도 추가할 수 없어 모든 참조 배열의 길이가 컴파일 시점에 0으로 고정되는 문제가 생긴다",
+      "배열의 원소를 읽을 때마다 행 우선 배치와 열 우선 배치가 무작위로 뒤바뀌어 저장된 값이 오염되는 문제가 생긴다",
+      "Cat[]을 Animal[]에 대입한 뒤 Dog를 넣는 코드가 컴파일을 통과하고 런타임 예외를 낸다",
+      "제네릭 타입 매개변수를 전혀 함께 쓸 수 없어 배열 대신 연결 리스트만 사용하도록 문법적으로 강제된다"
+    ],
+    "answer": 2,
+    "okMsg": "공변 가변 배열은 컴파일 타임에 타입 오류를 못 잡고, 실행 시점마다 원소 타입을 검사해 ArrayStoreException을 던져야 합니다!",
+    "explanationHtml": "이 교훈 때문에 이후 도입된 Java 제네릭 컬렉션(List<T>)은 불변(Invariant)으로 설계되고 와일드카드(? extends / ? super)로 변성을 제어합니다."
+  },
+  {
+    "source": "EP.12 중",
+    "stemHtml": "Java 제네릭 와일드카드에서 <strong>PECS(Producer Extends, Consumer Super)</strong> 원칙이 뜻하는 바를 바르게 설명한 것은?",
+    "choices": [
+      "값을 읽기만 하는 생산자는 공변(? extends T)으로, 값을 넣는 소비자는 반공변(? super T)으로 선언한다",
+      "값을 꺼내 읽기만 하는 생산자는 반공변(? super T)으로, 값을 집어넣는 소비자는 공변(? extends T)으로 선언한다",
+      "모든 제네릭 클래스는 반드시 Object를 직접 상속해야 하며 다중 인터페이스 구현을 원천 금지한다는 원칙이다",
+      "컴파일 시점에 모든 제네릭 타입 매개변수 정보를 지우지 않고 런타임 바이트코드까지 영구 보존해야 한다는 원칙이다"
+    ],
+    "answer": 0,
+    "okMsg": "Producer(읽기 전용)는 공변(? extends T), Consumer(쓰기 전용)는 반공변(? super T)이 바로 PECS 원칙입니다!",
+    "explanationHtml": "예컨대 Collections.copy(dest, src)에서 데이터를 주는 src는 ? extends T, 데이터를 받는 dest는 ? super T를 사용합니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "C++/Rust의 제네릭 구현 방식인 <strong>단형화(Monomorphization)</strong>와 Java의 <strong>타입 소거(Type Erasure)</strong>를 비교한 설명으로 가장 정확한 것은?",
+    "choices": [
+      "타입 소거는 구체 타입마다 별도 클래스 파일을 생성해 실행 속도가 가장 빠르고, 단형화는 런타임에 모든 타입을 Object로 바꿔 처리한다",
+      "단형화는 컴파일 시점에 타입 검사를 생략하고 실행 중에 확인하며, 타입 소거는 실행 시점에만 제네릭 타입 매개변수를 동적으로 검사한다",
+      "타입 소거를 사용하면 컴파일된 바이트코드 안에 List[String]과 List[Integer]의 구체 타입 구분 정보가 런타임까지 완벽히 보존된다",
+      "단형화는 구체 타입별 기계어를 생성해 빠르지만 코드가 커지고, 타입 소거는 코드를 공유하지만 박싱 오버헤드가 생긴다"
+    ],
+    "answer": 3,
+    "okMsg": "단형화(C++/Rust)는 제로 코스트 추상화를 달성하는 대신 코드 비대화(Code Bloat)와 컴파일 시간 증가가, 타입 소거(Java)는 하위 호환과 작은 코드 대신 박싱/캐스팅 비용이 따릅니다!",
+    "explanationHtml": "두 방식은 제네릭 구현에서의 대표적인 공간·컴파일 시간 vs 실행 속도 트레이드오프입니다."
+  },
+  {
+    "source": "EP.12 상",
+    "stemHtml": "다음 중 현대 타입 시스템에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 대수적 자료형에서 <code>bool</code>(2가지)과 <code>Option&lt;bool&gt;</code>(3가지)의 곱 타입은 총 6가지 상태를 가진다.<br>ㄴ. <code>Result&lt;T, E&gt;</code>는 예외를 던지는 대신 실패 가능성을 반환 타입 자체에 포함시켜 호출자가 오류 처리를 명시하게 유도한다.<br>ㄷ. <code>Option&lt;T&gt;</code>를 사용하면 프로그램에서 모든 논리적 버그와 무한 루프까지 컴파일 시점에 100% 차단된다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—Option[T]는 Null 역참조 오류를 타입 수준에서 막아 줄 뿐, 모든 논리 버그나 정지 문제(무한 루프)를 해결하지는 못합니다.",
+    "explanationHtml": "곱 타입의 크기는 각 구성 타입 크기의 곱(2 × 3 = 6)이며(ㄱ), Result<T, E>는 오류를 일급 값으로 다룹니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

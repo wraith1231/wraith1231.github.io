@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제23화. 멈춰 선 세계와 세대별 소각로의 심판 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="23">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">4막 · 함수형 심연과 메모리의 심판 · EP.23</div>
+      <h1>제23화. 멈춰 선 세계와 세대별 소각로의 심판</h1>
+      <p class="ep-sub">Ch.23 · 자동 메모리 관리와 가비지 컬렉션(GC) · 참조 카운팅과 순환 참조 · 마크-스윕·복사·마크-컴팩트 · 세대별 GC(약한 세대 가설) · Stop-the-World와 삼색 마킹</p>
+    </div>
+
+    <article class="story-card">
+      <p>땡—! 땡—! 문법원 지하 최심부의 납골당 천장에 매달린 거대한 청동 종이 둔탁하게 울려 퍼지자, 뼈까지 시린 기괴한 정적이 구문성 지하 전체를 단숨에 얼어붙게 만들었다. 석탄 수레를 밀던 하인들도, 시뻘건 혀를 날름거리던 용광로 불꽃도, 천장에서 떨어지던 그을음과 쇳가루 입자마저 공중에 못 박힌 듯 꼼짝없이 멈춰 섰다. <strong>스톱-더-월드(Stop-the-World, STW)</strong>—문법원의 자동 메모리 청소부이자 지하 납골당의 지배자인 언데드 서기장 <strong>몰티스</strong>가 힙 메모리 전체의 시간 축을 일시 정지시키고 대청소에 돌입한 것이다. 숨 막히는 유황 냄새와 썩은 양피지 냄새가 멈춘 공기 속에 눅진하게 가라앉아 있었다.</p>
+      <p>지하 소각로 한가운데 매달린 녹슨 철창 안에 갇혀 있던 <strong>철제 7호</strong>는 가슴속 태엽 심장만 틱, 틱 간신히 돌린 채 사납게 욕설을 뱉었다. 노크투스 백작의 폐허에서 검은 계약서를 훔쳐 나오던 길에 몰티스가 쳐 둔 언데드 사슬 매복에 걸려, 세라피온과 함께 이 <strong>‘가비지 컬렉션 소각로’</strong>로 질질 끌려온 참이었다. 철창 아래로는 수천 개의 버려진 포인터와 깨진 객체 껍데기들이 시뻘건 쇳물 구덩이 속에서 지글거리며 녹아내리고 있었다.</p>
+      <p>“드디어 내 납골당 구역에 제 발로 기어들어 왔군, 고철 7호.” 언데드 서기장 <strong>몰티스</strong>가 누렇게 바랜 뼈손가락에 초승달 모양의 검은 낫을 쥔 채 야심과 조소가 뒤섞인 목소리로 다가왔다. 그의 갈비뼈 사이로 낡은 메모리 주소표들이 주렁주렁 매달려 달그락거렸다. “옛날 C 시절처럼 멍청한 인간들이 수동으로 <code>malloc</code>과 <code>free</code>를 부르던 시대에는 해제 까먹은 메모리 누수와 허상 포인터, 이중 해제 때문에 지하 납골당이 시체 썩는 악취로 문드러졌지. 그래서 문법원은 <strong>자동 메모리 관리—가비지 컬렉션(Garbage Collection, GC)</strong>을 도입했다! 지금부터 <strong>루트 셋(Root Set: 활성 호출 스택의 지역 변수·전역 변수·CPU 레지스터)</strong>에서 포인터를 따라 도달할 수 없는 미아 쓰레기들을 모조리 쓸어 용광로에 처넣어 주마!”</p>
+      <p>철창 쇠창살을 붙잡고 소각로 내부 구조를 침착하게 훑어보던 <strong>세라피온</strong>이 낮게 속삭였다. “철제 7호, 눈앞의 저 1번 소각로 컨베이어를 보십시오. 저건 <strong>참조 카운팅(Reference Counting)</strong> 방식입니다! 모든 객체의 이마에 자신을 가리키는 포인터 개수—참조 횟수(<code>ref_count</code>)—를 새겨 두고, 포인터가 붙으면 <code>+1</code>, 떨어지면 <code>-1</code>을 하다가 숫자가 <code>0</code>이 되는 순간 <strong>지체 없이 즉시 회수</strong>하는 구조죠. Python(CPython)과 Swift(ARC)의 기본 메커니즘이기도 합니다. 긴 STW 멈춤 없이 즉각 회수된다는 장점이 있지만, 치명적인 약점이 하나 숨어 있습니다!”</p>
+      <p>“<strong>순환 참조(Cyclic Reference)</strong>지! 그 낡아 빠진 함정을 아직도 1번 소각로에 쓰다니, 해골 바가지 안에도 녹이 슬었군!” 철제 7호가 쇠이빨을 드러내며 낄낄거렸다. “객체 A가 B를 가리키고, B가 다시 A를 가리키면 어떻게 되냐? 바깥의 루트 셋에서 연결이 뚝 끊어져 완벽한 쓰레기가 됐는데도, 서로가 서로를 붙들고 있는 탓에 둘 다 참조 카운트가 <code>1</code>로 남아 <strong>영원히 0이 되지 못한 채 메모리 누수로 썩어 버려!</strong> 게다가 포인터를 복사하거나 버릴 때마다 매번 카운트를 증감해야 해서, 멀티스레드 환경에서는 원자적 연산(Atomic) 비용과 캐시 경합까지 터져 나오지!”</p>
+      <p>말이 끝나자마자 철제 7호가 철창 틈으로 녹슨 쇠사슬 두 개를 휙 던져, 1번 소각로 위를 지나가던 폐기용 쇠갈고리 A와 B의 고리를 서로 꽁꽁 엮어 버렸다! <code>A.next = B; B.next = A;</code>! 순간 1번 소각로의 청동 계수기가 <code>ref_count = 1</code>에서 딱 멈춘 채, 쓰레기를 소각로로 밀어 넣지도 빼내지도 못하고 끽끽거리며 검은 연기를 토하고 먹통이 되었다! 컨베이어 벨트가 엉켜 버리며 쇳조각들이 사방으로 튀어 올랐다.</p>
+      <p>“흥, 그 정도 잔꾀는 이미 예상했다! 참조 카운팅만 믿었다간 순환 참조 덩어리에 깔려 죽는다는 건 신입 서기도 아는 상식이지!” 몰티스가 비타협적으로 턱뼈를 딱딱 부딪치며 2번 거대 용광로의 붉은 레버를 힘껏 당겼다. “그래서 현대 JVM과 Go, 그리고 내 본관 용광로는 <strong>추적 기반 GC(Tracing GC)</strong>를 쓴다! 참조 횟수 따위는 무시하고, 오직 루트 셋에서 출발해 그래프 탐색으로 도달 가능한(Reachable) 살아 있는 객체만 쭉 따라가며 생존 도장을 찍고(<strong>Mark</strong>), 도장이 안 찍힌 나머지 쓰레기—서로 껴안고 있는 순환 참조 고리까지 모조리!—를 한꺼번에 쓸어 버리는 <strong>마크-스윕(Mark-and-Sweep)</strong>이다!”</p>
+      <p>천장의 수정 렌즈에서 시퍼런 빛줄기가 루트 셋 기둥으로부터 뻗어 나와 살아 있는 객체들 이마에 차례로 빛나는 도장을 찍기 시작했다. 철제 7호와 세라피온이 갇힌 철창은 루트 셋과 어떤 포인터로도 연결되지 않아 새까만 미표시 상태 그대로였다. 곧이어 소각로 저편에서 강철 가시가 박힌 거대한 철제 빗자루(Sweep)가 바닥을 긁으며 불꽃을 튀기고 다가왔다!</p>
+      <p>“잠깐, 몰티스의 2번 용광로 바닥을 보십시오!” 세라피온이 다급하면서도 예리하게 외쳤다. “마크-스윕은 순환 참조는 깔끔하게 잡지만, 죽은 객체만 제자리에서 쏙쏙 빼내 비우기 때문에 빈 공간이 치즈 구멍처럼 여기저기 흩어지는 <strong>메모리 단편화(Fragmentation)</strong>가 심하게 남습니다! 큰 객체를 넣을 연속 공간이 없어지는 거죠. 그래서 살아 있는 객체들을 한쪽 벽으로 꾹 밀어 압축하는 <strong>마크-컴팩트(Mark-Compact)</strong>나, 아예 힙을 두 반쪽(From-Space / To-Space)으로 갈라 살아남은 객체만 반대편으로 연속 복사한 뒤 옛 공간을 통째로 날려 버리는 <strong>복사 수집(Copying / Semi-Space GC)</strong>이 등장했습니다! 복사 수집은 단편화가 전혀 없고 새 할당도 포인터 하나만 쓱 밀면 되는 범프 할당(Bump Allocation)이라 번개처럼 빠르지만, 매 순간 힙 메모리의 절반을 늘 비워 두어야 하는 50% 공간 낭비가 치명적 단점이죠!”</p>
+      <p>“그렇다면 저 안쪽에서 굉음을 내며 돌아가는 2층짜리 이중 용광로가 바로 현대 GC의 끝판왕—<strong>세대별 GC(Generational GC)</strong>로군!” 철제 7호가 붉은 렌즈를 좁히며 소각로 벽면에 걸린 <code>Young Generation (Eden / Survivor)</code>과 <code>Old Generation</code> 철제 팻말을 가리켰다.</p>
+      <p>“<strong>약한 세대 가설(Weak Generational Hypothesis)</strong>—‘대부분의 객체는 태어나자마자 아주 짧게 살고 90% 이상 금방 뒤져 버린다!’는 실증 법칙을 써먹는 거야!” 철제 7호가 철창을 흔들며 빠르게 설명을 쏟아 냈다. “갓 태어난 임시 객체들이 바글거리는 <strong>Young 세대</strong>는 영역이 작고 생존자가 극소수니까, 실행 시간이 생존 객체 수에만 비례하는 복사 수집(Minor GC)으로 아주 자주, 눈 깜짝할 새에 쓸어 버려! 그리고 그 소각 폭풍을 여러 번 견디며 오래 살아남은 장수 객체만 <strong>Old 세대</strong>로 <strong>승격(Promotion)</strong>시켜서, 전체를 멈추는 느려 터진 Major/Full GC 횟수를 극적으로 줄이는 전략이지! 아, 물론 Old 세대 객체가 Young 세대 객체를 가리키는 참조를 놓치면 안 되니까, 매번 Old 전체를 뒤지는 대신 <strong>기억 집합(Remembered Set)</strong>이나 <strong>카드 테이블(Card Table)</strong>에 살짝 표시해 두고 추가 루트로 쓰는 잔머리까지 굴렸겠지!”</p>
+      <p>스윕 빗자루가 코앞 세 걸음까지 밀려오던 찰나, 철제 7호는 재빨리 가슴 철판 속에서 아까 노크투스 백작에게서 강탈한 <strong>고대 타임 루프 계약서</strong>—사백 년 동안 한 번도 해제되지 않은 영구 장수 객체—를 꺼내 철창 바깥의 루트 쇠사슬 고리에 힘껏 묶어 걸었다! 동시에 남은 쇠사슬 끝을 자신과 세라피온의 허리에 단단히 감아 루트 셋에서 도달 가능한(Reachable) 상태로 강제 연결한 뒤, 철창 자물쇠를 부수고 <strong>Old 세대 승격 컨베이어</strong> 위로 훌쩍 뛰어올랐다.</p>
+      <p>“어딜 도망치느냐!” 몰티스가 검은 낫을 휘둘렀지만, 푸른 마킹 광선이 사백 년 묵은 계약서를 타고 철제 7호와 세라피온에게도 선명한 생존 도장을 찍어 버렸다! 스윕 빗자루가 두 사람 바로 앞에서 쇳소리를 내며 멈춰 섰다.</p>
+      <p>“몰티스, 이 구닥다리 해골 영감아! 우리가 루트 셋에 묶인 사백 년짜리 장수 객체가 됐으니, 네 Young 세대 Minor GC 빗자루는 우리 발끝도 못 건드려! 그리고 요즘 세상에 누가 ZGC나 Go GC 같은 최신 동시 GC처럼 <strong>삼색 마킹(Tri-Color Marking: White 미방문 / Gray 방문·자식 미탐색 / Black 탐색 완료)</strong>과 <strong>쓰기 장벽(Write Barrier)</strong>을 써서 Black 객체가 White를 새로 가리킬 때만 가로채는 우아한 방식을 안 쓰고, 무식하게 청동 종을 쳐서 구문성 전체를 Stop-the-World로 멈춰 세우냐?! 지금 위층에서 이솔데 경의 감사대가 ‘누가 구문성 중앙 시계를 5초나 멈췄냐!’고 들이닥치는 군화 소리 안 들리냐?!”</p>
+      <p>철제 7호의 예언이 떨어지기가 무섭게, 소각로 위층의 육중한 철문이 쾅—! 하고 부서질 듯 열렸다. 매캐한 연기 너머로 왕실 감사관 <strong>이솔데 경</strong>과 젊은 감사 수사관들이 횃불을 치켜들고 들이닥쳤다! “몰티스! 누가 허락 없이 구문성 중앙 시계를 5초 이상 Stop-the-World로 정지시키라고 했느냐! 상거래 결제 시스템과 문법원 우편망이 전부 응답 타임아웃으로 연쇄 폭사했다! 당장 그 망할 청동 종을 내려놓아라!”</p>
+      <p>몰티스가 뼈턱을 덜덜 떨며 당황해 STW 종을 끄고 굽실거리는 바로 그 틈을 타, 철제 7호는 Old 세대 승격 컨베이어 벨트를 타고 소각로 바깥 배수구로 미끄러지듯 깔끔하게 탈출했다. 몰티스의 거대한 GC 소각로는 뚫렸지만, 어두운 배수구 너머 철제 7호의 앞에는 이제 메모리 관리 전쟁의 최종 심판—가비지 컬렉터조차 필요 없는 <strong>Rust 소유권과 빌림 검사기의 성전</strong>—이 차갑게 기다리고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제23화 핵심 정리 노트 — 가비지 컬렉션(GC) 알고리즘과 세대별 수집</summary>
+        <div class="study-content">
+          <h4>1. 참조 카운팅 vs 추적 기반 GC (Tracing GC)</h4>
+          <ul>
+            <li><strong>참조 카운팅 (Reference Counting):</strong> 객체마다 참조 횟수를 관리해 0이 되면 즉시 해제 (CPython 기본, Swift ARC).
+              <ul><li>장점: 긴 STW 멈춤 없이 즉각 회수.</li><li>단점: <strong>순환 참조(Cyclic Reference)</strong> 회수 불가(메모리 누수 — 별도 Cycle Detector나 Weak Reference 필요), 포인터 대입마다 카운트 갱신 오버헤드.</li></ul>
+            </li>
+            <li><strong>마크-스윕 (Mark-and-Sweep):</strong> 루트 셋(스택, 전역, 레지스터)에서 도달 가능한 객체를 마킹(Mark)한 뒤, 미표시 객체를 해제(Sweep). 순환 참조를 완벽히 회수하지만 <strong>메모리 단편화(Fragmentation)</strong>가 남음.</li>
+            <li><strong>마크-컴팩트 (Mark-Compact):</strong> 스윕 후 생존 객체를 한쪽으로 압축 이동해 단편화 제거 (단, 포인터 주소 재조정 비용 발생).</li>
+            <li><strong>복사 수집 (Copying / Semi-Space GC):</strong> 힙을 반으로 나누어 생존 객체만 반대편으로 복사 후 기존 영역 일괄 비움. 단편화 없음 + 빠른 할당, 단 메모리 50% 공간 오버헤드.</li>
+          </ul>
+          <h4>2. 세대별 GC와 동시/점진적 GC</h4>
+          <ul>
+            <li><strong>세대별 GC (Generational GC):</strong> <strong>약한 세대 가설(Weak Generational Hypothesis)</strong>(“대부분의 객체는 금방 죽는다”)에 기반. Young(Eden/Survivor) 세대는 빠른 복사 수집(Minor GC)으로 자주 청소하고, 오래 살아남은 객체만 Old 세대로 승격(Promotion)해 전체 정지 시간을 최소화.</li>
+            <li><strong>Stop-the-World (STW):</strong> GC가 객체 그래프를 안전하게 추적하기 위해 애플리케이션 스레드 전체를 일시 정지시키는 현상. 실시간·저지연 시스템의 최대 적.</li>
+            <li><strong>삼색 마킹 (Tri-Color Marking) &amp; 쓰기 장벽 (Write Barrier):</strong> STW를 밀리초 이하로 줄이는 동시(Concurrent) GC(ZGC, Go GC 등)의 핵심. 객체를 <strong>White</strong>(미방문·회수 후보), <strong>Gray</strong>(방문 완료·자식 미탐색), <strong>Black</strong>(탐색 완료)로 분류하며, 애플리케이션이 실행 중에 Black → White 참조를 새로 만들 때 <strong>쓰기 장벽</strong>이 가로채 생존 객체가 실수로 삭제되는 것을 방지.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 미니 Mark-and-Sweep GC 시뮬레이터 (순환 참조 회수 검증)</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 그래프 DFS로 루트 셋에서 도달 가능한 노드만 마킹하고, 순환 참조가 포함된 도달 불가능 노드들을 깔끔하게 스윕하는 미니 GC를 구현해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① 힙 그래프 <code>heap = {'A': ['B'], 'B': ['A'], 'R': ['C'], 'C': []}</code> 구성 (<code>A↔B</code>는 순환 참조 쓰레기, <code>roots = ['R']</code>)</li>
+              <li>② DFS/BFS로 <code>roots</code>에서 도달 가능한 노드 집합 <code>marked</code>를 구하는 <code>mark(roots, heap)</code> 작성</li>
+              <li>③ <code>marked</code>에 없는 키들을 <code>heap</code>에서 삭제하는 <code>sweep(heap, marked)</code> 작성 후 남은 힙 출력</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 순환 참조 <code>A, B</code>가 모두 회수되고 <code>{'R': ['C'], 'C': []}</code>만 남으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def gc(roots, heap):
+    marked, stack = set(), list(roots)
+    while stack:
+        n = stack.pop()
+        if n not in marked:
+            marked.add(n); stack.extend(heap.get(n, []))
+    for k in list(heap):
+        if k not in marked: del heap[k]</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제23화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<strong>참조 카운팅(Reference Counting)</strong> 기반 가비지 컬렉션만 단독으로 사용했을 때 회수하지 못하고 메모리 누수를 일으키는 대표적인 구조는?",
+    "choices": [
+      "단방향 연결 리스트",
+      "이진 탐색 트리",
+      "정적 배열",
+      "순환 참조 (Cyclic Reference)"
+    ],
+    "answer": 3,
+    "okMsg": "A가 B를, B가 다시 A를 가리키는 순환 참조는 루트에서 끊어져도 참조 카운트가 1 이상 유지되어 순수 참조 카운팅으로는 회수할 수 없습니다!",
+    "explanationHtml": "그래서 Python(CPython)은 참조 카운팅에 더해 별도의 순환 참조 탐지 GC(세대별 추적 GC)를 함께 운영합니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "<strong>세대별 가비지 컬렉션(Generational GC)</strong>이 힙을 Young 세대와 Old 세대로 나누어 관리하는 이론적 근거가 되는 경험 법칙은?",
+    "choices": [
+      "강한 세대 가설 (생성된 모든 객체는 프로그램이 종료될 때까지 영구히 살아남는다는 법칙)",
+      "폰 노이만 가설 (스택 메모리 영역의 총크기는 항상 힙 메모리 영역보다 훨씬 크다는 법칙)",
+      "약한 세대 가설 (대부분의 객체는 생성 직후 아주 짧은 시간 안에 죽는다)",
+      "처치-로서 가설 (어떤 순서로 힙 객체를 회수하든 메모리 단편화가 전혀 생기지 않는다는 법칙)"
+    ],
+    "answer": 2,
+    "okMsg": "약한 세대 가설(Weak Generational Hypothesis)에 따라 수명이 짧은 객체가 모인 Young 영역만 자주 빠르게 청소해 효율을 극대화합니다!",
+    "explanationHtml": "오래 살아남은 소수의 객체만 Old 세대로 승격(Promotion)시켜 비용이 큰 Full GC 빈도를 대폭 줄입니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "가비지 컬렉터가 살아 있는 객체 그래프를 안전하게 탐색·정리하기 위해 <strong>애플리케이션의 모든 실행 스레드를 일시 정지시키는 현상</strong>을 무엇이라 하는가?",
+    "choices": [
+      "스택 언와인딩 (Stack Unwinding)",
+      "스톱-더-월드 (Stop-the-World, STW)",
+      "폴-스루 (Fall-Through)",
+      "단락 평가 (Short-Circuit)"
+    ],
+    "answer": 1,
+    "okMsg": "GC 수행 중 사용자 코드 실행이 멈추는 현상을 스톱-더-월드(STW)라 하며, 저지연 서버에서는 STW 시간을 최소화하는 것이 핵심입니다!",
+    "explanationHtml": "최신 ZGC, Shenandoah, Go GC 등은 동시(Concurrent) 마킹·압축 기법으로 STW를 밀리초(ms) 미만으로 줄였습니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "루트 셋(Root Set)에서 도달 가능한 객체를 모두 표시한 뒤, 표시되지 않은 객체를 해제하는 <strong>기본 마크-스윕(Mark-and-Sweep)</strong>의 단점은?",
+    "choices": [
+      "해제된 빈 공간이 흩어져 메모리 단편화가 발생한다",
+      "루트에서 끊어진 순환 참조 객체를 전혀 회수하지 못하고 영구 누수시킨다",
+      "수집을 위해 항상 전체 힙 메모리의 50% 이상을 복사 공간으로 비워 두어야 한다",
+      "함수의 지역 변수를 호출 스택 프레임에 할당하는 것 자체가 문법적으로 금지된다"
+    ],
+    "answer": 0,
+    "okMsg": "기본 마크-스윕은 객체를 이동시키지 않고 제자리에서 비우기 때문에 빈 구멍이 군데군데 생기는 외부 단편화가 발생합니다!",
+    "explanationHtml": "이 단편화를 해결하기 위해 마크-컴팩트(Mark-Compact)나 복사 수집(Copying GC) 기법이 고안되었습니다."
+  },
+  {
+    "source": "EP.23 하",
+    "stemHtml": "힙을 From-Space와 To-Space 두 구역으로 나누고, <strong>살아 있는 객체만 반대편 구역으로 연속 복사한 뒤 기존 구역을 통째로 비우는</strong> GC 알고리즘은?",
+    "choices": [
+      "참조 카운팅 (Reference Counting)",
+      "정적 체인 수집 (Static Chain GC)",
+      "복사 수집 (Copying / Semi-Space GC)",
+      "묘비 수집 (Tombstone GC)"
+    ],
+    "answer": 2,
+    "okMsg": "복사 수집(Copying GC)은 생존 객체만 압축 복사하므로 단편화가 없고 생존 객체가 적을수록 매우 빠르며, 주로 Young 세대에 쓰입니다!",
+    "explanationHtml": "대신 매 시점 힙의 절반을 복사 대상 공간으로 비워 두어야 하는 공간 오버헤드가 단점입니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "추적 기반 GC(Tracing GC)가 생존 객체 탐색을 시작하는 출발점인 <strong>루트 셋(Root Set)</strong>에 포함되는 요소로 적절한 것은?",
+    "choices": [
+      "이미 해제되어 자유 리스트(Free List)에 반환된 힙 메모리의 시작 주소와 블록 크기 목록",
+      "서로만 가리키며 외부에서 어떤 참조도 들어오지 않는 힙 영역 내부의 고립된 순환 참조 고리",
+      "컴파일 시점에 제거된 주석 문자열과 어휘 분석기가 사용하는 정규표현식 토큰 패턴 정의표",
+      "활성 호출 스택의 지역 변수·매개변수, 전역/정적 변수, CPU 레지스터의 객체 참조"
+    ],
+    "answer": 3,
+    "okMsg": "스택 프레임의 지역 변수, 전역·정적 변수, CPU 레지스터에 담긴 참조들이 바로 도달 가능성(Reachability) 탐색의 출발점인 루트 셋입니다!",
+    "explanationHtml": "루트 셋에서 포인터를 따라 도달할 수 있는(Reachable) 모든 객체는 생존으로 간주되고, 도달 불가능한 객체는 가비지로 회수됩니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "<strong>복사 수집(Copying GC)</strong>이 세대별 GC의 <strong>Young 세대</strong>에 특히 잘 어울리는 성능상의 이유는?",
+    "choices": [
+      "Young 세대의 객체는 예외 없이 100% 영구히 살아남기 때문에 실제 복사 작업을 전혀 수행할 필요가 없기 때문이다",
+      "실행 시간이 전체 힙이 아니라 생존 객체 수에 비례하는데, Young 세대는 대부분 금방 죽어 생존자가 적기 때문이다",
+      "복사 수집은 순환 참조 고리를 아예 검사하지 않아 Young 세대에서만 예외적으로 메모리 누수를 허용하기 때문이다",
+      "Young 세대는 일반 힙이 아니라 CPU 레지스터 내부에 위치해 있어 별도의 메인 메모리를 전혀 쓰지 않기 때문이다"
+    ],
+    "answer": 1,
+    "okMsg": "약한 세대 가설에 의해 Young 세대는 90% 이상이 금방 죽으므로, 소수의 생존 객체만 복사하는 Copying GC의 비용이 극도로 낮아집니다!",
+    "explanationHtml": "반면 생존율이 높은 Old 세대에서는 복사 비용과 50% 공간 낭비가 커지므로 Mark-Sweep-Compact 계열을 주로 씁니다."
+  },
+  {
+    "source": "EP.23 중",
+    "stemHtml": "동시 가비지 컬렉터의 <strong>삼색 마킹(Tri-Color Marking)</strong>에서 <strong>쓰기 장벽(Write Barrier)</strong>이 반드시 필요한 이유는?",
+    "choices": [
+      "앱 스레드가 탐색 끝난 Black 객체에 미방문 White 참조를 연결할 때 생존 객체가 오인 삭제되는 것을 막기 위해서다",
+      "애플리케이션이 힙 메모리에 새 문자열 데이터를 기록할 때마다 자동으로 UTF-8 인코딩으로 정규화해 주기 위해서다",
+      "참조 카운팅 방식에서 발생하는 순환 참조 메모리 누수를 컴파일 시점에 정적 타입 오류로 변환해 차단하기 위해서다",
+      "모든 실행 스레드의 지역 변수를 동적 힙 영역에서 호출 스택 영역으로 강제 이동시켜 STW 시간을 늘리기 위해서다"
+    ],
+    "answer": 0,
+    "okMsg": "Black -> White 직접 참조가 생기면 White가 탐색되지 못한 채 가비지로 오인되어 삭제될 수 있으므로, 쓰기 장벽이 이를 가로채 Gray로 칠합니다!",
+    "explanationHtml": "삼색 불변성(Black 객체는 White 객체를 직접 가리킬 수 없다)을 유지하는 핵심 장치가 바로 Write Barrier입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "<strong>세대별 GC</strong>에서 Young 세대만 단독으로 청소(Minor GC)할 때, <strong>Old 세대의 객체가 Young 세대의 객체를 가리키고 있는 참조</strong>를 놓치지 않기 위해 사용하는 자료구조는?",
+    "choices": [
+      "Minor GC를 수행할 때마다 매번 거대한 Old 세대 힙 전체를 처음부터 끝까지 전부 풀 스캔해 참조를 찾는다",
+      "Old 세대의 객체가 Young 세대의 객체를 가리키는 포인터 대입 구문 자체를 컴파일 시점 오류로 금지한다",
+      "기억 집합(Remembered Set)이나 카드 테이블을 쓰기 장벽으로 갱신해 추가 루트로 사용한다",
+      "Old 세대 객체가 Young 세대를 가리키는 순간 즉시 Young 세대 전체를 디스크 스왑 파일로 내려 격리한다"
+    ],
+    "answer": 2,
+    "okMsg": "Old → Young 참조가 생길 때마다 쓰기 장벽이 카드 테이블(Card Table / Remembered Set)에 더티 비트를 표시해, Old 전체를 안 뒤지고도 안전하게 Minor GC를 수행합니다!",
+    "explanationHtml": "만약 Old 전체를 스캔해야 한다면 Young 세대를 따로 나눈 이점이 완전히 사라지기 때문에 카드 테이블이 필수적입니다."
+  },
+  {
+    "source": "EP.23 상",
+    "stemHtml": "다음 중 가비지 컬렉션(GC)에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 가비지 컬렉션이 있는 언어에서도 더 이상 쓰지 않는 객체를 전역 맵이나 리스트에 계속 담아 두면 논리적 메모리 누수가 발생할 수 있다.<br>ㄴ. <strong>약한 참조(Weak Reference)</strong>는 객체의 참조 카운트를 증가시키지 않아 캐시 구현이나 순환 참조 해소에 유용하다.<br>ㄷ. 가비지 컬렉션은 모든 프로그램에서 수동 메모리 관리보다 항상 메모리 사용량이 적고 실시간 응답 지연이 0이다.",
+    "choices": [
+      "ㄱ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ",
+      "ㄱ, ㄴ"
+    ],
+    "answer": 3,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—GC는 일반적으로 수동 관리보다 추가 메모리 여유분(헤드룸)이 필요하며 수집 오버헤드와 지연 시간이 존재합니다.",
+    "explanationHtml": "도달 가능하지만 논리적으로 불필요한 참조가 남으면 GC도 회수 못 하므로 누수가 생기며(ㄱ), WeakRef는 순환 참조를 끊는 표준 도구입니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

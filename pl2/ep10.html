@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제10화. 녹아내린 세금 장부와 암묵적 형변환의 사기극 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="10">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.10</div>
+      <h1>제10화. 녹아내린 세금 장부와 암묵적 형변환의 사기극</h1>
+      <p class="ep-sub">Ch.10 · 정적/동적 타입 vs 강/약 타입 · 타입 동치(명목적/이름 동치 vs 구조적 동치) · 타입 변환(확대·축소 변환, 묵시적 강제변환 Coercion vs 명시적 캐스팅)</p>
+    </div>
+
+    <article class="story-card">
+      <p>이튿날 오전, 구문성 왕실 재무청 대강당은 폭풍이 닥치기 직전 같은 팽팽한 긴장감으로 가득했다. 높은 스테인드글라스 창문 너머로 들어온 햇살이 묵은 양피지 먼지와 밀랍 냄새가 밴 공기를 갈랐다. 단상 중앙에는 <strong>이솔데 경</strong>이 냉정하고 완고한 표정으로 철제 왕실 감사봉을 쥔 채 앉아 있었고, 피고석에는 반투명한 꿀색 슬라임 재무관 <strong>글루타 경</strong>이 순박한 얼굴로 말랑한 젤리 손을 공손히 모으고 있었다. 방청석 맨 앞줄에는 쇠사슬 대신 왕실 감사원이 발급한 임시 증인 완장을 팔뚝에 감은 <strong>철제 7호</strong>와 <strong>세라피온</strong>이 나란히 앉아 있었다. 방청석 구석 기둥 뒤에서는 까마귀 수인 <strong>브람</strong>이 검은 깃털을 매만지며 “오늘 젤리 한 마리 제대로 삶아지겠네” 하고 나직이 낄낄거렸다.</p>
+      <p>“자, 공개 청문회를 시작한다.” 이솔데 경이 냉담하게 선언하며 감사봉을 탁자에 한 번 두드렸다. “글루타 재무관. 어제 모르켈 추기경의 동적 스코프 세법 사기 건에 이어, 자네가 관리하는 왕실 세금 장부에서도 작년 한 해 금화 4만 냥이 흔적도 없이 증발했다는 제보가 들어왔다. 해명해 보아라.”</p>
+      <p>“어머나, 이솔데 경! 저는 정말로 순수하고 직관적으로 장부를 합산했을 뿐이에요!” 글루타 경이 꿀색 젤리 뺨을 부풀리며 억울한 듯 답했다. 뱃속에서 소화되지 않은 금빛 사탕 조각이 데굴데굴 굴렀다. “저기 방청석에 앉아 있는 고철 사기꾼이 곡물 시장 때 앙심을 품고 또 모함을 한 모양인데, 제 장부는 단 한 번의 컴파일 오류도, 단 한 번의 런타임 예외도 없이 깔끔하게 통과되었다고요!”</p>
+      <p>철제 7호가 쇠의자를 끼익 밀며 벌떡 일어섰다. 가슴팍 태엽이 사납게 감겼다. “오류가 안 났다고? 당연하지! 네 장부 언어가 <strong>약타입(Weakly Typed)</strong>에 <strong>묵시적 강제변환(Implicit Coercion)</strong>을 미친 듯이 허용하는 쓰레기 언어니까 오류가 안 나고 조용히 금화를 훔쳐 먹은 거지! 오류를 안 띄우는 게 깨끗한 게 아니라, <strong>검출 능력이 썩어 문드러진 거라고!</strong>”</p>
+      <p>철제 7호가 증인대 앞으로 성큼 걸어 나가 글루타 경의 두꺼운 세금 장부를 쫙 펼쳐 방청석을 향해 들어 보였다. 그 안에는 기괴한 계산식 두 줄이 붉은 잉크로 적혀 있었다.</p>
+      <p><code>금고_지출 = "100" + 50   // 결과: "10050"냥</code><br>
+      <code>농노_환급 = (int) 99.99  // 결과: 99냥 (0.99냥씩 증발)</code></p>
+      <p>대강당의 귀족과 서기들이 술렁였다. 세라피온이 증인대 옆에 서서 침착하지만 예리하게 해설을 보탰다. “이솔데 경, 많은 서기들이 <strong>정적/동적 타입(Static vs Dynamic)</strong>과 <strong>강/약 타입(Strong vs Weak)</strong>을 한데 섞어 혼동합니다. 정적/동적은 ‘타입 검사를 <em>언제</em> 하느냐(컴파일 시점 vs 실행 시점)’의 문제이고, 강/약은 ‘서로 다른 타입을 섞어 쓰거나 타입 규칙을 우회하려 할 때 언어 시스템이 <em>얼마나 엄격하게 막느냐</em>’의 문제입니다. 정적 검사는 실행 전에 오류를 잡아내지만, 동적 검사는 테스트되지 않은 분기의 타입 오류를 영영 놓칠 수 있죠.”</p>
+      <p>“맞아!” 철제 7호가 기름 묻은 쇠손가락으로 2×2 사분면을 허공에 선명하게 그렸다. “Python이나 Ruby는 실행 중에 타입을 검사하는 <strong>동적 타입</strong>이지만 <code>"100" + 50</code>을 쓰면 즉시 <code>TypeError</code>를 터뜨려 막아 주는 <strong>강타입(Strongly Typed)</strong>이야. Java나 Rust, Haskell은 <strong>정적 + 강타입</strong>이고. 반대로 C는 컴파일 시점에 검사하는 <strong>정적 타입</strong>이지만 판별자 없는 공용체(<code>union</code>), <code>void*</code> 포인터 캐스팅, 가변 인자로 타입 체계를 마음대로 우회할 수 있어 상대적으로 <strong>약타입</strong>에 가깝지. 그리고 JavaScript나 PHP는 동적이면서 약타입이라 <code>"100" + 50</code>을 오류 대신 조용히 문자열 <code>"10050"</code>으로 바꿔 버리는 <strong>묵시적 강제변환(Coercion)</strong>을 저지르고—방금 글루타 경이 딱 그 짓을 해서 왕실 지출 장부를 100배 부풀린 거야!”</p>
+      <p>글루타 경의 투명한 몸뚱이가 부들부들 떨리며 젤리 표면에서 식은땀 같은 점액이 뚝뚝 떨어졌다. “아, 아니에요! 그건 밑에 있는 서기가 실수로 따옴표를 붙여서—”</p>
+      <p>“그럼 두 번째 줄은 어쩔 건데?” 철제 7호가 사납게 몰아붙였다. “데이터 타입 변환에는 <strong>확대 변환(Widening Conversion)</strong>과 <strong>축소 변환(Narrowing Conversion)</strong>이 있어. <code>5 + 2.5</code>처럼 <code>int</code>를 <code>double</code>로 자동 바꾸는 묵시적 확대 변환은 표현 범위가 넓어지니 대체로 안전해. 물론 예외도 있지—32비트 <code>int</code>를 가수부가 23비트뿐인 32비트 단정밀도 <code>float</code>로 확대 변환할 땐 큰 정수에서 하위 비트가 반올림되는 정밀도 손실이 생길 수 있거든. 하물며 <code>double</code>을 <code>int</code>로 깎아 버리는 <strong>축소 변환</strong>은 소수점 이하 데이터가 통째로 날아가는 위험천만한 변환이야! 그래서 정상적인 언어는 축소 변환엔 반드시 명시적 캐스팅을 요구하는데, 네 놈은 농노 4만 명의 환급금마다 묵시적 축소 변환을 걸어 0.99냥씩 깎아 먹었잖아! 그래서 4만 냥이 네 슬라임 뱃속으로 들어간 거고!”</p>
+      <p>강당이 발칵 뒤집혔다. 방청석의 상인들이 고함을 질렀다. 글루타 경이 다급히 화제를 돌리려 젤리 손을 흔들었다. “잠깐만요! 그럼 제 개인 계좌 장부 <code>type NobleGold = int</code>와 왕실 국고 <code>type RoyalGold = int</code>가 섞였다는 건 억지예요! 둘 다 똑같이 <code>int</code> 구조로 되어 있으니 <strong>구조적 타입 동치(Structural Type Equivalence)</strong>에 따라 서로 호환되는 게 정상이잖아요! 타입 이름이 다르다고 사기꾼 취급하는 건 너무해요!”</p>
+      <p>“호오, 드디어 본색을 드러냈군.” 철제 7호가 고압적으로 비웃었다. “이솔데 경, 들으셨습니까? 프로그래밍 언어에서 두 변수의 타입이 같은지 판별하는 <strong>타입 동치(Type Equivalence)</strong>에는 크게 두 가지 규칙이 있습니다.”</p>
+      <p>세라피온이 즉시 개념을 정리했다. “첫째는 <strong>명목적(이름) 타입 동치(Name Type Equivalence)</strong>입니다. 두 변수가 <strong>같은 선언이나 같은 타입 이름</strong>을 가져야만 동일 타입으로 인정하죠. Java, C#, Rust의 구조체와 클래스가 대표적입니다. 컴파일러 구현이 단순하고, <code>NobleGold</code>와 <code>RoyalGold</code>처럼 내부가 똑같이 <code>int</code>라도 도메인 의미가 다른 두 타입을 실수로 섞어 쓰는 사고를 컴파일 시점에 완벽히 차단합니다.”</p>
+      <p>“둘째는 글루타가 방금 변명으로 내세운 <strong>구조적 타입 동치(Structural Type Equivalence)</strong>야.” 철제 7호가 쇠턱을 삐걱였다. “타입 이름이 달라도 <strong>내부 구조(필드 타입과 구성)만 같으면 동일 타입으로 인정</strong>하는 방식이지. TypeScript의 인터페이스나 Go의 인터페이스, ML 등이 쓰는데—유연성은 좋지만, <code>섭씨 온도(float)</code>와 <code>화씨 온도(float)</code>, 혹은 <code>왕실 국고(int)</code>와 <code>글루타 개인 계좌(int)</code>를 구분하지 못하고 아무 경고 없이 섞어 써 버리는 치명적 함정이 있어! 게다가 연결 리스트 노드처럼 자기 자신을 가리키는 재귀 구조체를 비교할 때는 무한 루프를 막는 그래프 방문 처리까지 필요해 컴파일러 구현과 검사 비용도 훨씬 복잡해지지.”</p>
+      <p>이솔데 경은 한참 동안 글루타 경의 장부와 철제 7호의 증언을 냉정하게 대조했다. 대강당에 숨 막히는 정적이 흘렀다. 이윽고 그녀가 철제 왕실 감사봉을 단상에 쾅 내리쳤다.</p>
+      <p>“판결한다. 재무관 글루타 경은 약타입 강제변환과 축소 변환의 허점을 방치해 국고 4만 냥의 오차를 발생시켰다. 왕실 감사 직권으로 글루타 경의 <strong>왕실 세금 장부 관리 권한과 재무 인장</strong>을 즉시 박탈한다!”</p>
+      <p>글루타 경의 꿀색 젤리 몸뚱이가 충격에 물풍선처럼 축 늘어졌다. 그의 가장 큰 무기이자 권력 기반이었던 재무 인장이 중립 감사관 이솔데 경의 손에 압수된 것이다. 글루타 경은 굴종적으로 고개를 숙였지만, 강당을 빠져나가며 철제 7호를 스쳐 지나갈 때 꿀처럼 끈적하고 차가운 목소리로 나직이 속삭였다.</p>
+      <p>“참 똑똑하시네요, 철제 7호 씨… 제가 너무 순박하게 혼자 굴렀나 봐요. 다음번엔 저 혼자 상대하지 않을게요. 제 형님—<strong>비스코스 대판관님</strong>과 손을 잡으면, 당신 같은 고철 사기꾼도 더는 웃지 못할 거예요.”</p>
+      <p>강당 밖 돌계단에 서 있던 철제 7호는 승리의 쾌감에 씩 웃었다. “하! 한 놈 털어냈다! 세라피온, 봤지? 역시 내 방식대로 급소를 찌르니까 이솔데 경도 바로 움직이잖아!”</p>
+      <p>하지만 세라피온의 표정은 잿빛처럼 어두웠다. “철제 7호… 글루타 경이 방금 한 말 못 들으셨습니까? 그동안 서로 앙숙이던 약타입 동적파 글루타와 강타입 교조파 비스코스가 당신 때문에 하나로 뭉치려 하고 있습니다. 게다가 당신, 오늘 청문회에서 이솔데 경에게 넘긴 증거 자료 중에… 가브리엘 공증인의 암시장 장부까지 슬쩍 조작해서 끼워 넣으셨더군요.”</p>
+      <p>철제 7호가 붉은 렌즈를 깜박이지도 않고 차갑게 답했다. “어차피 이 판은 이기는 놈이 법전을 새로 쓰는 거야. 다음 타깃은 문법원 납골당—<strong>복합 자료형과 포인터의 감옥</strong>이다.”</p>
+
+      <details class="study-box">
+        <summary>📘 제10화 핵심 정리 노트 — 타입 시스템(정적/동적 · 강/약), 타입 동치와 타입 변환</summary>
+        <div class="study-content">
+          <h4>1. 정적/동적 타입 vs 강/약 타입 (2×2 매트릭스)</h4>
+          <ul>
+            <li><strong>정적 타입 (Static) vs 동적 타입 (Dynamic):</strong> 타입 검사를 <strong>언제</strong> 수행하는가 (컴파일 시점 vs 실행 시점).</li>
+            <li><strong>강타입 (Strong) vs 약타입 (Weak):</strong> 서로 다른 타입 간의 혼합 연산이나 타입 규칙 우회를 <strong>얼마나 엄격히 막는가</strong>.
+              <ul>
+                <li><strong>정적 + 강타입:</strong> Rust, Haskell, Java, Ada (컴파일 시점 엄격 검사).</li>
+                <li><strong>동적 + 강타입:</strong> Python, Ruby (실행 시점 검사하되 <code>"100" + 50</code> 같은 암묵적 혼합을 에러로 차단).</li>
+                <li><strong>정적 + 약타입:</strong> C, C++ (컴파일 시점 검사하지만 포인터 캐스팅·<code>union</code> 등으로 타입 체계 우회 가능).</li>
+                <li><strong>동적 + 약타입:</strong> JavaScript, PHP (실행 시점 검사 + 공격적인 암묵적 형변환 허용).</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 타입 동치 (Type Equivalence)와 타입 변환</h4>
+          <ul>
+            <li><strong>명목적(이름) 타입 동치 (Name Equivalence):</strong> 두 변수가 같은 선언 또는 같은 타입 이름을 가질 때만 동일 타입으로 인정. 구현이 단순하고 의미가 다른 동형 데이터(예: <code>Celsius</code> vs <code>Fahrenheit</code>)의 혼용을 방지해 신뢰성이 높음.</li>
+            <li><strong>구조적 타입 동치 (Structural Equivalence):</strong> 이름이 달라도 내부 구조(구성 타입)가 같으면 동일 타입으로 인정 (예: TypeScript, Go 인터페이스). 유연성이 높지만 의미적 구분이 사라지고 비교 비용이 큼.</li>
+            <li><strong>확대 변환 (Widening) vs 축소 변환 (Narrowing):</strong> 표현 범위가 더 넓은 타입으로 변환(<code>int → double</code>)하면 확대 변환, 좁은 타입으로 변환(<code>double → int</code>)해 데이터 손실 위험이 크면 축소 변환.</li>
+            <li><strong>묵시적 강제변환 (Coercion) vs 명시적 캐스팅 (Cast):</strong> 컴파일러/런타임이 자동으로 변환하면 강제변환(편하지만 신뢰성 저하), 프로그래머가 <code>(int)x</code>처럼 직접 지시하면 명시적 캐스팅.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 명목적(Newtype) vs 구조적 타입 안전성 체험</div>
+            <p class="practice-box-goal"><strong>목표:</strong> Python <code>typing.NewType</code>(명목적 구분)과 <code>Protocol</code>(구조적 동치)을 활용해 <code>RoyalGold</code>와 <code>NobleGold</code>가 실수로 섞이는 것을 정적 타입 수준에서 차단해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>RoyalGold = NewType('RoyalGold', int)</code>와 <code>NobleGold = NewType('NobleGold', int)</code> 정의</li>
+              <li>② <code>deposit_royal(amount: RoyalGold)</code> 함수에 <code>NobleGold</code>를 넘겼을 때와 <code>RoyalGold</code>를 넘겼을 때의 차이 확인</li>
+              <li>③ <code>float -> int</code> 축소 변환 시 소수점 손실이 발생하면 경고를 출력하는 <code>safe_narrow(val)</code> 함수 작성</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> <code>safe_narrow(99.99)</code>가 소수점 손실 경고(또는 예외)를 발생시키고, <code>safe_narrow(99.0)</code>은 정상 <code>99</code>를 반환하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def safe_narrow(val: float) -> int:
+    if val != int(val):
+        raise ValueError(f"축소 변환 정밀도 손실: {val} -> {int(val)}")
+    return int(val)</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제10화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.10 하",
+    "stemHtml": "언어의 타입 체계를 분류할 때, <strong>Python</strong>이 속하는 조합으로 가장 정확한 것은?",
+    "choices": [
+      "정적 타입 + 강타입",
+      "정적 타입 + 약타입",
+      "동적 타입 + 강타입",
+      "동적 타입 + 약타입"
+    ],
+    "answer": 2,
+    "okMsg": "Python은 실행 시점에 타입을 검사(동적)하지만, \"100\" + 50 같은 서로 다른 타입 혼합을 엄격히 거부(강타입)합니다!",
+    "explanationHtml": "반면 JavaScript는 동적+약타입, C는 정적+약타입, Java와 Rust는 정적+강타입에 해당합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "프로그래머가 직접 명시하지 않았는데도 컴파일러나 런타임이 서로 다른 타입의 피연산자를 <strong>자동으로 형변환</strong>하는 현상을 무엇이라 하는가?",
+    "choices": [
+      "명시적 캐스팅 (Explicit Cast)",
+      "묵시적 강제변환 (Implicit Coercion)",
+      "구조적 동치 (Structural Equivalence)",
+      "타입 추론 (Type Inference)"
+    ],
+    "answer": 1,
+    "okMsg": "언어 시스템이 자동으로 타입을 맞추는 것이 묵시적 강제변환(Coercion), 프로그래머가 직접 적는 것이 캐스팅(Cast)입니다!",
+    "explanationHtml": "과도한 묵시적 강제변환은 오타나 타입 오류를 조용히 덮어 버려 언어의 신뢰성을 크게 떨어뜨립니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "<code>double</code> 값을 <code>int</code> 값으로 변환하는 것처럼, 대상 타입의 표현 범위가 더 좁아 <strong>데이터나 정밀도 손실이 발생할 수 있는</strong> 타입 변환은?",
+    "choices": [
+      "축소 변환 (Narrowing Conversion)",
+      "확대 변환 (Widening Conversion)",
+      "항등 변환 (Identity Conversion)",
+      "명목 변환 (Nominal Conversion)"
+    ],
+    "answer": 0,
+    "okMsg": "표현 범위가 좁아져 값의 일부가 잘려 나갈 위험이 있는 변환을 축소 변환(Narrowing Conversion)이라 합니다!",
+    "explanationHtml": "Java 등 많은 언어에서는 안전한 확대 변환만 묵시적으로 허용하고, 축소 변환은 반드시 명시적 캐스팅을 요구합니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "두 변수의 타입 이름이 서로 달라도 <strong>내부 구조(필드 타입과 구성)가 같으면 동일한 타입으로 인정</strong>하는 규칙은?",
+    "choices": [
+      "명목적(이름) 타입 동치 (Name Equivalence)",
+      "동적 스코프 동치 (Dynamic Equivalence)",
+      "할당 주소 동치 (Address Equivalence)",
+      "구조적 타입 동치 (Structural Equivalence)"
+    ],
+    "answer": 3,
+    "okMsg": "내부 형태가 같으면 호환된다고 보는 것이 구조적 동치(TypeScript, Go 인터페이스 등), 이름이 같아야 하는 것이 명목적 동치입니다!",
+    "explanationHtml": "구조적 동치는 유연성이 높지만, 섭씨와 화씨처럼 구조는 같으나 의미가 다른 타입을 실수로 섞는 위험이 있습니다."
+  },
+  {
+    "source": "EP.10 하",
+    "stemHtml": "C 언어에서 <code>int</code>와 <code>double</code>이 혼합된 수식 <code>5 + 2.5</code>를 계산할 때 <code>5</code>가 <code>5.0</code>으로 자동 변환되는 것은 어떤 변환의 예인가?",
+    "choices": [
+      "명시적 축소 변환",
+      "동적 스코프 변환",
+      "묵시적 확대 변환",
+      "구조적 소멸 변환"
+    ],
+    "answer": 2,
+    "okMsg": "프로그래머가 캐스트를 쓰지 않았으므로 묵시적(Coercion)이며, int에서 double로 범위가 넓어졌으므로 확대 변환(Widening)입니다!",
+    "explanationHtml": "혼합 모드 산술 연산에서는 데이터 손실을 최소화하기 위해 좁은 타입을 넓은 타입으로 확대 변환합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<strong>명목적(이름) 타입 동치(Name Type Equivalence)</strong>가 구조적 타입 동치에 비해 가지는 가장 큰 장점은?",
+    "choices": [
+      "서로 다른 구조체라도 필드 개수만 비슷하면 자동으로 값을 복사해 주어 코드 작성량이 크게 줄어든다",
+      "구현이 단순하고, 구조는 같지만 의미가 다른 두 타입의 혼용을 막을 수 있다",
+      "런타임에 변수의 타입을 수시로 바꿀 수 있어 동적 타이핑 언어의 실행 속도를 크게 향상시킨다",
+      "모든 정수형과 실수형을 구분 없이 하나로 취급해 축소 변환 정밀도 오류를 완전히 없애 준다"
+    ],
+    "answer": 1,
+    "okMsg": "명목적 동치는 타입 이름만 비교하므로 컴파일러 구현이 간단하고, Celsius와 Fahrenheit 같은 의미적 혼용을 효과적으로 차단합니다!",
+    "explanationHtml": "대신 서로 다른 라이브러리에서 같은 구조로 정의한 타입을 호환시키려면 어댑터나 변환 코드가 필요합니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "<strong>확대 변환(Widening Conversion)</strong>이라도 드물게 <strong>정밀도 손실</strong>이 발생할 수 있는 대표적인 경우는?",
+    "choices": [
+      "8비트 부호 있는 정수를 32비트 정수로 변환할 때 최상위 부호 비트가 소실된다",
+      "32비트 단정밀도 float를 64비트 double로 변환할 때 지수부 표현 범위가 절반으로 줄어든다",
+      "1바이트 아스키 문자를 4바이트 정수로 변환할 때 원래 문자 코드 값이 음수로 뒤집힌다",
+      "32비트 int를 가수부 23비트인 32비트 float로 바꿀 때 하위 비트가 반올림된다"
+    ],
+    "answer": 3,
+    "okMsg": "32비트 int는 약 9~10자리 정밀도를 가지지만, IEEE 754 32비트 float의 가수부는 23비트(약 7자리)뿐이라 큰 정수에서 정밀도가 손실됩니다!",
+    "explanationHtml": "같은 이유로 64비트 long을 64비트 double(가수부 52비트)로 확대 변환할 때도 매우 큰 정수에서는 하위 비트가 손실될 수 있습니다."
+  },
+  {
+    "source": "EP.10 중",
+    "stemHtml": "C 언어가 정적 타입 언어임에도 불구하고 <strong>완전한 강타입(Strongly Typed) 언어로 분류되지 않는</strong> 주된 이유는?",
+    "choices": [
+      "공용체(union), void* 포인터 캐스팅 등으로 타입 검사를 우회할 수 있기 때문이다",
+      "변수 선언 시 타입을 적지 않아도 실행 도중 대입되는 값에 따라 타입이 계속 바뀌기 때문이다",
+      "정수형과 실수형 이외에 구조체나 배열 같은 복합 사용자 정의 타입을 전혀 지원하지 않기 때문이다",
+      "컴파일러가 컴파일 시점 검사를 생략하고 모든 타입 오류를 실행 시점 예외 객체로만 처리하기 때문이다"
+    ],
+    "answer": 0,
+    "okMsg": "C는 판별자 없는 union, 임의 포인터 캐스팅, 암묵적 산술 변환 등 타입 시스템을 우회할 구멍이 많아 약타입 성향을 띱니다!",
+    "explanationHtml": "강타입의 정의는 ‘모든 타입 오류를 예외 없이 검출할 수 있는가’이므로, 우회 경로가 많을수록 약타입에 가까워집니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "<strong>구조적 타입 동치(Structural Equivalence)</strong>를 구현할 때 컴파일러가 겪는 실질적인 어려움으로 가장 적절한 것은?",
+    "choices": [
+      "구조적 동치를 쓰면 정수형과 문자열형도 항상 같은 타입으로 판정되어 산술 연산 자체가 불가능해진다",
+      "구조체 필드 이름이 서로 다르면 무조건 컴파일 오류가 나므로 익명 튜플을 아예 선언할 수 없게 된다",
+      "자기 참조(재귀) 구조체처럼 순환 참조가 있는 타입을 비교할 때 무한 루프를 막아야 한다",
+      "컴파일 시점에는 구조 비교가 이론상 불가능해 반드시 런타임 인터프리터에서만 동작하도록 강제된다"
+    ],
+    "answer": 2,
+    "okMsg": "노드가 자기 자신을 가리키는 재귀 타입(예: struct Node { Node* next; })은 단순 트리 비교 시 무한 재귀에 빠져 그래프 동형성/방문 표시 기법이 필요합니다!",
+    "explanationHtml": "또한 필드 순서나 필드 이름이 달라도 같은 구조로 볼 것인지 등 세부 규칙 결정도 복잡합니다."
+  },
+  {
+    "source": "EP.10 상",
+    "stemHtml": "다음 중 타입 시스템과 타입 변환에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. 정적 타입 검사는 실행 전에 오류를 잡아내지만, 동적 타입 검사는 테스트되지 않은 분기의 타입 오류를 놓칠 수 있다.<br>ㄴ. 묵시적 강제변환(Coercion)이 많을수록 언어의 타입 오류 검출 능력(신뢰성)은 일반적으로 약화된다.<br>ㄷ. TypeScript의 인터페이스는 명목적(이름) 타입 동치만을 엄격히 적용한다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—TypeScript는 대표적인 구조적 타입 시스템(Structural Typing / 덕 타이핑 기반)입니다.",
+    "explanationHtml": "TypeScript에서는 인터페이스 이름이 달라도 필요한 프로퍼티 구조만 만족하면 호환됩니다."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

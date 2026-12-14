@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제29화. 중간 표현의 용광로와 계층형 JIT의 심장 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="29">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">5막 · 동시성의 성채와 JIT의 해방 · EP.29</div>
+      <h1>제29화. 중간 표현의 용광로와 계층형 JIT의 심장</h1>
+      <p class="ep-sub">Ch.29 · 컴파일러 백엔드와 중간 표현(IR · 3-주소 코드 · SSA 형태) · 컴파일러 최적화(상수 폴딩·죽은 코드 제거·LICM) · 스택 VM vs 레지스터 VM · 계층형 JIT과 탈최적화(Deoptimization)</p>
+    </div>
+
+    <article class="story-card">
+      <p>동시성의 성채 5층—왕립 문법원 최상층에 자리한 거대한 원형 용광로실은 들어서는 순간 숨통을 짓누르는 열기와 시뻘건 쇳물 냄새로 가득 차 있었다. 둥근 석조 천장 아래로 수십 개의 무쇠 풀무가 짐승의 폐처럼 헐떡이며 불길을 불어넣고 있었고, 붉게 달궈진 구리 배관들이 혈관처럼 바닥과 벽을 휘감고 있었다. 이곳이 바로 발데마르 왕국의 모든 칙령을 실제 물리 법칙과 기계어로 번역해 집행하는 심장부, <strong>‘중간 표현과 JIT의 용광로’</strong>였다. 깨진 가슴에서 검은 쇠기름을 뚝뚝 흘리며 계단을 기어 올라온 <strong>철제 7호</strong>와 <strong>세라피온</strong>의 앞을 가로막은 것은, 1막 LR 파서 탑에서 잉크를 뒤집어쓰며 허둥대던 젊은 인간형 외계인—<strong>오리온 부관</strong>이었다.</p>
+      <p>용광로의 붉은 화광이 오리온 부관의 창백한 뺨과 젖은 은빛 눈동자를 비추었다. 그는 떨리는 두 손으로 문법원 제식 검을 뽑아 들었지만, 검끝이 촛불처럼 미세하게 흔들리고 있었다. “거기 멈추십시오, 철제 7호! 그리고 세라피온 선배님! 이 육중한 청동 문 너머에는 모르켈 추기경님과 비스코스 대판관님이 왕국을 하나로 묶을 최후의 <strong>절대 칙령 엔진</strong>을 가동하고 계십니다. 제가 문법원의 장교로서 여기서 반드시 막아야 합니다!”</p>
+      <p>“비켜, 애송이. 네 칼날이 지금 네 손보다 더 심하게 떨고 있잖아.” 철제 7호가 반파된 가슴 철판을 쇠손으로 틀어쥔 채 쉰 쇳소리로 으르렁거렸다. “네 상사들이 지금 저 용광로 불길 속에서 백성들 등골을 어떻게 최적화해 빨아먹고 있는지 알기나 해? 1막에서 네가 그토록 순진하게 믿던 ‘공정한 문법원’ 따윈 애초에 존재한 적도 없어. 저 용광로의 <strong>중간 표현(IR)</strong>과 <strong>JIT 컴파일러</strong>가 뭘 굽고 있는지 네 두 눈으로 똑똑히 봐라!”</p>
+      <p>철제 7호가 용광로 벽면에 달린 무거운 무쇠 관측창의 빗장을 쇠발로 쾅—! 걷어차 열었다. 눈이 시릴 만큼 강렬한 주홍빛 열기가 훅 끼쳐 오며, 거대한 세 단계 기계 파이프라인이 굉음을 내며 돌아가는 내부가 낱낱이 드러났다.</p>
+      <p>“컴파일러의 프론트엔드(어휘·구문·의미 분석)가 깎아 낸 AST는 CPU 기계어로 바로 번역되지 않아!” 철제 7호가 용광로 굉음을 뚫고 쇳소리로 외쳤다. “먼저 특정 언어와 특정 하드웨어에서 완전히 분리된 <strong>중간 표현(IR, Intermediate Representation)</strong>—예컨대 <code>t1 = b * c; t2 = a + t1;</code> 같은 <strong>3-주소 코드(Three-Address Code)</strong>로 변환되지! 덕분에 \(M\)개 언어와 \(N\)개 CPU를 \(M \times N\)개가 아니라 \(M + N\)개 모듈만으로 엮어 낼 수 있어! 현대 LLVM 같은 백엔드는 여기서 한 발 더 나가 모든 변수가 코드 안에서 <strong>정확히 한 번만 대입되는 SSA(Static Single Assignment, 정적 단일 배정) 형태</strong>(<code>x1 = 1; x2 = x1 + 2;</code>)로 쪼개 버려! 분기가 합쳐지는 지점에는 어떤 버전을 고를지 결정하는 \(\phi\)(Phi) 함수를 꽂고 말이야! 왜? 변수의 값이 어디서 왔는지 데이터 흐름이 유리창처럼 투명해지니까 <strong>컴파일러 최적화</strong>가 압도적으로 쉬워지거든!”</p>
+      <p>세라피온이 한 걸음 다가서며 조용하지만 단호한 눈빛으로 오리온 부관을 바라보았다. “오리온, 저 용광로 중앙 도가니에서 돌아가는 백엔드 최적화들을 보십시오. 컴파일 시점에 <code>3 * 4</code>를 미리 <code>12</code>로 접어 두는 <strong>상수 폴딩(Constant Folding)</strong>, 절대 실행되지 않거나 쓰이지 않는 계산을 도려내는 <strong>죽은 코드 제거(Dead Code Elimination)</strong>, 반복문 안에서 값이 변하지 않는 식을 루프 바깥으로 한 번만 끌어내는 <strong>루프 불변 코드 이동(LICM)</strong>, 작은 함수 본문을 호출 자리에 통째로 박아 넣는 <strong>인라이닝(Inlining)</strong>, 그리고 유한한 물리 레지스터에 변수를 그래프 색칠(Graph Coloring)로 배정하는 <strong>레지스터 할당</strong>까지… 문법원은 이 찬란한 공학적 최적화들을 백성의 편의가 아니라 오직 귀족들의 세금 징수 처리량을 극대화하는 데만 쏟아붓고 있습니다.”</p>
+      <p>오리온 부관이 관측창 너머로 쉴 새 없이 쏟아지는 황금빛 바이트코드 조각들을 들여다보며 입술을 피가 배어 나오도록 깨물었다. “하지만… 저기 바이트코드 가상 머신과 JIT 엔진은 발데마르 왕국 12개 영지 모두가 같은 법전을 호환해서 쓰게 하려는 선의의 설계 아닙니까?”</p>
+      <p>“가상 머신(VM)에도 두 가지 설계가 있지.” 철제 7호가 차갑게 쏘아붙이며 두 개의 거대한 톱니 드럼을 가리켰다. “JVM이나 CPython처럼 피연산자를 오퍼랜드 스택에 푸시·팝하며 연산하는 <strong>스택 기반 VM(Stack-Based VM)</strong>—명령어 길이가 짧고 컴파일러 구현이 단순하지만 총 명령어 디스패치 횟수가 많아. 반면 Lua나 안드로이드 Dalvik/ART처럼 가상 레지스터 번호를 직접 명시하는 <strong>레지스터 기반 VM(Register-Based VM)</strong>—명령어 자체는 길지만 총 명령어 수가 확 줄어 인터프리터 실행 효율이 높지.”</p>
+      <p>“그리고 저 용광로 한가운데서 미친 듯이 백열광을 뿜어내는 게 바로 현대 V8(JavaScript)과 HotSpot JVM의 심장—<strong>계층형 JIT 컴파일러(Tiered JIT)</strong>야!” 철제 7호가 불꽃 튀는 쇠손가락으로 중앙 노심을 가리켰다. “처음엔 시작 지연(Warm-up)을 줄여 빠르게 시동하려고 <strong>인터프리터</strong>로 돌리다가, 자주 불리는 뜨거운 함수(Hot Spot)를 만나면 빠르게 대충 기계어를 뽑는 <strong>베이스라인 JIT</strong>으로 올리고, 진짜 핵심 루프는 런타임 타입·분기 프로파일링 데이터를 모아 공격적으로 기계어를 깎아 내는 <strong>최적화 JIT(Optimizing JIT)</strong>으로 승격시켜! 동적 객체 프로퍼티에는 히든 클래스(Shape)와 인라인 캐싱까지 얹어서 C 구조체처럼 뽑아내지!”</p>
+      <p>철제 7호의 붉은 렌즈가 용광로 불길보다 더 매섭게 빛났다. “그런데 동적 언어의 최적화 JIT은 <strong>‘이 변수는 지금까지 계속 정수였으니 앞으로도 영원히 정수일 것이다!’</strong>라는 <strong>투기적 최적화(Speculative Optimization)</strong>에 도박을 걸거든! 만약 단 한 번이라도 예상 밖의 타입—문자열이나 반란—이 들어오면 어떻게 되는지 알아? 그 오만한 가정이 깨지는 순간 기계어 실행을 즉각 중단하고 안전하게 인터프리터 상태로 되돌리는 <strong>탈최적화(Deoptimization / Bailout)</strong>가 터져 버려! 지금 저 문 너머에서 모르켈과 비스코스가 만들려는 ‘절대 단일 언어’도 똑같아—백성들이 영원히 순종할 거라는 오만한 투기적 가정 위에 세운 가짜 제국이라고!”</p>
+      <p>그 한마디가 오리온 부관의 가슴을 쇠못처럼 정통으로 꿰뚫었다. 1막 LR 파서 탑에서 선배 서기들의 모순을 보며 품었던 첫 의문, 2막에서 존경하던 카엘룸 선배가 억울하게 숙청당하던 날의 참담한 기억, 그리고 지금 눈앞에서 목격한 문법원 용광로의 차가운 민낯이 한꺼번에 퍼즐처럼 맞물리며 그의 세계를 무너뜨렸다.</p>
+      <p>오리온 부관이 들고 있던 제식 검을 천천히, 그러나 단호하게 내렸다. <em>찰칵—</em> 칼집에 검이 들어가는 소리가 용광로 굉음 속에서도 선명하게 울렸다. 그의 감성적인 은빛 눈동자에서 교조적 복종의 그림자가 완전히 걷히고, 단단하고 진취적인 신념의 빛이 자리 잡았다. “알겠습니다… 단 하나의 완벽한 절대 규칙으로 모든 영지를 통제할 수 있다는 문법원의 교리가 처음부터 거짓이었습니다. AOT 컴파일과 JIT, 스택 VM과 레지스터 VM, 모든 언어 구현은 시작 시간과 최고 성능, 이식성과 안전성 사이의 <strong>트레이드오프</strong>일 뿐인데… 제가 너무 오랫동안 진실에 눈을 감고 있었습니다.”</p>
+      <p>오리온 부관의 가치관이 완전히 돌아선 것이다. 그는 허리춤에서 5층 왕좌실의 육중한 청동 마스터 열쇠를 풀어 철제 7호의 손에 쥐여 주고는, 계단 아래쪽을 향해 돌아섰다. “문을 열어 드리겠습니다. 저는 지금 즉시 아래층의 이솔데 경과 개혁파 감사단으로 달려가, 문법원 내부의 모든 비리와 조작된 최적화 장부를 증언하겠습니다.”</p>
+      <p>계단 첫 칸을 내딛던 오리온이 잠시 발걸음을 멈추고, 슬픈 눈으로 철제 7호를 돌아보았다. “하지만 철제 7호 공… 깨진 가슴을 안고 저 문을 노려보는 당신의 눈빛 역시, 지금 문 너머의 문법원 수장들과 똑같이 위험하고 위태로워 보입니다. 부디… 복수와 오만에 스스로를 태워 버리지 마십시오.”</p>
+      <p>오리온 부관이 계단 아래 어둠 속으로 사라진 뒤, 철제 7호가 마스터 열쇠를 꽂아 돌리자 거대한 5층 왕좌실의 청동 문이 <em>끼이이이익—</em> 비명을 지르며 무겁게 열렸다. 그 안, 금빛 톱니바퀴가 천장을 뒤덮은 거대한 성전에서는 모르켈 추기경, 비스코스 대판관, 글루타 경, 그리고 차가운 푸른 영혼 불빛으로 떠 있는 노크투스 백작이 최후의 결전을 기다리고 있었다.</p>
+      <p>철제 7호는 검은 기름이 흐르는 반파된 태엽 심장을 마지막 힘으로 쥐어짜며 문턱 너머로 한 걸음을 내디뎠다. 이제 정말로, 마지막 루프의 끝이었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제29화 핵심 정리 노트 — IR(SSA), 컴파일러 최적화, 스택/레지스터 VM과 계층형 JIT</summary>
+        <div class="study-content">
+          <h4>1. 중간 표현(IR · SSA)과 컴파일러 최적화</h4>
+          <ul>
+            <li><strong>중간 표현 (IR, Intermediate Representation):</strong> 프론트엔드(언어별)와 백엔드(CPU 아키텍처별)를 분리하는 중간 코드. \(M\)개 언어 \(\times\) \(N\)개 CPU를 \(M \times N\)개가 아닌 \(M + N\)개 모듈로 구현 가능하게 함 (예: LLVM IR).</li>
+            <li><strong>SSA (Static Single Assignment, 정적 단일 배정):</strong> 모든 변수가 코드 내에서 <strong>정확히 한 번만 대입</strong>되도록 버전을 붙이고(<code>x1, x2</code>), 분기 합류 지점에 \(\phi\)(Phi) 함수를 두는 IR 형태. 데이터 흐름 분석과 최적화가 극도로 단순해짐.</li>
+            <li><strong>핵심 컴파일러 최적화:</strong> 상수 폴딩(Constant Folding), 죽은 코드 제거(Dead Code Elimination), 공통 부분식 제거(CSE), 루프 불변 코드 이동(LICM), 함수 인라이닝(Inlining), 그래프 색칠 기반 레지스터 할당.</li>
+          </ul>
+          <h4>2. 가상 머신 (스택 VM vs 레지스터 VM)과 계층형 JIT</h4>
+          <ul>
+            <li><strong>스택 기반 VM (JVM, CPython, WebAssembly):</strong> 피연산자를 스택에 푸시/팝. 명령어가 짧고 컴파일러 구현이 단순하지만, 명령어 디스패치 횟수가 많음.</li>
+            <li><strong>레지스터 기반 VM (Lua, Android Dalvik/ART):</strong> 가상 레지스터 번호를 명시(<code>ADD R1, R2, R3</code>). 명령어는 길지만 총 명령어 수가 적어 인터프리터 오버헤드가 낮음.</li>
+            <li><strong>계층형 JIT (Tiered JIT — HotSpot JVM, V8):</strong> <code>인터프리터(빠른 시동·프로파일 수집) → 베이스라인 JIT(빠른 컴파일) → 최적화 JIT(공격적 기계어 최적화)</code>.</li>
+            <li><strong>투기적 최적화 &amp; 탈최적화 (Speculative Optimization &amp; Deoptimization):</strong> 런타임 타입 프로파일(“항상 int였다”)을 가정해 초고속 기계어를 생성하되, 가드 조건이 깨지면 안전하게 인터프리터 상태로 복귀(Bailout)하는 메커니즘.</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — 미니 스택 기반 바이트코드 VM과 상수 폴딩 최적화</div>
+            <p class="practice-box-goal"><strong>목표:</strong> <code>PUSH</code>, <code>ADD</code>, <code>MUL</code> 명령어를 실행하는 초소형 스택 기반 VM을 작성하고, 실행 전 상수 폴딩(Constant Folding) 최적화 패스를 적용해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>run_vm(bytecode)</code> 함수: 리스트 스택으로 <code>('PUSH', v)</code>, <code>('ADD',)</code>, <code>('MUL',)</code> 실행 후 최종 스택 최상단 반환</li>
+              <li>② <code>('PUSH', 3), ('PUSH', 4), ('MUL',), ('PUSH', 2), ('ADD',)</code> 실행해 <code>14</code> 검증</li>
+              <li>③ 연속된 <code>PUSH a, PUSH b, ADD/MUL</code> 패턴을 단일 <code>PUSH (a+b)</code>로 줄이는 미니 상수 폴딩 함수 작성</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 최적화 전(5개 명령어)과 최적화 후(1개 명령어 <code>[('PUSH', 14)]</code>)의 VM 실행 결과가 모두 <code>14</code>로 일치하면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>def run_vm(code):
+    st = []
+    for op in code:
+        if op[0] == 'PUSH': st.append(op[1])
+        elif op[0] == 'ADD': st.append(st.pop() + st.pop())
+        elif op[0] == 'MUL': st.append(st.pop() * st.pop())
+    return st[-1]</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제29화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.29 하",
+    "stemHtml": "컴파일러가 <code>M</code>개의 서로 다른 언어와 <code>N</code>개의 서로 다른 CPU 아키텍처를 지원할 때, 공통 <strong>중간 표현(IR, 예: LLVM IR)</strong>을 두면 필요한 프론트엔드·백엔드 모듈 개수는?",
+    "choices": [
+      "M × N 개",
+      "M의 N제곱 개",
+      "M + N 개",
+      "항상 1개"
+    ],
+    "answer": 2,
+    "okMsg": "공통 IR을 중간에 두면 언어별 프론트엔드 M개와 CPU별 백엔드 N개만 만들면 되어 M × N에서 M + N으로 복잡도가 획기적으로 줄어듭니다!",
+    "explanationHtml": "이것이 LLVM이나 GCC가 수많은 프로그래밍 언어와 하드웨어 아키텍처를 효율적으로 지원하는 핵심 비결입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "컴파일러 중간 표현(IR)에서 모든 변수가 코드 전체에서 <strong>정확히 한 번만 대입되도록 버전을 붙이고 분기 합류점에 <code>φ(Phi)</code> 함수를 두는 형태</strong>를 무엇이라 하는가?",
+    "choices": [
+      "SSA (Static Single Assignment, 정적 단일 배정)",
+      "BNF (Backus-Naur Form, 배커스-나우르 표기법)",
+      "CSP (Communicating Sequential Processes 모델)",
+      "MRO (Method Resolution Order, 메서드 탐색 순서)"
+    ],
+    "answer": 0,
+    "okMsg": "SSA 형태에서는 각 변수 이름의 정의 위치가 유일하므로 데이터 흐름 분석과 컴파일러 최적화가 극도로 쉬워집니다!",
+    "explanationHtml": "LLVM, GCC, HotSpot C2, V8 TurboFan 등 현대 최적화 컴파일러의 사실상 표준 IR 형태입니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "컴파일 시점에 <code>int x = 3 * 4 + 2;</code>처럼 피연산자가 모두 상수인 수식을 미리 <code>int x = 14;</code>로 계산해 두는 최적화 기법은?",
+    "choices": [
+      "스택 언와인딩 (Stack Unwinding)",
+      "탈최적화 (Deoptimization)",
+      "단락 평가 (Short-Circuiting)",
+      "상수 폴딩 (Constant Folding)"
+    ],
+    "answer": 3,
+    "okMsg": "상수들로만 이루어진 수식을 컴파일 타임에 미리 평가해 치환하는 기법이 상수 폴딩(Constant Folding)입니다!",
+    "explanationHtml": "상수 전파(Constant Propagation)와 결합하면 실행 시점 불필요한 연산을 대폭 줄일 수 있습니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "동적 언어의 최적화 JIT 컴파일러가 <strong>“이 변수는 계속 정수일 것이다”라는 투기적 가정이 런타임에 깨졌을 때, 최적화된 기계어 실행을 중단하고 안전하게 인터프리터 상태로 복귀하는 과정</strong>은?",
+    "choices": [
+      "단형화 (Monomorphization / 템플릿 특수화)",
+      "탈최적화 (Deoptimization / Bailout)",
+      "좌측 인수분해 (Left Factoring / 문법 변환)",
+      "참조 카운팅 (Reference Counting / 즉시 회수)"
+    ],
+    "answer": 1,
+    "okMsg": "투기적 최적화 가드(Guard)가 실패할 때 정확한 실행 상태를 복원해 인터프리터로 되돌아가는 과정이 탈최적화(Deoptimization)입니다!",
+    "explanationHtml": "탈최적화가 있기 때문에 V8이나 HotSpot 같은 JIT 엔진이 동적·다형적 코드에서도 공격적 최적화를 안전하게 시도할 수 있습니다."
+  },
+  {
+    "source": "EP.29 하",
+    "stemHtml": "반복문(<code>for/while</code>) 본문 안에서 매 반복마다 똑같은 값을 계산하는 불변 수식을 <strong>반복문 바깥으로 한 번만 실행되도록 끌어내는 최적화 기법</strong>은?",
+    "choices": [
+      "죽은 코드 제거 (DCE, Dead Code Elimination)",
+      "꼬리 호출 최적화 (TCO, Tail Call Optimization)",
+      "루프 불변 코드 이동 (LICM, Loop-Invariant)",
+      "제네릭 타입 소거 (Generic Type Erasure)"
+    ],
+    "answer": 2,
+    "okMsg": "반복문 안에서 변하지 않는 계산을 루프 밖으로 호이스팅하는 기법이 루프 불변 코드 이동(LICM)입니다!",
+    "explanationHtml": "예컨대 루프 안에서 반복 호출되던 변하지 않는 상수 곱셈이나 배열 길이 계산을 루프 앞으로 빼내어 속도를 높입니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "<strong>스택 기반 가상 머신(JVM, CPython)</strong>과 <strong>레지스터 기반 가상 머신(Lua, Android ART/Dalvik)</strong>의 특징을 바르게 비교한 것은?",
+    "choices": [
+      "레지스터 기반 VM은 반드시 CPU 물리 레지스터 개수만큼만 지역 변수를 선언할 수 있어 깊은 재귀 함수를 전혀 지원하지 못한다",
+      "스택 기반 VM은 동적 힙 메모리를 전혀 사용할 수 없으며, 레지스터 기반 VM은 함수 호출 스택 프레임을 전혀 사용하지 않는다",
+      "스택 기반 VM은 바이트코드 특성상 JIT 컴파일을 절대로 적용할 수 없고 오직 순수 바이트코드 인터프리터로만 동작해야 한다",
+      "스택 VM은 명령어가 짧고 구현이 단순하지만 수가 많고, 레지스터 VM은 명령어는 길지만 총 실행 수가 적다"
+    ],
+    "answer": 3,
+    "okMsg": "스택 VM은 코드 밀도와 이식성·구현 단순성이 뛰어나고, 레지스터 VM은 인터프리터 실행 시 총 명령어 수와 메모리 이동을 줄이는 장점이 있습니다!",
+    "explanationHtml": "단, JIT 컴파일러가 최종적으로 네이티브 기계어로 번역하고 나면 두 바이트코드 형식 간의 런타임 성능 차이는 거의 사라집니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "현대 JVM(HotSpot)이나 V8(JavaScript) 엔진이 단일 JIT 대신 <strong>계층형 JIT(Tiered JIT: 인터프리터 → 베이스라인 JIT → 최적화 JIT)</strong> 구조를 채택하는 핵심 이유는?",
+    "choices": [
+      "빠르게 시동하면서도 자주 실행되는 핫스팟 코드만 선별해 고비용 최적화를 집중하기 위해서다",
+      "인터프리터와 베이스라인 JIT 컴파일러를 서로 다른 프로그래밍 언어로 구현해야만 힙 메모리가 절약되기 때문이다",
+      "한 번 기계어로 컴파일된 함수는 실행 중에 절대로 탈최적화하거나 재컴파일할 수 없도록 영구 잠그기 위해서다",
+      "모든 소스 코드를 실행 직전에 미리 100% 최적화 JIT으로 컴파일해 프로그램 시동 지연 시간을 극대화하기 위해서다"
+    ],
+    "answer": 0,
+    "okMsg": "모든 코드를 처음부터 무겁게 최적화하면 시동이 너무 느려지므로, 1회성 코드는 인터프리터로 빨리 끝내고 핫스팟만 단계적으로 고성능 기계어로 승격합니다!",
+    "explanationHtml": "인터프리터 단계에서 수집한 타입·분기 빈도 프로파일링 데이터가 상위 최적화 JIT의 투기적 최적화 재료가 됩니다."
+  },
+  {
+    "source": "EP.29 중",
+    "stemHtml": "컴파일러 백엔드에서 CPU의 제한된 물리 레지스터에 수많은 프로그램 변수를 효율적으로 배치하는 <strong>레지스터 할당(Register Allocation)</strong> 문제가 전통적으로 환원되는 그래프 알고리즘은?",
+    "choices": [
+      "최소 신장 트리 문제 (Minimum Spanning Tree)",
+      "방향 비순환 위상 정렬 (Topological Sort)",
+      "네트워크 최대 유량 문제 (Maximum Flow)",
+      "그래프 색칠 문제 (Graph Coloring / k-색칠)"
+    ],
+    "answer": 3,
+    "okMsg": "같은 시점에 동시에 살아 있는(Live) 두 변수 사이에 간선을 그은 간섭 그래프(Interference Graph)를 k개 레지스터(색)로 칠하는 k-색칠 문제로 풉니다!",
+    "explanationHtml": "색칠할 레지스터가 부족하면 일부 변수를 스택 메모리로 잠시 내보내는 스필링(Register Spilling)이 발생합니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "동적 타입 언어(JavaScript 등)의 JIT 엔진에서 객체의 프로퍼티 접근 속도(<code>obj.x</code>)를 C 구조체 수준으로 끌어올리기 위해 사용하는 <strong>히든 클래스(Hidden Class / Shape)와 인라인 캐싱(Inline Caching)</strong>의 원리는?",
+    "choices": [
+      "모든 JavaScript 객체의 동적 프로퍼티를 컴파일 시점에 정적 전역 변수 배열로 변환해 힙 할당 자체를 완전히 없앤다",
+      "객체 프로퍼티에 접근할 때마다 자동으로 세대별 가비지 컬렉터를 즉시 실행해 힙 메모리 단편화를 압축하고 주소를 맞춘다",
+      "같은 순서로 프로퍼티가 추가된 객체끼리 숨은 레이아웃(Shape)을 공유하고 오프셋을 캐싱해 해시 조회를 생략한다",
+      "모든 객체의 프로퍼티 이름을 알파벳 사전 순으로 매번 재정렬한 뒤 이진 탐색으로 문자열 키를 일일이 비교해 찾는다"
+    ],
+    "answer": 2,
+    "okMsg": "동적 딕셔너리처럼 보이는 객체에 암묵적 구조체 레이아웃(Hidden Class/Shape)을 부여하고 오프셋을 캐싱해 O(1) 직접 오프셋 접근으로 최적화합니다!",
+    "explanationHtml": "이 때문에 JS 성능 팁으로 '객체 프로퍼티를 항상 같은 순서로 초기화하고 delete로 구조를 깨지 말라'는 원칙이 나옵니다."
+  },
+  {
+    "source": "EP.29 상",
+    "stemHtml": "다음 중 컴파일러 백엔드와 VM·JIT에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. <strong>함수 인라이닝(Inlining)</strong>은 함수 호출 오버헤드를 없애고 호출 문맥에서 추가 최적화 기회를 열지만, 남용하면 코드 크기가 커져 명령어 캐시 효율이 떨어질 수 있다.<br>ㄴ. <strong>AOT(Ahead-Of-Time) 컴파일</strong>은 JIT과 달리 런타임 프로파일링 정보는 활용하기 어렵지만, 시동 시간이 빠르고 메모리·CPU 오버헤드가 적다.<br>ㄷ. SSA 형태에서는 조건 분기(<code>if-else</code>)가 합쳐지는 지점에서 어떤 버전을 쓸지 결정하는 <code>φ(Phi)</code> 함수가 필요 없다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—SSA에서는 if와 else에서 각각 x1, x2가 대입된 뒤 합류 지점에서 x3 = φ(x1, x2)를 선택하는 φ 함수가 핵심입니다.",
+    "explanationHtml": "인라이닝은 속도 vs 코드 비대화 트레이드오프가 있으며(ㄱ), AOT vs JIT은 시동 시간·메모리 vs 런타임 프로파일 기반 최적화 트레이드오프입니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>

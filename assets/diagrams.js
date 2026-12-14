@@ -792,6 +792,207 @@
         '<line x1="276" y1="122" x2="222" y2="62" stroke="#e05a6d" stroke-width="2.2"/>' +
         '<text x="276" y="88" fill="#e05a6d" font-size="10" font-weight="800">상태 변경</text>'
       )
+    },
+
+    /* ===================== PL 2 (프로그래밍 언어론 신작) ===================== */
+    "pl2:2": {
+      title: "컴파일 vs 순수 인터프리터 vs 하이브리드(VM + JIT)",
+      tex: "\\text{Source} \\xrightarrow{\\text{Compiler}} \\text{Bytecode} \\xrightarrow{\\text{VM / JIT}} \\text{Native Execution}",
+      svg: svgBox(
+        '<rect x="14" y="18" width="90" height="36" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="59" y="40" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">컴파일 (AOT)</text>' +
+        '<line x1="104" y1="36" x2="148" y2="36" stroke="var(--accent)" stroke-width="2"/>' +
+        '<rect x="150" y="18" width="92" height="36" rx="8" fill="var(--accent)" opacity="0.16" stroke="var(--accent)" stroke-width="1.8"/>' +
+        '<text x="196" y="40" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">기계어 (최고 속도)</text>' +
+        '<rect x="14" y="76" width="90" height="36" rx="8" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="59" y="98" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">순수 인터프리터</text>' +
+        '<line x1="104" y1="94" x2="148" y2="94" stroke="#0d9488" stroke-width="2"/>' +
+        '<rect x="150" y="76" width="212" height="36" rx="8" fill="#0d9488" opacity="0.14" stroke="#0d9488" stroke-width="1.8"/>' +
+        '<text x="256" y="98" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">한 줄씩 즉시 해석 (디버깅 용이 · 느림)</text>' +
+        '<rect x="14" y="134" width="90" height="36" rx="8" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="59" y="156" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">하이브리드+JIT</text>' +
+        '<line x1="104" y1="152" x2="132" y2="152" stroke="#e05a6d" stroke-width="2"/>' +
+        '<rect x="134" y="134" width="88" height="36" rx="8" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="1.8"/>' +
+        '<text x="178" y="156" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">바이트코드(IR)</text>' +
+        '<line x1="222" y1="152" x2="250" y2="152" stroke="#e05a6d" stroke-width="2"/>' +
+        '<rect x="252" y="134" width="110" height="36" rx="8" fill="#e05a6d" opacity="0.16" stroke="#e05a6d" stroke-width="1.8"/>' +
+        '<text x="307" y="156" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">VM + 핫스팟 JIT</text>'
+      )
+    },
+    "pl2:4": {
+      title: "모호한 문법의 두 갈래 파스 트리 (10 + 5 * 2)",
+      tex: "E \\to E + T \\mid T, \\quad T \\to T \\times F \\mid F \\;\\;(\\text{곱셈을 더 깊은 계층에 배치})",
+      svg: svgBox(
+        '<text x="95" y="20" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">❌ (10 + 5) * 2 = 30</text>' +
+        '<circle cx="95" cy="46" r="14" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="95" y="51" text-anchor="middle" fill="#e05a6d" font-size="13" font-weight="800">*</text>' +
+        '<line x1="84" y1="57" x2="55" y2="90" stroke="currentColor" opacity="0.5"/>' +
+        '<line x1="106" y1="57" x2="135" y2="90" stroke="currentColor" opacity="0.5"/>' +
+        '<circle cx="55" cy="100" r="14" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="55" y="105" text-anchor="middle" fill="#e05a6d" font-size="13" font-weight="800">+</text>' +
+        '<text x="135" y="105" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2</text>' +
+        '<line x1="46" y1="112" x2="28" y2="144" stroke="currentColor" opacity="0.5"/>' +
+        '<line x1="64" y1="112" x2="82" y2="144" stroke="currentColor" opacity="0.5"/>' +
+        '<text x="28" y="160" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">10</text>' +
+        '<text x="82" y="160" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">5</text>' +
+        '<line x1="190" y1="16" x2="190" y2="174" stroke="currentColor" opacity="0.2" stroke-dasharray="4 3"/>' +
+        '<text x="285" y="20" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">✅ 10 + (5 * 2) = 20</text>' +
+        '<circle cx="285" cy="46" r="14" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="285" y="51" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="800">+</text>' +
+        '<line x1="274" y1="57" x2="245" y2="90" stroke="currentColor" opacity="0.5"/>' +
+        '<line x1="296" y1="57" x2="325" y2="90" stroke="currentColor" opacity="0.5"/>' +
+        '<text x="245" y="105" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">10</text>' +
+        '<circle cx="325" cy="100" r="14" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="325" y="105" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="800">*</text>' +
+        '<line x1="316" y1="112" x2="298" y2="144" stroke="currentColor" opacity="0.5"/>' +
+        '<line x1="334" y1="112" x2="352" y2="144" stroke="currentColor" opacity="0.5"/>' +
+        '<text x="298" y="160" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">5</text>' +
+        '<text x="352" y="160" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2</text>'
+      )
+    },
+    "pl2:9": {
+      title: "정적(어휘적) 스코프 vs 동적 스코프 탐색 경로",
+      tex: "\\text{Static Scope: 텍스트 중첩 부모} \\quad\\text{vs}\\quad \\text{Dynamic Scope: 호출 스택 역순}",
+      svg: svgBox(
+        '<rect x="18" y="20" width="155" height="150" rx="10" fill="var(--accent)" opacity="0.1" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="95" y="40" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">정적 스코프 (전역 tax=5)</text>' +
+        '<rect x="34" y="54" width="122" height="44" rx="7" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.5"/>' +
+        '<text x="95" y="80" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">collect() → tax=5</text>' +
+        '<rect x="34" y="110" width="122" height="44" rx="7" fill="var(--surface-alt)" stroke="currentColor" opacity="0.5"/>' +
+        '<text x="95" y="136" text-anchor="middle" fill="currentColor" font-size="10.5">peasant(tax=90)</text>' +
+        '<rect x="206" y="20" width="156" height="150" rx="10" fill="#e05a6d" opacity="0.1" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="284" y="40" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">동적 스코프 (호출 스택)</text>' +
+        '<rect x="224" y="54" width="120" height="36" rx="7" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="1.8"/>' +
+        '<text x="284" y="76" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="800">collect() 실행</text>' +
+        '<line x1="284" y1="90" x2="284" y2="112" stroke="#e05a6d" stroke-width="2.2"/>' +
+        '<rect x="224" y="114" width="120" height="40" rx="7" fill="#e05a6d" opacity="0.2" stroke="#e05a6d" stroke-width="1.8"/>' +
+        '<text x="284" y="138" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">호출자: tax=90!</text>'
+      )
+    },
+    "pl2:12": {
+      title: "제네릭 변성 3법칙 (공변 · 반공변 · 불변)",
+      tex: "A <: B \\implies \\text{ReadOnly}\\langle A \\rangle <: \\text{ReadOnly}\\langle B \\rangle, \\quad (B \\to R) <: (A \\to R)",
+      svg: svgBox(
+        '<rect x="14" y="22" width="108" height="146" rx="10" fill="#0d9488" opacity="0.12" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="68" y="44" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">공변 (Out)</text>' +
+        '<text x="68" y="74" text-anchor="middle" fill="currentColor" font-size="11">Cat &lt;: Animal</text>' +
+        '<text x="68" y="102" text-anchor="middle" fill="#0d9488" font-size="14" font-weight="800">↓ 방향 유지</text>' +
+        '<text x="68" y="130" text-anchor="middle" fill="currentColor" font-size="10.5">Producer&lt;Cat&gt;</text>' +
+        '<text x="68" y="148" text-anchor="middle" fill="currentColor" font-size="10.5">&lt;: Producer&lt;Ani&gt;</text>' +
+        '<rect x="136" y="22" width="108" height="146" rx="10" fill="#2563eb" opacity="0.12" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="190" y="44" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="800">반공변 (In)</text>' +
+        '<text x="190" y="74" text-anchor="middle" fill="currentColor" font-size="11">Cat &lt;: Animal</text>' +
+        '<text x="190" y="102" text-anchor="middle" fill="#2563eb" font-size="14" font-weight="800">⇅ 방향 역전</text>' +
+        '<text x="190" y="130" text-anchor="middle" fill="currentColor" font-size="10.5">Consumer&lt;Ani&gt;</text>' +
+        '<text x="190" y="148" text-anchor="middle" fill="currentColor" font-size="10.5">&lt;: Consumer&lt;Cat&gt;</text>' +
+        '<rect x="258" y="22" width="108" height="146" rx="10" fill="#e05a6d" opacity="0.12" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="312" y="44" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">불변 (In+Out)</text>' +
+        '<text x="312" y="74" text-anchor="middle" fill="currentColor" font-size="11">가변 List&lt;T&gt;</text>' +
+        '<text x="312" y="102" text-anchor="middle" fill="#e05a6d" font-size="14" font-weight="800">✕ 관계 없음</text>' +
+        '<text x="312" y="130" text-anchor="middle" fill="currentColor" font-size="10.5">List&lt;Cat&gt; ≠</text>' +
+        '<text x="312" y="148" text-anchor="middle" fill="currentColor" font-size="10.5">List&lt;Animal&gt;</text>'
+      )
+    },
+    "pl2:15": {
+      title: "활성화 레코드 (Activation Record / 스택 프레임) 내부 구조",
+      tex: "\\text{Addr}(\\text{local}) = \\text{FP} + \\text{local\\_offset}, \\quad \\text{Non-local} = (\\text{chain\\_offset},\\; \\text{local\\_offset})",
+      svg: svgBox(
+        '<rect x="90" y="16" width="200" height="30" rx="5" fill="var(--accent)" opacity="0.2" stroke="var(--accent)" stroke-width="1.8"/>' +
+        '<text x="190" y="35" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">지역 변수 (Local Variables) ← SP</text>' +
+        '<rect x="90" y="48" width="200" height="28" rx="5" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="1.6"/>' +
+        '<text x="190" y="66" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="700">정적 링크 (Static Link → 어휘 부모)</text>' +
+        '<rect x="90" y="78" width="200" height="28" rx="5" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="1.6"/>' +
+        '<text x="190" y="96" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">동적 링크 (Dynamic Link → 호출자 FP)</text>' +
+        '<rect x="90" y="108" width="200" height="28" rx="5" fill="var(--surface-alt)" stroke="#e05a6d" stroke-width="1.6"/>' +
+        '<text x="190" y="126" text-anchor="middle" fill="#e05a6d" font-size="11" font-weight="700">반환 주소 (Return Address → PC)</text>' +
+        '<rect x="90" y="138" width="200" height="30" rx="5" fill="var(--surface-alt)" stroke="currentColor" opacity="0.6"/>' +
+        '<text x="190" y="157" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">매개변수 (Parameters) ← FP 기준</text>'
+      )
+    },
+    "pl2:20": {
+      title: "클로저 (Closure) = 코드 포인터 + 힙 승격 환경",
+      tex: "\\text{Closure} = \\langle \\text{CodePtr},\\; \\text{CapturedEnv}_{\\text{Heap}} \\rangle",
+      svg: svgBox(
+        '<rect x="20" y="46" width="136" height="96" rx="10" fill="var(--accent)" opacity="0.16" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="88" y="70" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Closure 객체</text>' +
+        '<rect x="34" y="80" width="108" height="24" rx="5" fill="var(--surface-alt)" stroke="var(--accent)"/>' +
+        '<text x="88" y="96" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">code_ptr →</text>' +
+        '<rect x="34" y="110" width="108" height="24" rx="5" fill="var(--surface-alt)" stroke="#0d9488"/>' +
+        '<text x="88" y="126" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="700">env_ptr →</text>' +
+        '<line x1="142" y1="92" x2="210" y2="54" stroke="var(--accent)" stroke-width="2"/>' +
+        '<line x1="142" y1="122" x2="210" y2="136" stroke="#0d9488" stroke-width="2"/>' +
+        '<rect x="212" y="28" width="146" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.8"/>' +
+        '<text x="285" y="50" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">코드 영역 (Text)</text>' +
+        '<text x="285" y="66" text-anchor="middle" fill="currentColor" font-size="10">fn(x) { return x + n; }</text>' +
+        '<rect x="212" y="104" width="146" height="58" rx="8" fill="#0d9488" opacity="0.14" stroke="#0d9488" stroke-width="1.8"/>' +
+        '<text x="285" y="126" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">힙 승격 환경 (Heap)</text>' +
+        '<text x="285" y="144" text-anchor="middle" fill="currentColor" font-size="10.5">포획된 자유 변수 n = 10</text>'
+      )
+    },
+    "pl2:23": {
+      title: "세대별 가비지 컬렉션 (Generational GC)",
+      tex: "\\text{Eden} \\xrightarrow{\\text{Minor GC}} \\text{Survivor (S0/S1)} \\xrightarrow{\\text{Promotion}} \\text{Old Gen (Major GC)}",
+      svg: svgBox(
+        '<rect x="16" y="34" width="194" height="122" rx="10" fill="#0d9488" opacity="0.1" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="113" y="54" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">Young Generation (빠른 복사 GC)</text>' +
+        '<rect x="28" y="66" width="76" height="74" rx="7" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="1.6"/>' +
+        '<text x="66" y="100" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">Eden</text>' +
+        '<text x="66" y="118" text-anchor="middle" fill="var(--muted)" font-size="9.5">신규 할당</text>' +
+        '<rect x="116" y="66" width="82" height="32" rx="6" fill="var(--surface-alt)" stroke="#0d9488"/>' +
+        '<text x="157" y="86" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Survivor S0</text>' +
+        '<rect x="116" y="108" width="82" height="32" rx="6" fill="var(--surface-alt)" stroke="#0d9488"/>' +
+        '<text x="157" y="128" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Survivor S1</text>' +
+        '<line x1="210" y1="95" x2="250" y2="95" stroke="#e05a6d" stroke-width="2.5"/>' +
+        '<text x="230" y="86" text-anchor="middle" fill="#e05a6d" font-size="9.5" font-weight="800">승격 →</text>' +
+        '<rect x="252" y="34" width="112" height="122" rx="10" fill="#e05a6d" opacity="0.12" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="308" y="68" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">Old Generation</text>' +
+        '<text x="308" y="96" text-anchor="middle" fill="currentColor" font-size="10.5">장수 객체 상주</text>' +
+        '<text x="308" y="118" text-anchor="middle" fill="var(--muted)" font-size="9.5">Mark-Compact</text>' +
+        '<text x="308" y="134" text-anchor="middle" fill="var(--muted)" font-size="9.5">Card Table 추적</text>'
+      )
+    },
+    "pl2:24": {
+      title: "Rust 소유권 · 빌림 검사기 (Aliasing XOR Mutability)",
+      tex: "\\text{Compile-Time Safety}:\\quad (\\text{다수의 } \\&T) \\;\\oplus\\; (\\text{단독 } \\&\\text{mut } T)",
+      svg: svgBox(
+        '<rect x="18" y="24" width="156" height="142" rx="10" fill="#0d9488" opacity="0.12" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="96" y="46" text-anchor="middle" fill="#0d9488" font-size="11.5" font-weight="800">✅ 공유 불변 참조 (&amp;T)</text>' +
+        '<rect x="44" y="60" width="104" height="30" rx="6" fill="var(--surface-alt)" stroke="#0d9488"/>' +
+        '<text x="96" y="79" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Owner: data</text>' +
+        '<text x="52" y="128" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">&amp;T (읽기1)</text>' +
+        '<text x="140" y="128" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">&amp;T (읽기2)</text>' +
+        '<line x1="76" y1="90" x2="56" y2="112" stroke="#0d9488" stroke-width="2"/>' +
+        '<line x1="116" y1="90" x2="136" y2="112" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="96" y="152" text-anchor="middle" fill="var(--muted)" font-size="9.5">동시 다수 읽기 안전</text>' +
+        '<rect x="206" y="24" width="156" height="142" rx="10" fill="#e05a6d" opacity="0.12" stroke="#e05a6d" stroke-width="2"/>' +
+        '<text x="284" y="46" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">✅ 단독 가변 참조 (&amp;mut T)</text>' +
+        '<rect x="232" y="60" width="104" height="30" rx="6" fill="var(--surface-alt)" stroke="#e05a6d"/>' +
+        '<text x="284" y="79" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Owner: data</text>' +
+        '<line x1="284" y1="90" x2="284" y2="114" stroke="#e05a6d" stroke-width="2.4"/>' +
+        '<text x="284" y="130" text-anchor="middle" fill="#e05a6d" font-size="11.5" font-weight="800">오직 1개의 &amp;mut T</text>' +
+        '<text x="284" y="152" text-anchor="middle" fill="var(--muted)" font-size="9.5">데이터 레이스 원천 차단</text>'
+      )
+    },
+    "pl2:27": {
+      title: "현대 동시성 3대 모델 (async/await · Actor · CSP)",
+      tex: "\\text{async/await (Event Loop)} \\quad|\\quad \\text{Actor (Mailbox)} \\quad|\\quad \\text{CSP (Channel + select)}",
+      svg: svgBox(
+        '<rect x="14" y="22" width="108" height="146" rx="10" fill="var(--accent)" opacity="0.12" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="68" y="44" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">async / await</text>' +
+        '<text x="68" y="76" text-anchor="middle" fill="currentColor" font-size="10.5">상태 머신 코루틴</text>' +
+        '<text x="68" y="102" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">이벤트 루프</text>' +
+        '<text x="68" y="134" text-anchor="middle" fill="var(--muted)" font-size="9.5">JS · Python · Rust</text>' +
+        '<rect x="136" y="22" width="108" height="146" rx="10" fill="#0d9488" opacity="0.12" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="190" y="44" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800">Actor 모델</text>' +
+        '<text x="190" y="76" text-anchor="middle" fill="currentColor" font-size="10.5">격리 상태 + 메일박스</text>' +
+        '<text x="190" y="102" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="700">수신자 ID 전송</text>' +
+        '<text x="190" y="134" text-anchor="middle" fill="var(--muted)" font-size="9.5">Erlang · Akka</text>' +
+        '<rect x="258" y="22" width="108" height="146" rx="10" fill="#2563eb" opacity="0.12" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="312" y="44" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800">CSP 모델</text>' +
+        '<text x="312" y="76" text-anchor="middle" fill="currentColor" font-size="10.5">고루틴 + 익명 채널</text>' +
+        '<text x="312" y="102" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">select 다중화</text>' +
+        '<text x="312" y="134" text-anchor="middle" fill="var(--muted)" font-size="9.5">Go 언어</text>'
+      )
     }
   };
 

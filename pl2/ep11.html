@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제11화. 용의 행렬 미로와 묘비 없는 포인터 납골당 — 교수대의 태엽 사형수와 일곱 번의 구문 붕괴</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-subject="pl2" data-page="ep" data-ep="11">
+  <input type="checkbox" id="dark-mode" aria-label="다크 모드 전환">
+  <header class="topbar"></header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-kicker">2막 · 이름, 스코프, 그리고 뒤틀린 타입 · EP.11</div>
+      <h1>제11화. 용의 행렬 미로와 묘비 없는 포인터 납골당</h1>
+      <p class="ep-sub">Ch.11 · 배열의 저장소 분류와 행/열 우선 배치(Row-Major vs Column-Major) · 레코드와 공용체(자유 vs 판별 공용체) · 포인터·참조와 허상 포인터 해법(Tombstone · Lock-and-Key)</p>
+    </div>
+
+    <article class="story-card">
+      <p>왕실 재무청 지하 3층으로 내려가는 나선 계단 끝에서는 젖은 석회암 냄새와 오래된 기름때, 그리고 삭은 양피지 먼지가 뒤섞인 매캐한 공기가 코끝을 찔렀다. 국고의 원천 데이터를 보관하는 <strong>‘복합 자료형 금고’</strong>는 거대한 바둑판 모양의 석실이었고, 천장에 매달린 청동 촛대마다 푸른 인화가 타오르며 바닥의 격자 타일 위로 기괴한 그림자를 길게 드리우고 있었다. 석실 한가운데에는 낡은 비늘이 비릿한 유황 냄새를 풍기며 반짝이는 붉은 용족 문지기 <strong>드라코니스</strong>가 팔뚝만 한 쇠사슬에 묶인 채 조급하게 꼬리를 바닥에 탕탕 치고 있었고, 그 뒤쪽 뼈 서랍장 앞에는 언데드 서기장 <strong>몰티스</strong>가 덜그럭거리는 손가락뼈로 부지런히 힙 포인터 꼬리표를 붙이고 있었다.</p>
+      <p>“거기 멈춰라, 강철 침입자여!” 드라코니스가 콧구멍에서 시꺼먼 연기를 뿜으며 진실하면서도 묘하게 선동적인 목소리로 포효했다. 쇠사슬이 팽팽하게 당겨질 때마다 녹슨 고리에서 쇳가루가 비처럼 쏟아졌다. “솔직히 말하건대 나도 문법원 놈들 밑에서 굴종적으로 보초 서는 건 무심하고 지겹다! 하지만 이 <strong>2차원 배열 석판 미로</strong>의 주소 공식을 틀리면 바닥 틈새에서 용암 같은 화염이 솟구치니, 조급하게 발을 내디뎠다간 네 태엽이 통째로 녹아내려 쇳물로 흘러내릴 거다!”</p>
+      <p>철제 7호가 쇠턱을 삐걱이며 사납게 웃었다. 목덜미의 태엽이 찰칵찰칵 감기는 소리가 메아리쳤다. “오, 친절한 도마뱀 문지기 양반이시네. 세라피온, 저 바닥 석판이랑 벽면 수납장 좀 봐. 정적 배열처럼 컴파일 때 크기가 못 박힌 돌기둥도 있고, Java 배열처럼 <code>new</code> 할 때 힙에 크기가 고정되는 철제 궤짝도 있고, Python 리스트처럼 실행 중에 고무줄처럼 늘어나는 힙-동적 가죽 주머니에, 심지어 정수 번호 대신 이름표 키-값 쌍으로 바로 찾아 꺼내는 <strong>연관 배열(Associative Array)</strong> 서랍까지 다 모아 놨잖아? 그중에서도 우리 앞을 가로막은 건 4행 5열짜리 2차원 배열 <code>A[4][5]</code>야. 저걸 1차원 선형 메모리에 어떻게 깔아 놓았는지만 알면 화염 함정은 껌이지.”</p>
+      <p>세라피온이 바닥에 음각된 숫자와 열기가 아지랑이처럼 피어오르는 틈새를 훑으며 침착하게 공식을 읊었다. “컴퓨터의 실제 메모리는 1차원 직선 주소 공간뿐입니다. 그래서 다차원 배열을 1차원 메모리에 평평하게 펼쳐 배치하는 방식이 두 가지로 나뉘죠. C, Java, Python 등 대다수 언어가 쓰는 <strong>행 우선(Row-Major Order)</strong>은 같은 행(Row)의 원소들을 나란히 이어 붙여 저장하고, Fortran·MATLAB·Julia 같은 수치 계산 언어가 쓰는 <strong>열 우선(Column-Major Order)</strong>은 같은 열(Column)의 원소들을 먼저 묶어 저장합니다. 각 원소 크기가 \(s\), 행 개수가 \(M\), 열 개수가 \(N\)이고 인덱스가 0부터 시작할 때, 행 우선에서 <code>A[i][j]</code>의 주소는 \(\text{base} + (i \cdot N + j) \cdot s\)이고, 열 우선에서는 \(\text{base} + (j \cdot M + i) \cdot s\)가 됩니다.”</p>
+      <p>“정답! 게다가 저기 문틀 위에 매달린 <strong>기술자(Descriptor / 도프 벡터, Dope Vector)</strong> 청동 석판 좀 보라고!” 철제 7호가 붉은 렌즈의 초점을 맞추며 손가락으로 가리켰다. 석판에는 배열의 원소 타입, 각 차원의 상한과 하한, 시작 주소 같은 메타데이터가 빼곡히 새겨져 있었고, 맨 윗줄에 ‘Row-Major, Lower Bound = 0, Element Size = 4’라고 친절하게 적혀 있었다. “만약 저걸 열 우선으로 착각했다면 <code>A[2][3]</code>을 밟을 때 오프셋 \((3 \times 4 + 2) \times 4 = 56\)번 타일을 밟고 바비큐가 됐겠지. 하지만 행 우선이니까 정답은 오프셋 \((2 \times 5 + 3) \times 4 = 52\)번 타일이야! 게다가 행 우선 배치에서는 같은 행의 원소들이 메모리에 다닥다닥 붙어 있으니, 바깥 루프를 행 <code>i</code>, 안쪽 루프를 열 <code>j</code>로 두고 달려야 CPU 캐시 적중률도 터지지!”</p>
+      <p>철제 7호가 쇠구두를 울리며 깡총 뛰어 52번 타일을 정확히 밟고 지나갔다. 뒤따른 세라피온 역시 같은 행의 인접 타일을 따라 미끄러지듯 건넜다. 화염 함정은 단 하나도 터지지 않았다. 드라코니스가 어이없다는 듯 콧김을 훅 내뿜더니, “뭐야, 문법원 멍청이들보다 공식을 더 잘 아네. 이왕이면 몰티스 영감 콧대 좀 납작하게 눌러 주고 가라”며 슬그머니 꼬리를 치워 길을 비켜 주었다.</p>
+      <p>“좋아, 첫 관문 통과! 근데 진짜 그로테스크한 놈은 저 안쪽의 <strong>공용체(Union) 상자</strong>와 <strong>포인터 납골당</strong>이야.” 철제 7호가 녹슨 경첩이 비명을 지르는 다음 방의 철문을 발로 차 열었다.</p>
+      <p>방 안은 도살장과 기록보관소를 반반 섞어 놓은 듯 음산했다. 촛농이 종유석처럼 흘러내린 석탁 위에 두 종류의 보물 상자가 나란히 놓여 있었다. 첫 번째 낡은 철 상자 앞에는 <code>struct Record</code>(레코드/구조체)라고 정갈하게 각인되어 있었고, 두 번째는 검붉은 핏자국이 말라붙은 가죽 상자였는데 앞면에 <code>union FreeUnion</code>(자유 공용체)이라고 삐뚤빼뚤 적혀 있었다.</p>
+      <p>“<strong>레코드(Record / Struct)</strong>는 이름, 나이, 죄목처럼 서로 다른 타입의 이질적 필드들을 각자 독립된 메모리 칸에 나란히 저장해서 <strong>필드 이름으로 접근</strong>하는 복합 자료형이야. 같은 타입 원소들을 정수 인덱스로 찾는 배열과 정반대지. 게다가 필드 오프셋이 컴파일 시점에 고정되니 실행 중 경계 검사도 필요 없어 빠르다고.” 세라피온이 검붉은 가죽 상자에서 한 발 물러서며 경계했다. “반면 <strong>공용체(Union)</strong>는 서로 다른 타입의 값들이 <strong>똑같은 메모리 공간을 시차를 두고 돌려쓰는</strong> 구조입니다. 메모리는 아끼지만, C/C++의 <strong>자유 공용체(Free Union)</strong>는 지금 그 메모리 칸에 정수가 들어 있는지 부동소수점이 들어 있는지 알려 주는 <strong>태그(판별자)가 전혀 없어서</strong>, 엉뚱한 멤버 이름으로 꺼내 읽어도 아무 경고가 뜨지 않고 타입 안전성이 완전히 박살 납니다!”</p>
+      <p>바로 그때, 석실 구석에서 마른 뼈가 부딪히는 달그락 소리와 함께 언데드 서기장 <strong>몰티스</strong>가 잿빛 로브를 끌며 나타났다. 몰티스의 빈 안와 속에서 푸른 도깨비불이 비타협적으로 타올랐다. “기억력 하나는 쓸 만하군, 고철과 천사! 하지만 법전의 빈틈을 아는 것과 그 칼날을 막아 내는 건 별개다!” 몰티스가 가죽 상자의 뚜껑을 홱 열어젖혔다. “이 자유 공용체 안에는 어제까지 64비트 <code>double</code> 보석이 들어 있었지! IEEE 754 부호·지수·가수 비트가 고스란히 박혀 있다고! 하지만 내가 지금 태그도 없는 이 상자를 <code>int*</code> 포인터로 억지 해석해서 발사하면 어떻게 될까!”</p>
+      <p>몰티스가 뼈손가락을 딱 튕기자, 공용체 상자에서 부동소수점 비트 패턴이 엉뚱한 메모리 주소로 오독되며 기괴한 검은 독가스 화살이 폭포처럼 쏟아졌다! 화살마다 썩은 이진수 냄새가 진동했다. 철제 7호가 쇠팔로 세라피온을 밀쳐 내며 바닥을 데굴데굴 굴렀다. 화살이 스친 돌기둥이 치익 소리를 내며 부식되어 시커먼 진흙처럼 녹아내렸다.</p>
+      <p>“크윽… 저 미친 해골이 진짜 자유 공용체로 생화학 테러를 하네!” 철제 7호가 어깻죽지에 튄 독액을 쇠장갑으로 털어 내며 욕설을 뱉고 일어났다. “<strong>판별 공용체(Discriminated / Tagged Union)</strong>—즉 현재 어떤 타입이 저장되어 있는지 표시하는 <strong>태그(Tag) 필드</strong>가 강제로 붙는 Ada나 Rust의 <code>enum</code>이었다면, 컴파일러가 <code>double</code>을 <code>int*</code>로 멋대로 꺼내려는 저 미친 타입 오용을 문턱에서 원천 차단했을 텐데!”</p>
+      <p>“입만 살았군, 태엽 사형수! 진짜 공포는 이제부터다!” 몰티스가 납골당 벽면을 가득 채운 수천 개의 힙 메모리 서랍을 마구잡이로 열어젖혔다. 서랍 안쪽에서는 이미 부패해 이름표조차 떨어져 나간 <strong>메모리 누수(Memory Leak / 유실된 힙-동적 변수)</strong> 덩어리들이 아무도 가리키는 포인터가 없어 회수되지 못한 채 썩어 가며 악취를 풍기고 있었고, 그보다 더 끔찍한 것들이 어둠 속에서 튀어나왔다. “내 <strong>포인터(Pointer)</strong> 부대가 네 놈들의 주소를 찢어 놓을 것이다! 보아라, <code>free()</code>로 이미 시체가 비워지고 새 데이터가 들어찬 서랍을 아직도 옛 주소로 가리키고 있는 저 수백 개의 <strong>허상 포인터(Dangling Pointer)</strong>들을!”</p>
+      <p>서랍장 곳곳에서 썩은 뼈다귀와 녹슨 쇠못들이 엉뚱한 주소를 향해 마구 튀어나왔다. 이미 해제되어 다른 장부가 들어찬 메모리를 옛 포인터가 제 집인 양 덮어쓰는 그로테스크한 메모리 오염 현상이었다. 철제 7호의 왼팔 외피에도 허상 포인터 파편 하나가 스치며 불꽃이 튀었다.</p>
+      <p>“세라피온! 저 해골의 허상 포인터를 멈추려면 고전 언어론의 두 가지 방어 기법을 써야 해!” 철제 7호가 품에서 두꺼운 청동 명패와 기름 묻은 열쇠 꾸러미를 꺼내 던졌다.</p>
+      <p>“첫째는 <strong>묘비(Tombstone) 기법</strong>! 포인터가 힙 객체를 직접 가리키지 않고, 중간에 영구적인 <strong>묘비 셀(Tombstone)</strong>을 하나 세워 간접 가리키게 만드는 거야. 힙 객체가 <code>free()</code>로 해제되면 묘비에 <code>NULL</code>을 새겨 두니까, 나중에 허상 포인터가 찾아와도 묘비를 보고 ‘이미 죽은 객체군!’ 하며 즉시 런타임 오류를 잡아내지! 대신 묘비 자체를 재사용하면 판별이 깨지니까 영원히 지우지 못해 메모리가 야금야금 쌓이고, 매번 포인터에서 묘비로, 묘비에서 힙으로 두 번 건너뛰어야 해서 접근 속도가 느려지는 단점이 있어.”</p>
+      <p>“그래서 지금 이 납골당 전체를 한 번에 봉쇄하려면 둘째, <strong>자물쇠-열쇠(Lock-and-Key) 기법</strong>이 제격입니다!” 세라피온이 철제 7호가 던진 열쇠 꾸러미를 공중에서 낚아채 납골당 중앙 제어반에 꽂아 힘껏 돌렸다. “포인터를 <code>(열쇠 값, 주소)</code> 쌍으로, 힙 객체를 <code>(자물쇠 값, 데이터)</code> 쌍으로 저장하는 방식이죠! 힙 메모리가 해제되는 순간 그 슬롯의 자물쇠 값을 무효 번호로 바꿔 버리면, 옛 열쇠를 쥔 허상 포인터가 다시 찾아와도 <strong>열쇠와 자물쇠가 불일치해 즉시 차단</strong>됩니다! 묘비처럼 빈 셀이 영원히 쌓이지 않는 대신, 포인터와 힙마다 키 공간을 조금 더 쓰고 매 역참조마다 비교 연산이 붙는 트레이드오프가 있죠!”</p>
+      <p>철컥—! 납골당의 모든 힙 서랍 자물쇠 번호가 일제히 갱신되며 푸른 봉인 빛이 벽면을 훑고 지나갔다. 그러자 폭주하던 몰티스의 허상 포인터들이 전부 ‘Key Mismatch’ 접근 거부 불꽃을 튀기며 바닥에 툭툭 떨어져 멈췄다. 몰티스가 야심 가득한 턱뼈를 덜덜 떨며 “네 놈들… 내 완벽한 납골당에 잠금장치를 걸다니!”라고 쉰 목소리로 쉭쉭거리며 뒤로 물러섰다.</p>
+      <p>철제 7호는 멈춰 선 납골당 안쪽 제단에서 마침내 찾던 것—왕립 문법원의 <strong>최상위 타입 법전 원본</strong>—을 쇠손으로 집어 들었다. “하! C의 포인터는 <code>p + 1</code> 같은 주소 산술까지 돼서 저 해골처럼 악용하기 딱 좋지만, C++의 <strong>참조(Reference)</strong>나 Java의 객체 참조는 포인터 산술을 원천 금지하고 자동 역참조와 가비지 컬렉션까지 붙여서 훨씬 안전하지. 자, 이제 마지막 관문인 <strong>현대 타입 시스템</strong>만 정리하면 2막도 우리 승리야!”</p>
+      <p>하지만 철제 7호가 승리에 취해 미처 알지 못한 사실이 있었다. 금고 밖 어두운 회랑에서는, 어제 재무 권한을 빼앗겼던 <strong>글루타 경</strong>과 그토록 서로를 물어뜯던 <strong>비스코스 대판관</strong>이 중립 감사관 <strong>이솔데 경</strong>의 차가운 중재 아래 나란히 마주 앉아, 반투명한 점액 촉수를 굳게 맞잡고 있었다.</p>
+
+      <details class="study-box">
+        <summary>📘 제11화 핵심 정리 노트 — 배열, 레코드, 공용체와 포인터 안전성 기법</summary>
+        <div class="study-content">
+          <h4>1. 배열 (Array), 레코드 (Record), 공용체 (Union)</h4>
+          <ul>
+            <li><strong>배열의 바인딩 4유형:</strong> 정적 배열(컴파일 시 크기·주소 고정) / 고정 스택-동적 배열(크기는 정적, 할당은 스택) / 고정 힙-동적 배열(Java 배열, <code>new</code> 시 힙에 크기 고정) / 힙-동적 배열(Python <code>list</code>, JS 배열, 실행 중 크기 가변).</li>
+            <li><strong>2차원 배열 메모리 배치 (\(M \times N\), 원소 크기 \(s\), 0-기반 인덱스):</strong>
+              <ul>
+                <li><strong>행 우선 (Row-Major, C/Java/Python):</strong> \(\text{addr}(A[i][j]) = \text{base} + (i \cdot N + j) \cdot s\)</li>
+                <li><strong>열 우선 (Column-Major, Fortran/MATLAB):</strong> \(\text{addr}(A[i][j]) = \text{base} + (j \cdot M + i) \cdot s\)</li>
+              </ul>
+            </li>
+            <li><strong>연관 배열 (Associative Array):</strong> 정수 인덱스 대신 <strong>키(Key)-값(Value) 쌍</strong>으로 원소에 접근하는 해시 테이블 기반 자료형 (Python <code>dict</code>, JS <code>Map</code>).</li>
+            <li><strong>레코드 (Record/Struct) vs 공용체 (Union):</strong> 레코드는 이질적 타입 필드들이 각자 독립 공간을 차지하지만, 공용체는 여러 타입이 <strong>동일 메모리를 시분할 공유</strong>.
+              <ul>
+                <li><strong>자유 공용체 (Free Union, C/C++):</strong> 현재 저장된 타입을 표시하는 태그가 없어 타입 안전성 취약.</li>
+                <li><strong>판별 공용체 (Discriminated/Tagged Union, Ada/Rust <code>enum</code>):</strong> 현재 활성 타입을 나타내는 태그(판별자)를 강제해 타입 안전성 보장.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>2. 포인터(Pointer)와 허상 포인터 해법</h4>
+          <ul>
+            <li><strong>포인터의 2대 문제:</strong> ① <strong>허상 포인터 (Dangling Pointer)</strong>(이미 해제된 힙을 가리킴), ② <strong>메모리 누수 (Memory Leak / Lost Heap-Dynamic Variable)</strong>(가리키는 포인터가 사라져 회수 불가).</li>
+            <li><strong>묘비 (Tombstone) 기법:</strong> 포인터가 힙 셀을 직접 가리키지 않고 중간의 ‘묘비’ 셀을 가리키게 함. 해제 시 묘비를 <code>NULL</code>로 표기해 허상 접근을 탐지 (단점: 묘비 메모리 누적 + 간접 참조 속도 저하).</li>
+            <li><strong>자물쇠-열쇠 (Lock-and-Key) 기법:</strong> 포인터를 <code>(Key, Addr)</code>, 힙 셀을 <code>(Lock, Data)</code>로 구성. 해제 시 <code>Lock</code> 값을 무효화해 옛 <code>Key</code>를 가진 허상 포인터 접근을 즉시 차단.</li>
+            <li><strong>참조 (Reference):</strong> 포인터 산술(<code>p++</code>)을 금지하고 자동 역참조를 제공해 포인터보다 안전성을 높인 타입 (C++ 참조, Java 객체 참조).</li>
+          </ul>
+          <div class="practice-box">
+            <div class="practice-box-title">🛠️ 직접 구현해 보기 — Lock-and-Key 기반 안전 힙 포인터 시뮬레이터</div>
+            <p class="practice-box-goal"><strong>목표:</strong> 힙 메모리 해제 후 옛 포인터로 접근할 때 자물쇠-열쇠(Lock-and-Key) 검증으로 허상 포인터를 즉시 탐지하는 미니 메모리 관리자를 작성해 보세요.</p>
+            <ul class="practice-box-reqs">
+              <li>① <code>alloc(val)</code> 호출 시 고유 <code>lock</code> 번호를 생성해 힙 슬롯에 저장하고 <code>(slot_id, key)</code> 포인터 반환</li>
+              <li>② <code>free(ptr)</code> 호출 시 해당 슬롯의 <code>lock</code>을 <code>-1</code>(무효값)로 변경</li>
+              <li>③ <code>deref(ptr)</code> 호출 시 <code>slot.lock != ptr.key</code>이면 <code>RuntimeError("Dangling Pointer!")</code> 발생</li>
+            </ul>
+            <p class="practice-box-check"><strong>자가 검증:</strong> 해제 전 <code>deref(p)</code>는 값을 반환하고, <code>free(p)</code> 후 <code>deref(p)</code>는 허상 포인터 오류를 잡으면 통과!</p>
+            <details class="practice-hint">
+              <summary>💡 막힐 때만 펼쳐보는 코드 힌트</summary>
+              <pre>heap = {}
+def alloc(slot, val, key): heap[slot] = [key, val]; return (slot, key)
+def free(ptr): heap[ptr[0]][0] = -1
+def deref(ptr):
+    lock, val = heap[ptr[0]]
+    if lock != ptr[1]: raise RuntimeError("Dangling Pointer!")
+    return val</pre>
+            </details>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+      <h2>🎯 제11화 실전 확인 퀴즈</h2>
+      <div id="quiz-app" data-draw="10"></div>
+    </section>
+
+    <nav class="ep-nav"></nav>
+    <footer></footer>
+  </main>
+
+  <script>
+window.QUIZ_POOL = [
+  {
+    "source": "EP.11 하",
+    "stemHtml": "C 언어의 0-기반 2차원 배열 <code>int A[4][5]</code>(원소 크기 4바이트, 시작 주소 1000)가 <strong>행 우선(Row-Major)</strong>으로 저장될 때, <code>A[2][3]</code>의 메모리 주소는?",
+    "choices": [
+      "1052",
+      "1044",
+      "1056",
+      "1060"
+    ],
+    "answer": 0,
+    "okMsg": "행 우선 공식 base + (i * 열수 + j) * 원소크기 = 1000 + (2 * 5 + 3) * 4 = 1000 + 52 = 1052입니다!",
+    "explanationHtml": "행 우선(Row-Major)에서는 i번째 행을 건너뛰기 위해 i에 열 개수(5)를 곱한 뒤 열 인덱스 j(3)를 더합니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "정수 인덱스 대신 <strong>키(Key)-값(Value) 쌍</strong>으로 원소를 저장하고 조회하는 Python의 <code>dict</code> 같은 복합 자료형을 프로그래밍 언어론에서 부르는 용어는?",
+    "choices": [
+      "자유 공용체 (Free Union)",
+      "연관 배열 (Associative Array)",
+      "도프 벡터 (Dope Vector)",
+      "정적 슬라이스 (Static Slice)"
+    ],
+    "answer": 1,
+    "okMsg": "키-값 매핑으로 원소에 접근하는 해시 기반 자료구조를 연관 배열(Associative Array)이라 합니다!",
+    "explanationHtml": "Python의 dict, Perl의 hash, JavaScript의 Map/Object 등이 대표적인 연관 배열입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "여러 다른 타입의 값들이 <strong>같은 메모리 공간을 시차를 두고 공유</strong>하되, 현재 어떤 타입이 들어 있는지 표시하는 <strong>태그(Tag) 필드가 없는</strong> C 언어의 공용체 유형은?",
+    "choices": [
+      "판별 공용체 (Discriminated Union)",
+      "레코드 구조체 (Record Struct)",
+      "자유 공용체 (Free Union)",
+      "대수적 곱 타입 (Product Type)"
+    ],
+    "answer": 2,
+    "okMsg": "태그(판별자)가 없어 타입 검사를 할 수 없는 C/C++의 union이 자유 공용체(Free Union)입니다!",
+    "explanationHtml": "반면 현재 저장된 타입을 태그로 명시해 타입 안전성을 보장하는 방식이 판별 공용체(Discriminated/Tagged Union)입니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "허상 포인터(Dangling Pointer)를 탐지하기 위해 포인터가 힙 객체를 직접 가리키지 않고 <strong>중간의 특수 셀을 거쳐 간접 참조</strong>하게 하고, 해제 시 그 셀에 <code>NULL</code>을 기록하는 기법은?",
+    "choices": [
+      "자물쇠-열쇠 기법 (Lock-and-Key)",
+      "좌측 인수분해 기법 (Left Factoring)",
+      "단락 평가 기법 (Short-Circuit)",
+      "묘비 기법 (Tombstone)"
+    ],
+    "answer": 3,
+    "okMsg": "중간 간접 셀에 해제 여부(NULL)를 새겨 두는 방식이 묘비(Tombstone) 기법입니다!",
+    "explanationHtml": "묘비 기법은 허상 포인터를 정확히 잡지만, 묘비 셀 자체를 회수할 수 없고 간접 참조로 접근 시간이 느려지는 단점이 있습니다."
+  },
+  {
+    "source": "EP.11 하",
+    "stemHtml": "포인터를 <code>(열쇠, 주소)</code> 쌍으로, 힙 메모리를 <code>(자물쇠, 값)</code> 쌍으로 저장하여 메모리 해제 시 자물쇠 값을 무효화함으로써 허상 포인터를 막는 기법은?",
+    "choices": [
+      "자물쇠-열쇠 기법 (Lock-and-Key)",
+      "묘비 기법 (Tombstone)",
+      "참조 카운팅 (Reference Counting)",
+      "행 우선 배치 (Row-Major)"
+    ],
+    "answer": 0,
+    "okMsg": "해제 시 힙 셀의 자물쇠 번호를 바꿔 옛 열쇠를 가진 허상 포인터의 접근을 즉시 차단하는 것이 자물쇠-열쇠(Lock-and-Key) 기법입니다!",
+    "explanationHtml": "묘비 기법과 달리 묘비 셀이 영구히 누적되지는 않지만, 포인터와 힙 객체에 추가 공간 및 매 접근 시 키 비교 비용이 듭니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "<strong>배열(Array)</strong>과 <strong>레코드(Record / Struct)</strong>의 구조적 차이를 바르게 비교한 것은?",
+    "choices": [
+      "배열은 서로 다른 타입 원소를 필드 이름으로 접근하고, 레코드는 같은 타입 원소를 정수 인덱스로 접근한다",
+      "배열은 반드시 정적 메모리 영역에만 고정 할당되고, 레코드는 반드시 힙 영역에만 동적으로 할당된다",
+      "배열은 같은 타입 원소를 인덱스로 접근하고, 레코드는 서로 다른 타입 필드를 이름으로 접근한다",
+      "배열은 컴파일 시점에 크기를 알 수 없고, 레코드는 실행 중에 필드 개수를 자유롭게 늘려 저장한다"
+    ],
+    "answer": 2,
+    "okMsg": "배열은 동질적(Homogeneous) 원소의 인덱스 접근, 레코드는 이질적(Heterogeneous) 필드의 이름 접근이 핵심 차이입니다!",
+    "explanationHtml": "레코드는 필드 오프셋이 컴파일 시점에 정적으로 결정되므로 런타임 인덱스 경계 검사가 필요 없어 접근이 매우 빠릅니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "C의 <strong>포인터(Pointer)</strong>와 Java의 <strong>객체 참조(Reference)</strong>를 비교한 설명으로 가장 정확한 것은?",
+    "choices": [
+      "Java 참조는 사용자가 free()로 직접 해제해야 하지만, C 포인터는 항상 가비지 컬렉터가 자동 해제한다",
+      "C 포인터는 힙 영역의 객체만 가리킬 수 있고, Java 참조는 오직 스택의 기본형 변수만 가리킬 수 있다",
+      "Java 참조는 주소 산술을 통해 허상 포인터를 만들기 쉬워 C 포인터보다 메모리 안전성이 훨씬 떨어진다",
+      "C 포인터는 주소 산술을 허용해 유연하지만 위험하고, Java 참조는 주소 산술을 금지해 안전하다"
+    ],
+    "answer": 3,
+    "okMsg": "Java의 참조는 포인터 산술(p+1 등)과 수동 해제를 금지하고 GC와 결합해 허상 포인터와 메모리 오염을 원천 차단합니다!",
+    "explanationHtml": "C 포인터는 스택·정적·힙 영역 모두 가리킬 수 있고 주소 산술도 가능해 저수준 제어에 강하지만 신뢰성 위험이 큽니다."
+  },
+  {
+    "source": "EP.11 중",
+    "stemHtml": "배열의 <strong>기술자(Descriptor / 도프 벡터, Dope Vector)</strong>가 컴파일 시점 또는 실행 시점에 보관하는 정보로 가장 적절한 것은?",
+    "choices": [
+      "배열의 원소 타입, 인덱스 하한·상한, 시작 주소 등 접근과 경계 검사에 필요한 메타데이터",
+      "배열에 저장된 모든 원소들의 합계, 평균, 최댓값, 최솟값, 중앙값 등 실시간 통계 요약 정보",
+      "배열을 선언한 함수의 전체 호출 스택 프레임 목록과 가비지 컬렉터의 세대별 회수 주기 정보",
+      "배열이 포함된 소스 파일의 전체 토큰 스트림 목록과 어휘 분석기의 DFA 상태 전이표 정보"
+    ],
+    "answer": 0,
+    "okMsg": "배열 기술자(도프 벡터)는 원소 타입, 각 차원의 상한/하한, 시작 주소 등을 담아 컴파일·런타임 주소 계산과 경계 검사에 쓰입니다!",
+    "explanationHtml": "정적 배열은 컴파일 시점에만 기술자가 필요하지만, 동적 배열이나 슬라이스는 실행 시점에도 기술자를 유지해야 합니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "C/C++에서 2차원 배열 <code>A[N][N]</code>을 이중 <code>for</code> 문으로 순회할 때, <strong>바깥 루프를 행(<code>i</code>), 안쪽 루프를 열(<code>j</code>)로 두는 것</strong>이 그 반대보다 훨씬 빠른 근본적 이유는?",
+    "choices": [
+      "C 컴파일러는 바깥 루프에 열 인덱스 j가 오면 행렬의 모든 원소를 힙 영역에 동적으로 새로 복사해 버리기 때문이다",
+      "안쪽 루프에 행 인덱스 i가 오면 컴파일러가 열 우선(Column-Major) 주소 공식을 적용하지 못해 경고를 내기 때문이다",
+      "C는 행 우선 배치이므로 안쪽 루프에서 j가 증가할 때 인접 메모리를 순차 접근해 캐시 적중률이 높아진다",
+      "행 인덱스를 바깥 루프에 두면 런타임 배열 경계 검사가 자동으로 꺼지고 열 인덱스를 바깥에 두면 켜지기 때문이다"
+    ],
+    "answer": 2,
+    "okMsg": "행 우선 배치에서는 같은 행의 원소들이 메모리에 연속 저장되므로 j를 안쪽 루프로 돌면 공간적 지역성(Spatial Locality)으로 캐시 히트가 극대화됩니다!",
+    "explanationHtml": "반대로 열 우선(Column-Major)을 쓰는 Fortran이나 MATLAB에서는 안쪽 루프에 행(i)을 두어야 캐시 효율이 가장 높습니다."
+  },
+  {
+    "source": "EP.11 상",
+    "stemHtml": "다음 중 복합 자료형과 포인터에 대한 설명으로 <strong>옳은 것만</strong> 모두 고른 것은?<br>ㄱ. <strong>슬라이스(Slice)</strong>는 기존 배열의 일부분(행, 열, 구간 등)을 새로운 참조 대상으로 뽑아내는 기능으로, 새 타입이 아니라 기존 배열을 참조하는 메커니즘이다.<br>ㄴ. <strong>묘비(Tombstone) 기법</strong>은 힙 객체 해제 후에도 묘비 셀을 영구히 유지해야 하므로 메모리 누적 문제가 있다.<br>ㄷ. C 언어의 <code>union</code>은 판별자 태그를 자동 관리하므로 잘못된 멤버를 읽을 때 항상 컴파일 오류를 낸다.",
+    "choices": [
+      "ㄱ",
+      "ㄱ, ㄴ",
+      "ㄴ, ㄷ",
+      "ㄱ, ㄴ, ㄷ"
+    ],
+    "answer": 1,
+    "okMsg": "ㄱ과 ㄴ이 옳습니다! ㄷ은 틀렸습니다—C의 union은 태그가 없는 자유 공용체(Free Union)라 잘못된 멤버를 읽어도 오류를 내지 않습니다.",
+    "explanationHtml": "Python, Go, Rust의 슬라이스는 배열의 부분 뷰를 간편히 다루게 해 주며(ㄱ), 묘비 셀은 재사용 시 허상 포인터 판별이 깨지므로 회수가 어렵습니다(ㄴ)."
+  }
+];
+  </script>
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/layout.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</body>
+</html>
